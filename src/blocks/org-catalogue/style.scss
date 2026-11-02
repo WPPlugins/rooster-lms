@@ -1,0 +1,62 @@
+
+// The course tree with tri-state boxes and its tools; the assigned courses'
+// table for managers (A2-PLAN 6, G-34, G-35).
+.rooster-lms-org-catalogue {
+
+	.rooster-lms-org-catalogue__tools {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-2, 8px);
+		margin: 0 0 var(--rl-space-3, 12px);
+	}
+
+	.rooster-lms-org-catalogue__tree,
+	.rooster-lms-org-catalogue__tree ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rooster-lms-org-catalogue__tree {
+		padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-lg, 0.5rem);
+		background: var(--rl-card, #fff);
+
+		// Narrower steps on phones: deep categories stay on screen
+		// (A2 audit: 6 levels at 390 px).
+		ul {
+			padding-inline-start: min(var(--rl-space-6, 32px), 5vw);
+		}
+	}
+
+	.rooster-lms-org-catalogue__node {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0 var(--rl-space-2, 8px);
+		align-items: start;
+		margin: var(--rl-space-1, 4px) 0;
+
+		> input {
+			margin-top: 0.35em;
+		}
+
+		> details > summary {
+			font-weight: 600;
+			cursor: pointer;
+		}
+	}
+
+	.rooster-lms-org-catalogue__course {
+		margin: var(--rl-space-1, 4px) 0;
+	}
+
+	.rooster-lms-org-catalogue__apply {
+		margin: var(--rl-space-4, 16px) 0 0;
+	}
+
+	.rooster-lms-org-catalogue__table .is-repeat {
+		color: var(--rl-muted-fg, #71717a);
+		opacity: 0.55;
+	}
+}

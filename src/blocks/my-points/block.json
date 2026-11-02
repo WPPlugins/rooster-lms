@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/my-points",
+	"version": "1.0.0",
+	"title": "My points",
+	"category": "rooster-lms",
+	"icon": "awards",
+	"description": "The learner's points: balance, place and history.",
+	"keywords": [
+		"points",
+		"gamification",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"showHistory": {
+			"type": "boolean",
+			"default": true
+		},
+		"perPage": {
+			"type": "number",
+			"default": 10
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"align": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-card", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-points" ]
+}

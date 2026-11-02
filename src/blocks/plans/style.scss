@@ -1,0 +1,223 @@
+@use "../shared/layout";
+
+// The plans grid (S1-D16): price cards on the Rooster One tokens. The featured
+// card (a badge, or the highlighted plan) gets the primary border and a lifted
+// shadow; the call to action sits at the bottom of every card so buttons line
+// up across a row.
+
+// Columns per device: --rooster-lms-columns (desktop),
+// --rooster-lms-columns-tablet (default: the desktop's, at most 2) and
+// --rooster-lms-columns-phone (default 1), written by the block only when they
+// differ from these defaults. Tablets and phones by the viewport (as before);
+// the phone columns also apply whenever the grid itself is phone-narrow (a
+// sidebar or a narrow column), so it never scrolls sideways.
+.rooster-lms-plans {
+	container: rl-plans / inline-size;
+}
+
+.rooster-lms-plans__heading {
+	margin: 0 0 var(--rl-space-5, 24px);
+	text-align: center;
+}
+
+.rooster-lms-plans__list {
+	--rl-plans-columns: var(--rooster-lms-columns, 3);
+
+	display: grid;
+	grid-template-columns: repeat(var(--rl-plans-columns), minmax(0, 1fr));
+	gap: var(--rl-space-5, 24px);
+	align-items: stretch;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@media (max-width: 960px) {
+		--rl-plans-columns: var(--rooster-lms-columns-tablet, min(var(--rooster-lms-columns, 3), 2));
+	}
+
+	@media (max-width: 600px) {
+		--rl-plans-columns: var(--rooster-lms-columns-phone, 1);
+	}
+}
+
+@container rl-plans (max-width: 600px) {
+
+	.rooster-lms-plans .rooster-lms-plans__list {
+		--rl-plans-columns: var(--rooster-lms-columns-phone, 1);
+	}
+}
+
+.rooster-lms-plans .rooster-lms-plan {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-3, 12px);
+	min-width: 0;
+	margin: 0;
+	padding: var(--rl-space-5, 24px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-lg, 12px);
+	background: var(--rl-card, #fff);
+	color: var(--rl-card-fg, inherit);
+
+	&.is-featured {
+		border-color: var(--rl-primary, #1b84ff);
+		box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+	}
+}
+
+.rooster-lms-plan__badge {
+	margin: 0;
+}
+
+// A plan's own badge text can be long (40 characters): it wraps in its card.
+.rooster-lms-plans .rooster-lms-plan__badge .rooster-lms-badge {
+	max-width: 100%;
+	height: auto;
+	white-space: normal;
+}
+
+.rooster-lms-plan__title {
+	margin: 0;
+	font-size: 1.25em;
+	font-weight: 600;
+}
+
+.rooster-lms-plan__short {
+	margin: var(--rl-space-1, 4px) 0 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 0.875rem);
+}
+
+.rooster-lms-plan__price {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1, 4px);
+	align-items: baseline;
+	margin: 0;
+}
+
+.rooster-lms-plan__amount {
+	font-size: 2em;
+	font-weight: 700;
+	line-height: 1.1;
+	overflow-wrap: anywhere;
+
+	small {
+		font-size: 0.4em;
+		font-weight: 400;
+	}
+}
+
+// A special offer: the earlier price crossed out before the price.
+.rooster-lms-plan__was {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 1.125em;
+	text-decoration: line-through;
+	overflow-wrap: anywhere;
+
+	small {
+		display: none;
+	}
+}
+
+.rooster-lms-plan__offer-ends {
+	margin: 0;
+	color: var(--rl-foreground, inherit);
+	font-size: var(--rl-text-sm, 0.875rem);
+	font-weight: 600;
+}
+
+.rooster-lms-plan__period {
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-plan__seats {
+	margin: 0;
+	font-weight: 600;
+}
+
+.rooster-lms-plan__features {
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		position: relative;
+		margin: 0 0 var(--rl-space-2, 8px);
+		padding-inline-start: 1.5em;
+
+		&::before {
+			position: absolute;
+			inset-inline-start: 0;
+			color: var(--rl-success, #17c653);
+			content: "\2713";
+		}
+	}
+}
+
+.rooster-lms-plan__cta {
+	margin: auto 0 0;
+}
+
+.rooster-lms-plans__footnote {
+	margin: var(--rl-space-4, 16px) 0 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 0.875rem);
+	text-align: center;
+}
+
+// Card styles: shadow (no border line) and flat (a tinted panel); the featured
+// card keeps its primary border in both.
+.rooster-lms-plans--shadow .rooster-lms-plan {
+	border-color: transparent;
+	box-shadow: var(--rl-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05)), 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.rooster-lms-plans--flat .rooster-lms-plan {
+	border-color: transparent;
+	background: var(--rl-muted, #f4f4f5);
+	box-shadow: none;
+}
+
+.rooster-lms-plans--shadow .rooster-lms-plan.is-featured,
+.rooster-lms-plans--flat .rooster-lms-plan.is-featured {
+	border-color: var(--rl-primary, #1b84ff);
+}
+
+// Text alignment of the cards.
+.rooster-lms-plans--align-center .rooster-lms-plan {
+	align-items: stretch;
+	text-align: center;
+
+	.rooster-lms-plan__price {
+		justify-content: center;
+	}
+}
+
+.rooster-lms-plans--align-end .rooster-lms-plan {
+	text-align: end;
+
+	.rooster-lms-plan__price {
+		justify-content: flex-end;
+	}
+}
+
+.rooster-lms-plans--align-center .rooster-lms-plan__features li,
+.rooster-lms-plans--align-end .rooster-lms-plan__features li {
+	padding-inline-start: 0;
+
+	&::before {
+		position: static;
+		margin-inline-end: 0.5em;
+	}
+}
+
+// Natural heights: each card as tall as its content.
+.rooster-lms-plans--natural-height .rooster-lms-plans__list {
+	align-items: start;
+}
+
+.rooster-lms-plans--natural-height .rooster-lms-plan__features {
+	flex: 0 0 auto;
+}

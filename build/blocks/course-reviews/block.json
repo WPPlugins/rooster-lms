@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/course-reviews",
+  "version": "1.0.0",
+  "title": "Course reviews",
+  "category": "rooster-lms",
+  "icon": "star-filled",
+  "description": "The course's rating summary with stars and bars, and its reviews.",
+  "keywords": [
+    "reviews",
+    "rating",
+    "stars",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    },
+    "show": {
+      "type": "string",
+      "enum": [
+        "all",
+        "summary",
+        "list"
+      ],
+      "default": "all"
+    },
+    "perPage": {
+      "type": "number",
+      "default": 5
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": true
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "align": {
+      "type": "string"
+    },
+    "showEmpty": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-notice",
+    "rooster-lms-course-page"
+  ]
+}

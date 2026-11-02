@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/grading-queue",
+	"version": "0.5.0",
+	"title": "Grading queue",
+	"category": "rooster-lms",
+	"icon": "edit",
+	"description": "Essay answers waiting for a grade, for course staff and organisation managers and instructors.",
+	"keywords": [
+		"grading",
+		"essay",
+		"quiz",
+		"instructor",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"orgId": {
+			"type": "number",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-form" ],
+	"viewScriptModule": "file:./view.js"
+}

@@ -1,0 +1,576 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step (A2-D04): 120-column comments and a deliberate cascade (state rules after base rules). */
+
+/**
+ * The Rooster account (A5-PLAN 3.1; A5-D12): MasterStudy's /user-account/ layout in the Rooster One look. A sidebar
+ * of 260 px (avatar and name, the Instructor-mode switch, the sections in groups) beside the content; below 782 px the
+ * sidebar folds behind a "Menu" button (account.js; without it the list stays open). KPI tiles, cards, lists, the
+ * filter bar and the server-drawn SVG charts (Account\Charts) on the design tokens.
+ *
+ * Chart colours: the categorical slots 1–3 (blue, orange, aqua), validated for colour-vision deficiency on the light
+ * and the dark surface; every chart also has a legend or labels and a table.
+ */
+
+.rooster-lms-account-page {
+	--rl-chart-1: #2a78d6;
+	--rl-chart-2: #eb6834;
+	--rl-chart-3: #1baf7a;
+	--rl-chart-muted: #a1a1aa;
+	--rl-dock-head-h: 56px; /* The title row: the menu's head is as tall, so their middles and the first cards line up. */
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	gap: var(--rl-space-6);
+	align-items: start;
+	box-sizing: border-box;
+	width: 100%;
+	/* Room before the footer (owner 2026-10-19: the account page ended flush on the footer, as the lesson templates
+	   did). Padding, not margin: core's flow layout zeroes the last child's margin (`:root :where(.is-layout-flow) >
+	   :last-child`); 30 px on phones (the media query below). */
+	padding-block-end: 70px;
+	color: var(--rl-foreground);
+	font-family: var(--rl-font);
+}
+
+.rooster-lms-dark .rooster-lms-account-page {
+	--rl-chart-1: #3987e5;
+	--rl-chart-2: #d95926;
+	--rl-chart-3: #199e70;
+	--rl-chart-muted: #71717a;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.rooster-lms-dark-auto .rooster-lms-account-page {
+		--rl-chart-1: #3987e5;
+		--rl-chart-2: #d95926;
+		--rl-chart-3: #199e70;
+		--rl-chart-muted: #71717a;
+	}
+}
+
+.rooster-lms-account-page.rooster-lms-account-page--guest {
+	display: block;
+	max-width: 28rem;
+	margin-inline: auto;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────── */
+
+.rooster-lms-account-page__sidebar {
+	position: sticky;
+	top: var(--rl-space-4);
+	box-sizing: border-box;
+	padding: var(--rl-space-4);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-card);
+	background: var(--rl-card);
+}
+
+.rooster-lms-account-page__profile {
+	display: flex;
+	gap: var(--rl-space-3);
+	align-items: center;
+	padding-bottom: var(--rl-space-4);
+	border-bottom: 1px solid var(--rl-border);
+}
+
+.rooster-lms-account-page__profile img.rooster-lms-account-page__avatar,
+.rooster-lms-account-page__profile img {
+	flex: 0 0 auto;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.rooster-lms-account-page__who {
+	min-width: 0;
+}
+
+.rooster-lms-account-page__name {
+	margin: 0;
+	overflow: hidden;
+	font-size: var(--rl-text-base);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-account-page__role {
+	margin: 2px 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-account-page__mode {
+	padding: var(--rl-space-3) 0;
+	border-bottom: 1px solid var(--rl-border);
+}
+
+.rooster-lms-account-page__mode .rooster-lms-toggle.rooster-lms-toggle--end {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: space-between;
+	width: 100%;
+}
+
+.rooster-lms-account-page__mode-link {
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-account-page__group {
+	padding-top: var(--rl-space-3);
+}
+
+.rooster-lms-account-page__group-title {
+	margin: 0 0 var(--rl-space-1);
+	padding: 0 var(--rl-space-2);
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-2xs, 11px);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.rooster-lms-account-page__group ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-account-page__group li {
+	margin: 0;
+}
+
+.rooster-lms-account-page .rooster-lms-account-page__group ul,
+.rooster-lms-account-page .rooster-lms-account-page__group ul > li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: none;
+}
+
+.rooster-lms-account-page .rooster-lms-account-page__group ul > li::before,
+.rooster-lms-account-page .rooster-lms-account-page__group ul > li::marker {
+	content: none;
+	display: none;
+}
+
+.rooster-lms-account-page__link {
+	display: flex;
+	gap: var(--rl-space-2);
+	align-items: center;
+	min-height: 36px;
+	padding: 0 var(--rl-space-2);
+	border-radius: var(--rl-radius-md);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.rooster-lms-account-page__link:hover {
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-account-page__link:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-account-page__link.is-current {
+	background: var(--rl-primary-soft, var(--rl-accent));
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+.rooster-lms-account-page__link .rooster-lms-account-icon {
+	flex: 0 0 auto;
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-account-page__link.is-current .rooster-lms-account-icon {
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+.rooster-lms-account-page__link-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* Under the theme's design authority (its brief of 28 Oct 2026, item 4), as its navigation: the hover and the current
+   item in the accent's text shade, the label underlined in the accent, 2 px thick and 0.4em under the text. */
+html[data-rooster-design="theme"] .rooster-lms-account-page__link:hover {
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+html[data-rooster-design="theme"] .rooster-lms-account-page__link:is(:hover, .is-current) .rooster-lms-account-page__link-text {
+	text-decoration: underline;
+	text-decoration-color: var(--rl-primary);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.4em;
+}
+
+.rooster-lms-account-page__ext {
+	opacity: 0.6;
+}
+
+.rooster-lms-account-page__link--logout,
+.rooster-lms-account-page__link--logout .rooster-lms-account-icon {
+	color: var(--rl-destructive);
+}
+
+/* Under the theme's design authority signing out is not destructive (the theme's brief of 28 Oct 2026, item 10; owner:
+   "it has to be our colour"): the accent's text shade, icon included. */
+html[data-rooster-design="theme"] :is(.rooster-lms-account-page__link--logout, .rooster-lms-account-page__link--logout .rooster-lms-account-icon) {
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+/* The phone menu button: our own paint over any theme or Elementor kit button rule. */
+.rooster-lms-account-page button.rooster-lms-account-page__nav-toggle {
+	display: none;
+	gap: var(--rl-space-2);
+	align-items: center;
+	width: 100%;
+	min-height: var(--rl-control-h);
+	margin: var(--rl-space-3) 0 0;
+	padding: 0 var(--rl-space-3);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-button);
+	background: var(--rl-background);
+	box-shadow: none;
+	color: var(--rl-foreground);
+	font: inherit;
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.rooster-lms-account-page button.rooster-lms-account-page__nav-toggle:hover,
+.rooster-lms-account-page button.rooster-lms-account-page__nav-toggle:focus {
+	border-color: var(--rl-border);
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-account-page button.rooster-lms-account-page__nav-toggle:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+/* ── Content ────────────────────────────────────────────────────────────── */
+
+.rooster-lms-account-page__content {
+	min-width: 0;
+}
+
+.rooster-lms-account-page__title {
+	margin: 0 0 var(--rl-space-4);
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+/* The title row is the menu head's height (--rl-dock-head-h), the title centred in it, the first card right below. */
+.rooster-lms-account-page .rooster-lms-account-page__content > .rooster-lms-account-page__title {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: var(--rl-dock-head-h);
+	margin: 0;
+	padding: 0;
+}
+
+.rooster-lms-account-page__subtitle {
+	margin: var(--rl-space-5) 0 var(--rl-space-3);
+	font-size: var(--rl-text-base);
+	font-weight: 600;
+}
+
+.rooster-lms-account-page__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+	align-items: start; /* Each card its own height (the front-end review of 28 Oct 2026: 600 px of empty card). */
+	gap: var(--rl-space-4);
+}
+
+.rooster-lms-account-page__cards > .rooster-lms-card {
+	margin: 0;
+}
+
+.rooster-lms-account-page__more {
+	font-size: var(--rl-text-sm);
+	text-decoration: none;
+}
+
+.rooster-lms-account-page__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-account-page__list > li {
+	margin: 0;
+	padding: var(--rl-space-3) 0;
+	border-bottom: 1px solid var(--rl-border);
+}
+
+.rooster-lms-account-page__list > li:first-child {
+	padding-top: 0;
+}
+
+.rooster-lms-account-page__list > li:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.rooster-lms-account-page__list--plain > li {
+	padding: var(--rl-space-2) 0;
+}
+
+.rooster-lms-account-page__course-title {
+	margin: 0 0 var(--rl-space-2);
+	font-weight: 500;
+}
+
+.rooster-lms-account-page__course .rooster-lms-button {
+	margin-top: var(--rl-space-2);
+}
+
+.rooster-lms-account-page__muted {
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-account-page__announcement-body {
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-account-page__announcement-body > :last-child {
+	margin-bottom: 0;
+}
+
+.rooster-lms-account-page__inline {
+	display: inline-flex;
+	gap: var(--rl-space-2);
+	align-items: center;
+	margin-top: var(--rl-space-2);
+}
+
+/* ── Filters, forms, settings ───────────────────────────────────────────── */
+
+.rooster-lms-account-page__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2) var(--rl-space-3);
+	align-items: flex-end;
+	margin: 0 0 var(--rl-space-4);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-account-page__filters label {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.rooster-lms-account-page__settings {
+	display: grid;
+	gap: var(--rl-space-4);
+}
+
+.rooster-lms-account-page__settings > .rooster-lms-card {
+	margin: 0;
+}
+
+.rooster-lms-account-page__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: 0 var(--rl-space-4);
+}
+
+.rooster-lms-account-page__form .rooster-lms-input,
+.rooster-lms-account-page__form .rooster-lms-select,
+.rooster-lms-account-page__form .rooster-lms-textarea {
+	width: 100%;
+}
+
+.rooster-lms-account-page__form label > span {
+	display: block;
+	margin: 0 0 6px;
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+}
+
+.rooster-lms-account-page__form-msg:empty {
+	display: none;
+}
+
+.rooster-lms-account-page__form-msg {
+	margin: 0 0 var(--rl-space-3);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-account-page__form-msg.is-error {
+	color: var(--rl-destructive);
+}
+
+.rooster-lms-account-page__form-msg.is-ok {
+	color: var(--rl-success-soft-fg, var(--rl-success));
+}
+
+.rooster-lms-account-page__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3);
+}
+
+.rooster-lms-account-page__actions form p {
+	margin: 0;
+}
+
+.rooster-lms-account-page__facts {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: var(--rl-space-2) var(--rl-space-4);
+	margin: 0 0 var(--rl-space-3);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-account-page__facts dt {
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-account-page__facts dd {
+	margin: 0;
+}
+
+/* One auth-card recipe with the register card (the review of 28 Oct 2026): the kit's field label above its field. */
+.rooster-lms-account-page__login :is(.login-username, .login-password) label {
+	display: block;
+	margin: 0 0 6px;
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+}
+
+.rooster-lms-account-page__login input[type="text"],
+.rooster-lms-account-page__login input[type="password"] {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: var(--rl-control-h);
+	padding: 0 12px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-shape-control);
+}
+
+.rooster-lms-account-page__login-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3);
+	font-size: var(--rl-text-sm);
+}
+
+/* ── Charts (Account\Charts: plain SVG, no script; their rules: assets/ui/charts.css) ── */
+
+.rooster-lms-account-page__charts {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: var(--rl-space-4);
+}
+
+.rooster-lms-account-page__charts > .rooster-lms-card {
+	margin: 0;
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────────── */
+
+@media (max-width: 781px) {
+
+	.rooster-lms-account-page {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--rl-space-4);
+		padding-block-end: 30px;
+	}
+
+	.rooster-lms-account-page__sidebar {
+		position: static;
+	}
+
+	.rooster-lms-account-page.is-js button.rooster-lms-account-page__nav-toggle {
+		display: flex;
+	}
+
+	.rooster-lms-account-page.is-js .rooster-lms-account-page__nav {
+		display: none;
+	}
+
+	.rooster-lms-account-page.is-js .rooster-lms-account-page__nav.is-open {
+		display: block;
+	}
+
+	/* The review of 28 Oct 2026: the section starts on the first screen; the profile, the organisation and the mode
+	   switch open with the menu. */
+	.rooster-lms-account-page.is-js:not(.is-menu-open) :is(.rooster-lms-account-page__profile, .rooster-lms-account-page__org, .rooster-lms-account-page__mode) {
+		display: none;
+	}
+
+	.rooster-lms-account-page__charts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rooster-lms-account-page__title {
+		font-size: 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rooster-lms-account-page * {
+		transition: none !important;
+	}
+}
+
+/* PX: the public profile card: the photo beside its upload field. */
+.rooster-lms-account-page__photo {
+	display: flex;
+	gap: var(--rl-space-4);
+	align-items: center;
+	margin-block-end: var(--rl-space-4);
+}
+
+/* Built like its sibling cards (the front-end review of 28 Oct 2026): fields at full width, the photo's field beside
+   the photo with its help under it. */
+.rooster-lms-account-page__public-profile :is(.rooster-lms-input, .rooster-lms-textarea, input[type="file"]) {
+	width: 100%;
+}
+
+.rooster-lms-account-page__photo {
+	flex-wrap: wrap;
+}
+
+.rooster-lms-account-page__photo > .rooster-lms-field {
+	flex: 1 1 14rem;
+	min-width: 0;
+	margin: 0;
+}
+
+.rooster-lms-account-page__public-profile .rooster-lms-field__help {
+	display: block;
+}
+
+.rooster-lms-account-page__photo img.rooster-lms-account-page__photo-img {
+	flex: 0 0 auto;
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* Brief item 31: under a Rooster theme the account menu's dock is plain when docked (no card); undocked, the dock's
+   plain card (dock.css). */
+.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--fixed > .rooster-lms-account-page__sidebar {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}

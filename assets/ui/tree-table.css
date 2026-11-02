@@ -1,0 +1,650 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step (A2-D04): 120-column comments, state rules after base rules. */
+
+/**
+ * The shared tree table (UI\TreeTable::render(), assets/ui/tree-table.js; W2 cl0): the access matrix's look (a card
+ * with the toolbar, a sticky head row, sticky first columns, the footer line) for a `role="treegrid"` of rows indented
+ * by level, with the drag handle, the chevron, the child-count badge, the row menu (⋯), inline edit, the drop marks,
+ * the "Move to…" dialog and the toasts. Logical properties throughout (right-to-left screens work as they are).
+ * Tokens: assets/ui/tokens.css.
+ */
+
+.rooster-lms-tree {
+	--tt-pad-x: 12px;
+	--tt-pad-y: 8px;
+	--tt-indent: 14px; /* owner 2026-10-19: the title column wasted its width on deep groups */
+	--tt-row-bg: var(--rl-card);
+	--tt-shadow: 6px 0 8px -6px rgba(0, 0, 0, 0.16);
+	position: relative;
+	margin: 0 0 var(--rl-space-4);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+}
+
+/* ── Card, toolbar ──────────────────────────────────────────────────────── */
+
+.rooster-lms-tree .rooster-lms-tree__card {
+	overflow: hidden;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+	box-shadow: var(--rl-shadow-sm);
+}
+
+.rooster-lms-tree .rooster-lms-tree__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2) var(--rl-space-3);
+	padding: 0.625rem 1.125rem; /* the library table's toolbar */
+	border-bottom: 1px solid var(--rl-border);
+}
+
+/* The library table toolbar's measures (admin chrome 0.68.9); the Columns menu's controls stay small. */
+.rooster-lms-tree .rooster-lms-tree__toolbar .rooster-admin-button--sm:not([popover] *, .rooster-lms-table__columns-menu *) {
+	min-height: calc(var(--ra-spacing, 0.25rem) * 8);
+	font-size: var(--ra-text-sm, 13px);
+}
+
+.rooster-lms-tree .rooster-lms-tree__toolbar .rooster-admin-button--sm:not(.rooster-admin-button--icon, [popover] *, .rooster-lms-table__columns-menu *) {
+	padding-inline: calc(var(--ra-spacing, 0.25rem) * 3);
+}
+
+.rooster-lms-tree .rooster-lms-tree__toolbar .rooster-admin-button--icon:not([popover] *, .rooster-lms-table__columns-menu *) {
+	min-width: calc(var(--ra-spacing, 0.25rem) * 8);
+}
+
+.rooster-lms-tree .rooster-lms-tree__search {
+	position: relative;
+	flex: 0 1 22rem;
+	min-width: 12rem;
+}
+
+.rooster-lms-tree .rooster-lms-tree__search-icon {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: 10px;
+	color: var(--rl-muted-fg);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__search input[type="search"] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding-inline-start: 32px;
+}
+
+.rooster-lms-tree :is(.rooster-lms-tree__count, .rooster-lms-tree__selected) {
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-tree .rooster-lms-tree__bulk {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-tree .rooster-lms-tree__bulk[hidden] {
+	display: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__tools {
+	display: inline-flex;
+	gap: var(--rl-space-2);
+	margin-inline-start: auto;
+}
+
+/* W2 tr: the data table's Columns tool (UI\DataTable::columns_tool(), its look in table.css) at the end of the toolbar,
+   after Expand all / Collapse all. The card clips its corners: while the menu is open it lets the menu out. */
+.rooster-lms-tree .rooster-lms-tree__columns {
+	display: inline-flex;
+	margin-inline-start: auto;
+}
+
+.rooster-lms-tree .rooster-lms-tree__tools + .rooster-lms-tree__columns {
+	margin-inline-start: 0;
+}
+
+.rooster-lms-tree .rooster-lms-tree__card:has(.rooster-lms-table__columns-menu:not([hidden])) {
+	overflow: visible;
+}
+
+/* The columns a viewer hid: the table's `data-rl-hide` (1-based cell indexes, as table.css; 20 columns). Lazy and new
+   rows have the same cells, so they follow. */
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="1"] > * > tr > :nth-child(1),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="2"] > * > tr > :nth-child(2),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="3"] > * > tr > :nth-child(3),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="4"] > * > tr > :nth-child(4),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="5"] > * > tr > :nth-child(5),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="6"] > * > tr > :nth-child(6),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="7"] > * > tr > :nth-child(7),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="8"] > * > tr > :nth-child(8),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="9"] > * > tr > :nth-child(9),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="10"] > * > tr > :nth-child(10),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="11"] > * > tr > :nth-child(11),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="12"] > * > tr > :nth-child(12),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="13"] > * > tr > :nth-child(13),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="14"] > * > tr > :nth-child(14),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="15"] > * > tr > :nth-child(15),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="16"] > * > tr > :nth-child(16),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="17"] > * > tr > :nth-child(17),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="18"] > * > tr > :nth-child(18),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="19"] > * > tr > :nth-child(19),
+.rooster-lms-tree .rooster-lms-tree__table[data-rl-hide~="20"] > * > tr > :nth-child(20) {
+	display: none;
+}
+
+/* ── Grid ───────────────────────────────────────────────────────────────── */
+
+/* The table's frame keeps its size; opening a row never moves it: the script puts its scrollTop back (keepPlace),
+   so the browser's own scroll anchoring stays out (owner 2026-10-20). */
+.rooster-lms-tree .rooster-lms-tree__scroll {
+	position: relative;
+	max-width: 100%;
+	max-height: 75vh;
+	overflow: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-x: contain;
+	overflow-anchor: none;
+}
+
+.rooster-lms-tree table.rooster-lms-tree__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--rl-card);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	table-layout: auto;
+}
+
+/* A cell's look; a head cell that carries the admin chrome kit's head class (a chrome screen) is the kit's, so the look
+   steps aside for it without adding weight (UI-PLAN Phase 4). */
+.rooster-lms-tree .rooster-lms-tree__table :is(th, td):where(:not(.rooster-admin-table__th)) {
+	box-sizing: border-box;
+	padding: var(--tt-pad-y) var(--tt-pad-x);
+	border: 0;
+	border-bottom: 1px solid var(--rl-border);
+	background: var(--tt-row-bg);
+	color: inherit;
+	font-size: inherit;
+	font-weight: 400;
+	line-height: 1.4;
+	text-align: start;
+	vertical-align: middle;
+}
+
+/* A number column (owner 2026-10-27; TreeTable marks a column that sorts as a number): header and cells at the end. */
+.rooster-lms-tree .rooster-lms-tree__table :is(th, td).is-number {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-tree .rooster-lms-tree__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+}
+
+.rooster-lms-tree .rooster-lms-tree__table thead th:where(:not(.rooster-admin-table__th)) {
+	height: 44px;
+	background: var(--rl-thead-bg);
+	color: var(--rl-secondary-fg);
+	font-size: var(--rl-text-xs);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.rooster-lms-tree .rooster-lms-tree__table .is-sticky {
+	position: sticky;
+	z-index: 1;
+}
+
+.rooster-lms-tree .rooster-lms-tree__table thead .is-sticky {
+	z-index: 4;
+}
+
+.rooster-lms-tree .rooster-lms-tree__table .is-sticky-1 {
+	inset-inline-start: var(--tt-s1, 0);
+}
+
+.rooster-lms-tree .rooster-lms-tree__table .is-sticky-2 {
+	inset-inline-start: var(--tt-s2, 0);
+}
+
+.rooster-lms-tree .rooster-lms-tree__table .is-sticky-3 {
+	inset-inline-start: var(--tt-s3, 0);
+}
+
+.rooster-lms-tree .rooster-lms-tree__table .is-sticky-last {
+	box-shadow: var(--tt-shadow);
+}
+
+.rooster-lms-tree .rooster-lms-tree__title {
+	min-width: 16rem;
+}
+
+.rooster-lms-tree :is(.rooster-lms-tree__select, .rooster-lms-tree__actions) {
+	width: 1%;
+	white-space: nowrap;
+}
+
+.rooster-lms-tree .rooster-lms-tree__table td.rooster-lms-tree__actions {
+	padding-block: 2px;
+	text-align: end;
+}
+
+/* ── Rows ───────────────────────────────────────────────────────────────── */
+
+.rooster-lms-tree .rooster-lms-tree__row[hidden] {
+	display: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row:hover > * {
+	--tt-row-bg: var(--rl-row-hover);
+}
+
+.rooster-lms-tree .rooster-lms-tree__row:focus {
+	outline: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row:focus-visible > * {
+	--tt-row-bg: var(--rl-row-hover);
+	box-shadow: inset 0 2px 0 -1px var(--rl-primary), inset 0 -2px 0 -1px var(--rl-primary);
+}
+
+.rooster-lms-tree .rooster-lms-tree__row:focus-visible > :first-child {
+	box-shadow: inset 2px 0 0 0 var(--rl-primary), inset 0 2px 0 -1px var(--rl-primary), inset 0 -2px 0 -1px var(--rl-primary);
+}
+
+.rooster-lms-tree .rooster-lms-tree__row[aria-level="1"] .rooster-lms-tree__title {
+	font-weight: 600;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row[aria-selected="true"] > * {
+	--tt-row-bg: color-mix(in srgb, var(--rl-primary) 8%, var(--rl-card));
+}
+
+.rooster-lms-tree .rooster-lms-tree__row.is-match .rooster-lms-tree__label {
+	background: color-mix(in srgb, var(--rl-warning, #f59e0b) 22%, transparent);
+	border-radius: var(--rl-radius-sm);
+}
+
+/* Owner 2026-10-20 (binding): while a row's entries load, its arrow is the kit's spinner (the table frame's: a ring
+   in the border colour with a primary arc) in the same box, so nothing moves; the arrow turns down when the rows
+   land. Expand all's button shows the same spinner over its label while it works. Reduced motion: three still dots. */
+.rooster-lms-tree .rooster-lms-tree__row[aria-busy="true"] .rooster-lms-tree__toggle,
+.rooster-lms-tree [data-rl-tree-expand][aria-busy="true"] {
+	position: relative;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row[aria-busy="true"] .rooster-lms-tree__chevron {
+	visibility: hidden;
+}
+
+.rooster-lms-tree [data-rl-tree-expand][aria-busy="true"] {
+	cursor: progress;
+	-webkit-text-fill-color: transparent; /* The label stays (its name, its width), unseen under the spinner. */
+}
+
+.rooster-lms-tree .rooster-lms-tree__row[aria-busy="true"] .rooster-lms-tree__toggle::after,
+.rooster-lms-tree [data-rl-tree-expand][aria-busy="true"]::after {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
+	margin: auto;
+	border: 2px solid var(--rl-border);
+	border-top-color: var(--rl-primary);
+	border-radius: 50%;
+	animation: rooster-lms-table-spin 0.7s linear infinite;
+	content: "";
+}
+
+/* The kit's spin (table.css), here too: the tree table does not load table.css. */
+@keyframes rooster-lms-table-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.rooster-lms-tree .rooster-lms-tree__in {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+
+.rooster-lms-tree .rooster-lms-tree__in.is-level-2 { padding-inline-start: calc(var(--tt-indent) * 1); }
+.rooster-lms-tree .rooster-lms-tree__in.is-level-3 { padding-inline-start: calc(var(--tt-indent) * 2); }
+.rooster-lms-tree .rooster-lms-tree__in.is-level-4 { padding-inline-start: calc(var(--tt-indent) * 3); }
+.rooster-lms-tree .rooster-lms-tree__in.is-level-5 { padding-inline-start: calc(var(--tt-indent) * 4); }
+.rooster-lms-tree .rooster-lms-tree__in.is-level-6 { padding-inline-start: calc(var(--tt-indent) * 5); }
+.rooster-lms-tree .rooster-lms-tree__in.is-level-7 { padding-inline-start: calc(var(--tt-indent) * 6); }
+.rooster-lms-tree .rooster-lms-tree__in.is-level-8 { padding-inline-start: calc(var(--tt-indent) * 7); }
+
+.rooster-lms-tree .rooster-lms-tree__label {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-tree .rooster-lms-tree__label a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__label a:hover {
+	color: var(--rl-primary-text, var(--rl-primary));
+	text-decoration: underline;
+}
+
+.rooster-lms-tree .rooster-lms-tree__badge {
+	flex: 0 0 auto;
+	margin-inline-start: var(--rl-space-2);
+	font-weight: 400;
+}
+
+/* A table none of whose rows can be moved (the Quizzes list, a grouped list without reordering) prints no handle
+   space either: TreeTable adds is-static when no row has a grip (owner 2026-10-19). */
+.rooster-lms-tree .rooster-lms-tree__table.is-static .rooster-lms-tree__grip-space {
+	display: none;
+}
+
+/* Theme-proof small buttons: grip, toggle, menu button, toast close. */
+.rooster-lms-tree :is(button.rooster-lms-tree__grip, button.rooster-lms-tree__toggle, button.rooster-lms-tree__menu-button, button.rooster-lms-tree__toast-close) {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 24px;
+	min-width: 0;
+	height: 24px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--rl-radius-sm);
+	background: transparent;
+	box-shadow: none;
+	color: var(--rl-muted-fg);
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.rooster-lms-tree :is(.rooster-lms-tree__grip-space, .rooster-lms-tree__toggle-space) {
+	flex: 0 0 auto;
+	width: 24px;
+}
+
+.rooster-lms-tree button.rooster-lms-tree__grip {
+	cursor: grab;
+	touch-action: none;
+}
+
+.rooster-lms-tree :is(button.rooster-lms-tree__grip, button.rooster-lms-tree__toggle, button.rooster-lms-tree__menu-button, button.rooster-lms-tree__toast-close):hover {
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-tree :is(button.rooster-lms-tree__grip, button.rooster-lms-tree__toggle, button.rooster-lms-tree__menu-button, button.rooster-lms-tree__toast-close):focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--rl-primary) 35%, transparent);
+}
+
+.rooster-lms-tree .rooster-lms-tree__chevron {
+	transition: transform 0.15s ease;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row[aria-expanded="true"] .rooster-lms-tree__chevron {
+	transform: rotate(90deg);
+}
+
+[dir="rtl"] .rooster-lms-tree .rooster-lms-tree__chevron {
+	transform: scaleX(-1);
+}
+
+[dir="rtl"] .rooster-lms-tree .rooster-lms-tree__row[aria-expanded="true"] .rooster-lms-tree__chevron {
+	transform: rotate(90deg);
+}
+
+.rooster-lms-tree input.rooster-lms-tree__check[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	vertical-align: middle;
+}
+
+.rooster-lms-tree .rooster-lms-tree__edit {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 8rem;
+	max-width: 32rem;
+	min-height: var(--rl-control-h-sm);
+	margin: 0;
+}
+
+.rooster-lms-tree .rooster-lms-tree__empty {
+	margin: 0;
+	padding: var(--rl-space-5) var(--rl-space-4);
+	color: var(--rl-muted-fg);
+	text-align: center;
+}
+
+.rooster-lms-tree .rooster-lms-tree__empty[hidden] {
+	display: none;
+}
+
+/* ── Dragging ───────────────────────────────────────────────────────────── */
+
+.rooster-lms-tree.is-dragging {
+	cursor: grabbing;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row.is-dragged > * {
+	opacity: 0.45;
+}
+
+.rooster-lms-tree .rooster-lms-tree__row.is-drop-before > * {
+	box-shadow: inset 0 2px 0 0 var(--rl-primary);
+}
+
+.rooster-lms-tree .rooster-lms-tree__row.is-drop-after > * {
+	box-shadow: inset 0 -2px 0 0 var(--rl-primary);
+}
+
+.rooster-lms-tree .rooster-lms-tree__row.is-drop-inside > * {
+	--tt-row-bg: var(--rl-primary-soft);
+}
+
+.rooster-lms-tree .rooster-lms-tree__row.is-drop-refused > * {
+	--tt-row-bg: var(--rl-destructive-soft);
+	box-shadow: none;
+	cursor: not-allowed;
+}
+
+.rooster-lms-tree.is-saving .rooster-lms-tree__card {
+	cursor: progress;
+}
+
+/* ── Row menu ───────────────────────────────────────────────────────────── */
+
+.rooster-lms-tree .rooster-lms-tree__menu {
+	position: absolute;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	min-width: 12rem;
+	padding: 4px;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-card);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.rooster-lms-tree .rooster-lms-tree__menu-item {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 6px 10px;
+	border: 0;
+	border-radius: var(--rl-radius-sm);
+	background: transparent;
+	box-shadow: none;
+	color: var(--rl-foreground);
+	font: inherit;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.rooster-lms-tree .rooster-lms-tree__menu-item:is(:hover, :focus) {
+	outline: none;
+	background: var(--rl-accent);
+	color: var(--rl-accent-fg);
+}
+
+.rooster-lms-tree .rooster-lms-tree__menu-item.is-danger {
+	color: var(--rl-tone-danger);
+}
+
+/* ── "Move to…" dialog ──────────────────────────────────────────────────── */
+
+.rooster-lms-tree .rooster-lms-tree__dialog .rooster-lms-tree__field {
+	display: grid;
+	gap: 4px;
+	margin: 0 0 var(--rl-space-3);
+}
+
+.rooster-lms-tree .rooster-lms-tree__dialog .rooster-lms-select {
+	width: 100%;
+	max-width: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__nowhere {
+	margin: 0;
+	color: var(--rl-muted-fg);
+}
+
+/* ── Toasts (bottom of the viewport while the table is in view) ─────────── */
+
+.rooster-lms-tree .rooster-lms-tree__toasts {
+	position: sticky;
+	bottom: var(--rl-space-3);
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: var(--rl-space-2);
+	margin-top: var(--rl-space-2);
+	pointer-events: none;
+}
+
+.rooster-lms-tree .rooster-lms-tree__toast {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-3);
+	max-width: min(36rem, 100%);
+	padding: var(--rl-space-2) var(--rl-space-2) var(--rl-space-2) var(--rl-space-4);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+	pointer-events: auto;
+}
+
+.rooster-lms-tree .rooster-lms-tree__toast.is-success {
+	border-inline-start: 3px solid var(--rl-tone-success);
+}
+
+.rooster-lms-tree .rooster-lms-tree__toast.is-error {
+	border-inline-start: 3px solid var(--rl-tone-danger);
+}
+
+/* ── Narrow screens: no horizontal page scroll; the grid scrolls in its box ─ */
+
+@media (max-width: 600px) {
+	.rooster-lms-tree {
+		--tt-pad-x: 8px;
+		--tt-indent: 12px;
+	}
+
+	.rooster-lms-tree .rooster-lms-tree__title {
+		min-width: 12rem;
+	}
+
+	.rooster-lms-tree .rooster-lms-tree__search {
+		flex: 1 1 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-tree .rooster-lms-tree__chevron {
+		transition: none;
+	}
+
+	.rooster-lms-tree .rooster-lms-tree__row[aria-busy="true"] .rooster-lms-tree__toggle::after,
+	.rooster-lms-tree [data-rl-tree-expand][aria-busy="true"]::after {
+		width: 15px;
+		height: 5px;
+		border: 0;
+		border-radius: 0;
+		background: radial-gradient(circle closest-side, var(--rl-primary) 85%, transparent) 0 0 / 5px 5px repeat-x;
+		animation: none;
+	}
+}
+
+/* Sortable columns (owner 2026-10-19): the heading is the button; the arrow shows the direction. While sorted,
+   rows do not move: no grip. */
+.rooster-lms-tree .rooster-lms-tree__sort {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.rooster-lms-tree .rooster-lms-tree__sort:hover {
+	color: var(--rl-primary-text, var(--rl-primary, #2563eb));
+}
+
+.rooster-lms-tree__sort-icon {
+	width: 0;
+	height: 0;
+	border-inline: 4px solid transparent;
+	border-block-start: 5px solid currentcolor;
+	opacity: 0.3;
+}
+
+.rooster-lms-tree [aria-sort="ascending"] .rooster-lms-tree__sort-icon,
+.rooster-lms-tree [aria-sort="descending"] .rooster-lms-tree__sort-icon {
+	opacity: 1;
+}
+
+.rooster-lms-tree [aria-sort="ascending"] .rooster-lms-tree__sort-icon {
+	transform: rotate(180deg);
+}
+
+.rooster-lms-tree.is-sorted .rooster-lms-tree__grip {
+	visibility: hidden;
+}

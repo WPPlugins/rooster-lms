@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/lesson-media",
+	"version": "1.0.0",
+	"title": "Lesson media",
+	"category": "rooster-lms",
+	"icon": "format-video",
+	"description": "The video, audio or PDF of the current lesson with its progress: resume where the learner stopped, the required percent and the completion.",
+	"keywords": [
+		"video",
+		"audio",
+		"pdf",
+		"player",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"lessonPost": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-progress" ]
+}

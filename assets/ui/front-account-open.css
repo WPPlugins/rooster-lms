@@ -1,0 +1,341 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+.rooster-lms-account__menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	inset-inline-end: 0;
+	z-index: 1000;
+	min-width: 220px;
+	padding: 8px 0;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-panel);
+	background: var(--rl-background);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.rooster-lms-account__menu[hidden] {
+	display: none;
+}
+
+.rooster-lms-account__name {
+	margin: 0;
+	padding: 6px 16px 10px;
+	border-bottom: 1px solid var(--rl-border);
+	color: var(--rl-foreground);
+	font-weight: 600;
+}
+
+.rooster-lms-account__menu ul {
+	margin: 0;
+	padding: 4px 0 0;
+	list-style: none;
+}
+
+.rooster-lms-account__link {
+	display: block;
+	padding: 9px 16px;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	text-decoration: none;
+}
+
+.rooster-lms-account__link:hover,
+.rooster-lms-account__link:focus-visible {
+	outline: none;
+	background: var(--rl-accent);
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+.rooster-lms-account__link--logout {
+	color: var(--rl-destructive);
+}
+
+/* Under the theme's design authority (its brief of 28 Oct 2026, item 4), as its navigation: the accent's text shade
+   with an accent underline 2 px thick, 0.4em under the text (the staff panel keeps its own). */
+html[data-rooster-design="theme"] .rooster-lms-account__link:not(.rooster-lms-account__panel--staff *):is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-decoration-color: var(--rl-primary);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.4em;
+}
+
+.rooster-lms-account__menu.rooster-lms-account__mega {
+	display: flex;
+	align-items: stretch;
+	width: max-content;
+	min-width: 280px;
+	max-width: min(760px, calc(100vw - 24px));
+	padding: 0;
+	overflow: hidden;
+}
+
+.rooster-lms-account__menu.rooster-lms-account__mega[hidden] {
+	display: none;
+}
+
+.rooster-lms-account__panel {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 18px 20px;
+}
+
+.rooster-lms-account__panel--learn {
+	flex: 1 1 auto;
+	background: var(--rl-background);
+}
+
+.rooster-lms-account__panel--staff {
+	flex: 0 0 210px;
+	background: var(--rl-account-accent, var(--rl-icon-bg, var(--e-global-color-primary, var(--rl-primary))));
+	color: var(--rl-account-accent-fg, var(--rl-primary-fg, #fff)); 
+}
+
+.rooster-lms-account__panel-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: baseline;
+	justify-content: space-between;
+	margin: 0 0 10px;
+	padding: 0;
+	border: 0;
+}
+
+.rooster-lms-account__panel--staff .rooster-lms-account__panel-head + ul + .rooster-lms-account__panel-head {
+	margin-top: 16px;
+}
+
+.rooster-lms-account__panel-title {
+	color: var(--rl-muted-fg);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.rooster-lms-account__panel--staff .rooster-lms-account__panel-title {
+	color: inherit;
+	opacity: 0.8;
+}
+
+.rooster-lms-account__mega .rooster-lms-account__name {
+	padding: 0;
+	border: 0;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-account__menu ul.rooster-lms-account__links {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2px 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-account__menu ul.rooster-lms-account__links--cols {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rooster-lms-account__links li {
+	margin: 0;
+}
+
+.rooster-lms-account__mega .rooster-lms-account__link {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	padding: 7px 8px;
+	border-radius: var(--rl-radius-md);
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-account__mega .rooster-lms-account__link .rooster-lms-account-icon {
+	display: block;
+	position: relative;
+	top: calc((18px - 0.7em) / 2);
+	top: calc((18px - 1cap) / 2);
+	flex: 0 0 auto;
+	align-self: baseline;
+	width: 18px;
+	height: 18px;
+	
+	margin-top: calc(0.7em - 18px);
+	margin-top: calc(1cap - 18px);
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-account__panel--staff .rooster-lms-account__link {
+	color: inherit;
+}
+
+.rooster-lms-account__panel--staff .rooster-lms-account__link .rooster-lms-account-icon {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.rooster-lms-account__panel--staff .rooster-lms-account__link:hover,
+.rooster-lms-account__panel--staff .rooster-lms-account__link:focus-visible {
+	background: rgba(255, 255, 255, 0.16);
+	color: inherit;
+}
+
+.rooster-lms-account__mega .rooster-lms-account__link:focus-visible {
+	box-shadow: 0 0 0 2px currentcolor;
+}
+
+.rooster-lms-account__count {
+	min-width: 18px;
+	padding: 0 6px;
+	border-radius: var(--rl-shape-chip);
+	background: var(--rl-destructive);
+	color: #fff;
+	font-size: 0.6875rem;
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+}
+
+.rooster-lms-account__divider {
+	height: 0;
+	margin: 12px 0 8px;
+	border: 0;
+	border-top: 1px solid var(--rl-border);
+	background: none;
+}
+
+.rooster-lms-account__logout-row {
+	display: flex;
+	justify-content: flex-start;
+	margin: 0;
+}
+
+.rooster-lms-account__logout-row .rooster-lms-account__link--logout .rooster-lms-account-icon {
+	color: var(--rl-destructive);
+}
+
+/* Under the theme's design authority signing out is not destructive (its brief of 28 Oct 2026, item 10): the accent's
+   text shade, icon included. */
+html[data-rooster-design="theme"] :is(.rooster-lms-account__link--logout, .rooster-lms-account__logout-row .rooster-lms-account__link--logout .rooster-lms-account-icon) {
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+@media (max-width: 767px) {
+	.rooster-lms-account__menu,
+	.rooster-lms-account__menu.rooster-lms-account__mega {
+		position: fixed;
+		top: var(--rl-account-top, 64px);
+		inset-inline: 12px;
+		width: auto;
+		min-width: 0;
+		max-width: none;
+		max-height: calc(100dvh - var(--rl-account-top, 64px) - 12px);
+		overflow-y: auto;
+	}
+
+	.rooster-lms-account__menu.rooster-lms-account__mega {
+		flex-direction: column;
+	}
+
+	.rooster-lms-account__panel--staff {
+		flex: 0 0 auto;
+	}
+
+	.rooster-lms-account__menu ul.rooster-lms-account__links--cols {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rooster-lms-account__dialog .rooster-lms-dialog__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.rooster-lms-account__dialog form {
+	margin: 0;
+}
+
+.rooster-lms-account__close {
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--rl-muted-fg);
+	font-size: 1.375rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.rooster-lms-account__dialog .rooster-lms-input {
+	width: 100%;
+}
+
+.rooster-lms-account__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2);
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 0 var(--rl-space-4);
+	font-size: var(--rl-text-sm);
+}
+
+/* Remember me on the fields' column (the browser's check box margin moved it 4 px in). */
+
+.rooster-lms-account__row > label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+	min-height: 1.5rem; /* A 24 px target with its box (FE-O1, WCAG 2.5.8). */
+}
+
+.rooster-lms-account__row > label > input[type="checkbox"] {
+	margin: 0;
+}
+
+.rooster-lms-account__submit {
+	width: 100%;
+}
+
+.rooster-lms-account__error[hidden] {
+	display: none;
+}
+
+.rooster-lms-account__register {
+	margin: var(--rl-space-3) 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+	text-align: center;
+}
+
+.rooster-lms-account__register-dialog {
+	width: min(560px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+}
+
+.rooster-lms-account__register-dialog .rooster-lms-dialog__body {
+	max-height: calc(100vh - 120px);
+	overflow-y: auto;
+}
+
+.rooster-lms-account__register-dialog .wp-block-rooster-lms-register {
+	margin: 0;
+}
+
+.rooster-lms-account__register-dialog .rooster-lms-register .rooster-lms-register__form {
+	max-width: none;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.rooster-lms-account__loading {
+	margin: 0;
+	color: var(--rl-muted-fg);
+}

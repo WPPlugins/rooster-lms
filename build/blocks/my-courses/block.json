@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/my-courses",
+  "version": "0.1.0",
+  "title": "My courses",
+  "category": "rooster-lms",
+  "icon": "portfolio",
+  "description": "The courses the learner is enrolled in, with progress.",
+  "keywords": [
+    "learner",
+    "dashboard",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "perPage": {
+      "type": "number",
+      "default": 12
+    },
+    "showTabs": {
+      "type": "boolean",
+      "default": true
+    },
+    "defaultTab": {
+      "type": "string",
+      "enum": [
+        "all",
+        "in_progress",
+        "completed"
+      ],
+      "default": "all"
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-tabs",
+    "rooster-lms-ui-notice",
+    "rooster-lms-ui-progress",
+    "rooster-lms-pager",
+    "rooster-lms-path"
+  ]
+}

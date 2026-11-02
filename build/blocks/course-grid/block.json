@@ -1,0 +1,188 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/course-grid",
+  "version": "0.1.0",
+  "title": "Course grid",
+  "category": "rooster-lms",
+  "icon": "grid-view",
+  "description": "Courses the visitor can see, optionally from one category, with category filters, sorting and progress.",
+  "keywords": [
+    "courses",
+    "catalogue",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "viewScriptModule": "file:./view.js",
+  "attributes": {
+    "perPage": {
+      "type": "number",
+      "default": 12
+    },
+    "columns": {
+      "type": "number",
+      "default": 3
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "grid",
+        "carousel"
+      ],
+      "default": "grid"
+    },
+    "cardStyle": {
+      "type": "string",
+      "enum": [
+        "classic",
+        "overlay",
+        "feature"
+      ],
+      "default": "classic"
+    },
+    "centerLastRow": {
+      "type": "boolean",
+      "default": false
+    },
+    "orderBy": {
+      "type": "string",
+      "enum": [
+        "newest",
+        "oldest",
+        "title",
+        "category",
+        "popularity",
+        "featured",
+        "rating",
+        "arranged"
+      ],
+      "default": "newest"
+    },
+    "show": {
+      "type": "string",
+      "enum": [
+        "all",
+        "enrolled",
+        "related",
+        "saved"
+      ],
+      "default": "all"
+    },
+    "showProgress": {
+      "type": "boolean",
+      "default": true
+    },
+    "showExcerpt": {
+      "type": "boolean",
+      "default": true
+    },
+    "categoryTerm": {
+      "type": "number",
+      "default": 0
+    },
+    "includeSubcategories": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFilters": {
+      "type": "boolean",
+      "default": false
+    },
+    "showSort": {
+      "type": "boolean",
+      "default": false
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": false
+    },
+    "filtersLayout": {
+      "type": "string",
+      "enum": [
+        "top",
+        "side"
+      ],
+      "default": "top"
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 3
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    },
+    "showInstructor": {
+      "type": "boolean",
+      "default": false
+    },
+    "showBadges": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRating": {
+      "type": "boolean",
+      "default": true
+    },
+    "showWishlist": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLevels": {
+      "type": "boolean",
+      "default": false
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": false
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "grid",
+        "list"
+      ],
+      "default": "grid"
+    },
+    "showViewSwitch": {
+      "type": "boolean",
+      "default": true
+    },
+    "showCategory": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSummary": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-card",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice",
+    "rooster-lms-ui-progress",
+    "rooster-lms-dock",
+    "rooster-lms-pager",
+    "rooster-lms-path"
+  ]
+}

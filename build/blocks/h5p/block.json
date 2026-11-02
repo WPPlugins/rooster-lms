@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/h5p",
+  "version": "0.1.0",
+  "title": "Interactive content (H5P)",
+  "category": "rooster-lms",
+  "icon": "grid-view",
+  "description": "An interactive content of the Rooster H5P engine: in a lesson, or the content of an interactive-content unit.",
+  "keywords": [
+    "h5p",
+    "interactive",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "contentId": {
+      "type": "number",
+      "default": 0
+    },
+    "countsForCompletion": {
+      "type": "boolean",
+      "default": false
+    },
+    "lessonPost": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

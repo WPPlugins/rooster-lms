@@ -1,0 +1,235 @@
+<wpml-config>
+	<!--
+		Rooster LMS keeps no translatable post meta or term meta: structure and settings live on canonical objects in
+		its own tables (design/ARCHITECTURE.md §2.2), so there is no <custom-fields> block. The dynamic blocks have no
+		inner HTML: their custom button labels are attributes, declared below so WPML's translation editors offer them
+		(inventory WP-10, WP-27). Post ID attributes (coursePost, lessonPost) need no translation: the blocks resolve
+		the canonical course or lesson from a post in any language. A test checks that every name declared here exists
+		in the code and in the blocks' block.json.
+	-->
+	<custom-types>
+		<custom-type translate="1">rooster_course</custom-type>
+		<custom-type translate="1">rooster_lesson</custom-type>
+		<custom-type translate="1">rooster_quiz</custom-type>
+		<custom-type translate="1">rooster_cert_tpl</custom-type>
+		<custom-type translate="1">rooster_plan</custom-type>
+		<!-- PE (PERSONS-PLAN PE-D03): a person's page text (summary, CV), one post per language. -->
+		<custom-type translate="1">rooster_person</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">rooster_course_category</taxonomy>
+		<taxonomy translate="1">rooster_lesson_category</taxonomy>
+		<taxonomy translate="1">rooster_course_tag</taxonomy>
+	</taxonomies>
+	<gutenberg-blocks>
+		<gutenberg-block type="rooster-lms/enrol-button" translate="1">
+			<key name="enrolLabel" />
+			<key name="startLabel" />
+			<key name="continueLabel" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/mark-complete" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/account-menu" translate="1">
+			<key name="loginLabel" />
+		</gutenberg-block>
+		<!-- The spotlight tiles' "more" link text (A4b). -->
+		<gutenberg-block type="rooster-lms/category-grid" translate="1">
+			<key name="moreLabel" />
+		</gutenberg-block>
+		<!--
+			Quiz questions (M4-PLAN 2.2, M4-D06): only the texts a learner reads are translated. The UUIDs, the answer
+			key (correct, matchUuid), accepted answers, gaps, numbers, points, fold options and the revision counter of
+			"Save as a new version" (M4b) are never declared, so a translation cannot change what is graded or
+			versioned. Nested keys: "*" is every item of the array attribute. M4c: the rating scale's end labels
+			(lowLabel, highLabel) are texts a learner reads; the time to answer (timeLimit), the scale, "self" and
+			"required" are delivery and structure, the same in every language, and are never declared.
+		-->
+		<gutenberg-block type="rooster-lms/question" translate="1">
+			<key name="text" />
+			<key name="explanation" />
+			<key name="options">
+				<key name="*">
+					<key name="label" />
+					<key name="feedback" />
+				</key>
+			</key>
+			<key name="pairs">
+				<key name="*">
+					<key name="label" />
+					<key name="matchLabel" />
+				</key>
+			</key>
+			<!-- QT S17 / S18: an area's name (the keyboard choice) and a Label question's labels. A Mark-the-words passage is
+				not declared: its words are the key, as gap answers are. -->
+			<key name="zones">
+				<key name="*">
+					<key name="label" />
+					<key name="matchLabel" />
+				</key>
+			</key>
+			<key name="lowLabel" />
+			<key name="highLabel" />
+			<key name="unitLabel" />
+		</gutenberg-block>
+		<!-- QT S8 (N2): a stimulus (a case) the questions after it refer to: its text is read by learners. -->
+		<gutenberg-block type="rooster-lms/stimulus" translate="1">
+			<key name="text" />
+		</gutenberg-block>
+		<!-- S1b: the plans grid's heading (default "Subscription plans", OQ-1) and footnote. -->
+		<gutenberg-block type="rooster-lms/plans" translate="1">
+			<key name="heading" />
+			<key name="footnote" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/events" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<!--
+			PE (PERSONS-PLAN §2.2, §4): the persons blocks' texts. IDs (persons, committees, types, roles, specialities,
+			organisations, units, posts, terms) are the same in every language and never declared.
+		-->
+		<gutenberg-block type="rooster-lms/persons" translate="1">
+			<key name="heading" />
+			<key name="readMoreText" />
+			<key name="emptyText" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/person-groups" translate="1">
+			<key name="heading" />
+			<key name="readMoreText" />
+			<key name="emptyText" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/person" translate="1">
+			<key name="readMoreText" />
+		</gutenberg-block>
+		<!-- W2 mad: the headings typed into the course page sections and the points blocks. -->
+		<gutenberg-block type="rooster-lms/course-points" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/course-text" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/course-files" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/course-grid" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/course-tab" translate="1">
+			<key name="label" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/faq" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/course-reviews" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/course-coming-soon" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/my-points" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/points-leaderboard" translate="1">
+			<key name="heading" />
+		</gutenberg-block>
+	</gutenberg-blocks>
+	<!--
+		The texts editors type into our Elementor widgets (A4b), offered by WPML's translation editor. Menus are
+		translated as menus (the menu widget shows the chosen menu's translation); pages chosen in the widgets
+		(results page, my courses, my account) are followed to their translation when the widget renders.
+	-->
+	<elementor-widgets>
+		<widget name="rooster-lms-course-search">
+			<fields>
+				<field type="Course search: placeholder" editor_type="LINE">placeholder</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-account-links">
+			<fields>
+				<field type="Account: button text" editor_type="LINE">buttonLabel</field>
+				<field type="Account: log in text" editor_type="LINE">loginLabel</field>
+				<field type="Account: register text" editor_type="LINE">registerLabel</field>
+				<field type="Account: my courses text" editor_type="LINE">myCoursesLabel</field>
+				<field type="Account: my account text" editor_type="LINE">accountLabel</field>
+				<field type="Account: portal text" editor_type="LINE">portalLabel</field>
+				<field type="Account: log out text" editor_type="LINE">logoutLabel</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-category-grid">
+			<fields>
+				<field type="Category grid: more link text" editor_type="LINE">moreLabel</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-menu">
+			<fields>
+				<field type="Menu: name for screen readers" editor_type="LINE">menuLabel</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-plans">
+			<fields>
+				<field type="Plans grid: heading" editor_type="LINE">heading</field>
+				<field type="Plans grid: footnote" editor_type="LINE">footnote</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-persons">
+			<fields>
+				<field type="Persons: heading" editor_type="LINE">heading</field>
+				<field type="Persons: read more text" editor_type="LINE">readMoreText</field>
+				<field type="Persons: empty text" editor_type="LINE">emptyText</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-person-groups">
+			<fields>
+				<field type="Committees: heading" editor_type="LINE">heading</field>
+				<field type="Committees: read more text" editor_type="LINE">readMoreText</field>
+				<field type="Committees: empty text" editor_type="LINE">emptyText</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-person">
+			<fields>
+				<field type="Person: read more text" editor_type="LINE">readMoreText</field>
+			</fields>
+		</widget>
+		<!-- W2 mad. -->
+		<widget name="rooster-lms-course-points">
+			<fields>
+				<field type="Course points: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-course-text">
+			<fields>
+				<field type="Course text: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-course-files">
+			<fields>
+				<field type="Course files: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-faq">
+			<fields>
+				<field type="FAQ: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-course-reviews">
+			<fields>
+				<field type="Course reviews: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-course-coming-soon">
+			<fields>
+				<field type="Coming soon: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-my-points">
+			<fields>
+				<field type="My points: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-points-leaderboard">
+			<fields>
+				<field type="Points leaderboard: heading" editor_type="LINE">heading</field>
+			</fields>
+		</widget>
+	</elementor-widgets>
+</wpml-config>

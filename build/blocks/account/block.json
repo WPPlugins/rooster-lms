@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/account",
+  "version": "0.6.0",
+  "title": "Account",
+  "category": "rooster-lms",
+  "icon": "admin-users",
+  "description": "The learner's and instructor's account: dashboard, courses, certificates, quizzes, announcements, students, grading, analytics, the organisation portal and settings.",
+  "keywords": [
+    "account",
+    "profile",
+    "dashboard",
+    "instructor",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "defaultSection": {
+      "type": "string",
+      "default": "dashboard"
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-card",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-dialog",
+    "rooster-lms-ui-toggle",
+    "rooster-lms-account"
+  ]
+}

@@ -1,0 +1,739 @@
+/*
+ * Rooster LMS course page sections, catalogue badges, stars and hearts, the points blocks (W2 mad). Tokens from
+ * tokens.css (Rooster One look); direction-neutral (logical properties).
+ */
+
+.rooster-lms-section {
+	margin-block: 0 var(--rl-space-6, 24px);
+}
+
+.rooster-lms-section__title {
+	margin-block: 0 var(--rl-space-3, 12px);
+}
+
+/* Header facts. */
+.rooster-lms-course-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	align-items: center;
+	margin: 0 0 var(--rl-space-4, 16px);
+	padding: 0;
+	list-style: none;
+	font-size: var(--rl-text-sm, 14px);
+}
+
+.rooster-lms-course-facts__label {
+	color: var(--rl-muted-fg, #64748b);
+}
+
+.rooster-lms-course-facts__value {
+	font-weight: 600;
+}
+
+/* Badges. */
+.rooster-lms-course-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 10px;
+	border-radius: var(--rl-shape-chip);
+	background: var(--rl-badge, var(--rl-primary, #2563eb));
+	color: var(--rl-badge-fg, var(--rl-primary-fg, #fff));
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 600;
+	line-height: 1.6;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+.rooster-lms-course-badge--featured {
+	background: var(--rl-accent, #f59e0b);
+	color: var(--rl-accent-fg, #111827);
+}
+
+.rooster-lms-card__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1, 4px);
+	margin: 0 var(--rl-space-4, 16px) var(--rl-space-2, 8px);
+}
+
+/* Stars (owner 2026-10-19: Rooster One's): one masked row filled up to the average (View::stars() sets --rl-stars-value
+   and --rl-stars-gaps), in em; the empty ones a tint of the text, faint in light and dark (review of 28 Oct 2026). */
+.rooster-lms-stars {
+	--rl-star: 1em;
+	--rl-star-gap: 0.15em;
+	--rl-stars-at: calc(var(--rl-star) * var(--rl-stars-value, 0) + var(--rl-star-gap) * var(--rl-stars-gaps, 0));
+	display: inline-block;
+	flex: 0 0 auto;
+	width: calc(var(--rl-star) * 5 + var(--rl-star-gap) * 4);
+	height: var(--rl-star);
+	background: linear-gradient(90deg, var(--rl-star-filled, #f59e0b) var(--rl-stars-at), var(--rl-star-empty, color-mix(in srgb, currentcolor 20%, transparent)) var(--rl-stars-at));
+	vertical-align: -0.125em;
+	-webkit-mask: var(--rl-star-shape) 0 0 / var(--rl-star) var(--rl-star) space no-repeat;
+	mask: var(--rl-star-shape) 0 0 / var(--rl-star) var(--rl-star) space no-repeat;
+	--rl-star-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.95 6 6.6.95-4.78 4.66 1.13 6.58L12 17.6l-5.9 3.1 1.13-6.58L2.45 9.45l6.6-.95L12 2.5z'/%3E%3C/svg%3E");
+}
+
+.rooster-lms-stars--sm {
+	font-size: 0.875rem;
+}
+
+.rooster-lms-stars--lg {
+	font-size: 1.5rem;
+}
+
+.rooster-lms-rating {
+	display: inline-flex;
+	gap: var(--rl-space-1, 4px);
+	align-items: center;
+	font-size: var(--rl-text-sm, 14px);
+}
+
+.rooster-lms-rating__value {
+	font-weight: 600;
+}
+
+.rooster-lms-rating__count {
+	color: var(--rl-muted-fg, #64748b);
+}
+
+.rooster-lms-card__rating {
+	margin: 0 var(--rl-space-4, 16px) var(--rl-space-2, 8px);
+}
+
+/* The heart on a card. */
+.rooster-lms-card {
+	position: relative;
+}
+
+.rooster-lms-heart {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.rooster-lms-card .rooster-lms-heart {
+	position: absolute;
+	inset-block-start: var(--rl-space-2, 8px);
+	inset-inline-end: var(--rl-space-2, 8px);
+	z-index: 1;
+}
+
+/* The outline and the fill over each other: the state swaps at once; the colour fades, a press shrinks it a little. */
+.rooster-lms-heart {
+	transition: color 160ms ease, transform 120ms ease;
+}
+
+.rooster-lms-heart svg {
+	display: block;
+	overflow: visible;
+}
+
+.rooster-lms-heart__outline {
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.8;
+	stroke-linejoin: round;
+}
+
+.rooster-lms-heart__fill {
+	fill: currentcolor;
+	opacity: 0;
+}
+
+.rooster-lms-heart:active {
+	transform: scale(0.9);
+}
+
+.rooster-lms-heart[aria-pressed="true"] .rooster-lms-heart__fill {
+	opacity: 1;
+}
+
+.rooster-lms-heart[aria-busy="true"] {
+	cursor: progress;
+}
+
+/* The heart outranks theme and Elementor kit button paint in every state (owner 2026-10-19: a theme's focus colour
+   showed): a light grey disc, --rl-heart-bg / --rl-heart-border to change it; on a card's image a translucent white
+   one (Rooster One's). */
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart,
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart:hover,
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart:focus,
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart:active {
+	border: 1px solid var(--rl-heart-border, var(--rl-border, #e4e4e7));
+	background: var(--rl-heart-bg, #f4f4f5);
+	box-shadow: none;
+	outline: none;
+	color: var(--rl-muted-fg, #64748b);
+}
+
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart:hover,
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart[aria-pressed="true"] {
+	color: var(--rl-destructive, #dc2626);
+}
+
+:is(.rooster-lms, .rooster-lms-card) button.rooster-lms-heart:focus-visible {
+	outline: 2px solid var(--rl-focus, #2563eb);
+	outline-offset: 2px;
+}
+
+.rooster-lms-card button.rooster-lms-heart,
+.rooster-lms-card button.rooster-lms-heart:hover,
+.rooster-lms-card button.rooster-lms-heart:focus,
+.rooster-lms-card button.rooster-lms-heart:active {
+	border-color: transparent;
+	background: var(--rl-heart-card-bg, color-mix(in srgb, var(--rl-background, #fff) 88%, transparent));
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+	-webkit-backdrop-filter: blur(4px);
+	backdrop-filter: blur(4px);
+}
+
+/* Intro video. */
+.rooster-lms-course-intro {
+	margin-block: 0 var(--rl-space-4, 16px);
+}
+
+.rooster-lms-course-intro__player {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	border-radius: var(--rl-shape-media);
+	background: #000;
+}
+
+.rooster-lms-course-intro__frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--rl-shape-media);
+	aspect-ratio: 16 / 9;
+	background: #000;
+}
+
+.rooster-lms-course-intro__frame iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.rooster-lms-course-intro__image {
+	margin: 0;
+}
+
+.rooster-lms-course-intro__image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--rl-shape-media);
+}
+
+/* Notice. */
+.rooster-lms-course-notice {
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border-inline-start: 4px solid var(--rl-info, #0284c7);
+	border-radius: var(--rl-shape-panel);
+	background: var(--rl-info-soft, #e0f2fe);
+	color: var(--rl-info-soft-fg, #075985);
+}
+
+.rooster-lms-course-notice > :last-child {
+	margin-block-end: 0;
+}
+
+/* Reviews. */
+.rooster-lms-reviews__summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-6, 24px);
+	align-items: center;
+	margin-block-end: var(--rl-space-5, 20px);
+}
+
+.rooster-lms-reviews__score {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-1, 4px);
+	align-items: center;
+	min-width: 120px;
+}
+
+.rooster-lms-reviews__average {
+	font-size: 2.5rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.rooster-lms-reviews__count {
+	color: var(--rl-muted-fg, #64748b);
+	font-size: var(--rl-text-sm, 14px);
+}
+
+.rooster-lms-reviews__bars {
+	flex: 1 1 240px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-reviews__bar {
+	display: grid;
+	grid-template-columns: 2.5em 1fr 2.5em;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+	font-size: var(--rl-text-sm, 14px);
+}
+
+.rooster-lms-reviews__bar-star {
+	color: #f59e0b;
+}
+
+.rooster-lms-reviews__bar-track {
+	height: 8px;
+	overflow: hidden;
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-muted, #f1f5f9);
+}
+
+.rooster-lms-reviews__bar-fill {
+	display: block;
+	height: 100%;
+	background: #f59e0b;
+}
+
+.rooster-lms-reviews__bar-count {
+	color: var(--rl-muted-fg, #64748b);
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-reviews__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-review {
+	padding-block: var(--rl-space-4, 16px);
+	border-block-start: 1px solid var(--rl-border, #e5e7eb);
+}
+
+.rooster-lms-review__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+}
+
+.rooster-lms-review__author {
+	font-weight: 600;
+}
+
+.rooster-lms-review__date {
+	color: var(--rl-muted-fg, #64748b);
+	font-size: var(--rl-text-sm, 14px);
+}
+
+.rooster-lms-review__title {
+	margin-block: var(--rl-space-2, 8px) 0;
+	font-weight: 600;
+}
+
+.rooster-lms-review__reply {
+	margin-block-start: var(--rl-space-2, 8px);
+	padding: var(--rl-space-3, 12px);
+	border-radius: var(--rl-radius-md, 8px);
+	background: var(--rl-muted, #f1f5f9);
+}
+
+.rooster-lms-review__reply-label {
+	margin: 0 0 var(--rl-space-1, 4px);
+	font-size: var(--rl-text-sm, 14px);
+	font-weight: 600;
+}
+
+/* ── The course page like MasterStudy's (owner 2026-10-19) ─────────────────── */
+
+/* Two columns: the course and its sidebar, a dock (UI\LessonDock, key "course") the visitor docks left or right or
+   floats, like the lesson's outline; one column below 1024 px without the dock. */
+.rooster-lms-course-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--rl-space-7, 48px);
+	align-items: start;
+}
+
+@media (min-width: 1024px) {
+
+	.rooster-lms-course-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(18rem, 25rem);
+	}
+}
+
+.rooster-lms-course-layout__main,
+.rooster-lms-course-layout__aside {
+	min-width: 0;
+}
+
+.rooster-lms-course-layout.rooster-lms-dock {
+	--rl-dock-width: 25rem;
+	gap: var(--rl-space-7, 48px);
+}
+
+.rooster-lms-course-layout.rooster-lms-dock--fixed > .rooster-lms-dock__panel > .rooster-lms-dock__head {
+	margin: 0 0 var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-shape-panel);
+}
+
+.rooster-lms-course-layout.rooster-lms-dock > .rooster-lms-dock__panel {
+	overflow-x: hidden;
+}
+
+.rooster-lms-course-layout.rooster-lms-dock--floating > .rooster-lms-dock__panel {
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	background: var(--rl-background, #fff);
+}
+
+.rooster-lms-course-layout.rooster-lms-dock--floating > .rooster-lms-dock__panel > .rooster-lms-dock__head {
+	margin: calc(-1 * var(--rl-space-4, 16px)) calc(-1 * var(--rl-space-4, 16px)) var(--rl-space-3, 12px);
+}
+
+.rooster-lms-course-sidebar > * + :not(.rooster-lms-dock__head) {
+	margin-top: var(--rl-space-6, 32px);
+}
+
+/* The wishlist and share row, then the enrolment: close together (owner 2026-10-19: "a lot of space"): 8px here plus
+   the row's own 8px below (the rule under "Wishlist and share, side by side"). */
+.rooster-lms-course-sidebar > .wp-block-rooster-lms-course-actions + * {
+	margin-top: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-course-sidebar .rooster-lms-staff-notice {
+	margin: 0 0 var(--rl-space-3, 12px);
+	line-height: 1.45;
+}
+
+/* Room before the related courses and the footer: padding (the block layout's flow rules reset a last child's
+   margins). */
+.rooster-lms-course-layout {
+	padding-block-end: var(--rl-space-7, 48px);
+}
+
+.rooster-lms-course-related {
+	padding-block-end: var(--rl-space-8, 64px);
+}
+
+.rooster-lms-course-grid__heading {
+	margin: 0 0 var(--rl-space-5, 24px);
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+.rooster-lms-course-sidebar > .rooster-lms-dock__head + * {
+	margin-top: 0;
+}
+
+/* The docked course sidebar (the "course" dock: the sidebar block, or a block theme's column) lines up with the tab
+   bar (owner 2026-10-24): its head is as tall as the bar (10px above and below a 1.5 line, the 2px underline), and
+   the first card's top edge sits on the description's first line, the bar's margin below the bar. A theme that draws
+   the docks itself (rooster-lms-theme-docks) sizes the head to its own field height, --rl-dock-head-h, and keeps its
+   margin at 0: the card's margin takes up the difference, so the card lands on the same line. */
+.rooster-lms-dock[data-rl-dock="course"][data-rl-dock-mode="fixed"] > .rooster-lms-dock__panel {
+	--rl-course-tabs-h: calc(1.5em + 22px);
+}
+
+.rooster-lms-dock[data-rl-dock="course"][data-rl-dock-mode="fixed"] > .rooster-lms-dock__panel > .rooster-lms-dock__head {
+	min-height: var(--rl-course-tabs-h);
+}
+
+.rooster-lms-dock[data-rl-dock="course"][data-rl-dock-mode="fixed"] > .rooster-lms-dock__panel > .rooster-lms-dock__head + * {
+	margin-top: calc(var(--rl-course-tabs-h) + var(--rl-space-5, 24px) - var(--rl-dock-head-h, var(--rl-course-tabs-h)));
+	margin-block-start: calc(var(--rl-course-tabs-h) + var(--rl-space-5, 24px) - var(--rl-dock-head-h, var(--rl-course-tabs-h)));
+}
+
+/* Tabs: the tab bar, a line under it; the active tab underlined in the primary colour. Without a script the first
+   panel shows, and the one the address names instead (#curriculum). */
+.rooster-lms-course-tabs__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-5, 24px);
+	margin: 0 0 var(--rl-space-5, 24px);
+	border-bottom: 1px solid var(--rl-border, #e4e4e7);
+}
+
+.rooster-lms-course-tabs__tab {
+	margin-bottom: -1px;
+	padding: 10px 0;
+	border-bottom: 2px solid transparent;
+	color: var(--rl-foreground, #18181b);
+	font-weight: 600;
+	line-height: 1.5; /* The sidebar's head is sized to this bar (.rooster-lms-course-sidebar). */
+	text-decoration: none;
+}
+
+.rooster-lms-course-tabs__tab:hover {
+	color: var(--rl-primary-text, var(--rl-primary, #2563eb));
+}
+
+.rooster-lms-course-tabs__tab.is-active {
+	border-bottom-color: var(--rl-primary, #2563eb);
+	color: var(--rl-primary-text, var(--rl-primary, #2563eb));
+}
+
+.rooster-lms-course-tabs__tab:focus-visible {
+	outline: 2px solid var(--rl-ring, #a1a1aa);
+	outline-offset: 2px;
+}
+
+.rooster-lms-course-tabs__panel {
+	display: none;
+	scroll-margin-top: 120px;
+}
+
+.rooster-lms-course-tabs__panel:first-of-type,
+.rooster-lms-course-tabs__panel:target {
+	display: block;
+}
+
+.rooster-lms-course-tabs:has(.rooster-lms-course-tabs__panel:target) .rooster-lms-course-tabs__panel:first-of-type:not(:target) {
+	display: none;
+}
+
+.rooster-lms-course-tabs.is-ready .rooster-lms-course-tabs__panel {
+	display: none;
+}
+
+.rooster-lms-course-tabs.is-ready .rooster-lms-course-tabs__panel.is-active {
+	display: block;
+}
+
+.rooster-lms-course-tabs__panel:focus-visible {
+	outline: 2px solid var(--rl-ring, #a1a1aa);
+	outline-offset: 4px;
+}
+
+.rooster-lms-course-tabs__panel > * + * {
+	margin-top: var(--rl-space-5, 24px);
+}
+
+.rooster-lms-course-tabs.is-editing .rooster-lms-course-tabs__hint {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 0.8125rem;
+}
+
+/* The line under the title: the instructor, the learners, the rating, divided by thin rules. */
+.wp-block-rooster-lms-course-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-4, 16px) 0;
+}
+
+.rooster-lms-course-meta__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 0 var(--rl-space-6, 28px);
+	border-inline-start: 1px solid var(--rl-border, #e4e4e7);
+}
+
+.rooster-lms-course-meta__item:first-child {
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+
+.rooster-lms-course-meta__avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.rooster-lms-course-meta__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	line-height: 1.3;
+}
+
+.rooster-lms-course-meta__label {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 0.8125rem;
+}
+
+a.rooster-lms-course-meta__label {
+	text-decoration: none;
+}
+
+.rooster-lms-course-meta__value {
+	color: var(--rl-foreground, #18181b);
+	font-weight: 600;
+}
+
+/* The stars as tall as the figure beside them, both on one centre line (owner 2026-10-19). */
+.rooster-lms-course-meta__rating .rooster-lms-course-meta__value {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	line-height: 1;
+}
+
+.rooster-lms-course-meta__rating .rooster-lms-stars {
+	--rl-star: 0.92em;
+	vertical-align: 0;
+}
+
+/* Course details: one row a fact, its icon, its label and the value on the right. */
+.rooster-lms-course-details__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-course-details__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 0;
+	border-top: 1px solid var(--rl-border, #e4e4e7);
+}
+
+.rooster-lms-course-details__icon {
+	flex: none;
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-course-details__label {
+	flex: 1;
+	color: var(--rl-muted-fg, #52525b);
+}
+
+.rooster-lms-course-details__value {
+	font-weight: 600;
+	text-align: end;
+}
+
+/* Wishlist and share, side by side above the button. Owner 2026-10-28 ("a bit off ... make it harmonious"): two
+   matching pills sharing the row, one at each edge under the enrolment button, each at least as wide as its words (the
+   row wraps when they do not fit) and at most 14rem in a wide column, where they centre. Owner 2026-10-25: room below
+   them before whatever follows (a block theme's card puts "Course details" right after them): padding, which a block
+   layout's flow rules leave alone, so the gap is the layout's 16px plus these 8px. */
+.wp-block-rooster-lms-course-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--rl-space-2, 8px);
+	padding-block-end: var(--rl-space-2, 8px);
+}
+
+/* Each item a pill (the wishlist's whole pill clicks its heart: course-page.js); --rl-share-bg and
+   --rl-share-border change both. The button's rule repeats it so it outranks theme and Elementor kit button paint in
+   every state (owner 2026-10-19: a theme's yellow background was cut at the text). */
+.rooster-lms-course-actions__item,
+.rooster-lms button.rooster-lms-course-actions__share,
+.rooster-lms button.rooster-lms-course-actions__share:hover,
+.rooster-lms button.rooster-lms-course-actions__share:focus,
+.rooster-lms button.rooster-lms-course-actions__share:active {
+	display: inline-flex;
+	flex: 1 1 0;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	width: auto;
+	min-width: max-content;
+	max-width: 14rem;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--rl-share-border, var(--rl-border, #e4e4e7));
+	border-radius: 999px;
+	background: var(--rl-share-bg, var(--rl-muted, #f4f4f5));
+	box-shadow: none;
+	color: var(--rl-foreground, #18181b);
+	font: inherit;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.rooster-lms-course-actions__item svg {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+}
+
+.rooster-lms-course-actions__item:hover,
+.rooster-lms button.rooster-lms-course-actions__share:hover {
+	border-color: var(--rl-primary, #2563eb);
+	color: var(--rl-primary-text, var(--rl-primary, #2563eb));
+}
+
+.rooster-lms button.rooster-lms-course-actions__share:focus-visible,
+.rooster-lms-course-actions__wishlist:has(.rooster-lms-heart:focus-visible) {
+	outline: 2px solid var(--rl-focus, #2563eb);
+	outline-offset: 2px;
+}
+
+/* The heart inside its pill: the pill's icon, without a disc of its own; red once saved. */
+.rooster-lms .rooster-lms-course-actions__wishlist button.rooster-lms-heart,
+.rooster-lms .rooster-lms-course-actions__wishlist button.rooster-lms-heart:hover,
+.rooster-lms .rooster-lms-course-actions__wishlist button.rooster-lms-heart:focus,
+.rooster-lms .rooster-lms-course-actions__wishlist button.rooster-lms-heart:active {
+	width: auto;
+	height: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	outline: none;
+	color: inherit;
+}
+
+.rooster-lms .rooster-lms-course-actions__wishlist button.rooster-lms-heart[aria-pressed="true"] {
+	color: var(--rl-destructive, #dc2626);
+}
+
+.rooster-lms-course-actions__see:hover {
+	color: var(--rl-primary-text, var(--rl-primary, #2563eb));
+}
+
+.rooster-lms-course-actions__label[hidden] {
+	display: none;
+}
+
+.rooster-lms-course-actions__see,
+.rooster-lms-course-actions__see:visited {
+	color: var(--rl-destructive, #dc2626);
+	text-decoration: none;
+}
+
+.rooster-lms-course-actions__see:hover {
+	text-decoration: underline;
+}
+
+.rooster-lms-course-sidebar .rooster-lms-section__title {
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding-bottom: var(--rl-space-3, 12px);
+	border-bottom: 1px solid var(--rl-border, #e4e4e7);
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+.rooster-lms-course-sidebar .rooster-lms-course-details__row:first-child {
+	border-top: 0;
+}
+
+.rooster-lms-course-reviews__empty {
+	margin: 0;
+	color: var(--rl-muted-fg, #71717a);
+}

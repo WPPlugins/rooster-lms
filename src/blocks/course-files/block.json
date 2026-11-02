@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/course-files",
+	"version": "1.0.0",
+	"title": "Course files",
+	"category": "rooster-lms",
+	"icon": "download",
+	"description": "The course's files: public ones for everyone, the others for enrolled learners.",
+	"keywords": [
+		"files",
+		"materials",
+		"download",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"showLocked": {
+			"type": "boolean",
+			"default": true
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"align": {
+			"type": "string"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-course-parts" ]
+}

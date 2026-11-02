@@ -1,0 +1,431 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/persons",
+  "version": "1.0.0",
+  "title": "Persons",
+  "category": "rooster-lms",
+  "icon": "groups",
+  "description": "The persons your learners should know — committee members, lecturers, staff — as a grid or a list: from committees, organisations, units, courses, lessons or categories, with photos, roles and links.",
+  "keywords": [
+    "persons",
+    "committee",
+    "faculty",
+    "staff",
+    "profiles",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "context",
+        "committees",
+        "targets",
+        "persons",
+        "all"
+      ],
+      "default": "context"
+    },
+    "committees": {
+      "type": "string",
+      "default": ""
+    },
+    "orgs": {
+      "type": "string",
+      "default": ""
+    },
+    "units": {
+      "type": "string",
+      "default": ""
+    },
+    "courses": {
+      "type": "string",
+      "default": ""
+    },
+    "lessons": {
+      "type": "string",
+      "default": ""
+    },
+    "categories": {
+      "type": "string",
+      "default": ""
+    },
+    "persons": {
+      "type": "string",
+      "default": ""
+    },
+    "committeeTypes": {
+      "type": "string",
+      "default": ""
+    },
+    "roles": {
+      "type": "string",
+      "default": ""
+    },
+    "specialities": {
+      "type": "string",
+      "default": ""
+    },
+    "subtree": {
+      "type": "boolean",
+      "default": false
+    },
+    "includeCommittees": {
+      "type": "boolean",
+      "default": false
+    },
+    "withCategories": {
+      "type": "boolean",
+      "default": false
+    },
+    "orderBy": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "name",
+        "role"
+      ],
+      "default": "manual"
+    },
+    "groupBy": {
+      "type": "string",
+      "enum": [
+        "none",
+        "role",
+        "committee",
+        "type",
+        "owner"
+      ],
+      "default": "none"
+    },
+    "groupHeadingLevel": {
+      "type": "number",
+      "default": 3
+    },
+    "showFormer": {
+      "type": "string",
+      "enum": [
+        "no",
+        "section",
+        "mixed"
+      ],
+      "default": "no"
+    },
+    "showCount": {
+      "type": "boolean",
+      "default": false
+    },
+    "perPage": {
+      "type": "number",
+      "default": 0
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "grid",
+        "list",
+        "compact",
+        "carousel"
+      ],
+      "default": "grid"
+    },
+    "columns": {
+      "type": "number",
+      "default": 2
+    },
+    "columnsTablet": {
+      "type": "number",
+      "default": 2
+    },
+    "columnsPhone": {
+      "type": "number",
+      "default": 1
+    },
+    "gap": {
+      "type": "string",
+      "enum": [
+        "s",
+        "m",
+        "l"
+      ],
+      "default": "m"
+    },
+    "centerLastRow": {
+      "type": "boolean",
+      "default": false
+    },
+    "cardLayout": {
+      "type": "string",
+      "enum": [
+        "stacked",
+        "side"
+      ],
+      "default": "stacked"
+    },
+    "stackBelow": {
+      "type": "number",
+      "enum": [
+        0,
+        768,
+        1024
+      ],
+      "default": 768
+    },
+    "verticalAlign": {
+      "type": "string",
+      "enum": [
+        "top",
+        "center"
+      ],
+      "default": "center"
+    },
+    "cardStyle": {
+      "type": "string",
+      "enum": [
+        "flat",
+        "bordered",
+        "shadow"
+      ],
+      "default": "flat"
+    },
+    "textAlign": {
+      "type": "string",
+      "enum": [
+        "start",
+        "center"
+      ],
+      "default": "center"
+    },
+    "equalHeights": {
+      "type": "boolean",
+      "default": false
+    },
+    "photoShape": {
+      "type": "string",
+      "enum": [
+        "circle",
+        "rounded",
+        "square",
+        "none"
+      ],
+      "default": "circle"
+    },
+    "photoSize": {
+      "type": "string",
+      "default": "m"
+    },
+    "photoRatio": {
+      "type": "string",
+      "enum": [
+        "1:1",
+        "4:5",
+        "3:4",
+        "original"
+      ],
+      "default": "1:1"
+    },
+    "photoRadius": {
+      "type": "number",
+      "default": 12
+    },
+    "photoBorderWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "photoBorderStyle": {
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ],
+      "default": "solid"
+    },
+    "photoBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "photoShadow": {
+      "type": "string",
+      "enum": [
+        "none",
+        "ring",
+        "soft"
+      ],
+      "default": "none"
+    },
+    "photoHover": {
+      "type": "string",
+      "enum": [
+        "none",
+        "lift",
+        "zoom"
+      ],
+      "default": "none"
+    },
+    "placeholder": {
+      "type": "string",
+      "enum": [
+        "initials",
+        "silhouette",
+        "none"
+      ],
+      "default": "initials"
+    },
+    "imageSize": {
+      "type": "string",
+      "default": ""
+    },
+    "linkPhoto": {
+      "type": "boolean",
+      "default": false
+    },
+    "nameTag": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p",
+        "div"
+      ],
+      "default": "auto"
+    },
+    "showHonorific": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRole": {
+      "type": "boolean",
+      "default": true
+    },
+    "showHeadline": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSummary": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLinks": {
+      "type": "boolean",
+      "default": false
+    },
+    "showSpecialities": {
+      "type": "boolean",
+      "default": false
+    },
+    "showOrganisation": {
+      "type": "boolean",
+      "default": false
+    },
+    "showCommittees": {
+      "type": "boolean",
+      "default": false
+    },
+    "committeesShown": {
+      "type": "number",
+      "default": 0
+    },
+    "committeesPlace": {
+      "type": "string",
+      "enum": [
+        "text",
+        "photo"
+      ],
+      "default": "text"
+    },
+    "detailsOnHover": {
+      "type": "boolean",
+      "default": false
+    },
+    "summaryWords": {
+      "type": "number",
+      "default": 30
+    },
+    "roleColor": {
+      "type": "string",
+      "default": ""
+    },
+    "readMoreText": {
+      "type": "string",
+      "default": ""
+    },
+    "emptyText": {
+      "type": "string",
+      "default": ""
+    },
+    "linkToPage": {
+      "type": "boolean",
+      "default": true
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": false
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "__experimentalFontFamily": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true,
+      "blockGap": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    "__experimentalBorder": {
+      "color": true,
+      "radius": true,
+      "style": true,
+      "width": true,
+      "__experimentalSkipSerialization": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice"
+  ]
+}

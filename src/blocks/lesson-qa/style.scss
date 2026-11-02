@@ -1,0 +1,302 @@
+/**
+ * The lesson's Q&A tab (Learn\QaView): the Rooster One look, tokens only.
+ */
+
+.rooster-lms.rooster-lms-lesson-qa {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-3, 12px);
+	margin-block: var(--rl-space-6, 24px);
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-lg, 12px);
+	background: var(--rl-card, #fff);
+	color: var(--rl-card-fg, inherit);
+
+	.rooster-lms-lesson-qa__heading {
+		margin: 0;
+		font-size: 1.125em;
+	}
+
+	// Owner 2026-10-19: the tabs and the panel below them breathe (they live in the loaded body, not in the section's
+	// own flex gap); data-rl-qa-body is also a post body's attribute, hence the child combinator.
+	> [data-rl-qa-body] {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-5, 20px);
+	}
+
+	// Owner 2026-10-19: no rule under the tabs (it read as a horizontal line above the form); only the chosen tab is
+	// underlined. The buttons are shielded from themes' button styles (radius, shadow, focus borders, capitals).
+	.rooster-lms-lesson-qa__tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-2, 8px);
+
+		button {
+			min-height: 0;
+			margin: 0;
+			padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+			border: 0;
+			border-bottom: 2px solid transparent;
+			border-radius: 0;
+			background: none;
+			box-shadow: none;
+			color: var(--rl-muted-fg, #52525b);
+			font: inherit;
+			line-height: 1.4;
+			letter-spacing: normal;
+			text-transform: none;
+			cursor: pointer;
+
+			&:focus:not(:focus-visible) {
+				outline: none;
+				box-shadow: none;
+			}
+
+			&[aria-selected="true"] {
+				border-bottom-color: var(--rl-primary, #2563eb);
+				color: var(--rl-foreground, #18181b);
+				font-weight: 600;
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--rl-ring, #2563eb);
+				outline-offset: 2px;
+			}
+		}
+	}
+
+	.rooster-lms-lesson-qa__list,
+	.rooster-lms-lesson-qa__replies {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-3, 12px);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rooster-lms-lesson-qa__replies {
+		margin-block-start: var(--rl-space-2, 8px);
+		padding-inline-start: var(--rl-space-4, 16px);
+		border-inline-start: 2px solid var(--rl-border, #e4e4e7);
+	}
+
+	.rooster-lms-lesson-qa__post {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-1, 4px);
+
+		&.is-answer {
+			padding: var(--rl-space-2, 8px);
+			border-radius: var(--rl-radius-md, 8px);
+			background: var(--rl-success-soft, #f0fdf4);
+		}
+
+		&[data-state="pending"],
+		&[data-state="hidden"] {
+			opacity: 0.85;
+		}
+	}
+
+	.rooster-lms-lesson-qa__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		font-size: 0.875em;
+		color: var(--rl-muted-fg, #52525b);
+	}
+
+	.rooster-lms-lesson-qa__author {
+		font-weight: 600;
+		color: var(--rl-foreground, #18181b);
+	}
+
+	.rooster-lms-lesson-qa__body p {
+		margin: 0 0 var(--rl-space-1, 4px);
+	}
+
+	.rooster-lms-lesson-qa__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-1, 4px);
+	}
+
+	.rooster-lms-lesson-qa__panel {
+		margin: 0;
+	}
+
+	.rooster-lms-lesson-qa__form,
+	.rooster-lms-lesson-qa__editing {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-4, 16px);
+
+		.rooster-lms-field {
+			display: flex;
+			flex-direction: column;
+			gap: var(--rl-space-2, 8px);
+			margin: 0;
+		}
+
+		textarea {
+			width: 100%;
+		}
+
+		.rooster-lms-field__help,
+		.rooster-lms-message:empty {
+			margin: 0;
+		}
+	}
+
+	.rooster-lms-lesson-qa__submit {
+		margin: 0;
+	}
+
+	.rooster-lms-lesson-qa__pager {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--rl-space-2, 8px);
+	}
+}
+
+// The panel's holder takes no room in the lesson: its button and drawer
+// are fixed, and view.js moves it to the body when the scripts wake. A
+// block gap above it (24 px) made the lesson move up then (29 Oct 2026).
+.rooster-lms.rooster-lms-qa-panel {
+	margin-block: 0;
+}
+
+// The side panel (owner 2026-10-21): a corner button opens it.
+// Owner 2026-10-25: in the corner itself, over a site's other corner buttons (a consent plugin's cookie icon, a shop's
+// cart trigger at 20px with z-index 999996): 16px from the edges and above them, so the Q&A covers them on a lesson
+// page instead of peeking out from under one.
+// Review of 28 Oct 2026 (FB15: floating controls never cover another one):
+// above a phone's bottom bar (the theme's --rooster-fab-offset, contract C11)
+// and above the theme's floating actions when they show (one corner, one
+// order: their row, then the Q&A).
+.rooster-lms-qa-panel__open {
+	position: fixed;
+	right: var(--rl-space-4, 1rem);
+	bottom: calc(var(--rl-space-4, 1rem) + var(--rooster-fab-offset, 0px));
+	z-index: 999998;
+	min-height: 3.75rem; /* Tall enough to cover a 56px corner button that sits 20px in. */
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2, 0.5rem);
+	padding: 0.75rem 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--rl-primary, #1f5fbf);
+	color: var(--rl-primary-fg, #fff);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 3px solid var(--rl-ring, #1f5fbf);
+		outline-offset: 3px;
+	}
+}
+
+body:has(.rooster-fab:not([hidden])) .rooster-lms-qa-panel__open {
+	bottom: calc(var(--rl-space-4, 1rem) + var(--rooster-fab-offset, 0px) + 60px);
+}
+
+.rooster-lms-qa-panel__icon {
+	display: inline-grid;
+	place-items: center;
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 50%;
+	background: rgb(255 255 255 / 22%);
+	font-weight: 700;
+}
+
+.rooster-lms-qa-panel__count {
+	min-width: 1.6em;
+	padding: 0 0.4em;
+	border-radius: 999px;
+	background: var(--rl-primary-fg, #fff);
+	color: var(--rl-primary, #1f5fbf);
+	font-size: 0.85em;
+	text-align: center;
+}
+
+.rooster-lms-qa-panel__backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 99991;
+	background: rgb(15 23 42 / 35%);
+}
+
+.rooster-lms-qa-panel__drawer {
+	position: fixed;
+	top: var(--wp-admin--admin-bar--height, 0);
+	right: 0;
+	bottom: 0;
+	z-index: 99992;
+	width: min(30rem, 100vw);
+	padding: var(--rl-space-5, 1.25rem);
+	overflow-y: auto;
+	background: var(--rl-card, #fff);
+	color: var(--rl-card-fg, inherit);
+	box-shadow: -8px 0 24px rgb(0 0 0 / 15%);
+
+	&:focus {
+		outline: none;
+	}
+
+	.rooster-lms-lesson-qa {
+		margin: 0;
+		border: 0;
+		box-shadow: none;
+	}
+}
+
+.rooster-lms-qa-panel__close {
+	float: right;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid var(--rl-border, #ddd);
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.rooster-lms-qa-panel.is-open .rooster-lms-qa-panel__drawer {
+		animation: rooster-lms-qa-slide 0.2s ease-out;
+	}
+}
+
+@keyframes rooster-lms-qa-slide {
+
+	from {
+		transform: translateX(100%);
+	}
+
+	to {
+		transform: none;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.rooster-lms-qa-panel__open > span:not(.rooster-lms-qa-panel__icon):not(.rooster-lms-qa-panel__count) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+	}
+}

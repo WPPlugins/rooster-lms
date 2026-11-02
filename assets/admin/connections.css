@@ -1,0 +1,88 @@
+/*
+ * Content links (CL-PLAN 3): the course's Connections box and the reverse panels of the lesson, quiz and certificate
+ * template screens. Built on the components (cards, badges, buttons, tables) and the design tokens; only the tile grid
+ * and the spacing are ours. Direction-neutral (logical properties).
+ */
+
+.rooster-lms-connections__tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+	gap: var(--rl-space-3, 12px);
+	margin: 0 0 var(--rl-space-4, 16px);
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-connections .rooster-lms-connections__tile {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+}
+
+.rooster-lms-connections .rooster-lms-connections__tile :is(.rooster-lms-card__header, .rooster-admin-card__head) {
+	padding-block: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-connections .rooster-lms-connections__tile :is(.rooster-lms-card__body, .rooster-admin-card__body) {
+	flex: 1 1 auto;
+	padding-block: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-connections .rooster-lms-connections__tile :is(.rooster-lms-card__footer, .rooster-admin-card__footer) {
+	justify-content: flex-start;
+	padding-block: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-connections :is(.rooster-lms-card__title, .rooster-admin-card__title) {
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-connections__names {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-connections__names li {
+	margin: 0 0 2px;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-connections__more,
+.rooster-lms-connections__hint {
+	margin: var(--rl-space-1, 4px) 0 0;
+	font-size: var(--rl-text-xs, 12px);
+}
+
+details.rooster-lms-connections__more > summary {
+	cursor: pointer;
+	color: var(--rl-link, #2271b1);
+}
+
+details.rooster-lms-connections__more > .rooster-lms-connections__names {
+	margin-block-start: var(--rl-space-1, 4px);
+}
+
+.rooster-lms-connections__count {
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-connections__part {
+	margin-block-start: var(--rl-space-4, 16px);
+}
+
+.rooster-lms-connections__part > h3 {
+	margin: 0 0 var(--rl-space-2, 8px);
+}
+
+.rooster-lms-connections__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-course-box .rooster-lms-course-box__new {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+}

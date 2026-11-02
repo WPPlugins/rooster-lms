@@ -1,0 +1,401 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The menu widget (RX2, split out of front.css on 2026-10-21). Handle rooster-lms-front-menu.
+ */
+
+/* ── Menu ───────────────────────────────────────────────────────────────── */
+
+.rooster-lms-menu {
+	--rl-menu-gap: 16px;
+	position: relative;
+	color: var(--rl-menu-color, inherit);
+}
+
+.rooster-lms-menu ul,
+.rooster-lms-menu li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-menu li::marker {
+	content: none;
+}
+
+/* One row, never wrapped (below the breakpoint the burger takes over). */
+
+.rooster-lms-menu__list {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0 var(--rl-menu-gap);
+}
+
+.rooster-lms-menu--align-center .rooster-lms-menu__list {
+	justify-content: center;
+}
+
+.rooster-lms-menu--align-end .rooster-lms-menu__list {
+	justify-content: flex-end;
+}
+
+.rooster-lms-menu--align-stretch .rooster-lms-menu__list {
+	justify-content: space-between;
+}
+
+.rooster-lms-menu__item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	margin: 0;
+}
+
+.rooster-lms-menu .rooster-lms-menu__link {
+	display: block;
+	padding: 8px 0;
+	color: var(--rl-menu-color, inherit);
+	font-size: 0.9375rem;
+	line-height: 1.3;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.12s ease;
+}
+
+.rooster-lms-menu .rooster-lms-menu__link:hover,
+.rooster-lms-menu .rooster-lms-menu__link:focus-visible {
+	color: var(--rl-menu-hover, var(--rl-primary-text, var(--rl-primary)));
+}
+
+.rooster-lms-menu .is-current > .rooster-lms-menu__link,
+.rooster-lms-menu .is-current-ancestor > .rooster-lms-menu__link {
+	color: var(--rl-menu-active, var(--rl-menu-hover, var(--rl-primary-text, var(--rl-primary))));
+}
+
+/* Under the theme's design authority (its brief of 28 Oct 2026, item 4), as its navigation: the hover and the current
+   item take an accent underline 2 px thick, 0.4em under the text; the items of an open drop-down panel take none. */
+html[data-rooster-design="theme"] .rooster-lms-menu .rooster-lms-menu__link:is(:hover, :focus-visible),
+html[data-rooster-design="theme"] .rooster-lms-menu .is-current > .rooster-lms-menu__link {
+	text-decoration: underline;
+	text-decoration-color: var(--rl-primary);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.4em;
+}
+
+html[data-rooster-design="theme"] .rooster-lms-menu:not(.is-collapsed) .rooster-lms-menu__sub .rooster-lms-menu__link {
+	text-decoration: none;
+}
+
+.rooster-lms-menu__sub-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-radius-sm);
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.rooster-lms-menu__caret {
+	width: 7px;
+	height: 7px;
+	margin-top: -3px;
+	border-right: 1.5px solid currentcolor;
+	border-bottom: 1.5px solid currentcolor;
+	transform: rotate(45deg);
+	transition: transform 0.15s ease;
+}
+
+.rooster-lms-menu__sub-toggle[aria-expanded="true"] .rooster-lms-menu__caret {
+	margin-top: 3px;
+	transform: rotate(-135deg);
+}
+
+.rooster-lms-menu__sub-toggle:focus-visible,
+.rooster-lms-menu__toggle:focus-visible,
+.rooster-lms-menu__close:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+/* Submenus: a panel under their item (hover, focus or the button), stacked to the side below the first level. */
+
+.rooster-lms-menu__sub {
+	position: absolute;
+	top: 100%;
+	inset-inline-start: 0;
+	z-index: 1000;
+	display: none;
+	min-width: 220px;
+	padding: 6px 0 !important;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-panel);
+	background: var(--rl-menu-sub-bg, var(--rl-background));
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.rooster-lms-menu__sub .rooster-lms-menu__sub {
+	top: -7px;
+	inset-inline-start: 100%;
+}
+
+.rooster-lms-menu__sub .rooster-lms-menu__item {
+	justify-content: space-between;
+	padding: 0 12px 0 16px;
+}
+
+.rooster-lms-menu__sub .rooster-lms-menu__link {
+	flex: 1 1 auto;
+	padding: 8px 0;
+	color: var(--rl-menu-sub-color, var(--rl-menu-color, var(--rl-foreground)));
+	white-space: normal;
+}
+
+.rooster-lms-menu__item.is-open > .rooster-lms-menu__sub {
+	display: block;
+}
+
+@media (hover: hover) {
+	.rooster-lms-menu:not(.is-collapsed) .rooster-lms-menu__item:hover > .rooster-lms-menu__sub,
+	.rooster-lms-menu:not(.is-collapsed) .rooster-lms-menu__item:focus-within > .rooster-lms-menu__sub {
+		display: block;
+	}
+}
+
+/* The burger and the close button (shown below the breakpoint). */
+
+.rooster-lms-menu__nav {
+	display: contents;
+}
+
+/* Our buttons keep their own look: theme and Elementor kit rules such as ".elementor-kit-6 button" outrank a single class. */
+
+.rooster-lms-menu button.rooster-lms-menu__toggle,
+.rooster-lms-menu button.rooster-lms-menu__close {
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	background: var(--rl-menu-toggle-bg, var(--rl-muted));
+	color: var(--rl-menu-toggle-color, var(--rl-menu-color, var(--rl-foreground)));
+	line-height: 1;
+	text-transform: none;
+}
+
+.rooster-lms-menu__toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--rl-menu-toggle-size, 40px);
+	height: var(--rl-menu-toggle-size, 40px);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--rl-menu-toggle-bg, var(--rl-muted));
+	color: var(--rl-menu-toggle-color, var(--rl-menu-color, var(--rl-foreground)));
+	cursor: pointer;
+}
+
+.rooster-lms-menu__bars,
+.rooster-lms-menu__bars::before,
+.rooster-lms-menu__bars::after {
+	display: block;
+	width: 18px;
+	height: 2px;
+	border-radius: 2px;
+	background: currentcolor;
+	transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.rooster-lms-menu__bars {
+	position: relative;
+}
+
+.rooster-lms-menu__bars::before,
+.rooster-lms-menu__bars::after {
+	content: "";
+	position: absolute;
+	left: 0;
+}
+
+.rooster-lms-menu__bars::before {
+	top: -6px;
+}
+
+.rooster-lms-menu__bars::after {
+	top: 6px;
+}
+
+.rooster-lms-menu.is-open .rooster-lms-menu__bars {
+	background: transparent;
+}
+
+.rooster-lms-menu.is-open .rooster-lms-menu__bars::before {
+	transform: translateY(6px) rotate(45deg);
+}
+
+.rooster-lms-menu.is-open .rooster-lms-menu__bars::after {
+	transform: translateY(-6px) rotate(-45deg);
+}
+
+.rooster-lms-menu__close-item {
+	display: none;
+}
+
+.rooster-lms-menu__close {
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--rl-muted);
+	color: var(--rl-foreground);
+	font-size: 1.625rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+@media (max-width: 767px) {
+	.rooster-lms-menu--bp-mobile {
+		display: flex;
+		justify-content: var(--rl-menu-toggle-at, flex-end);
+	}
+
+	.rooster-lms-menu--bp-mobile .rooster-lms-menu__toggle {
+		display: inline-flex;
+	}
+
+	.rooster-lms-menu--bp-mobile:not(.is-open) .rooster-lms-menu__list {
+		display: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	.rooster-lms-menu--bp-tablet {
+		display: flex;
+		justify-content: var(--rl-menu-toggle-at, flex-end);
+	}
+
+	.rooster-lms-menu--bp-tablet .rooster-lms-menu__toggle {
+		display: inline-flex;
+	}
+
+	.rooster-lms-menu--bp-tablet:not(.is-open) .rooster-lms-menu__list {
+		display: none;
+	}
+}
+
+.rooster-lms-menu.is-collapsed {
+	display: flex;
+	justify-content: var(--rl-menu-toggle-at, flex-end);
+}
+
+/* The burger sits at the end of its column by default: a narrow header column (the original theme's 32 px) never
+   pushes it over the next control. MasterStudy centred its own button in its column (toggleAlign "center"). */
+
+.rooster-lms-menu--toggle-center {
+	--rl-menu-toggle-at: center;
+}
+
+.rooster-lms-menu--toggle-start {
+	--rl-menu-toggle-at: flex-start;
+}
+
+.rooster-lms-menu.is-collapsed .rooster-lms-menu__toggle {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.rooster-lms-menu.is-collapsed .rooster-lms-menu__list {
+	display: none;
+}
+
+.rooster-lms-menu.is-collapsed.is-open .rooster-lms-menu__list {
+	position: absolute;
+	top: calc(100% + 8px);
+	inset-inline-end: 0;
+	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	width: min(320px, calc(100vw - 24px));
+	max-height: calc(100vh - 120px);
+	padding: 8px 0;
+	overflow-y: auto;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-menu-sub-bg, var(--rl-background));
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.rooster-lms-menu.is-collapsed .rooster-lms-menu__item {
+	flex-wrap: wrap;
+	justify-content: space-between;
+	padding: 0 12px 0 16px;
+}
+
+.rooster-lms-menu.is-collapsed .rooster-lms-menu__link {
+	flex: 1 1 auto;
+	padding: 12px 0;
+	color: var(--rl-menu-sub-color, var(--rl-menu-color, var(--rl-foreground)));
+	white-space: normal;
+}
+
+.rooster-lms-menu.is-collapsed .rooster-lms-menu__sub {
+	position: static;
+	flex: 1 0 100%;
+	min-width: 0;
+	padding: 0 0 6px !important;
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+}
+
+.rooster-lms-menu.is-collapsed .rooster-lms-menu__sub .rooster-lms-menu__item {
+	padding-inline-start: 12px;
+}
+
+/* Off-canvas: a side panel with a backdrop. */
+
+.rooster-lms-menu--offcanvas.is-collapsed.is-open .rooster-lms-menu__list {
+	position: fixed;
+	top: 0;
+	inset-inline-end: 0;
+	bottom: 0;
+	width: min(340px, 86vw);
+	max-height: none;
+	padding: 12px 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+}
+
+.rooster-lms-menu--offcanvas.is-collapsed.is-open::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	background: rgba(9, 9, 11, 0.45);
+}
+
+.rooster-lms-menu--offcanvas.is-collapsed .rooster-lms-menu__close-item {
+	display: flex;
+	justify-content: flex-end;
+	padding: 0 12px 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-menu * {
+		transition: none !important;
+	}
+}

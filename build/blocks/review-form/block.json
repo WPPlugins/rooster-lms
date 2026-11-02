@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/review-form",
+  "version": "1.0.0",
+  "title": "Course review form",
+  "category": "rooster-lms",
+  "icon": "star-filled",
+  "description": "Lets a learner who may review the course write or edit their review and see whether it is published.",
+  "keywords": [
+    "review",
+    "rating",
+    "stars",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    },
+    "invite": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice"
+  ]
+}

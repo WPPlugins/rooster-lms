@@ -1,0 +1,148 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/plans",
+	"version": "1.2.0",
+	"title": "Plans grid",
+	"category": "rooster-lms",
+	"icon": "money-alt",
+	"description": "Subscription plans as price cards: badge, price per period with special offers, seats, features and a call to action; columns per device and a switch for every element.",
+	"keywords": [
+		"plans",
+		"pricing",
+		"subscription",
+		"packages",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"columnsTablet": {
+			"type": "number",
+			"default": 2
+		},
+		"columnsPhone": {
+			"type": "number",
+			"default": 1
+		},
+		"kind": {
+			"type": "string",
+			"enum": [
+				"all",
+				"organisation",
+				"individual"
+			],
+			"default": "all"
+		},
+		"plans": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"footnote": {
+			"type": "string",
+			"default": ""
+		},
+		"showBadge": {
+			"type": "boolean",
+			"default": true
+		},
+		"showSubtitle": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPrice": {
+			"type": "boolean",
+			"default": true
+		},
+		"showComparePrice": {
+			"type": "boolean",
+			"default": true
+		},
+		"showPeriod": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTaxNote": {
+			"type": "boolean",
+			"default": true
+		},
+		"showOfferEnds": {
+			"type": "boolean",
+			"default": true
+		},
+		"showSeats": {
+			"type": "boolean",
+			"default": true
+		},
+		"showFeatures": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCta": {
+			"type": "boolean",
+			"default": true
+		},
+		"showFootnote": {
+			"type": "boolean",
+			"default": true
+		},
+		"hideEndedOffers": {
+			"type": "boolean",
+			"default": true
+		},
+		"equalHeights": {
+			"type": "boolean",
+			"default": true
+		},
+		"highlightPlan": {
+			"type": "number",
+			"default": 0
+		},
+		"cardStyle": {
+			"type": "string",
+			"enum": [
+				"bordered",
+				"shadow",
+				"flat"
+			],
+			"default": "bordered"
+		},
+		"textAlign": {
+			"type": "string",
+			"enum": [
+				"start",
+				"center",
+				"end"
+			],
+			"default": "start"
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card" ]
+}

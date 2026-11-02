@@ -1,0 +1,215 @@
+// Category tree screen (M2-PLAN 8.2).
+
+.rooster-lms-tree-app {
+	margin-top: 0;
+}
+
+// The tree is one of our data tables (assets/ui/table.css gives the head, the rows, the fonts and the hover); the
+// name cell indents by depth and holds the handle, the toggle, the picture, the swatch and the link.
+.rooster-lms-tree-wrap {
+	position: relative;
+
+	&.is-busy .rooster-lms-tree {
+		opacity: 0.6;
+	}
+}
+
+.rooster-lms-tree-spinner {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+}
+
+.rooster-lms-tree-row {
+	// Drop zones as inset lines, which a table row can carry (its borders collapse away).
+	&.is-dragged {
+		opacity: 0.5;
+	}
+
+	&.is-drop-before > td {
+		box-shadow: inset 0 2px 0 var(--rl-primary, #2563eb);
+	}
+
+	&.is-drop-after > td {
+		box-shadow: inset 0 -2px 0 var(--rl-primary, #2563eb);
+	}
+
+	&.is-drop-inside > td {
+		background: var(--rl-accent-soft, #eff6ff);
+	}
+}
+
+.rooster-lms-tree-cell--name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+	padding-inline-start: calc(var(--rl-table-pad-x, 12px) + var(--rooster-lms-depth, 0) * 24px) !important;
+}
+
+.rooster-lms-tree-cell--counts {
+	width: 7em;
+	color: var(--rl-muted-fg, #71717a);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.rooster-lms-tree-cell--order,
+.rooster-lms-tree-cell--actions {
+	width: 1%;
+	white-space: nowrap;
+}
+
+// The order select keeps its words ("Most learners first"); the save button beside it. The select and the buttons
+// are the admin chrome kit's (the screen is always a chrome screen: UI-PLAN Phase 4's tail), drawn by its stylesheet.
+.rooster-lms-tree-cell--order {
+	min-width: 16em;
+}
+
+.rooster-lms-tree-cell--actions {
+	text-align: end;
+}
+
+.rooster-lms-tree-handle {
+	cursor: grab;
+	color: var(--rl-muted-fg, #787c82);
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+.rooster-lms-tree-toggle {
+	width: 24px;
+	min-width: 24px;
+
+	&.is-empty {
+		display: inline-block;
+	}
+}
+
+.rooster-lms-tree-thumb {
+	display: inline-flex;
+	width: 32px;
+	height: 32px;
+	flex: 0 0 32px;
+	overflow: hidden;
+	border-radius: var(--rl-radius-sm, 4px);
+	background: var(--rl-muted, #f0f0f1);
+
+	img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.rooster-lms-tree-swatch {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	flex: 0 0 14px;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 50%;
+}
+
+.rooster-lms-tree-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-tree-order {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.rooster-lms-tree-actions {
+	display: inline-flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 2px;
+}
+
+// UI wave 2: a move that cannot go (the first row's Move up) and an unchanged order's Save keep their place, unseen.
+.rooster-lms-tree-gap {
+	visibility: hidden;
+}
+
+.rooster-lms-objects-panel {
+	margin-top: 24px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+}
+
+.rooster-lms-objects-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+
+	h2 {
+		margin: 0;
+	}
+}
+
+.rooster-lms-objects {
+	margin: 12px 0;
+	list-style: none;
+
+	&.is-busy {
+		opacity: 0.6;
+	}
+}
+
+.rooster-lms-object-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	padding: 4px 8px;
+	border-top: 2px solid transparent;
+	border-bottom: 1px solid #f0f0f1;
+
+	&.is-dragged {
+		opacity: 0.5;
+	}
+
+	&.is-drop-before {
+		border-top-color: #2271b1;
+	}
+
+	&.is-drop-after {
+		border-bottom: 2px solid #2271b1;
+	}
+
+	input[type="number"] {
+		width: 5em;
+	}
+}
+
+.rooster-lms-object-place {
+	min-width: 2.5em;
+	color: #50575e;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.rooster-lms-object-title {
+	flex: 1 1 200px;
+}
+
+// The expanded tree's height from the first paint (CategoryTreePage: --rl-tree-rows = the active categories; a row is
+// 40 px high plus 8 px padding and its 2 px drop line). The script removes the variable once the rows are drawn, so
+// collapsing a branch shrinks the box again.
+.rooster-lms-category-tree {
+	min-height: calc(var(--rl-tree-rows, 0) * 50px);
+}
+
+// UI wave 2: the library's chevron points the reading way (the dashicons had a left arrow of their own).
+.rtl .rooster-lms-tree-toggle .rooster-admin-ico[data-ra-icon="chevron-right"] {
+	transform: scaleX(-1);
+}

@@ -1,0 +1,263 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The searchable select (RX1, split out of components.css on 2026-10-21): the popup list select.js draws, and the
+ * admin's select reservation. Loaded with select.js: in wp-admin with the admin kit, on the front end on the first
+ * intent (front-boot.js). The closed control is combo-shell.css (in the first paint; a dependency of this sheet).
+ */
+
+/* Select reservation (ADMIN-CARDS-CONTRACT 6.6): on a Rooster admin screen with scripts on (wp-admin's `.js`), a
+   select that select.js will upgrade has the combobox's box from the first paint, so the upgrade changes nothing
+   around it (it was drawn native for up to 4 s, then grew or shrank). The selector mirrors select.js's skip():
+   already upgraded (`data-rl-ready`, set with the combobox), `data-rl-native` on the select or an ancestor, inside a
+   combobox; the scope (`.rooster-lms-admin`) is one of select.js's SCOPE. Each width rule of `.rooster-lms-combo`
+   above and in the filter rows has its twin here: base, table cell and toolbar, form-table cell and field row,
+   toolbar and report filters, organisation picker, the access matrix's per-page select (assets/ui/matrix.css). A
+   list box (multiple, size > 1) keeps its place hidden until it becomes the combobox; never `display: none`.
+   A select's options still size it under `contain: inline-size` (Chromium 156), not under `contain: size`; its
+   height is fixed here anyway, so it takes `size`: its intrinsic width is then the combobox's (only the width rules),
+   in flex rows, shrink-to-fit boxes and table cells alike. The combobox keeps `inline-size` (chips may grow it). */
+
+.js .rooster-lms-admin select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 12rem;
+	max-width: 100%;
+	height: var(--rl-control-h);
+	min-height: var(--rl-control-h);
+	margin: 0;
+	padding: 2px 34px 4px 10px; /* the combobox's 8px plus its input's 2px: the text starts where it will end (owner 2026-10-24: "upon page load the drop downs have a CLS") */
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-md);
+	background-color: var(--rl-background);
+	background-position: right 10px top 55%;
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	line-height: normal;
+	vertical-align: middle;
+	contain: size;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.js .rooster-lms-admin select:is([multiple], [size]:not([size="0"], [size="1"])):not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	overflow: hidden;
+	visibility: hidden;
+}
+
+.js .rooster-lms-admin .rooster-lms-table td > select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select),
+.js .rooster-lms-admin .rooster-lms-table__toolbar select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select),
+.js .rooster-lms-admin .rooster-lms-sort select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	width: auto;
+	min-width: 10rem;
+}
+
+.js .rooster-lms-admin .form-table td > select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select),
+.js .rooster-lms-admin .rooster-lms-fieldrow__control > select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	width: 100%;
+	max-width: 40rem;
+}
+
+.js .rooster-lms-admin :is(.rooster-lms-table__toolbar, .rooster-lms-report__filters) select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	width: 13rem;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.js .rooster-lms-admin .rooster-lms-org-portal__picker select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	width: 22rem;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.js .rooster-lms-admin .rooster-lms-matrix .rooster-lms-matrix__per-page select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
+	flex: 0 0 auto;
+	width: 5.5rem;
+	min-width: 0;
+}
+
+.rooster-lms-combo__pop {
+	position: fixed;
+	z-index: 100100;
+	box-sizing: border-box;
+	overflow: hidden;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-card);
+	box-shadow: 0 10px 30px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 6%);
+	color: var(--rl-foreground);
+	font-family: var(--rl-font);
+	font-size: var(--rl-text-sm);
+	text-align: start;
+}
+
+.rooster-lms-combo__pop[hidden] {
+	display: none;
+}
+
+/* The popup's own search field (select.js: a list of more than eight options; never a server search). */
+
+.rooster-lms-combo__search {
+	padding: 6px;
+	border-bottom: 1px solid var(--rl-border);
+}
+
+.rooster-lms-combo__search[hidden] {
+	display: none;
+}
+
+.rooster-lms-combo__pop .rooster-lms-combo__search-input,
+.rooster-lms-combo__pop input.rooster-lms-combo__search-input[type="search"] {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 32px;
+	margin: 0;
+	padding: 4px 10px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-sm);
+	background: var(--rl-background);
+	box-shadow: none;
+	color: var(--rl-foreground);
+	font: inherit;
+	font-size: var(--rl-text-sm);
+	line-height: normal;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.rooster-lms-combo__pop .rooster-lms-combo__search-input:focus {
+	outline: none;
+	border-color: var(--rl-ring);
+	box-shadow: var(--rl-field-focus, var(--rl-focus));
+}
+
+.rooster-lms-combo__pop .rooster-lms-combo__search-input::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.rooster-lms-combo__list {
+	max-height: 280px;
+	margin: 0;
+	padding: 4px;
+	overflow-y: auto;
+	list-style: none;
+	overscroll-behavior: contain;
+}
+
+.rooster-lms-combo__list:empty {
+	display: none;
+}
+
+.rooster-lms-combo__option {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	margin: 0;
+	padding: 7px 10px 7px calc(10px + var(--rooster-lms-depth, 0) * 16px);
+	border-radius: var(--rl-radius-sm);
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.rooster-lms-combo__option.is-active {
+	background: var(--rl-accent);
+	color: var(--rl-accent-fg);
+}
+
+.rooster-lms-combo__option[aria-selected="true"] {
+	color: var(--rl-primary-text, var(--rl-primary));
+	font-weight: 600;
+}
+
+.rooster-lms-combo__option[aria-selected="true"]::after {
+	content: "";
+	flex: 0 0 auto;
+	width: 5px;
+	height: 9px;
+	margin-inline-start: auto;
+	border-right: 2px solid currentcolor;
+	border-bottom: 2px solid currentcolor;
+	transform: rotate(45deg) translateY(-2px);
+}
+
+.rooster-lms-combo__option[aria-disabled="true"] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.rooster-lms-combo__option-text {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-combo__option-meta {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-combo__group {
+	margin: 4px 0 0;
+	padding: 6px 10px 4px;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-2xs);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.rooster-lms-combo__status {
+	padding: 8px 12px;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-combo__status[hidden],
+.rooster-lms-combo__actions[hidden] {
+	display: none;
+}
+
+.rooster-lms-combo__actions {
+	display: flex;
+	gap: 6px;
+	padding: 6px;
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-combo__pop .rooster-lms-combo__action {
+	min-height: 28px;
+	margin: 0;
+	padding: 0 10px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-sm);
+	background: var(--rl-background);
+	box-shadow: none;
+	color: var(--rl-foreground);
+	font: inherit;
+	font-size: var(--rl-text-xs);
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.rooster-lms-combo__pop .rooster-lms-combo__action:hover {
+	background: var(--rl-accent);
+}
+
+/* C2@2 "Form fields" on the front end: the list in the control shape, 16 px on phones. */
+
+body:not(.wp-admin) .rooster-lms-combo__pop {
+	border-radius: var(--rl-shape-control);
+}
+
+@media (max-width: 782px) {
+
+	body:not(.wp-admin) .rooster-lms-combo__pop .rooster-lms-combo__search-input {
+		font-size: max(1rem, 16px);
+	}
+}

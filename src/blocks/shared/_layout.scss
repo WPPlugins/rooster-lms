@@ -1,0 +1,22 @@
+// The few rules every Rooster block wrapper shares (A2-PLAN 5): border-box
+// sizing and no overflow on phones. Components (buttons, badges, cards, forms,
+// notices, tables) come once from the shared `rooster-lms-ui` stylesheet, a
+// dependency of every block style (A2-D05).
+
+.rooster-lms {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: break-word;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: inherit;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+}

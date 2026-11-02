@@ -1,0 +1,59 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: The progress bar.
+ * Handle rooster-lms-ui-progress (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+/* ── Progress ───────────────────────────────────────────────────────────── */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-progress {
+	height: 8px;
+	min-width: 4em;
+	overflow: hidden;
+	border-radius: var(--rl-radius-pill);
+	background: var(--rl-track);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-progress__fill {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--rl-primary);
+	transition: width 0.2s ease;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-progress__fill[style*="100%"] {
+	background: var(--rl-success);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-progress__label {
+	font-size: var(--rl-text-xs);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-button, .rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea, .rooster-lms-progress__fill) {
+		transition: none;
+	}
+}
+
+/* The progress bar's wrapper and label (from the former shared block partial). */
+
+.rooster-lms-progress-wrap {
+	display: flex;
+	align-items: center;
+	gap: var(--rl-space-3, 12px);
+	min-width: 0;
+}
+.rooster-lms-progress-wrap .rooster-lms-progress {
+	flex: 1 1 auto;
+	min-width: 4em;
+}
+.rooster-lms-progress-wrap .rooster-lms-progress__label {
+	flex: 0 0 auto;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	font-variant-numeric: tabular-nums;
+}

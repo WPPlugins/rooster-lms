@@ -1,0 +1,339 @@
+// The questions as a list (owner 2026-10-20; src/admin/questions/list.js): one line per question — number, full
+// text, type badge, delete and expand — an inline body when open, "+ Question" at the end. Used by the Designer's
+// stylesheet and the questions page's. Rooster One tokens with fallbacks; our own code.
+@use "fields"; // The editor's fields (options, pairs, gaps), in both stylesheets.
+@use "preview"; // Owner 2026-10-20: one question's preview (preview.js).
+@use "metadata"; // AQ T1: difficulty, skill, the Metadata part (metadata.js).
+
+// Coordinator 2026-10-20: a long question widened the page to 7,300 px. Every track is minmax(0, 1fr), every child
+// may shrink (min-width: 0), and a row's line is `contain: inline-size`: its one-line text never sizes the list, the
+// card, the pane or the page (tests/phpunit/QD/ListLayoutTest.php keeps these rules).
+.rl-qd-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--rl-space-3, 12px);
+	min-width: 0;
+
+	> * {
+		min-width: 0;
+	}
+}
+
+.rl-qd-list__head,
+.rl-qd-list__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rl-qd-list__count {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-qd-list__foot {
+	justify-content: flex-start;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rl-qd-list > .rl-kit-sortable > .rl-kit-sortable__row {
+	align-items: flex-start;
+	padding: 0 0 8px;
+	border: 0;
+
+	> .rl-kit-sortable__grip {
+		margin-block-start: 6px;
+	}
+}
+
+.rl-qd-q {
+	position: relative;
+	min-width: 0;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-card, #fff);
+
+	&.is-open {
+		border-color: var(--rl-primary, #3b82f6);
+		box-shadow: 0 0 0 1px var(--rl-primary-soft, #dbeafe);
+	}
+}
+
+// Owner 2026-10-20: the round "+" on the gap above a question (shown on hover and on focus).
+.rl-qd-q__insert {
+	position: absolute;
+	z-index: 2;
+	inset-block-start: 0;
+	inset-inline-start: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	padding: 0;
+	border: 1px solid var(--rl-primary, #3b82f6);
+	border-radius: 999px;
+	background: var(--rl-card, #fff);
+	color: var(--rl-primary, #3b82f6);
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0;
+	transform: translate(-50%, -50%);
+	transition: opacity 0.12s ease;
+
+	[dir="rtl"] & {
+		transform: translate(50%, -50%);
+	}
+
+	.rl-qd-q:hover > &,
+	&:focus-visible,
+	&[aria-expanded="true"] {
+		opacity: 1;
+	}
+
+	&:hover {
+		background: var(--rl-primary, #3b82f6);
+		color: #fff;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 2px;
+	}
+}
+
+@media (hover: none) {
+	.rl-qd-q__insert {
+		opacity: 1;
+	}
+}
+
+.rl-qd-q__line {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--rl-space-2, 8px);
+	min-width: 0;
+	min-height: 40px;
+	padding: 4px 6px 4px 10px;
+	contain: inline-size;
+}
+
+.rl-qd-q__n {
+	flex: 0 0 auto;
+	min-width: 1.6em;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	text-align: end;
+}
+
+.rl-qd-q__text {
+	display: block;
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+	padding: 4px 0;
+	cursor: text;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+
+	&.is-empty {
+		color: var(--rl-muted-fg, #71717a);
+		font-style: italic;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+}
+
+// Owner 2026-10-20: the text as plain text on at most two lines, cut with an ellipsis (open and collapsed rows; the
+// full text is the title, the editor is below). A -webkit-box inside the button (not a grid or flex item, which
+// would blockify it), with a max-height for engines without line clamping.
+.rl-qd-q__label {
+	display: -webkit-box;
+	min-width: 0;
+	max-height: 3em;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+.rl-qd-q__n,
+.rl-qd-q__type {
+	flex: 0 0 auto;
+}
+
+.rl-qd-q__n,
+.rl-qd-q__type,
+.rl-qd-q__tools {
+	margin-block-start: 4px;
+}
+
+.rl-qd-q__type {
+	max-width: 40%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// Owner 2026-10-22 ("better alignment here"): the 20 px badge centred on the row's 28 px tools (4 + 4 px). The badge
+// centres its own letters (the kit's recipe: a flex box, its items centred). A trim to the capitals' top did it here
+// before, and lost its top padding to the kit's small badge (`is-sm`, 0): the letters sat on the top border (the
+// owner, 31 Oct 2026: "The labels need more fixing").
+.rl-qd-q__line > .rl-qd-q__type {
+	min-height: 20px;
+	margin-block-start: 8px;
+}
+
+.rl-qd-q__tools {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: 2px;
+}
+
+.rl-qd-q__tool {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-radius-md, 6px);
+	background: transparent;
+	color: var(--rl-muted-fg, #71717a);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--rl-muted, #f4f4f5);
+		color: var(--rl-foreground, #09090b);
+	}
+
+	&.is-danger:hover {
+		background: #fef2f2;
+		color: var(--rl-destructive, #dc2626);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 1px;
+	}
+}
+
+.rl-qd-q__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--rl-space-3, 12px);
+	min-width: 0;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px)
+		var(--rl-space-4, 16px);
+	border-block-start: 1px solid var(--rl-border, #ececee);
+}
+
+// Owner 2026-10-20 (QD item 5): the quiz's bank draws after its questions, in the rows' look.
+.rl-qd-draws {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--rl-space-2, 8px);
+	min-width: 0;
+}
+
+.rl-qd-draws__head {
+	margin: var(--rl-space-2, 8px) 0 0;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-qd-draw {
+	border-style: dashed;
+
+	.rl-qd-q__n {
+		color: var(--rl-primary, #3b82f6);
+	}
+
+	&.is-unavailable {
+		border-color: var(--rl-warning, #d97706);
+	}
+}
+
+.rl-qd-draw__meta {
+	flex: 0 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rl-qd-draw__fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3, 12px);
+}
+
+.rl-qd-draw__field {
+	display: grid;
+	flex: 1 1 180px;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+	min-width: 0;
+}
+
+.rl-qd-draw__label {
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+}
+
+.rl-qd-draw__count {
+	max-width: 8em;
+}
+
+// Owner 2026-10-20: the line about an answered question (past attempts keep their version).
+.rl-qd-answered {
+	margin: 0;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-qd-q__heading {
+	margin: 0 0 var(--rl-space-2, 8px);
+	font-size: var(--rl-text-base, 14px);
+	font-weight: 600;
+}
+
+.rl-qd-q__more {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding-block-start: var(--rl-space-2, 8px);
+	border-block-start: 1px dashed var(--rl-border, #ececee);
+}
+
+.rl-qd-q__more-tab {
+	padding: 4px 10px;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: var(--rl-text-sm, 13px);
+	cursor: pointer;
+
+	&.is-on {
+		border-color: var(--rl-primary, #3b82f6);
+		background: var(--rl-primary-soft, #dbeafe);
+		color: var(--rl-primary, #3b82f6);
+	}
+}

@@ -1,0 +1,211 @@
+// The course editor's Curriculum panel and the curriculum builder
+// (A2-PLAN 8), on the Rooster One tokens (assets/ui/tokens.css, loaded
+// on the course edit screen by AdminModule) with fallbacks.
+
+// W2 lt: the Designer's type picker (New lesson in this course).
+@use "../lesson-picker/lesson-picker";
+
+.rooster-lms-curriculum-panel__counts {
+	margin: 0 0 12px;
+	color: var(--rl-muted-fg, #50575e);
+}
+
+.rooster-lms-curriculum-panel__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.rooster-lms-curriculum-outline {
+	margin: 16px 0 0 1.25em;
+
+	ol {
+		margin: 4px 0 8px 1.25em;
+	}
+}
+
+.rooster-lms-builder {
+
+	.components-modal__content {
+		display: flex;
+		flex-direction: column;
+	}
+
+	&__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+		gap: 24px;
+		flex: 1;
+		align-items: start;
+
+		@media (max-width: 782px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__section {
+		border: 1px solid var(--rl-border, #dcdcde);
+		border-radius: var(--rl-radius, 6px);
+		background: var(--rl-card, #fff);
+		margin: 0 0 16px;
+
+		&--none {
+			border-style: dashed;
+		}
+	}
+
+	&__section-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 8px 12px;
+		border-bottom: 1px solid var(--rl-border, #dcdcde);
+		background: var(--rl-thead-bg, #f6f7f7);
+		cursor: grab;
+	}
+
+	&__section-title {
+		margin: 0;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__count {
+		margin-inline-start: 6px;
+		color: var(--rl-muted-fg, #50575e);
+		font-weight: 400;
+	}
+
+	&__section-tools {
+		display: inline-flex;
+		gap: 4px;
+	}
+
+	&__rename {
+		display: flex;
+		align-items: flex-end;
+		gap: 8px;
+	}
+
+	&__items {
+		list-style: none;
+		margin: 0;
+		padding: 4px 0;
+	}
+
+	&__item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 40px;
+		padding: 4px 12px;
+		border-bottom: 1px solid var(--rl-border, #f0f0f1);
+		cursor: grab;
+
+		&:last-child {
+			border-bottom: 0;
+		}
+
+		&:hover {
+			background: var(--rl-hover, #f6f7f7);
+		}
+	}
+
+	&__grip {
+		color: var(--rl-muted-fg, #8c8f94);
+		letter-spacing: -2px;
+	}
+
+	&__item-title {
+		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	&__move {
+		margin-inline-start: auto;
+	}
+
+	&__drop {
+		margin: 0;
+		padding: 16px 12px;
+		color: var(--rl-muted-fg, #50575e);
+		text-align: center;
+	}
+
+	&__new-section,
+	&__create {
+		display: flex;
+		align-items: flex-end;
+		gap: 8px;
+		margin-top: 8px;
+	}
+
+	&__add-row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		margin-top: 16px;
+
+		@media (max-width: 960px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	&__add {
+		padding: 12px;
+		border: 1px solid var(--rl-border, #dcdcde);
+		border-radius: var(--rl-radius, 6px);
+	}
+
+	&__add-title {
+		margin: 0 0 8px;
+		font-size: 14px;
+	}
+
+	&__results {
+		list-style: none;
+		margin: 8px 0;
+		padding: 0;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			padding: 4px 0;
+		}
+	}
+
+	&__result-title {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__footer {
+		display: flex;
+		justify-content: flex-end;
+		gap: 8px;
+		margin-top: 16px;
+		padding-top: 16px;
+		border-top: 1px solid var(--rl-border, #dcdcde);
+	}
+}
+
+.rooster-lms-curriculum-changed {
+	margin: 8px 0;
+	padding: 8px 12px;
+}
+
+// W2 lt: New lesson in this course.
+.rooster-lms-builder__new {
+	margin: 12px 0 16px;
+
+	.rooster-lms-builder__create {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 8px;
+	}
+}

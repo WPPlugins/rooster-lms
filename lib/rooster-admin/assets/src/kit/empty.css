@@ -1,0 +1,24 @@
+/* ── Empty state ─────────────────────────────────────────────────────── */
+.rooster-admin-empty {
+	@apply ra-empty;
+}
+
+.rooster-admin-empty.is-compact {
+	@apply py-5;
+}
+
+.rooster-admin-empty__icon {
+	@apply ra-empty-icon;
+}
+
+.rooster-admin-empty__title {
+	@apply ra-empty-title;
+}
+
+.rooster-admin-empty__text {
+	@apply ra-empty-text;
+}
+
+.rooster-admin-empty__action {
+	@apply ra-empty-action;
+}

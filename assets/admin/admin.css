@@ -1,0 +1,1995 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step: 120-column comments, and a deliberate cascade (state rules after base rules). */
+
+/**
+ * Rooster LMS admin screens. Prints after the design system (assets/ui/components.css: the `rooster-lms-admin`
+ * style depends on `rooster-lms-ui`, and the admin bundle keeps that order, ADMIN-CARDS-CONTRACT 7), so a rule here
+ * wins over a design-system rule of the same weight. The admin cards (contract 6) are at the end: page header, tab
+ * tiles (also of core's `.nav-tab`), the one control skin, `.form-table` in the field-row look, pins, the deep-link
+ * highlight, then one block per converted page (contract 6.8).
+ */
+.rooster-lms-admin .rooster-lms-status {
+	display: inline-block;
+	margin: 0 0 0 8px;
+	padding: 2px 8px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	vertical-align: middle;
+}
+
+.rooster-lms-muted {
+	color: #646970;
+}
+
+.rooster-lms-inline-form {
+	display: inline;
+	margin: 0;
+}
+
+/* An inline form that is a card body's own child (Certificates → Verification page: the Create button and its line)
+   is a block there, so the body's vertical rhythm (components.css) gives it its 16 px from the paragraph above and
+   the heading below (owner 2026-10-19: "make it have some space from the previous line"). */
+:is(.rooster-lms-card__body, .rooster-admin-card__body) > .rooster-lms-inline-form {
+	display: block;
+}
+
+.rooster-lms-inline-form fieldset {
+	display: inline;
+}
+
+.rooster-lms-role {
+	margin-right: 8px;
+	white-space: nowrap;
+}
+
+/* A member's courses in the members table (its own name: the Courses page wrap is .rooster-lms-courses). */
+.rooster-lms-member-courses {
+	margin: 0 0 6px;
+}
+
+.rooster-lms-member-courses li {
+	margin: 0 0 2px;
+}
+
+.rooster-lms-multiselect {
+	min-width: 20em;
+	max-width: 100%;
+}
+
+/* Filter rows (the Notification centre's preview form and the like): a wrapping row whose selects — upgraded to
+   comboboxes by select.js — keep a reading width instead of the body's (owner 2026-10-19: "the drop down is huge"). */
+.rooster-lms-report-filters {
+	margin: 12px 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 10px;
+	align-items: center;
+}
+
+.rooster-lms-report-filters > :is(select, .rooster-lms-select, .rooster-lms-combo) {
+	flex: 0 1 auto;
+	width: auto;
+	min-width: 12em;
+	max-width: 26em;
+}
+
+/* The organisation picker of the Org progress report: label, the (searchable) select and the Open button on ONE line
+   (owner 2026-10-19: "the Open button ought to be beside the drop down"); the select takes the room between them and
+   never less than 16em; on a phone the three stack. select.js replaces the select with its combobox wrapper in place,
+   so the grid cell constrains that wrapper too. */
+.rooster-lms-report-filters.is-picker {
+	display: grid;
+	grid-template-columns: auto minmax(16em, 1fr) auto;
+	gap: 8px 12px;
+}
+
+.rooster-lms-report-filters.is-picker > label {
+	margin: 0;
+	white-space: nowrap;
+}
+
+.rooster-lms-report-filters.is-picker > :is(.rooster-lms-select, .rooster-lms-combo) {
+	width: 100%;
+	min-width: 0;
+	max-width: none;
+}
+
+@media (max-width: 600px) {
+	.rooster-lms-report-filters.is-picker {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Text inputs in a form row take the row like the selects beside them, up to 40em (owner 2026-10-19: the Designer's
+   New course title and the xAPI statements' Learner field were 25em WordPress fields next to full-width selects). */
+.rooster-lms-admin .rooster-lms-fieldrow__control > input.rooster-lms-input:not([type="checkbox"], [type="radio"], [type="color"], .small-text, .tiny-text) {
+	width: 100%;
+	max-width: 40em;
+}
+
+/* Inline notices inside our cards (an import's "tables were not found", a page's hint): the text sits in the middle
+   of the box (owner 2026-10-19). WordPress gives the paragraph .5em margins and the box 1px of padding. */
+/* Off chrome screens only: on a chrome screen the adoption layer gives core's inline notice the kit's metrics (the 58px
+   box this rule made, UI-PLAN Phase 4). */
+body:not(.rooster-admin-has-chrome) .rooster-lms-admin .rooster-lms-card .notice.inline {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding-block: 6px;
+}
+
+body:not(.rooster-admin-has-chrome) .rooster-lms-admin .rooster-lms-card .notice.inline > p {
+	margin: 0;
+	padding: 0;
+}
+
+.rooster-lms-counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 12px 0;
+}
+
+.rooster-lms-counts li {
+	margin: 0;
+}
+
+.rooster-lms-count-value {
+	font-size: 1.3em;
+}
+
+.rooster-lms-course-box h3 {
+	margin: 1.5em 0 0.5em;
+}
+
+.rooster-lms-course-box h3:first-of-type {
+	margin-top: 0.5em;
+}
+
+.rooster-lms-course-box .rooster-lms-items td,
+.rooster-lms-course-box .rooster-lms-sections td {
+	vertical-align: middle;
+}
+
+.rooster-lms-settings-readonly dt {
+	font-weight: 600;
+}
+
+.rooster-lms-settings-readonly dd {
+	margin: 0 0 8px;
+}
+
+/* Milestone 3: checklists, the access grid, e-mail previews, run status. */
+.rooster-lms-checklist {
+	margin: 6px 0;
+	columns: 18em auto;
+}
+
+.rooster-lms-checklist li {
+	margin: 0 0 4px;
+	break-inside: avoid;
+}
+
+.rooster-lms-admin .rooster-lms-grid {
+	margin: 12px 0;
+}
+
+.rooster-lms-admin .rooster-lms-grid td,
+.rooster-lms-admin .rooster-lms-grid-lessons td {
+	text-align: center;
+	vertical-align: middle;
+}
+
+.rooster-lms-admin .rooster-lms-grid-course th {
+	font-weight: 600;
+}
+
+.rooster-lms-admin .rooster-lms-grid-items > td {
+	padding-top: 0;
+	text-align: left;
+}
+
+.rooster-lms-admin .rooster-lms-grid-lessons th {
+	font-weight: 400;
+	padding-left: 1.5em;
+	text-align: left;
+}
+
+.rooster-lms-admin .rooster-lms-grid thead th {
+	white-space: nowrap;
+}
+
+.rooster-lms-mail-preview {
+	display: block;
+	width: 100%;
+	max-width: 720px;
+	height: 480px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.rooster-lms-logo-preview img {
+	max-width: 150px;
+	height: auto;
+	margin: 0 0 6px;
+}
+
+.rooster-lms-run-table,
+.rooster-lms-run-totals,
+.rooster-lms-bulk-preview,
+.rooster-lms-notification-counts {
+	max-width: 720px;
+	margin: 12px 0;
+}
+
+.rooster-lms-switches {
+	margin: 6px 0 12px;
+}
+
+.rooster-lms-pager {
+	margin: 12px 0;
+}
+
+/* Milestone 4: the course and quiz boxes, quiz attempts, regrade, grading,
+   certificates, privacy. */
+.rooster-lms-badge {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #f0f0f1;
+	color: #50575e;
+	font-size: 11px;
+	line-height: 18px;
+}
+
+.rooster-lms-course-box .rooster-lms-items .rooster-lms-unlock input[type="number"] {
+	width: 5em;
+}
+
+.rooster-lms-course-box .rooster-lms-prereqs td,
+.rooster-lms-course-box .rooster-lms-staff td {
+	vertical-align: middle;
+}
+
+.rooster-lms-box-actions:not(:empty) {
+	margin: 12px 0;
+}
+
+.rooster-lms-quiz-box .rooster-lms-questions {
+	max-width: 40em;
+}
+
+.rooster-lms-parse-problems ul {
+	margin: 0 0 8px 1.5em;
+	list-style: disc;
+}
+
+.rooster-lms-attempts-table,
+.rooster-lms-regrade-rows,
+.rooster-lms-regrade-history,
+.rooster-lms-grading-queue,
+.rooster-lms-certificates-table,
+.rooster-lms-privacy-tables {
+	margin: 12px 0;
+}
+
+.rooster-lms-regrade-rows .rooster-lms-result-changed td {
+	font-weight: 600;
+}
+
+.rooster-lms-grade {
+	margin: 12px 0;
+	padding: 8px 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.rooster-lms-grade legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.rooster-lms-admin .rooster-lms-review {
+	max-width: 60em;
+	margin: 12px 0;
+}
+
+.rooster-lms-admin .rooster-lms-review__question {
+	margin: 0 0 12px;
+	padding: 8px 12px;
+	border-left: 4px solid #c3c4c7;
+	background: #fff;
+}
+
+.rooster-lms-admin .rooster-lms-review__question[data-verdict="correct"] {
+	border-left-color: #00a32a;
+}
+
+.rooster-lms-admin .rooster-lms-review__question[data-verdict="wrong"] {
+	border-left-color: #d63638;
+}
+
+.rooster-lms-admin .rooster-lms-review__question[data-verdict="partial"],
+.rooster-lms-admin .rooster-lms-review__question[data-verdict="pending"] {
+	border-left-color: #dba617;
+}
+
+.rooster-lms-quiz-chooser {
+	columns: 22em auto;
+}
+
+.rooster-lms-report .row-actions .rooster-lms-inline-form {
+	margin: 0;
+}
+
+@media screen and (max-width: 782px) {
+
+	.rooster-lms-course-box .rooster-lms-items,
+	.rooster-lms-attempts-table,
+	.rooster-lms-certificates-table {
+		display: block;
+		overflow-x: auto;
+	}
+
+	.rooster-lms-multiselect {
+		min-width: 0;
+		width: 100%;
+	}
+
+	.rooster-lms-grid {
+		display: block;
+		overflow-x: auto;
+	}
+}
+
+/* Milestone 4c: exam rules, release, timing, feedback. */
+.rooster-lms-placement-policy {
+	margin: 0 0 var(--rl-space-2, 8px);
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-placement-policy > summary {
+	cursor: pointer;
+	padding: var(--rl-space-1, 4px) 0;
+}
+
+.rooster-lms-policy-group {
+	margin: var(--rl-space-3, 12px) 0 0;
+	padding: 0;
+	border: 0;
+}
+
+.rooster-lms-policy-group > legend {
+	padding: 0;
+	font-weight: 600;
+}
+
+.rooster-lms-policy-group .rooster-lms-policy-fields tbody th {
+	width: 14em;
+	padding-top: var(--rl-space-2, 8px);
+	padding-bottom: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-policy-group .rooster-lms-policy-fields tbody td {
+	padding-top: var(--rl-space-2, 8px);
+	padding-bottom: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-policy-lock {
+	margin-left: var(--rl-space-3, 12px);
+	white-space: nowrap;
+}
+
+.rooster-lms-policy-locked .dashicons,
+.rooster-lms-source + .dashicons-lock {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: text-bottom;
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-window {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-window__dates,
+.rooster-lms-window__relative {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-window [hidden] {
+	display: none;
+}
+
+.rooster-lms-policy-overrides {
+	margin: var(--rl-space-2, 8px) 0 0;
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-source {
+	white-space: nowrap;
+}
+
+.rooster-lms-report-scope {
+	align-items: flex-end;
+}
+
+.rooster-lms-report-scope p {
+	margin: 0;
+}
+
+.rooster-lms-release-totals {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3, 12px);
+	margin: var(--rl-space-3, 12px) 0;
+}
+
+.rooster-lms-release-totals > div {
+	min-width: 9em;
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-release-totals dt {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-release-totals dd {
+	margin: 0;
+	font-size: 1.4em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-meter {
+	width: 100%;
+	min-width: 8em;
+	height: 0.75em;
+}
+
+/* The Instructors box (IN-D05): avatar, name with the Principal badge,
+   role and the row tools on one line. */
+.rooster-lms-instructors__list {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-instructors__item {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	align-items: center;
+	margin: 0;
+	padding: 8px 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.rooster-lms-instructors__avatar {
+	border-radius: 50%;
+}
+
+.rooster-lms-instructors__who {
+	display: flex;
+	flex: 1 1 120px;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.rooster-lms-instructors__name {
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-instructors__principal {
+	align-self: flex-start;
+}
+
+.rooster-lms-instructors__tools {
+	display: flex;
+	gap: 2px;
+	align-items: center;
+}
+
+.rooster-lms-instructors__tools select {
+	max-width: 120px;
+	min-height: 30px;
+}
+
+.rooster-lms-instructors__tools .button-link:disabled {
+	opacity: 0.35;
+}
+
+.rooster-lms-instructors__add select {
+	width: 100%;
+}
+
+/* LS: Live sessions (screen, edit form, course box). */
+.rooster-lms-live-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+}
+
+.rooster-lms-live-weekdays .rooster-lms-toggle {
+	margin-right: 12px;
+}
+
+.rooster-lms-live-provider-panel[hidden],
+.rooster-lms-live [hidden] {
+	display: none;
+}
+
+.rooster-lms-live-zone {
+	min-width: 280px;
+}
+
+.rooster-lms-live-course {
+	margin: 16px 0 8px;
+}
+
+.rooster-lms-live-course__table {
+	margin-bottom: 8px;
+}
+
+.rooster-lms-live-add-activity {
+	font-size: 12px;
+}
+
+/*
+ * Import: the one-click migration (1.0.0). One card per source (ready,
+ * running, done), then the collapsed "Advanced" and "History and undo".
+ */
+.rooster-lms-import__card {
+	max-width: 960px;
+	margin-block: 16px 24px;
+}
+
+.rooster-lms-import__bar {
+	height: 10px;
+	max-width: 640px;
+}
+
+.rooster-lms-import__summary {
+	max-width: 960px;
+	margin-block: 12px;
+}
+
+.rooster-lms-import__done {
+	font-size: var(--rl-text-base);
+}
+
+.rooster-lms-import__options > summary,
+.rooster-lms-import__section > summary {
+	cursor: pointer;
+}
+
+.rooster-lms-import__section {
+	max-width: 1200px;
+	margin-block-start: 24px;
+	padding-block-start: 8px;
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-import__section > summary {
+	padding-block: 8px;
+	font-size: 1.3em;
+	font-weight: 600;
+}
+
+/* Names per language (design/I18N-NAMES.md "Edit in the current language"):
+   the lists' language column, as WPML's on terms and posts, and the edit
+   screens' language bar. */
+.rooster-lms-flag {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.rooster-lms-flag--code {
+	padding: 0 4px;
+	border: 1px solid var(--rl-border, #dcdcde);
+	border-radius: 3px;
+	font-size: 11px;
+	line-height: 16px;
+}
+
+.rooster-lms-lang-link {
+	display: inline-block;
+	text-decoration: none;
+}
+
+.rooster-lms-lang-link .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+
+.rooster-lms-lang-link .rooster-admin-ico {
+	vertical-align: middle;
+}
+
+/* W2 tr: "+ EN", the link that creates a missing language version (Admin\TranslationLinks::chip(): the Courses,
+   Lessons and Quizzes pages): one look over each page's own chip class, a dashed pill in the primary colour. */
+a.rooster-lms-lang-new.is-missing {
+	display: inline-block;
+	min-inline-size: 2.25em;
+	padding: 0 6px;
+	border: 1px dashed var(--rl-border, #d4d4d8);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--rl-primary, #2563eb);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+	vertical-align: middle;
+}
+
+a.rooster-lms-lang-new.is-missing:hover {
+	border-style: solid;
+	background: var(--rl-accent, #f4f4f5);
+}
+
+a.rooster-lms-lang-new.is-missing:focus-visible {
+	outline: 2px solid var(--rl-ring, #2563eb);
+	outline-offset: 1px;
+}
+
+/* The language switch (NameFields::language_bar(), owner 2026-10-17): a compact segmented control, one segment per
+   language (flag and native name), the current one a white tile, bold, with a 3.5:1 edge. A converted screen prints it
+   in its header card (below); the others above their form. */
+.rooster-lms-lang-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	align-items: stretch;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: 100%;
+	margin: 8px 0 16px;
+	padding: 1px;
+	border: 1px solid var(--rl-input, #e4e4e7);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-muted, #f4f4f5);
+}
+
+.rooster-lms-lang-bar__item {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 24px;
+	padding: 0 10px;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	color: var(--rl-tab-fg, #3f3f46);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.rooster-lms-lang-bar__item:hover {
+	background: var(--rl-card, #fff);
+	color: var(--rl-foreground, #09090b);
+}
+
+.rooster-lms-lang-bar__item:focus {
+	box-shadow: none;
+}
+
+.rooster-lms-lang-bar__item:focus-visible {
+	outline: 2px solid var(--rl-tab-indicator, #2563eb);
+	outline-offset: -2px;
+}
+
+.rooster-lms-lang-bar__item.is-current {
+	background: var(--rl-card, #fff);
+	box-shadow: inset 0 0 0 1px var(--rl-tab-edge, #7c8087);
+	color: var(--rl-foreground, #09090b);
+	font-weight: 600;
+}
+
+.rooster-lms-lang-bar__flag {
+	display: inline-flex;
+	line-height: 0;
+}
+
+.rooster-lms-shared-note {
+	margin-inline-start: 6px;
+}
+
+/*
+ * HC-1: the Structure tab's Levels panel fits its box at 1280 px: the four flags stacked in one column with their
+ * labels, narrower label fields, the remove note wrapping; its core fields and selects at the controls' height
+ * (`--rl-control-h`, 40 px since D19, also on WordPress 6.x where core's fields are shorter).
+ */
+.rooster-lms-levels-panel .rooster-lms-levels input[type="text"] {
+	width: 100%;
+	min-width: 7em;
+	max-width: 12em;
+	min-height: var(--rl-control-h);
+}
+
+.rooster-lms-levels-panel .rooster-lms-levels .rooster-lms-levels__icon input[type="text"] {
+	max-width: 10em;
+}
+
+.rooster-lms-levels-panel .rooster-lms-levels__flags {
+	display: grid;
+	gap: 4px;
+	min-width: 8em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.rooster-lms-levels-panel .rooster-lms-levels__flags label {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.rooster-lms-levels-panel .rooster-lms-levels__flags input[type="checkbox"] {
+	margin: 0;
+}
+
+.rooster-lms-levels-panel .rooster-lms-levels__remove {
+	min-width: 9em;
+	max-width: 16em;
+	white-space: normal;
+}
+
+.rooster-lms-levels-panel .rooster-lms-levels__remove .description {
+	margin: 4px 0 0;
+}
+
+.rooster-lms-levels-panel select {
+	min-height: var(--rl-control-h);
+	max-width: 100%;
+}
+
+/* HC-1 integrate (layout audit, 1280 px): the Structure tab (`.rooster-lms-structure-tab`; its controls are as tall as
+   WordPress's fields through the global token since D19). The tree fits its box: the name and address fields take
+   their cell's width (not core's fixed 25em), the seat pool, the wallets and the managers read on a details line
+   under the level (a text cell: the row's fields stay level), and the actions wrap between them, never inside one. */
+.rooster-lms-units .rooster-lms-unit-name input[type="text"],
+.rooster-lms-units input[id^="rooster-lms-unit-address-"] {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 9em;
+	max-width: 25em;
+}
+
+.rooster-lms-units .rooster-lms-unit-details {
+	display: block;
+	margin-top: 4px;
+	color: var(--rl-muted-fg, #646970);
+	font-size: var(--rl-text-xs, 12px);
+	line-height: 1.4;
+}
+
+.rooster-lms-units .rooster-lms-unit-actions {
+	min-width: 8rem;
+}
+
+.rooster-lms-units .rooster-lms-unit-action {
+	white-space: nowrap;
+}
+
+/* A form row never widens its screen: on a narrow window its paragraphs and WordPress's fixed-width fields
+   (.regular-text, 25em) shrink to the row (a flex item's automatic minimum is clamped by its max-width). */
+.rooster-lms-form-row > p,
+.rooster-lms-form-row .regular-text {
+	max-width: 100%;
+}
+
+/* HC-1.1 integrate (layout audit): the Types panel. The new type's badge sits under its field, so the row's fields
+   stay level (1280 px); the unit and cohort word fields never widen the screen (core's .regular-text is 25em; 390 px). */
+
+/* Above the static table's `.rooster-lms-table > tbody > tr > td` (vertical-align: middle). */
+.rooster-lms-types-panel .rooster-lms-table > tbody > tr > td {
+	vertical-align: top;
+}
+
+.rooster-lms-types-panel td > .rooster-lms-badge {
+	display: block;
+	width: fit-content;
+	margin-top: 4px;
+}
+
+.rooster-lms-types-panel .rooster-lms-types-word {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.rooster-lms-types-panel .rooster-lms-types-word .regular-text {
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+/* The slug under a type's singular name: its own block with a caption above the field, so it never sits in the row
+   line of the other cells' fields (wave 1 review, Track D audit). */
+.rooster-lms-types__key {
+	display: block;
+	margin-top: 8px;
+}
+
+.rooster-lms-types__key-caption {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+}
+
+/* MENU-SCREENS: the organisation screens (Units, Levels and unit types, Unit roles, Seat pools, Offerings, Cohorts):
+   the object actions, the "Add new" steps, the level chips. */
+.rooster-lms-object-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	margin: var(--rl-space-3, 12px) 0;
+}
+
+.rooster-lms-admin .button.rooster-lms-is-destructive {
+	border-color: var(--rl-destructive, #b32d2e);
+	color: var(--rl-destructive, #b32d2e);
+}
+
+.rooster-lms-admin .button.rooster-lms-is-destructive:hover,
+.rooster-lms-admin .button.rooster-lms-is-destructive:focus {
+	background: #fcf0f1;
+}
+
+.rooster-lms-org-step,
+.rooster-lms-unit-step {
+	margin: var(--rl-space-3, 12px) 0;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-card, #fff);
+	max-width: 40rem;
+}
+
+.rooster-lms-levels-list .rooster-lms-level-chip {
+	margin: 0 4px 4px 0;
+}
+
+.rooster-lms-levels-list .rooster-lms-level-chip .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+	vertical-align: -2px;
+}
+
+/* ══ Admin cards (ADMIN-CARDS-CONTRACT 6): the Rooster One "Withdrawal Right" look ═════════════════════════════════ */
+
+/* Page header card (3.1): the page's one h1 and its description at the left, the actions and the page pin at the
+   right, in the middle of the card's height (owner 2026-10-19); a record screen's title is the record, with no link
+   above it (15.11 O3-1). The page rhythm (owner
+   2026-10-17): the header card, the tab strip and the cards one `--rl-page-gap` apart, the gap the chrome keeps above
+   the header card (chrome.css); hr.wp-header-end's -2 px margin and 2 px height cancel out. */
+.rooster-lms-admin .rooster-lms-pagehead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--rl-space-3) var(--rl-space-5);
+	box-sizing: border-box;
+	margin: 0 0 var(--rl-page-gap);
+	padding: 20px 24px;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+	color: var(--rl-card-fg);
+}
+
+.rooster-lms-admin .rooster-lms-pagehead__main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* Over core's `.wrap h1` (0,1,1): 23 px, weight 400, padding 9px 0 4px. */
+.rooster-lms-admin .rooster-lms-pagehead__title {
+	margin: 0;
+	padding: 0;
+	color: var(--rl-foreground);
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-admin .rooster-lms-pagehead__meta {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-1);
+	margin-inline-start: var(--rl-space-2);
+	font-size: var(--rl-text-sm);
+	font-weight: 400;
+	line-height: 1.4;
+	vertical-align: middle;
+}
+
+.rooster-lms-admin .rooster-lms-pagehead__desc {
+	max-width: 70ch;
+	margin: var(--rl-space-1) 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+	line-height: 1.5;
+}
+
+.rooster-lms-admin .rooster-lms-pagehead__tools {
+	display: flex;
+	flex: 0 0 auto;
+	flex-wrap: wrap;
+	align-self: center;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--rl-space-2);
+}
+
+/* The language switch (NameFields::language_bar(), the `aside`) first in the header's right-hand row, centred with the
+   actions and the pin. A header with it: the tools box at most half the row (the title keeps the other half) and
+   centred in the card; the switch shrinks to that box and its segments wrap (right-aligned), whatever the number of
+   languages; under the title, left-aligned, from 782 px down. */
+.rooster-lms-admin :is(.rooster-lms-pagehead__tools, .rooster-admin-pagehead__actions) > .rooster-lms-lang-bar {
+	justify-content: flex-end;
+	width: auto;
+	max-width: 100%;
+	margin: 0;
+}
+
+.rooster-lms-admin .rooster-lms-pagehead.has-aside > .rooster-lms-pagehead__tools {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+@media (min-width: 783px) {
+
+	.rooster-lms-admin .rooster-lms-pagehead.has-aside {
+		align-items: center;
+	}
+
+	.rooster-lms-admin .rooster-lms-pagehead.has-aside > .rooster-lms-pagehead__tools {
+		max-width: calc(50% - var(--rl-space-5) / 2);
+	}
+}
+
+@media (max-width: 782px) {
+
+	.rooster-lms-admin .rooster-lms-pagehead.has-aside {
+		flex-wrap: wrap;
+	}
+
+	.rooster-lms-admin .rooster-lms-pagehead.has-aside > .rooster-lms-pagehead__tools {
+		flex: 1 1 100%;
+		justify-content: flex-start;
+	}
+
+	.rooster-lms-admin :is(.rooster-lms-pagehead__tools, .rooster-admin-pagehead__actions) > .rooster-lms-lang-bar {
+		justify-content: flex-start;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.rooster-lms-admin .rooster-lms-pagehead {
+		flex-wrap: wrap;
+		padding: 16px;
+	}
+}
+
+/* Section cards one page gap apart (a card nested in a card keeps the body's rhythm). */
+.rooster-lms-admin :is(.rooster-lms-card--section, [data-rl-card]):not(:is(.rooster-lms-card, [data-rl-card]) :is(.rooster-lms-card, [data-rl-card])) {
+	margin-bottom: var(--rl-page-gap);
+}
+
+/* Tab tiles (3.4): grey tiles on a baseline of 3.5:1 against the page, the active tile white and bold over a 2 px bar
+   of 4:1 against the grey tiles, the page and white (tokens.css). The same look for core's `.nav-tab` strips of the
+   screens not yet converted: one look for every tab strip. */
+.rooster-lms-admin .rooster-lms-tabs[data-rl-tabs]:not(.rooster-lms-tabs--sub),
+.wrap.rooster-lms-admin .nav-tab-wrapper {
+	margin: 16px 0;
+	padding: 0;
+	border-bottom: 1px solid var(--rl-tab-edge);
+}
+
+/* Our strip comes right after the header card: the page gap under it, none above (the header card's gap). */
+.rooster-lms-admin .rooster-lms-tabs[data-rl-tabs]:not(.rooster-lms-tabs--sub) {
+	margin: 0 0 var(--rl-page-gap);
+}
+
+.wrap.rooster-lms-admin .nav-tab-wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--rl-space-1);
+	line-height: inherit;
+}
+
+.wrap.rooster-lms-admin .nav-tab-wrapper::after {
+	display: none;
+}
+
+.rooster-lms-admin .rooster-lms-tabs .rooster-lms-tabs__link,
+.wrap.rooster-lms-admin .nav-tab {
+	display: inline-flex;
+	float: none;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 0;
+	margin: 0;
+	padding: 8px 14px;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: var(--rl-radius-md) var(--rl-radius-md) 0 0;
+	background: var(--rl-tab-bg);
+	box-shadow: none;
+	color: var(--rl-tab-fg);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	line-height: 20px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.rooster-lms-admin .rooster-lms-tabs .rooster-lms-tabs__link:hover,
+.wrap.rooster-lms-admin .nav-tab:hover {
+	background: var(--rl-tab-active-bg);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-admin .rooster-lms-tabs .rooster-lms-tabs__link[aria-current],
+.wrap.rooster-lms-admin .nav-tab.nav-tab-active {
+	border-bottom-color: var(--rl-tab-indicator);
+	background: var(--rl-tab-active-bg);
+	color: var(--rl-foreground);
+	font-weight: 600;
+}
+
+.rooster-lms-admin .rooster-lms-tabs .rooster-lms-tabs__link:focus-visible,
+.wrap.rooster-lms-admin .nav-tab:focus-visible {
+	outline: 2px solid var(--rl-tab-indicator);
+	outline-offset: -2px;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-admin .rooster-lms-tabs .rooster-lms-tabs__link[aria-current] .rooster-lms-tabs__count {
+	background: var(--rl-tab-bg);
+}
+
+/* Second-level row (`parent`): smaller pills, no baseline, 8 px under the main strip (its negative top margin
+   collapses with the strip's page gap), the page gap above the cards. */
+.rooster-lms-admin .rooster-lms-tabs--sub {
+	margin: calc(8px - var(--rl-page-gap)) 0 var(--rl-page-gap);
+}
+
+.rooster-lms-admin .rooster-lms-tabs--sub .rooster-lms-tabs__link {
+	padding: 4px 12px;
+	border: 0;
+	border-radius: var(--rl-radius-pill);
+	background: transparent;
+	font-size: var(--rl-text-xs);
+	line-height: 18px;
+}
+
+.rooster-lms-admin .rooster-lms-tabs--sub .rooster-lms-tabs__link[aria-current] {
+	background: var(--rl-tab-active-bg);
+	box-shadow: inset 0 0 0 1px var(--rl-tab-edge);
+}
+
+/* Pins (3.2) where the helpers print them, always visible: the page's in the header, a card's at its top right, the
+   active tab's after the last left tab. A 28 px target; the colour and the pressed state are in chrome.css. */
+.rooster-lms-admin :is(.rooster-lms-pagehead__tools, :is(.rooster-lms-card__tools, .rooster-admin-card__tools), .rooster-lms-tabs__pin) > .rooster-lms-pinbtn {
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 28px;
+	min-height: 28px;
+	margin: 0;
+}
+
+/* One control skin (6.5): every native field, select and text area of a Rooster screen in the design system's look
+   (`.rooster-lms-input` and its siblings), whatever its markup: core's `regular-text`, bare fields, Pro's panels.
+   Left alone: the combobox's own input, `data-rl-skin="none"`, the design system's own classes (already skinned; the
+   input group joins its field to its button), WordPress components and our React apps (their own compact sizes),
+   and wp_editor's Code textarea (`.wp-editor-area`: core's monospace look inside the editor's own frame).
+   Widths stay the page's, except core's three width classes. Over core's forms.css (its focus rules: 0,2,1).
+   Off chrome screens only (owner's markup ruling, 26 Oct 2026): on a screen under the Rooster admin chrome every
+   control is the chrome's (its adoption layer and kit), and this skin outweighed it (0,4,1 against 0,2,1).
+   Never the admin chrome kit's own controls (`rooster-admin-*`, its combobox's input: UI-PLAN Phase 4, 25 Oct 2026). */
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) :is(input:is([type="text"], [type="email"], [type="url"], [type="number"], [type="password"], [type="search"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), select, textarea):not(:where(.rooster-lms-combo__input, .rooster-admin-combo__input, [class^="rooster-admin"], .rooster-admin-adopt select, [data-rl-skin="none"], .rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea, .wp-editor-area, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	box-sizing: border-box;
+	margin: 0;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-md);
+	background-color: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+	font-family: var(--rl-font);
+	font-size: var(--rl-text-sm);
+	transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) :is(input:is([type="text"], [type="email"], [type="url"], [type="number"], [type="password"], [type="search"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), select:not([multiple], [size]:not([size="0"], [size="1"]))):not(:where(.rooster-lms-combo__input, .rooster-admin-combo__input, [class^="rooster-admin"], .rooster-admin-adopt select, [data-rl-skin="none"], .rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea, .wp-editor-area, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	height: var(--rl-control-h);
+	min-height: var(--rl-control-h);
+	padding: 0 12px;
+	line-height: normal;
+}
+
+/* A single-line select keeps room for its arrow on the arrow's side (logical, so the left in RTL): same selector form
+   and specificity as the rule above (0,5,1), placed after it, so its `padding: 0 12px` cannot take the room back. */
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) :is(select:not([multiple], [size]:not([size="0"], [size="1"]))):not(:where([data-rl-skin="none"], [class^="rooster-admin"], .rooster-admin-adopt *, .rooster-lms-select, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	padding-inline-end: 32px;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) select:not(:where([data-rl-skin="none"], [class^="rooster-admin"], .rooster-admin-adopt *, .rooster-lms-select, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	background-position: right 10px top 55%;
+}
+
+/* RTL (WordPress puts `rtl` on the admin body): the arrow on the left, over core's forms-rtl.css. */
+body.rtl:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) select:not(:where([data-rl-skin="none"], [class^="rooster-admin"], .rooster-admin-adopt *, .rooster-lms-select, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	background-position: left 10px top 55%;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) select:is([multiple], [size]:not([size="0"], [size="1"])):not(:where([data-rl-skin="none"], [class^="rooster-admin"], .rooster-admin-adopt *, .rooster-lms-select, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	padding: 4px 8px;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) textarea:not(:where([data-rl-skin="none"], .rooster-lms-textarea, .wp-editor-area, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)) {
+	padding: 8px 12px;
+	line-height: 1.5;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) :is(input:is([type="text"], [type="email"], [type="url"], [type="number"], [type="password"], [type="search"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), select, textarea):not(:where(.rooster-lms-combo__input, .rooster-admin-combo__input, [class^="rooster-admin"], .rooster-admin-adopt select, [data-rl-skin="none"], .rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea, .wp-editor-area, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)):focus {
+	border-color: var(--rl-ring);
+	outline: 2px solid transparent;
+	box-shadow: var(--rl-focus);
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) :is(input:is([type="text"], [type="email"], [type="url"], [type="number"], [type="password"], [type="search"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), select, textarea):not(:where(.rooster-lms-combo__input, .rooster-admin-combo__input, [class^="rooster-admin"], .rooster-admin-adopt select, [data-rl-skin="none"], .rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea, .wp-editor-area, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *))[aria-invalid="true"] {
+	border-color: var(--rl-destructive);
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) :is(input:is([type="text"], [type="email"], [type="url"], [type="number"], [type="password"], [type="search"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]), select, textarea):not(:where(.rooster-lms-combo__input, .rooster-admin-combo__input, [class^="rooster-admin"], .rooster-admin-adopt select, [data-rl-skin="none"], .rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea, .wp-editor-area, [class*="components-"], .rl-org-builder *, .rooster-lms-category-tree *)):disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* Core's width classes, below every page rule (`:where()`): at most the row's width; a small field fits 4 digits. */
+:where(.wrap.rooster-lms-admin:not(.rooster-lms-home)) .regular-text {
+	max-width: 100%;
+}
+
+:where(.wrap.rooster-lms-admin:not(.rooster-lms-home)) .small-text {
+	min-width: 5rem;
+}
+
+:where(.wrap.rooster-lms-admin:not(.rooster-lms-home)) :is(input, textarea).large-text {
+	width: 100%;
+}
+
+/* Core's `.form-table` in the field-row look (6.4), so unconverted forms already match: the label column as wide as a
+   field row's (its controls start at the same x) and level with the first control, the help under the control in
+   the field help's style, top-aligned rows, no borders. Off chrome screens only (UI-PLAN Phase 4): on a chrome screen
+   the adoption layer draws core's form-table as a kit field row, which this rule outweighed (0,4,1 against 0,2,2). */
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) .form-table th {
+	width: var(--rl-label-w);
+	padding-block: calc(12px + (var(--rl-control-h) - 1.4em) / 2) 12px;
+	padding-inline: 0 24px;
+	border: 0;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 600;
+	line-height: 1.4;
+	vertical-align: top;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) .form-table td {
+	padding: 12px 0;
+	border: 0;
+	vertical-align: top;
+}
+
+body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) .form-table td p.description {
+	max-width: 65ch;
+	margin: 6px 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	line-height: 1.5;
+}
+
+@media screen and (max-width: 782px) {
+
+	body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) .form-table th {
+		width: auto;
+		padding: 12px 0 0;
+	}
+
+	body:not(.rooster-admin-has-chrome) .wrap.rooster-lms-admin:not(.rooster-lms-home) .form-table td {
+		padding: 8px 0 12px;
+	}
+}
+
+/* Deep link (5.2, admin.js): `#<card id>` lands the card below the sticky menu bar and rings it for 1.6 s; admin.js
+   also focuses the card (tabindex -1). Its outline is replaced by a quieter ring that stays while the card keeps the
+   focus (keyboard focus, `:focus-visible`), so focus never becomes invisible once the 1.6 s ring fades. */
+.rooster-lms-admin [data-rl-card] {
+	scroll-margin-top: 120px;
+	transition: box-shadow 0.6s ease;
+}
+
+.rooster-lms-admin [data-rl-card].is-rl-target {
+	box-shadow: 0 0 0 1px var(--rl-primary), 0 0 0 4px var(--rl-primary-soft);
+}
+
+.rooster-lms-admin [data-rl-card][tabindex="-1"]:focus {
+	outline: none;
+}
+
+.rooster-lms-admin [data-rl-card][tabindex="-1"]:focus-visible:not(.is-rl-target) {
+	box-shadow: 0 0 0 1px var(--rl-ring), var(--rl-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rooster-lms-admin [data-rl-card] {
+		transition: none;
+	}
+}
+
+/* Server markup is final before scripts run (6.7): the exam window prints its unchosen part `hidden`; without
+   JavaScript every part shows (the server ignores the others). */
+.no-js .rooster-lms-admin .rooster-lms-window [data-rl-kind][hidden] {
+	display: inline-flex;
+}
+
+/* Notices between the header card and the first card (12.1): one page gap under each, as under a card. Core's
+   `.wrap .notice` (0,1,1) has 5px 0 15px. */
+.wrap.rooster-lms-admin > :is(.rooster-lms-notice, .notice) {
+	margin: 0 0 var(--rl-page-gap);
+}
+
+/* Uploader (§6.9): the one admin file uploader (UI\Admin\Upload, admin.js). The control is the portal's skinned native
+   input (components.css `input[type="file"]`, whose scope includes `.rooster-lms-upload`); here the field around it:
+   the whole field width as the drop target, the hint under it, the drop highlight, the refusal in red and the status
+   line. Written without the `.rooster-lms-admin` prefix (a decided exception): the course box prints it outside any
+   `.wrap`, and admin.css loads only in wp-admin. */
+.rooster-lms-upload {
+	display: block;
+	box-sizing: border-box;
+	max-width: 40rem;
+}
+
+:is(.form-table td, .rooster-lms-fieldrow__control) > .rooster-lms-upload {
+	max-width: none;
+}
+
+.rooster-lms-upload .rooster-lms-upload__label {
+	display: block;
+	margin: 0 0 6px;
+	color: var(--rl-foreground);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.rooster-lms-upload .rooster-lms-upload__input {
+	width: 100%;
+	margin: 0;
+	transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rooster-lms-upload.is-dragover .rooster-lms-upload__input {
+	border-color: var(--rl-primary);
+	background: var(--rl-primary-soft);
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-upload.is-invalid .rooster-lms-upload__input {
+	border-color: var(--rl-destructive);
+}
+
+.rooster-lms-upload .rooster-lms-upload__hint {
+	max-width: 65ch;
+	margin: 6px 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	line-height: 1.5;
+}
+
+.rooster-lms-upload .rooster-lms-upload__status {
+	margin: 4px 0 0;
+	color: var(--rl-foreground);
+	font-size: 13px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-upload .rooster-lms-upload__status[hidden] {
+	display: none;
+}
+
+.rooster-lms-upload.is-invalid .rooster-lms-upload__status {
+	color: var(--rl-destructive);
+}
+
+.rooster-lms-upload.is-disabled {
+	opacity: 0.5;
+}
+
+.rooster-lms-upload.is-disabled .rooster-lms-upload__input {
+	cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rooster-lms-upload .rooster-lms-upload__input {
+		transition: none;
+	}
+}
+
+/* Button skin (§6.10): WordPress's default buttons left on our screens (the screens not yet converted, a third-party
+   field) in the A2 button look of components.css `.rooster-lms-button`; converted screens print our buttons. Left
+   alone: link-looking buttons, our own buttons, the colour picker's, the editor's and its toolbars', and
+   `data-rl-skin="none"`. (0,5,0) beats core's `.wp-core-ui .button-primary:hover` (0,3,0); states written out. */
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button, .button-primary, .button-secondary, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *) {
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: var(--rl-control-h);
+	height: auto;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-secondary);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-secondary-fg);
+	font-family: var(--rl-font);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+	white-space: nowrap;
+	vertical-align: middle;
+	cursor: pointer;
+	transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+/* Flex only where nothing hides the button (core's `.hidden`, `[hidden]`, `.hide-if-js`, `.hide-if-no-js` keep
+   their display). */
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button, .button-primary, .button-secondary, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *, .hidden, [hidden], .hide-if-js, .hide-if-no-js) {
+	display: inline-flex;
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button, .button-primary, .button-secondary, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *):is(:hover, :active, .active) {
+	border-color: transparent;
+	background: var(--rl-accent);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button, .button-primary, .button-secondary, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *):focus-visible {
+	border-color: var(--rl-ring);
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+/* Core's focus ring (`.button:focus`, a blue 1 px shadow) only for keyboard focus, as on our buttons. */
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button, .button-primary, .button-secondary, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *):focus:not(:focus-visible) {
+	outline: none;
+	box-shadow: var(--rl-shadow-sm);
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *),
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *):is(:hover, :active, .active, :focus) {
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *):hover {
+	filter: brightness(0.94);
+}
+
+/* Core's sizes: `.button-small` and `.page-title-action` take the `--sm` values, `.button-large` the `--lg` ones. A
+   loose h1's `.page-title-action` keeps its place beside it (core's 4 px and its relative offset). */
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button-small, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *) {
+	gap: 5px;
+	min-height: var(--rl-control-h-sm);
+	padding: 0 10px;
+	font-size: var(--rl-text-xs);
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .page-title-action:not(.rooster-lms-button, [data-rl-skin="none"]) {
+	margin-inline-start: 4px;
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .button-large:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *) {
+	min-height: var(--rl-control-h-lg);
+	padding: 0 16px;
+	font-size: var(--rl-text-base);
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) :is(.button, .button-primary, .button-secondary, .page-title-action):not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"], :is(.wp-picker-container, .wp-editor-wrap, .mce-container, .quicktags-toolbar) *):is([disabled], .disabled, [aria-disabled="true"]) {
+	opacity: 0.5;
+	filter: none;
+	cursor: not-allowed;
+}
+
+/* Our buttons printed `hidden` until a script shows them (the logo picker without the media library): the attribute
+   wins over `.rooster-lms-button`'s inline-flex (0,2,0). */
+.rooster-lms-admin .rooster-lms-button[hidden] {
+	display: none;
+}
+
+/* The destructive paint of `.button.rooster-lms-is-destructive` (above) kept over the skin. */
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .button.rooster-lms-is-destructive:not(.rooster-lms-button, [data-rl-skin="none"]) {
+	border-color: var(--rl-destructive);
+	background: var(--rl-background);
+	color: var(--rl-destructive);
+}
+
+:is(.wrap.rooster-lms-admin:not(.rooster-lms-home), .wrap.rooster-lti-admin) .button.rooster-lms-is-destructive:not(.rooster-lms-button, [data-rl-skin="none"]):is(:hover, :focus) {
+	background: #fcf0f1;
+	color: var(--rl-destructive);
+}
+
+/* Per-page blocks (6.8) follow, one per converted page in page-key order, each headed "Page: <page key>" and scoped
+   to `.rooster-lms-page-<key>`; added at integration from the tracks' requests. */
+
+/* Page: admissions (Pro) */
+.rooster-lms-page-admissions :is(.rooster-lms-card--section, [data-rl-card]) > :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-table__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+/* Page: audiences */
+.rooster-lms-page-audiences :is(.rooster-lms-card__body, .rooster-admin-card__body) > .rooster-lms-object-actions {
+	margin: 0;
+}
+
+/* Page: convert (Pro) */
+.rooster-lms-page-convert :is(.rooster-lms-card--section, [data-rl-card]) > :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-table__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+/* Page: import */
+.rooster-lms-page-import .rooster-lms-import__card {
+	max-width: 960px;
+	margin: 0;
+}
+
+.rooster-lms-page-import .rooster-lms-import__card + .rooster-lms-import__card {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-page-import .rooster-lms-import__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.rooster-lms-page-import .rooster-lms-import__title {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.rooster-lms-page-import .rooster-lms-import__body > :not(dialog) {
+	margin-block: 0;
+}
+
+.rooster-lms-page-import .rooster-lms-import__body > * + :not(dialog) {
+	margin-block-start: 12px;
+}
+
+.rooster-lms-page-import :is(.rooster-lms-card, [data-rl-card]) .rooster-lms-import__section {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border-top: 0;
+}
+
+.rooster-lms-page-import :is(.rooster-lms-card, [data-rl-card]) .rooster-lms-import__section > summary {
+	padding-block: 0;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.rooster-lms-page-import .rooster-lms-import__section h3 {
+	margin: 20px 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Page: job_roles */
+.rooster-lms-page-job-roles :is(.rooster-lms-card__body, .rooster-admin-card__body) > .rooster-lms-object-actions {
+	margin: 0;
+}
+
+/* Page: live */
+.rooster-lms-page-live :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-live-views {
+	padding: var(--rl-space-4) 24px 0;
+}
+
+.rooster-lms-page-live .rooster-lms-live-tools__when {
+	padding-block-start: calc((var(--rl-control-h) - 1.4em) / 2);
+	line-height: 1.4;
+}
+
+.rooster-lms-page-live :is(.rooster-lms-live-tools__actions, #rooster-lms-card-live-delete .rooster-lms-live-actions, .rooster-lms-pro-live-accounts__actions) {
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-page-live :is(.rooster-lms-live-actions, .rooster-lms-pro-live-accounts__actions) > form {
+	margin: 0;
+}
+
+.rooster-lms-page-live :is(.rooster-lms-live-zoom-settings__actions, .rooster-lms-pro-live-accounts__submit, .rooster-lms-pro-zoom-hosts__actions) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2);
+	margin: 0;
+}
+
+/* Without JavaScript the add / edit form's placement, repeat and end parts stay visible (the server prints the ones
+   live.js would hide on load as hidden, contract §6.7; without the script nothing reveals them). */
+.no-js .rooster-lms-page-live :is(tr[data-rl-live-for], tr[data-rl-live-repeat])[hidden] {
+	display: table-row;
+}
+
+.no-js .rooster-lms-page-live :is(span[data-rl-live-repeat], input[data-rl-live-end-for])[hidden] {
+	display: inline;
+}
+
+/* Page: offerings */
+.rooster-lms-page-offerings :is(.rooster-lms-card__body, .rooster-admin-card__body) > :is(.rooster-lms-org-step, .rooster-lms-unit-step) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+/* Page: org_structure */
+.rooster-lms-page-org-structure :is(.rooster-lms-card__body, .rooster-admin-card__body) > :is(.rooster-lms-org-step, .rooster-lms-unit-step) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.rooster-lms-page-org-structure :is(.rooster-lms-card__body, .rooster-admin-card__body) > .rooster-lms-object-actions {
+	margin: 0;
+}
+
+/* Page: orgs */
+.rooster-lms-page-orgs #rooster-lms-card-orgs-add-unit .rooster-lms-unit-add-form > h3:first-of-type {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.rooster-lms-page-orgs .rooster-lms-unit-panel > h3,
+.rooster-lms-page-orgs .rooster-lms-levels-panel > h3,
+.rooster-lms-page-orgs .rooster-lms-types-panel > h3,
+.rooster-lms-page-orgs .rooster-lms-template-map > h3 {
+	margin: 20px 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.rooster-lms-page-orgs .rooster-lms-unit-panel > h3:first-child {
+	margin-top: 0;
+}
+
+.rooster-lms-page-orgs .rooster-lms-org-delete + .rooster-lms-org-delete {
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-page-orgs .rooster-lms-org-delete > h3 {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.rooster-lms-page-orgs :is(.rooster-lms-card__meta, .rooster-admin-card__meta) .rooster-lms-muted {
+	margin-inline-start: 8px;
+	font-weight: 400;
+}
+
+.rooster-lms-page-orgs .rooster-lms-org-plan__form p {
+	margin: 0 0 8px;
+}
+
+.rooster-lms-page-orgs [data-rl-card="c_orgs_builder"] .rooster-lms-structure-tab--builder {
+	margin: 0;
+}
+
+/* Page: packages (Pro) */
+.rooster-lms-page-packages :is(.rooster-lms-card--section, [data-rl-card]) > :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-table__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+/* Page: persons */
+.rooster-lms-admin.rooster-lms-page-persons .rooster-lms-person-editor :is(.rooster-lms-card--section, [data-rl-card]).rooster-lms-person-editor__section {
+	margin: 0;
+}
+
+.rooster-lms-admin.rooster-lms-page-persons .rooster-lms-person-editor__section :is(.rooster-lms-card__title, .rooster-admin-card__title) {
+	margin: 0;
+}
+
+/* Page: plan_bulk (Pro) */
+.rooster-lms-page-plan-bulk :is(.rooster-lms-card--section, [data-rl-card]) > :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-table__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+/* Page: programme_cohorts */
+.rooster-lms-page-programme-cohorts :is(.rooster-lms-card__body, .rooster-admin-card__body) > :is(.rooster-lms-org-step, .rooster-lms-unit-step) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+/* Page: revenue (Pro) */
+.rooster-lms-page-revenue :is(.rooster-lms-card--section, [data-rl-card]) > :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-table__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+/* Page: seat_pools */
+.rooster-lms-page-seat-pools :is(.rooster-lms-card__body, .rooster-admin-card__body) > :is(.rooster-lms-org-step, .rooster-lms-unit-step) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.rooster-lms-page-seat-pools :is(.rooster-lms-card__body, .rooster-admin-card__body) > .rooster-lms-object-actions {
+	margin: 0;
+}
+
+/* Page: unit_managers */
+.rooster-lms-page-unit-managers :is(.rooster-lms-card__body, .rooster-admin-card__body) > :is(.rooster-lms-org-step, .rooster-lms-unit-step) {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.rooster-lms-page-unit-managers :is(.rooster-lms-card__body, .rooster-admin-card__body) > .rooster-lms-object-actions {
+	margin: 0;
+}
+
+/* Repeater rows (persons, committees): the row's small buttons keep their narrow padding at the fields' 40 px, and a
+   two-line cell (a file and its address) starts at the row's top, so each line of the row is one height. */
+.rooster-lms-admin :is(.rooster-lms-row-buttons, .rooster-lms-media-field) .rooster-lms-button--sm {
+	min-height: var(--rl-control-h);
+}
+
+.rooster-lms-admin .rooster-lms-repeater__table > tbody > tr > td {
+	vertical-align: top;
+}
+
+/* W2 DSQ: the Designer's course picker (a documentation link without a course): the search on one line. */
+.rooster-lms-admin .rl-cb-picker__search {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+	margin: 0 0 var(--rl-space-3, 12px);
+}
+
+.rooster-lms-admin .rl-cb-picker__search .rooster-lms-input {
+	flex: 0 1 24rem;
+}
+
+/* A rank / order / position column is as narrow as its numbers (owner 2026-10-19, Favourites and ratings: "the
+   number cell is too large"): the head cell carries data-column="<key>" (DataTable::head). */
+.rooster-lms-admin .rooster-lms-table th[data-column="rank"],
+.rooster-lms-admin .rooster-lms-table th[data-column="position"],
+.rooster-lms-admin .rooster-lms-table th[data-column="n"] {
+	width: 1%;
+	white-space: nowrap;
+}
+
+/* Section colours on the pages (owner 2026-10-19, Rooster One's pattern; owner 2026-10-24: "the highlight colours ought
+   to match the main menu they belong to"): a page's PRIMARY BUTTONS and its tabs' INDICATOR take the colour of its
+   menu section. UI/Admin\Page prints data-rl-section from AdminMenuSections and, with it, the Rooster admin chrome
+   library's section class (rooster-admin-sec-rooster-lms--<section>), which sets --ra-sec, --ra-sec-ink and
+   --ra-sec-on from the one palette the menu bar's pills use (the library's Colour::css()); the cards inherit the
+   same variables, so a card wears the colour of the menu its page belongs to. The fallbacks below carry the same
+   values for a page without the chrome. Only those two: --rl-primary is set on the button elements themselves, never
+   on the page, because links, checkboxes, badges and the active tab's text read --rl-primary too (owner 2026-10-19:
+   "you also changed the link colours, so they are not legible" — the Progress pages' links had turned yellow).
+   Secondary, outline and destructive buttons are unchanged. Owner 2026-10-22: the buttons take the section's deep
+   ink with white text, as the active top-menu pill does (Rooster One's solid look; white on every ink: 5.6:1 or
+   better); the tabs' indicator keeps the section's fill. Progress is the exception (owner 2026-10-22): its yellow
+   with black text, as its current top-menu pill. */
+.rooster-lms-admin[data-rl-section="create"] {
+	--rl-tab-indicator: var(--ra-sec, #1e63ce);
+}
+.rooster-lms-admin[data-rl-section="create"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec-ink, #1e63ce);
+	--rl-primary-fg: #fff;
+}
+.rooster-lms-admin[data-rl-section="content"] {
+	--rl-tab-indicator: var(--ra-sec, #75beff);
+}
+.rooster-lms-admin[data-rl-section="content"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec-ink, #184fa6);
+	--rl-primary-fg: #fff;
+}
+.rooster-lms-admin[data-rl-section="assessment"] {
+	--rl-tab-indicator: var(--ra-sec, #8fe03a);
+}
+.rooster-lms-admin[data-rl-section="assessment"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec-ink, #3a680c);
+	--rl-primary-fg: #fff;
+}
+.rooster-lms-admin[data-rl-section="orgs"] {
+	--rl-tab-indicator: var(--ra-sec, #ff4d4d);
+}
+.rooster-lms-admin[data-rl-section="orgs"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec-ink, #eb0000);
+	--rl-primary-fg: #fff;
+}
+.rooster-lms-admin[data-rl-section="progress"] {
+	--rl-tab-indicator: var(--ra-sec, #ffde00);
+}
+.rooster-lms-admin[data-rl-section="progress"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec, #ffde00);
+	--rl-primary-fg: var(--ra-sec-on, #09090b);
+}
+.rooster-lms-admin[data-rl-section="packages"] {
+	--rl-tab-indicator: var(--ra-sec, #b794f6);
+}
+.rooster-lms-admin[data-rl-section="packages"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec-ink, #6b46c1);
+	--rl-primary-fg: #fff;
+}
+.rooster-lms-admin[data-rl-section="tools"] {
+	--rl-tab-indicator: var(--ra-sec, #a1a1aa);
+}
+.rooster-lms-admin[data-rl-section="tools"] :is(.rooster-lms-button--primary, .rooster-lms-button.wp-element-button, .button-primary:not(.button-link, .button-link-delete, .rooster-lms-button, .wp-color-result, [data-rl-skin="none"])) {
+	--rl-primary: var(--ra-sec-ink, #52525b);
+	--rl-primary-fg: #fff;
+}
+
+/* QR (owner 2026-10-20): the staff review's "Answer details" and "Correct this answer", Problem reports' rows. */
+.rooster-lms-answer-details,
+.rooster-lms-correct {
+	margin-block-start: 8px;
+	padding: 6px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #f6f7f7;
+}
+
+.rooster-lms-answer-details summary,
+.rooster-lms-correct summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.rooster-lms-answer-details__why {
+	margin: 6px 0;
+	font-weight: 600;
+}
+
+.rooster-lms-answer-details__list {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 2px 12px;
+	margin: 6px 0 0;
+}
+
+.rooster-lms-answer-details__list dt {
+	font-weight: 600;
+}
+
+.rooster-lms-answer-details__list dd {
+	margin: 0;
+}
+
+/* Owner 2026-10-20 ("give some space … make the UI more professional"): the correction form as a stack of sections
+   16px apart; the two ways as a pair of choices; only the chosen way's panel shown; the verdict and the points as
+   labelled fields in a row; what saving does beside the button. "Edit answers" uses the same panel and fields. */
+.rooster-lms-correct[open] > summary {
+	margin-block-end: 4px;
+}
+
+.rooster-lms-correct__form {
+	display: grid;
+	gap: 16px;
+	padding: 8px 4px 6px;
+}
+
+:is(.rooster-lms-correct__form, .rooster-lms-edit-answers) :is(fieldset, p, .rooster-lms-field) {
+	min-width: 0;
+	margin: 0;
+}
+
+:is(.rooster-lms-correct__form, .rooster-lms-edit-answers) fieldset {
+	padding: 0;
+	border: 0;
+}
+
+:is(.rooster-lms-correct__form, .rooster-lms-edit-answers) legend.rooster-lms-field__label {
+	float: left;
+	width: 100%;
+	margin: 0 0 8px;
+	padding: 0;
+	font-weight: 600;
+}
+
+:is(.rooster-lms-correct__form, .rooster-lms-edit-answers) legend.rooster-lms-field__label + * {
+	clear: both;
+}
+
+.rooster-lms-correct__choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.rooster-lms-correct__choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border: 1px solid var(--rl-input, #dcdcde);
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-background, #fff);
+	cursor: pointer;
+	transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rooster-lms-correct__choice:has(input:checked) {
+	border-color: var(--rl-foreground, #18181b);
+	box-shadow: inset 0 0 0 1px var(--rl-foreground, #18181b);
+}
+
+:is(.rooster-lms-correct__choice, .rooster-lms-correct__notify label, .rooster-lms-correct__option) input {
+	margin: 0;
+}
+
+.rooster-lms-correct__panel {
+	padding: 14px 16px;
+	border: 1px solid var(--rl-border, #dcdcde);
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-background, #fff);
+}
+
+.rooster-lms-correct__form:has(input[name="mode"][value="response"]:checked) .rooster-lms-correct__manual,
+.rooster-lms-correct__form:has(input[name="mode"][value="manual"]:checked) .rooster-lms-correct__response {
+	display: none;
+}
+
+.rooster-lms-correct__verdict.rooster-lms-form-row {
+	align-items: flex-start;
+	gap: 12px 24px;
+	margin: 0;
+}
+
+.rooster-lms-correct__verdict .rooster-lms-select {
+	min-width: 14rem;
+}
+
+.rooster-lms-correct__points {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.rooster-lms-correct__points .rooster-lms-input {
+	width: 6.5rem;
+}
+
+.rooster-lms-correct__points .rooster-lms-field__help {
+	margin: 0;
+	white-space: nowrap;
+}
+
+:is(.rooster-lms-correct__form, .rooster-lms-edit-answers) .rooster-lms-textarea {
+	width: 100%;
+	min-height: 76px;
+}
+
+.rooster-lms-correct__option,
+.rooster-lms-correct__notify label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-block: 4px;
+	cursor: pointer;
+}
+
+.rooster-lms-correct__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	padding-block-start: 14px;
+	border-block-start: 1px solid var(--rl-border, #dcdcde);
+}
+
+.rooster-lms-correct__actions .rooster-lms-field__help {
+	flex: 1 1 24rem;
+	max-width: 70ch;
+	margin: 0;
+}
+
+.rooster-lms-edit-answers {
+	display: grid;
+	gap: 16px;
+}
+
+.rooster-lms-edit-answers .rooster-lms-correct__manual {
+	margin-block-start: 12px;
+}
+
+.rooster-lms-edit-answers p.rooster-lms-correct__title {
+	margin: 0 0 12px;
+	font-weight: 600;
+}
+
+.rooster-lms-correct__raw {
+	padding: 6px 8px;
+	border-inline-start: 3px solid #dba617;
+	background: #fff;
+}
+
+/* UI wave 2: the door page's staff QR on the admin's attendance tab (the door page's own sheet sets the same rule), no
+   inline style. */
+.rooster-lms-door-qr {
+	max-width: 200px;
+	margin: 8px 0;
+}
+
+.rooster-lms-door-qr svg {
+	width: 100%;
+	height: auto;
+}

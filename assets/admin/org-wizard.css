@@ -1,0 +1,182 @@
+/*
+ * The organisations wizard (OW-U, design/OW-CONTRACT.md §4): the step indicator and the selectable choice cards of
+ * steps 1 and 2. Everything else is the design system's (cards, fields, tables, stat tiles, badges, notices).
+ */
+
+.rooster-lms-admin .rooster-lms-ow-steps ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2);
+	margin: 0 0 var(--rl-space-4);
+	padding: 0;
+	list-style: none;
+	counter-reset: none;
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li {
+	margin: 0;
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li > :is(a, span),
+.rooster-lms-admin .rooster-lms-ow-steps li {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li {
+	padding: var(--rl-space-1) var(--rl-space-3);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-pill);
+	background: var(--rl-card);
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li.is-done {
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li.is-current {
+	border-color: var(--rl-primary);
+	background: var(--rl-primary-soft);
+	color: var(--rl-primary-soft-fg);
+	font-weight: 600;
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps__n {
+	display: inline-grid;
+	place-items: center;
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 50%;
+	background: var(--rl-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-admin .rooster-lms-ow-steps li.is-current .rooster-lms-ow-steps__n {
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+}
+
+.rooster-lms-admin .rooster-lms-ow-choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+	gap: var(--rl-space-3);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	list-style: none;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choices--three {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.rooster-lms-admin .rooster-lms-ow-choices > li {
+	display: flex;
+	margin: 0;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice {
+	position: relative;
+	display: flex;
+	flex: 1;
+	gap: var(--rl-space-3);
+	align-items: flex-start;
+	padding: var(--rl-space-3) var(--rl-space-4);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+	color: var(--rl-card-fg);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice:hover {
+	border-color: var(--rl-ring);
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice:has(.rooster-lms-ow-choice__input:checked),
+.rooster-lms-admin .rooster-lms-ow-choice.is-selected {
+	border-color: var(--rl-primary);
+	box-shadow: 0 0 0 1px var(--rl-primary);
+	background: var(--rl-primary-soft);
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice:focus-within,
+.rooster-lms-admin a.rooster-lms-ow-choice:focus-visible {
+	outline: 2px solid var(--rl-focus);
+	outline-offset: 2px;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice__input {
+	margin-top: 0.2em;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-1);
+	min-width: 0;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice__title {
+	color: var(--rl-foreground);
+	font-weight: 600;
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice__letter {
+	display: inline-grid;
+	place-items: center;
+	width: 1.5em;
+	height: 1.5em;
+	margin-right: var(--rl-space-1);
+	border-radius: var(--rl-radius-sm);
+	background: var(--rl-muted);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1);
+}
+
+.rooster-lms-admin .rooster-lms-ow-choice__text {
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-admin .rooster-lms-ow-thumb {
+	display: block;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--rl-radius-sm);
+	object-fit: cover;
+}
+
+.rooster-lms-admin .rooster-lms-ow-thumb.is-empty {
+	background: var(--rl-muted);
+}
+
+.rooster-lms-admin .rooster-lms-ow-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2);
+	align-items: center;
+}
+
+.rooster-lms-admin .rooster-lms-ow-buttons form {
+	display: contents;
+}
+
+.rooster-lms-admin .rooster-lms-ow-findings {
+	display: grid;
+	gap: var(--rl-space-2);
+	margin-top: var(--rl-space-4);
+}

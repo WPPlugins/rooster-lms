@@ -1,0 +1,491 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field {
+	margin: 0 0 var(--rl-space-4);
+	min-width: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__label {
+	display: block;
+	margin: 0 0 6px;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__help,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__error {
+	margin: 6px 0 0;
+	font-size: var(--rl-text-xs);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__help {
+	color: var(--rl-muted-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__error {
+	color: var(--rl-destructive);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-select,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-textarea {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-shape-control);
+	background-color: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+	font-family: var(--rl-font);
+	font-size: var(--rl-text-sm);
+	transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-select {
+	min-height: var(--rl-control-h);
+	height: var(--rl-control-h);
+	padding: 0 12px;
+	line-height: normal;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-select {
+	padding-inline-end: 28px;
+}
+
+:is(.rooster-lms, .rooster-lms-admin, .rooster-lms-upload) input[type="file"] {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: var(--rl-control-h);
+	height: var(--rl-control-h);
+	padding: 4px 12px 4px 4px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-shape-control);
+	background: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-muted-fg);
+	font-family: var(--rl-font);
+	font-size: var(--rl-text-sm);
+	line-height: calc(var(--rl-control-h) - 10px);
+	cursor: pointer;
+}
+
+:is(.rooster-lms, .rooster-lms-admin, .rooster-lms-upload) input[type="file"]::file-selector-button {
+	box-sizing: border-box;
+	height: calc(var(--rl-control-h) - 10px);
+	margin: 0 12px 0 0;
+	padding: 0 12px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-shape-button);
+	background: var(--rl-secondary);
+	color: var(--rl-secondary-fg);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 0.12s ease;
+}
+
+:is(.rooster-lms, .rooster-lms-admin, .rooster-lms-upload) input[type="file"]:hover::file-selector-button {
+	background: var(--rl-border);
+}
+
+:is(.rooster-lms, .rooster-lms-admin, .rooster-lms-upload) input[type="file"]:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input[type="color"] {
+	box-sizing: border-box;
+	width: 3rem;
+	min-height: var(--rl-control-h);
+	height: var(--rl-control-h);
+	margin: 0;
+	padding: 2px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-shape-control);
+	background: var(--rl-background);
+	vertical-align: middle;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-textarea {
+	min-height: 88px;
+	padding: 8px 12px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea):focus {
+	outline: none;
+	border-color: var(--rl-ring);
+	box-shadow: var(--rl-field-focus, var(--rl-focus));
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea)[aria-invalid="true"] {
+	border-color: var(--rl-destructive);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-input, .rooster-lms-select, .rooster-lms-textarea):disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-check {
+	display: inline-flex;
+	align-items: center;
+	text-align: start;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	gap: var(--rl-space-2);
+	min-height: 24px;
+	font-size: var(--rl-text-sm);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input:is([type="checkbox"], [type="radio"]) {
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	width: 1.125rem;
+	min-width: 1.125rem;
+	height: 1.125rem;
+	margin-block: 0;
+	padding: 0;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-sm);
+	background: var(--rl-background) no-repeat center / 0.75rem;
+	box-shadow: var(--rl-shadow-sm);
+	cursor: pointer;
+	vertical-align: middle;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input[type="radio"] {
+	border-radius: 50%;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input:is([type="checkbox"], [type="radio"]):hover {
+	border-color: var(--rl-ring);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input:is([type="checkbox"], [type="radio"]):focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input[type="checkbox"]:checked {
+	border-color: var(--rl-primary);
+	background-color: var(--rl-primary);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input[type="checkbox"]:indeterminate {
+	border-color: var(--rl-primary);
+	background-color: var(--rl-primary);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-width='2.4' d='M4 8h8'/%3E%3C/svg%3E");
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input[type="radio"]:checked {
+	border-color: var(--rl-primary);
+	background-color: var(--rl-primary);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3.2' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+:is(.rooster-lms, .rooster-lms-admin) input:is([type="checkbox"], [type="radio"]):disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+body:not(.wp-admin) .rooster-lms input:is([type="checkbox"], [type="radio"]) {
+	display: inline-grid;
+	place-content: center;
+	width: var(--rl-check-size, 1.25rem);
+	min-width: var(--rl-check-size, 1.25rem);
+	height: var(--rl-check-size, 1.25rem);
+	border: 1px solid color-mix(in srgb, var(--rl-foreground) 48%, transparent);
+	border-radius: min(var(--rl-shape-control), 0.25rem);
+	background: var(--rl-background);
+	box-shadow: none;
+	color: var(--rl-foreground);
+	accent-color: var(--rl-foreground);
+}
+
+body:not(.wp-admin) .rooster-lms input[type="radio"] {
+	border-radius: 50%;
+}
+
+body:not(.wp-admin) .rooster-lms input:is([type="checkbox"], [type="radio"])::before {
+	content: "";
+	display: block;
+	width: 0.75rem;
+	height: 0.75rem;
+	background: var(--rl-foreground);
+	clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+	transform: scale(0);
+	transition: transform 0.1s ease;
+}
+
+body:not(.wp-admin) .rooster-lms input[type="radio"]::before {
+	width: 0.625rem;
+	height: 0.625rem;
+	border-radius: 50%;
+	clip-path: none;
+}
+
+body:not(.wp-admin) .rooster-lms input[type="checkbox"]:indeterminate::before {
+	height: 2px;
+	clip-path: none;
+	transform: scale(1);
+}
+
+body:not(.wp-admin) .rooster-lms input:is([type="checkbox"], [type="radio"]):is(:checked, :indeterminate) {
+	border-color: color-mix(in srgb, var(--rl-foreground) 80%, transparent);
+	background: var(--rl-background);
+}
+
+body:not(.wp-admin) .rooster-lms input:is([type="checkbox"], [type="radio"]):checked::before {
+	transform: scale(1);
+}
+
+body:not(.wp-admin) .rooster-lms input:is([type="checkbox"], [type="radio"]):hover {
+	border-color: color-mix(in srgb, var(--rl-foreground) 80%, transparent);
+}
+
+/* The ring the rule above took away (FE-F1). */
+body:not(.wp-admin) .rooster-lms input:is([type="checkbox"], [type="radio"]):focus-visible {
+	box-shadow: var(--rl-focus);
+}
+
+@supports (appearance: base-select) {
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select,
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select::picker(select) {
+		appearance: base-select;
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select {
+		position: relative;
+		align-items: center;
+		align-content: center;
+		padding-inline-end: 2.25rem;
+		background-image: none;
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select::picker-icon {
+		content: "";
+		position: absolute;
+		top: 50%;
+		inset-inline-end: 0.75rem;
+		width: 1rem;
+		height: 1rem;
+		margin-block-start: -0.5rem;
+		background: var(--rl-muted-fg);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+		transition: rotate 0.15s ease;
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select:open::picker-icon {
+		rotate: 180deg;
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select::picker(select) {
+		margin-block: 0.25rem;
+		padding: 0.25rem;
+		border: 1px solid var(--rl-border);
+		border-radius: var(--rl-shape-control);
+		background: var(--rl-background);
+		box-shadow: var(--rl-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+		color: var(--rl-foreground);
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select option {
+		gap: 0.5rem;
+		min-height: 2.25rem;
+		padding: 0.375rem 0.625rem;
+		border-radius: calc(var(--rl-shape-control) * 0.75);
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select option:is(:hover, :focus-visible) {
+		outline: none;
+		background: var(--rl-muted);
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select option:checked {
+		font-weight: 600;
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-select option::checkmark {
+		order: 1;
+		margin-inline-start: auto;
+	}
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-check input {
+	flex: 0 0 auto;
+	margin: 0;
+	accent-color: var(--rl-primary);
+}
+
+/* C2@2: 16 px on phones (iOS zooms into less). */
+
+@media (max-width: 782px) {
+
+	body:not(.wp-admin) .rooster-lms :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"]), select, textarea) {
+		font-size: max(1rem, 16px);
+	}
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldset {
+	min-width: 0;
+	margin: 0 0 var(--rl-space-4);
+	padding: var(--rl-space-3) var(--rl-space-4);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-card);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldset > legend {
+	padding: 0 var(--rl-space-1);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-form-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--rl-space-2) var(--rl-space-3);
+	margin: 0 0 var(--rl-space-3);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-form-row > .rooster-lms-field {
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__control > input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
+	vertical-align: middle;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow--wide > .rooster-lms-fieldrow__control > :is(input:not([type="checkbox"], [type="radio"]), textarea) {
+	width: 100%;
+	max-width: 40rem;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__control > .rooster-lms-field__help {
+	max-width: 65ch;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__control > .rooster-lms-field__help + .rooster-lms-field__help {
+	margin-block-start: var(--rl-space-1);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__unit {
+	margin-inline-start: var(--rl-space-2);
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--rl-space-2) var(--rl-space-4);
+}
+
+@media (max-width: 960px) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 781px) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow > .rooster-lms-fieldrow__label {
+		padding-block-start: 0;
+	}
+}
+
+@media (max-width: 600px) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-field__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rooster-lms-input-group {
+	display: flex;
+	align-items: stretch;
+	width: 18rem;
+	min-width: 0;
+	max-width: 100%;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input-group > input.rooster-lms-input[type="search"] {
+	flex: 1 1 auto;
+	box-sizing: border-box;
+	width: auto;
+	min-width: 0;
+	height: var(--rl-control-h);
+	min-height: var(--rl-control-h);
+	margin: 0;
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input-group > input.rooster-lms-input[type="search"]:focus {
+	position: relative;
+	z-index: 1;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input-group > button.rooster-lms-input-group__button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--rl-control-h);
+	height: var(--rl-control-h);
+	min-width: 0;
+	min-height: var(--rl-control-h);
+	margin: 0;
+	margin-inline-start: -1px;
+	padding: 0;
+	border: 1px solid var(--rl-primary);
+	border-radius: 0;
+	border-start-end-radius: var(--rl-radius-md);
+	border-end-end-radius: var(--rl-radius-md);
+	background: var(--rl-primary);
+	box-shadow: none;
+	color: var(--rl-primary-fg);
+	font-size: var(--rl-text-sm);
+	line-height: 1;
+	text-transform: none;
+	cursor: pointer;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input-group > button.rooster-lms-input-group__button:hover {
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+	filter: brightness(0.94);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-input-group > button.rooster-lms-input-group__button:focus-visible {
+	position: relative;
+	z-index: 1;
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-input-group__button > svg {
+	display: block;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-report__filters, .rooster-lms-org-portal__picker) > .rooster-lms-field {
+	display: flex;
+	flex-direction: column;
+}

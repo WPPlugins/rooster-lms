@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/org-catalogue",
+	"version": "0.5.0",
+	"title": "Organisation catalogue",
+	"category": "rooster-lms",
+	"icon": "category",
+	"description": "The organisation's course catalogue: a course tree for site administrators, the assigned courses for managers.",
+	"keywords": [
+		"catalogue",
+		"courses",
+		"enroller",
+		"organisation",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"orgId": {
+			"type": "number",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-dialog", "rooster-lms-portal" ],
+	"viewScriptModule": "file:./view.js"
+}

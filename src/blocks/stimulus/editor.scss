@@ -1,0 +1,22 @@
+// The stimulus block in the editor (QT S8): a framed passage with its file.
+.rooster-lms-stimulus {
+	padding: 12px 16px;
+	border-left: 4px solid var(--rl-primary, #18181b);
+	border-radius: 8px;
+	background: var(--rl-muted, #f4f4f5);
+
+	.rooster-lms-stimulus__kicker {
+		margin: 0 0 8px;
+		color: var(--rl-muted-fg, #71717a);
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+
+	.rooster-lms-stimulus__media {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		margin-top: 8px;
+	}
+}

@@ -1,0 +1,483 @@
+/**
+ * Our pieces on the Rooster admin chrome (Admin\Home\HomeModule, since 24 Oct 2026): the Home page's cards (the Pro
+ * trial, the one-click signup, the Rooster account box, "what Pro adds", "what else you can add", the demo course),
+ * the Create page's grid and the "Designer" and language switches in the menu bar. Taken as they were from
+ * chrome.css, whose chrome rules went with the chrome to the library; on the kit's tokens (assets/ui, Assets::UI).
+ */
+
+/* ── Our tokens are the chrome's (moved here from the library's adoption layer, adopt/rooster-lms.css, when that
+   layer went: UI-PLAN Phase 4's end, 26 Oct 2026; there since 0.41.0). Every `--rl-*` colour, shape, type and
+   metric token the LMS's stylesheets read is the chrome's token on a chrome screen, light-dark pairs: the LMS's kit,
+   a port of the same design language, follows the chrome's values and the owner's scheme (its own dark block,
+   `.rooster-lms-dark` and the device's scheme, never fired under the chrome). The brand colours, the spacing scale and
+   the shell widths stay the LMS's. Our markup on a chrome screen is the library's own (its builders print it); these
+   tokens serve what stays ours there: the screens' layout, the tables' and the tree's own sheets. ── */
+.rooster-admin-has-chrome {
+	--rl-background: var(--ra-background);
+	--rl-foreground: var(--ra-foreground);
+	--rl-card: var(--ra-card);
+	--rl-card-fg: var(--ra-card-foreground);
+	--rl-muted: var(--ra-muted);
+	--rl-muted-fg: var(
+		--ra-secondary-foreground
+	); /* the LMS's own value (#52525b, 7:1 on white): the kit's secondary text, not its lighter muted grey (0.46.3) */
+	--rl-accent: var(--ra-muted);
+	--rl-accent-fg: var(--ra-foreground);
+	--rl-border: var(--ra-border);
+	--rl-input: var(--ra-input);
+	--rl-ring: var(--ra-ring);
+	--rl-track: var(--ra-input);
+	--rl-thead-bg: var(
+		--ra-muted
+	); /* the kit head's fill: the bulk bar over the head row and the matrix head match it (0.45.8) */
+	--rl-row-hover: color-mix(in srgb, var(--ra-accent) 5%, var(--ra-background));
+	--rl-focus: var(--ra-shadow-focus);
+	--rl-field-focus: var(--ra-shadow-focus);
+	--rl-shadow-sm: var(--ra-shadow-sm);
+	--rl-shadow-md: var(--ra-shadow-pop);
+	--rl-font: var(--ra-font-sans);
+	--rl-radius: var(--ra-radius-lg);
+	--rl-radius-sm: var(--ra-radius-sm);
+	--rl-radius-md: var(--ra-radius-md);
+	--rl-radius-lg: var(--ra-radius-lg);
+	--rl-radius-pill: var(--ra-shape-chip);
+	--rl-shape-button: var(--ra-shape-button);
+	--rl-shape-control: var(--ra-shape-control);
+	--rl-shape-card: var(--ra-shape-card);
+	--rl-shape-chip: var(--ra-shape-chip);
+	--rl-shape-panel: var(--ra-shape-dialog);
+	--rl-text-2xs: var(--ra-text-2xs);
+	--rl-text-xs: var(--ra-text-xs);
+	--rl-text-sm: var(--ra-text-sm);
+	--rl-text-base: var(--ra-text-base);
+	--rl-label-w: var(--ra-label-w);
+	--rl-control-h: 2rem;
+	--rl-control-h-sm: 1.75rem;
+	--rl-control-h-lg: 2.5rem;
+	--rl-table-font: var(--ra-text-sm);
+	--rl-primary: var(--ra-accent);
+	--rl-primary-fg: var(--ra-accent-on);
+	--rl-secondary: var(--ra-muted);
+	--rl-secondary-fg: var(--ra-foreground);
+	--rl-success: var(--ra-success);
+	--rl-success-fg: var(--ra-success-on);
+	--rl-warning: var(--ra-warning);
+	--rl-warning-fg: var(--ra-warning-on);
+	--rl-destructive: var(--ra-destructive);
+	--rl-destructive-fg: var(--ra-destructive-on);
+	--rl-info: var(--ra-info);
+	--rl-info-fg: var(--ra-info-on);
+	--rl-mono: var(--ra-foreground);
+	--rl-mono-fg: var(--ra-background);
+	--rl-primary-soft: color-mix(in srgb, var(--ra-accent) 12%, var(--ra-background));
+	--rl-primary-soft-fg: color-mix(in srgb, var(--ra-accent) 85%, var(--ra-foreground));
+	--rl-secondary-soft: var(--ra-muted);
+	--rl-secondary-soft-fg: var(--ra-secondary-foreground);
+	--rl-success-soft: var(--ra-success-soft);
+	--rl-success-soft-fg: var(--ra-success-foreground);
+	--rl-warning-soft: var(--ra-warning-soft);
+	--rl-warning-soft-fg: var(--ra-warning-soft-foreground);
+	--rl-destructive-soft: color-mix(in srgb, var(--ra-destructive) 10%, var(--ra-background));
+	--rl-destructive-soft-fg: light-dark(
+		color-mix(in srgb, var(--ra-destructive) 85%, black),
+		color-mix(in srgb, var(--ra-destructive) 70%, white)
+	);
+	--rl-info-soft: var(--ra-info-soft);
+	--rl-info-soft-fg: light-dark(
+		color-mix(in srgb, var(--ra-info) 75%, black),
+		color-mix(in srgb, var(--ra-info) 60%, white)
+	);
+	--rl-mono-soft: var(--ra-muted);
+	--rl-mono-soft-fg: var(--ra-foreground);
+	--rl-tone-secondary: var(--ra-secondary-foreground);
+	--rl-tone-muted: var(--ra-muted-foreground);
+	--rl-tone-danger: light-dark(
+		color-mix(in srgb, var(--ra-destructive) 85%, black),
+		color-mix(in srgb, var(--ra-destructive) 70%, white)
+	);
+	--rl-tone-warning: var(--ra-warning-soft-foreground);
+	--rl-tone-success: var(--ra-success-foreground);
+	--rl-tone-info: light-dark(
+		color-mix(in srgb, var(--ra-info) 75%, black),
+		color-mix(in srgb, var(--ra-info) 60%, white)
+	);
+	--rl-tone-danger-fill: var(--ra-destructive);
+	--rl-tone-warning-fill: var(--ra-warning);
+	--rl-tone-success-fill: var(--ra-success);
+	--rl-tone-info-fill: var(--ra-info);
+	--rl-tone-danger-wash: color-mix(in srgb, var(--ra-destructive) 6%, var(--ra-background));
+	--rl-tone-warning-wash: var(--ra-warning-soft);
+	--rl-tone-success-wash: var(--ra-success-wash);
+	--rl-tone-info-wash: var(--ra-info-wash);
+	--rl-tone-success-pale: var(--ra-success-wash);
+	--rl-tone-danger-pale: color-mix(in srgb, var(--ra-destructive) 4%, var(--ra-background));
+}
+
+/* The scoped wrapper of the two switches in the menu bar (HomeModule::menubar_tools(): the kit's toggle rules live
+   under .rooster-lms-admin): no box of its own, the pills are items of the chrome's tools row. */
+.rooster-lms-menubar-tools {
+	display: contents;
+}
+
+.rooster-lms-editor-pref {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--rl-input);
+	border-radius: 20px;
+	background: var(--rl-background);
+}
+
+.rooster-lms-editor-pref .rooster-lms-toggle {
+	min-height: 0;
+	gap: 6px;
+	font-size: var(--rl-text-sm);
+	white-space: nowrap;
+}
+
+.rooster-lms-editor-pref[aria-busy="true"] {
+	opacity: 0.7;
+}
+
+.rooster-lms-trial,
+.rooster-lms-proadds {
+	margin-block-start: 20px;
+	padding: 20px;
+	border: 1px solid var(--rooster-lms-pro-border);
+	border-radius: 12px;
+	background: var(--rl-background);
+	scroll-margin-top: 140px;
+}
+
+.rooster-lms-trial h2,
+.rooster-lms-proadds h2 {
+	margin-block-start: 0;
+}
+
+.rooster-lms-trial__lead {
+	max-width: 80ch;
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-trial__credits strong {
+	color: #6b46c1; /* the Packages section's ink (the trial is a Packages matter; the Home has no section of its own) */
+}
+
+.rooster-lms-trial__pricing {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 14px;
+	margin-block: 10px;
+}
+
+.rooster-lms-trial__pricing .rooster-lms-trial__price {
+	margin: 0;
+	font-weight: 600;
+}
+
+.rooster-lms-trial .rooster-lms-trial__tiers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+
+.rooster-lms-trial .rooster-lms-trial__tiers li {
+	margin: 0;
+	white-space: nowrap;
+}
+
+.rooster-lms-trial__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-block: 14px 4px;
+}
+
+.rooster-lms-trial__subhead,
+.rooster-lms-account__subhead {
+	margin-block: 20px 6px;
+	font-size: var(--rl-text-base);
+}
+
+.rooster-lms-proadds__group h4 {
+	margin-block: 10px 6px;
+}
+
+.rooster-lms-trial ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-trial li {
+	margin: 0 0 8px;
+}
+
+.rooster-lms-trial li span {
+	color: var(--rl-tone-secondary);
+}
+
+.rooster-lms-signup {
+	margin-block: 14px 4px;
+}
+
+.rooster-lms-signup > summary {
+	display: inline-flex;
+	cursor: pointer;
+	list-style: none;
+}
+
+.rooster-lms-signup > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-signup__body,
+.rooster-lms-signup.is-waiting {
+	max-width: 640px;
+	margin-block-start: 10px;
+	padding: 14px;
+	border: 1px solid var(--rl-border);
+	border-radius: 8px;
+	background: var(--rl-muted);
+}
+
+.rooster-lms-signup__body .rooster-lms-input {
+	width: 100%;
+}
+
+.rooster-lms-signup__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 0 12px;
+}
+
+.rooster-lms-signup.is-waiting p {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-block-start: 0;
+}
+
+.rooster-lms-signup__spinner {
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--rl-border);
+	border-block-start-color: var(--rooster-lms-link);
+	border-radius: 50%;
+	animation: rooster-lms-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-signup__spinner {
+			animation: none;
+	}
+}
+
+.rooster-lms-account {
+	margin-block-start: 18px;
+	border: 1px solid var(--rl-border);
+	border-radius: 8px;
+	background: var(--rl-muted);
+	scroll-margin-top: 140px;
+}
+
+.rooster-lms-account > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	padding: 10px 14px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.rooster-lms-account > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-account > summary::before {
+	content: "\25B8";
+	flex: none;
+	color: var(--rl-tone-secondary);
+	font-size: 12px;
+}
+
+.rooster-lms-account[open] > summary::before {
+	content: "\25BE";
+}
+
+.rooster-lms-account__title {
+	font-weight: 600;
+}
+
+.rooster-lms-account__hint {
+	color: var(--rl-tone-secondary);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-account__body {
+	padding: 0 14px 14px;
+}
+
+.rooster-lms-account__body .rooster-lms-input {
+	width: min(520px, 100%);
+}
+
+.rooster-lms-account__facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+	margin: 0 0 10px;
+}
+
+.rooster-lms-account__facts > div {
+	display: contents;
+}
+
+.rooster-lms-account__facts dt {
+	font-weight: 600;
+}
+
+.rooster-lms-account__facts dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-account__note {
+	color: var(--rl-tone-secondary);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-account__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.rooster-lms-account__inline {
+	display: inline;
+	margin: 0;
+}
+
+.rooster-lms-account__addons {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-account__addons li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	padding-block: 8px;
+	border-block-start: 1px solid var(--rl-border);
+}
+
+.rooster-lms-account__state {
+	color: var(--rl-tone-secondary);
+}
+
+.rooster-lms-account__state.is-on {
+	color: var(--rl-tone-success);
+}
+
+.rooster-lms-account__state.is-hold {
+	color: var(--rooster-lms-hold);
+}
+
+.rooster-lms-account__why {
+	color: var(--rl-tone-secondary);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-proadds__groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 8px 32px;
+}
+
+.rooster-lms-proadds ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-proadds li {
+	margin: 0 0 8px;
+}
+
+.rooster-lms-proadds li span {
+	color: var(--rl-tone-secondary);
+}
+
+.rooster-lms-more__steps {
+	margin: 8px 0 0;
+	padding-inline-start: 1.4em;
+	list-style: decimal;
+}
+
+.rooster-lms-more__steps li {
+	margin: 0 0 6px;
+}
+
+.rooster-lms-more__note {
+	color: var(--rl-tone-secondary);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-createpage__title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 8px 0 4px;
+	color: var(--rl-foreground);
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.rooster-lms-createpage__title .rooster-lms-icon {
+	color: var(--ra-sec-ink, #1e63ce); /* the Create section's ink, from the chrome library's section class on the page */
+}
+
+.rooster-lms-createpage__lead {
+	margin: 0 0 16px;
+	color: var(--rl-tone-secondary);
+}
+
+.rooster-lms-createpage__grid {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: 20px;
+}
+
+.rooster-lms-createpage__stack {
+	display: grid;
+	gap: 20px;
+}
+
+.rooster-lms-createpage__stack[hidden] {
+	display: none;
+}
+
+@media screen and (max-width: 1100px) {
+	.rooster-lms-createpage__grid {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.rooster-lms-dropdown__cols:not(.is-stacked),
+	.rooster-lms-createpage__grid {
+			grid-template-columns: minmax(0, 1fr);
+	}
+}

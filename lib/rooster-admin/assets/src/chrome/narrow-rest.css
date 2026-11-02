@@ -1,0 +1,20 @@
+/* stylelint-disable no-duplicate-selectors -- the responsive variants of recipes declared above, grouped here */
+.rooster-admin-topbar {
+	@apply max-sm:-ms-2.5 max-sm:px-2.5 max-sm:py-3;
+}
+
+.rooster-admin-eco {
+	@apply max-sm:hidden;
+}
+
+.rooster-admin-stickytop {
+	@apply max-sm:static max-sm:me-2.5;
+}
+
+.rooster-admin-dropdown {
+	@apply max-sm:min-w-[min(280px,calc(100vw-40px))];
+}
+
+.rooster-admin-dropdown__cols:not(.is-stacked) {
+	@apply max-sm:grid-cols-1;
+}

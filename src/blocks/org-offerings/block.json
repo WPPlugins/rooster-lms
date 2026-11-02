@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/org-offerings",
+	"version": "1.0.0",
+	"title": "Organisation offerings",
+	"category": "rooster-lms",
+	"icon": "calendar-alt",
+	"description": "The organisation's offerings (runs of its courses): open, closed and archived, with their learners.",
+	"keywords": [
+		"offerings",
+		"runs",
+		"courses",
+		"organisation",
+		"organization",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"orgId": {
+			"type": "number",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-ui-tabs", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-dialog", "rooster-lms-portal" ]
+}

@@ -1,0 +1,22 @@
+/*
+ * The alias recipes of the demo product (the migration kit, PLAN §11): the demo's mock legacy card classes take the
+ * chrome's card anatomy under `.rooster-admin-adopt`, with no change to the page's HTML. One line per class (since
+ * 0.58.0 truly: the one card skin's utilities); the table of a real product (rooster-one.css) is written the same way
+ * from its class inventory.
+ */
+
+.rooster-admin-adopt .demo-card {
+	@apply ra-card mb-5;
+}
+
+.rooster-admin-adopt .demo-card__head {
+	@apply ra-card-head;
+}
+
+.rooster-admin-adopt .demo-card__head > h2 {
+	@apply m-0 flex-auto p-0 text-md font-semibold text-foreground;
+}
+
+.rooster-admin-adopt .demo-card__body {
+	@apply ra-card-body;
+}

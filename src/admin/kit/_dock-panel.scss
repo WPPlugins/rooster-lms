@@ -1,0 +1,70 @@
+// Kit (owner 2026-10-23): a dock panel's frame (kit/dock-panel.js) under an
+// app's class prefix. Docked, a sticky column of its own; floating, fixed over
+// the page, resizable from its corner, folded to its head. The head and its
+// buttons come from assets/ui/dock.css (.rooster-lms-dock__head). Used by the
+// Designer's outline (rl-cb) and the Structure Builder's details pane (rl-ob).
+
+@mixin panel($p, $top: 56px) {
+	.#{$p}-dock.rooster-lms-dock {
+		--rl-dock-head-h: 40px;
+		position: sticky;
+		inset-block-start: calc(var(--wp-admin--admin-bar--height, 32px) + #{$top});
+		min-width: 0;
+	}
+
+	.#{$p}-dock .#{$p}-dock__panel {
+		box-sizing: border-box;
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - #{$top + 16px});
+		overflow: auto;
+		// Filled after load: the scrollbar's room kept from the first
+		// paint, so nothing beside it moves when the list grows past
+		// the panel (the owner, 26 Oct 2026).
+		scrollbar-gutter: stable;
+		padding: var(--rl-space-4, 16px);
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-lg, 0.5rem);
+		background: var(--rl-card, #fff);
+	}
+
+	.#{$p}-dock.is-floating {
+		position: static;
+	}
+
+	.#{$p}-dock.is-floating .#{$p}-dock__panel {
+		position: fixed;
+		// Above the chrome's sticky bars (their head was out of reach
+		// under them, the owner, 26 Oct 2026), under the side menu's
+		// flyouts (9990) and the dialogs.
+		z-index: calc(var(--ra-z-sticky, 9980) + 1);
+		min-width: 240px;
+		min-height: 120px;
+		max-height: none;
+		resize: both;
+		box-shadow:
+			0 10px 30px -8px rgba(9, 9, 11, 0.18),
+			0 2px 6px -2px rgba(9, 9, 11, 0.08);
+
+		&.is-folded {
+			min-height: 0;
+			resize: none;
+			overflow: hidden;
+		}
+	}
+
+	.#{$p}-dock.is-floating .#{$p}-dock__head {
+		position: sticky;
+		inset-block-start: calc(-1 * var(--rl-space-4, 16px));
+		z-index: 1;
+		cursor: move;
+		touch-action: none;
+	}
+
+	.#{$p}-dock .#{$p}-dock__panel.is-folded .#{$p}-dock__head {
+		margin-block-end: calc(-1 * var(--rl-space-4, 16px));
+		border-block-end: 0;
+	}
+
+	.#{$p}-dock .#{$p}-dock__panel.is-folded [data-rl-dock-fold] svg {
+		transform: rotate(180deg);
+	}
+}

@@ -1,0 +1,81 @@
+import { __ } from '@wordpress/i18n';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import { PanelBody, ToggleControl } from '@wordpress/components';
+import ServerSideRender from '@wordpress/server-side-render';
+import metadata from './block.json';
+
+/**
+ * What the block looks like where there is no post to follow (the Site Editor's templates).
+ */
+function Placeholder() {
+	return (
+		<nav
+			className="rooster-lms rooster-lms-breadcrumbs is-placeholder"
+			aria-label={ __( 'Breadcrumb', 'rooster-lms' ) }
+		>
+			<ol className="rooster-lms-breadcrumbs__list">
+				<li className="rooster-lms-breadcrumbs__item">
+					{ __( 'Home', 'rooster-lms' ) }
+				</li>
+				<li className="rooster-lms-breadcrumbs__item">
+					{ __( 'Courses', 'rooster-lms' ) }
+				</li>
+				<li className="rooster-lms-breadcrumbs__item">
+					{ __( 'Category', 'rooster-lms' ) }
+				</li>
+				<li className="rooster-lms-breadcrumbs__item is-current">
+					{ __( 'Current course or lesson', 'rooster-lms' ) }
+				</li>
+			</ol>
+		</nav>
+	);
+}
+
+export default function Edit( { attributes, setAttributes, context } ) {
+	const { showHome, showArchive, showCurrent } = attributes;
+	const postId = context && context.postId ? context.postId : 0;
+	return (
+		<>
+			<InspectorControls>
+				<PanelBody title={ __( 'Settings', 'rooster-lms' ) }>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show home', 'rooster-lms' ) }
+						checked={ showHome }
+						onChange={ ( value ) =>
+							setAttributes( { showHome: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show the courses page', 'rooster-lms' ) }
+						checked={ showArchive }
+						onChange={ ( value ) =>
+							setAttributes( { showArchive: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show the current page', 'rooster-lms' ) }
+						checked={ showCurrent }
+						onChange={ ( value ) =>
+							setAttributes( { showCurrent: value } )
+						}
+					/>
+				</PanelBody>
+			</InspectorControls>
+			<div { ...useBlockProps() }>
+				{ postId > 0 ? (
+					<ServerSideRender
+						block={ metadata.name }
+						attributes={ attributes }
+						urlQueryArgs={ { post_id: postId } }
+						EmptyResponsePlaceholder={ Placeholder }
+					/>
+				) : (
+					<Placeholder />
+				) }
+			</div>
+		</>
+	);
+}

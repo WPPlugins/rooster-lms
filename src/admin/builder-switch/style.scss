@@ -1,0 +1,86 @@
+// The block editor's "Rooster LMS Designer" panel (W2 cb2):
+// a few rules on top of the editor's own look.
+.rl-bs {
+
+	.rl-bs-open {
+		justify-content: center;
+		width: 100%;
+	}
+
+	.rl-bs-muted {
+		color: #757575;
+		font-size: 12px;
+	}
+
+	.rl-bs-error {
+		color: #cc1818;
+	}
+
+	.rl-bs-heading {
+		margin: 16px 0 4px;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.rl-bs-links,
+	.rl-bs-courses {
+		margin: 0 0 8px;
+		padding: 0;
+		list-style: none;
+
+		li {
+			margin: 0 0 6px;
+		}
+	}
+
+	.rl-bs-courses .rl-bs-open {
+		margin-block-start: 4px;
+	}
+
+	.rl-bs-add {
+		display: grid;
+		gap: 4px;
+		margin: 8px 0;
+
+		select {
+			width: 100%;
+		}
+	}
+
+	.rl-persons-links__list {
+		margin: 0 0 8px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rl-persons-links__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+		margin: 0 0 8px;
+		padding-block-end: 8px;
+		border-block-end: 1px solid #e0e0e0;
+
+		select,
+		input {
+			flex: 1 1 100%;
+		}
+	}
+
+	.rl-persons-links__name {
+		flex: 1 1 100%;
+		font-weight: 600;
+	}
+
+	.rl-persons-links__found {
+		margin: 4px 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rl-persons-links__add input {
+		width: 100%;
+	}
+}

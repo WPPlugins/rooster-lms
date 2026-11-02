@@ -1,0 +1,27 @@
+/* stylelint-disable @stylistic/max-line-length, declaration-no-important -- plain CSS without a build step; TimelineJS sets its fonts with !important. */
+
+/* H5PL: Timeline (H5P.Timeline 1.1, TimelineJS 1): the site's font for every text (TimelineJS forces Georgia and Helvetica with !important), the marker line and the flags on the tokens. */
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-storyjs,
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-storyjs :is(p, blockquote, h1, h2, h3, h4, h5, h6, .date, .twitter, .vcard, .messege, .credit, .caption, .zoom-in, .zoom-out, .back-home, .time-interval div, .time-interval-major div, .nav-container) {
+	font-family: var(--rl-h5p-font) !important;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-storyjs :is(h1, h2, h3) {
+	color: var(--rl-h5p-fg);
+	font-weight: 600;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-storyjs :is(p, blockquote) {
+	color: var(--h5p-theme-text-secondary);
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-timeline .vco-navigation .timenav .content .marker.active .flag .flag-content :is(h3, h4),
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-timeline .vco-navigation .timenav .content .marker .flag .flag-content :is(h3, h4) {
+	font-family: var(--rl-h5p-font) !important;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-timeline .vco-navigation .timenav .time .time-interval-minor .minor,
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-timeline .vco-timeline .vco-navigation .timenav-background .timenav-line {
+	background-color: var(--rl-h5p-cta);
+}

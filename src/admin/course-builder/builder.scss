@@ -1,0 +1,203 @@
+// The course builder (W2 cb0; COURSE-BUILDER-PLAN §5): the shell's own
+// layout on top of the kit. Budget: ≤ 15 KB gzipped (BundleBudgetTest).
+@use "../kit/feedback";
+@use "../kit/dialog";
+@use "../kit/kit";
+@use "cb3"; // W2 cb3: the FAQ, Reviews and Q&A tabs.
+@use "curriculum"; // W2 cb1.
+@use "settings/settings"; // W2 cb2.
+@use "portal"; // W2 cb5: the Designer in the account.
+@use "../kit/content-editor"; // W2 cb4: the Content card and the content editor overlay.
+@use "../questions/list"; // Owner 2026-10-20: a quiz's questions in the Designer.
+
+.rl-course-builder {
+	@include kit.vars;
+
+	display: block;
+	margin-block-start: var(--rl-space-3, 12px);
+}
+
+// Until the app mounts: the server's skeleton.
+.rl-cb-skeleton {
+	display: grid;
+	gap: 12px;
+
+	span {
+		display: block;
+		border-radius: var(--rl-radius-lg, 0.5rem);
+		background: var(--rl-muted, #f4f4f5);
+	}
+}
+
+.rl-cb-skeleton__bar {
+	height: 48px;
+}
+
+.rl-cb-skeleton__tabs {
+	width: 60%;
+	height: 16px;
+}
+
+.rl-cb-skeleton__body {
+	height: 240px;
+}
+
+.rl-cb-panel {
+	min-height: 240px;
+	padding: var(--rl-space-5, 24px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-card, #fff);
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 2px;
+	}
+}
+
+.rl-cb-split {
+	display: grid;
+	grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+	gap: var(--rl-space-5, 24px);
+}
+
+@media (max-width: 782px) {
+
+	.rl-cb-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rl-cb-panel {
+		padding: var(--rl-space-3, 12px);
+	}
+}
+
+.rl-cb-section {
+	max-width: 56rem;
+}
+
+.rl-cb-section__title {
+	margin: 0 0 var(--rl-space-2, 8px);
+	font-size: var(--rl-text-lg, 16px);
+	font-weight: 600;
+}
+
+.rl-cb-section__count {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 400;
+}
+
+.rl-cb-section__desc {
+	margin: 0 0 var(--rl-space-4, 16px);
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-cb-langnote {
+	margin: var(--rl-space-2, 8px) 0 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-cb-status {
+	min-width: 6.5em;
+}
+
+// Curriculum outline (read-only until CB-1).
+.rl-cb-outline + .rl-cb-outline {
+	margin-block-start: var(--rl-space-4, 16px);
+}
+
+.rl-cb-outline__section {
+	margin: 0 0 6px;
+	font-size: var(--rl-text-base, 14px);
+}
+
+.rl-cb-outline__items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+}
+
+.rl-cb-outline__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 6px 10px;
+
+	& + & {
+		border-block-start: 1px solid var(--rl-border, #ececee);
+	}
+}
+
+.rl-cb-outline__title {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.rl-cb-outline__meta {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-cb-faq__item {
+	padding: 8px 0;
+	border-block-end: 1px solid var(--rl-border, #ececee);
+
+	summary {
+		font-weight: 500;
+		cursor: pointer;
+	}
+}
+
+.rl-cb-checks {
+	margin: 0;
+	padding-inline-start: 1.2em;
+	list-style: disc;
+
+	li + li {
+		margin-block-start: 6px;
+	}
+}
+
+// W2 gaps 1: warnings (the course is published anyway) in amber.
+.rl-cb-checks--warning {
+
+	li::marker {
+		color: var(--rl-warning, #d97706);
+	}
+
+	.rl-ob-link {
+		color: var(--rl-warning-fg, #92400e);
+	}
+}
+
+.rl-cb-keys {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.rl-cb-keys__row {
+	display: grid;
+	grid-template-columns: minmax(10rem, 14rem) 1fr;
+	gap: 12px;
+
+	dd {
+		margin: 0;
+	}
+}
+
+.rl-course-builder .rl-ob-link {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--rl-primary, #2563eb);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}

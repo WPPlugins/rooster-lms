@@ -1,0 +1,1154 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step: 120-column comments, data-URI masks, and a deliberate cascade (state rules after base rules). */
+
+/**
+ * The Rooster LMS data table (A2-PLAN 4.2; the list card of ADMIN-CARDS-CONTRACT 15): the frame, toolbar row (views,
+ * filters, search, tools), chips, scroll box, table with the bulk bar in its head, and footer (summary, pager, rows
+ * per page) of UI\DataTable. Enqueued as the `rooster-lms-table` style (depends on `rooster-lms-ui`).
+ *
+ * Ported from Rooster One 11.1.7 `assets/css/aieo-table.css` (Oxford Metadata, GPL-3.0; our own earlier code): the
+ * table owns its chrome (no `widefat`), the head is sentence case at weight 400 on a hairline tint, a rule per row,
+ * a hover wash on the cells, no zebra; density is a token block (`--compact`). The sort chevrons are our own masks.
+ *
+ * Cells carry no attributes from the table (A2-D07): numeric and centred columns and the columns a viewer hid are
+ * lists on <table> (`data-rl-num`, `data-rl-center`, `data-rl-hide`, 1-based) matched by the generated
+ * `:nth-child()` rules at the end of this file (20 columns).
+ */
+
+.rooster-lms-table-frame {
+	position: relative;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	margin: 0 0 var(--rl-space-4);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+}
+
+/* Without JavaScript the JavaScript-only tools (Columns, Compact rows, export buttons) are hidden. They are printed
+   visible, so they take their place at the first paint and nothing moves when table.js starts. `.no-js`: wp-admin and
+   themes that mark the document so; the media query: browsers with scripting off. */
+.no-js .rooster-lms-table-frame [data-rl-js] {
+	display: none !important;
+}
+
+@media (scripting: none) {
+
+	.rooster-lms-table-frame [data-rl-js] {
+		display: none !important;
+	}
+}
+
+/* Loading (table.js / table-live.js): the parts keep their place and height (no layout shift), dim after 150 ms and
+   show a spinner over the rows; the summary is the polite live region. A part is a formatting context of its own, so
+   its children's margins stay inside it and its height is the height it keeps. */
+[data-rl-live] {
+	display: flow-root;
+	transition: opacity 0.12s ease;
+}
+
+:is(.rooster-lms-table-frame, [data-rl-live-host])[aria-busy="true"] [data-rl-live] {
+	opacity: 0.55;
+	transition-delay: 0.15s;
+}
+
+.rooster-lms-table__live {
+	position: relative;
+}
+
+/* The first paint of a page that streams in (a slow wp-admin screen, ~1 MB of HTML): the browser may paint a table
+   before all its rows are parsed, and an automatic-layout table then widens and narrows its columns as the later
+   rows arrive, so the rows already painted wrap again and move (the Organisation templates list: 0.0199). The rows
+   part stays invisible, keeping its box, until the frame's footer (printed after it) is parsed; then it shows as one
+   piece and nothing moves. A live refresh keeps the footer, so this never applies after the first load. */
+.rooster-lms-table-frame > .rooster-lms-table__live:not(:has(~ .rooster-lms-table__footer, ~ .rooster-admin-table__footer)) {
+	visibility: hidden;
+}
+
+.rooster-lms-table-frame[aria-busy="true"] .rooster-lms-table__live::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	top: 56px;
+	left: 50%;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	margin-left: -11px;
+	border: 2px solid var(--rl-border);
+	border-top-color: var(--rl-primary);
+	border-radius: 50%;
+	animation: rooster-lms-table-show 0.01s linear 0.15s both, rooster-lms-table-spin 0.7s linear infinite;
+	pointer-events: none;
+}
+
+@keyframes rooster-lms-table-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes rooster-lms-table-show {
+
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rooster-lms-table-frame[aria-busy="true"] .rooster-lms-table__live::after {
+		animation: rooster-lms-table-show 0.01s linear 0.15s both;
+	}
+}
+
+/* ── The list card (ADMIN-CARDS-CONTRACT 15.3, the owner's third look round): one toolbar row (the views at the
+   left; Clear filters, the search, the filters and the tools at the right), the table with the bulk bar in its head,
+   the footer (summary, pager, rows per page). No empty wrapper is printed, so no gap is left by an empty part. ── */
+
+.rooster-lms-table__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--rl-space-2) var(--rl-space-3);
+	margin: 0 0 var(--rl-space-3);
+}
+
+.rooster-lms-table__views {
+	min-width: 0;
+	margin-inline-end: auto;
+}
+
+/* The views above the library's table (UI\LibraryTable) take its toolbar's inset, so the pills start where the
+   search does (the owner, 27 Oct 2026: "the left padding in the filter is missing"). */
+.rooster-lms-library-table > .rooster-lms-table__views {
+	margin: 0;
+	padding: var(--rl-space-3, 12px) 1.125rem 0;
+}
+
+.rooster-lms-table__views-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__views-list > li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* A view: the chip look (the portal's pills), the count in a small badge; a view without rows is muted, still a
+   link. */
+.rooster-lms-table__view {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: 32px;
+	padding: 0 10px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-pill);
+	background: var(--rl-background);
+	color: var(--rl-secondary-fg);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.rooster-lms-table__view:hover {
+	background: var(--rl-accent);
+	color: var(--rl-secondary-fg);
+}
+
+.rooster-lms-table__view:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-table__view[aria-current] {
+	border-color: var(--rl-primary);
+	background: var(--rl-primary-soft);
+	color: var(--rl-primary-soft-fg);
+	font-weight: 600;
+}
+
+/* An empty view reads lighter than one with rows, at a readable contrast: the muted text colour (7:1 on white), not
+   the muted tone (#a1a1aa, 2.56:1, axe's color-contrast on every list with an empty view; UI plan D5). */
+.rooster-lms-table__view.is-empty:not([aria-current]) {
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-table__view-count {
+	box-sizing: border-box;
+	min-width: 18px;
+	padding: 0 6px;
+	border-radius: var(--rl-radius-pill);
+	background: var(--rl-muted);
+	font-size: var(--rl-text-2xs);
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+[aria-current] > .rooster-lms-table__view-count {
+	background: var(--rl-card);
+}
+
+.is-empty > .rooster-lms-table__view-count {
+	background: transparent;
+	box-shadow: inset 0 0 0 1px var(--rl-border);
+}
+
+/* With a filter bar (the owner, 28 Oct 2026; the admin library's table band): one grid of equal cells that fills every
+   line: the search, each filter with its label above, then the toggles and Clear filters; the tools (columns, rows,
+   exports) in the band's last column, on the first line that has room (dense). The forms only group their fields. */
+.rooster-lms-table__toolbar-end {
+	display: contents;
+}
+
+.rooster-lms-table__toolbar:has(> .rooster-lms-table__toolbar-end > .rooster-lms-table__filters:not([hidden])) {
+	display: grid;
+	grid-auto-flow: row dense;
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+	align-items: end;
+	gap: var(--rl-space-3);
+}
+
+.rooster-lms-table__toolbar > .rooster-lms-table__views {
+	grid-column: 1 / -1;
+}
+
+.rooster-lms-table__toolbar :is(.rooster-lms-table__filters:not([hidden]), .rooster-lms-table__filter-grid) {
+	display: contents;
+}
+
+.rooster-lms-table__search-form {
+	min-width: 0;
+	margin: 0;
+}
+
+.rooster-lms-table__toolbar .rooster-lms-table__search {
+	width: 100%;
+}
+
+.rooster-lms-table__toolbar > .rooster-lms-table__toolbar-end > .rooster-lms-table__tools {
+	grid-column-end: -1;
+	justify-self: end;
+}
+
+.rooster-lms-table__filter-end {
+	display: flex;
+	grid-column: span 2;
+	align-items: center;
+	gap: var(--rl-space-2);
+	min-height: var(--rl-control-h);
+}
+
+.rooster-lms-table__filter-end:empty {
+	display: none;
+}
+
+/* Drawn once its end marker is parsed: no shift while the page streams in (DataTable::toolbar()). */
+.rooster-lms-table__toolbar-end:not(:has(> .rooster-lms-table__toolbar-done)) {
+	visibility: hidden;
+}
+
+.rooster-lms-table__filters[hidden] {
+	display: none;
+}
+
+/* A filter: its label above its control, the control the filter's width. */
+.rooster-lms-table__filter {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+}
+
+.rooster-lms-table__filter-label {
+	overflow: hidden;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	font-weight: 500;
+	line-height: 1.3;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolbar .rooster-lms-table__filter :is(select.rooster-lms-select, .rooster-lms-combo) {
+	width: 100%;
+	min-width: 0;
+	max-width: none;
+}
+
+/* A filter of several values until select.js makes it the drop-down: one closed line, never a list box. */
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__filter select.rooster-lms-select[multiple]:not([data-rl-ready]) {
+	overflow: hidden;
+	padding: 3px 28px 0 3px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23888' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+	background-position: right 0.75rem center;
+	background-repeat: no-repeat;
+	background-size: 1rem 1rem;
+	scrollbar-width: none;
+}
+
+/* A toggle filter: one button, pressed while on; the check box over it keeps the form and the keyboard. */
+.rooster-lms-table__toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: var(--rl-control-h);
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+}
+
+.rooster-lms-table__toggle:hover {
+	background: var(--rl-accent);
+}
+
+.rooster-lms-table__toggle:has(> .rooster-lms-table__toggle-input:checked) {
+	border-color: var(--rl-primary);
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+}
+
+.rooster-lms-table__toggle:has(> .rooster-lms-table__toggle-input:focus-visible) {
+	box-shadow: var(--rl-focus);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toggle > input.rooster-lms-table__toggle-input[type="checkbox"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	min-width: 0;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: inherit;
+	opacity: 0;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+/* The search: the icon inside the field; Enter submits (no button). */
+.rooster-lms-table__search {
+	position: relative;
+	width: 16rem;
+	max-width: 100%;
+}
+
+.rooster-lms-table__search > .rooster-lms-table__icon {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: 12px;
+	margin-top: -8px;
+	color: var(--rl-muted-fg);
+	pointer-events: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__search > .rooster-lms-input {
+	width: 100%;
+	height: var(--rl-control-h);
+	padding-inline-start: 36px;
+}
+
+.rooster-lms-table__icon {
+	display: block;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+}
+
+/* "Clear filters": a ghost button, first in the group (hidden without a filter: no reserved place). */
+.rooster-lms-table__filters .rooster-lms-table__clear {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	height: var(--rl-control-h);
+	padding: 0 var(--rl-space-2);
+	border-radius: var(--rl-radius-md);
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.rooster-lms-table__filters .rooster-lms-table__clear:hover {
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-table__filters .rooster-lms-table__clear:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-table__filters .rooster-lms-table__clear[hidden] {
+	display: none;
+}
+
+/* A report's "Clear filters" (DataTable::clear_button(), the Org progress bars): a secondary button of the controls'
+   height, always in its place (invisible without a filter, so the bar never moves). */
+:is(.rooster-lms, .rooster-lms-admin) a.rooster-lms-button.rooster-lms-table__clear {
+	height: var(--rl-control-h);
+	min-height: var(--rl-control-h);
+	padding: 0 12px;
+	border: 1px solid var(--rl-input);
+	background: var(--rl-secondary);
+	color: var(--rl-secondary-fg);
+	font-size: var(--rl-text-sm);
+	text-decoration: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) a.rooster-lms-button.rooster-lms-table__clear:hover,
+:is(.rooster-lms, .rooster-lms-admin) a.rooster-lms-button.rooster-lms-table__clear:focus {
+	background: var(--rl-border);
+	color: var(--rl-foreground);
+	text-decoration: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) a.rooster-lms-button.rooster-lms-table__clear[data-rl-off] {
+	visibility: hidden;
+}
+
+/* ── Tools: Columns and Compact rows joined as one group of icon buttons, then the exports ───────────────── */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2);
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup {
+	display: inline-flex;
+}
+
+.rooster-lms-table__columns {
+	position: relative;
+	display: inline-flex;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__tool {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--rl-control-h);
+	height: var(--rl-control-h);
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--rl-input);
+	border-radius: 0;
+	background: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-secondary-fg);
+	cursor: pointer;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup > :not(:first-child),
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup > :not(:first-child) > .rooster-lms-table__tool {
+	margin-inline-start: -1px;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup > :first-child,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup > :first-child > .rooster-lms-table__tool {
+	border-start-start-radius: var(--rl-radius-md);
+	border-end-start-radius: var(--rl-radius-md);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup > :last-child,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__toolgroup > :last-child > .rooster-lms-table__tool {
+	border-start-end-radius: var(--rl-radius-md);
+	border-end-end-radius: var(--rl-radius-md);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__columns > .rooster-lms-table__tool {
+	margin-inline-start: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__tool:hover {
+	background: var(--rl-accent);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__tool:focus-visible {
+	z-index: 1;
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__tool:is([aria-pressed="true"], [aria-expanded="true"]) {
+	z-index: 1;
+	border-color: var(--rl-ring);
+	background: var(--rl-accent);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__export {
+	gap: 6px;
+	height: var(--rl-control-h);
+	min-height: var(--rl-control-h);
+}
+
+.rooster-lms-table__columns-menu {
+	position: absolute;
+	z-index: 20;
+	inset-inline-end: 0;
+	top: calc(100% + 4px);
+	min-width: 12rem;
+	max-height: 60vh;
+	margin: 0;
+	padding: var(--rl-space-2);
+	overflow: auto;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-card);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	list-style: none;
+}
+
+.rooster-lms-table__columns-menu[hidden] {
+	display: none;
+}
+
+.rooster-lms-table__columns-menu li {
+	margin: 0;
+}
+
+.rooster-lms-table__columns-menu label {
+	display: flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+	min-height: 28px;
+	padding: 0 var(--rl-space-1);
+	border-radius: var(--rl-radius-sm);
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.rooster-lms-table__columns-menu label:hover {
+	background: var(--rl-accent);
+}
+
+/* ── Chips ──────────────────────────────────────────────────────────────── */
+
+.rooster-lms-table__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2);
+	margin: 0 0 var(--rl-space-2);
+}
+
+.rooster-lms-table__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 28px;
+	padding: 0 10px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-pill);
+	background: var(--rl-background);
+	color: var(--rl-secondary-fg);
+	font-size: var(--rl-text-xs);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.rooster-lms-table__chip[aria-pressed="true"] {
+	border-color: var(--rl-primary);
+	background: var(--rl-primary-soft);
+	color: var(--rl-primary-soft-fg);
+}
+
+.rooster-lms-table__chip:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+/* ── Footer: "Showing X–Y of Z" at the left, the pager, "Rows per page" at the right ─────────────────────── */
+
+.rooster-lms-table__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2) var(--rl-space-4);
+	margin: var(--rl-space-3) 0 0;
+}
+
+.rooster-lms-table__summary {
+	margin: 0 0 var(--rl-space-2);
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-table__summary .rooster-lms-notice {
+	margin: var(--rl-space-2) 0 0;
+}
+
+.rooster-lms-table__footer > .rooster-lms-table__summary {
+	margin: 0;
+	margin-inline-end: auto;
+}
+
+/* The foot of a paged list that is not a data table (Pager::with_summary(): the Lessons list, Attendance, the
+   portal's quizzes): "Showing x–y of z" and the pages on one line (owner 2026-10-19), under a hairline and with the
+   card's padding in a list card. */
+.rooster-lms-list-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-2) var(--rl-space-4);
+	margin: var(--rl-space-3) 0 0;
+}
+
+.rooster-lms-list-pages > .rooster-lms-table__summary {
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-card__body, .rooster-admin-card__body).is-flush > .rooster-lms-list-pages {
+	margin: 0;
+	padding: var(--rl-space-3) 24px var(--rl-space-4);
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-table__per-page {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+	margin: 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__per-page > select.rooster-lms-select {
+	width: auto;
+	min-width: 0;
+	height: var(--rl-control-h-sm);
+	min-height: var(--rl-control-h-sm);
+	padding: 0 28px 0 8px;
+	font-size: var(--rl-text-xs);
+}
+
+/* ── The card the table sits in: the scroll box (a narrow screen scrolls the table, never the page) ───────── */
+
+/* The scroll box is the containing block of absolutely positioned cell content (screen-reader text), so that
+   content scrolls with the table instead of widening the page at 390 px. */
+.rooster-lms-table__scroll {
+	position: relative;
+	max-width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+}
+
+.rooster-lms-table__scroll:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+
+/* WordPress list tables (WP_List_Table, wrapped by FreeDataTable in Pro and LTI) print a "Show more details" button
+   after the primary column for their own small-screen layout; core hides it only inside `.wp-list-table`, so in our
+   table it showed as an empty box after every name. Our table has its own small-screen layout. */
+.rooster-lms-table .toggle-row {
+	display: none;
+}
+
+.rooster-lms-table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	border-spacing: 0;
+	background: var(--rl-card);
+	color: var(--rl-foreground);
+	font-size: var(--rl-table-font);
+	text-align: start;
+}
+
+.rooster-lms-table--compact {
+	--rl-table-pad-x: 10px;
+	--rl-table-pad-y: 7px;
+	--rl-table-head-h: 32px;
+	--rl-table-font: var(--rl-text-sm);
+}
+
+.rooster-lms-table > caption {
+	padding: var(--rl-space-3) var(--rl-table-pad-x) 0;
+	caption-side: top;
+	color: var(--rl-foreground);
+	font-weight: 600;
+	text-align: start;
+}
+
+/* The LMS's own head; a cell that carries the admin chrome kit's head class (a chrome screen, UI-PLAN Phase 4) is
+   the kit's, so this look steps aside for it. */
+.rooster-lms-table > thead > tr > th:where(:not(.rooster-admin-table__th)),
+.rooster-lms-table > thead > tr > td:where(:not(.rooster-admin-table__th)) {
+	height: var(--rl-table-head-h);
+	padding: 0 var(--rl-table-pad-x);
+	border: 0;
+	border-bottom: 1px solid var(--rl-border);
+	background: var(--rl-thead-bg);
+	color: var(--rl-secondary-fg);
+	font-size: var(--rl-table-font);
+	font-weight: 400;
+	line-height: 1.3;
+	text-align: start;
+	text-transform: none;
+	letter-spacing: 0;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.rooster-lms-table > tbody > tr > td,
+.rooster-lms-table > tbody > tr > th,
+.rooster-lms-table > tfoot > tr > td,
+.rooster-lms-table > tfoot > tr > th {
+	padding: var(--rl-table-pad-y) var(--rl-table-pad-x);
+	border: 0;
+	background: transparent;
+	line-height: 1.45;
+	text-align: start;
+	vertical-align: middle;
+	overflow-wrap: break-word;
+	word-break: normal;
+	hyphens: manual;
+}
+
+/* Columns size to their words: a cell wraps between words only (an e-mail or a word is never cut), every text
+   column keeps a readable minimum, the learner column more; a table wider than its card scrolls inside the card. */
+.rooster-lms-table > tbody > tr > td:not(.rooster-lms-table__check) {
+	min-width: 5.5rem;
+}
+
+
+.rooster-lms-table > tbody > tr > th[scope="row"] {
+	min-width: 10rem;
+	font-weight: 500;
+	overflow-wrap: normal;
+}
+
+.rooster-lms-table > tbody > tr {
+	border: 0;
+	border-bottom: 1px solid var(--rl-border);
+	background: transparent;
+}
+
+.rooster-lms-table > tbody > tr:last-child {
+	border-bottom: 0;
+}
+
+.rooster-lms-table:not(.rooster-lms-table--bare) > tbody > tr:hover > td,
+.rooster-lms-table:not(.rooster-lms-table--bare) > tbody > tr:hover > th {
+	background: var(--rl-row-hover);
+}
+
+.rooster-lms-table > tfoot > tr > td,
+.rooster-lms-table > tfoot > tr > th {
+	border-top: 1px solid var(--rl-border);
+	background: var(--rl-row-hover);
+	font-weight: 500;
+}
+
+/* A body link in the accent; a button (ours or the admin chrome kit's) and the kit's row actions keep their own colours
+   (a :not() list weighs as its heaviest argument, so this stays 0,2,2 and the legacy destructive rule still outranks
+   it). */
+.rooster-lms-table > tbody a:not(.rooster-lms-button, .rooster-admin-button, .rooster-admin-table__action) {
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+.rooster-lms-table__empty > td {
+	padding: var(--rl-space-6) var(--rl-space-4);
+	color: var(--rl-muted-fg);
+	text-align: center;
+}
+
+/* One message per empty table: "No results" is read, not shown. */
+.rooster-lms-table-frame:has(.rooster-lms-table__empty) .rooster-lms-table__summary {
+	position: absolute;
+	clip-path: inset(50%);
+}
+
+.rooster-lms-table__check {
+	width: 1%;
+}
+
+/* The sort control: a link holding the column name, with our own chevron pair as a mask (currentColor). */
+.rooster-lms-table__sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: inherit;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.rooster-lms-table__sort:hover {
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-table__sort:focus-visible {
+	outline: none;
+	border-radius: var(--rl-radius-sm);
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-table__sort-icon {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 8px;
+	height: 13px;
+	background-color: currentcolor;
+	opacity: 0.45;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M4 1 7.4 5H.6Z'/%3E%3Cpath d='M4 12 .6 8h6.8Z'/%3E%3C/svg%3E") center / 8px 13px no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M4 1 7.4 5H.6Z'/%3E%3Cpath d='M4 12 .6 8h6.8Z'/%3E%3C/svg%3E") center / 8px 13px no-repeat;
+}
+
+[aria-sort="ascending"] > .rooster-lms-table__sort > .rooster-lms-table__sort-icon {
+	opacity: 0.9;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M4 1 7.4 5H.6Z'/%3E%3Cpath d='M4 12 .6 8h6.8Z' fill-opacity='.25'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M4 1 7.4 5H.6Z'/%3E%3Cpath d='M4 12 .6 8h6.8Z' fill-opacity='.25'/%3E%3C/svg%3E");
+}
+
+[aria-sort="descending"] > .rooster-lms-table__sort > .rooster-lms-table__sort-icon {
+	opacity: 0.9;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M4 1 7.4 5H.6Z' fill-opacity='.25'/%3E%3Cpath d='M4 12 .6 8h6.8Z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M4 1 7.4 5H.6Z' fill-opacity='.25'/%3E%3Cpath d='M4 12 .6 8h6.8Z'/%3E%3C/svg%3E");
+}
+
+/* A bare table (DataTable::bare()): the same paint without toolbar or pager, and no hover wash (it may be a
+   form grid). */
+.rooster-lms-table--bare > tbody > tr:hover > td {
+	background: transparent;
+}
+
+/* ── Pager ──────────────────────────────────────────────────────────────── */
+
+.rooster-lms-table__pager {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--rl-space-1);
+	margin: 0;
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-table__pager ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-1);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-table__pager li {
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__pager ul > li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__pager ul > li::before,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__pager ul > li::after {
+	content: none;
+	display: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-table__pager ul > li::marker {
+	content: none;
+}
+
+.rooster-lms-table__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: var(--rl-control-h-sm);
+	min-height: var(--rl-control-h-sm);
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: var(--rl-radius-md);
+	color: var(--rl-secondary-fg);
+	font-variant-numeric: tabular-nums;
+	text-decoration: none;
+}
+
+a.rooster-lms-table__page:hover {
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+a.rooster-lms-table__page:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-table__page[aria-current="page"] {
+	border-color: var(--rl-input);
+	background: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+	font-weight: 600;
+}
+
+.rooster-lms-table__page--gap,
+.rooster-lms-table__page[aria-disabled="true"] {
+	color: var(--rl-tone-muted);
+}
+
+/* ── Bulk bar in the table head (15.6): hidden until a row is selected; then it covers the head row from the
+   select-all box on, in place (absolutely positioned in the select-all cell: the head keeps its height, nothing
+   moves). The head's names stay in the accessibility tree, only painted transparent. ───────────────────────── */
+
+.rooster-lms-table {
+	--rl-table-selected: color-mix(in srgb, var(--rl-primary-soft) 45%, var(--rl-card));
+}
+
+.rooster-lms-table > thead > tr > td.rooster-lms-table__check {
+	position: relative;
+}
+
+.rooster-lms-table > thead [data-rl-select-all] {
+	position: relative;
+	z-index: 2;
+}
+
+.rooster-lms-table__bulk {
+	position: absolute;
+	z-index: 1;
+	inset-block: 0;
+	inset-inline-start: 0;
+	display: flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+	box-sizing: border-box;
+	width: max-content;
+	padding-inline: calc(var(--rl-table-pad-x) + 16px + var(--rl-space-3)) var(--rl-table-pad-x);
+	background: var(--rl-thead-bg);
+	white-space: nowrap;
+}
+
+.rooster-lms-table__bulk[hidden] {
+	display: none;
+}
+
+.rooster-lms-table__bulk-count {
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-table__bulk-clear {
+	height: var(--rl-control-h-sm);
+	margin: 0;
+	padding: 0 var(--rl-space-2);
+	border: 0;
+	border-radius: var(--rl-radius-md);
+	background: transparent;
+	color: var(--rl-muted-fg);
+	font: inherit;
+	font-size: var(--rl-text-sm);
+	cursor: pointer;
+}
+
+.rooster-lms-table__bulk-clear:hover {
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-table__bulk-clear:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-table > thead > tr.is-bulk > th {
+	color: transparent;
+	pointer-events: none;
+}
+
+.rooster-lms-table > thead > tr.is-bulk > th > * {
+	opacity: 0;
+}
+
+.rooster-lms-table > tbody > tr:has(> .rooster-lms-table__check > input:checked) > * {
+	background: var(--rl-table-selected);
+}
+
+/* Without JavaScript the bar is always there (the actions stay usable), without its count. */
+.no-js .rooster-lms-table__bulk[hidden] {
+	display: flex;
+}
+
+.no-js .rooster-lms-table > thead > tr:has(.rooster-lms-table__bulk) > th {
+	color: transparent;
+}
+
+.no-js .rooster-lms-table__bulk-count {
+	display: none;
+}
+
+@media (scripting: none) {
+
+	.rooster-lms-table__bulk[hidden] {
+		display: flex;
+	}
+
+	.rooster-lms-table > thead > tr:has(.rooster-lms-table__bulk) > th {
+		color: transparent;
+	}
+
+	.rooster-lms-table__bulk-count {
+		display: none;
+	}
+}
+
+@media (max-width: 782px) {
+
+	.rooster-lms-table__views {
+		flex: 1 1 100%;
+	}
+
+	.rooster-lms-table__search-form {
+		flex: 1 1 12rem;
+	}
+
+	.rooster-lms-table__search {
+		width: 100%;
+	}
+
+}
+
+@media (max-width: 480px) {
+
+	.rooster-lms-table__filter-end {
+		grid-column: auto;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.rooster-lms-table__footer > .rooster-lms-table__summary {
+		flex: 1 1 100%;
+	}
+
+	.rooster-lms-table__per-page {
+		margin-inline-start: auto;
+	}
+}
+
+/* ── Column lists on <table> (generated: 20 columns) ───────────────────── */
+
+.rooster-lms-table[data-rl-num~="1"] > * > tr > :nth-child(1),
+.rooster-lms-table[data-rl-num~="2"] > * > tr > :nth-child(2),
+.rooster-lms-table[data-rl-num~="3"] > * > tr > :nth-child(3),
+.rooster-lms-table[data-rl-num~="4"] > * > tr > :nth-child(4),
+.rooster-lms-table[data-rl-num~="5"] > * > tr > :nth-child(5),
+.rooster-lms-table[data-rl-num~="6"] > * > tr > :nth-child(6),
+.rooster-lms-table[data-rl-num~="7"] > * > tr > :nth-child(7),
+.rooster-lms-table[data-rl-num~="8"] > * > tr > :nth-child(8),
+.rooster-lms-table[data-rl-num~="9"] > * > tr > :nth-child(9),
+.rooster-lms-table[data-rl-num~="10"] > * > tr > :nth-child(10),
+.rooster-lms-table[data-rl-num~="11"] > * > tr > :nth-child(11),
+.rooster-lms-table[data-rl-num~="12"] > * > tr > :nth-child(12),
+.rooster-lms-table[data-rl-num~="13"] > * > tr > :nth-child(13),
+.rooster-lms-table[data-rl-num~="14"] > * > tr > :nth-child(14),
+.rooster-lms-table[data-rl-num~="15"] > * > tr > :nth-child(15),
+.rooster-lms-table[data-rl-num~="16"] > * > tr > :nth-child(16),
+.rooster-lms-table[data-rl-num~="17"] > * > tr > :nth-child(17),
+.rooster-lms-table[data-rl-num~="18"] > * > tr > :nth-child(18),
+.rooster-lms-table[data-rl-num~="19"] > * > tr > :nth-child(19),
+.rooster-lms-table[data-rl-num~="20"] > * > tr > :nth-child(20) {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.rooster-lms-table[data-rl-center~="1"] > * > tr > :nth-child(1),
+.rooster-lms-table[data-rl-center~="2"] > * > tr > :nth-child(2),
+.rooster-lms-table[data-rl-center~="3"] > * > tr > :nth-child(3),
+.rooster-lms-table[data-rl-center~="4"] > * > tr > :nth-child(4),
+.rooster-lms-table[data-rl-center~="5"] > * > tr > :nth-child(5),
+.rooster-lms-table[data-rl-center~="6"] > * > tr > :nth-child(6),
+.rooster-lms-table[data-rl-center~="7"] > * > tr > :nth-child(7),
+.rooster-lms-table[data-rl-center~="8"] > * > tr > :nth-child(8),
+.rooster-lms-table[data-rl-center~="9"] > * > tr > :nth-child(9),
+.rooster-lms-table[data-rl-center~="10"] > * > tr > :nth-child(10),
+.rooster-lms-table[data-rl-center~="11"] > * > tr > :nth-child(11),
+.rooster-lms-table[data-rl-center~="12"] > * > tr > :nth-child(12),
+.rooster-lms-table[data-rl-center~="13"] > * > tr > :nth-child(13),
+.rooster-lms-table[data-rl-center~="14"] > * > tr > :nth-child(14),
+.rooster-lms-table[data-rl-center~="15"] > * > tr > :nth-child(15),
+.rooster-lms-table[data-rl-center~="16"] > * > tr > :nth-child(16),
+.rooster-lms-table[data-rl-center~="17"] > * > tr > :nth-child(17),
+.rooster-lms-table[data-rl-center~="18"] > * > tr > :nth-child(18),
+.rooster-lms-table[data-rl-center~="19"] > * > tr > :nth-child(19),
+.rooster-lms-table[data-rl-center~="20"] > * > tr > :nth-child(20) {
+	text-align: center;
+}
+
+.rooster-lms-table[data-rl-hide~="1"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(1),
+.rooster-lms-table[data-rl-hide~="2"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(2),
+.rooster-lms-table[data-rl-hide~="3"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(3),
+.rooster-lms-table[data-rl-hide~="4"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(4),
+.rooster-lms-table[data-rl-hide~="5"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(5),
+.rooster-lms-table[data-rl-hide~="6"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(6),
+.rooster-lms-table[data-rl-hide~="7"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(7),
+.rooster-lms-table[data-rl-hide~="8"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(8),
+.rooster-lms-table[data-rl-hide~="9"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(9),
+.rooster-lms-table[data-rl-hide~="10"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(10),
+.rooster-lms-table[data-rl-hide~="11"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(11),
+.rooster-lms-table[data-rl-hide~="12"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(12),
+.rooster-lms-table[data-rl-hide~="13"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(13),
+.rooster-lms-table[data-rl-hide~="14"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(14),
+.rooster-lms-table[data-rl-hide~="15"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(15),
+.rooster-lms-table[data-rl-hide~="16"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(16),
+.rooster-lms-table[data-rl-hide~="17"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(17),
+.rooster-lms-table[data-rl-hide~="18"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(18),
+.rooster-lms-table[data-rl-hide~="19"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(19),
+.rooster-lms-table[data-rl-hide~="20"] > * > tr:not(.rooster-lms-table__empty) > :nth-child(20) {
+	display: none;
+}

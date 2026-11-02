@@ -1,0 +1,174 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The calendar menus, the course's "When and where" and links, the catalogue's card badges and filters, the portal's
+ * plan card, the "Notify me" honeypot (RX2: were inline rules on every page with the UI style; now this sheet,
+ * enqueued by their printers). Handle rooster-lms-schedule.
+ */
+
+.rooster-lms-calmenu {
+	display: inline-block;
+	position: relative;
+	vertical-align: middle;
+}
+
+.rooster-lms-calmenu > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.rooster-lms-calmenu > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-calmenu__list {
+	position: absolute;
+	z-index: 20;
+	min-width: 15rem;
+	margin: var(--rl-space-1, 4px) 0 0;
+	padding: var(--rl-space-2, 8px);
+	list-style: none;
+	background: var(--rl-card, #fff);
+	color: var(--rl-card-fg, inherit);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-md, 8px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.rooster-lms-calmenu__list li {
+	margin: 0;
+}
+
+.rooster-lms-calmenu__list a {
+	display: block;
+	padding: 6px 8px;
+	border-radius: 6px;
+	text-decoration: none;
+}
+
+.rooster-lms-calmenu__list a:hover, .rooster-lms-calmenu__list a:focus-visible {
+	background: var(--rl-muted, #f4f4f5);
+}
+
+.rooster-lms-calmenu__copy {
+	display: grid;
+	gap: 4px;
+	padding: 6px 8px;
+}
+
+.rooster-lms-calmenu__copy input {
+	width: 100%;
+	font-size: 0.75rem;
+}
+
+.rooster-lms-events__hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+@media (max-width: 600px) {
+	.rooster-lms-calmenu__list {
+		position: static;
+		min-width: 0;
+	}
+}
+.rooster-lms-course-schedule {
+	margin: var(--rl-space-5, 24px) 0;
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-lg, 12px);
+}
+
+.rooster-lms-course-schedule__title {
+	margin: 0 0 var(--rl-space-3, 12px);
+	font-size: 1.25em;
+}
+
+.rooster-lms-course-schedule__none {
+	margin: 0;
+}
+
+.rooster-lms-course-schedule__subscribe {
+	margin-top: var(--rl-space-4, 16px);
+}
+
+.rooster-lms-course-schedule__subscribe .rooster-lms-calmenu > summary {
+	display: inline-flex;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+	border: 1px solid color-mix(in srgb, var(--rl-primary, #2563eb) 35%, transparent);
+	background: color-mix(in srgb, var(--rl-primary, #2563eb) 8%, var(--rl-background, #fff));
+	color: var(--rl-primary-text, var(--rl-primary, #2563eb));
+}
+
+.rooster-lms-course-schedule__subscribe .rooster-lms-calmenu > summary:hover, .rooster-lms-course-schedule__subscribe .rooster-lms-calmenu[open] > summary {
+	background: color-mix(in srgb, var(--rl-primary, #2563eb) 14%, var(--rl-background, #fff));
+}
+
+.rooster-lms-course-schedule__subscribe .rooster-lms-calmenu > summary::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	background: currentcolor;
+	-webkit-mask: var(--rl-icon-calendar) center/contain no-repeat;
+	mask: var(--rl-icon-calendar) center/contain no-repeat;
+}
+
+.rooster-lms-course-schedule {
+	--rl-icon-calendar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");
+}
+
+.rooster-lms-course-schedule__badges, .rooster-lms-card__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1, 4px);
+	margin: 0 0 var(--rl-space-2, 8px);
+}
+
+.rooster-lms-course-schedule__label, .rooster-lms-course-links__label {
+	font-weight: 600;
+}
+
+.rooster-lms-course-links {
+	margin: var(--rl-space-4, 16px) 0;
+}
+
+.rooster-lms-course-links p {
+	margin: 0 0 var(--rl-space-1, 4px);
+}
+
+.rooster-lms-org-plan-card__facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--rl-space-1, 4px) var(--rl-space-4, 16px);
+	margin: 0;
+}
+
+.rooster-lms-org-plan-card__facts dt {
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-org-plan-card__facts dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.rooster-lms-org-plan-card {
+	margin-bottom: var(--rl-space-4, 16px);
+}
+
+.rooster-lms-course-grid__s1-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+	margin: 0 0 var(--rl-space-4, 16px);
+}
+
+.rooster-lms-course-grid__s1-filters p {
+	margin: 0;
+}

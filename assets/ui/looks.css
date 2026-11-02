@@ -1,0 +1,63 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS shared by Rooster LMS, Pro and LTI without a build step: 120-column comments. */
+
+/**
+ * The free looks ("Look", «Εμφάνιση»: STRUCTURE-BUILDER-PLAN §3, SB-Q3) on the organisation portal: Rooster One (the
+ * tokens as they are), Rooster One Dark and Rooster One Compact. The portal wrapper carries `data-rl-look="<key>"`, the
+ * look's token overrides inline (after the organisation's brand colour, which still wins) and, for a dark look, the
+ * dark token set's class. Loaded only when a look other than Rooster One is in use. Our own code.
+ */
+
+/*
+ * Inside a look, nested Rooster blocks keep the sizes the look's wrapper declares instead of the front end's defaults
+ * (tokens.css sets them again on every `.rooster-lms` element).
+ */
+body:not(.wp-admin) [data-rl-look] .rooster-lms {
+	--rl-text-base: inherit;
+	--rl-text-sm: inherit;
+	--rl-text-xs: inherit;
+	--rl-control-h: inherit;
+	--rl-control-h-sm: inherit;
+	--rl-control-h-lg: inherit;
+	--rl-space-3: inherit;
+	--rl-space-4: inherit;
+	--rl-table-pad-y: inherit;
+}
+
+/* Rooster One Dark: the dark token set (tokens.css .rooster-lms-dark) painted on the portal's own surface. */
+.rooster-lms-look-dark {
+	background: var(--rl-background);
+	color: var(--rl-foreground);
+	border-radius: var(--rl-radius-lg);
+	padding: var(--rl-space-4);
+	color-scheme: dark;
+}
+
+.rooster-lms-look-dark a:not(.rooster-lms-button) {
+	color: var(--rl-primary-soft-fg);
+}
+
+.rooster-lms-look-dark .rooster-lms-card,
+.rooster-lms-look-dark .rooster-lms-table,
+.rooster-lms-look-dark .rooster-lms-input,
+.rooster-lms-look-dark .rooster-lms-select {
+	background: var(--rl-card);
+	color: var(--rl-card-fg);
+	border-color: var(--rl-border);
+}
+
+/* Rooster One Compact: denser tables and controls (its tokens come inline); headings closer to their content. */
+[data-rl-look="rooster-one-compact"] h2,
+[data-rl-look="rooster-one-compact"] h3 {
+	margin-block: var(--rl-space-3) var(--rl-space-2);
+}
+
+[data-rl-look="rooster-one-compact"] .rooster-lms-card {
+	padding: var(--rl-space-3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	[data-rl-look] {
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+}

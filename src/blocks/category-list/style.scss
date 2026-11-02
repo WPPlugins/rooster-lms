@@ -1,0 +1,43 @@
+@use "../shared/layout";
+
+// An indented list with count badges and nested rules (A2-PLAN 6).
+.rooster-lms-category-list__list {
+	margin: 0;
+	padding-inline-start: var(--rl-space-4, 16px);
+	border-inline-start: 1px solid var(--rl-border, #ececee);
+	list-style: none;
+
+	.rooster-lms-category-list > & {
+		padding-inline-start: 0;
+		border: 0;
+	}
+}
+
+.rooster-lms-category-list__item {
+	margin: var(--rl-space-1, 4px) 0;
+
+	> a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	> a:hover {
+		text-decoration: underline;
+	}
+
+	&.is-current > a {
+		color: var(--rl-primary, #3b82f6);
+		font-weight: 600;
+	}
+}
+
+.rooster-lms-category-list__count {
+	display: inline-block;
+	margin-inline-start: var(--rl-space-1, 4px);
+	padding: 0 var(--rl-space-2, 8px);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-secondary, #f4f4f5);
+	color: var(--rl-secondary-fg, #18181b);
+	font-size: var(--rl-text-xs, 12px);
+	line-height: 1.7;
+}

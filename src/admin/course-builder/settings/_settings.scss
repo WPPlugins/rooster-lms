@@ -1,0 +1,245 @@
+// The Designer's Settings sections and Sequencing tab
+// (W2 cb2; W2 DSQ renamed Drip), on the kit's tokens.
+
+.rl-cb-section--wide {
+	max-width: none;
+}
+
+.rl-cb-part {
+	margin: var(--rl-space-5, 24px) 0 var(--rl-space-2, 8px);
+	padding-block-start: var(--rl-space-4, 16px);
+	border-block-start: 1px solid var(--rl-border, #ececee);
+}
+
+.rl-cb-part__title {
+	margin: 0;
+	font-size: var(--rl-text-base, 14px);
+	font-weight: 600;
+}
+
+.rl-cb-part__help,
+.rl-cb-muted {
+	margin: 4px 0 var(--rl-space-3, 12px);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-cb-error {
+	display: block;
+	color: var(--rl-destructive, #dc2626);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 400;
+}
+
+.rl-cb-inline,
+.rl-cb-add,
+.rl-cb-links,
+.rl-cb-window,
+.rl-cb-seq-table__rule {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rl-cb-inline > .rl-kit-field {
+	flex: 1 1 16rem;
+}
+
+.rl-cb-links {
+	margin: var(--rl-space-2, 8px) 0;
+}
+
+.rl-cb-add {
+	margin: var(--rl-space-3, 12px) 0;
+
+	.rooster-lms-input {
+		flex: 1 1 18rem;
+	}
+}
+
+.rl-cb-num {
+	width: 6.5em;
+}
+
+.rl-cb-points {
+	display: grid;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rl-cb-points__row,
+.rl-cb-file {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+
+	> .rooster-lms-input {
+		flex: 1 1 auto;
+	}
+}
+
+.rl-cb-file > .rl-kit-field {
+	flex: 1 1 14rem;
+	margin: 0;
+}
+
+.rl-cb-video {
+	margin: var(--rl-space-2, 8px) 0 var(--rl-space-4, 16px);
+}
+
+.rl-cb-video__player {
+	display: block;
+	width: 100%;
+	max-width: 32rem;
+	aspect-ratio: 16 / 9;
+	border: 0;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: #000;
+}
+
+.rl-cb-table-wrap {
+	overflow-x: auto;
+}
+
+.rl-cb-table,
+.rl-cb-seq-table {
+	width: 100%;
+
+	th[scope="row"] {
+		font-weight: 500;
+		text-align: start;
+	}
+}
+
+.rl-cb-seq-table__section th {
+	background: var(--rl-muted, #f4f4f5);
+	font-weight: 600;
+	text-align: start;
+}
+
+.rl-cb-staff,
+.rl-cb-found,
+.rl-cb-list,
+.rl-persons-links__list,
+.rl-persons-links__found {
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: 0;
+	list-style: none;
+}
+
+.rl-cb-staff__row,
+.rl-persons-links__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+	padding: 6px 0;
+	border-block-end: 1px solid var(--rl-border, #ececee);
+}
+
+.rl-cb-staff__avatar {
+	border-radius: 50%;
+}
+
+.rl-cb-staff__name,
+.rl-persons-links__name {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.rl-persons-links__row .rooster-lms-input {
+	flex: 1 1 10rem;
+}
+
+.rl-cb-found li,
+.rl-persons-links__found li {
+	display: inline-block;
+	margin: 0 6px 6px 0;
+}
+
+.rl-cb-tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+	gap: var(--rl-space-2, 8px);
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: 0;
+	list-style: none;
+}
+
+.rl-cb-tile {
+	display: grid;
+	gap: 2px;
+	padding: var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+}
+
+.rl-cb-tile__count {
+	font-size: var(--rl-text-lg, 16px);
+	font-weight: 600;
+}
+
+.rl-cb-tile__label {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-cb-exam__quiz {
+	margin: 0 0 var(--rl-space-2, 8px);
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+
+	summary {
+		cursor: pointer;
+	}
+}
+
+.rl-cb-exam {
+	margin-block-start: var(--rl-space-3, 12px);
+}
+
+.rl-cb-lock {
+	white-space: nowrap;
+	font-size: var(--rl-text-xs, 12px);
+}
+
+@media (max-width: 600px) {
+
+	.rl-cb-seq-table,
+	.rl-cb-exam__table {
+		min-width: 36rem;
+	}
+}
+
+// W2 DSQ: the Sequencing tab's head and its two parts
+// (Before this course, Inside this course).
+.rl-cb-seq-tab {
+	display: grid;
+	gap: var(--rl-space-4, 16px);
+}
+
+.rl-cb-seq__jump {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3, 12px);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-cb-seq__part {
+	scroll-margin-block-start: var(--rl-space-6, 32px);
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #2563eb);
+		outline-offset: 2px;
+	}
+
+	> .rl-cb-part__title {
+		font-size: var(--rl-text-lg, 16px);
+	}
+}

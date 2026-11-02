@@ -1,0 +1,41 @@
+/*
+ * The "Reminders" box (S1-D27): a course's edit screen and the trainer side
+ * of a live lesson, on the design tokens.
+ */
+
+.rooster-lms-reminders h4 {
+	margin: 12px 0 6px;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-reminders__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-reminders__list > li {
+	margin: 4px 0;
+}
+
+.rooster-lms-reminders__own {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	align-items: center;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--rl-border, #ececee);
+}
+
+.rooster-lms-reminders__num {
+	width: 64px;
+}
+
+.rooster-lms-reminders__only {
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-reminders__status {
+	min-height: 1.4em;
+	margin: 4px 0;
+}

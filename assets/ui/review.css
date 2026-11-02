@@ -1,0 +1,531 @@
+/**
+ * Rooster LMS quiz review (QR, owner 2026-10-20: "the admin attempt review is unstyled … this is crucial"): one
+ * stylesheet for every place ReviewRenderer prints (the quiz block's result on the site, wp-admin's attempt view and
+ * Grading, the portal). Scoped on .rooster-lms-review, so it needs no block wrapper. The score and result as a header
+ * card; each question a card with its verdict on the edge and a coloured verdict badge with the points; each option in
+ * its own box with a radio or checkbox drawn filled when chosen, "Your answer" as a badge; right options green with a
+ * check, a chosen wrong option red with a cross; gaps, order and pairs marked right or wrong. Colour is never alone:
+ * every mark carries its text or its symbol. Logical properties only (RTL-ready); the design tokens with fallbacks.
+ */
+
+.rooster-lms-review {
+	--rl-review-ok: var(--rl-success, #16a34a);
+	--rl-review-ok-soft: var(--rl-success-soft, #dcfce7);
+	--rl-review-ok-fg: var(--rl-success-soft-fg, #166534);
+	--rl-review-bad: var(--rl-destructive, #dc2626);
+	--rl-review-bad-soft: var(--rl-destructive-soft, #fee2e2);
+	--rl-review-bad-fg: var(--rl-destructive-soft-fg, #991b1b);
+	--rl-review-mid: var(--rl-warning, #ca8a04);
+	--rl-review-mid-soft: var(--rl-warning-soft, #fef9c3);
+	--rl-review-mid-fg: var(--rl-warning-soft-fg, #854d0e);
+	--rl-review-line: var(--rl-border, #e4e4e7);
+	color: var(--rl-card-fg, inherit);
+	font-size: var(--rl-text-base, 14px);
+	line-height: 1.5;
+}
+
+/* The score and result: a header card. */
+.rooster-lms-review .rooster-lms-review__summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid var(--rl-review-line);
+	border-radius: var(--rl-radius-lg, 8px);
+	background: var(--rl-muted, #f4f4f5);
+	font-size: 1.05em;
+	font-weight: 600;
+}
+
+.rooster-lms-review .rooster-lms-review__result {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 10px;
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-card, #fff);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-review .rooster-lms-review__result[data-result="passed"] {
+	background: var(--rl-review-ok-soft);
+	color: var(--rl-review-ok-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__result[data-result="passed"]::before {
+	content: "✓\00a0";
+}
+
+.rooster-lms-review .rooster-lms-review__result[data-result="failed"] {
+	background: var(--rl-review-bad-soft);
+	color: var(--rl-review-bad-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__result[data-result="failed"]::before {
+	content: "✗\00a0";
+}
+
+/* A question: a card with its verdict on the edge. */
+.rooster-lms-review .rooster-lms-review__question {
+	margin: 12px 0;
+	padding: 12px 16px;
+	border: 1px solid var(--rl-review-line);
+	border-inline-start: 4px solid var(--rl-review-line);
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-review .rooster-lms-review__question[data-verdict="correct"] {
+	border-inline-start-color: var(--rl-review-ok);
+}
+
+.rooster-lms-review .rooster-lms-review__question[data-verdict="wrong"] {
+	border-inline-start-color: var(--rl-review-bad);
+}
+
+.rooster-lms-review .rooster-lms-review__question[data-verdict="partial"],
+.rooster-lms-review .rooster-lms-review__question[data-verdict="pending"] {
+	border-inline-start-color: var(--rl-review-mid);
+}
+
+.rooster-lms-review .rooster-lms-review__text {
+	margin: 0 0 8px;
+	font-weight: 500;
+}
+
+/* The points and the verdict badge. */
+.rooster-lms-review .rooster-lms-review__points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 0 0 8px;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-review .rooster-lms-review__verdict {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 10px;
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-card-fg, #18181b);
+	font-weight: 600;
+}
+
+.rooster-lms-review [data-verdict="correct"] > .rooster-lms-review__points .rooster-lms-review__verdict {
+	background: var(--rl-review-ok-soft);
+	color: var(--rl-review-ok-fg);
+}
+
+.rooster-lms-review [data-verdict="correct"] > .rooster-lms-review__points .rooster-lms-review__verdict::before {
+	content: "✓\00a0";
+}
+
+.rooster-lms-review [data-verdict="wrong"] > .rooster-lms-review__points .rooster-lms-review__verdict {
+	background: var(--rl-review-bad-soft);
+	color: var(--rl-review-bad-fg);
+}
+
+.rooster-lms-review [data-verdict="wrong"] > .rooster-lms-review__points .rooster-lms-review__verdict::before {
+	content: "✗\00a0";
+}
+
+.rooster-lms-review [data-verdict="partial"] > .rooster-lms-review__points .rooster-lms-review__verdict,
+.rooster-lms-review [data-verdict="pending"] > .rooster-lms-review__points .rooster-lms-review__verdict {
+	background: var(--rl-review-mid-soft);
+	color: var(--rl-review-mid-fg);
+}
+
+/* Options: each in its box, the learner's choice drawn as a filled radio or checkbox. */
+.rooster-lms-review .rooster-lms-review__options {
+	display: grid;
+	gap: 6px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-review .rooster-lms-review__options > li {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 8px;
+	align-items: center;
+	margin: 0;
+	padding: 8px 12px;
+	padding-inline-end: 36px;
+	border: 1px solid var(--rl-review-line);
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-review .rooster-lms-review__choice {
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	inline-size: 16px;
+	block-size: 16px;
+	border: 2px solid var(--rl-muted-fg, #a1a1aa);
+	border-radius: 50%;
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-review [data-type="multiple"] .rooster-lms-review__choice {
+	border-radius: 3px;
+}
+
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"] .rooster-lms-review__choice {
+	border-color: var(--rl-primary, #2563eb);
+	background: var(--rl-primary, #2563eb);
+	box-shadow: inset 0 0 0 3px var(--rl-card, #fff);
+}
+
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"] {
+	border-width: 2px;
+	border-color: var(--rl-primary, #2563eb);
+}
+
+/* Right options green with a check (the key is shown to staff, and to learners in the full review). */
+.rooster-lms-review .rooster-lms-review__options > li[data-key="1"],
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"][data-verdict="correct"] {
+	border-color: var(--rl-review-ok);
+	background: var(--rl-review-ok-soft);
+	color: var(--rl-review-ok-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__options > li[data-key="1"]::after,
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"][data-verdict="correct"]::after {
+	content: "✓";
+	position: absolute;
+	inset-inline-end: 12px;
+	color: var(--rl-review-ok);
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+/* A chosen wrong option red with a cross. */
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"][data-verdict="wrong"],
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"][data-key="0"] {
+	border-color: var(--rl-review-bad);
+	background: var(--rl-review-bad-soft);
+	color: var(--rl-review-bad-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"][data-verdict="wrong"]::after,
+.rooster-lms-review .rooster-lms-review__options > li[data-chosen="1"][data-key="0"]::after {
+	content: "✗";
+	position: absolute;
+	inset-inline-end: 12px;
+	color: var(--rl-review-bad);
+	font-weight: 700;
+	font-size: 1.1em;
+}
+
+/* "Your answer" and "Correct answer" as badges. */
+.rooster-lms-review .rooster-lms-review__mark {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-review .rooster-lms-review__mark--yours,
+.rooster-lms-review .rooster-lms-review__mark--key {
+	display: inline-flex;
+	padding: 0 8px;
+	border-radius: var(--rl-radius-pill, 999px);
+	font-weight: 600;
+	line-height: 1.7;
+}
+
+.rooster-lms-review .rooster-lms-review__mark--yours {
+	background: var(--rl-primary, #2563eb);
+	color: var(--rl-primary-fg, #fff);
+}
+
+.rooster-lms-review .rooster-lms-review__mark--key {
+	background: var(--rl-review-ok);
+	color: var(--rl-success-fg, #09090b);
+}
+
+/* Ordering and matching: a row per item, marked right or wrong. */
+.rooster-lms-review .rooster-lms-review__order,
+.rooster-lms-review .rooster-lms-review__key {
+	margin: 8px 0 0;
+	padding-inline-start: 1.5em;
+}
+
+.rooster-lms-review .rooster-lms-review__order > li,
+.rooster-lms-review .rooster-lms-review__match > dd {
+	margin: 4px 0;
+	padding: 4px 8px;
+	border-radius: var(--rl-radius-sm, 4px);
+}
+
+.rooster-lms-review .rooster-lms-review__order > li[data-verdict="correct"],
+.rooster-lms-review .rooster-lms-review__match > dd[data-verdict="correct"] {
+	background: var(--rl-review-ok-soft);
+	color: var(--rl-review-ok-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__order > li[data-verdict="correct"]::after,
+.rooster-lms-review .rooster-lms-review__match > dd[data-verdict="correct"]::after {
+	content: "\00a0✓";
+	font-weight: 700;
+}
+
+.rooster-lms-review .rooster-lms-review__order > li[data-verdict="wrong"],
+.rooster-lms-review .rooster-lms-review__match > dd[data-verdict="wrong"] {
+	background: var(--rl-review-bad-soft);
+	color: var(--rl-review-bad-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__order > li[data-verdict="wrong"]::after,
+.rooster-lms-review .rooster-lms-review__match > dd[data-verdict="wrong"]::after {
+	content: "\00a0✗";
+	font-weight: 700;
+}
+
+.rooster-lms-review .rooster-lms-review__match {
+	display: grid;
+	grid-template-columns: minmax(8em, max-content) minmax(10em, 1fr);
+	gap: 4px 16px;
+	align-items: center;
+	margin: 8px 0 0;
+}
+
+.rooster-lms-review .rooster-lms-review__match > dt {
+	font-weight: 600;
+}
+
+/* Gaps: the typed value marked right or wrong, the accepted answers beside a wrong one. */
+.rooster-lms-review .rooster-lms-gap {
+	padding: 0 6px;
+	border-radius: var(--rl-radius-sm, 4px);
+	border-bottom: 2px solid currentcolor;
+	font-weight: 600;
+}
+
+.rooster-lms-review .rooster-lms-gap[data-verdict="correct"] {
+	border-bottom-color: var(--rl-review-ok);
+	background: var(--rl-review-ok-soft);
+	color: var(--rl-review-ok-fg);
+}
+
+.rooster-lms-review .rooster-lms-gap[data-verdict="correct"]::after {
+	content: "\00a0✓";
+}
+
+.rooster-lms-review .rooster-lms-gap[data-verdict="wrong"] {
+	border-bottom-color: var(--rl-review-bad);
+	background: var(--rl-review-bad-soft);
+	color: var(--rl-review-bad-fg);
+}
+
+.rooster-lms-review .rooster-lms-gap[data-verdict="wrong"]::after {
+	content: "\00a0✗";
+}
+
+.rooster-lms-review .rooster-lms-gap__key {
+	color: var(--rl-review-ok-fg);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+/* Typed answers, essays, feedback, explanations, notes. */
+.rooster-lms-review .rooster-lms-review__answer,
+.rooster-lms-review .rooster-lms-review__essay,
+.rooster-lms-review .rooster-lms-review__feedback,
+.rooster-lms-review .rooster-lms-review__explanation {
+	margin: 8px 0 0;
+	padding: 8px 12px;
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-muted, #f4f4f5);
+}
+
+.rooster-lms-review .rooster-lms-review__recorded {
+	border-inline-start: 3px solid var(--rl-review-mid);
+}
+
+.rooster-lms-review .rooster-lms-review__awarded,
+.rooster-lms-review .rooster-lms-review__corrected,
+.rooster-lms-review .rooster-lms-review__inexact {
+	margin: 0 0 8px;
+	color: var(--rl-review-mid-fg);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-review .rooster-lms-review__not-released,
+.rooster-lms-review .rooster-lms-review__withheld {
+	margin: 0 0 12px;
+}
+
+/* AQ T3: the result by skill (a plain % per effective skill), a card under the score. */
+.rooster-lms-review .rooster-lms-review__skills {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border: 1px solid var(--rl-review-line);
+	border-radius: var(--rl-radius-lg, 8px);
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-review .rooster-lms-review__skills-title {
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.rooster-lms-review .rooster-lms-review__skill-list {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-review .rooster-lms-review__skill {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.rooster-lms-review .rooster-lms-review__skill-pct {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-review .rooster-lms-review__skill-points {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+/* A course's Learners page: a quiz's attempts under its title (QR). */
+.rooster-lms-course-learners__attempts {
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-course-learners__attempts > li {
+	margin: 2px 0;
+}
+
+/* QT S8 (N4): an option's feedback beside the chosen answer. */
+.rooster-lms-review__option-feedback {
+	margin-top: 4px;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+/* QT S17 / S18: Hotspot and Label the image (the image with the clicks and the areas), Mark the words. */
+.rooster-lms-review .rooster-lms-zones {
+	margin: 8px 0;
+}
+
+.rooster-lms-review .rooster-lms-zones__stage {
+	position: relative;
+	width: fit-content;
+	max-width: 100%;
+	line-height: 0;
+}
+
+.rooster-lms-review .rooster-lms-zones__image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.rooster-lms-review .rooster-lms-zones__svg,
+.rooster-lms-review .rooster-lms-zones__marks,
+.rooster-lms-review .rooster-lms-zones__numbers {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.rooster-lms-review .rooster-lms-zones__svg rect,
+.rooster-lms-review .rooster-lms-zones__svg ellipse,
+.rooster-lms-review .rooster-lms-zones__svg polygon {
+	fill: rgba(37, 99, 235, 0.12);
+	stroke: var(--rl-primary, #2563eb);
+	stroke-width: 2;
+	vector-effect: non-scaling-stroke;
+}
+
+.rooster-lms-review .rooster-lms-zones__svg [data-key="1"] {
+	fill: rgba(22, 163, 74, 0.22);
+	stroke: var(--rl-review-ok);
+	stroke-width: 3;
+}
+
+.rooster-lms-review .rooster-lms-zones__svg [data-key="0"] {
+	fill: transparent;
+	stroke: var(--rl-muted-fg, #71717a);
+	stroke-dasharray: 4 3;
+}
+
+.rooster-lms-review .rooster-lms-zones__mark {
+	position: absolute;
+	width: 20px;
+	height: 20px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background: var(--rl-primary, #2563eb);
+	transform: translate(-50%, -50%);
+}
+
+.rooster-lms-review .rooster-lms-zones__mark[data-verdict="correct"] {
+	background: var(--rl-review-ok);
+}
+
+.rooster-lms-review .rooster-lms-zones__mark[data-verdict="wrong"] {
+	background: var(--rl-review-bad);
+}
+
+.rooster-lms-review .rooster-lms-zones__number {
+	display: inline-block;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 5px;
+	border-radius: 11px;
+	background: var(--rl-primary, #1e3a8a);
+	color: var(--rl-primary-fg, #fff);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	line-height: 22px;
+	text-align: center;
+}
+
+.rooster-lms-review .rooster-lms-zones__number.is-placed {
+	position: absolute;
+	transform: translate(-50%, -50%);
+}
+
+.rooster-lms-review .rooster-lms-review__passage {
+	line-height: 2;
+}
+
+.rooster-lms-review .rooster-lms-review__word[data-chosen="1"] {
+	padding: 1px 3px;
+	border-radius: 4px;
+	background: var(--rl-review-mid-soft);
+}
+
+.rooster-lms-review .rooster-lms-review__word[data-verdict="correct"] {
+	background: var(--rl-review-ok-soft);
+	color: var(--rl-review-ok-fg);
+}
+
+.rooster-lms-review .rooster-lms-review__word[data-verdict="wrong"] {
+	background: var(--rl-review-bad-soft);
+	color: var(--rl-review-bad-fg);
+	text-decoration: line-through;
+}
+
+.rooster-lms-review .rooster-lms-review__word[data-key="1"] {
+	text-decoration: underline 2px var(--rl-review-ok);
+	text-underline-offset: 3px;
+}

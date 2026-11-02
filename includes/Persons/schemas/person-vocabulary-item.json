@@ -1,0 +1,51 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "rooster-lms-person-vocabulary-item",
+	"description": "A committee type, person role or speciality (R144, R145, R144-T). design/PERSONS-CONTRACT.md §4.4.",
+	"type": "object",
+	"properties": {
+		"id": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"slug": {
+			"type": "string",
+			"maxLength": 60
+		},
+		"name": {
+			"type": "string",
+			"maxLength": 190
+		},
+		"names": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "string",
+				"maxLength": 190
+			}
+		},
+		"position": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"state": {
+			"type": "string",
+			"enum": [
+				"active",
+				"archived"
+			]
+		},
+		"uses": {
+			"type": "integer",
+			"minimum": 0,
+			"description": "Links (roles), persons (specialities) or committees (types) using the item."
+		}
+	},
+	"required": [
+		"id",
+		"slug",
+		"name",
+		"position",
+		"state"
+	],
+	"additionalProperties": false
+}

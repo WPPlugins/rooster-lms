@@ -1,0 +1,64 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: The native dialog.
+ * Handle rooster-lms-ui-dialog (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+/* ── Dialog (native <dialog>, showModal) ────────────────────────────────── */
+
+.rooster-lms-dialog {
+	box-sizing: border-box;
+	width: min(32rem, calc(100vw - 32px));
+	max-height: calc(100vh - 64px);
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-panel);
+	background: var(--rl-card);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+	color: var(--rl-card-fg);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-dialog::backdrop {
+	background: rgba(9, 9, 11, 0.45);
+}
+
+.rooster-lms-dialog__header,
+.rooster-lms-dialog__body,
+.rooster-lms-dialog__footer {
+	padding: var(--rl-space-3) var(--rl-space-4);
+}
+
+.rooster-lms-dialog__header {
+	border-bottom: 1px solid var(--rl-border);
+}
+
+.rooster-lms-dialog__header h2 {
+	margin: 0;
+	font-size: var(--rl-text-base);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.rooster-lms-dialog__footer {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--rl-space-2);
+	border-top: 1px solid var(--rl-border);
+}
+
+/* The site's question (assets/ui/ask.js; FB10, FB11): the question, then its consequence in the muted ink. */
+.rooster-lms-ask__question {
+	margin: 0;
+	font-size: var(--rl-text-base);
+	font-weight: 600;
+}
+
+.rooster-lms-ask__details {
+	margin: var(--rl-space-2) 0 0;
+	color: var(--rl-muted-fg);
+}

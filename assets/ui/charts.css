@@ -1,0 +1,258 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step (A2-D04): 120-column comments. */
+
+/**
+ * Charts drawn on the server as plain SVG (Account\Charts: line, donut and bars; no script): the account's Analytics
+ * and a course's Statistics in wp-admin (CS). Moved from account.css (A5) so both load them (handle rooster-lms-charts).
+ *
+ * Colours: the categorical slots 1–3 (blue, orange, aqua), validated for colour-vision deficiency on the light and the
+ * dark surface; every chart also has a legend or a title naming its one series, and a table.
+ */
+
+.rooster-lms-chart {
+	--rl-chart-1: #2a78d6;
+	--rl-chart-2: #eb6834;
+	--rl-chart-3: #1baf7a;
+	--rl-chart-muted: #a1a1aa;
+	margin: 0;
+}
+
+.rooster-lms-dark .rooster-lms-chart {
+	--rl-chart-1: #3987e5;
+	--rl-chart-2: #d95926;
+	--rl-chart-3: #199e70;
+	--rl-chart-muted: #71717a;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.rooster-lms-dark-auto .rooster-lms-chart {
+		--rl-chart-1: #3987e5;
+		--rl-chart-2: #d95926;
+		--rl-chart-3: #199e70;
+		--rl-chart-muted: #71717a;
+	}
+}
+
+.rooster-lms-chart__caption {
+	margin: 0 0 var(--rl-space-2);
+	font-size: var(--rl-text-sm);
+	font-weight: 600;
+}
+
+.rooster-lms-chart__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.rooster-lms-chart__grid {
+	stroke: var(--rl-border);
+	stroke-width: 1;
+}
+
+.rooster-lms-chart__tick {
+	fill: var(--rl-muted-fg);
+	font-family: var(--rl-font);
+	font-size: 0.6875rem;
+	font-variant-numeric: tabular-nums;
+}
+
+/* A narrow chart (a phone; the front-end review of 28 Oct 2026: the 640-unit drawing scaled to 326 px read 5 px
+   labels): the labels larger in the drawing's units, so they read about 12 px, and every other x label left out. */
+
+.rooster-lms-chart:is(.rooster-lms-chart--line, .rooster-lms-chart--bars) {
+	container-type: inline-size;
+}
+
+@container (max-width: 30rem) {
+
+	.rooster-lms-chart__tick {
+		font-size: 1.5rem;
+	}
+
+	.rooster-lms-chart__tick--x {
+		transform: translateY(0.5rem);
+	}
+
+	.rooster-lms-chart__tick--alt {
+		display: none;
+	}
+}
+
+@container (max-width: 20rem) {
+
+	.rooster-lms-chart__tick {
+		font-size: 1.75rem;
+	}
+}
+
+.rooster-lms-chart__line {
+	fill: none;
+	stroke: var(--rl-chart-1);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.rooster-lms-chart__dot {
+	fill: var(--rl-chart-1);
+	stroke: var(--rl-card);
+	stroke-width: 2;
+}
+
+.rooster-lms-chart__series--2 .rooster-lms-chart__line {
+	stroke: var(--rl-chart-2);
+}
+
+.rooster-lms-chart__series--2 .rooster-lms-chart__dot {
+	fill: var(--rl-chart-2);
+}
+
+.rooster-lms-chart__series--3 .rooster-lms-chart__line {
+	stroke: var(--rl-chart-3);
+}
+
+.rooster-lms-chart__series--3 .rooster-lms-chart__dot {
+	fill: var(--rl-chart-3);
+}
+
+.rooster-lms-chart__hit {
+	fill: transparent;
+}
+
+.rooster-lms-chart__point:hover .rooster-lms-chart__dot {
+	stroke-width: 0;
+}
+
+.rooster-lms-chart__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1) var(--rl-space-4);
+	margin: 0 0 var(--rl-space-2);
+	padding: 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	list-style: none;
+}
+
+.rooster-lms-chart__legend li {
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	margin: 0;
+}
+
+.rooster-lms-chart__legend--list {
+	flex-direction: column;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-chart__key {
+	display: inline-block;
+	flex: 0 0 auto;
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+	background: var(--rl-chart-1);
+}
+
+.rooster-lms-chart__key--2 {
+	background: var(--rl-chart-2);
+}
+
+.rooster-lms-chart__key--3 {
+	background: var(--rl-chart-3);
+}
+
+.rooster-lms-chart__key--muted {
+	background: var(--rl-chart-muted);
+}
+
+.rooster-lms-chart__donut {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-4);
+	align-items: center;
+}
+
+.rooster-lms-chart__donut .rooster-lms-chart__svg {
+	flex: 0 0 auto;
+	width: 140px;
+	height: 140px;
+	transform: none;
+}
+
+.rooster-lms-chart__track {
+	fill: none;
+	stroke: var(--rl-track);
+	stroke-width: 6;
+}
+
+.rooster-lms-chart__slice {
+	fill: none;
+	stroke: var(--rl-chart-1);
+	stroke-width: 6;
+}
+
+.rooster-lms-chart__slice--3 {
+	stroke: var(--rl-chart-3);
+}
+
+.rooster-lms-chart__slice--2 {
+	stroke: var(--rl-chart-2);
+}
+
+.rooster-lms-chart__slice--muted {
+	stroke: var(--rl-chart-muted);
+}
+
+.rooster-lms-chart__total {
+	fill: var(--rl-foreground);
+	font-family: var(--rl-font);
+	font-size: 0.4375rem;
+	font-weight: 600;
+}
+
+/* Bars (Charts::bars(): one series; 4 px rounded tops on the baseline, a 2 px gap between bars). */
+.rooster-lms-chart__bar {
+	fill: var(--rl-chart-1);
+}
+
+.rooster-lms-chart--tone-2 .rooster-lms-chart__bar {
+	fill: var(--rl-chart-2);
+}
+
+.rooster-lms-chart--tone-3 .rooster-lms-chart__bar {
+	fill: var(--rl-chart-3);
+}
+
+.rooster-lms-chart__band {
+	fill: transparent;
+}
+
+.rooster-lms-chart__band:hover + .rooster-lms-chart__bar,
+.rooster-lms-chart__column:hover .rooster-lms-chart__bar {
+	opacity: 0.8;
+}
+
+.rooster-lms-chart__axis {
+	stroke: var(--rl-border, #e4e4e7);
+	stroke-width: 1;
+}
+
+@media (forced-colors: active) {
+
+	.rooster-lms-chart__line {
+		stroke: CanvasText;
+	}
+
+	.rooster-lms-chart__series--2 .rooster-lms-chart__line {
+		stroke-dasharray: 6 3;
+	}
+
+	.rooster-lms-chart__bar {
+		fill: CanvasText;
+	}
+}

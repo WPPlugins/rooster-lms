@@ -1,0 +1,47 @@
+/* stylelint-disable no-descending-specificity -- scoped components. */
+
+// The report on the data table, the chips and the export buttons (A2-PLAN 6).
+.rooster-lms-org-progress {
+
+	.rooster-lms-report__bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--rl-space-3, 12px);
+		margin: 0 0 var(--rl-space-3, 12px);
+
+		form,
+		.rooster-lms-report__export {
+			margin: 0;
+		}
+	}
+
+	.rooster-lms-report__export {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-2, 8px);
+	}
+
+	.rooster-lms-report__assigned {
+		margin: 0 0 var(--rl-space-3, 12px);
+		color: var(--rl-muted-fg, #71717a);
+		font-size: var(--rl-text-sm, 14px);
+	}
+
+	.rooster-lms-report__apply {
+		display: flex;
+		align-items: center;
+		gap: var(--rl-space-3, 12px);
+	}
+
+	.rooster-lms-report__only {
+		display: block;
+		font-size: var(--rl-text-xs, 12px);
+		font-weight: 400;
+	}
+
+	.rooster-lms-table .rooster-lms-progress-wrap {
+		min-width: 8rem;
+	}
+}

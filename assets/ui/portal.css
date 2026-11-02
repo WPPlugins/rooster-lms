@@ -1,0 +1,192 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The manager portal's forms, checklists, hints, filter bars and stat tiles (RX2, from the shared block partial on
+ * 2026-10-21: one sheet for every org block instead of a copy in each). Handle rooster-lms-portal (depends on the
+ * table and card styles), listed in every org block's block.json.
+ */
+
+[class*=rooster-lms-org-] label > span:first-child:not(.rooster-lms-field__label) {
+  display: block;
+  margin: 0 0 var(--rl-space-1, 4px);
+  color: var(--rl-foreground, #09090b);
+  font-size: var(--rl-text-sm, 13px);
+  font-weight: 500;
+}
+[class*=rooster-lms-org-] select:not(.rooster-lms-select),
+[class*=rooster-lms-org-] input[type=text]:not(.rooster-lms-input),
+[class*=rooster-lms-org-] input[type=email]:not(.rooster-lms-input),
+[class*=rooster-lms-org-] input[type=search]:not(.rooster-lms-input),
+[class*=rooster-lms-org-] input[type=date]:not(.rooster-lms-input) {
+  min-height: var(--rl-control-h, 40px);
+  padding: 0 var(--rl-space-2, 8px);
+  border: 1px solid var(--rl-input, #e4e4e7);
+  border-radius: var(--rl-radius-md, 0.375rem);
+  background: var(--rl-background, #fff);
+  color: var(--rl-foreground, #09090b);
+  font: inherit;
+  font-size: var(--rl-text-sm, 13px);
+}
+[class*=rooster-lms-org-] h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rl-space-2, 8px);
+  margin: var(--rl-space-5, 24px) 0 var(--rl-space-3, 12px);
+}
+[class*=rooster-lms-org-] > h3:first-child {
+  margin-top: 0;
+}
+
+.rooster-lms[class*=rooster-lms-org-]:not(.rooster-lms-org-portal) > :not(dialog),
+.rooster-lms .rooster-lms-org-job-roles__form > :not(dialog),
+.rooster-lms .rooster-lms-org-registration-fields__form > :not(dialog),
+.rooster-lms .rooster-lms-org-enroller__form > :not(dialog) {
+  margin-block-end: 0;
+}
+.rooster-lms[class*=rooster-lms-org-]:not(.rooster-lms-org-portal) > * + :not(dialog),
+.rooster-lms .rooster-lms-org-job-roles__form > * + :not(dialog),
+.rooster-lms .rooster-lms-org-registration-fields__form > * + :not(dialog),
+.rooster-lms .rooster-lms-org-enroller__form > * + :not(dialog) {
+  margin-block-start: var(--rl-space-4, 16px);
+}
+.rooster-lms[class*=rooster-lms-org-]:not(.rooster-lms-org-portal) > * + .rooster-lms-field__help,
+.rooster-lms .rooster-lms-org-job-roles__form > * + .rooster-lms-field__help,
+.rooster-lms .rooster-lms-org-registration-fields__form > * + .rooster-lms-field__help,
+.rooster-lms .rooster-lms-org-enroller__form > * + .rooster-lms-field__help {
+  margin-block-start: var(--rl-space-2, 8px);
+}
+.rooster-lms[class*=rooster-lms-org-]:not(.rooster-lms-org-portal) > * + h3,
+.rooster-lms .rooster-lms-org-job-roles__form > * + h3,
+.rooster-lms .rooster-lms-org-registration-fields__form > * + h3,
+.rooster-lms .rooster-lms-org-enroller__form > * + h3 {
+  margin-block-start: var(--rl-space-5, 24px);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-report__filters,
+.rooster-lms-report__search,
+.rooster-lms-org-portal__picker,
+.rooster-lms-org-portal__create,
+.rooster-lms-org-portal__search,
+.rooster-lms-org-matrix__picker form,
+.rooster-lms-org-members__import,
+.rooster-lms-org-structure__add,
+.rooster-lms-org-branding__form,
+.rooster-lms-org-branding__upload) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+  align-items: flex-end;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 0 var(--rl-space-4, 16px);
+}
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-report__filters,
+.rooster-lms-report__search,
+.rooster-lms-org-portal__picker,
+.rooster-lms-org-portal__create,
+.rooster-lms-org-portal__search,
+.rooster-lms-org-matrix__picker form,
+.rooster-lms-org-members__import,
+.rooster-lms-org-structure__add,
+.rooster-lms-org-branding__form,
+.rooster-lms-org-branding__upload) > * {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 0;
+}
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-report__filters,
+.rooster-lms-report__search,
+.rooster-lms-org-portal__picker,
+.rooster-lms-org-portal__create,
+.rooster-lms-org-portal__search,
+.rooster-lms-org-matrix__picker form,
+.rooster-lms-org-members__import,
+.rooster-lms-org-structure__add,
+.rooster-lms-org-branding__form,
+.rooster-lms-org-branding__upload) :is(.rooster-lms-select, .rooster-lms-input) {
+  max-width: 100%;
+}
+
+.rooster-lms-org__checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--rl-space-1, 4px) var(--rl-space-4, 16px);
+  margin: 0 0 var(--rl-space-3, 12px);
+  padding: 0;
+  list-style: none;
+}
+
+.rooster-lms-org__checklist li {
+  min-width: 0;
+  text-align: start;
+}
+
+.rooster-lms-org__checklist--tree {
+  display: block;
+  columns: 16rem;
+  column-gap: var(--rl-space-6, 32px);
+}
+.rooster-lms-org__checklist--tree li {
+  margin: 0 0 var(--rl-space-1, 4px);
+  break-inside: avoid;
+}
+
+.rooster-lms-org__hint {
+  color: var(--rl-muted-fg, #71717a);
+  font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-org__confirm {
+  margin: var(--rl-space-3, 12px) 0;
+}
+
+.rooster-lms-required {
+  border: 0;
+  color: var(--rl-destructive, #dc2626);
+  text-decoration: none;
+}
+
+/* A report's filters span a phone's column, as a table's do. */
+@media (max-width: 600px) {
+  body:not(.wp-admin) .rooster-lms .rooster-lms-report__filters > .rooster-lms-field {
+    flex: 1 1 100%;
+  }
+  body:not(.wp-admin) .rooster-lms .rooster-lms-report__filters :is(select.rooster-lms-select, .rooster-lms-combo) {
+    width: 100%;
+  }
+}
+
+.rooster-lms-stats {
+  margin: 0 0 var(--rl-space-5, 24px);
+  padding: 0;
+  list-style: none;
+}
+.rooster-lms-stats > li > strong {
+  display: block;
+  color: var(--rl-foreground, #09090b);
+  font-size: 1.5em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rooster-lms-dialog form .rooster-lms-form-row {
+  margin: 0 0 var(--rl-space-3, 12px);
+}
+
+.rooster-lms-table__scroll.rooster-lms-report__table-wrap {
+  margin: 0 0 var(--rl-space-4, 16px);
+}
+
+/* Owner 2026-10-23: the import's column guide as wide as its content, the column letter in a narrow first column. */
+.rooster-lms .rooster-lms-org-members__columns.rooster-lms-table {
+  width: auto;
+  max-width: 100%;
+}
+
+.rooster-lms-org-members__columns :is(th, td):first-child {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+}

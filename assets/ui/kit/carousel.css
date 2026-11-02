@@ -1,0 +1,96 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: the carousel layout (one row that scrolls sideways with snap points; front.js adds the previous
+ * and next buttons). Handle rooster-lms-ui-carousel (RX2, out of the course grid's sheet on 2026-10-21), enqueued by
+ * the course grid and the persons block only when their layout is a carousel.
+ */
+
+.rooster-lms-course-grid.is-carousel {
+	--rl-carousel-cols: var(--rooster-lms-columns, 3);
+	--rl-carousel-gap: var(--rl-space-5, 24px);
+	position: relative;
+}
+@media (max-width: 1024px) {
+	.rooster-lms-course-grid.is-carousel {
+		--rl-carousel-cols: min(var(--rooster-lms-columns, 3), 2);
+	}
+}
+@media (max-width: 600px) {
+	.rooster-lms-course-grid.is-carousel {
+		--rl-carousel-cols: 1;
+	}
+}
+.rooster-lms-course-grid.is-carousel .rooster-lms-course-grid__list--carousel {
+	grid-template-columns: none;
+	grid-auto-columns: calc((100% - (var(--rl-carousel-cols) - 1) * var(--rl-carousel-gap)) / var(--rl-carousel-cols));
+	grid-auto-flow: column;
+	gap: var(--rl-carousel-gap);
+	padding-bottom: var(--rl-space-1, 4px);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+.rooster-lms-course-grid.is-carousel .rooster-lms-course-grid__list--carousel::-webkit-scrollbar {
+	display: none;
+}
+.rooster-lms-course-grid.is-carousel .rooster-lms-course-grid__list--carousel:focus-visible {
+	outline: 2px solid var(--rl-ring, #a1a1aa);
+	outline-offset: 2px;
+}
+.rooster-lms-course-grid.is-carousel .rooster-lms-course-grid__list--carousel > .rooster-lms-card {
+	margin: 0;
+	scroll-snap-align: start;
+}
+.rooster-lms-course-grid.is-carousel:not(.is-ready) .rooster-lms-carousel__nav {
+	display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-course-grid.is-carousel .rooster-lms-course-grid__list--carousel {
+		scroll-behavior: auto;
+	}
+}
+
+.rooster-lms-carousel__nav {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+.rooster-lms-carousel__nav button {
+	position: absolute;
+	top: calc(50% - 20px);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-background, #fff);
+	box-shadow: var(--rl-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+	color: var(--rl-foreground, #09090b);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	pointer-events: auto;
+	transition: opacity 0.12s ease;
+}
+.rooster-lms-carousel__nav button:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus, 0 0 0 3px rgba(161, 161, 170, 0.3));
+}
+.rooster-lms-carousel__nav button:disabled {
+	opacity: 0;
+	pointer-events: none;
+}
+.rooster-lms-carousel__nav .rooster-lms-carousel__prev {
+	inset-inline-start: -12px;
+}
+.rooster-lms-carousel__nav .rooster-lms-carousel__next {
+	inset-inline-end: -12px;
+}

@@ -1,0 +1,240 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The combobox as it sits closed (the owner's first-paint ruling of 28 Oct 2026): the control, its text, chips, clear
+ * button and arrow that UI\ComboShell draws on the server and select.js adopts. In the first paint wherever a combobox
+ * is drawn; combo.css (the open list, with select.js) depends on it. Split from combo.css so the first view does not
+ * carry the popup (the catalogue's budget, contract C7 rule 8).
+ */
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-table__toolbar, .rooster-lms-report__filters) :is(select.rooster-lms-select, .rooster-lms-combo) {
+	width: 13rem;
+	min-width: 0;
+	max-width: 100%;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-org-portal__picker :is(select.rooster-lms-select, .rooster-lms-combo) {
+	width: 22rem;
+	min-width: 0;
+	max-width: 100%;
+}
+
+/* ── Searchable select (assets/ui/select.js) ─────────────────────────────────
+   The native select stays in the form (visually hidden); the combobox shows it. The popup lives in <body> (fixed
+   position) so table scroll boxes and cards never clip it, hence its unscoped selectors. */
+
+.rooster-lms-combo__native {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+.rooster-lms-combo {
+	position: relative;
+	display: inline-block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 12rem;
+	max-width: 100%;
+	vertical-align: middle;
+	font-family: var(--rl-font);
+	text-align: start;
+
+	/* Its width comes from the width rules only, never from its text or chips (as the reserved select below). */
+	contain: inline-size;
+}
+
+.rooster-lms-table td > .rooster-lms-combo,
+.rooster-lms-table__toolbar .rooster-lms-combo,
+.rooster-lms-sort .rooster-lms-combo {
+	width: auto;
+	min-width: 10rem;
+}
+
+.form-table td > .rooster-lms-combo,
+.rooster-lms-fieldrow__control > .rooster-lms-combo {
+	width: 100%;
+	max-width: 40rem;
+}
+
+.rooster-lms-combo__control {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	box-sizing: border-box;
+	min-height: var(--rl-control-h);
+	padding: 3px 34px 3px 8px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-background);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	cursor: text;
+	transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.rooster-lms-combo.is-single .rooster-lms-combo__control {
+	flex-wrap: nowrap;
+	cursor: pointer;
+}
+
+.rooster-lms-combo:focus-within .rooster-lms-combo__control,
+.rooster-lms-combo.is-open .rooster-lms-combo__control {
+	border-color: var(--rl-ring);
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-combo.is-invalid .rooster-lms-combo__control {
+	border-color: var(--rl-destructive);
+}
+
+.rooster-lms-combo.is-disabled .rooster-lms-combo__control {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.rooster-lms-combo .rooster-lms-combo__chips {
+	display: contents;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-combo .rooster-lms-combo__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	max-width: 100%;
+	min-height: 24px;
+	margin: 0;
+	padding: 0 2px 0 8px;
+	border-radius: var(--rl-radius-sm);
+	background: var(--rl-primary-soft);
+	color: var(--rl-primary-soft-fg);
+	font-size: var(--rl-text-xs);
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.rooster-lms-combo__chip-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-combo .rooster-lms-combo__chip-remove,
+.rooster-lms-combo .rooster-lms-combo__clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	min-width: 0;
+	height: 20px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-radius-sm);
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font-size: 0.9375rem;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0.7;
+}
+
+.rooster-lms-combo .rooster-lms-combo__chip-remove:hover,
+.rooster-lms-combo .rooster-lms-combo__clear:hover {
+	background: var(--rl-accent);
+	opacity: 1;
+}
+
+.rooster-lms-combo .rooster-lms-combo__clear {
+	position: absolute;
+	top: 50%;
+	right: 26px;
+	transform: translateY(-50%);
+}
+
+.rooster-lms-combo .rooster-lms-combo__clear[hidden] {
+	display: none;
+}
+
+.rooster-lms-combo__caret {
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	width: 8px;
+	height: 8px;
+	margin-top: -6px;
+	border-right: 1.5px solid var(--rl-muted-fg);
+	border-bottom: 1.5px solid var(--rl-muted-fg);
+	transform: rotate(45deg);
+	transition: transform 0.12s ease, margin-top 0.12s ease;
+	pointer-events: none;
+}
+
+.rooster-lms-combo.is-open .rooster-lms-combo__caret {
+	margin-top: -2px;
+	transform: rotate(-135deg);
+}
+
+/* Beats wp-admin's and themes' input rules: (0,2,0) and longer. */
+
+.rooster-lms-combo .rooster-lms-combo__control .rooster-lms-combo__input,
+.rooster-lms-combo .rooster-lms-combo__control input.rooster-lms-combo__input[type="text"] {
+	flex: 1 1 4rem;
+	box-sizing: border-box;
+	width: auto;
+	min-width: 4rem;
+	height: 26px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 2px;
+	border: 0;
+	border-radius: 0;
+	outline: none;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	line-height: 26px;
+}
+
+.rooster-lms-combo.is-single .rooster-lms-combo__control .rooster-lms-combo__input {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: inherit;
+}
+
+.rooster-lms-combo__input::placeholder {
+	color: var(--rl-muted-fg);
+	opacity: 1;
+}
+
+/* C2@2 "Form fields" on the front end: the control shape, no shadow, 0.75rem at the start (the input's 2 px with
+   it), 16 px on phones. The admin keeps the library's look. */
+
+body:not(.wp-admin) .rooster-lms-combo__control {
+	padding-inline-start: calc(0.75rem - 2px);
+	border-radius: var(--rl-shape-control);
+	box-shadow: none;
+}
+
+@media (max-width: 782px) {
+
+	body:not(.wp-admin) .rooster-lms-combo__control {
+		font-size: max(1rem, 16px);
+	}
+}

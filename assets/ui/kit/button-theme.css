@@ -1,0 +1,44 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: the buttons under the theme's design authority. Handle rooster-lms-ui-button-theme, a dependency
+ * of rooster-lms-ui-button only when UI\Theme::designs() (RX3), so other sites never download it.
+ */
+
+/* RX3 (the Rooster Zero brief, item 12 step 4): under the theme's design authority (Rooster Zero sets
+   html[data-rooster-design="theme"]) every Rooster LMS button takes the theme's button paint: primary = the theme's
+   button element, secondary and outline = the theme's outline variation (its colours, border, shape, type and hover);
+   our size and icon variants keep their own padding. The theme's rules for .wp-element-button apply as well where our
+   markup carries that class. Ghost buttons stay quiet text buttons. */
+
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .wp-element-button):not(.rooster-lms-button--ghost) {
+	border: 0;
+	border-radius: var(--wp--custom--rooster--shape--button, var(--rl-shape-button));
+	background: var(--wp--preset--color--accent, var(--rl-primary));
+	color: var(--wp--preset--color--on-accent, var(--wp--preset--color--bg, var(--rl-primary-fg)));
+	font-size: var(--wp--preset--font-size--sm, inherit);
+	font-weight: 600;
+}
+
+/* A live session's Join stays the session's main action while it waits for the room to open (the theme's brief of
+   28 Oct 2026, item 7: half opacity turned the accent brown on a dark page): the primary paint at full strength;
+   it stays aria-disabled with the not-allowed cursor, and live.js enables it when the session opens. */
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button--primary.is-disabled[data-rl-live-join] {
+	opacity: 1;
+}
+
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--secondary, .rooster-lms-button--outline) {
+	border: 1px solid var(--wp--preset--color--fg, var(--rl-foreground));
+	border-radius: var(--wp--custom--rooster--shape--button, var(--rl-shape-button));
+	background: transparent;
+	color: var(--wp--preset--color--fg, var(--rl-foreground));
+	font-size: var(--wp--preset--font-size--sm, inherit);
+	font-weight: 600;
+}
+
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .rooster-lms-button--secondary, .rooster-lms-button--outline, .wp-element-button):not(.rooster-lms-button--ghost, .is-disabled, [disabled]):is(:hover, :active) {
+	border-color: var(--wp--preset--color--fg, var(--rl-foreground));
+	background: var(--wp--preset--color--fg, var(--rl-foreground));
+	color: var(--wp--preset--color--bg, var(--rl-background));
+}
+

@@ -1,0 +1,227 @@
+/*
+ * The filter controls (0.64.4, Filters: CONTRACT §8.2 "The filter controls"): the calendar's button and its popover
+ * of presets and two months, the presets' and the buckets' segmented choices (the kit's segmented recipe), the
+ * slider's track and thumbs between its two number fields; they extend the kit's filter bar, compound row and
+ * segmented switch. Each control is its fallback until the script marks it `is-ready`; on the front end the look is
+ * the theme's (the script places the popover itself).
+ *
+ * 0.65.0 (the owner: no weight on the hundreds of screens for a feature a handful use): compiled on its own
+ * (assets/filters.css), as a product's adoption layer is, and loaded with the controls' script by the first control a
+ * screen prints, no longer imported by chrome.css (1.1 KB gzipped on every chrome screen).
+ */
+
+@reference "./chrome.css";
+
+.rooster-admin-fc {
+	@apply relative inline-flex max-w-full min-w-0 flex-col items-start gap-1;
+}
+
+/* ── The calendar: a button with the range, a popover of presets and two months, the two dates at its foot ── */
+.rooster-admin-fc__button {
+	@apply ra-select relative inline-flex w-64 max-w-full items-center gap-2 bg-none text-start;
+
+	@variant focus-visible {
+		@apply ra-control-focus;
+	}
+}
+
+/* Its chevron a mask in the muted colour (0.75.1), turned up while the popover is open. */
+.rooster-admin-fc__button::after {
+	@apply absolute end-2.5 top-1/2 -mt-2 size-4 bg-muted-foreground;
+	content: "";
+	mask: var(--ra-chevron-mask) center / contain no-repeat;
+}
+
+.rooster-admin-fc__button[aria-expanded="true"] {
+	@apply ra-control-focus;
+}
+
+.rooster-admin-fc__button[aria-expanded="true"]::after {
+	rotate: 180deg;
+}
+
+.rooster-admin-fc__icon {
+	@apply shrink-0 text-muted-foreground;
+}
+
+.rooster-admin-fc__text {
+	@apply min-w-0 truncate;
+}
+
+/* The popover: the presets beside the months, the two dates under both; one column in a narrow window. */
+.rooster-admin-fc.is-ready > .rooster-admin-fc__pop {
+	@apply fixed z-(--ra-z-pop) m-0 box-border max-h-[calc(100vh-16px)] max-w-[calc(100vw-16px)] grid-cols-[auto_auto] items-start gap-x-4 gap-y-3 overflow-auto rounded-md border border-border bg-card p-3 text-start text-sm text-card-foreground shadow-pop;
+	inset: auto;
+}
+
+.rooster-admin-fc__pop:popover-open,
+.rooster-admin-fc__pop.is-open:not([popover]) {
+	@apply grid;
+}
+
+/* A browser without the popover: the box under its button, in place. */
+.rooster-admin-fc.is-ready > .rooster-admin-fc__pop:not([popover]) {
+	@apply absolute start-0 top-full mt-1;
+}
+
+.rooster-admin-fc__side {
+	@apply flex min-w-36 flex-col gap-0.5 border-e border-border pe-3;
+}
+
+@media (width < 40rem) {
+	.rooster-admin-fc.is-ready > .rooster-admin-fc__pop {
+		@apply grid-cols-1;
+	}
+
+	.rooster-admin-fc__side {
+		@apply flex-row flex-wrap border-e-0 border-b pe-0 pb-2;
+	}
+}
+
+.rooster-admin-fc__preset {
+	@apply m-0 cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-1.5 text-start font-[inherit] text-sm leading-tight whitespace-nowrap text-foreground;
+
+	@variant hover {
+		@apply bg-muted;
+	}
+
+	@variant focus-visible {
+		@apply ra-ring outline-offset-1;
+	}
+}
+
+.rooster-admin-fc__preset[aria-pressed="true"] {
+	@apply bg-sec-ink font-semibold text-sec-on;
+}
+
+.rooster-admin-fc__months {
+	@apply relative flex flex-wrap items-start gap-x-6 gap-y-3;
+}
+
+/* The months' arrows sit at the two ends of the titles' line. */
+.rooster-admin-fc__head {
+	@apply pointer-events-none absolute inset-x-0 top-0 flex justify-between;
+}
+
+.rooster-admin-fc__head > .rooster-admin-fc__nav {
+	@apply pointer-events-auto;
+}
+
+.rooster-admin-fc__nav.is-prev > svg {
+	scale: -1 1;
+}
+
+.rooster-admin-fc__nav.is-prev:dir(rtl) > svg {
+	scale: 1 1;
+}
+
+.rooster-admin-fc__nav.is-next:dir(rtl) > svg {
+	scale: -1 1;
+}
+
+.rooster-admin-fc__month {
+	@apply flex flex-col gap-1;
+}
+
+.rooster-admin-fc__title {
+	@apply flex h-7 items-center justify-center px-8 text-sm font-semibold text-foreground;
+}
+
+.rooster-admin-fc__grid {
+	@apply m-0 border-collapse border-0;
+}
+
+.rooster-admin-fc__grid th {
+	@apply size-8 p-0 text-center text-xs font-medium text-secondary-foreground;
+}
+
+.rooster-admin-fc__grid td {
+	@apply p-0 text-center;
+}
+
+.rooster-admin-fc__day {
+	@apply m-0 inline-flex size-8 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 font-[inherit] text-sm text-foreground tabular-nums;
+
+	@variant hover {
+		@apply bg-muted;
+	}
+
+	@variant focus-visible {
+		@apply ra-ring outline-offset-1;
+	}
+}
+
+.rooster-admin-fc__day[aria-current="date"] {
+	@apply font-bold underline decoration-2 underline-offset-4;
+}
+
+.rooster-admin-fc__day.is-in,
+.rooster-admin-fc__day.is-preview {
+	@apply rounded-none;
+	background-color: color-mix(in srgb, var(--ra-accent) 14%, transparent);
+}
+
+.rooster-admin-fc__day.is-start,
+.rooster-admin-fc__day.is-end {
+	@apply bg-accent font-semibold text-accent-on;
+}
+
+.rooster-admin-fc__foot {
+	@apply flex flex-wrap items-end gap-3;
+}
+
+.rooster-admin-fc.is-ready .rooster-admin-fc__foot {
+	@apply col-span-full justify-between border-t border-border pt-3;
+}
+
+/* ── The presets and the buckets: the kit's segmented choice, the two dates in its place without the script ── */
+.rooster-admin-fc__choice {
+	@apply inline-flex max-w-full;
+}
+
+/* ── The slider: the track between the two number fields, on their line; its part is gone without the script ── */
+.rooster-admin-compound__part:has(> .rooster-admin-slider[hidden]) {
+	@apply hidden;
+}
+
+.rooster-admin-slider {
+	@apply relative mx-2 inline-flex h-8 w-40 max-w-full cursor-pointer touch-none items-center select-none;
+}
+
+.rooster-admin-slider__rail,
+.rooster-admin-slider__fill {
+	@apply pointer-events-none absolute h-1 rounded-full;
+}
+
+.rooster-admin-slider__rail {
+	@apply inset-x-0 bg-muted;
+}
+
+.rooster-admin-slider__fill {
+	@apply bg-accent;
+}
+
+.rooster-admin-slider__thumb {
+	@apply absolute -ms-2 box-border size-4 cursor-grab rounded-full border-2 border-accent bg-background shadow-sm;
+
+	@variant focus-visible {
+		@apply ra-ring;
+	}
+
+	@variant active {
+		@apply cursor-grabbing;
+	}
+}
+
+@media (forced-colors: active) {
+	.rooster-admin-slider__rail,
+	.rooster-admin-slider__fill {
+		@apply border border-solid;
+	}
+
+	.rooster-admin-fc__day.is-start,
+	.rooster-admin-fc__day.is-end,
+	.rooster-admin-fc__preset[aria-pressed="true"] {
+		@apply border border-solid;
+	}
+}

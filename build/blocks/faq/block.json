@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/faq",
+  "version": "1.0.0",
+  "title": "FAQ",
+  "category": "rooster-lms",
+  "icon": "editor-help",
+  "description": "Frequently asked questions of this course, a group or chosen questions, as an accordion, a list or sections.",
+  "keywords": [
+    "faq",
+    "questions",
+    "accordion",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "source": {
+      "type": "string",
+      "enum": [
+        "course",
+        "lesson",
+        "site",
+        "group",
+        "ids"
+      ],
+      "default": "course"
+    },
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    },
+    "groupId": {
+      "type": "number",
+      "default": 0
+    },
+    "faqIds": {
+      "type": "string",
+      "default": ""
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "accordion",
+        "list",
+        "sectioned"
+      ],
+      "default": "accordion"
+    },
+    "openFirst": {
+      "type": "boolean",
+      "default": false
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": true
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "align": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-notice",
+    "rooster-lms-course-page",
+    "rooster-lms-course-parts"
+  ]
+}

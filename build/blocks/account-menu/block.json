@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/account-menu",
+  "version": "0.6.0",
+  "title": "Account menu",
+  "category": "rooster-lms",
+  "icon": "admin-users",
+  "description": "For the header: \"Hey, name\" opens the account menu (learning area, instructor area, administration); visitors get Log in.",
+  "keywords": [
+    "account",
+    "menu",
+    "header",
+    "login",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "showButtonText": {
+      "type": "boolean",
+      "default": true
+    },
+    "loginLabel": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-front-account"
+  ]
+}

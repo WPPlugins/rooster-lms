@@ -1,0 +1,734 @@
+/*
+ * Persons and committees (PERSONS-PLAN §4.8, PE-D20): the persons grid and
+ * list, the committees' sections, the person card and the profile. Rooster
+ * One tokens only (--rl-*). The blocks write their presentation as classes
+ * and custom properties of the wrapper (Persons\Render\Presentation):
+ *
+ *   --rl-persons-columns, -columns-tablet, -columns-phone  (2 / 2 / 1)
+ *   --rl-persons-gap (s / m / l), -gap-row, -gap-col (the Block spacing)
+ *   --rl-persons-photo (120px), -photo-radius, -photo-border
+ *   --rl-persons-role-color
+ *   --rl-persons-card-border-width, -style, -color, --rl-persons-card-radius
+ *   --rl-persons-name-color, -card-bg, -card-pad  (Elementor style controls)
+ *
+ * Rules that set colours sit in :where(), so the colours of the block
+ * supports (text, background, link) win. Logical properties only (RTL).
+ * Motion only under prefers-reduced-motion: no-preference.
+ */
+
+.rooster-lms-persons {
+	--rl-persons-gap: var(--rl-space-5);
+	box-sizing: border-box;
+}
+
+.rooster-lms-persons *,
+.rooster-lms-persons *::before,
+.rooster-lms-persons *::after {
+	box-sizing: inherit;
+}
+
+/* ── Base elements ──────────────────────────────────────────────────────── */
+
+.rooster-lms-persons__title,
+.rooster-lms-persons__group-title,
+.rooster-lms-person-groups__title,
+.rooster-lms-person-groups__owner-title,
+.rooster-lms-person-groups__former-title {
+	margin-block: 0 var(--rl-space-4);
+}
+
+.rooster-lms-persons__count,
+.rooster-lms-person-groups__count,
+.rooster-lms-persons__empty {
+	margin-block: 0 var(--rl-space-4);
+}
+
+.rooster-lms-person-groups__description {
+	margin-block: 0 var(--rl-space-5);
+}
+
+.rooster-lms-person-groups__nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2) var(--rl-space-4);
+	margin: 0 0 var(--rl-space-5);
+	padding: 0;
+	list-style: none;
+}
+
+/* PE-G1: the links of one organisation under its name (grouped by organisation). */
+.rooster-lms-person-groups__nav-owner {
+	flex-basis: 100%;
+}
+
+.rooster-lms-person-groups__nav-owner-name {
+	display: block;
+	margin-block-end: var(--rl-space-1);
+	font-weight: 600;
+}
+
+.rooster-lms-person-groups__nav .rooster-lms-person-groups__nav-owner ul {
+	margin: 0;
+}
+
+.rooster-lms-persons__list {
+	display: grid;
+	grid-template-columns: repeat(var(--rl-persons-columns-phone, 1), minmax(0, 1fr));
+	gap: var(--rl-persons-gap-row, var(--rl-persons-gap)) var(--rl-persons-gap-col, var(--rl-persons-gap));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.rooster-lms-persons) .rooster-lms-persons__card {
+	background: var(--rl-persons-card-bg, transparent);
+}
+
+:where(.rooster-lms-persons--card-bordered, .rooster-lms-persons--card-shadow)
+.rooster-lms-persons__card {
+	background: var(--rl-persons-card-bg, var(--rl-card));
+	color: var(--rl-card-fg);
+}
+
+.rooster-lms-persons__card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--rl-space-3);
+	min-width: 0;
+	margin: 0;
+	padding: var(--rl-persons-card-pad, 0);
+	border-width: var(--rl-persons-card-border-width, 0);
+	border-style: var(--rl-persons-card-border-style, solid);
+	border-color: var(--rl-persons-card-border-color, var(--rl-border));
+	border-radius: var(--rl-persons-card-radius, 0);
+	text-align: center;
+}
+
+.rooster-lms-persons__body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--rl-space-1);
+	min-width: 0;
+	max-width: 100%;
+}
+
+.rooster-lms-persons__photo-link {
+	display: block;
+	flex: none;
+	border-radius: 50%;
+}
+
+.rooster-lms-persons__photo {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: var(--rl-persons-photo, 120px);
+	max-width: 100%; /* Never wider than its card (a narrow slide, owner 2026-10-19). */
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	border: var(--rl-persons-photo-border, 0 none);
+	border-radius: 50%;
+	background: var(--rl-muted);
+}
+
+.rooster-lms-persons__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	border-radius: inherit;
+}
+
+.rooster-lms-persons__photo--placeholder {
+	color: var(--rl-muted-fg);
+	font-size: calc(var(--rl-persons-photo, 120px) * 0.34);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.02em;
+	user-select: none;
+}
+
+.rooster-lms-persons__photo--placeholder svg {
+	width: 55%;
+	height: 55%;
+}
+
+.rooster-lms-persons__heading {
+	margin: 0;
+	font-size: 1.125em;
+	line-height: 1.3;
+}
+
+:where(.rooster-lms-persons) .rooster-lms-persons__name {
+	color: var(--rl-persons-name-color, inherit);
+	text-decoration: none;
+}
+
+:where(.rooster-lms-persons) a.rooster-lms-persons__name:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.rooster-lms-persons a:focus-visible,
+.rooster-lms-person-profile a:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+	border-radius: var(--rl-radius-sm);
+}
+
+:where(.rooster-lms-persons) .rooster-lms-persons__honorific {
+	color: color-mix(in srgb, currentcolor 72%, transparent);
+	font-weight: 400;
+}
+
+.rooster-lms-persons__headline,
+.rooster-lms-persons__summary,
+.rooster-lms-persons__org,
+.rooster-lms-persons__committees,
+.rooster-lms-persons__former,
+.rooster-lms-persons__more {
+	margin: 0;
+}
+
+.rooster-lms-persons__headline {
+	font-weight: 600;
+}
+
+:where(.rooster-lms-persons) .rooster-lms-persons__count,
+:where(.rooster-lms-persons) .rooster-lms-person-groups__count,
+:where(.rooster-lms-persons) .rooster-lms-persons__org,
+:where(.rooster-lms-persons) .rooster-lms-persons__committees,
+:where(.rooster-lms-persons) .rooster-lms-persons__former {
+	color: color-mix(in srgb, currentcolor 78%, transparent);
+	font-size: 0.875em;
+}
+
+.rooster-lms-persons__former {
+	font-style: italic;
+}
+
+.rooster-lms-persons__roles,
+.rooster-lms-persons__tags,
+.rooster-lms-persons__links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--rl-space-1);
+	margin: var(--rl-space-1) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms .rooster-lms-persons__roles .rooster-lms-badge,
+.rooster-lms .rooster-lms-persons__tags .rooster-lms-badge {
+	white-space: normal;
+	text-align: start;
+}
+
+/* The role colour (roleColor) wins over the shared badge colour. */
+.rooster-lms .rooster-lms-persons__role {
+	color: var(--rl-persons-role-color, var(--rl-secondary-soft-fg));
+}
+
+:where(.rooster-lms-persons) .rooster-lms-persons__link {
+	color: inherit;
+}
+
+.rooster-lms-persons__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--rl-space-1);
+	min-width: 32px;
+	min-height: 32px;
+	border-radius: var(--rl-radius-md);
+	text-decoration: none;
+}
+
+.rooster-lms-persons__link:hover {
+	background: var(--rl-accent);
+	color: var(--rl-accent-fg);
+}
+
+.rooster-lms-persons__icon {
+	flex: none;
+	width: 20px;
+	height: 20px;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+.rooster-lms-persons__group + .rooster-lms-persons__group,
+.rooster-lms-person-groups__section + .rooster-lms-person-groups__section,
+.rooster-lms-person-groups__owner + .rooster-lms-person-groups__owner {
+	margin-block-start: var(--rl-space-6);
+}
+
+/* ── Columns per device ─────────────────────────────────────────────────── */
+
+@media (min-width: 600px) {
+
+	.rooster-lms-persons__list {
+		grid-template-columns: repeat(var(--rl-persons-columns-tablet, 2), minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1024px) {
+
+	.rooster-lms-persons__list {
+		grid-template-columns: repeat(var(--rl-persons-columns, 2), minmax(0, 1fr));
+	}
+}
+
+/* ── Modifiers: gap, card style, alignment ──────────────────────────────── */
+
+.rooster-lms-persons--gap-s {
+	--rl-persons-gap: var(--rl-space-3);
+}
+
+.rooster-lms-persons--gap-l {
+	--rl-persons-gap: var(--rl-space-6);
+}
+
+.rooster-lms-persons--card-bordered .rooster-lms-persons__card,
+.rooster-lms-persons--card-shadow .rooster-lms-persons__card {
+	padding: var(--rl-persons-card-pad, var(--rl-space-5));
+	border-radius: var(--rl-persons-card-radius, var(--rl-radius-lg));
+}
+
+.rooster-lms-persons--card-bordered .rooster-lms-persons__card {
+	border-width: var(--rl-persons-card-border-width, 1px);
+}
+
+.rooster-lms-persons--card-shadow .rooster-lms-persons__card {
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.rooster-lms-persons--equal .rooster-lms-persons__card {
+	height: 100%;
+}
+
+/* Text at the start; also every layout with the photo beside the text. */
+.rooster-lms-persons--align-start .rooster-lms-persons__card,
+.rooster-lms-persons--side .rooster-lms-persons__card,
+.rooster-lms-persons--list .rooster-lms-persons__card,
+.rooster-lms-persons--compact .rooster-lms-persons__card {
+	align-items: flex-start;
+	text-align: start;
+}
+
+.rooster-lms-persons--align-start .rooster-lms-persons__body,
+.rooster-lms-persons--side .rooster-lms-persons__body,
+.rooster-lms-persons--list .rooster-lms-persons__body,
+.rooster-lms-persons--compact .rooster-lms-persons__body {
+	align-items: flex-start;
+}
+
+.rooster-lms-persons--align-start .rooster-lms-persons__roles,
+.rooster-lms-persons--align-start .rooster-lms-persons__tags,
+.rooster-lms-persons--align-start .rooster-lms-persons__links,
+.rooster-lms-persons--side .rooster-lms-persons__roles,
+.rooster-lms-persons--side .rooster-lms-persons__tags,
+.rooster-lms-persons--side .rooster-lms-persons__links,
+.rooster-lms-persons--list .rooster-lms-persons__roles,
+.rooster-lms-persons--list .rooster-lms-persons__tags,
+.rooster-lms-persons--list .rooster-lms-persons__links,
+.rooster-lms-persons--compact .rooster-lms-persons__roles,
+.rooster-lms-persons--compact .rooster-lms-persons__tags,
+.rooster-lms-persons--compact .rooster-lms-persons__links {
+	justify-content: flex-start;
+}
+
+/* Photo beside the text (cardLayout side, layouts list and compact). */
+.rooster-lms-persons--side .rooster-lms-persons__card,
+.rooster-lms-persons--list .rooster-lms-persons__card,
+.rooster-lms-persons--compact .rooster-lms-persons__card {
+	flex-direction: row;
+	align-items: center;
+}
+
+.rooster-lms-persons--side .rooster-lms-persons__body {
+	flex: 1 1 auto;
+}
+
+.rooster-lms-persons--valign-top .rooster-lms-persons__card {
+	align-items: flex-start;
+}
+
+.rooster-lms-persons--list .rooster-lms-persons__list {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.rooster-lms-persons--compact {
+	--rl-persons-photo: 48px;
+	--rl-persons-gap: var(--rl-space-3);
+}
+
+.rooster-lms-persons--compact .rooster-lms-persons__summary,
+.rooster-lms-persons--compact .rooster-lms-persons__headline,
+.rooster-lms-persons--compact .rooster-lms-persons__more {
+	display: none;
+}
+
+/* stackBelow: the photo above the text below 768 px or 1024 px. */
+@media (max-width: 767.98px) {
+
+	.rooster-lms-persons--stack-768 .rooster-lms-persons__card {
+		flex-direction: column;
+	}
+
+	.rooster-lms-persons--stack-768:not(.rooster-lms-persons--align-start)
+	.rooster-lms-persons__card {
+		align-items: center;
+		text-align: center;
+	}
+}
+
+@media (max-width: 1023.98px) {
+
+	.rooster-lms-persons--stack-1024 .rooster-lms-persons__card {
+		flex-direction: column;
+	}
+
+	.rooster-lms-persons--stack-1024:not(.rooster-lms-persons--align-start)
+	.rooster-lms-persons__card {
+		align-items: center;
+		text-align: center;
+	}
+}
+
+/* The academy's centred last row: the cards of an incomplete last row sit in
+   the middle, for any number of columns (a wrapping flex row of cards exactly
+   one column wide); the list layout stays one card per row. */
+@media (min-width: 1024px) {
+
+	.rooster-lms-persons--center-last .rooster-lms-persons__list {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.rooster-lms-persons--center-last .rooster-lms-persons__card {
+		flex: 0 0 calc((100% - (var(--rl-persons-columns, 2) - 1) * var(--rl-persons-gap-col, var(--rl-persons-gap))) / var(--rl-persons-columns, 2));
+		min-width: 0;
+	}
+
+	.rooster-lms-persons--center-last.rooster-lms-persons--list .rooster-lms-persons__card {
+		flex-basis: 100%;
+	}
+}
+
+/* ── Modifiers: photo ───────────────────────────────────────────────────── */
+
+.rooster-lms-persons--shape-rounded .rooster-lms-persons__photo,
+.rooster-lms-persons--shape-rounded .rooster-lms-persons__photo-link {
+	border-radius: var(--rl-persons-photo-radius, 12px);
+}
+
+.rooster-lms-persons--shape-square .rooster-lms-persons__photo,
+.rooster-lms-persons--shape-square .rooster-lms-persons__photo-link {
+	border-radius: 0;
+}
+
+.rooster-lms-persons--ratio-4-5 .rooster-lms-persons__photo {
+	aspect-ratio: 4 / 5;
+}
+
+.rooster-lms-persons--ratio-3-4 .rooster-lms-persons__photo {
+	aspect-ratio: 3 / 4;
+}
+
+.rooster-lms-persons--ratio-original .rooster-lms-persons__photo {
+	aspect-ratio: auto;
+	background: none;
+}
+
+.rooster-lms-persons--ratio-original .rooster-lms-persons__img {
+	height: auto;
+	object-fit: contain;
+}
+
+/* Outer shadows: an inset shadow on an image is painted under it. */
+.rooster-lms-persons--photo-ring .rooster-lms-persons__photo {
+	box-shadow: 0 0 0 4px var(--rl-background), 0 0 0 6px var(--rl-border);
+}
+
+.rooster-lms-persons--photo-soft .rooster-lms-persons__photo {
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.rooster-lms-persons--hover-lift .rooster-lms-persons__photo,
+	.rooster-lms-persons--hover-zoom .rooster-lms-persons__img {
+		transition: transform 0.2s ease;
+	}
+
+	.rooster-lms-persons--hover-lift
+	.rooster-lms-persons__card:hover .rooster-lms-persons__photo,
+	.rooster-lms-persons--hover-lift
+	.rooster-lms-persons__card:focus-within .rooster-lms-persons__photo {
+		transform: translateY(-3px);
+	}
+
+	.rooster-lms-persons--hover-zoom
+	.rooster-lms-persons__card:hover .rooster-lms-persons__img,
+	.rooster-lms-persons--hover-zoom
+	.rooster-lms-persons__card:focus-within .rooster-lms-persons__img {
+		transform: scale(1.06);
+	}
+}
+
+/* ── The profile ────────────────────────────────────────────────────────── */
+
+.rooster-lms-person-profile {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-6);
+}
+
+.rooster-lms-person-profile__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-5);
+}
+
+.rooster-lms-person-profile__intro {
+	display: flex;
+	flex: 1 1 18rem;
+	flex-direction: column;
+	gap: var(--rl-space-2);
+	min-width: 0;
+}
+
+.rooster-lms-person-profile__name,
+.rooster-lms-person-profile__summary {
+	margin: 0;
+}
+
+.rooster-lms-person-profile__headline {
+	margin: 0;
+	font-size: 1.125em;
+	font-weight: 600;
+}
+
+.rooster-lms-person-profile .rooster-lms-persons__roles,
+.rooster-lms-person-profile .rooster-lms-persons__tags,
+.rooster-lms-person-profile .rooster-lms-persons__links {
+	justify-content: flex-start;
+}
+
+.rooster-lms-person-profile .rooster-lms-persons__links {
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-person-profile .rooster-lms-persons__link {
+	padding-inline: var(--rl-space-2);
+	border: 1px solid var(--rl-border);
+}
+
+.rooster-lms-person-profile__title {
+	margin-block: 0 var(--rl-space-3);
+}
+
+.rooster-lms-person-profile__memberships,
+.rooster-lms-person-profile__memberships ul,
+.rooster-lms-person-profile__contributions,
+.rooster-lms-person-profile__files {
+	margin: 0;
+	padding-inline-start: 1.25em;
+}
+
+.rooster-lms-person-profile__memberships li,
+.rooster-lms-person-profile__contributions li,
+.rooster-lms-person-profile__files li {
+	margin-block: var(--rl-space-1);
+}
+
+.rooster-lms-person-profile__org {
+	font-weight: 600;
+}
+
+:where(.rooster-lms-person-profile) .rooster-lms-person-profile__term,
+:where(.rooster-lms-person-profile) .rooster-lms-person-profile__file-meta {
+	color: color-mix(in srgb, currentcolor 78%, transparent);
+	font-size: 0.875em;
+}
+
+.rooster-lms-person-profile__former {
+	margin-block-start: var(--rl-space-3);
+}
+
+.rooster-lms-person-profile__former summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.rooster-lms-person-profile__cv > :first-child {
+	margin-block-start: 0;
+}
+
+/* ── Instructor lines with a person's profile (course grid, outline) ────── */
+
+.rooster-lms-staff-photo {
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.rooster-lms-staff-profile {
+	color: inherit;
+}
+
+@media print {
+
+	.rooster-lms-persons__links,
+	.rooster-lms-person-groups__nav {
+		display: none;
+	}
+}
+
+/* ── Carousel (owner 2026-10-19): one row of cards that slides ─────────── */
+
+.rooster-lms-persons--carousel {
+	position: relative;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-persons__list {
+	--rl-persons-slide-cols: var(--rl-persons-columns-phone, 1);
+
+	display: grid;
+	grid-template-columns: none;
+	grid-auto-columns: calc((100% - (var(--rl-persons-slide-cols) - 1) * var(--rl-persons-gap-col, var(--rl-persons-gap, 24px))) / var(--rl-persons-slide-cols));
+	grid-auto-flow: column;
+	padding-bottom: var(--rl-space-1, 4px);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-behavior: smooth;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-persons__list::-webkit-scrollbar {
+	display: none;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-persons__list:focus-visible {
+	outline: 2px solid var(--rl-ring, #a1a1aa);
+	outline-offset: 2px;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-persons__card {
+	scroll-snap-align: start;
+}
+
+@media (min-width: 600px) {
+
+	.rooster-lms-persons--carousel .rooster-lms-persons__list {
+		--rl-persons-slide-cols: var(--rl-persons-columns-tablet, 2);
+	}
+}
+
+@media (min-width: 1024px) {
+
+	.rooster-lms-persons--carousel .rooster-lms-persons__list {
+		--rl-persons-slide-cols: var(--rl-persons-columns, 2);
+	}
+}
+
+.rooster-lms-persons--carousel .rooster-lms-carousel__nav {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	pointer-events: none;
+}
+
+.rooster-lms-persons--carousel:not(.is-ready) .rooster-lms-carousel__nav {
+	display: none;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-carousel__nav button {
+	position: absolute;
+	top: calc(50% - 20px);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-background, #fff);
+	box-shadow: var(--rl-shadow-sm, 0 1px 2px rgb(0 0 0 / 5%));
+	color: var(--rl-foreground, #09090b);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	pointer-events: auto;
+	transition: opacity 0.12s ease;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-carousel__nav button:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus, 0 0 0 3px rgb(161 161 170 / 30%));
+}
+
+.rooster-lms-persons--carousel .rooster-lms-carousel__nav button:disabled {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-carousel__prev {
+	inset-inline-start: -12px;
+}
+
+.rooster-lms-persons--carousel .rooster-lms-carousel__next {
+	inset-inline-end: -12px;
+}
+
+/* ── Committees on the photo, the pop-over card (owner 2026-10-19) ───────── */
+
+.rooster-lms-persons__photo-frame {
+	position: relative;
+	display: inline-block;
+	max-width: 100%;
+	line-height: 0;
+}
+
+.rooster-lms-persons__photo-badges {
+	position: absolute;
+	top: 8px;
+	inset-inline-end: 8px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
+	max-width: calc(100% - 16px);
+	line-height: 1.2;
+}
+
+.rooster-lms-persons__photo-badge {
+	padding: 3px 8px;
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-persons-badge-bg, rgb(111 204 221 / 72%));
+	color: var(--rl-persons-badge-fg, #fff);
+	font-size: 0.625rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-persons__card--pop {
+	cursor: default;
+}
+
+.rooster-lms-persons__card--pop:focus-visible {
+	outline: 2px solid var(--rl-ring, #a1a1aa);
+	outline-offset: 2px;
+}

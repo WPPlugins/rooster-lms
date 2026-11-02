@@ -1,0 +1,42 @@
+/* Rooster LMS term screens: image, icon, colour and order fields. */
+.rooster-lms-image-preview img {
+	display: block;
+	max-width: 150px;
+	height: auto;
+	margin: 0 0 8px;
+	border: 1px solid #dcdcde;
+}
+
+.rooster-lms-image-preview:empty {
+	display: none;
+}
+
+.rooster-lms-image-field [hidden] {
+	display: none;
+}
+
+.rooster-lms-term-field-color input[type="color"] {
+	width: 4em;
+	height: 2em;
+	padding: 0;
+	vertical-align: middle;
+}
+
+.rooster-lms-inline-label {
+	display: inline-block;
+	margin-inline-start: 8px;
+	vertical-align: middle;
+}
+
+/* The library's check beside the colour (Ui::check): core's `.form-wrap label` (display block; 0,1,1) outranks the
+   check's flex, and a block has no gap, so its box touched "No colour". The term screen is no chrome or island, where
+   the library holds the display itself (0.68.5). */
+.form-field .rooster-admin-check.rooster-lms-inline-label {
+	display: inline-flex;
+	align-items: center;
+	padding: 0;
+}
+
+.form-field .rooster-lms-inline-label input[type="checkbox"] {
+	width: auto;
+}

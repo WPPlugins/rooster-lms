@@ -1,0 +1,216 @@
+// The persons' admin screens (PE-A): the editor's two columns, cards,
+// fields, the slug line, the repeaters and the persons tables. Rooster One
+// tokens (--rl-*) with fallbacks; logical properties (RTL-safe).
+
+.rooster-lms-person-editor {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+	gap: var(--rl-space-5, 24px);
+	align-items: start;
+	margin-block-start: var(--rl-space-4, 16px);
+
+	@media (max-width: 960px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rooster-lms-person-editor__main,
+.rooster-lms-person-editor__side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-page-gap, 24px);
+	min-width: 0;
+}
+
+.rooster-lms-person-editor__section {
+	margin: 0;
+
+	.rooster-lms-card__title {
+		margin: 0 0 var(--rl-space-3, 12px);
+		font-size: 1.1em;
+	}
+}
+
+.rooster-lms-person-editor__names {
+	display: grid;
+	grid-template-columns: minmax(80px, 140px) minmax(0, 1fr) minmax(0, 1fr);
+	gap: var(--rl-space-3, 12px);
+
+	@media (max-width: 782px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rooster-lms-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-1, 4px);
+	margin: 0 0 var(--rl-space-3, 12px);
+
+	> label {
+		font-weight: 600;
+	}
+
+	input[type="text"],
+	input[type="url"],
+	input[type="email"],
+	textarea {
+		max-width: 100%;
+	}
+}
+
+.rooster-lms-field__label {
+	margin: 0 0 var(--rl-space-1, 4px);
+	font-weight: 600;
+}
+
+.rooster-lms-person-editor__address {
+	margin: 0 0 var(--rl-space-2, 8px);
+	overflow-wrap: anywhere;
+
+	code {
+		background: var(--rl-muted, #f4f4f5);
+		padding-inline: var(--rl-space-1, 4px);
+	}
+}
+
+.rooster-lms-person-editor__photo,
+.rooster-lms-persons__thumb {
+	display: block;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.rooster-lms-person-editor__photo {
+	width: 96px;
+	height: 96px;
+	margin-block-end: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-persons__thumb {
+	width: 40px;
+	height: 40px;
+}
+
+.rooster-lms-persons__initials {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-muted-fg, #52525b);
+	font-weight: 600;
+}
+
+.rooster-lms-persons__photo-cell {
+	width: 48px;
+}
+
+.rooster-lms-persons-table__head,
+.rooster-lms-repeater__table,
+.rooster-lms-persons-table table,
+.rooster-lms-links-table table {
+	margin-block-end: var(--rl-space-3, 12px);
+
+	td {
+		vertical-align: middle;
+	}
+
+	input[type="date"] {
+		max-width: 10.5em;
+	}
+}
+
+.rooster-lms-row-buttons {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1, 4px);
+	align-items: center;
+}
+
+tr.is-former td {
+	color: var(--rl-muted-fg, #52525b);
+}
+
+tr.is-removed td {
+	opacity: 0.55;
+	text-decoration: line-through;
+}
+
+tr.is-removed td .rooster-lms-remove-check {
+	text-decoration: none;
+}
+
+.rooster-lms-add-link,
+.rooster-lms-add-person {
+	margin-block-start: var(--rl-space-3, 12px);
+	padding: var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius, 8px);
+
+	legend {
+		padding-inline: var(--rl-space-1, 4px);
+		font-weight: 600;
+	}
+
+	[hidden] {
+		display: none;
+	}
+}
+
+.rooster-lms-dialog {
+	max-width: min(560px, calc(100vw - 32px));
+	padding: var(--rl-space-5, 24px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-lg, 12px);
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0.35);
+	}
+}
+
+// The add fieldset in its dialog (links.js): the LMS's dialog off the chrome
+// (the course and lesson edit screens), the kit's on a chrome screen.
+.rooster-lms-add-link-dialog .rooster-lms-add-link {
+	border: 0;
+	padding: 0;
+}
+
+.rooster-lms-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-person-editor__pages {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-counter {
+	align-self: flex-end;
+}
+
+.rooster-lms-persons__tabs {
+	margin-block-end: var(--rl-space-3, 12px);
+}
+
+.rooster-lms-vocab-add__field {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+.rooster-lms-persons-part__list {
+	margin: 0 0 var(--rl-space-3, 12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	tr[data-rl-row] {
+		transition: background-color 0.2s ease;
+	}
+}

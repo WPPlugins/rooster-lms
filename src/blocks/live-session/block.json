@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/live-session",
+	"version": "0.6.0",
+	"title": "Live session",
+	"category": "rooster-lms",
+	"icon": "video-alt2",
+	"description": "One live session with its time in the meeting's zone and the viewer's, a countdown and the Join button; or the viewer's next live session.",
+	"keywords": [
+		"live",
+		"zoom",
+		"meeting",
+		"webinar",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"sessionId": {
+			"type": "number",
+			"default": 0
+		},
+		"show": {
+			"type": "string",
+			"enum": [
+				"session",
+				"next"
+			],
+			"default": "session"
+		},
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"experience": {
+			"type": "string",
+			"enum": [
+				"auto",
+				"rooster",
+				"eroom"
+			],
+			"default": "auto"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-live" ]
+}

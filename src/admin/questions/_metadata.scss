@@ -1,0 +1,71 @@
+// AQ T1 (Adaptive Quiz plan §4.3): the editor's metadata (metadata.js) — the difficulty's segmented control off the
+// admin chrome (on a chrome screen the chrome's own `rooster-admin-segmented` draws it), the inherited skill greyed,
+// the notes of a new calibration and of a suspended question. Rooster One tokens with fallbacks; our own code.
+
+.rl-qd-seg {
+	display: inline-flex;
+	flex-wrap: wrap;
+	max-width: 100%;
+	padding: 2px;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-muted, #f4f4f5);
+	gap: 2px;
+}
+
+.rl-qd-seg__option {
+	position: relative;
+	display: inline-flex;
+	min-width: 0;
+	cursor: pointer;
+
+	> input {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		cursor: inherit;
+	}
+}
+
+.rl-qd-seg__text {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.25em;
+	min-height: var(--rl-control-h-sm, 28px);
+	padding: 0 10px;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.rl-qd-seg__option > input:checked + .rl-qd-seg__text {
+	background: var(--rl-card, #fff);
+	box-shadow: var(--rl-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.08));
+	color: var(--rl-foreground, #09090b);
+}
+
+.rl-qd-seg__option > input:focus-visible + .rl-qd-seg__text {
+	outline: 2px solid var(--rl-ring, #2563eb);
+	outline-offset: 1px;
+}
+
+.rl-qd-seg.is-disabled .rl-qd-seg__option {
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+// A skill inherited from the category reads greyed (its name is the empty choice's label).
+.rl-qd-meta__skill.is-inherited select {
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-qd-epoch__line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+	min-width: 0;
+}

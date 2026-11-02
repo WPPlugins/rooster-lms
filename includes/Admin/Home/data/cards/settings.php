@@ -1,0 +1,157 @@
+<?php
+
+defined( 'ABSPATH' ) || exit;
+
+return array(
+	'tabs'  => array(
+		'general'      => array(
+			'title'    => __( 'General', 'rooster-lms' ),
+			'desc'     => __( 'Set the URL bases, the catalogue rules, the languages, the default editor and the notices wp-admin shows', 'rooster-lms' ),
+			'keywords' => 'general tab bases catalogue languages default editor admin notices γενικά διευθύνσεις κατάλογος γλώσσες επεξεργαστής ειδοποιήσεις',
+		),
+		'content'      => array(
+			'title'    => __( 'Content and media', 'rooster-lms' ),
+			'desc'     => __( 'Choose the file types, the media sources, Q&A and reviews, the certificate checks and the persons\' pages', 'rooster-lms' ),
+			'keywords' => 'content media tab files file types media sources community q&a reviews certificates verification persons περιεχόμενο πολυμέσα αρχεία κριτικές πιστοποιητικά πρόσωπα',
+		),
+		'account'      => array(
+			'title'    => __( 'Account and portal', 'rooster-lms' ),
+			'desc'     => __( 'Choose the My account page, the entries of the learner menu, the portal page and the tabs it offers', 'rooster-lms' ),
+			'keywords' => 'account portal tab my account page learner menu entries manager portal page portal tabs λογαριασμός πύλη μενού εκπαιδευόμενου καρτέλες πύλης',
+		),
+		'access'       => array(
+			'title'    => __( 'Roles and access', 'rooster-lms' ),
+			'desc'     => __( 'Give members their roles, let staff open courses without enrolling and set the grace after a plan ends', 'rooster-lms' ),
+			'keywords' => 'roles access tab learner role manageable roles staff course access course directors plans grace days ρόλοι πρόσβαση περίοδος χάριτος',
+		),
+		'emails'       => array(
+			'title'    => __( 'E-mails', 'rooster-lms' ),
+			'desc'     => __( 'Tick the related-lessons box for buyers and wrap other plugins\' e-mails in the organisation\'s branding', 'rooster-lms' ),
+			'keywords' => 'emails e-mails tab soft opt-in buyers branding other plugins mail notification centre e-mail εταιρική ταυτότητα μηνύματα',
+		),
+		'appearance'   => array(
+			'title'    => __( 'Appearance', 'rooster-lms' ),
+			'desc'     => __( 'Choose the colours, dark mode, buttons and width of Rooster LMS pages, and the apparent root', 'rooster-lms' ),
+			'keywords' => 'appearance tab colours dark mode buttons width padding interactive content h5p look apparent root logo εμφάνιση χρώματα φαινομενική ρίζα',
+		),
+		'integrations' => array(
+			'title'    => __( 'Integrations', 'rooster-lms' ),
+			'desc'     => __( 'Connect the H5P Hub, manage the interactive content types and bring over the H5P plugin\'s contents', 'rooster-lms' ),
+			'keywords' => 'integrations tab h5p hub content types libraries interactive content import plugin ενσωματώσεις h5p τύποι περιεχομένου εισαγωγή',
+		),
+	),
+	'cards' => array(
+		'general'       => array(
+			'tab'      => 'general',
+			'title'    => __( 'General', 'rooster-lms' ),
+			'desc'     => __( 'Set the course, category and lesson category URL bases, the private catalogue, course lists and data on uninstall', 'rooster-lms' ),
+			'keywords' => 'general course base category base lesson category base permalinks url private catalogue learner counts organisation catalogues search every language uninstall delete data missing language versions translation wpml polylang interface language admin bar switcher γενικά διευθύνσεις κατάλογος μετάφραση εκδόσεις γλώσσας γλώσσα περιβάλλοντος',
+			'anchor'   => 'rooster_lms_main',
+		),
+		'catalogue'     => array(
+			'tab'      => 'general',
+			'title'    => __( 'Catalogue filters', 'rooster-lms' ),
+			'desc'     => __( 'Choose which filters the course catalogue offers beside its results, and their order', 'rooster-lms' ),
+			'keywords' => 'catalogue filters sidebar facets order drag category level format date location price rating instructor badge availability φίλτρα καταλόγου πλαϊνή στήλη σειρά κατηγορία επίπεδο τιμή διαθεσιμότητα',
+			'anchor'   => 'rooster_lms_catalogue',
+		),
+		'editing'       => array(
+			'tab'      => 'general',
+			'title'    => __( 'Course editing', 'rooster-lms' ),
+			'desc'     => __( 'Choose whether courses, lessons and quizzes open in the Rooster LMS Designer or in the block editor', 'rooster-lms' ),
+			'keywords' => 'editor default designer builder block editor gutenberg open edit courses lessons quizzes επεξεργαστής μπλοκ σχεδιαστής προεπιλογή επεξεργασία μαθημάτων',
+			'anchor'   => 'rooster_lms_editing',
+		),
+		'notifications' => array(
+			'tab'      => 'emails',
+			'title'    => __( 'E-mails to members', 'rooster-lms' ),
+			'desc'     => __( 'Tick the related-lessons box in advance for buyers; each e-mail\'s switch and text live in the notification centre', 'rooster-lms' ),
+			'keywords' => 'emails e-mails members soft opt-in buyers checkout related lessons notification centre ειδοποιήσεις μηνύματα',
+			'anchor'   => 'rooster_lms_notifications',
+		),
+		'branding'      => array( 'use' => 'settings_branding' ),
+		'portal'        => array( 'use' => 'settings_portal' ),
+		'account'       => array( 'use' => 'settings_account' ),
+		'plans'         => array(
+			'tab'      => 'access',
+			'title'    => __( 'Plans', 'rooster-lms' ),
+			'desc'     => __( 'Choose how many days an organisation or learner keeps access after a plan ends without a renewal', 'rooster-lms' ),
+			'keywords' => 'plans grace days end renewal suspend access banner περίοδος χάριτος πακέτα συνδρομής',
+			'anchor'   => 'rooster_lms_plans',
+		),
+		'files'         => array(
+			'tab'      => 'content',
+			'title'    => __( 'Files and media', 'rooster-lms' ),
+			'desc'     => __( 'Choose the file types courses and assignment answers may use, and which types of the media library everyone may take', 'rooster-lms' ),
+			'keywords' => 'files file types extensions upload media library pdf docx jpg png mp4 allowed blocked αρχεία τύποι αρχείων επεκτάσεις βιβλιοθήκη πολυμέσων',
+			'anchor'   => 'rooster_lms_files',
+		),
+		'media'         => array(
+			'tab'      => 'content',
+			'title'    => __( 'Video and audio', 'rooster-lms' ),
+			'desc'     => __( 'Choose the video and audio sources staff may use, strict mode and when media completes a lesson', 'rooster-lms' ),
+			'keywords' => 'media video audio youtube vimeo embed sources strict mode skip ahead complete lesson πολυμέσα βίντεο ήχος πηγές',
+			'anchor'   => 'rooster_lms_media',
+		),
+		'community'     => array(
+			'tab'      => 'content',
+			'title'    => __( 'Course community', 'rooster-lms' ),
+			'desc'     => __( 'Switch Q&A, reviews, the guests\' waitlist and the course pages\' structured data on or off, and choose the moderation', 'rooster-lms' ),
+			'keywords' => 'q&a reviews waitlist moderation approval rate limit eligibility structured data json-ld schema faqpage aggregaterating seo ερωτήσεις κριτικές λίστα αναμονής έγκριση',
+			'anchor'   => 'rooster_lms_community',
+		),
+		'roles'         => array( 'use' => 'settings_roles' ),
+		'access'        => array( 'use' => 'settings_access' ),
+		'certificates'  => array( 'use' => 'settings_certificates' ),
+		'appearance'    => array( 'use' => 'settings_appearance' ),
+		'admin_notices' => array(
+			'tab'      => 'general',
+			'title'    => __( 'Admin notices', 'rooster-lms' ),
+			'desc'     => __( 'Hide the notices other plugins and themes show at the top of wp-admin screens', 'rooster-lms' ),
+			'keywords' => 'admin notices nags adverts upgrade licence reminders hide quiet ειδοποιήσεις διαχείρισης',
+			'anchor'   => 'rooster_lms_admin_notices',
+		),
+		'persons'       => array(
+			'tab'      => 'content',
+			'title'    => _x( 'Persons', 'post type general name', 'rooster-lms' ),
+			'desc'     => __( 'Set the address of persons\' pages, their alphabetical order, how their links open and the old addresses\' redirects', 'rooster-lms' ),
+			'keywords' => 'persons person base slug alphabetical order family name links new tab redirects πρόσωπα επιτροπές',
+			'anchor'   => 'rooster_lms_persons',
+		),
+		'h5p_look'      => array(
+			'tab'      => 'appearance',
+			'title'    => __( 'Look of interactive content', 'rooster-lms' ),
+			'desc'     => __( 'Choose how H5P activities and quiz questions look: a preset, corners, spacing and buttons', 'rooster-lms' ),
+			'keywords' => 'h5p interactive content look style preset theme compact corners square round spacing density buttons outline filled εμφάνιση διαδραστικό περιεχόμενο',
+			'anchor'   => 'rooster_lms_h5p_look',
+		),
+		'apparent_root' => array(
+			'tab'      => 'appearance',
+			'title'    => __( 'Apparent root', 'rooster-lms' ),
+			'desc'     => __( 'Present one organisation or unit as the top of the site, with its own logo and colour', 'rooster-lms' ),
+			'keywords' => 'apparent root top organisation unit branch logo colour portal breadcrumbs φαινομενική ρίζα κορυφή',
+			'anchor'   => \RoosterLMS\SB\ARModule::SECTION,
+		),
+		'h5p'           => array(
+			'tab'      => 'integrations',
+			'title'    => __( 'Interactive content (H5P)', 'rooster-lms' ),
+			'desc'     => __( 'See the engine\'s state, connect the H5P Hub with its consent, register, refresh and install the content types it offers', 'rooster-lms' ),
+			'keywords' => 'h5p engine hub consent register refresh update install content types usage statistics quiz set σετ κουίζ διαδραστικό περιεχόμενο h5p κόμβος συγκατάθεση εγγραφή ανανέωση',
+			'anchor'   => 'rooster_lms_h5p',
+		),
+		'h5p_types'     => array(
+			'tab'      => 'integrations',
+			'title'    => __( 'Content types', 'rooster-lms' ),
+			'desc'     => __( 'Every installed interactive content type with its version, use and accessibility; restrict one to administrators, upgrade its contents or delete it', 'rooster-lms' ),
+			'keywords' => 'h5p content types libraries version restrict allow delete upgrade contents accessibility wcag τύποι περιεχομένου βιβλιοθήκες περιορισμός αναβάθμιση προσβασιμότητα',
+			'anchor'   => 'rooster_lms_h5p_types',
+		),
+		'h5p_import'    => array(
+			'tab'      => 'integrations',
+			'title'    => __( 'Import from the H5P plugin', 'rooster-lms' ),
+			'desc'     => __( 'Bring over the official H5P plugin\'s content types, contents, resume data and results, and rewrite its lesson shortcodes', 'rooster-lms' ),
+			'keywords' => 'h5p plugin import migrate contents results shortcodes dry run εισαγωγή μεταφορά πρόσθετο h5p αποτελέσματα',
+			'anchor'   => 'rooster_lms_h5p_import',
+		),
+	),
+);

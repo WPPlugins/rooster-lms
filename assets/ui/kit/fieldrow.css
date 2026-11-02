@@ -1,0 +1,45 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: the field rows of the admin cards (UI\Admin\Field::row()): wp-admin and the portal's
+ * Designer, through rooster-lms-ui.
+ * Handle rooster-lms-ui-fieldrow (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it).
+ */
+
+/* Field rows (UI\Admin\Field::row(), ADMIN-CARDS-CONTRACT 3.5): the label in a fixed column level with the first
+   control, the control with its unit, the help under it; one column on small screens. `--wide`: the control up to
+   40rem; `--grid`: check boxes in three columns; `--check`: one check box and its sentence. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow {
+	display: grid;
+	grid-template-columns: var(--rl-label-w) minmax(0, 1fr);
+	gap: var(--rl-space-2) var(--rl-space-5);
+	padding-block: var(--rl-space-3);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__label {
+	padding-block-start: calc((var(--rl-control-h) - 1.4em) / 2);
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 600;
+	line-height: 1.4;
+	overflow-wrap: anywhere;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow--check > .rooster-lms-fieldrow__label {
+	padding-block-start: 2px;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__label > :is(label, span) {
+	font: inherit;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__req {
+	margin-inline-start: 2px;
+	color: var(--rl-destructive);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-fieldrow__control {
+	min-width: 0;
+}

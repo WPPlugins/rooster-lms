@@ -1,0 +1,23 @@
+// The persons blocks' look lives in assets/ui/persons.css (the three
+// blocks, the shortcodes, the Elementor widgets and the person page share
+// it; Persons\FrontHooks adds its handle to the blocks' styles). This file
+// holds only the editor's ordered pickers (shared/id-list.js).
+.rooster-lms-id-list {
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-id-list__item {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px 0;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.rooster-lms-id-list__label {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}

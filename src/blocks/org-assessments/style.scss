@@ -1,0 +1,89 @@
+
+// The Assessments tab (M4C-PLAN 10): cards and tables of the Rooster One look,
+// source badges with their text (colour is never alone), dialogs one column on
+// phones.
+.rooster-lms-org-assessments {
+
+	section {
+		margin: 0 0 var(--rl-space-6, 32px);
+	}
+
+	.rooster-lms-org-assessments__all {
+		padding: var(--rl-space-4, 16px) var(--rl-space-5, 24px);
+
+		ul {
+			margin: 0 0 var(--rl-space-3, 12px);
+			padding-inline-start: 1.25em;
+		}
+	}
+
+	.rooster-lms-org-assessments__course {
+		color: var(--rl-muted-fg, #71717a);
+		font-size: var(--rl-text-sm, 13px);
+	}
+
+	.rooster-lms-org-assessments__source[data-source="organisation"] {
+		background: var(--rl-primary-soft, #dbeafe);
+		color: var(--rl-primary-soft-fg, #1e40af);
+	}
+
+	.rooster-lms-org-assessments__source[data-source="cohort"] {
+		background: var(--rl-info-soft, #ede9fe);
+		color: var(--rl-info-soft-fg, #5b21b6);
+	}
+
+	.rooster-lms-org-assessments__actions {
+		white-space: nowrap;
+	}
+
+	.rooster-lms-org-assessments__found,
+	.rooster-lms-org-assessments__picked {
+		display: grid;
+		gap: var(--rl-space-2, 8px);
+		margin: var(--rl-space-3, 12px) 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rooster-lms-org-assessments__dialog .rooster-lms-field {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-1, 4px) var(--rl-space-3, 12px);
+		align-items: center;
+	}
+
+	// AQ T6r: the heading of a group of extra fields in the override dialog.
+	.rooster-lms-org-assessments__group {
+		margin: var(--rl-space-4, 16px) 0 var(--rl-space-2, 8px);
+		font-size: var(--rl-text-base, 15px);
+	}
+
+	.rooster-lms-org-assessments__dates,
+	.rooster-lms-org-assessments__relative {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-2, 8px);
+		width: 100%;
+	}
+
+	fieldset[data-field="window"]:has(select[name="window"] option[value="dates"]:checked) .rooster-lms-org-assessments__relative,
+	fieldset[data-field="window"]:has(select[name="window"] option[value="relative"]:checked) .rooster-lms-org-assessments__dates,
+	fieldset[data-field="window"]:has(select[name="window"] option[value=""]:checked) .rooster-lms-org-assessments__dates,
+	fieldset[data-field="window"]:has(select[name="window"] option[value=""]:checked) .rooster-lms-org-assessments__relative,
+	fieldset[data-field="window"]:has(select[name="window"] option[value="none"]:checked) .rooster-lms-org-assessments__dates,
+	fieldset[data-field="window"]:has(select[name="window"] option[value="none"]:checked) .rooster-lms-org-assessments__relative {
+		display: none;
+	}
+
+	@media (max-width: 600px) {
+
+		.rooster-lms-org-assessments__actions {
+			white-space: normal;
+		}
+
+		.rooster-lms-org-assessments__actions .rooster-lms-button {
+			min-height: 44px;
+			margin: 0 0 var(--rl-space-1, 4px);
+		}
+	}
+}

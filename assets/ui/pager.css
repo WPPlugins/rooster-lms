@@ -1,0 +1,54 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The pager of the catalogue, My courses, My certificates and the progress report (RX2, from the shared block
+ * partial on 2026-10-21). Handle rooster-lms-pager, enqueued where the pager prints.
+ */
+
+.rooster-lms-pager ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rl-space-1, 4px);
+  margin: var(--rl-space-4, 16px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.rooster-lms-pager a,
+.rooster-lms-pager span,
+.rooster-lms-pager button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--rl-control-h, 40px);
+  min-height: var(--rl-control-h, 40px);
+  padding: 0 var(--rl-space-2, 8px);
+  border: 1px solid var(--rl-border, #ececee);
+  border-radius: var(--rl-shape-button);
+  background: var(--rl-card, #fff);
+  color: var(--rl-foreground, #09090b);
+  font: inherit;
+  font-size: var(--rl-text-sm, 13px);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+}
+.rooster-lms-pager a:hover,
+.rooster-lms-pager button:hover {
+  background: var(--rl-accent, #f4f4f5);
+}
+.rooster-lms-pager [aria-current=page] {
+  border-color: var(--rl-primary, #3b82f6);
+  background: var(--rl-primary, #3b82f6);
+  color: var(--rl-primary-fg, #fff);
+  font-weight: 600;
+}
+.rooster-lms-pager .rooster-lms-pager__gap {
+  border-color: transparent;
+  background: none;
+  cursor: default;
+}
+.rooster-lms-pager a:focus-visible,
+.rooster-lms-pager button:focus-visible {
+  outline: none;
+  box-shadow: var(--rl-focus, 0 0 0 3px rgba(161, 161, 170, 0.3));
+}

@@ -1,0 +1,36 @@
+/*
+ * Rooster LMS: the block editor inside the Designer's frame (CB-4; PHP CourseBuilder\ContentFrame adds the body
+ * class only with the frame flag). The editor fills the frame: no admin toolbar, no admin menu, no footer; on a post
+ * that is not published the Publish button is hidden (the Designer publishes); the full-screen "back" button would
+ * leave the frame, so it is hidden too.
+ */
+html.wp-toolbar:has(body.rooster-lms-frame) {
+	padding-top: 0;
+}
+
+body.rooster-lms-frame #wpadminbar,
+body.rooster-lms-frame #adminmenumain,
+body.rooster-lms-frame #wpfooter,
+body.rooster-lms-frame .edit-post-fullscreen-mode-close,
+body.rooster-lms-frame .editor-fullscreen-mode-close {
+	display: none !important;
+}
+
+body.rooster-lms-frame #wpcontent,
+body.rooster-lms-frame #wpbody-content {
+	margin-left: 0;
+	margin-right: 0;
+	padding-left: 0;
+	padding-bottom: 0;
+}
+
+body.rooster-lms-frame .interface-interface-skeleton {
+	top: 0;
+	left: 0;
+	right: 0;
+}
+
+body.rooster-lms-frame--draft .editor-post-publish-panel__toggle,
+body.rooster-lms-frame--draft .editor-post-publish-button__button {
+	display: none !important;
+}

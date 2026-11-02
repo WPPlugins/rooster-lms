@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/quiz",
+	"version": "0.5.0",
+	"title": "Quiz",
+	"category": "rooster-lms",
+	"icon": "forms",
+	"description": "A quiz inside its course: start, answer and see the result.",
+	"keywords": [
+		"quiz",
+		"test",
+		"assessment",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"quizPost": {
+			"type": "number",
+			"default": 0
+		},
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-dialog" ],
+	"viewScriptModule": "file:./view.js"
+}

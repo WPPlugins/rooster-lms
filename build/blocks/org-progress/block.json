@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/org-progress",
+  "version": "0.1.0",
+  "title": "Organisation progress",
+  "category": "rooster-lms",
+  "icon": "groups",
+  "description": "The progress report of the organisations the viewer manages.",
+  "keywords": [
+    "report",
+    "organisation",
+    "organization",
+    "manager",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "perPage": {
+      "type": "number",
+      "default": 25
+    },
+    "orgId": {
+      "type": "number",
+      "default": 0
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-card",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice",
+    "rooster-lms-ui-progress",
+    "rooster-lms-portal",
+    "rooster-lms-pager"
+  ],
+  "viewScriptModule": "file:./view.js"
+}

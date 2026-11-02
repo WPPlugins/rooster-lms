@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/category-list",
+	"version": "0.1.0",
+	"title": "Category list",
+	"category": "rooster-lms",
+	"icon": "list-view",
+	"description": "Course or lesson categories as a nested list, with the current category marked.",
+	"keywords": [
+		"categories",
+		"tree",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"taxonomy": {
+			"type": "string",
+			"enum": [
+				"course",
+				"lesson"
+			],
+			"default": "course"
+		},
+		"parentTerm": {
+			"type": "number",
+			"default": 0
+		},
+		"depth": {
+			"type": "number",
+			"default": 0
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"default": false
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-notice" ]
+}

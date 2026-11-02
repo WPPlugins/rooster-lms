@@ -1,0 +1,386 @@
+/*
+ * W2 mas: the MA admin screens (FAQ library, levels and badges, Q&A, reviews, waitlists, points, grade scales,
+ * question banks, the gradebook): the parts the shared admin stylesheet has no rule for. Tokens only; the Rooster
+ * One look (no Metronic code).
+ */
+
+/* Two cards side by side (the FAQ groups beside their FAQs). */
+.rooster-lms-ma-split {
+	display: grid;
+	grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+	gap: var(--rl-space-4, 16px);
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+	.rooster-lms-ma-split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The groups tree. */
+.rooster-lms-ma-tree {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.rooster-lms-ma-tree .rooster-lms-ma-tree {
+	margin-inline-start: var(--rl-space-4, 16px);
+	border-inline-start: 1px solid var(--rl-border, #e4e4e7);
+	padding-inline-start: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-ma-tree--fixed {
+	margin-bottom: var(--rl-space-2, 8px);
+	padding-bottom: var(--rl-space-2, 8px);
+	border-bottom: 1px solid var(--rl-border, #e4e4e7);
+}
+
+.rooster-lms-ma-tree__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-1, 4px) var(--rl-space-2, 8px);
+	padding: var(--rl-space-1, 4px) 0;
+}
+
+.rooster-lms-ma-tree__link {
+	text-decoration: none;
+	font-weight: 500;
+	color: var(--rl-foreground, #09090b);
+}
+
+.rooster-lms-ma-tree__link.is-current {
+	color: var(--rl-primary, #2563eb);
+	font-weight: 600;
+}
+
+.rooster-lms-ma-tree li.is-archived > .rooster-lms-ma-tree__row .rooster-lms-ma-tree__link {
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-ma-tree__uses,
+.rooster-lms-ma-muted {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-ma-tree__actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	font-size: var(--rl-text-xs, 12px);
+	opacity: 0.85;
+}
+
+.rooster-lms-ma-tree__foot {
+	margin: var(--rl-space-3, 12px) 0 0;
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-ma-count {
+	display: inline-block;
+	min-width: 1.5em;
+	padding: 0 6px;
+	border-radius: var(--rl-radius-pill, 999px);
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-2xs, 11px);
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Order: the handle and the up / down buttons. */
+.rooster-lms-ma-order {
+	white-space: nowrap;
+	width: 1%;
+}
+
+.rooster-lms-ma-handle {
+	display: inline-block;
+	width: 10px;
+	height: 16px;
+	margin-inline-end: 4px;
+	vertical-align: middle;
+	cursor: grab;
+	background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
+	background-size: 5px 5px;
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-ma-move {
+	border: 1px solid var(--rl-border, #e4e4e7);
+	background: var(--rl-card, #fff);
+	border-radius: var(--rl-radius-sm, 4px);
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--rl-foreground, #09090b);
+}
+
+.rooster-lms-ma-move:focus-visible,
+.rooster-lms-ma-inline:focus-visible {
+	outline: 2px solid var(--rl-focus, #2563eb);
+	outline-offset: 1px;
+}
+
+[data-rl-ma-noorder] .rooster-lms-ma-order {
+	display: none;
+}
+
+.is-dragging {
+	opacity: 0.5;
+}
+
+[aria-busy="true"] {
+	cursor: progress;
+}
+
+/* Inline inputs: a cell that is a field only on hover and focus. */
+.rooster-lms-ma-inline {
+	border: 1px solid transparent;
+	background: transparent;
+	border-radius: var(--rl-radius-sm, 4px);
+	padding: 2px 6px;
+	min-height: 28px;
+	max-width: 100%;
+	font: inherit;
+	color: inherit;
+}
+
+.rooster-lms-ma-inline:hover,
+.rooster-lms-ma-inline:focus {
+	border-color: var(--rl-input, #d4d4d8);
+	background: var(--rl-card, #fff);
+}
+
+.rooster-lms-ma-inline--wide {
+	width: 100%;
+	font-weight: 600;
+}
+
+.rooster-lms-ma-inline[type="number"] {
+	width: 6em;
+}
+
+.rooster-lms-ma-inline[type="color"] {
+	width: 40px;
+	height: 28px;
+	padding: 0 2px;
+}
+
+.rooster-lms-ma-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 6px;
+}
+
+.rooster-lms-ma-actions .button-link.is-destructive,
+.rooster-lms-ma-tree__actions .button-link.is-destructive {
+	color: var(--rl-destructive, #dc2626);
+}
+
+/* The status line of an instant save, with its Undo. */
+.rooster-lms-ma-status {
+	position: fixed;
+	inset-inline-end: 24px;
+	bottom: 24px;
+	z-index: 100000;
+	display: flex;
+	gap: var(--rl-space-3, 12px);
+	align-items: center;
+	padding: 10px 14px;
+	border-radius: var(--rl-radius-md, 8px);
+	background: var(--rl-foreground, #09090b);
+	color: var(--rl-background, #fff);
+	box-shadow: var(--rl-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.1));
+	font-size: var(--rl-text-sm, 13px);
+	transform: translateY(16px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s, transform 0.15s;
+}
+
+.rooster-lms-ma-status.is-shown {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+
+.rooster-lms-ma-status.is-error {
+	background: var(--rl-destructive, #dc2626);
+	color: var(--rl-destructive-fg, #fff);
+}
+
+.rooster-lms-ma-status .button-link {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-ma-status {
+		transition: none;
+	}
+}
+
+/* Moderation lists. */
+.rooster-lms-ma-post__body {
+	margin: 2px 0;
+	max-width: 60ch;
+}
+
+.rooster-lms-ma-post__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.rooster-lms-ma-stars {
+	color: #b45309;
+	letter-spacing: 1px;
+	white-space: nowrap;
+}
+
+.rooster-lms-ma-reply {
+	margin: 4px 0 0;
+	padding-inline-start: 8px;
+	border-inline-start: 2px solid var(--rl-border, #e4e4e7);
+	color: var(--rl-muted-fg, #71717a);
+}
+
+/* Badges: the colour swatch. */
+.rooster-lms-ma-swatch {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	vertical-align: middle;
+	border: 1px solid rgb(0 0 0 / 0.1);
+}
+
+/* The dialogs of these screens are wider (the answer's editor). */
+#rooster-lms-faq-dialog,
+#rooster-lms-ma-reply-dialog {
+	width: min(760px, 96vw);
+}
+
+.rooster-lms-dialog .rooster-lms-field select,
+.rooster-lms-dialog .rooster-lms-field .rooster-lms-input {
+	width: 100%;
+}
+
+/* Grade scales: the bands editor and the preview. */
+.rooster-lms-ma-bands td {
+	vertical-align: middle;
+}
+
+.rooster-lms-ma-bands input[type="number"] {
+	width: 7em;
+}
+
+.rooster-lms-ma-preview {
+	display: flex;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+}
+
+.rooster-lms-ma-preview__out {
+	min-width: 3em;
+	font-weight: 700;
+	font-size: var(--rl-text-base, 14px);
+}
+
+/* The gradebook grid. */
+.rooster-lms-ma-gradebook td.is-score {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.rooster-lms-ma-gradebook .rooster-lms-ma-letter {
+	display: inline-block;
+	margin-inline-start: 4px;
+	font-weight: 600;
+}
+
+.rooster-lms-ma-gradebook .is-failed {
+	color: var(--rl-destructive, #dc2626);
+}
+
+/* Small forms in a card (add a level, adjust points). */
+.rooster-lms-ma-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: flex-end;
+}
+
+.rooster-lms-ma-inline-form .rooster-lms-field {
+	margin: 0;
+}
+
+/* The gradebook's course picker (owner 2026-10-19: long course titles were
+   cut in a narrow select): the field takes the card's width, the button sits
+   beside it and wraps under it on a narrow screen; the select (and the
+   combobox select.js makes of it, which keeps the reserved box) fills it. */
+.rooster-lms-ma-course-picker .rooster-lms-field {
+	flex: 1 1 24rem;
+	min-width: 0;
+}
+
+.rooster-lms-ma-course-picker .rooster-lms-field :is(select.rooster-lms-select, .rooster-lms-combo) {
+	width: 100%;
+	min-width: 0;
+	max-width: none;
+}
+
+/* QD (owner 2026-10-20): the question types of a quiz, one badge per type. */
+.rooster-lms-qd-types {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+/* Owner 2026-10-20: a placement as links — the course (the user's editor), the section (its curriculum), a View icon
+   (the course's page, new tab). QuestionRows::place_links_html(). */
+.rooster-lms-place {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+	gap: 0 2px;
+}
+
+.rooster-lms-place a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-place__course:hover,
+.rooster-lms-place__section:hover,
+.rooster-lms-place__course:focus-visible,
+.rooster-lms-place__section:focus-visible {
+	text-decoration: underline;
+}
+
+.rooster-lms-place__view {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	min-height: 20px;
+	margin-inline-start: 2px;
+	border-radius: 4px;
+	opacity: 0.7;
+}
+
+.rooster-lms-place__view:hover,
+.rooster-lms-place__view:focus-visible {
+	opacity: 1;
+	background: var(--rl-accent, #f4f4f5);
+}

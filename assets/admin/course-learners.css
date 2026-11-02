@@ -1,0 +1,77 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step (A2-D04): 120-column comments. */
+
+/**
+ * A course's Learners page (CS; Admin\CourseLearners\CourseLearnersPage): the learner cell (avatar, name, e-mail), the
+ * learner's progress facts, the kind icons of the progress table, the Add and Import dialogs (open in the page
+ * without the script), the Statistics tab's period bar and charts. At 390 px nothing scrolls sideways.
+ */
+
+.rooster-lms-course-learners__who {
+	display: flex;
+	gap: var(--rl-space-3, 12px);
+	align-items: flex-start;
+	min-width: 12rem;
+}
+
+.rooster-lms-course-learners__avatar {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+}
+
+.rooster-lms-course-learners__facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+	gap: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	margin: 0 0 var(--rl-space-4, 16px);
+}
+
+.rooster-lms-course-learners__facts dt {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-course-learners__facts dd {
+	margin: 2px 0 0;
+}
+
+.rooster-lms-course-learners__item {
+	display: inline-flex;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+}
+
+/* Without the script a dialog asked for in the address (panel=add|import) shows open in the page. */
+.rooster-lms-course-learners__dialog[open]:not(:modal) {
+	position: static;
+	margin: 0 0 var(--rl-space-4, 16px);
+	box-shadow: none;
+}
+
+.rooster-lms-course-learners .rooster-lms-stat__hint {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-course-learners__period {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	align-items: flex-end;
+}
+
+.rooster-lms-course-learners__period .rooster-lms-field {
+	margin: 0;
+}
+
+.rooster-lms-course-learners__charts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	gap: var(--rl-space-4, 16px);
+}
+
+.rooster-lms-course-learners__dialog .rooster-lms-multiselect,
+.rooster-lms-course-learners__dialog .rooster-lms-select {
+	width: 100%;
+}

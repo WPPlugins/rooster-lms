@@ -1,0 +1,53 @@
+/**
+ * The row-action line of every Rooster list (DEL-PLAN 1.2; Admin\RowActions, style handle `rooster-lms-row-actions`):
+ * WordPress's own `.row-actions` markup inside UI\DataTable and the plain lists that sit in another form. The line is
+ * ALWAYS in view (owner 2026-10-19: "the links under the committees do not show, they only appear on hover" — the
+ * WordPress hover-only behaviour hid them on every list); the hover and focus rules below stay as no-ops so the
+ * markup and the pages' tests keep their contract. Destructive items in the error colour. Logical properties only.
+ */
+
+.rooster-lms-row-actions {
+	position: static;
+	inset-inline-start: auto;
+	padding: 2px 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+	line-height: 1.5;
+}
+
+tr:hover .rooster-lms-row-actions,
+tr:focus-within .rooster-lms-row-actions,
+li:hover > .rooster-lms-row-actions,
+li:focus-within > .rooster-lms-row-actions,
+.rooster-lms-row-actions:focus-within,
+.rooster-lms-row-actions.visible,
+.no-js .rooster-lms-row-actions,
+.mobile .rooster-lms-row-actions {
+	position: static;
+	inset-inline-start: auto;
+}
+
+@media (hover: none), (max-width: 782px) {
+
+	.rooster-lms-row-actions {
+		position: static;
+		inset-inline-start: auto;
+	}
+}
+
+.rooster-lms-row-actions a:focus-visible {
+	border-radius: var(--rl-radius-sm);
+	outline: 2px solid var(--rl-ring);
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+/* The item's own class too: it must outrank the data table's link colour (.rooster-lms-table > tbody a, 0,2,2). */
+.rooster-lms-row-actions a.rooster-lms-row-action.is-destructive {
+	color: var(--rl-tone-danger);
+}
+
+.rooster-lms-row-actions a.rooster-lms-row-action.is-destructive:hover,
+.rooster-lms-row-actions a.rooster-lms-row-action.is-destructive:focus {
+	color: var(--rl-destructive);
+}

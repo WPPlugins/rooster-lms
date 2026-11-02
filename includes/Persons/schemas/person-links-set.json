@@ -1,0 +1,45 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "rooster-lms-person-links-set",
+	"description": "A replace's answer and R143 GET: the set and its hash (the next `expect`). A 409 rooster_lms_conflict carries the same object in data. design/PERSONS-CONTRACT.md §4.3.",
+	"type": "object",
+	"properties": {
+		"person_id": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"target_type": {
+			"type": "string",
+			"enum": [
+				"course",
+				"lesson",
+				"category",
+				"committee",
+				"org",
+				"org_unit"
+			]
+		},
+		"target_id": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"hash": {
+			"type": "string",
+			"pattern": "^[0-9a-f]{16}$"
+		},
+		"changed": {
+			"type": "boolean"
+		},
+		"links": {
+			"type": "array",
+			"items": {
+				"$ref": "rooster-lms-person-link"
+			}
+		}
+	},
+	"required": [
+		"hash",
+		"links"
+	],
+	"additionalProperties": false
+}

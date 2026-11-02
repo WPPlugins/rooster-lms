@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/course-text",
+  "version": "1.0.0",
+  "title": "Course text",
+  "category": "rooster-lms",
+  "icon": "text-page",
+  "description": "The course's about text, notice, certificate information or access on devices.",
+  "keywords": [
+    "about",
+    "notice",
+    "certificate",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "about",
+        "notice",
+        "certificate_info",
+        "access_devices"
+      ],
+      "default": "about"
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": true
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "align": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-notice",
+    "rooster-lms-course-page"
+  ]
+}

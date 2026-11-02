@@ -1,0 +1,198 @@
+/**
+ * Rooster LMS → All courses (W2 cl1): the views and filters bar, the row cells of the course tree (status badge,
+ * "Also in …", the languages links), the dialogs of courses-page.js. The tree itself is assets/ui/tree-table.css.
+ * At 390 px nothing scrolls sideways: the bar wraps, the wide columns (languages, learners, updated) hide.
+ */
+
+/* W2 ed 8: whatever the script hides with the hidden attribute stays hidden, whatever display a class sets. */
+.rooster-lms-courses [hidden] {
+	display: none !important;
+}
+
+.rooster-lms-courses__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3, 12px);
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border-bottom: 1px solid var(--rl-border, #e5e7eb);
+}
+
+.rooster-lms-courses__bar .rooster-lms-table__views {
+	min-width: 0;
+}
+
+.rooster-lms-courses__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+	min-width: 0;
+	margin: 0;
+}
+
+.rooster-lms-courses__filters .rooster-lms-courses__filter {
+	max-width: 14rem;
+}
+
+.rooster-lms-courses__note {
+	margin: 0;
+	padding: 0 var(--rl-space-4, 16px);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-courses__note:not(:empty) {
+	padding-block: var(--rl-space-2, 8px);
+	background: var(--rl-muted, #f8fafc);
+}
+
+.rooster-lms-courses__note a {
+	margin-inline-start: var(--rl-space-1, 4px);
+}
+
+.rooster-lms-courses__status.is-publish {
+	background: var(--rl-tone-success-bg, #ecfdf5);
+	color: var(--rl-tone-success, #047857);
+}
+
+.rooster-lms-courses__status.is-draft,
+.rooster-lms-courses__status.is-pending {
+	background: var(--rl-tone-warning-bg, #fffbeb);
+	color: var(--rl-tone-warning, #b45309);
+}
+
+.rooster-lms-courses__also {
+	display: inline-block;
+	overflow: hidden;
+	max-width: 18rem;
+	color: var(--rl-secondary-fg, #64748b);
+	font-size: var(--rl-text-xs, 12px);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	vertical-align: bottom;
+}
+
+.rooster-lms-courses__lang {
+	display: inline-block;
+	min-width: 2.25em;
+	padding: 1px 6px;
+	border: 1px solid var(--rl-border, #e5e7eb);
+	border-radius: 999px;
+	font-size: var(--rl-text-xs, 12px);
+	line-height: 1.6;
+	text-align: center;
+	text-decoration: none;
+}
+
+.rooster-lms-courses__lang.is-missing {
+	border-style: dashed;
+	color: var(--rl-secondary-fg, #64748b);
+}
+
+.rooster-lms-courses .rooster-lms-tree__row.is-category .rooster-lms-tree__label {
+	font-weight: 600;
+}
+
+.rooster-lms-courses .rooster-lms-tree__row.is-section .rooster-lms-tree__label {
+	font-weight: 600;
+	color: var(--rl-secondary-fg, #475569);
+}
+
+.rooster-lms-courses .rooster-lms-tree__row.is-uncategorised .rooster-lms-tree__label {
+	font-style: italic;
+}
+
+/* ── Dialogs ─────────────────────────────────────────────────────────────── */
+
+.rooster-lms-courses__dialog {
+	box-sizing: border-box;
+	width: min(32rem, calc(100vw - 2rem));
+	max-height: calc(100vh - 4rem);
+	padding: var(--rl-space-5, 20px);
+	border: 1px solid var(--rl-border, #e5e7eb);
+	border-radius: var(--rl-radius-lg, 12px);
+	background: var(--rl-card, #fff);
+	color: var(--rl-foreground, #0f172a);
+	box-shadow: var(--rl-shadow-lg, 0 10px 30px rgba(15, 23, 42, 0.2));
+	overflow: auto;
+}
+
+.rooster-lms-courses__dialog::backdrop {
+	background: rgba(15, 23, 42, 0.45);
+}
+
+.rooster-lms-courses__dialog-title {
+	margin: 0 0 var(--rl-space-4, 16px);
+	font-size: var(--rl-text-lg, 18px);
+}
+
+.rooster-lms-courses__field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-1, 4px);
+	margin: 0 0 var(--rl-space-3, 12px);
+}
+
+.rooster-lms-courses__field .rooster-lms-input,
+.rooster-lms-courses__field .rooster-lms-select {
+	width: 100%;
+	max-width: none;
+}
+
+.rooster-lms-courses__check {
+	display: flex;
+	gap: var(--rl-space-2, 8px);
+	align-items: flex-start;
+	margin: 0 0 var(--rl-space-2, 8px);
+}
+
+.rooster-lms-courses__cats,
+.rooster-lms-courses__picks {
+	max-height: 14rem;
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: var(--rl-space-2, 8px);
+	border: 1px solid var(--rl-border, #e5e7eb);
+	border-radius: var(--rl-radius, 8px);
+	overflow: auto;
+}
+
+.rooster-lms-courses__error {
+	margin: 0 0 var(--rl-space-3, 12px);
+	color: var(--rl-tone-danger, #b91c1c);
+}
+
+.rooster-lms-courses__buttons {
+	display: flex;
+	gap: var(--rl-space-2, 8px);
+	justify-content: flex-end;
+	margin: 0;
+}
+
+/* The dates and the languages on one line (owner 2026-10-19: Created, Updated, Last edited by; "EL + EN"). */
+.rooster-lms-courses :is([data-col="created"], [data-col="updated"], [data-col="languages"]) {
+	white-space: nowrap;
+}
+
+/* ── Narrow screens ─────────────────────────────────────────────────────── */
+
+@media (max-width: 782px) {
+	.rooster-lms-courses .rooster-lms-courses__wide {
+		display: none;
+	}
+
+	.rooster-lms-courses__filters .rooster-lms-courses__filter {
+		flex: 1 1 10rem;
+		max-width: 100%;
+	}
+}
+
+@media (max-width: 600px) {
+	.rooster-lms-courses__bar {
+		padding-inline: var(--rl-space-3, 12px);
+	}
+
+	.rooster-lms-courses .rooster-lms-tree__title {
+		min-width: 10rem;
+	}
+}

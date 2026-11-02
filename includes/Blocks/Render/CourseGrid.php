@@ -1,0 +1,549 @@
+<?php
+
+namespace RoosterLMS\Blocks\Render;
+
+use RoosterLMS\Blocks\CategoryArchive;
+use RoosterLMS\Blocks\Context;
+use RoosterLMS\Blocks\Interactivity;
+use RoosterLMS\Blocks\Markup;
+use RoosterLMS\Blocks\PathMarkup;
+use RoosterLMS\Blocks\Request;
+use RoosterLMS\Categories\Category;
+use RoosterLMS\Categories\CategoryTaxonomy;
+use RoosterLMS\Content\CatalogueFacet;
+use RoosterLMS\Content\CataloguePage;
+use RoosterLMS\Content\CatalogueQuery;
+use RoosterLMS\Core\Settings;
+use RoosterLMS\Display\Catalogue;
+use RoosterLMS\Display\CataloguePanel;
+use RoosterLMS\Domain\Services;
+use RoosterLMS\Enrolment\EnrolmentStatus;
+use RoosterLMS\I18n\Format;
+use RoosterLMS\I18n\Switcher;
+use RoosterLMS\UI\Assets;
+use RoosterLMS\UI\CardImage;
+use RoosterLMS\UI\EarlyScripts;
+
+defined( 'ABSPATH' ) || exit;
+
+final class CourseGrid {
+
+	private const FILTERS_SCRIPT = '(function(){document.querySelectorAll(".rooster-lms-course-grid.has-filters-toggle").forEach(function(g){if(g.rlFilters){return;}g.rlFilters=1;g.addEventListener("click",function(e){var b=e.target.closest("[data-rl-filters-toggle]");if(!b){return;}e.preventDefault();var open=g.classList.toggle("is-filters-open");b.setAttribute("aria-expanded",open?"true":"false");var p=open?document.getElementById(b.getAttribute("aria-controls")):null;if(p){p.scrollIntoView({block:"start"});}});});})();';
+
+	public const STORE = 'rooster-lms/catalogue';
+
+	public const MODULE = 'rooster-lms-course-grid-view-script-module';
+
+	private const ORDERS = array( 'newest', 'oldest', 'title', 'category', 'popularity', 'featured', 'rating', 'arranged' );
+
+	public const CARD_STYLES = array( 'classic', 'overlay', 'feature' );
+
+	public static function attributes( array $attributes ): array {
+		return array(
+			'perPage'              => max( 1, min( 48, isset( $attributes['perPage'] ) ? (int) $attributes['perPage'] : 12 ) ),
+			'columns'              => max( 1, min( 6, isset( $attributes['columns'] ) ? (int) $attributes['columns'] : 3 ) ),
+			'layout'               => isset( $attributes['layout'] ) && 'carousel' === $attributes['layout'] ? 'carousel' : 'grid',
+			'cardStyle'            => isset( $attributes['cardStyle'] ) && in_array( $attributes['cardStyle'], self::CARD_STYLES, true ) ? (string) $attributes['cardStyle'] : 'classic',
+			'centerLastRow'        => ! empty( $attributes['centerLastRow'] ),
+			'orderBy'              => isset( $attributes['orderBy'] ) && in_array( $attributes['orderBy'], self::ORDERS, true ) ? (string) $attributes['orderBy'] : 'newest',
+			'show'                 => isset( $attributes['show'] ) && in_array( $attributes['show'], array( 'enrolled', 'related', 'saved' ), true ) ? (string) $attributes['show'] : 'all',
+			'showProgress'         => ! isset( $attributes['showProgress'] ) || (bool) $attributes['showProgress'],
+			'showExcerpt'          => ! isset( $attributes['showExcerpt'] ) || (bool) $attributes['showExcerpt'],
+			'showInstructor'       => ! empty( $attributes['showInstructor'] ),
+			'categoryTerm'         => isset( $attributes['categoryTerm'] ) ? max( 0, (int) $attributes['categoryTerm'] ) : 0,
+			'includeSubcategories' => ! isset( $attributes['includeSubcategories'] ) || (bool) $attributes['includeSubcategories'],
+			'showFilters'          => isset( $attributes['showFilters'] ) && (bool) $attributes['showFilters'],
+			'showSort'             => isset( $attributes['showSort'] ) && (bool) $attributes['showSort'],
+			'showSearch'           => isset( $attributes['showSearch'] ) && (bool) $attributes['showSearch'],
+			'filtersLayout'        => isset( $attributes['filtersLayout'] ) && 'side' === $attributes['filtersLayout'] ? 'side' : 'top',
+			'headingLevel'         => max( 2, min( 6, isset( $attributes['headingLevel'] ) ? (int) $attributes['headingLevel'] : 3 ) ),
+			'showBadges'           => ! isset( $attributes['showBadges'] ) || (bool) $attributes['showBadges'],
+			'showRating'           => ! isset( $attributes['showRating'] ) || (bool) $attributes['showRating'],
+			'showWishlist'         => ! isset( $attributes['showWishlist'] ) || (bool) $attributes['showWishlist'],
+			'showLevels'           => isset( $attributes['showLevels'] ) && (bool) $attributes['showLevels'],
+			'showHeading'          => ! empty( $attributes['showHeading'] ),
+			'heading'              => isset( $attributes['heading'] ) && is_string( $attributes['heading'] ) ? sanitize_text_field( $attributes['heading'] ) : '',
+			'view'                 => isset( $attributes['view'] ) && 'list' === $attributes['view'] ? 'list' : 'grid',
+			'showViewSwitch'       => ! isset( $attributes['showViewSwitch'] ) || (bool) $attributes['showViewSwitch'],
+			'showCategory'         => ! isset( $attributes['showCategory'] ) || (bool) $attributes['showCategory'],
+			'showSummary'          => ! isset( $attributes['showSummary'] ) || (bool) $attributes['showSummary'],
+		);
+	}
+
+	public static function render( array $attributes, string $content = '', ?\WP_Block $block = null ): string {
+		unset( $content );
+		$attributes = self::attributes( $attributes );
+		$user_id    = get_current_user_id();
+		$style      = '--rooster-lms-columns:' . $attributes['columns'];
+		if ( $user_id <= 0 && ( Settings::get( 'private_catalogue' ) || in_array( $attributes['show'], array( 'enrolled', 'saved' ), true ) ) ) {
+			return '<div ' . Markup::wrapper( 'course-grid', $block, array( 'style' => $style ) ) . '>' . Markup::login_prompt( __( 'Log in to see the courses.', 'rooster-lms' ) ) . '</div>';
+		}
+		if ( $user_id > 0 ) {
+			Interactivity::no_page_cache();
+		}
+		CategoryArchive::prime();
+		$lang    = Switcher::current();
+		$repo    = Services::category_repo();
+		$own     = Context::category_id( $attributes, $block, CategoryTaxonomy::COURSE, 'categoryTerm' );
+		$related = 0;
+		if ( 'related' === $attributes['show'] ) {
+			$related = Context::course_id( array(), $block );
+			$filings = $related > 0 ? $repo->filings( \RoosterLMS\Content\ObjectType::COURSE, array( $related ) ) : array();
+			$own     = (int) ( $filings[ $related ][0] ?? 0 );
+			if ( $own <= 0 ) {
+				return \RoosterLMS\Display\View::editor_empty( 'course-grid', $block, __( 'No related courses.', 'rooster-lms' ) );
+			}
+			$attributes['showFilters'] = false;
+		}
+		$category = $own;
+		$current  = null;
+		$carousel = 'carousel' === $attributes['layout'];
+		$panel     = 'side' === $attributes['filtersLayout'] && $attributes['showFilters'] && ! $carousel && $related <= 0;
+		$p_cats    = array();
+		$p_levels  = array();
+		$p_avail   = '';
+		$facet_ids = array();
+		$groups    = array(
+			'levels'       => false,
+			'availability' => false,
+		);
+		$chosen    = array();
+		if ( $panel ) {
+			$repo->tree( CategoryTaxonomy::COURSE );
+			$groups    = self::panel_groups( $attributes['showLevels'] );
+			$p_cats    = CataloguePanel::picked_categories( $own );
+			$p_levels  = $groups['levels'] ? Catalogue::picked_levels() : array();
+			$p_avail   = $groups['availability'] ? Request::availability() : '';
+			$facet_ids = CataloguePanel::candidates( $own, $p_cats );
+			$chosen    = self::chosen( $groups );
+		} elseif ( $attributes['showFilters'] ) {
+			$repo->tree( CategoryTaxonomy::COURSE );
+			$picked = self::picked( $own );
+			if ( null !== $picked ) {
+				$category = $picked->id;
+				$current  = $picked;
+			}
+			$ids = array_map( static fn( Category $c ): int => $c->id, $repo->children( CategoryTaxonomy::COURSE, $category ) );
+			if ( null !== $current ) {
+				$ids[] = $current->id;
+			}
+			if ( array() !== $ids ) {
+				Services::category_resolver()->nodes( $ids, $lang );
+			}
+		}
+		$order = $attributes['orderBy'];
+		if ( $attributes['showSort'] && '' !== Request::sort() ) {
+			$order = Request::sort();
+		}
+		$page = $related > 0 || $carousel ? 1 : Request::page();
+		$s1 = $related <= 0 && $attributes['showFilters'] && ! $panel ? \RoosterLMS\S1b\Catalogue::from_request() : array(
+			'delivery' => $chosen['format'] ?? '',
+			'month'    => $chosen['date'] ?? '',
+			'city'     => $chosen['location'] ?? '',
+		);
+		$search = $related <= 0 && ( $attributes['showFilters'] || $attributes['showSearch'] ) ? Request::search() : '';
+		$levels    = $panel ? $groups['levels'] : $related <= 0 && $attributes['showFilters'] && ( $attributes['showLevels'] || in_array( 'level', (array) Settings::get( 'catalogue_filters' ), true ) );
+		$level     = $levels && ! $panel ? Catalogue::picked_level() : 0;
+		$effective = CataloguePanel::effective( $p_cats );
+		$result    = Services::course_catalogue()->page(
+			$user_id,
+			new CatalogueQuery(
+				$page,
+				$attributes['perPage'] + ( $related > 0 ? 1 : 0 ),
+				$order,
+				'enrolled' === $attributes['show'],
+				$lang,
+				$category,
+				$attributes['includeSubcategories'],
+				$attributes['showFilters'],
+				$search,
+				$s1['delivery'],
+				$s1['month'],
+				$s1['city'],
+				$level,
+				'saved' === $attributes['show'],
+				$levels,
+				$effective,
+				$p_levels,
+				$p_avail,
+				$facet_ids,
+				$groups['availability'],
+				$chosen['price'] ?? array(),
+				(int) ( $chosen['rating'] ?? 0 ),
+				$chosen['instructor'] ?? array(),
+				$chosen['badge'] ?? array(),
+				array_keys( array_filter( array_intersect_key( $groups, array_flip( \RoosterLMS\Content\CatalogueGroups::SLUGS ) ) ) )
+			)
+		);
+		$extra     = array(
+			'style'      => $style,
+			'data-order' => $result->order,
+		);
+		$catalogue = ! $carousel && $related <= 0 && ( $panel || $attributes['showSearch'] || $attributes['showSort'] );
+		$switch    = $catalogue && $attributes['showViewSwitch'];
+		$view      = $carousel ? 'grid' : ( $switch ? CataloguePanel::view( $attributes['view'] ) : $attributes['view'] );
+		$dock      = $panel ? \RoosterLMS\UI\Dock::attributes( \RoosterLMS\UI\Dock::NAV ) : array();
+		$facets    = '';
+		if ( $panel ) {
+			$facets = CataloguePanel::panel( $result, $own, $p_cats, $p_levels, $p_avail, $groups, $lang, $chosen, $dock['data-rl-dock-layout'] );
+		} elseif ( $attributes['showFilters'] ) {
+			$facets = self::facets( $result, $current, $lang ) . ( $levels ? Catalogue::level_facet( $result, $level ) : '' ) . \RoosterLMS\S1b\Catalogue::form( $s1 );
+		}
+		$side    = $panel;
+		$classes = array();
+		if ( $carousel ) {
+			$classes[]                 = 'is-carousel';
+			$extra['data-rl-carousel'] = '';
+		} elseif ( $side ) {
+			$classes[] = 'has-side-filters has-filters-toggle ' . $dock['class'];
+			unset( $dock['class'] );
+			$extra += $dock;
+		}
+		if ( 'list' === $view && ! $side ) {
+			$classes[] = 'is-view-list';
+		}
+		if ( 'classic' !== $attributes['cardStyle'] ) {
+			$classes[] = 'is-card-' . $attributes['cardStyle'];
+		}
+		if ( $attributes['centerLastRow'] && ! $carousel ) {
+			$classes[] = 'is-centered';
+		}
+		if ( array() !== $classes ) {
+			$extra['class'] = implode( ' ', $classes );
+		}
+		if ( '' !== $search ) {
+			$extra['data-search'] = $search;
+		}
+		if ( null !== $result->category ) {
+			$extra['data-category'] = $result->category->id;
+		} elseif ( 1 === count( $effective ) ) {
+			$extra['data-category'] = $effective[0];
+		}
+		$live   = ! $carousel && $related <= 0;
+		$region = $live ? 'rooster-lms-catalogue-' . substr( md5( (string) wp_json_encode( $attributes ) ), 0, 10 ) : '';
+		if ( $live ) {
+			$extra += array(
+				'data-wp-interactive'     => self::STORE,
+				'data-wp-init'            => 'callbacks.init',
+				'data-wp-on--submit'      => 'actions.submit',
+				'data-wp-on--change'      => 'actions.change',
+				'data-wp-on--click'       => 'actions.click',
+				'data-wp-on--pointerover' => 'actions.intent',
+				'data-wp-on--focusin'     => 'actions.intent',
+			);
+			if ( ! $side ) {
+				$extra['data-wp-router-region'] = $region;
+			}
+			wp_enqueue_script_module( self::MODULE );
+		}
+		if ( $live && $side ) {
+			$facets = (string) preg_replace( '#<form class="rooster-lms-catalogue-filters"#', '<form class="rooster-lms-catalogue-filters" data-wp-interactive="' . self::STORE . '" data-wp-router-region="' . esc_attr( $region ) . '-filters" data-wp-class--is-live="state.live"', $facets, 1 );
+			$facets = (string) preg_replace( '#<button type="submit"[^>]*>[^<]*</button>#', '<noscript>$0</noscript>', $facets, 1 );
+		}
+		$wrapper = Markup::wrapper( 'course-grid', $block, $extra );
+		$rows    = $result->rows;
+		if ( $related > 0 ) {
+			$rows = array_slice( array_values( array_filter( $rows, static fn( $row ): bool => $row->course_id !== $related ) ), 0, $attributes['perPage'] );
+		}
+		$end = ( $attributes['showSort'] ? self::sort_form( $order, $category > 0 ) : '' ) . ( $switch ? CataloguePanel::view_switch( $view, $attributes['view'] ) : '' );
+		if ( $side ) {
+			$panel_id = wp_unique_id( 'rooster-lms-filters-' );
+			$facets   = (string) preg_replace( '#^<aside\b([^>]*)>#', '<aside$1 id="' . esc_attr( $panel_id ) . '">', $facets, 1 );
+			$picked   = count( $p_cats ) + count( $p_levels ) + ( '' !== $p_avail ? 1 : 0 ) + array_sum( array_map( static fn( $v ): int => count( (array) $v ), $chosen ) );
+			$end      = '<a href="#' . esc_attr( $panel_id ) . '" class="rooster-lms-button rooster-lms-button--outline rooster-lms-catalogue-toolbar__filters" data-rl-filters-toggle aria-controls="' . esc_attr( $panel_id ) . '" aria-expanded="false">'
+				. esc_html(
+					$picked > 0
+						/* translators: %s: number of filters chosen. */
+						? sprintf( __( 'Filters (%s)', 'rooster-lms' ), Format::number( $picked ) )
+						: __( 'Filters', 'rooster-lms' )
+				) . '</a>' . $end;
+		}
+		$start   = $attributes['showSearch'] ? self::search_form( $search ) : '';
+		$toolbar = '' === $start . $end ? '' : '<div class="rooster-lms-catalogue-toolbar">' . $start . ( '' !== $end ? '<div class="rooster-lms-catalogue-toolbar__end">' . $end . '</div>' : '' ) . '</div>';
+		if ( '' !== $toolbar ) {
+			Assets::enqueue_front();
+		}
+		$open  = $side
+			? '<div ' . $wrapper . '>' . $facets . '<div class="rooster-lms-course-grid__main' . ( 'list' === $view ? ' is-view-list' : '' ) . '"' . ( $live ? ' data-wp-interactive="' . self::STORE . '" data-wp-router-region="' . esc_attr( $region ) . '-main"' : '' ) . '>' . $toolbar
+			: '<div ' . $wrapper . '>' . $toolbar . $facets;
+		$close = $side ? EarlyScripts::after( '</div></div>', self::FILTERS_SCRIPT ) : '</div>';
+		if ( array() === $rows && $related > 0 ) {
+			return \RoosterLMS\Display\View::editor_empty( 'course-grid', $block, __( 'No related courses.', 'rooster-lms' ) );
+		}
+		if ( $attributes['showHeading'] ) {
+			$title = '' !== $attributes['heading'] ? $attributes['heading'] : ( $related > 0 ? __( 'Related courses', 'rooster-lms' ) : '' );
+			$open .= '' !== $title ? '<h2 class="rooster-lms-course-grid__heading">' . esc_html( $title ) . '</h2>' : '';
+		}
+		if ( array() === $rows ) {
+			$none = '' !== $search
+				/* translators: %s: the words searched. */
+				? sprintf( __( 'No courses match "%s".', 'rooster-lms' ), $search )
+				: ( $related > 0 ? __( 'No related courses.', 'rooster-lms' ) : __( 'No courses found.', 'rooster-lms' ) );
+			$saved = '' === $search && 0 === $related && 'saved' === $attributes['show'];
+			return $open . ( $saved ? \RoosterLMS\UI\Ui::empty_state( __( 'No saved courses yet', 'rooster-lms' ), __( 'Use the heart on a course to save it.', 'rooster-lms' ) ) : Markup::notice( $none ) ) . $close;
+		}
+		$paths = array();
+		if ( $user_id > 0 ) {
+			$with = array();
+			foreach ( $rows as $row ) {
+				if ( $row->prereq_count > 0 ) {
+					$with[] = $row->course_id;
+				}
+			}
+			$paths = array() === $with ? array() : Services::prerequisite_paths()->for_courses( $user_id, $with, $lang );
+		}
+		$n          = PathMarkup::instance();
+		$cards      = '';
+		$principals = $attributes['showInstructor'] ? self::principals( $rows ) : array();
+		$badges = \RoosterLMS\S1b\Catalogue::badges( array_map( static fn( $row ): int => (int) $row->course_id, $rows ) );
+		$labels = $attributes['showBadges'] ? Catalogue::badge_labels( $rows ) : array();
+		$classic = 'classic' === $attributes['cardStyle'] && ! $carousel;
+		$summary = $catalogue && $classic && 'grid' === $view && $attributes['showSummary'];
+		$level_l = array();
+		$used    = array_values( array_unique( array_filter( array_map( static fn( $row ): int => (int) $row->level_id, $rows ) ) ) );
+		if ( ( $summary || 'list' === $view ) && array() !== $used ) {
+			$with    = array_values( array_filter( Services::course_levels()->active(), static fn( $l ): bool => in_array( $l->id, $used, true ) ) );
+			$level_l = array() === $with ? array() : Services::course_levels()->labels( $with );
+		}
+		if ( $summary ) {
+			Assets::enqueue_front();
+		}
+		$listing = 'list' === $view;
+		$prices  = $classic || $listing ? CataloguePanel::prices( $rows ) : array();
+		$bylines = $listing ? CataloguePanel::bylines( $rows ) : array();
+		$scoped = $attributes['showProgress'] ? Services::progress_repo()->scoped()->for_learner( $user_id, array_map( static fn( $row ): int => (int) $row->course_id, array_filter( $rows, static fn( $row ): bool => EnrolmentStatus::ACTIVE === $row->enrolment_status && null !== $row->progress_status ) ) ) : array();
+		$first_row = 'related' !== $attributes['show'] && CardImage::lead() ? ( $listing ? 1 : $attributes['columns'] ) : 0;
+		$at        = 0;
+		foreach ( $rows as $row ) {
+			$lock = '';
+			$desc = '';
+			if ( isset( $paths[ $row->course_id ] ) && $paths[ $row->course_id ]->locked ) {
+				$lock_id = 'rooster-lms-lock-' . $n . '-' . $row->course_id;
+				$lock    = PathMarkup::compact( $paths[ $row->course_id ], $lang, 'card', $lock_id, $row->url );
+				$desc    = '' !== $lock ? ' aria-describedby="' . esc_attr( $lock_id ) . '"' : '';
+			}
+			$enrolled = EnrolmentStatus::ACTIVE === $row->enrolment_status && null !== $row->progress_status;
+			$attrs    = ' data-course="' . esc_attr( (string) $row->course_id ) . '"';
+			if ( $enrolled ) {
+				$attrs .= ' data-status="' . esc_attr( $row->progress_status->slug() ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"';
+			}
+			if ( null !== $row->learners ) {
+				$attrs .= ' data-learners="' . esc_attr( (string) $row->learners ) . '"';
+			}
+			$image = null === $row->thumbnail_id ? '' : '<a class="rooster-lms-card__image" href="' . esc_url( $row->url ) . '" tabindex="-1" aria-hidden="true">'
+				. CardImage::html( $row->thumbnail_id, 'medium_large', $at, $first_row ) . '</a>';
+			++$at;
+			$category = $attributes['showCategory'] && 'feature' !== $attributes['cardStyle'] ? CataloguePanel::category( $row ) : '';
+			$title    = '<h' . (int) $attributes['headingLevel'] . ' class="rooster-lms-card__title"><a href="' . esc_url( $row->url ) . '"' . $desc . '>' . esc_html( $row->title ) . '</a></h' . (int) $attributes['headingLevel'] . '>';
+			$pills  = ( $badges[ $row->course_id ] ?? '' ) . Catalogue::pills( $row, $labels, $attributes['showBadges'] );
+			$rating = $attributes['showRating'] ? Catalogue::rating( $row ) : '';
+			$access = $classic || $listing ? CataloguePanel::access( $row, $prices ) : '';
+			$excerpt  = $attributes['showExcerpt'] && '' !== $row->excerpt && ( $listing || ! $catalogue || ! $classic ) ? '<p class="rooster-lms-card__excerpt">' . esc_html( $row->excerpt ) . '</p>' : '';
+			$meta     = $summary || $listing ? CataloguePanel::meta( $row, $level_l ) : '';
+			$learners = null === $row->learners ? '' : '<p class="rooster-lms-card__learners">' . esc_html( Markup::learners_text( $row->learners ) ) . '</p>';
+			$bar = $attributes['showProgress'] && $enrolled && ( ! isset( $scoped[ $row->course_id ] ) || $scoped[ $row->course_id ]->counts() )
+				? Markup::bar( isset( $scoped[ $row->course_id ] ) ? $scoped[ $row->course_id ]->percent() : $row->percent )
+				: '';
+			if ( $listing ) {
+				$card = '<div class="rooster-lms-card__media">' . $image
+					. '<p class="rooster-lms-card__preview"><a class="rooster-lms-button rooster-lms-button--primary wp-element-button" href="' . esc_url( $row->url ) . '">' . esc_html__( 'Preview this course', 'rooster-lms' ) . '</a></p></div>'
+					. '<div class="rooster-lms-card__body">' . $category . $title . $pills . $rating . $meta . $excerpt . $learners . $bar . $lock
+					. CataloguePanel::list_footer( $attributes['showWishlist'] ? CataloguePanel::save( $row ) : '', $access, $bylines[ $row->course_id ] ?? '' )
+					. '</div>';
+			} else {
+				$card = $image . $category . $title . $pills . $rating
+					. ( $attributes['showWishlist'] ? Catalogue::heart( $row ) : '' )
+					. ( $principals[ $row->course_id ] ?? '' )
+					. $excerpt . $learners . $bar
+					. ( 'feature' === $attributes['cardStyle'] ? '<p class="rooster-lms-card__cta"><a class="rooster-lms-button rooster-lms-button--primary" href="' . esc_url( $row->url ) . '">' . esc_html__( 'View course', 'rooster-lms' ) . '</a></p>' : '' )
+					. $lock
+					. ( $classic ? CataloguePanel::footer( $row, $access ) : '' )
+					. ( $summary ? CataloguePanel::summary( $row, $meta, $access, $attributes['showWishlist'] ) : '' );
+			}
+			$cards .= '<li class="rooster-lms-card"' . $attrs . ( '' !== $lock ? ' data-locked="true"' : '' ) . '>' . $card . '</li>';
+		}
+		if ( $carousel ) {
+			Assets::enqueue_front();
+			Assets::enqueue_part( Assets::UI_CAROUSEL );
+			$list = wp_unique_id( 'rooster-lms-carousel-' );
+			return $open
+				. '<div class="rooster-lms-carousel__nav">'
+				. '<button type="button" class="rooster-lms-carousel__prev" aria-controls="' . esc_attr( $list ) . '" disabled><span aria-hidden="true">&lsaquo;</span><span class="screen-reader-text">' . esc_html__( 'Previous courses', 'rooster-lms' ) . '</span></button>'
+				. '<button type="button" class="rooster-lms-carousel__next" aria-controls="' . esc_attr( $list ) . '"><span aria-hidden="true">&rsaquo;</span><span class="screen-reader-text">' . esc_html__( 'Next courses', 'rooster-lms' ) . '</span></button>'
+				. '</div><ul class="rooster-lms-course-grid__list rooster-lms-course-grid__list--carousel" id="' . esc_attr( $list ) . '" tabindex="0" aria-label="' . esc_attr__( 'Courses', 'rooster-lms' ) . '">' . $cards . '</ul>' . $close;
+		}
+		return $open . '<ul class="rooster-lms-course-grid__list"' . ( $summary ? ' data-rl-summaries' : '' ) . ( $live ? ' data-wp-class--is-busy="state.busy"' : '' ) . '>' . $cards . '</ul>'
+			. ( $related > 0 ? '' : Markup::pager( $page, $result->pages ) ) . $close;
+	}
+
+	private static function principals( array $rows ): array {
+		$ids = array();
+		foreach ( $rows as $row ) {
+			$ids[] = (int) $row->course_id;
+		}
+		$staff = array() === $ids ? array() : Services::course_staff()->instructors( $ids, true );
+		$users = array();
+		foreach ( $staff as $list ) {
+			$users[] = (int) $list[0];
+		}
+		if ( array() === $users ) {
+			return array();
+		}
+		cache_users( array_values( array_unique( $users ) ) );
+		$profiles = \RoosterLMS\Persons\Render\StaffLine::profiles( $users );
+		$out      = array();
+		foreach ( $staff as $course_id => $list ) {
+			$user = get_userdata( (int) $list[0] );
+			if ( $user instanceof \WP_User ) {
+				$out[ (int) $course_id ] = '<p class="rooster-lms-card__instructor">' . \RoosterLMS\Persons\Render\StaffLine::picture( $user->ID, 24, 'rooster-lms-card__avatar', $profiles )
+					. '<span>' . \RoosterLMS\Persons\Render\StaffLine::name( $user, $profiles ) . '</span></p>';
+			}
+		}
+		return $out;
+	}
+
+	private static function picked( int $own ): ?Category {
+		$id = Request::category();
+		if ( $id <= 0 || $id === $own ) {
+			return null;
+		}
+		$repo     = Services::category_repo();
+		$category = $repo->get( $id );
+		if ( null === $category || ! $category->is_active() || CategoryTaxonomy::COURSE !== $category->taxonomy ) {
+			return null;
+		}
+		if ( $own > 0 && ! in_array( $own, $repo->ancestor_ids_many( array( $id ) )[ $id ] ?? array(), true ) ) {
+			return null;
+		}
+		return $category;
+	}
+
+	private static function facets( CataloguePage $result, ?Category $current, string $lang ): string {
+		if ( array() === $result->facets && null === $current ) {
+			return '';
+		}
+		$items = '<li class="rooster-lms-facets__all' . ( null === $current ? ' is-current' : '' ) . '"><a href="'
+			. esc_url( Request::url( array(), array( 'rl_cat', 'rl_page' ) ) ) . '"' . ( null === $current ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All courses', 'rooster-lms' ) . '</a></li>';
+		if ( null !== $current ) {
+			$node = Services::category_resolver()->nodes( array( $current->id ), $lang )[ $current->id ] ?? null;
+			if ( null !== $node ) {
+				$items .= '<li class="rooster-lms-facets__current is-current" data-category="' . esc_attr( (string) $current->id ) . '" data-count="' . esc_attr( (string) $result->total ) . '">'
+					. '<span aria-current="page"' . Markup::lang_attr( $node->lang, $lang ) . '>' . esc_html( $node->name ) . '</span> <span class="rooster-lms-facets__count">(' . esc_html( Format::number( $result->total ) ) . ')</span></li>';
+			}
+		}
+		foreach ( $result->facets as $facet ) {
+			if ( ! $facet instanceof CatalogueFacet ) {
+				continue;
+			}
+			$items .= '<li class="rooster-lms-facets__item" data-category="' . esc_attr( (string) $facet->category_id ) . '" data-count="' . esc_attr( (string) $facet->count ) . '">'
+				. '<a href="' . esc_url( Request::url( array( 'rl_cat' => $facet->category_id ), array( 'rl_page' ) ) ) . '"' . Markup::lang_attr( $facet->lang, $lang ) . '>' . esc_html( $facet->name ) . '</a>'
+				. ' <span class="rooster-lms-facets__count">(' . esc_html( Format::number( $facet->count ) ) . ')</span></li>';
+		}
+		return '<nav class="rooster-lms-facets" aria-label="' . esc_attr__( 'Categories', 'rooster-lms' ) . '"><ul>' . $items . '</ul></nav>';
+	}
+
+	private static function search_form( string $search ): string {
+		$id     = wp_unique_id( 'rooster-lms-archive-search-' );
+		$hidden = '';
+		foreach ( Request::view_args() as $key => $value ) {
+			if ( in_array( $key, array( 'search', 'rl_page' ), true ) ) {
+				continue;
+			}
+			$hidden .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
+		}
+		$hidden .= CataloguePanel::hidden_lists( array( 'rl_page' ) );
+		$clear = '';
+		if ( '' !== $search ) {
+			$clear = '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-archive-search__clear" href="' . esc_url( Request::url( array(), array( 'search', 'rl_page' ) ) ) . '">'
+				. '<span class="rooster-lms-archive-search__x" aria-hidden="true">' . \RoosterLMS\Elementor\CourseSearch::icon( 'close' ) . '</span>'
+				. '<span class="rooster-lms-archive-search__clear-label">' . esc_html__( 'Clear the search', 'rooster-lms' ) . '</span></a>';
+		}
+		return '<form class="rooster-lms-archive-search" role="search" method="get" action="' . esc_url( Request::base() ) . '">' . $hidden
+			. '<div class="rooster-lms-input-group">'
+			. '<label class="screen-reader-text" for="' . esc_attr( $id ) . '">' . esc_html__( 'Search courses', 'rooster-lms' ) . '</label>'
+			. '<input class="rooster-lms-input" type="search" id="' . esc_attr( $id ) . '" name="search" maxlength="100" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'Search courses…', 'rooster-lms' ) . '">'
+			. '<button type="submit" class="rooster-lms-button rooster-lms-button--primary wp-element-button rooster-lms-archive-search__go" title="' . esc_attr__( 'Search', 'rooster-lms' ) . '">'
+			. '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+			. '<span class="screen-reader-text">' . esc_html__( 'Search', 'rooster-lms' ) . '</span></button>'
+			. '</div>' . $clear
+			. '</form>';
+	}
+
+	private static function sort_form( string $order, bool $has_category ): string {
+		$options = array(
+			'newest'     => __( 'Newest first', 'rooster-lms' ),
+			'oldest'     => __( 'Oldest first', 'rooster-lms' ),
+			'title'      => __( 'Title', 'rooster-lms' ),
+			'popularity' => __( 'Most popular', 'rooster-lms' ),
+			'featured'   => __( 'Featured first', 'rooster-lms' ),
+			'rating'     => __( 'Best rated', 'rooster-lms' ),
+		);
+		if ( $has_category ) {
+			$options = array( 'category' => __( 'Category order', 'rooster-lms' ) ) + $options;
+		} elseif ( 'category' === $order ) {
+			$order = 'newest';
+		}
+		if ( 'arranged' === $order ) {
+			$options = array( 'arranged' => __( 'By category order', 'rooster-lms' ) ) + $options;
+		}
+		$id     = wp_unique_id( 'rooster-lms-sort-' );
+		$hidden = '';
+		foreach ( Request::view_args() as $key => $value ) {
+			if ( 'rl_sort' === $key || 'rl_page' === $key ) {
+				continue;
+			}
+			$hidden .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
+		}
+		$hidden .= CataloguePanel::hidden_lists( array( 'rl_page' ) );
+		$select  = '';
+		foreach ( $options as $value => $label ) {
+			$select .= '<option value="' . esc_attr( $value ) . '"' . selected( $order, $value, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		return '<form class="rooster-lms-sort" method="get" action="' . esc_url( Request::base() ) . '">' . $hidden
+			. '<label for="' . esc_attr( $id ) . '">' . esc_html__( 'Sort by', 'rooster-lms' ) . '</label> '
+			. '<select class="rooster-lms-select" id="' . esc_attr( $id ) . '" name="rl_sort" data-rl-autosubmit>' . $select . '</select>'
+			. '<noscript><button type="submit" class="rooster-lms-button wp-element-button">' . esc_html__( 'Sort', 'rooster-lms' ) . '</button></noscript></form>';
+	}
+
+	private static function panel_groups( bool $levels ): array {
+		$choices = \RoosterLMS\S1b\Catalogue::choices();
+		$out     = array();
+		foreach ( CataloguePanel::layout() as $slug => $on ) {
+			$key         = CataloguePanel::PANEL_KEYS[ $slug ] ?? $slug;
+			$out[ $key ] = match ( $key ) {
+				'levels' => $on || $levels,
+				'format', 'date' => $on && array() !== $choices['deliveries'],
+				'location' => $on && array() !== $choices['cities'],
+				default => $on,
+			};
+		}
+		return $out;
+	}
+
+	private static function chosen( array $groups ): array {
+		$out = array();
+		if ( ! empty( $groups['format'] ) ) {
+			$out['format'] = array_values( array_filter( Request::keys( 'rl_delivery' ), static fn( string $slug ): bool => null !== \RoosterLMS\Content\Delivery::from_slug( $slug ) ) );
+		}
+		if ( ! empty( $groups['date'] ) ) {
+			$out['date'] = array_values( array_filter( Request::texts( 'rl_month' ), static fn( string $m ): bool => null !== \RoosterLMS\S1b\Catalogue::month_range( $m ) ) );
+		}
+		if ( ! empty( $groups['location'] ) ) {
+			$out['location'] = Request::texts( 'rl_city' );
+		}
+		if ( ! empty( $groups['price'] ) ) {
+			$out['price'] = array_values( array_intersect( \RoosterLMS\Content\CatalogueGroups::PRICES, Request::keys( 'rl_price' ) ) );
+		}
+		if ( ! empty( $groups['rating'] ) ) {
+			$stars         = absint( Request::key( 'rl_rating' ) );
+			$out['rating'] = in_array( $stars, \RoosterLMS\Content\CatalogueGroups::RATINGS, true ) ? $stars : 0;
+		}
+		if ( ! empty( $groups['instructor'] ) ) {
+			$out['instructor'] = Request::ints( 'rl_instructor' );
+		}
+		if ( ! empty( $groups['badge'] ) ) {
+			$out['badge'] = Request::ints( 'rl_badge' );
+		}
+		return $out;
+	}
+}

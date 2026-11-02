@@ -1,0 +1,89 @@
+@use "../shared/layout";
+
+// The certificates as a design-system table (A2-PLAN 6): status badges, an
+// outline "View and print" button.
+.rooster-lms-my-certificates {
+
+	.rooster-lms-certificates__table {
+		width: 100%;
+		border-collapse: collapse;
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-lg, 0.5rem);
+		font-size: var(--rl-text-sm, 13px);
+
+		th,
+		td {
+			padding: var(--rl-table-pad-y, 12px) var(--rl-table-pad-x, 16px);
+			border-bottom: 1px solid var(--rl-border, #ececee);
+			text-align: start;
+			vertical-align: middle;
+		}
+
+		thead th {
+			background: var(--rl-thead-bg, #fbfbfc);
+			color: var(--rl-muted-fg, #71717a);
+			font-weight: 400;
+		}
+
+		tbody tr:hover {
+			background: var(--rl-row-hover, #fafafa);
+		}
+	}
+
+	@media (max-width: 600px) {
+
+		.rooster-lms-certificates__table {
+			position: relative;
+			display: block;
+			overflow-x: auto;
+		}
+	}
+
+	.rooster-lms-certificates__code {
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rooster-lms-certificates__status {
+		display: inline-block;
+		padding: 0 var(--rl-space-2, 8px);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		font-size: var(--rl-text-xs, 12px);
+		font-weight: 500;
+		line-height: 2;
+
+		&.is-valid {
+			background: var(--rl-success-soft, #dcfce7);
+			color: var(--rl-success-soft-fg, #166534);
+		}
+
+		&.is-expired {
+			background: var(--rl-warning-soft, #fef9c3);
+			color: var(--rl-warning-soft-fg, #854d0e);
+		}
+
+		&.is-revoked {
+			background: var(--rl-destructive-soft, #fee2e2);
+			color: var(--rl-destructive-soft-fg, #991b1b);
+		}
+	}
+
+	.rooster-lms-certificates__expires {
+		color: var(--rl-muted-fg, #71717a);
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	.rooster-lms-certificates__print {
+		display: inline-flex;
+		align-items: center;
+		min-height: 28px;
+		padding: 0 var(--rl-space-3, 12px);
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-background, #fff);
+		color: var(--rl-foreground, #09090b);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+}

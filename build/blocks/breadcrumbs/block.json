@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/breadcrumbs",
+  "version": "0.1.0",
+  "title": "Course breadcrumbs",
+  "category": "rooster-lms",
+  "icon": "arrow-right-alt2",
+  "description": "The path to the current course, lesson or category: home, courses, categories.",
+  "keywords": [
+    "breadcrumbs",
+    "navigation",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "showHome": {
+      "type": "boolean",
+      "default": true
+    },
+    "showArchive": {
+      "type": "boolean",
+      "default": true
+    },
+    "showCurrent": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base"
+  ]
+}

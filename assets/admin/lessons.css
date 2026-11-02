@@ -1,0 +1,488 @@
+/**
+ * Rooster LMS → Lessons (W2 cl2): the page around the tree table (assets/ui/tree-table.css): the layout with the
+ * courses panel, the filter bar, the course chips and the "Add to course" button (W2 ed 6: with its course picker, the
+ * panel's hint and drop states), the drag ghost and drop marks. Tokens of
+ * assets/ui/tokens.css; direction-neutral (logical properties). At 390 px nothing scrolls sideways: the panel goes
+ * under the list, the filters stack and the tree keeps the title and the courses.
+ */
+
+/* The list and the courses panel side by side; on a chrome screen (is-split) the panel is the kit's side panel. */
+.rooster-lms-lessons:not(.is-split) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--rl-space-4, 16px);
+	align-items: start;
+}
+
+@media (min-width: 1100px) {
+	.rooster-lms-lessons:not(.is-split) {
+		grid-template-columns: minmax(0, 1fr) 18rem;
+	}
+
+	.rooster-lms-lessons__side {
+		position: sticky;
+		inset-block-start: calc(var(--wp-admin--admin-bar--height, 32px) + 16px);
+	}
+}
+
+.rooster-lms-lessons__main,
+.rooster-lms-lessons__side {
+	min-inline-size: 0;
+}
+
+/* W2 ed 8: whatever the script hides with the hidden attribute stays hidden, also where a class of this page sets a
+   display (the panel's courses are flex boxes; buttons, fields, the picker's parts). */
+.rooster-lms-lessons-page [hidden] {
+	display: none !important;
+}
+
+/* W2 ed 7: the views (the data tables' pills) at the top of the card, above the filter bar. */
+.rooster-lms-lessons__bar {
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px) 0;
+}
+
+/* The filter bar. */
+.rooster-lms-lessons__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	align-items: flex-end;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border-block-end: 1px solid var(--rl-border, #e4e4e7);
+}
+
+.rooster-lms-lessons__filters .rooster-lms-field {
+	margin: 0;
+	min-inline-size: 0;
+}
+
+.rooster-lms-lessons__filters .rooster-lms-select,
+.rooster-lms-lessons__filters .rooster-lms-input {
+	max-inline-size: 100%;
+}
+
+.rooster-lms-lessons__filter-actions {
+	display: flex;
+	gap: var(--rl-space-2, 8px);
+	margin: 0;
+}
+
+/* The course chips. */
+.rooster-lms-lesson-courses {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	align-items: center;
+}
+
+.rooster-lms-lesson-courses__list {
+	display: contents;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	max-inline-size: 100%;
+	margin: 0;
+	padding-block: 1px;
+	padding-inline: 8px 4px;
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: 999px;
+	background: var(--rl-muted-bg, #f4f4f5);
+	font-size: 12px;
+	line-height: 20px;
+	touch-action: none;
+}
+
+.rooster-lms-chip.is-movable {
+	cursor: grab;
+}
+
+.rooster-lms-chip.is-muted {
+	opacity: 0.75;
+}
+
+.rooster-lms-chip__link {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-chip__link:hover,
+.rooster-lms-chip__link:focus-visible {
+	text-decoration: underline;
+}
+
+.rooster-lms-chip__remove {
+	display: inline-grid;
+	place-items: center;
+	inline-size: 18px;
+	block-size: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.rooster-lms-chip__remove:hover,
+.rooster-lms-chip__remove:focus-visible {
+	background: var(--rl-destructive-bg, #fee2e2);
+	color: var(--rl-destructive, #dc2626);
+}
+
+/* W2 ed 6: "Add to course", a clear button with a grip (it can also be dragged onto a course of the panel); a plain
+   click opens the course picker. */
+.rooster-lms-lesson-courses__add {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding-block: 1px;
+	padding-inline: 4px 10px;
+	border: 1px solid var(--rl-primary, #2563eb);
+	border-radius: 999px;
+	background: var(--rl-primary-soft, #eff6ff);
+	color: var(--rl-primary-soft-fg, var(--rl-primary, #2563eb));
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+	white-space: nowrap;
+	cursor: pointer;
+	touch-action: none;
+}
+
+.rooster-lms-lesson-courses__add:hover,
+.rooster-lms-lesson-courses__add[aria-expanded="true"] {
+	background: var(--rl-primary, #2563eb);
+	color: var(--rl-primary-fg, #fff);
+}
+
+.rooster-lms-lesson-courses__grip {
+	flex: 0 0 auto;
+	opacity: 0.7;
+	cursor: grab;
+}
+
+.rooster-lms-lesson-courses__add:focus-visible,
+.rooster-lms-chip__link:focus-visible,
+.rooster-lms-chip__remove:focus-visible {
+	outline: 2px solid var(--rl-ring, #2563eb);
+	outline-offset: 1px;
+}
+
+/* As tall as "+ EN" (admin.css: its 1 px dashed edge, line height 1.6), on one middle line with it. */
+.rooster-lms-lang-chip {
+	display: inline-block;
+	min-inline-size: 1.8em;
+	padding-inline: 4px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	line-height: 1.6;
+	vertical-align: middle;
+	background: var(--rl-muted-bg, #f4f4f5);
+	font-size: 11px;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+}
+
+.rooster-lms-lang-chip.is-missing {
+	background: transparent;
+	color: var(--rl-muted-fg, #71717a);
+	text-decoration: line-through;
+}
+
+/* W2 ed 6: the course picker under "Add to course". */
+.rooster-lms-lessons {
+	position: relative;
+}
+
+.rooster-lms-lessons__picker {
+	position: absolute;
+	z-index: 50;
+	box-sizing: border-box;
+	inline-size: 18rem;
+	max-inline-size: calc(100vw - 32px);
+	padding: var(--rl-space-2, 8px);
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius, 6px);
+	background: var(--rl-card, #fff);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+}
+
+.rooster-lms-lessons__picker-search {
+	inline-size: 100%;
+}
+
+.rooster-lms-lessons__picker-list {
+	max-block-size: 16rem;
+	margin: var(--rl-space-2, 8px) 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.rooster-lms-lessons__picker-list li {
+	margin: 0;
+}
+
+.rooster-lms-lessons__picker-course {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	inline-size: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: var(--rl-radius-sm, 4px);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-lessons__picker-course:hover,
+.rooster-lms-lessons__picker-course:focus-visible {
+	background: var(--rl-primary-soft, #eff6ff);
+	outline: 2px solid var(--rl-ring, #2563eb);
+	outline-offset: -2px;
+}
+
+.rooster-lms-lessons__picker-course:disabled {
+	color: var(--rl-muted-fg, #71717a);
+	cursor: not-allowed;
+}
+
+.rooster-lms-lessons__picker-note {
+	font-size: 11px;
+}
+
+.rooster-lms-lessons__picker-empty {
+	margin: var(--rl-space-2, 8px) 0 0;
+}
+
+/* W2 ed 6: the panel's three steps, until dismissed. */
+.rooster-lms-lessons__hint {
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: var(--rl-space-3, 12px);
+	border-radius: var(--rl-radius, 6px);
+	background: var(--rl-tone-info-wash, #eff6ff);
+}
+
+.rooster-lms-lessons__steps {
+	margin: 0 0 var(--rl-space-2, 8px);
+	padding: 0;
+	list-style: none;
+	counter-reset: rl-step;
+}
+
+.rooster-lms-lessons__steps li {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 0 0 6px;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.rooster-lms-lessons__steps .rooster-lms-ico {
+	flex: 0 0 auto;
+	margin-block-start: 1px;
+	color: var(--rl-tone-info, #1d4ed8);
+}
+
+/* The courses panel. */
+.rooster-lms-lessons__courses {
+	max-block-size: 60vh;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.rooster-lms-lessons__course {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0 0 4px;
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius, 6px);
+	background: var(--rl-card-bg, #fff);
+}
+
+.rooster-lms-lessons__course-button {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	padding: 6px 8px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-lessons__course-button:disabled {
+	cursor: not-allowed;
+}
+
+.rooster-lms-lessons__course.is-locked {
+	opacity: 0.6;
+}
+
+.rooster-lms-lessons__course-open {
+	display: inline-grid;
+	place-items: center;
+	padding: 6px 8px;
+	color: var(--rl-muted-fg, #71717a);
+	text-decoration: none;
+}
+
+.rooster-lms-lessons__course-open:hover,
+.rooster-lms-lessons__course-open:focus-visible {
+	color: var(--rl-primary, #2563eb);
+}
+
+/* W2 ed 6: a locked course's lock (its reason in the tooltip), and what a drop does while something is dragged. */
+.rooster-lms-lessons__course-lock {
+	display: inline-grid;
+	place-items: center;
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rooster-lms-lessons__course-state {
+	flex: 0 0 auto;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.rooster-lms-lessons__course-state:empty {
+	display: none;
+}
+
+.rooster-lms-lessons .rooster-lms-lessons__course.is-drop-ok {
+	border-color: var(--rl-primary, #2563eb);
+	background: var(--rl-primary-soft, #eff6ff);
+}
+
+.rooster-lms-lessons .is-drop-ok .rooster-lms-lessons__course-state {
+	color: var(--rl-primary, #2563eb);
+}
+
+.rooster-lms-lessons .rooster-lms-lessons__course.is-drop-already,
+.rooster-lms-lessons .rooster-lms-lessons__course.is-drop-locked {
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-muted-fg, #71717a);
+}
+
+/* Dragging. */
+.rooster-lms-lessons.is-dragging-lesson,
+.rooster-lms-lessons.is-dragging-lesson * {
+	cursor: grabbing;
+	user-select: none;
+}
+
+.rooster-lms-lessons.is-dragging-lesson .rooster-lms-lessons__course {
+	border-style: dashed;
+}
+
+.rooster-lms-lessons .is-drop-target {
+	border-color: var(--rl-primary, #2563eb);
+	background: var(--rl-primary-bg, #eff6ff);
+	box-shadow: 0 0 0 2px var(--rl-primary, #2563eb);
+}
+
+.rooster-lms-lessons .is-drop-refused {
+	border-color: var(--rl-destructive, #dc2626);
+	box-shadow: 0 0 0 2px var(--rl-destructive, #dc2626);
+}
+
+.rooster-lms-lessons__ghost {
+	position: fixed;
+	z-index: 100000;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	max-inline-size: 16rem;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--rl-primary, #2563eb);
+	color: #fff;
+	font-size: 12px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	pointer-events: none;
+	box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+}
+
+[dir="rtl"] .rooster-lms-lessons__ghost {
+	inset-inline-start: auto;
+	left: 0;
+}
+
+/* Rows of the tree. */
+.rooster-lms-lessons-tree .is-placement th,
+.rooster-lms-lessons-tree .is-placement td {
+	font-size: 12px;
+}
+
+.rooster-lms-lessons-tree .is-empty-line th {
+	color: var(--rl-muted-fg, #71717a);
+	font-style: italic;
+	font-weight: 400;
+}
+
+.rooster-lms-lessons__error {
+	color: var(--rl-destructive, #dc2626);
+}
+
+.rooster-lms-lessons__done {
+	font-weight: 600;
+}
+
+/* The dates and the languages on one line (owner 2026-10-19: Created, Updated, Last edited by; "EL + EN"). */
+.rooster-lms-lessons-tree :is(.is-date, .is-languages) {
+	white-space: nowrap;
+}
+
+/* Narrow screens (390 px): the title and the courses only; the tree's own scroll box never makes the page wider. */
+@media (max-width: 600px) {
+	.rooster-lms-lessons-tree .is-type,
+	.rooster-lms-lessons-tree .is-status,
+	.rooster-lms-lessons-tree .is-languages,
+	.rooster-lms-lessons-tree .is-learners,
+	.rooster-lms-lessons-tree .is-date,
+	.rooster-lms-lessons-tree .is-editor {
+		display: none;
+	}
+
+	.rooster-lms-lessons__filters {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.rooster-lms-lessons__filters .rooster-lms-select,
+	.rooster-lms-lessons__filters .rooster-lms-input {
+		inline-size: 100%;
+	}
+
+	.rooster-lms-lessons .rooster-lms-tree__table {
+		min-inline-size: 0;
+	}
+
+	.rooster-lms-chip__link {
+		max-inline-size: 11rem;
+	}
+}

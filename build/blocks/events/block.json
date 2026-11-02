@@ -1,0 +1,151 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/events",
+  "version": "1.0.0",
+  "title": "Upcoming events",
+  "category": "rooster-lms",
+  "icon": "calendar",
+  "description": "A public showcase of upcoming live lessons: list, grid or month calendar, with filters, places, prices and the right call to action for each visitor.",
+  "keywords": [
+    "events",
+    "live",
+    "calendar",
+    "upcoming",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "view": {
+      "type": "string",
+      "enum": [
+        "list",
+        "grid",
+        "calendar"
+      ],
+      "default": "grid"
+    },
+    "calendarViews": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "month",
+          "week",
+          "day",
+          "list"
+        ]
+      },
+      "default": [
+        "month",
+        "week",
+        "list"
+      ]
+    },
+    "calendarView": {
+      "type": "string",
+      "enum": [
+        "month",
+        "week",
+        "day",
+        "list"
+      ],
+      "default": "month"
+    },
+    "count": {
+      "type": "number",
+      "default": 9
+    },
+    "categories": {
+      "type": "string",
+      "default": ""
+    },
+    "courses": {
+      "type": "string",
+      "default": ""
+    },
+    "delivery": {
+      "type": "string",
+      "enum": [
+        "",
+        "online",
+        "in_person",
+        "hybrid"
+      ],
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "default": ""
+    },
+    "trainer": {
+      "type": "number",
+      "default": 0
+    },
+    "months": {
+      "type": "number",
+      "default": 3
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "occurrence",
+        "series"
+      ],
+      "default": "occurrence"
+    },
+    "showFilters": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPrice": {
+      "type": "boolean",
+      "default": true
+    },
+    "showPlaces": {
+      "type": "boolean",
+      "default": true
+    },
+    "ctaStyle": {
+      "type": "string",
+      "enum": [
+        "button",
+        "link"
+      ],
+      "default": "button"
+    },
+    "heading": {
+      "type": "string",
+      "default": ""
+    },
+    "showHeading": {
+      "type": "boolean",
+      "default": true
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-card",
+    "rooster-lms-ui-form"
+  ]
+}

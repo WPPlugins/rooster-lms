@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/course-tab",
+	"version": "1.0.0",
+	"title": "Course tab",
+	"category": "rooster-lms",
+	"icon": "category",
+	"description": "One tab of the course tabs: its name and the blocks it shows.",
+	"keywords": [
+		"tab",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"key": {
+			"type": "string",
+			"enum": [
+				"description",
+				"curriculum",
+				"faq",
+				"reviews",
+				"announcement",
+				"other"
+			],
+			"default": "other"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-course-page" ],
+	"parent": [
+		"rooster-lms/course-tabs"
+	]
+}

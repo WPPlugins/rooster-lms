@@ -1,0 +1,64 @@
+/* stylelint-disable no-descending-specificity -- scoped components. */
+// The lock line, the icon and the outline's reasons (RX2: the rest of the former path partial; the paths and
+// explanations are assets/ui/path.css).
+
+.rooster-lms-lock {
+	display: inline-block;
+	width: 0.85em;
+	height: 0.95em;
+	margin-inline-end: 0.25em;
+	vertical-align: -0.1em;
+	background: currentcolor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Cpath d='M8 0a5 5 0 0 0-5 5v3H2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1V5a5 5 0 0 0-5-5Zm-3 5a3 3 0 1 1 6 0v3H5V5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18'%3E%3Cpath d='M8 0a5 5 0 0 0-5 5v3H2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1V5a5 5 0 0 0-5-5Zm-3 5a3 3 0 1 1 6 0v3H5V5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+	opacity: 0.8;
+}
+
+span.rooster-lms-icon {
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin-inline-end: 0.3em;
+	vertical-align: -0.05em;
+	border: 2px solid currentcolor;
+	border-radius: 50%;
+}
+
+span.rooster-lms-icon.is-done {
+	background: currentcolor;
+}
+
+span.rooster-lms-icon.is-progress {
+	background: linear-gradient(90deg, currentcolor 50%, transparent 50%);
+}
+
+span.rooster-lms-icon.is-hidden {
+	border-style: dashed;
+}
+
+span.rooster-lms-icon.is-unavailable {
+	background: linear-gradient(45deg, transparent 42%, currentcolor 42%, currentcolor 58%, transparent 58%);
+}
+
+.rooster-lms-outline__reason,
+.rooster-lms-card__lock,
+.rooster-lms-my-courses__lock {
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-card__lock,
+.rooster-lms-my-courses__lock {
+	margin: 0.5em 0 0;
+	font-size: 0.875em;
+}
+
+.rooster-lms-outline__title[aria-disabled=true] {
+	cursor: not-allowed;
+	text-decoration: none;
+	color: inherit;
+}
+
+.rooster-lms-outline__title[aria-disabled=true]:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus, 0 0 0 3px rgba(161, 161, 170, 0.3));
+}

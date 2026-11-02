@@ -1,0 +1,327 @@
+/* stylelint-disable no-descending-specificity -- moved unchanged from org-builder/tree.scss. */
+
+// Kit (W2 cb0): the Saved indicator, the toasts and the menu (moved from
+// src/admin/org-builder/tree.scss, unchanged). Rooster One tokens with
+// fallbacks; never Metronic.
+
+// ---- Saved indicator (§2.8).
+
+.rl-ob-saved {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--rl-ob-muted);
+	font-size: var(--rl-text-sm, 13px);
+	white-space: nowrap;
+
+	&.is-error {
+		color: var(--rl-tone-danger, #b91c1c);
+	}
+
+	&.is-offline {
+		color: var(--rl-tone-warning, #a16207);
+	}
+}
+
+.rl-ob-saved__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--rl-tone-success-fill, #22c55e);
+}
+
+.rl-ob-saved.is-saving .rl-ob-saved__dot {
+	background: var(--rl-ob-accent);
+	animation: rl-ob-pulse 1s ease-in-out infinite;
+}
+
+.rl-ob-saved.is-offline .rl-ob-saved__dot {
+	background: var(--rl-tone-warning-fill, #facc15);
+}
+
+.rl-ob-saved.is-error .rl-ob-saved__dot {
+	background: var(--rl-tone-danger-fill, #ef4444);
+}
+
+@keyframes rl-ob-pulse {
+
+	50% {
+		opacity: 0.35;
+	}
+}
+
+// ---- Toasts.
+
+.rl-ob-toasts {
+	position: fixed;
+	z-index: 100000;
+	bottom: 20px;
+	left: 50%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: max-content;
+	max-width: calc(100vw - 32px);
+	transform: translateX(-50%);
+}
+
+.rl-ob-toast {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 6px 6px 6px 14px;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: #18181b;
+	box-shadow: var(--rl-ob-shadow);
+	color: #fafafa;
+	font-size: var(--rl-text-sm, 13px);
+	animation: rl-ob-toast-in 0.18s ease-out;
+
+	&.is-error {
+		border-inline-start: 3px solid var(--rl-tone-danger-fill, #ef4444);
+	}
+
+	&.is-warning {
+		border-inline-start: 3px solid var(--rl-tone-warning-fill, #facc15);
+	}
+
+	&.is-success {
+		border-inline-start: 3px solid var(--rl-tone-success-fill, #22c55e);
+	}
+}
+
+.rl-ob-toast__text {
+	max-width: 560px;
+}
+
+.rl-ob-toast__undo {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--rl-control-h-sm, 28px);
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: transparent;
+	color: #93c5fd;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		background: rgba(255, 255, 255, 0.1);
+		outline: none;
+	}
+}
+
+.rl-ob-toast__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--rl-control-h-sm, 28px);
+	height: var(--rl-control-h-sm, 28px);
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: transparent;
+	color: #a1a1aa;
+	cursor: pointer;
+
+	svg {
+		width: 14px;
+		height: 14px;
+		fill: currentcolor;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background: rgba(255, 255, 255, 0.1);
+		color: #fafafa;
+		outline: none;
+	}
+}
+
+@keyframes rl-ob-toast-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+}
+
+// ---- The menu (§2.4), in a portal on the body.
+
+.rl-ob-menu-layer {
+	position: fixed;
+	z-index: 100002;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+}
+
+.rl-ob-menu {
+	position: fixed;
+	// SB-FIX BR-5: the height includes the padding and the border.
+	box-sizing: border-box;
+	min-width: 232px;
+	max-width: min(340px, calc(100vw - 16px));
+	max-height: calc(100vh - 16px);
+	padding: 4px;
+	overflow: auto;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-card, #fff);
+	box-shadow: 0 16px 40px -12px rgba(9, 9, 11, 0.28), 0 3px 8px -3px rgba(9, 9, 11, 0.1);
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+	line-height: 1.35;
+	animation: rl-ob-menu-in 0.1s ease-out;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+// SB-FIX BR-5: on a phone the top menu is a bottom sheet, scrolling inside.
+.rl-ob-menu.is-sheet {
+	inset: auto 8px 8px;
+	max-width: none;
+	max-height: 70vh;
+}
+
+@keyframes rl-ob-menu-in {
+
+	from {
+		opacity: 0;
+		transform: scale(0.98);
+	}
+}
+
+.rl-ob-menu__slot {
+	position: relative;
+}
+
+.rl-ob-menu__item {
+	display: grid;
+	grid-template-columns: 16px minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+	padding: 4px 8px;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	cursor: pointer;
+
+	&:focus,
+	&.is-active {
+		background: var(--rl-accent, #f4f4f5);
+		outline: none;
+	}
+
+	&:focus-visible {
+		box-shadow: inset 0 0 0 2px var(--rl-primary, #3b82f6);
+	}
+
+	&.is-danger {
+		color: var(--rl-tone-danger, #b91c1c);
+	}
+
+	&.is-disabled {
+		color: var(--rl-muted-fg, #71717a);
+		cursor: default;
+	}
+
+	// A menu still fetching its items: the spinner row and the
+	// placeholder rows (kit/menu.js).
+	&.is-loading {
+		cursor: progress;
+	}
+
+	&.is-skeleton {
+		pointer-events: none;
+	}
+}
+
+.rl-ob-menu__spinner {
+	display: block;
+	box-sizing: border-box;
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentcolor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	animation: rl-ob-spin 0.7s linear infinite;
+}
+
+@keyframes rl-ob-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rl-ob-menu__spinner {
+		animation-duration: 2s;
+	}
+}
+
+@media (pointer: coarse) {
+
+	.rl-ob-menu__item {
+		min-height: 44px;
+	}
+}
+
+.rl-ob-menu__check {
+	color: var(--rl-primary, #3b82f6);
+	font-weight: 700;
+	text-align: center;
+}
+
+.rl-ob-menu__label {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rl-ob-menu__why {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-ob-menu__key {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+
+.rl-ob-menu__more {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 16px;
+}
+
+// Owner 2026-10-22: an entry that opens another menu (item.more, like "Interactive (H5P)…") reads as one: a tinted
+// row with its line of help and the chevron, not as the heading of the entries under it.
+.rl-ob-menu__item.is-more {
+	background: var(--rl-muted, #f4f4f5);
+	font-weight: 600;
+
+	.rl-ob-menu__why {
+		font-weight: 400;
+	}
+
+	.rl-ob-menu__more {
+		color: var(--rl-foreground, #09090b);
+		font-size: 18px;
+	}
+}
+
+.rl-ob-menu__sep {
+	height: 1px;
+	margin: 4px 6px;
+	background: var(--rl-border, #ececee);
+}

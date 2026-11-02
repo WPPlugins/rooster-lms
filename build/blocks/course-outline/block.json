@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/course-outline",
+  "version": "0.1.0",
+  "title": "Course outline",
+  "category": "rooster-lms",
+  "icon": "list-view",
+  "description": "The sections and lessons of a course, with the learner's state.",
+  "keywords": [
+    "curriculum",
+    "lessons",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    },
+    "showProgress": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMoreCourses": {
+      "type": "boolean",
+      "default": true
+    },
+    "moreCoursesCount": {
+      "type": "number",
+      "default": 5
+    },
+    "showInstructors": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-notice",
+    "rooster-lms-dock",
+    "rooster-lms-path"
+  ]
+}

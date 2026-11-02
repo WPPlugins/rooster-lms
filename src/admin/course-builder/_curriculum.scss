@@ -1,0 +1,743 @@
+// W2 cb1: the Curriculum tab (outline + lesson pane), the type picker, Search materials and the lesson editor, on the
+// Rooster One tokens (light, dark and RTL through the variables and logical properties).
+
+@use "../kit/dock-panel" as dock;
+
+.rl-cb-curriculum {
+	display: grid;
+	grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr);
+	gap: var(--rl-space-5, 24px);
+	align-items: start;
+}
+
+@media (max-width: 1100px) {
+	.rl-cb-curriculum {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rl-cb-curriculum__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block-end: var(--rl-space-3, 12px);
+
+	.rl-cb-section__title {
+		margin: 0;
+	}
+}
+
+.rl-cb-curriculum__tools,
+.rl-cb-lesson__actions,
+.rl-cb-files__add,
+.rl-cb-qa__actions,
+.rl-cb-qa__filters {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.rl-cb-curriculum__pane {
+	position: sticky;
+	inset-block-start: 40px;
+	min-width: 0;
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-card, #fff);
+}
+
+@media (max-width: 1100px) {
+	.rl-cb-curriculum__pane {
+		position: static;
+	}
+}
+
+// The outline (treegrid).
+.rl-cb-tree {
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	overflow: hidden;
+
+	&.is-dragging {
+		user-select: none;
+	}
+}
+
+.rl-cb-tree__row {
+	position: relative;
+	border-block-start: 1px solid var(--rl-border, #ececee);
+
+	&:first-child {
+		border-block-start: 0;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: -2px;
+	}
+
+	&.is-dragged {
+		opacity: 0.45;
+	}
+
+	&.is-drop::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: -1px;
+		height: 2px;
+		background: var(--rl-primary, #2563eb);
+	}
+}
+
+.rl-cb-tree__row--section {
+	background: var(--rl-muted, #f4f4f5);
+	font-weight: 600;
+}
+
+.rl-cb-tree__row--item {
+	padding-inline-start: 18px;
+
+	&:hover {
+		background: var(--rl-accent, #f8fafc);
+	}
+
+	&.is-selected {
+		background: var(--rl-primary-soft, #eff6ff);
+		box-shadow: inset 3px 0 0 var(--rl-primary, #2563eb);
+	}
+}
+
+.rl-cb-tree__cell {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	min-height: 40px;
+	padding: 4px 8px;
+}
+
+.rl-cb-tree__grip,
+.rl-cb-tree__toggle {
+	display: inline-grid;
+	place-items: center;
+	width: 22px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--rl-muted-fg, #71717a);
+	cursor: pointer;
+
+	svg {
+		width: 16px;
+		height: 16px;
+		fill: currentcolor;
+	}
+}
+
+.rl-cb-tree__grip {
+	cursor: grab;
+	touch-action: none;
+}
+
+.rl-cb-tree__title,
+.rl-cb-tree__open {
+	flex: 1 1 8rem;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.rl-cb-tree__open {
+	min-height: 26px; // UI wave 2: the height of the grip and the toggle beside it (the scan's mixed heights)
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+
+	&:hover {
+		color: var(--rl-primary, #2563eb);
+		text-decoration: underline;
+	}
+}
+
+.rl-cb-tree__count,
+.rl-cb-tree__meta {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 400;
+}
+
+.rl-cb-tree__tools,
+.rl-cb-tree__flags {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	font-weight: 400;
+}
+
+.rl-cb-tree__tool {
+	padding: 2px 6px;
+	border: 0;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	background: none;
+	color: var(--rl-primary, #2563eb);
+	font-size: var(--rl-text-xs, 12px);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--rl-accent, #f1f5f9);
+	}
+}
+
+.rl-cb-tree__tool--danger {
+	color: var(--rl-danger, #dc2626);
+}
+
+.rl-cb-flag {
+	padding: 1px 8px;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: 999px;
+	background: var(--rl-card, #fff);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	cursor: pointer;
+
+	&.is-on {
+		border-color: var(--rl-primary, #2563eb);
+		background: var(--rl-primary-soft, #eff6ff);
+		color: var(--rl-primary, #2563eb);
+	}
+
+	&:disabled {
+		cursor: default;
+		opacity: 0.6;
+	}
+}
+
+// Kind marks.
+.rl-cb-kind {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-cb-kind__icon {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+// In a badge (the lesson pane's head): the kit's badge icon.
+.rl-cb-kind__icon--sm {
+	width: 12px;
+	height: 12px;
+	stroke-width: 2;
+}
+
+.rl-cb-kind--video,
+.rl-cb-kind--stream {
+	color: #7c3aed;
+}
+
+.rl-cb-kind--audio {
+	color: #0891b2;
+}
+
+.rl-cb-kind--pdf {
+	color: #dc2626;
+}
+
+.rl-cb-kind--live {
+	color: #16a34a;
+}
+
+.rl-cb-kind--quiz,
+.rl-cb-kind--assignment {
+	color: #d97706;
+}
+
+.rl-cb-kind--h5p {
+	color: #0d9488;
+}
+
+// Availability dialog.
+.rl-cb-avail {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.rl-cb-avail__value {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: 1.6em;
+}
+
+// Type picker.
+// The dialogs' footers (Search materials, the type picker): the buttons have the height of the section select beside
+// them (owner 2026-10-20: "make the buttons below the same size as the drop-down").
+.rooster-lms-dialog__footer:has(.rl-cb-picker__section) {
+	align-items: center;
+
+	> .rooster-lms-button,
+	.rl-cb-picker__section > select {
+		box-sizing: border-box;
+		height: var(--rl-control-h, 40px);
+		min-height: var(--rl-control-h, 40px);
+	}
+
+	> .rooster-lms-button {
+		padding-block: 0;
+	}
+}
+
+.rl-cb-picker__section {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-block-end: var(--rl-space-3, 12px);
+}
+
+.rl-cb-cards + .rl-cb-cards {
+	margin-block-start: var(--rl-space-4, 16px);
+}
+
+.rl-cb-cards__title {
+	margin: 0 0 8px;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.rl-cb-cards__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 10px;
+}
+
+.rl-cb-card {
+	display: grid;
+	gap: 4px;
+	justify-items: start;
+	padding: 12px;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-card, #fff);
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+
+	&:hover,
+	&:focus-visible {
+		border-color: var(--rl-primary, #2563eb);
+		box-shadow: 0 0 0 3px var(--rl-primary-soft, #dbeafe);
+		outline: 0;
+	}
+
+	&.is-disabled {
+		cursor: not-allowed;
+		opacity: 0.55;
+	}
+
+	.rl-cb-kind__icon {
+		width: 26px;
+		height: 26px;
+	}
+}
+
+.rl-cb-card__label {
+	font-weight: 600;
+}
+
+.rl-cb-card__badge {
+	margin-inline-start: 6px;
+}
+
+.rl-cb-card__desc {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+// Search materials.
+.rl-cb-search {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block-end: var(--rl-space-3, 12px);
+}
+
+.rl-cb-search__text {
+	flex: 1 1 16rem;
+}
+
+.rl-cb-search__head {
+	margin: var(--rl-space-3, 12px) 0 var(--rl-space-1, 4px);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.rl-cb-search__list {
+	max-height: 50vh;
+	margin: 0;
+	padding: 0;
+	overflow: auto;
+	list-style: none;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+
+	&:empty {
+		display: none;
+	}
+}
+
+.rl-cb-search__item {
+	label {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 10px;
+		cursor: pointer;
+	}
+
+	& + & {
+		border-block-start: 1px solid var(--rl-border, #ececee);
+	}
+}
+
+.rl-cb-search__title {
+	flex: 1 1 10rem;
+}
+
+.rl-cb-search__meta,
+.rl-cb-file__meta,
+.rl-cb-qa__meta {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	overflow-wrap: anywhere;
+}
+
+// The lesson editor.
+.rl-cb-lesson__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-block-end: var(--rl-space-3, 12px);
+}
+
+// Owner 2026-10-20: "Edit content", "Edit with Elementor" and "View" stay next to the type and status badges (they sat
+// at the far right edge of a wide screen); only the pane's close button keeps the right edge.
+.rl-cb-lesson__actions {
+	display: contents;
+
+	// The pane's close: the LMS's close off the chrome, the kit's icon
+	// button on it.
+	.rl-obp-dialog__close,
+	.rl-cb-lesson__close {
+		margin-inline-start: auto;
+	}
+}
+
+// Owner 2026-10-20: the lesson's text in the Lesson tab (lesson/content.js).
+.rl-cb-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--rl-space-2, 8px);
+	margin-block: var(--rl-space-4, 16px);
+}
+
+.rl-cb-content__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.rl-cb-content__title {
+	margin: 0;
+	font-size: var(--rl-text-base, 14px);
+	font-weight: 600;
+}
+
+.rl-cb-content__words {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-cb-content__actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.rl-cb-content__empty {
+	margin: 0;
+	padding: var(--rl-space-3, 12px);
+	border: 1px dashed var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-cb-content__frame {
+	position: relative;
+	min-width: 0;
+
+	// A fade at the bottom when the text is longer than the box.
+	&.is-long::after {
+		position: absolute;
+		inset-inline: 1px;
+		inset-block-end: 1px;
+		height: 48px;
+		border-radius: 0 0 var(--rl-radius-md, 0.375rem) var(--rl-radius-md, 0.375rem);
+		background: linear-gradient(transparent, var(--rl-card, #fff));
+		content: "";
+		pointer-events: none;
+	}
+}
+
+.rl-cb-content__preview {
+	max-height: 400px;
+	overflow: auto;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-card, #fff);
+	overflow-wrap: anywhere;
+
+	img,
+	video,
+	figure {
+		max-width: 100%;
+		height: auto;
+	}
+
+	> :first-child {
+		margin-block-start: 0;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 2px;
+	}
+}
+
+.rl-cb-lesson__panel {
+	padding-block-start: var(--rl-space-3, 12px);
+}
+
+.rl-cb-kindform {
+	margin-block-start: var(--rl-space-3, 12px);
+	padding-block-start: var(--rl-space-3, 12px);
+	border-block-start: 1px dashed var(--rl-border, #ececee);
+}
+
+.rl-cb-tracks__list {
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.rl-cb-file {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.rl-cb-file__title {
+	flex: 1 1 12rem;
+}
+
+.rl-cb-files__add {
+	margin-block-start: var(--rl-space-3, 12px);
+}
+
+.rl-cb-files__link {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.rl-cb-qa__list {
+	margin: var(--rl-space-3, 12px) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rl-cb-qa__post {
+	padding: 10px 0;
+	border-block-end: 1px solid var(--rl-border, #ececee);
+
+	&.is-pending {
+		box-shadow: inset 3px 0 0 var(--rl-warning, #d97706);
+		padding-inline-start: 10px;
+	}
+
+	&.is-hidden {
+		opacity: 0.7;
+	}
+}
+
+.rl-cb-qa__body {
+	margin: 0 0 4px;
+}
+
+.rl-cb-qa__meta {
+	margin: 0 0 6px;
+}
+
+// Owner 2026-10-20: the single lesson or quiz view takes the full content width, as the course view; its sections
+// too. The title keeps a readable width.
+.rl-cb--lesson .rl-cb-panel,
+.rl-cb--lesson .rl-cb-section {
+	max-width: none;
+}
+
+.rl-cb--lesson .rl-cb-lesson__title .rooster-lms-input {
+	max-width: 60rem;
+}
+
+// Owner 2026-10-20: the translation banner above the outline (the structure stays editable), and the full-width
+// "New section" at the end of the outline (the header's "+ Section" stays).
+.rl-cb-langbanner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-2, 8px);
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-muted, #f4f4f5);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-cb-curriculum__new-section {
+	margin-block-start: var(--rl-space-3, 12px);
+}
+
+// Off the chrome (the portal): the LMS button across the outline, dashed.
+// On a chrome screen the kit's block button.
+.rl-cb-curriculum__new-section.rooster-lms-button {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	border-style: dashed;
+}
+
+// Owner 2026-10-20: the outline docked beside every tab (left / right), or floating over the page. The head comes
+// from assets/ui/dock.css (.rooster-lms-dock__head and its buttons).
+.rl-cb-workspace {
+	display: grid;
+	grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+	gap: var(--rl-space-5, 24px);
+	align-items: start;
+
+	&.is-right {
+		grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+
+		.rl-cb-dock {
+			order: 2;
+		}
+	}
+
+	&.is-floating {
+		display: block;
+	}
+}
+
+.rl-cb-workspace__main {
+	display: grid;
+	gap: var(--rl-space-5, 24px);
+	min-width: 0;
+}
+
+// Owner 2026-10-20: docked, every tab's panel is in the workspace's main column, beside the dock and from its top
+// (app.js renders it there); floating, the column takes the full width.
+.rl-cb-workspace__main > .rl-cb-panel {
+	min-width: 0;
+}
+
+// The panel's frame: the kit's (shared with the Structure Builder's details pane).
+@include dock.panel("rl-cb");
+
+// Docked, the curriculum is the outline alone (its pane opens in the main column).
+.rl-cb-curriculum.is-docked {
+	display: block;
+}
+
+// In the Curriculum tab's head (tab mode), the mode buttons.
+.rl-cb-curriculum__tools .rl-cb-dockmodes.rooster-lms-dock__layouts {
+	display: inline-flex;
+	gap: 2px;
+	margin-inline-end: 4px;
+	padding-inline-end: 6px;
+	border-inline-end: 1px solid var(--rl-border, #ececee);
+
+	.rooster-lms-dock__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--rl-radius-md, 6px);
+		background: transparent;
+		color: var(--rl-muted-fg, #71717a);
+		cursor: pointer;
+
+		&[aria-pressed="true"] {
+			background: var(--rl-primary-soft, #dbeafe);
+			color: var(--rl-primary, #3b82f6);
+		}
+	}
+}
+
+// Below 1,100 px a tab beside the dock is too narrow (Settings has its own menu): the content goes below the dock.
+@media (max-width: 1100px) {
+	.rl-cb-workspace,
+	.rl-cb-workspace.is-right {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rl-cb-workspace.is-right .rl-cb-dock {
+		order: 0;
+	}
+
+	.rl-cb-dock.rooster-lms-dock {
+		position: static;
+	}
+}
+
+// Owner 2026-10-22: the standalone lesson's back links (each course it
+// sits in, then the list).
+.rl-cb-backlinks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}

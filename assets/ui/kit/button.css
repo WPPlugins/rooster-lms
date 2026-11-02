@@ -1,0 +1,165 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: Buttons.
+ * Handle rooster-lms-ui-button (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+/* ── Button ─────────────────────────────────────────────────────────────── */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: var(--rl-control-h);
+	height: auto;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: var(--rl-shape-button);
+	background: var(--rl-secondary);
+	box-shadow: var(--rl-shadow-sm);
+	color: var(--rl-secondary-fg);
+	font-family: var(--rl-font);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	text-transform: none;
+	letter-spacing: normal;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button:hover {
+	background: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button:focus-visible {
+	outline: none;
+	border-color: var(--rl-ring);
+	box-shadow: var(--rl-focus);
+}
+
+/* Back-compat: a theme-integrated button (`wp-element-button`) is the primary one, unless the site keeps the
+   theme's own button paint (setting ui_buttons = theme → body class rooster-lms-theme-buttons). */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--primary,
+body:not(.rooster-lms-theme-buttons) .rooster-lms .rooster-lms-button.wp-element-button {
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--primary:hover,
+body:not(.rooster-lms-theme-buttons) .rooster-lms .rooster-lms-button.wp-element-button:hover {
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+	filter: brightness(0.94);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--secondary {
+	background: var(--rl-secondary);
+	color: var(--rl-secondary-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--destructive {
+	background: var(--rl-destructive);
+	color: var(--rl-destructive-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--destructive:hover {
+	background: var(--rl-destructive);
+	color: var(--rl-destructive-fg);
+	filter: brightness(0.94);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--mono,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--mono:hover {
+	background: var(--rl-mono);
+	color: var(--rl-mono-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--outline {
+	border-color: var(--rl-input);
+	background: var(--rl-background);
+	color: var(--rl-secondary-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--ghost {
+	background: transparent;
+	box-shadow: none;
+	color: var(--rl-accent-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--dim {
+	background: transparent;
+	box-shadow: none;
+	color: var(--rl-muted-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--dim:hover {
+	background: transparent;
+	color: var(--rl-foreground);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--dim.rooster-lms-button--destructive {
+	color: var(--rl-destructive);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--sm {
+	min-height: var(--rl-control-h-sm);
+	padding: 0 10px;
+	gap: 5px;
+	font-size: var(--rl-text-xs);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--lg {
+	min-height: var(--rl-control-h-lg);
+	padding: 0 16px;
+	font-size: var(--rl-text-base);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--block {
+	display: flex;
+	width: 100%;
+}
+
+/* Disabled: half opacity, `not-allowed`, still focusable and hoverable so its description can be read; markup
+   prevents the click. The `is-disabled` call to action (a locked course's "Start course") keeps the size and the
+   primary paint of the enabled one, 40 px, instead of shrinking to a small unstyled box. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button.is-disabled,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button[aria-disabled="true"],
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button[disabled] {
+	opacity: 0.5;
+	filter: none;
+	cursor: not-allowed;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button.is-disabled {
+	min-height: var(--rl-control-h-lg);
+	height: var(--rl-control-h-lg);
+	padding: 0 16px;
+	background: var(--rl-primary);
+	color: var(--rl-primary-fg);
+	font-size: var(--rl-text-base);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--sm.is-disabled {
+	min-height: var(--rl-control-h-sm);
+	height: var(--rl-control-h-sm);
+	padding: 0 10px;
+	font-size: var(--rl-text-xs);
+}
+
+/* The front-end review of 28 Oct 2026 (FB12): a button waiting on the server shows it at once, over the disabled look. */
+.rooster-lms-button[aria-busy="true"] {
+	cursor: progress;
+	opacity: 0.6;
+}

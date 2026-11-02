@@ -1,0 +1,258 @@
+<?php
+
+namespace RoosterLMS\Events;
+
+use RoosterLMS\Blocks\LiveMarkup;
+use RoosterLMS\Blocks\Markup;
+use RoosterLMS\Blocks\Request;
+use RoosterLMS\Content\CourseVisibility;
+use RoosterLMS\Content\Delivery;
+use RoosterLMS\I18n\Format;
+use RoosterLMS\Live\ProviderKey;
+use RoosterLMS\S1b\CourseFront;
+use RoosterLMS\UI\Ui;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Cards {
+
+	public static function card( Event $e, array $post, array $cta, array $a, int $user ): string {
+		$level   = max( 3, min( 6, (int) ( $a['headingLevel'] ?? 2 ) + 1 ) );
+		$title   = (string) ( $post['title'] ?? '' );
+		$url     = (string) ( $post['url'] ?? '' );
+		$name    = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
+		$image   = $post['image'] ?? null;
+		$classes = 'rooster-lms-card rooster-lms-events__card' . ( empty( $a['showPrice'] ) ? ' is-no-price' : '' );
+		$html    = '<li class="rooster-lms-events__item" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '">'
+			. '<article class="' . esc_attr( $classes ) . '">';
+		if ( is_array( $image ) && '' !== (string) ( $image['src'] ?? '' ) ) {
+			$html .= '<img class="rooster-lms-events__image" src="' . esc_url( (string) $image['src'] ) . '" alt="' . esc_attr( (string) $image['alt'] ) . '"'
+				. ( (int) $image['width'] > 0 ? ' width="' . esc_attr( (string) (int) $image['width'] ) . '" height="' . esc_attr( (string) (int) $image['height'] ) . '"' : '' )
+				. ' loading="lazy" decoding="async" />';
+		}
+		$html  .= '<div class="rooster-lms-card__body">'
+			. '<p class="rooster-lms-events__badges">' . self::badges( $e, ! empty( $a['showPlaces'] ) ) . '</p>'
+			. '<h' . $level . ' class="rooster-lms-events__title">' . $name . '</h' . $level . '>';
+		$course = (string) ( $post['course_title'] ?? '' );
+		if ( '' !== $course && $course !== $title ) {
+			$html .= '<p class="rooster-lms-events__course">' . esc_html( $course ) . '</p>';
+		}
+		$html .= '<p class="rooster-lms-events__when">' . self::time( $e, $e->occurrence->start(), true ) . '</p>'
+			. '<p class="rooster-lms-events__sub"><span class="rooster-lms-events__duration">' . esc_html( LiveMarkup::duration( $e->session->duration_min ) ) . '</span>'
+			. '<span class="rooster-lms-events__zone" data-rl-ev-zone hidden></span></p>';
+		if ( Delivery::ONLINE !== $e->delivery() && null !== $e->venue ) {
+			$html .= '<p class="rooster-lms-events__venue"><span class="screen-reader-text">' . esc_html__( 'Where:', 'rooster-lms' ) . ' </span>' . esc_html( $e->venue_line() ) . '</p>';
+		}
+		if ( $e->more_count > 0 ) {
+			$html .= self::more( $e );
+		}
+		$html .= Notify::notice( $e->id(), $e->course_id )
+			. '<div class="rooster-lms-events__actions">' . $cta['html'] . ' ' . self::calendar_menu( $e, $post, $user ) . ' ' . self::subscribe_menu( $e, $post, $user ) . '</div>'
+			. '</div></article></li>';
+		return $html;
+	}
+
+	public static function badges( Event $e, bool $places ): string {
+		$city = null === $e->venue ? '' : (string) $e->venue['city'];
+		$out  = '';
+		if ( Delivery::IN_PERSON !== $e->delivery() ) {
+			$out .= Ui::badge( self::provider( $e->session->provider ), 'secondary sm' ) . ' ';
+		}
+		$out .= CourseFront::badges( Delivery::ONLINE === $e->delivery() ? Delivery::SELF_PACED : $e->delivery(), $city, $places ? $e->places_left : null );
+		return trim( $out );
+	}
+
+	public static function provider( ProviderKey $key ): string {
+		return match ( $key ) {
+			ProviderKey::ZOOM, ProviderKey::EROOM => __( 'Zoom', 'rooster-lms' ),
+			ProviderKey::TEAMS => __( 'Microsoft Teams', 'rooster-lms' ),
+			ProviderKey::MEET => __( 'Google Meet', 'rooster-lms' ),
+			ProviderKey::STREAM => __( 'Live stream', 'rooster-lms' ),
+			ProviderKey::IN_PERSON => __( 'In person', 'rooster-lms' ),
+			default => __( 'Online link', 'rooster-lms' ),
+		};
+	}
+
+	public static function time( Event $e, \DateTimeImmutable $start, bool $end = false ): string {
+		return '<time datetime="' . esc_attr( gmdate( 'Y-m-d\TH:i:s\Z', $start->getTimestamp() ) ) . '" data-rl-ev-time data-tz="' . esc_attr( $e->zone()->getName() ) . '"'
+			. ( $end ? ' data-end="' . esc_attr( gmdate( 'Y-m-d\TH:i:s\Z', $e->occurrence->end()->getTimestamp() ) ) . '"' : '' ) . '>'
+			. esc_html( LiveMarkup::when( $e->session, $start ) ) . '</time>';
+	}
+
+	private static function more( Event $e ): string {
+		$items = '';
+		foreach ( $e->more as $start ) {
+			$items .= '<li>' . self::time( $e, new \DateTimeImmutable( $start, new \DateTimeZone( 'UTC' ) ) ) . '</li>';
+		}
+		$rest = $e->more_count - count( $e->more );
+		if ( $rest > 0 ) {
+			/* translators: %s: number of further dates. */
+			$items .= '<li>' . esc_html( sprintf( _n( 'and %s more date', 'and %s more dates', $rest, 'rooster-lms' ), Format::number( $rest ) ) ) . '</li>';
+		}
+		/* translators: %s: number of further dates. */
+		return '<details class="rooster-lms-events__more"><summary>' . esc_html( sprintf( _n( '%s more date', '%s more dates', $e->more_count, 'rooster-lms' ), Format::number( $e->more_count ) ) ) . '</summary><ul>' . $items . '</ul></details>';
+	}
+
+	public static function calendar_menu( Event $e, array $post, int $user ): string {
+		return CalendarLinks::menu(
+			array(
+				'title'    => (string) ( $post['title'] ?? '' ),
+				'start'    => $e->occurrence->start(),
+				'end'      => $e->occurrence->end(),
+				'page'     => (string) ( $post['url'] ?? '' ),
+				'location' => $e->location(),
+				'zone'     => $e->zone()->getName(),
+				'ics'      => self::ics_url( $e, $user ),
+			)
+		);
+	}
+
+	public static function subscribe_menu( Event $e, array $post, int $user ): string {
+		$feed = Feed::course_url( $e->course_id, $e->visibility, $user );
+		$name = (string) ( $post['course_title'] ?? '' );
+		return '' === $feed ? '' : CalendarLinks::subscribe( $feed, '' !== $name ? $name : (string) ( $post['title'] ?? '' ), 'sm', 'ghost' );
+	}
+
+	public static function ics_url( Event $e, int $user ): string {
+		if ( CourseVisibility::PUBLIC === $e->visibility ) {
+			return Feed::url( array( 'occurrence' => $e->id() ) );
+		}
+		return $user > 0 ? Feed::url(
+			array(
+				'course'     => $e->course_id,
+				'occurrence' => $e->id(),
+				'u'          => $user,
+				't'          => FeedTokens::sign( $user, $e->course_id ),
+			)
+		) : '';
+	}
+
+	public static function calendar( array $events, array $posts, string $month, array $nav ): string {
+		$site  = wp_timezone();
+		$first = \DateTimeImmutable::createFromFormat( '!Y-m-d', $month . '-01', $site );
+		if ( false === $first ) {
+			return '';
+		}
+		$by_day = array();
+		foreach ( $events as $e ) {
+			$day              = $e->occurrence->start()->setTimezone( $site )->format( 'Y-m-d' );
+			$by_day[ $day ][] = $e;
+		}
+		$start_of_week = (int) get_option( 'start_of_week', 1 );
+		$days          = (int) $first->format( 't' );
+		$lead          = ( (int) $first->format( 'w' ) - $start_of_week + 7 ) % 7;
+		$today         = wp_date( 'Y-m-d', \RoosterLMS\Core\Clock::timestamp(), $site );
+		global $wp_locale;
+		$head = '';
+		for ( $i = 0; $i < 7; $i++ ) {
+			$index = ( $start_of_week + $i ) % 7;
+			$full  = $wp_locale instanceof \WP_Locale ? (string) $wp_locale->get_weekday( $index ) : (string) $index;
+			$short = $wp_locale instanceof \WP_Locale ? (string) $wp_locale->get_weekday_abbrev( $full ) : $full;
+			$head .= '<th scope="col"><abbr title="' . esc_attr( $full ) . '">' . esc_html( $short ) . '</abbr></th>';
+		}
+		$cells = array_fill( 0, $lead, '<td class="is-empty" aria-hidden="true"></td>' );
+		for ( $d = 1; $d <= $days; $d++ ) {
+			$date  = $first->format( 'Y-m-' ) . sprintf( '%02d', $d );
+			$list  = $by_day[ $date ] ?? array();
+			$label = (string) wp_date( (string) get_option( 'date_format', 'j F Y' ), $first->modify( '+' . ( $d - 1 ) . ' days' )->getTimestamp(), $site );
+			$items = '';
+			foreach ( $list as $e ) {
+				$post   = $posts[ $e->id() ] ?? array();
+				$url    = (string) ( $post['url'] ?? '' );
+				$time   = '<time datetime="' . esc_attr( gmdate( 'Y-m-d\TH:i:s\Z', $e->occurrence->start()->getTimestamp() ) ) . '" data-rl-ev-time data-rl-ev-short data-tz="' . esc_attr( $e->zone()->getName() ) . '">'
+					. esc_html( (string) wp_date( (string) get_option( 'time_format', 'H:i' ), $e->occurrence->start()->getTimestamp(), $e->zone() ) . ' (' . LiveMarkup::city( $e->zone()->getName() ) . ')' ) . '</time>';
+				$text   = $time . ' <span class="rooster-lms-events__cal-title">' . esc_html( (string) ( $post['title'] ?? '' ) ) . '</span>';
+				$items .= '<li>' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . $text . '</a>' : $text ) . '</li>';
+			}
+			$class   = trim( ( array() === $list ? 'is-quiet' : 'has-events' ) . ( $date === $today ? ' is-today' : '' ) );
+			$cells[] = '<td class="' . esc_attr( $class ) . '" data-date="' . esc_attr( $date ) . '"' . ( $date === $today ? ' aria-current="date"' : '' ) . '>'
+				. '<span class="rooster-lms-events__day"><span class="rooster-lms-events__daynum" aria-hidden="true">' . esc_html( Format::number( $d ) ) . '</span><span class="screen-reader-text rooster-lms-events__daylong">' . esc_html( $label ) . '</span></span>'
+				. ( '' !== $items ? '<ul class="rooster-lms-events__cal-list">' . $items . '</ul>' : '' ) . '</td>';
+		}
+		$fill = ( 7 - count( $cells ) % 7 ) % 7;
+		for ( $i = 0; $i < $fill; $i++ ) {
+			$cells[] = '<td class="is-empty" aria-hidden="true"></td>';
+		}
+		$rows = '';
+		foreach ( array_chunk( $cells, 7 ) as $week ) {
+			$rows .= '<tr>' . implode( '', $week ) . '</tr>';
+		}
+		$caption = (string) wp_date( 'F Y', $first->getTimestamp(), $site );
+		$links   = '';
+		if ( '' !== $nav[0] ) {
+			$links .= '<a class="rooster-lms-events__month-prev" rel="nofollow" href="' . esc_url( Request::url( array( EventQuery::ARG_MONTH => $nav[0] ), array( EventQuery::ARG_PAGE ) ) ) . '">' . esc_html__( 'Previous month', 'rooster-lms' ) . '</a>';
+		}
+		if ( '' !== $nav[1] ) {
+			$links .= '<a class="rooster-lms-events__month-next" rel="nofollow" href="' . esc_url( Request::url( array( EventQuery::ARG_MONTH => $nav[1] ), array( EventQuery::ARG_PAGE ) ) ) . '">' . esc_html__( 'Next month', 'rooster-lms' ) . '</a>';
+		}
+		$none = array() === $events ? '<p class="rooster-lms-events__none">' . esc_html__( 'No live lessons this month.', 'rooster-lms' ) . '</p>' : '';
+		return '<div class="rooster-lms-events__calendar" data-rl-ev-calendar>'
+			. ( '' !== $links ? '<nav class="rooster-lms-events__month-nav" aria-label="' . esc_attr__( 'Months', 'rooster-lms' ) . '">' . $links . '</nav>' : '' )
+			. '<table class="rooster-lms-events__month"><caption>' . esc_html( $caption ) . '</caption><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table>' . $none . '</div>';
+	}
+
+	public static function filters( EventQuery $q, array $a, array $facets, \DateTimeImmutable $now ): string {
+		$fields = '';
+		if ( array() !== $facets['categories'] ) {
+			$fields .= Markup::select( EventQuery::ARG_CATEGORY, __( 'Category', 'rooster-lms' ), array( '' => __( 'All categories', 'rooster-lms' ) ) + $facets['categories'], $q->filter_term > 0 ? (string) $q->filter_term : '' );
+		}
+		if ( '' === (string) ( $a['delivery'] ?? '' ) && count( $facets['deliveries'] ) > 1 ) {
+			$options = array( '' => __( 'Any way', 'rooster-lms' ) );
+			foreach ( $facets['deliveries'] as $slug ) {
+				$options[ $slug ] = self::delivery_label( (string) $slug );
+			}
+			$fields .= Markup::select( EventQuery::ARG_DELIVERY, __( 'How', 'rooster-lms' ), $options, $q->delivery );
+		}
+		if ( '' === (string) ( $a['city'] ?? '' ) && array() !== $facets['cities'] ) {
+			$fields .= Markup::select( EventQuery::ARG_CITY, __( 'City', 'rooster-lms' ), array( '' => __( 'Any city', 'rooster-lms' ) ) + array_combine( $facets['cities'], $facets['cities'] ), $q->city );
+		}
+		if ( 'calendar' !== ( $a['view'] ?? '' ) ) {
+			$months = array( '' => __( 'Any month', 'rooster-lms' ) );
+			$site   = $now->setTimezone( wp_timezone() );
+			$first  = \DateTimeImmutable::createFromFormat( '!Y-m-d', $site->format( 'Y-m-01' ), wp_timezone() );
+			for ( $i = 0; $first instanceof \DateTimeImmutable && $i < (int) ( $a['months'] ?? 3 ); $i++ ) {
+				$m                             = $first->modify( '+' . $i . ' months' );
+				$months[ $m->format( 'Y-m' ) ] = (string) wp_date( 'F Y', $m->getTimestamp(), wp_timezone() );
+			}
+			$fields .= Markup::select( EventQuery::ARG_MONTH, __( 'Month', 'rooster-lms' ), $months, $q->month );
+		}
+		if ( 0 === (int) ( $a['trainer'] ?? 0 ) && array() !== $facets['trainers'] ) {
+			$fields .= Markup::select( EventQuery::ARG_TRAINER, __( 'Trainer', 'rooster-lms' ), array( '' => __( 'Any trainer', 'rooster-lms' ) ) + $facets['trainers'], $q->trainer > 0 ? (string) $q->trainer : '' );
+		}
+		if ( '' === $fields ) {
+			return '';
+		}
+		$skip  = array( EventQuery::ARG_CATEGORY, EventQuery::ARG_DELIVERY, EventQuery::ARG_CITY, EventQuery::ARG_TRAINER, EventQuery::ARG_PAGE, Notify::ARG_OUTCOME, Notify::FIELD_OCCURRENCE );
+		$skip  = 'calendar' === ( $a['view'] ?? '' ) ? $skip : array_merge( $skip, array( EventQuery::ARG_MONTH ) );
+		$clear = Request::url( array(), array_merge( $skip, array( EventQuery::ARG_MONTH ) ) );
+		return '<form method="get" action="' . esc_url( Request::base() ) . '" class="rooster-lms-events__filters" role="search" aria-label="' . esc_attr__( 'Filter the events', 'rooster-lms' ) . '">'
+			. Markup::hidden_args( $skip ) . $fields
+			. '<button type="submit" class="rooster-lms-button rooster-lms-button--secondary rooster-lms-button--sm">' . esc_html__( 'Show', 'rooster-lms' ) . '</button> '
+			. '<a class="rooster-lms-events__clear" href="' . esc_url( $clear ) . '">' . esc_html__( 'Clear filters', 'rooster-lms' ) . '</a></form>';
+	}
+
+	public static function pager( int $page, bool $next ): string {
+		if ( $page <= 1 && ! $next ) {
+			return '';
+		}
+		$links = '';
+		if ( $page > 1 ) {
+			$url    = 2 === $page ? Request::url( array(), array( EventQuery::ARG_PAGE, Notify::ARG_OUTCOME, Notify::FIELD_OCCURRENCE ) ) : Request::url( array( EventQuery::ARG_PAGE => $page - 1 ), array( Notify::ARG_OUTCOME, Notify::FIELD_OCCURRENCE ) );
+			$links .= '<li><a rel="prev" href="' . esc_url( $url ) . '">' . esc_html__( 'Earlier dates', 'rooster-lms' ) . '</a></li>';
+		}
+		/* translators: %s: page number. */
+		$links .= '<li><span aria-current="page">' . esc_html( sprintf( __( 'Page %s', 'rooster-lms' ), Format::number( $page ) ) ) . '</span></li>';
+		if ( $next ) {
+			$links .= '<li><a rel="next" href="' . esc_url( Request::url( array( EventQuery::ARG_PAGE => $page + 1 ), array( Notify::ARG_OUTCOME, Notify::FIELD_OCCURRENCE ) ) ) . '">' . esc_html__( 'Later dates', 'rooster-lms' ) . '</a></li>';
+		}
+		return '<nav class="rooster-lms-pager rooster-lms-events__pager" aria-label="' . esc_attr__( 'Pages', 'rooster-lms' ) . '"><ul>' . $links . '</ul></nav>';
+	}
+
+	public static function delivery_label( string $slug ): string {
+		return match ( $slug ) {
+			'in_person' => __( 'In person', 'rooster-lms' ),
+			'hybrid' => __( 'Hybrid', 'rooster-lms' ),
+			default => __( 'Online', 'rooster-lms' ),
+		};
+	}
+}

@@ -1,0 +1,67 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step. */
+
+/**
+ * A phone's "Filters (n)" disclosure (UI\FilterPanel; the front-end review of 28 Oct 2026): a report's filters and a
+ * data table's in one part, closed in the first paint, its toggle drawn as the shop's filter button, the fields at
+ * full width inside. Handle rooster-lms-filters, for the portal's and the account's sheets.
+ */
+
+.rooster-lms-filters {
+	flex: 1 1 100%;
+	grid-column: 1 / -1;
+	min-width: 0;
+	margin: 0;
+}
+
+.rooster-lms-filters > summary {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-1);
+	min-height: var(--rl-control-h);
+	padding: 0 0.75rem;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-shape-control);
+	background: var(--rl-background);
+	color: var(--rl-foreground);
+	font-size: max(1rem, 16px);
+	list-style: none;
+	cursor: pointer;
+}
+
+.rooster-lms-filters > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-filters > summary:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-filters__count {
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-filters__panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-3);
+	margin-block-start: var(--rl-space-3);
+}
+
+.rooster-lms-filters__panel > :is(*, .rooster-lms-field) {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+
+.rooster-lms-filters__panel > :is(.rooster-lms-report__apply, .rooster-lms-table__filter-end) {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+body:not(.wp-admin) .rooster-lms .rooster-lms-filters__panel :is(select.rooster-lms-select, .rooster-lms-combo) {
+	width: 100%;
+}

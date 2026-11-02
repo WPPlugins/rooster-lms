@@ -1,0 +1,131 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "rooster-lms-person-group",
+	"description": "A committee (R140 items; R141 adds names and members). design/PERSONS-CONTRACT.md §4.2.",
+	"type": "object",
+	"properties": {
+		"id": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"slug": {
+			"type": "string",
+			"maxLength": 60
+		},
+		"type_id": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"type_name": {
+			"type": "string"
+		},
+		"owner_type": {
+			"type": "string",
+			"enum": [
+				"site",
+				"org",
+				"org_unit",
+				"course",
+				"category"
+			]
+		},
+		"owner_id": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"owner_name": {
+			"type": "string",
+			"description": "The owner's name in the request language ('Organisation › Unit' for a unit; '' for the site)."
+		},
+		"page_id": {
+			"type": [
+				"integer",
+				"null"
+			],
+			"minimum": 1
+		},
+		"url": {
+			"type": "string",
+			"description": "page#slug ('' without a published page)."
+		},
+		"name": {
+			"type": "string",
+			"maxLength": 190
+		},
+		"html": {
+			"type": "string",
+			"maxLength": 20000
+		},
+		"names": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"maxLength": 190
+					},
+					"html": {
+						"type": "string",
+						"maxLength": 20000
+					}
+				},
+				"additionalProperties": false
+			}
+		},
+		"position": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"state": {
+			"type": "string",
+			"enum": [
+				"active",
+				"hidden",
+				"archived"
+			]
+		},
+		"members_current": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"members_former": {
+			"type": "integer",
+			"minimum": 0
+		},
+		"members": {
+			"type": "array",
+			"items": {
+				"$ref": "rooster-lms-person-link"
+			}
+		},
+		"hash": {
+			"type": "string",
+			"pattern": "^[0-9a-f]{16}$"
+		},
+		"updated_at": {
+			"type": [
+				"string",
+				"null"
+			],
+			"pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+		}
+	},
+	"required": [
+		"id",
+		"slug",
+		"type_id",
+		"owner_type",
+		"owner_id",
+		"owner_name",
+		"page_id",
+		"url",
+		"name",
+		"position",
+		"state",
+		"members_current",
+		"members_former",
+		"updated_at"
+	],
+	"additionalProperties": false
+}

@@ -1,0 +1,215 @@
+
+// The portal (A2-PLAN 6): the branded header card (the organisation's colour
+// through --rl-brand), the picker bar, the tabs (scrolling on phones), the
+// organisation cards.
+.rooster-lms-org-portal {
+
+	&.rooster-lms-org-branded {
+		--rl-primary: var(--rl-brand);
+		--rl-primary-fg: var(--rl-brand-fg);
+	}
+
+	.rooster-lms-org-portal__header {
+		display: flex;
+		align-items: center;
+		gap: var(--rl-space-4, 16px);
+		margin: 0 0 var(--rl-space-4, 16px);
+		padding: var(--rl-space-5, 24px);
+		border: 0;
+		background: linear-gradient(135deg, var(--rl-brand, var(--rl-primary, #3b82f6)), var(--rl-brand-2, var(--rl-primary, #3b82f6)));
+		color: var(--rl-brand-fg, var(--rl-primary-fg, #fff));
+	}
+
+	.rooster-lms-org-portal__logo {
+		flex: 0 0 auto;
+		width: 56px;
+		height: 56px;
+		object-fit: contain;
+		padding: var(--rl-space-1, 4px);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: #fff;
+	}
+
+	.rooster-lms-org-portal__title {
+		margin: 0;
+		color: inherit;
+		font-size: 1.5em;
+		line-height: 1.2;
+	}
+
+	.rooster-lms-org-portal__subtitle {
+		margin: var(--rl-space-1, 4px) 0 0;
+		opacity: 0.85;
+		font-size: var(--rl-text-sm, 13px);
+	}
+
+	.rooster-lms-org-portal__bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--rl-space-2, 8px) var(--rl-space-6, 32px);
+		align-items: flex-end;
+		margin: 0 0 var(--rl-space-4, 16px);
+		padding: var(--rl-space-4, 16px);
+
+		form {
+			min-width: 0;
+			max-width: 100%;
+			margin: 0;
+		}
+
+		// The fields keep the controls' box whatever the theme gives inputs
+		// (Elementor kits: ".elementor-kit-6 input:not([type=button])…", three
+		// classes): this selector weighs four.
+		input.rooster-lms-input[type] {
+			box-sizing: border-box;
+			height: var(--rl-control-h, 40px);
+			min-height: var(--rl-control-h, 40px);
+			padding: 0 12px;
+			border-radius: var(--rl-shape-control);
+			font-size: var(--rl-text-sm, 14px);
+			line-height: normal;
+
+			// C2@2 "Form fields": 16 px on a phone, where iOS zooms into less (the front-end census of 28 Oct 2026).
+			@media (max-width: 782px) {
+				font-size: max(1rem, 16px);
+			}
+		}
+
+		// "New organisation": the field and Create on one row, Create at the
+		// controls' height whatever the theme gives buttons; an error below.
+		.rooster-lms-org-portal__create {
+			flex-wrap: wrap;
+
+			> .rooster-lms-field {
+				display: flex;
+				flex-direction: column;
+			}
+
+			> button.rooster-lms-button {
+				box-sizing: border-box;
+				height: var(--rl-control-h, 40px);
+				min-height: var(--rl-control-h, 40px);
+				padding-block: 0;
+				line-height: 1.2;
+			}
+
+			> .rooster-lms-message {
+				flex: 1 0 100%;
+			}
+		}
+	}
+
+	.rooster-lms-org-portal__tabs {
+		margin: 0 0 var(--rl-space-5, 24px);
+	}
+
+	.rooster-lms-org-portal__orgs {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+		gap: var(--rl-space-4, 16px);
+		margin: var(--rl-space-4, 16px) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rooster-lms-org-portal__org {
+		margin: 0;
+		padding: 0;
+	}
+
+	.rooster-lms-org-portal__org-link {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--rl-space-2, 8px);
+		height: 100%;
+		padding: var(--rl-space-4, 16px);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.rooster-lms-org-portal__org-link:hover {
+		background: var(--rl-row-hover, #fafafa);
+	}
+
+	.rooster-lms-org-portal__org-link:focus-visible {
+		outline: none;
+		box-shadow: var(--rl-focus, 0 0 0 3px rgba(161, 161, 170, 0.3));
+	}
+
+	.rooster-lms-org-portal__org-name {
+		font-weight: 600;
+	}
+
+	.rooster-lms-org-portal__org-count {
+		color: var(--rl-muted-fg, #71717a);
+		font-size: var(--rl-text-sm, 13px);
+	}
+}
+
+// Owner 2026-10-23: the portal at the window's full width (the user's
+// choice, UI\PortalWidth: on by default) with the chosen space on both
+// sides, however narrow the theme's container is.
+// Owner 2026-10-24: the full width measured, not assumed. portal-width.js puts the document's client width (no
+// scrollbar) and the content column's offset into two custom properties, so the portal spans the viewport whatever
+// the theme's layout (its own wide switch, a column that is not centred) and the scrollbar; the calc() is the
+// fallback before the script runs. The portal is .alignfull as well (UI\PortalWidth::merge()): under a block theme's
+// constrained layout core forces `margin: auto !important` on every other child, which pinned it to the column's
+// start edge and ran it past the viewport's end.
+body .rooster-lms-org-portal.rooster-lms-full-width {
+	box-sizing: border-box;
+	width: var(--rl-full-w, 100vw);
+	max-width: var(--rl-full-w, 100vw);
+	margin-inline: var(--rl-full-shift, calc(50% - 50vw)) 0;
+	padding-inline: var(--rl-full-pad, 32px);
+}
+
+// Owner 2026-10-24: the site administrator's way to the portal tabs setting (OrgPortal::nav()), at the end of the
+// strip's last line, quieter than the tabs.
+body .rooster-lms-org-portal .rooster-lms-org-portal__tabs > ul > .rooster-lms-org-portal__tab--settings {
+	margin-inline-start: auto;
+}
+
+body .rooster-lms-org-portal .rooster-lms-org-portal__tab--settings > a {
+	color: var(--rl-muted-fg, #71717a);
+	font-weight: 400;
+}
+
+body:has(.rooster-lms-org-portal.rooster-lms-full-width) {
+	overflow-x: clip;
+}
+
+// Owner 2026-10-23: the header's switch for the full width
+// (UI\PortalWidth::toggle()), in the header's own colours; the weight keeps
+// a theme's or an Elementor kit's button paint off it.
+body .rooster-lms-org-portal .rooster-lms-org-portal__width {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	margin-inline-start: auto;
+	padding: 0;
+	border: 1px solid color-mix(in srgb, currentcolor 40%, transparent);
+	border-radius: var(--rl-shape-control, 6px);
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	cursor: pointer;
+
+	&:hover {
+		background: color-mix(in srgb, currentcolor 14%, transparent);
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	&[aria-pressed="true"] .rooster-lms-org-portal__width-on,
+	&[aria-pressed="false"] .rooster-lms-org-portal__width-off {
+		display: none;
+	}
+}

@@ -1,0 +1,329 @@
+/**
+ * Rooster LMS → Quizzes (W2 cl3): the filters line, the tree and the Courses panel side by side, the course chips
+ * and the drag-and-drop states. Rooster One tokens only (assets/ui/tokens.css); the tree's own look is
+ * assets/ui/tree-table.css.
+ */
+
+/* W2 ed 8: whatever the script hides with the hidden attribute stays hidden, whatever display a class sets. */
+.rooster-lms-quizzes [hidden] {
+	display: none !important;
+}
+
+.rooster-lms-quizzes__filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+	margin: 8px 0 16px;
+}
+
+/* W2 ed 7: the views (the data tables' pills) and the filters in one bar at the top of the card, as on Courses. */
+.rooster-lms-quizzes__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-3, 12px);
+	align-items: flex-end;
+	justify-content: space-between;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border-bottom: 1px solid var(--rl-border, #e5e7eb);
+}
+
+.rooster-lms-quizzes__bar .rooster-lms-table__views {
+	min-width: 0;
+}
+
+.rooster-lms-quizzes__bar .rooster-lms-quizzes__filters {
+	margin: 0;
+}
+
+.rooster-lms-quizzes__filters .rooster-lms-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+}
+
+.rooster-lms-quizzes__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+	gap: var(--rl-page-gap, 16px);
+	align-items: start;
+}
+
+.rooster-lms-quizzes__grid > :only-child {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 1100px) {
+	.rooster-lms-quizzes__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rooster-lms-quizzes__panel {
+	position: sticky;
+	top: 48px;
+}
+
+/* In the admin chrome's side panel the panel scrolls with it (the side panel docks and sticks itself). */
+.rooster-admin-split__body .rooster-lms-quizzes__panel {
+	position: static;
+}
+
+.rooster-lms-quizzes__hint {
+	margin: 0 0 12px;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-quizzes__courses-list {
+	max-height: 60vh;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.rooster-lms-quizzes__course {
+	margin: 0 0 4px;
+	padding: 6px 10px;
+	border: 1px dashed var(--rl-border);
+	border-radius: 6px;
+	background: var(--rl-card);
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-quizzes.is-dragging-quiz .rooster-lms-quizzes__course,
+.rooster-lms-quizzes__body.is-dragging-quiz .rooster-lms-quizzes__course {
+	border-color: var(--rl-primary);
+}
+
+.rooster-lms-quizzes__course.is-drop-target,
+.rooster-lms-quiz-chip.is-drop-target {
+	outline: 2px solid var(--rl-ring, var(--rl-primary));
+	outline-offset: 1px;
+	background: var(--rl-primary-soft);
+	color: var(--rl-primary-soft-fg);
+}
+
+.rooster-lms-quizzes__dropoff {
+	margin-top: 12px;
+	padding: 12px;
+	border: 2px dashed var(--rl-border);
+	border-radius: 6px;
+	color: var(--rl-muted-fg);
+	text-align: center;
+}
+
+.rooster-lms-quiz-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.rooster-lms-quiz-chip {
+	display: inline-flex;
+	align-items: center;
+	max-width: 100%;
+	gap: 2px;
+	padding: 1px 2px 1px 8px;
+	border: 1px solid var(--rl-border);
+	border-radius: 999px;
+	background: var(--rl-secondary-soft);
+	color: var(--rl-secondary-soft-fg);
+	font-size: var(--rl-text-xs, 12px);
+	line-height: 1.6;
+	cursor: grab;
+}
+
+.rooster-lms-quiz-chip__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-quiz-chip__remove {
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.rooster-lms-quiz-chip__remove:hover,
+.rooster-lms-quiz-chip__remove:focus-visible {
+	background: var(--rl-accent);
+	color: var(--rl-accent-fg);
+}
+
+.rooster-lms-quizzes__tree tr[draggable="true"] {
+	cursor: grab;
+}
+
+/* QD (owner 2026-10-20): the question types of a quiz, one badge per type. */
+.rooster-lms-qd-types {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+/* Owner 2026-10-20: a placement as links — the course (the user's editor), the section (its curriculum), a View icon
+   (the course's page, new tab). QuestionRows::place_links_html(). */
+.rooster-lms-place {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+	gap: 0 2px;
+}
+
+.rooster-lms-place a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-place__course:hover,
+.rooster-lms-place__section:hover,
+.rooster-lms-place__course:focus-visible,
+.rooster-lms-place__section:focus-visible {
+	text-decoration: underline;
+}
+
+.rooster-lms-place__view {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	min-height: 20px;
+	margin-inline-start: 2px;
+	border-radius: 4px;
+	opacity: 0.7;
+}
+
+.rooster-lms-place__view:hover,
+.rooster-lms-place__view:focus-visible {
+	opacity: 1;
+	background: var(--rl-accent, #f4f4f5);
+}
+
+/* Owner 2026-10-20: the round "+" on the gap above a question row (hover, focus); the row menu is the keyboard path. */
+.has-qd-insert {
+	position: relative;
+}
+
+.rooster-lms-qd-insert {
+	position: absolute;
+	z-index: 3;
+	inset-block-start: 0;
+	inset-inline-start: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	border: 1px solid var(--rl-primary, #3b82f6);
+	border-radius: 999px;
+	background: var(--rl-card, #fff);
+	color: var(--rl-primary, #3b82f6);
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0;
+	transform: translateY(-50%);
+	transition: opacity 0.12s ease;
+}
+
+tr:hover > .has-qd-insert > .rooster-lms-qd-insert,
+tr:focus-within > .has-qd-insert > .rooster-lms-qd-insert,
+.rooster-lms-qd-insert[aria-expanded="true"],
+.rooster-lms-qd-insert:focus-visible {
+	opacity: 1;
+}
+
+.rooster-lms-qd-insert:hover {
+	background: var(--rl-primary, #3b82f6);
+	color: #fff;
+}
+
+@media (hover: none) {
+	.rooster-lms-qd-insert {
+		opacity: 1;
+	}
+}
+
+/* Owner 2026-10-20: the types' menu of a question added from the list (QuestionsPage::type_menu_html()). */
+.rooster-lms-qd__types[hidden],
+.rooster-lms-qd__type[hidden] {
+	display: none;
+}
+
+.rooster-lms-qd__types {
+	z-index: 100000;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 2px;
+	min-width: 280px;
+	padding: 6px;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-card, #fff);
+	box-shadow: 0 10px 30px -8px rgba(9, 9, 11, 0.18), 0 2px 6px -2px rgba(9, 9, 11, 0.08);
+}
+
+.rooster-lms-qd__type {
+	display: grid;
+	grid-template-columns: 9em minmax(0, 1fr);
+	align-items: center;
+	gap: 10px;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.rooster-lms-qd__type span {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+/* Owner 2026-10-22: "Interactive (H5P)" opens another menu, and reads so: a tinted row with a chevron. */
+.rooster-lms-qd__type[data-rl-qd-type="h5p"] {
+	grid-template-columns: 9em minmax(0, 1fr) auto;
+	margin-bottom: 4px;
+	background: var(--rl-muted, #f4f4f5);
+	font-weight: 600;
+}
+
+.rooster-lms-qd__type[data-rl-qd-type="h5p"]::after {
+	content: "\203A";
+	color: var(--rl-foreground, #09090b);
+	font-size: 18px;
+	line-height: 1;
+}
+
+/* A type not installed links to where it is installed (Settings → Integrations). */
+a.rooster-lms-qd__type.is-missing {
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-qd__type.is-missing strong {
+	font-weight: 500;
+}
+
+.rooster-lms-qd__type:hover,
+.rooster-lms-qd__type:focus-visible {
+	background: var(--rl-muted, #f4f4f5);
+	outline: none;
+}

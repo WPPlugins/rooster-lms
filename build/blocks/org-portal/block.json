@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/org-portal",
+  "version": "0.4.0",
+  "title": "Organisation portal",
+  "category": "rooster-lms",
+  "icon": "building",
+  "description": "The manager portal: tabs for the organisation's dashboard, members, programme, progress and settings.",
+  "keywords": [
+    "portal",
+    "organisation",
+    "organization",
+    "manager",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "tab": {
+      "type": "string",
+      "default": ""
+    },
+    "orgId": {
+      "type": "number",
+      "default": 0
+    },
+    "apparentRoot": {
+      "type": "string",
+      "default": ""
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-card",
+    "rooster-lms-ui-tabs",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice",
+    "rooster-lms-ui-dialog",
+    "rooster-lms-portal"
+  ]
+}

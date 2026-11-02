@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/course-meta",
+  "version": "1.0.0",
+  "title": "Course meta",
+  "category": "rooster-lms",
+  "icon": "admin-users",
+  "description": "The line under the course title: the instructor, the learners enrolled and the rating.",
+  "keywords": [
+    "instructor",
+    "learners",
+    "rating",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    },
+    "showInstructor": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLearners": {
+      "type": "boolean",
+      "default": true
+    },
+    "showRating": {
+      "type": "boolean",
+      "default": true
+    },
+    "align": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-notice",
+    "rooster-lms-course-page"
+  ]
+}

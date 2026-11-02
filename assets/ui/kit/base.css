@@ -1,0 +1,72 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: Visually hidden text and the lists reset every component relies on.
+ * Handle rooster-lms-ui-base (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+:is(.rooster-lms, .rooster-lms-admin) [hidden][hidden]:not(.rooster-lms-quiz__print) {
+	display: none;
+}
+
+/* Visually hidden text, for themes that define no `.screen-reader-text`. */
+
+:is(.rooster-lms, .rooster-lms-admin) .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* The lists our components print (pager, facets, cards, outline, menus, account links, suggestions) are never the
+   theme's bulleted lists: no list style, no marker, no bullet pseudo-element, no indent. Lists inside content the
+   components show (a course's text) keep the theme's styles: they carry no rooster-lms class. "body" outranks theme
+   rules such as ".entry-content ul { padding-left: 20px }" (a client theme indented the archive's filter pills). */
+
+:is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]),
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) {
+	margin-inline-start: 0;
+	padding-inline-start: 0;
+	list-style: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]) > li,
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) > li {
+	margin-inline-start: 0;
+	list-style: none;
+	background-image: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]) > li::marker,
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) > li::marker {
+	content: none;
+}
+
+/* The course points draw their own check or bullet (points.css; the review of 28 Oct 2026 found them blank). */
+:is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]):not(.rooster-lms-points) > li:not(.rooster-lms-breadcrumbs__item)::before,
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) > li::before {
+	content: none;
+	display: none;
+}
+
+/* RX2 (the Rooster Zero brief, item 11): a person without a local photo shows the initials, not Gravatar's default. */
+
+.rooster-lms-avatar {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-muted-fg, #52525b);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.02em;
+}

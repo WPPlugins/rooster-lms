@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/assignment",
+  "version": "1.0.0",
+  "title": "Assignment",
+  "category": "rooster-lms",
+  "icon": "portfolio",
+  "description": "The learner hands in the assignment of the current lesson: answer, files, audio or video recordings, then the grade and feedback.",
+  "keywords": [
+    "assignment",
+    "homework",
+    "upload",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "lessonPost": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice",
+    "rooster-lms-ui-dialog"
+  ]
+}

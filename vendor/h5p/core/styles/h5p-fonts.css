@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'h5p';
+  src: url('../fonts/h5p-core-30.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'h5p-hub-publish';
+  src: url('../fonts/h5p-hub-publish.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'h5p-theme';
+  src: url('../fonts/h5p-theme.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}

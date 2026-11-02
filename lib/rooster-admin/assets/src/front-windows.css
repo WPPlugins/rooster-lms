@@ -1,0 +1,12 @@
+/*
+ * A page's windows on the storefront (0.75.0; the owner, 31 Oct 2026: the signed-in screens get the whole kit): the
+ * windows' recipes (kit/windows.css: docked in their order, floating, folded) against the application root's tokens,
+ * as its own sheet. rooster_admin_front( …, array( 'windows' => true ) ) enqueues it in the head for the screen that
+ * asks and registers the windows' script (assets/windows.js, on the storefront's base, assets/front.js), which
+ * Ui::windows() enqueues where a layout is printed; never part of front-app.css, the common path. The reference
+ * brings the tokens, the utilities and the variants of front-app.css without emitting any of it.
+ */
+
+@reference "./front-app.css";
+
+@import "./kit/windows.css";

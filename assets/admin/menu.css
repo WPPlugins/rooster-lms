@@ -1,0 +1,282 @@
+/**
+ * The Rooster LMS menu (AdminMenuSections), in the side menu and the admin
+ * bar: the four-colour wordmark, a 3px colour stripe on each item of the side
+ * menu and on each section of the admin-bar menu, and a thin line above each
+ * section of the side menu. Rooster One's palette on the dark menus; darker
+ * shades on the light admin colour scheme. Logical properties only
+ * (right-to-left admin).
+ */
+
+/* Section colours (CG: the "+ Create" group in the brand accent). */
+.rooster-lms-menu-create {
+	--rooster-lms-stripe: #72aee6;
+}
+
+.rooster-lms-menu-content {
+	--rooster-lms-stripe: #75beff;
+}
+
+.rooster-lms-menu-assessment {
+	--rooster-lms-stripe: #8fe03a;
+}
+
+.rooster-lms-menu-orgs {
+	--rooster-lms-stripe: #ff4d4d;
+}
+
+.rooster-lms-menu-progress {
+	--rooster-lms-stripe: #ffde00;
+}
+
+.rooster-lms-menu-packages {
+	--rooster-lms-stripe: #b794f6;
+}
+
+.rooster-lms-menu-tools {
+	--rooster-lms-stripe: #a1a1aa;
+}
+
+body.admin-color-light .rooster-lms-menu-create {
+	--rooster-lms-stripe: #1e63ce;
+}
+
+body.admin-color-light .rooster-lms-menu-content {
+	--rooster-lms-stripe: #184fa6;
+}
+
+body.admin-color-light .rooster-lms-menu-assessment {
+	--rooster-lms-stripe: #3a680c;
+}
+
+body.admin-color-light .rooster-lms-menu-orgs {
+	--rooster-lms-stripe: #d90b0e;
+}
+
+body.admin-color-light .rooster-lms-menu-progress {
+	--rooster-lms-stripe: #7a6a00;
+}
+
+body.admin-color-light .rooster-lms-menu-packages {
+	--rooster-lms-stripe: #6b46c1;
+}
+
+body.admin-color-light .rooster-lms-menu-tools {
+	--rooster-lms-stripe: #71717a;
+}
+
+/* The stripe. */
+#adminmenu .wp-submenu li.rooster-lms-menu-item,
+#wpadminbar .quicklinks li.rooster-lms-bar-section {
+	position: relative;
+}
+
+#adminmenu .wp-submenu li.rooster-lms-menu-item::before,
+#wpadminbar .quicklinks li.rooster-lms-bar-section::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	width: 3px;
+	background: var(--rooster-lms-stripe, transparent);
+	pointer-events: none;
+}
+
+/* The count bubble (Grading, Problem reports: AdminMenuSections::bubble()):
+   a circle in the section's colour (owner 2026-10-22), dark text on the dark
+   menus' light shades, white on the light scheme's deeper ones. */
+#adminmenu .wp-submenu li.rooster-lms-menu-item .awaiting-mod {
+	display: inline-block;
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	margin-inline-start: 6px;
+	padding: 0 5px;
+	border-radius: 9px;
+	background: var(--rooster-lms-stripe, #d63638);
+	color: #1d2327;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+	vertical-align: top;
+}
+
+#adminmenu .wp-submenu li.rooster-lms-menu-item .awaiting-mod .pending-count {
+	display: inline;
+	padding: 0;
+	background: none;
+	color: inherit;
+	line-height: inherit;
+}
+
+body.admin-color-light #adminmenu .wp-submenu li.rooster-lms-menu-item .awaiting-mod {
+	color: #fff;
+}
+
+/* Admin bar: every entry of a section's submenu carries the section's stripe too; the Create submenu's groups carry
+   the stripe of the section each belongs to (AdminMenuSections::section_of_group(); owner 2026-10-18). */
+#wpadminbar .quicklinks li.rooster-lms-bar-section .ab-submenu li {
+	position: relative;
+}
+
+#wpadminbar .quicklinks li.rooster-lms-bar-section .ab-submenu li::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	width: 3px;
+	background: var(--rooster-lms-stripe, transparent);
+	pointer-events: none;
+}
+
+/* The side menu's Rooster LMS submenu as a fly-out (on hover, or with the menu folded) scrolls inside itself when it
+   is taller than the window, so every entry stays reachable (owner 2026-10-18); WordPress moves a fly-out up to keep it
+   in the window and the cap makes all of it fit. The open submenu (on our pages) stays in the page's own scroll. */
+#adminmenu #menu-posts-rooster_course:not(.wp-menu-open) .wp-submenu,
+.folded #adminmenu #menu-posts-rooster_course .wp-submenu {
+	max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 16px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: thin;
+}
+
+/* The line above a section. */
+#adminmenu .wp-submenu li.rooster-lms-menu-start {
+	margin-block-start: 6px;
+	border-block-start: 1px solid rgba(240, 246, 252, 0.16);
+}
+
+body.admin-color-light #adminmenu .wp-submenu li.rooster-lms-menu-start {
+	border-block-start-color: rgba(0, 0, 0, 0.13);
+}
+
+/* The wordmark. */
+#adminmenu .rooster-lms-wordmark,
+#wpadminbar .rooster-lms-wordmark,
+#wpadminbar .rooster-lms-wordmark span {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+/* "Rooster" in the mark's gradient, left to right as the mark reads: the tail's blue and green, the body (white on
+   the dark menu, black on the light scheme), the comb's red, the beak's yellow (the chrome library's recipe, 25 Oct 2026). */
+#adminmenu .rooster-lms-wm-0,
+#wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-0 {
+	color: #8fe03a;
+	background-image: linear-gradient(90deg, #75beff, #8fe03a 28%, #f3f1f1 50%, #d90b0e 64%, #d90b0e 72%, #ffde00);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+body.admin-color-light #adminmenu .rooster-lms-wm-0,
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-0 {
+	color: #3a680c;
+	background-image: linear-gradient(90deg, #184fa6, #3a680c 28%, #212222 50%, #d90b0e 64%, #d90b0e 72%, #7a6a00);
+}
+
+#adminmenu .rooster-lms-wm-1 {
+	color: #75beff;
+}
+
+#adminmenu .rooster-lms-wm-2 {
+	color: #8fe03a;
+}
+
+#adminmenu .rooster-lms-wm-3 {
+	color: #ff8080;
+}
+
+#adminmenu .rooster-lms-wm-4,
+#wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-4 {
+	color: #8fe03a; /* the product's green: the wordmark ends in its own colour (25 Oct 2026, as every product's does), as a gradient from the red of the "r" before it, through the green, to its tint (the chrome library's recipe) */
+	background-image: linear-gradient(90deg, #bcdf23, #8fe03a 55%, #bcec89);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+body.admin-color-light #adminmenu .rooster-lms-wm-1 {
+	color: #184fa6;
+}
+
+body.admin-color-light #adminmenu .rooster-lms-wm-2 {
+	color: #3a680c;
+}
+
+body.admin-color-light #adminmenu .rooster-lms-wm-3 {
+	color: #d90b0e;
+}
+
+body.admin-color-light #adminmenu .rooster-lms-wm-4,
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-4 {
+	color: #4c761f;
+	background-image: linear-gradient(90deg, #5e7113, #4c761f 55%, #94ad79);
+}
+
+#wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-1 {
+	color: #75beff;
+}
+
+#wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-2 {
+	color: #8fe03a;
+}
+
+#wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-3 {
+	color: #ff8080;
+}
+
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-1 {
+	color: #184fa6;
+}
+
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-2 {
+	color: #3a680c;
+}
+
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms .rooster-lms-wm-3 {
+	color: #d90b0e;
+}
+
+
+/* On a highlighted menu title the scheme's own text colour reads best. */
+#adminmenu li.menu-top.wp-has-current-submenu .rooster-lms-wordmark span,
+#adminmenu li.menu-top.current .rooster-lms-wordmark span,
+#adminmenu li.menu-top.opensub .rooster-lms-wordmark span,
+#adminmenu li.menu-top:hover .rooster-lms-wordmark span,
+#adminmenu li.menu-top > a:focus .rooster-lms-wordmark span,
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms.hover > .ab-item .rooster-lms-wordmark span,
+body.admin-color-light #wpadminbar #wp-admin-bar-rooster-lms:hover > .ab-item .rooster-lms-wordmark span {
+	color: inherit;
+}
+
+/* The admin-bar icon (the menu's dashicon). */
+#wpadminbar #wp-admin-bar-rooster-lms > .ab-item .ab-icon::before {
+	content: "\f118";
+	top: 2px;
+}
+
+/*
+ * The roles chosen under "For:" (HomeModule::menu_lens()): the other roles'
+ * items are hidden, except the current page.
+ */
+#adminmenu .wp-submenu li.rooster-lms-lens-off:not(.current) {
+	display: none;
+}
+
+/*
+ * W2 SM: the pages the registry keeps out of the side menu (`side`;
+ * AdminMenuSections::sort()): still on Home, in the menu bar, the palette,
+ * the pins and the admin bar; on such a page its main page's item is current.
+ */
+#adminmenu .wp-submenu li.rooster-lms-side-off {
+	display: none;
+}
+
+/*
+ * The admin bar's "Create" node: a line between its groups
+ * (AdminMenuSections::create_node()).
+ */
+#wpadminbar .rooster-lms-bar-group + .rooster-lms-bar-group {
+	border-block-start: 1px solid rgba(240, 246, 252, 0.16);
+}

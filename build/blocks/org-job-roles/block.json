@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/org-job-roles",
+  "version": "0.4.0",
+  "title": "Organisation job roles",
+  "category": "rooster-lms",
+  "icon": "id",
+  "description": "The job roles of the organisation.",
+  "keywords": [
+    "job roles",
+    "specialties",
+    "organisation",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "orgId": {
+      "type": "number",
+      "default": 0
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice",
+    "rooster-lms-ui-dialog",
+    "rooster-lms-portal"
+  ],
+  "viewScriptModule": "file:./view.js"
+}

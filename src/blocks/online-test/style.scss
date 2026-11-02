@@ -1,0 +1,12 @@
+/**
+ * The online test (OnlineTests\OnlineTestView): the quiz block's look,
+ * plus the title.
+ */
+
+.rooster-lms-online-test {
+
+	.rooster-lms-online-test__title {
+		margin: 0 0 var(--rl-space-3, 12px);
+		font-size: 1.25em;
+	}
+}

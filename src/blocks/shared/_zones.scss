@@ -1,0 +1,164 @@
+// QT S17 / S18: Hotspot, Label the image and Mark the words in quiz and feedback forms (Blocks\ZoneMarkup). The
+// stage is the image with a layer over it; zones and clicks are placed in percent of the image, so they keep their
+// place at any width.
+
+.rooster-lms-zones {
+	display: grid;
+	gap: var(--rl-space-2, 8px);
+	margin: var(--rl-space-3, 12px) 0 0;
+}
+
+.rooster-lms-zones__stage {
+	position: relative;
+	width: fit-content;
+	max-width: 100%;
+	line-height: 0;
+
+	.rooster-lms-zones__image {
+		display: block;
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--rl-radius-md, 0.375rem);
+	}
+
+	&[data-wp-on--click] {
+		cursor: crosshair;
+		touch-action: manipulation;
+	}
+}
+
+.rooster-lms-zones__svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+
+	rect,
+	ellipse,
+	polygon {
+		fill: rgba(37, 99, 235, 0.12);
+		stroke: var(--rl-primary, #2563eb);
+		stroke-width: 2;
+		vector-effect: non-scaling-stroke;
+	}
+
+	[data-key="1"] {
+		fill: rgba(22, 163, 74, 0.22);
+		stroke: var(--rl-success, #16a34a);
+		stroke-width: 3;
+	}
+
+	[data-key="0"] {
+		fill: transparent;
+		stroke: var(--rl-muted-fg, #71717a);
+		stroke-dasharray: 4 3;
+	}
+}
+
+.rooster-lms-zones__marks,
+.rooster-lms-zones__numbers {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.rooster-lms-zones__mark {
+	position: absolute;
+	width: 22px;
+	height: 22px;
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background: var(--rl-primary, #2563eb);
+	box-shadow: 0 0 0 2px var(--rl-primary, #2563eb), 0 1px 3px rgba(0, 0, 0, 0.4);
+	transform: translate(-50%, -50%);
+	pointer-events: auto;
+	cursor: pointer;
+
+	&[data-verdict="correct"] {
+		background: var(--rl-success, #16a34a);
+		box-shadow: 0 0 0 2px var(--rl-success, #16a34a), 0 1px 3px rgba(0, 0, 0, 0.4);
+	}
+
+	&[data-verdict="wrong"] {
+		background: var(--rl-destructive, #dc2626);
+		box-shadow: 0 0 0 2px var(--rl-destructive, #dc2626), 0 1px 3px rgba(0, 0, 0, 0.4);
+	}
+}
+
+.rooster-lms-zones.is-review .rooster-lms-zones__mark {
+	cursor: default;
+}
+
+.rooster-lms-zones__number {
+	display: inline-block;
+	min-width: 24px;
+	height: 24px;
+	padding: 0 6px;
+	border-radius: 12px;
+	background: var(--rl-primary, #1e3a8a);
+	color: var(--rl-primary-fg, #fff);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	line-height: 24px;
+	text-align: center;
+
+	&.is-placed {
+		position: absolute;
+		transform: translate(-50%, -50%);
+		box-shadow: 0 0 0 2px #fff;
+	}
+}
+
+.rooster-lms-zones__status {
+	margin: 0;
+	line-height: 1.4;
+}
+
+.rooster-lms-zones__list summary {
+	cursor: pointer;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-mark {
+	margin: var(--rl-space-3, 12px) 0 0;
+	line-height: 2.2;
+}
+
+.rooster-lms-mark__word {
+	display: inline;
+	cursor: pointer;
+
+	.rooster-lms-mark__box {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	span {
+		padding: 2px 3px;
+		border-radius: 4px;
+		box-shadow: inset 0 -1px 0 var(--rl-border, #d4d4d8);
+	}
+
+	&:hover span {
+		background: var(--rl-row-hover, #f4f4f5);
+	}
+
+	.rooster-lms-mark__box:checked + span {
+		background: var(--rl-primary-soft, #dbeafe);
+		box-shadow: inset 0 0 0 2px var(--rl-primary, #2563eb);
+	}
+
+	.rooster-lms-mark__box:focus-visible + span {
+		outline: 2px solid var(--rl-ring, #2563eb);
+		outline-offset: 2px;
+	}
+
+	.rooster-lms-mark__box:disabled + span {
+		cursor: default;
+	}
+}

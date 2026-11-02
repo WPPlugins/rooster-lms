@@ -1,0 +1,370 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step (A2-D04): 120-column comments and a deliberate cascade (modes and phones after base rules). */
+
+/**
+ * The dock (UI\Dock): a navigator beside the content, fixed (a column of its own) or floating (over the content,
+ * which then takes the whole width), on the left or the right. Floating panels look like the panel's section menu: a
+ * 12 px radius, a deep shadow and a head with a grip, the title, Reset and Fold. Without dock.js a floating panel
+ * sits at its default place (level with the content's top, on its side) and scrolls with the page; dock.js pins it
+ * in the window (position: fixed) at the same spot, so nothing moves when it starts. Phones: in the page, above the
+ * content, as a fixed dock.
+ */
+
+.rooster-lms-dock {
+	--rl-dock-width: 260px;
+	position: relative;
+}
+
+/* ── Fixed: a column of its own ─────────────────────────────────────────── */
+
+.rooster-lms-dock.rooster-lms-dock--fixed {
+	display: grid;
+	grid-template-columns: var(--rl-dock-width) minmax(0, 1fr);
+	align-items: start;
+}
+
+.rooster-lms-dock.rooster-lms-dock--fixed.rooster-lms-dock--right {
+	grid-template-columns: minmax(0, 1fr) var(--rl-dock-width);
+}
+
+.rooster-lms-dock.rooster-lms-dock--fixed.rooster-lms-dock--right > .rooster-lms-dock__panel {
+	order: 2;
+}
+
+/* Docked: the panel and the content start on the same line (no block-layout gap on the panel, which is often the
+   group's second child). */
+.rooster-lms-dock.rooster-lms-dock--fixed > .rooster-lms-dock__panel {
+	margin-top: 0;
+	margin-block-start: 0;
+}
+
+/* Docked left: the panel takes the first (narrow) column even when the markup has it after the content. */
+.rooster-lms-dock.rooster-lms-dock--fixed.rooster-lms-dock--left > .rooster-lms-dock__panel {
+	order: -1;
+}
+
+/* ── Floating: over the content ─────────────────────────────────────────── */
+
+.rooster-lms-dock.rooster-lms-dock--floating {
+	display: block;
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel {
+	position: absolute;
+	top: 0;
+	z-index: 90;
+	box-sizing: border-box;
+	width: var(--rl-dock-width);
+	max-width: calc(100vw - 16px);
+	max-height: 72vh;
+	overflow: auto;
+	border-radius: 12px;
+	box-shadow: 0 16px 48px rgb(0 0 0 / 22%);
+	overscroll-behavior: contain;
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating.rooster-lms-dock--right > .rooster-lms-dock__panel {
+	left: calc(100% + 16px); /* In the page margin beside the content (dock.js GAP). */
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating.rooster-lms-dock--left > .rooster-lms-dock__panel {
+	right: calc(100% + 16px);
+}
+
+/* A thin, pale scrollbar on any panel that scrolls (floating, or the sticky docked outline). */
+.rooster-lms-dock .rooster-lms-dock__panel {
+	scrollbar-color: var(--rl-border) transparent;
+	scrollbar-width: thin;
+}
+
+.rooster-lms-dock .rooster-lms-dock__panel::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+.rooster-lms-dock .rooster-lms-dock__panel::-webkit-scrollbar-thumb {
+	border-radius: 3px;
+	background: var(--rl-border);
+}
+
+.rooster-lms-dock .rooster-lms-dock__panel::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel.is-pinned {
+	position: fixed;
+	right: auto;
+	bottom: auto;
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel.is-dragging {
+	box-shadow: 0 20px 60px rgb(0 0 0 / 30%);
+	user-select: none;
+}
+
+/* ── The head ───────────────────────────────────────────────────────────── */
+
+/* What follows the head starts right below it: no theme or block-layout gap on top of the head's own margin. */
+.rooster-lms-dock .rooster-lms-dock__panel > .rooster-lms-dock__head + * {
+	margin-top: 0;
+	margin-block-start: 0;
+}
+
+.rooster-lms-dock__head {
+	display: none;
+}
+
+.rooster-lms-dock .rooster-lms-dock__head {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: var(--rl-dock-head-h, 40px); /* A page sets it to its title row, so the head lines up with the title. */
+	margin: calc(-1 * var(--rl-space-4, 16px)) calc(-1 * var(--rl-space-4, 16px)) var(--rl-space-3, 12px);
+	padding: 0 6px 0 4px;
+	border-bottom: 1px solid var(--rl-border);
+	background: var(--rl-muted, var(--rl-accent));
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating .rooster-lms-dock__head {
+	cursor: move;
+	touch-action: none;
+}
+
+.rooster-lms-dock.rooster-lms-dock--fixed .rooster-lms-dock__head {
+	padding-left: var(--rl-space-3, 12px);
+}
+
+.rooster-lms-dock.rooster-lms-dock--fixed .rooster-lms-dock__head button.rooster-lms-dock__grip,
+.rooster-lms-dock.rooster-lms-dock--fixed .rooster-lms-dock__head button[data-rl-dock-reset],
+.rooster-lms-dock.rooster-lms-dock--fixed .rooster-lms-dock__head button[data-rl-dock-fold] {
+	display: none;
+}
+
+.rooster-lms-dock .rooster-lms-dock__head .rooster-lms-dock__title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--rl-muted-fg);
+	font-size: 0.6875rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__grip,
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 28px;
+	min-width: 0;
+	height: 28px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-shape-button);
+	background: transparent;
+	box-shadow: none;
+	color: var(--rl-muted-fg);
+	font: inherit;
+	line-height: 1;
+	text-transform: none;
+	cursor: pointer;
+}
+
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__grip {
+	width: 20px;
+	background-image: radial-gradient(circle, currentcolor 1.2px, transparent 1.6px);
+	background-position: center;
+	background-size: 6px 6px;
+	background-repeat: repeat;
+	background-clip: content-box;
+	padding: 7px 4px;
+	cursor: move;
+	opacity: 0.7;
+}
+
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn:hover,
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__grip:hover {
+	background-color: var(--rl-accent);
+	color: var(--rl-foreground);
+}
+
+.rooster-lms-dock .rooster-lms-dock__head .rooster-lms-dock__layouts {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: 2px;
+	margin-left: 2px;
+	padding-left: 4px;
+	border-left: 1px solid var(--rl-border);
+}
+
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn[aria-pressed="true"] {
+	background-color: var(--rl-primary-soft, var(--rl-accent));
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+.rooster-lms-dock .rooster-lms-dock__head button:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn svg {
+	transition: transform 0.15s ease;
+}
+
+/* Folded: the head alone (wide screens; phones show the panel in the page). */
+@media (min-width: 782px) {
+
+	.rooster-lms-dock.rooster-lms-dock--floating .rooster-lms-dock__panel.is-folded > :not(.rooster-lms-dock__head) {
+		display: none;
+	}
+}
+
+.rooster-lms-dock.rooster-lms-dock--floating .rooster-lms-dock__panel.is-folded .rooster-lms-dock__head {
+	margin-bottom: calc(-1 * var(--rl-space-4, 16px));
+	border-bottom: 0;
+}
+
+.rooster-lms-dock .rooster-lms-dock__panel.is-folded button[data-rl-dock-fold] svg {
+	transform: rotate(180deg);
+}
+
+/* ── Under a Rooster theme (brief item 31): the theme's minimal look, aligned with its shop filters ─────────────── */
+
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head {
+	gap: 0.5rem;
+	min-height: var(--rl-control-h, 2.5rem);
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: 0;
+	border-bottom: 1px solid var(--rl-border);
+	background: none;
+}
+
+.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--fixed .rooster-lms-dock__head {
+	padding-left: 0;
+}
+
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head .rooster-lms-dock__title {
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm, 0.875rem);
+	font-weight: 600;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head .rooster-lms-dock__layouts {
+	margin-left: 0;
+	padding-left: 0;
+	border-left: 0;
+}
+
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn {
+	width: 2rem;
+	height: 2rem;
+	border-radius: var(--rl-shape-control);
+}
+
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn:hover,
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__grip:hover {
+	background-color: transparent;
+	color: var(--rl-foreground);
+}
+
+/* The pressed place in the accent with the text on it, as the shop's filter places (the theme's brief of 28 Oct 2026,
+   item 3; owner: "the active layout is not getting the same accent"). */
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn[aria-pressed="true"] {
+	background-color: var(--rl-primary);
+	color: var(--rl-primary-fg);
+}
+
+/* Our own Reset and Fold SVGs, and the theme's layout icons (rooster_icon(): a mask span). */
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn :is(svg, .rooster-icon) {
+	width: 18px;
+	height: 18px;
+}
+
+@media (min-width: 782px) {
+
+	.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel {
+		min-width: 14rem;
+		min-height: calc(var(--rl-control-h, 2.5rem) + 2px);
+		max-height: calc(100dvh - 16px);
+		padding: 0 var(--rl-space-4, 16px) var(--rl-space-4, 16px);
+		border: 1px solid var(--rl-border);
+		border-radius: 0;
+		background: var(--rl-background);
+		box-shadow: none;
+		resize: both;
+	}
+
+	.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel.is-dragging {
+		box-shadow: none;
+	}
+
+	.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel.is-folded {
+		resize: none;
+	}
+
+	.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--floating .rooster-lms-dock__head {
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		background: var(--rl-background);
+		cursor: grab;
+	}
+
+	.rooster-lms-theme-docks .rooster-lms-dock.rooster-lms-dock--floating .rooster-lms-dock__panel.is-dragging .rooster-lms-dock__head {
+		cursor: grabbing;
+	}
+}
+
+/* ── Phones: in the page ────────────────────────────────────────────────── */
+
+@media (max-width: 781px) {
+
+	.rooster-lms-dock.rooster-lms-dock--fixed,
+	.rooster-lms-dock.rooster-lms-dock--fixed.rooster-lms-dock--right {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.rooster-lms-dock.rooster-lms-dock--fixed.rooster-lms-dock--right > .rooster-lms-dock__panel,
+	.rooster-lms-dock.rooster-lms-dock--fixed.rooster-lms-dock--left > .rooster-lms-dock__panel {
+		order: 0;
+	}
+
+	.rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel,
+	.rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel.is-pinned {
+		position: static;
+		width: auto;
+		max-width: none;
+		max-height: none;
+		margin-bottom: var(--rl-space-4, 16px);
+		overflow: visible;
+		border-radius: var(--rl-radius-lg, 12px);
+		box-shadow: none;
+	}
+
+	.rooster-lms-dock .rooster-lms-dock__head {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rooster-lms-dock .rooster-lms-dock__head button.rooster-lms-dock__btn svg {
+		transition: none;
+	}
+}
+
+@media print {
+
+	.rooster-lms-dock.rooster-lms-dock--floating > .rooster-lms-dock__panel {
+		display: none;
+	}
+}

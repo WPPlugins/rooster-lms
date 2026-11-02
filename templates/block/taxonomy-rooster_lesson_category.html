@@ -1,0 +1,35 @@
+<!-- wp:template-part {"slug":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","className":"rooster-lms-template rooster-lms-template-lesson-category","layout":{"type":"constrained","contentSize":"var(--wp--style--global--wide-size)"}} -->
+<main class="wp-block-group alignfull rooster-lms-template rooster-lms-template-lesson-category">
+<!-- wp:rooster-lms/breadcrumbs /-->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+<!-- wp:term-description /-->
+
+<!-- wp:rooster-lms/category-grid {"taxonomy":"lesson","headingLevel":2} /-->
+
+<!-- wp:query {"query":{"inherit":true},"className":"rooster-lms-lessons"} -->
+<div class="wp-block-query rooster-lms-lessons">
+<!-- wp:post-template -->
+<!-- wp:post-title {"isLink":true} /-->
+
+<!-- wp:post-excerpt /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+</div>
+<!-- /wp:query -->
+
+<!-- wp:rooster-lms/persons {"source":"context","showHeading":true} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer"} /-->

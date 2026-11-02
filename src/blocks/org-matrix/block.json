@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/org-matrix",
+	"version": "0.4.0",
+	"title": "Organisation access matrix",
+	"category": "rooster-lms",
+	"icon": "grid-view",
+	"description": "Which courses and lessons each job role of the organisation gets.",
+	"keywords": [
+		"programme",
+		"matrix",
+		"job role",
+		"organisation",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"orgId": {
+			"type": "number",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-dialog", "rooster-lms-matrix", "rooster-lms-portal" ],
+	"viewScriptModule": "file:./view.js"
+}

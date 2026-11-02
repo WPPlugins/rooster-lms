@@ -1,0 +1,100 @@
+/* ── Buttons (Metronic's kt-btn variants: outline is the base, then the variants, the sizes, the states). The base
+   comes first (0.45.6: it sat in chrome.css after this file, so the later single-class base overrode every variant
+   and size); the pieces are the utilities of utilities.css (0.29.0), so an alias can take them too. ──────── */
+.rooster-admin-button {
+	@apply ra-button;
+	margin: 0;
+}
+
+.rooster-admin-button:hover {
+	@apply bg-muted;
+}
+
+.rooster-admin-button--primary {
+	@apply ra-button-primary;
+}
+
+.rooster-admin-button--primary:hover {
+	border-color: color-mix(in srgb, var(--ra-accent) 88%, black);
+	background: color-mix(in srgb, var(--ra-accent) 88%, black);
+	color: var(--ra-accent-on);
+}
+
+.rooster-admin-button--ghost {
+	@apply ra-button-ghost;
+}
+
+/* On any ground (a white card, a muted bar), the ghost's hover is a tint of the text, not the muted fill (0.54.2). */
+.rooster-admin-button--ghost:hover {
+	background: color-mix(in srgb, var(--ra-foreground) 7%, transparent);
+	color: var(--ra-foreground);
+}
+
+.rooster-admin-button--lg {
+	@apply ra-button-lg;
+}
+
+/* The variants and sizes, after the base. */
+.rooster-admin-button--secondary {
+	@apply ra-button-secondary;
+
+	@variant hover {
+		background: color-mix(in srgb, var(--ra-muted) 70%, var(--ra-foreground) 8%);
+	}
+}
+
+.rooster-admin-button--destructive {
+	@apply ra-button-destructive;
+
+	@variant hover {
+		border-color: color-mix(in srgb, var(--ra-destructive) 85%, black);
+		background: color-mix(in srgb, var(--ra-destructive) 85%, black);
+		color: white;
+	}
+}
+
+.rooster-admin-button--mono {
+	@apply ra-button-mono;
+
+	@variant hover {
+		@apply border-foreground bg-foreground text-background opacity-90;
+	}
+}
+
+.rooster-admin-button--sm {
+	@apply ra-button-sm;
+}
+
+.rooster-admin-button--block {
+	@apply ra-button-block;
+}
+
+.rooster-admin-button--icon {
+	@apply min-w-8 px-0;
+}
+
+.rooster-admin-button--icon.rooster-admin-button--sm {
+	@apply min-w-7;
+}
+
+.rooster-admin-button:disabled,
+.rooster-admin-button[aria-disabled="true"] {
+	@apply pointer-events-none opacity-50;
+}
+
+/* A link button keeps its own ink on focus, not core's blue (a:focus, 0,1,1). */
+.rooster-admin-button:focus {
+	color: inherit;
+}
+
+.rooster-admin-button:focus-visible {
+	@apply ra-ring;
+}
+
+/* A button that is on: it toggles (aria-pressed) or its menu or panel is open (aria-expanded), in the accent (0.46.5:
+   the LMS tables' Compact rows and Columns, a side panel's toggle). */
+.rooster-admin-button:is([aria-pressed="true"], [aria-expanded="true"]) {
+	@apply border-accent;
+	color: var(--ra-accent);
+	background: color-mix(in srgb, var(--ra-accent) 8%, var(--ra-background));
+}

@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/course-coming-soon",
+	"version": "1.0.0",
+	"title": "Coming soon",
+	"category": "rooster-lms",
+	"icon": "clock",
+	"description": "A coming-soon course's message, countdown, price and waitlist button; or a countdown to a date.",
+	"keywords": [
+		"coming soon",
+		"countdown",
+		"waitlist",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"show": {
+			"type": "string",
+			"enum": [
+				"all",
+				"countdown",
+				"message",
+				"waitlist"
+			],
+			"default": "all"
+		},
+		"until": {
+			"type": "string",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": false
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"align": {
+			"type": "string"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-course-parts" ]
+}

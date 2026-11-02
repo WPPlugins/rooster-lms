@@ -1,0 +1,49 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step. */
+
+/**
+ * The front end's stat grid (the front-end review of 28 Oct 2026): the tiles fill the width in as many columns as
+ * leave no tile alone on its row (at most six; nine are five and four), fewer where the width runs out, two a row on
+ * a phone with an odd last tile across both. The count comes from the tiles (:has). Handle rooster-lms-stats, for the
+ * portal's and the account's sheets (the catalogue and the course page draw no tiles).
+ */
+
+.rooster-lms-stats {
+	--rl-stats-cols: 4;
+}
+
+body:not(.wp-admin) .rooster-lms .rooster-lms-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(max(8rem, calc((100% - (var(--rl-stats-cols) - 1) * var(--rl-space-3)) / var(--rl-stats-cols) - 0.5px)), 1fr));
+	gap: var(--rl-space-3);
+}
+
+.rooster-lms-stats:has(> :last-child:nth-child(1)) {
+	--rl-stats-cols: 1;
+}
+
+.rooster-lms-stats:has(> :last-child:nth-child(2)) {
+	--rl-stats-cols: 2;
+}
+
+.rooster-lms-stats:has(> :last-child:nth-child(3)) {
+	--rl-stats-cols: 3;
+}
+
+.rooster-lms-stats:has(> :last-child:is(:nth-child(5), :nth-child(9), :nth-child(10))) {
+	--rl-stats-cols: 5;
+}
+
+.rooster-lms-stats:has(> :last-child:is(:nth-child(6), :nth-child(11), :nth-child(12))) {
+	--rl-stats-cols: 6;
+}
+
+@media (max-width: 599px) {
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	body:not(.wp-admin) .rooster-lms .rooster-lms-stats > :last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}

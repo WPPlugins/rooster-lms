@@ -1,0 +1,16 @@
+
+// HC-1.1 e: the portal's Offerings list (the views line, then the data table).
+// The row actions wrap inside their cell, so the table keeps its box.
+.rooster-lms-org-offerings__actions {
+	white-space: normal;
+
+	.rooster-lms-button {
+		margin: 0 0 var(--rl-space-1, 4px);
+	}
+}
+
+// The views' counts read lighter than their labels (as wp-admin's views).
+.rooster-lms-portal-views .count {
+	color: var(--rl-muted-foreground, #71717a);
+	font-weight: 400;
+}

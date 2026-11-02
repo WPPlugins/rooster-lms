@@ -1,0 +1,155 @@
+/* ── The page board (0.58.0; ui-card-layout-optimization.md §2, Metronic note F6, UI-Final-Review FR8 and FR9): the
+   Home's grid on every page. Bands of one to three column stacks, a 2:1 or 1:2 pair, a band of equal-height rows, or
+   one card across the board. A stack takes its cards one under another, so a tall card beside short ones leaves no
+   hole. The board collapses by its own width, never the screen's: each band has the width under which its columns
+   no longer fit (Board::threshold(): two need about 69 rem, three about 90, a card's `min` raises it) and then goes
+   straight to one column, so three stacks never show as two. One gap across and down (--ra-gap-card). ── */
+.rooster-admin-board {
+	@apply flex flex-col gap-(--ra-gap-card);
+	container: ra-board / inline-size;
+}
+
+.rooster-admin-band {
+	@apply m-0 flex min-w-0 flex-col gap-2.5;
+}
+
+.rooster-admin-band__head {
+	@apply mt-1.5 flex flex-col gap-0.5;
+}
+
+/* A band's title labels the cards under it (a group, not a heading: the cards stay h2, their sections h3). */
+.rooster-admin-band__title {
+	@apply m-0 text-xs font-semibold tracking-[0.06em] text-secondary-foreground uppercase;
+}
+
+.rooster-admin-band__desc {
+	@apply m-0 text-sm leading-normal text-secondary-foreground;
+}
+
+.rooster-admin-band__grid {
+	@apply grid items-start gap-(--ra-gap-card);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.rooster-admin-band.is-cols-2 > .rooster-admin-band__grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rooster-admin-band.is-cols-3 > .rooster-admin-band__grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rooster-admin-band.is-ratio-2-1 > .rooster-admin-band__grid {
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.rooster-admin-band.is-ratio-1-2 > .rooster-admin-band__grid {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
+/* A band of rows: its cards are the grid's items, stretched to one height, so their footers line up (F3, F6). */
+.rooster-admin-band.is-rows > .rooster-admin-band__grid {
+	@apply items-stretch;
+}
+
+.rooster-admin-band__col {
+	@apply flex min-h-10 min-w-0 flex-col gap-(--ra-gap-card) rounded-md;
+}
+
+.rooster-admin-band__col.is-drop {
+	@apply outline-2 outline-offset-4 outline-ring outline-dashed;
+}
+
+/* The board spaces its cards: none keeps a margin of its own there. */
+.rooster-admin-band__col > .rooster-admin-card,
+.rooster-admin-band__grid > .rooster-admin-card,
+.rooster-admin-band__full > .rooster-admin-card {
+	@apply m-0;
+}
+
+/* One rule per width a band may need (Board::THRESHOLDS): below it the band is one column. */
+@container ra-board (width < 45rem) {
+	.rooster-admin-band.is-at-45 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 50rem) {
+	.rooster-admin-band.is-at-50 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 55rem) {
+	.rooster-admin-band.is-at-55 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 60rem) {
+	.rooster-admin-band.is-at-60 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 65rem) {
+	.rooster-admin-band.is-at-65 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 69rem) {
+	.rooster-admin-band.is-at-69 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 75rem) {
+	.rooster-admin-band.is-at-75 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 80rem) {
+	.rooster-admin-band.is-at-80 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 90rem) {
+	.rooster-admin-band.is-at-90 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 100rem) {
+	.rooster-admin-band.is-at-100 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@container ra-board (width < 120rem) {
+	.rooster-admin-band.is-at-120 > .rooster-admin-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The board's Reset layout when the page head has no room for it (a page that prints its own head). */
+.rooster-admin-board__bar {
+	@apply flex justify-end;
+}
+
+/* The Move menu (FR8): a click on a grip opens it, for touch and screen readers; a popover in the top layer, placed
+   under its grip by the script. */
+.rooster-admin-movemenu {
+	@apply m-0 min-w-52 rounded-md border border-border bg-card p-1 text-card-foreground shadow-pop;
+	inset: auto;
+}
+
+.rooster-admin-movemenu__item {
+	@apply block w-full cursor-pointer rounded-sm border-0 bg-transparent px-2.5 py-1.5 text-start font-[inherit] text-sm text-foreground hover:bg-muted focus-visible:bg-muted focus-visible:outline-0;
+}
+
+.rooster-admin-movemenu__item[aria-disabled="true"] {
+	@apply cursor-default text-secondary-foreground hover:bg-transparent;
+}

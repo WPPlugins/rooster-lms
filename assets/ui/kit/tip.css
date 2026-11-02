@@ -1,0 +1,83 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: The tooltip and its pop-over variant (with tip.js).
+ * Handle rooster-lms-ui-tip (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+/* ── Tooltip (assets/ui/tip.js): a dark bubble with an arrow, above the element (below when there is no room) ── */
+
+.rooster-lms-tip {
+	position: fixed;
+	z-index: 100001;
+	box-sizing: border-box;
+	max-width: min(18rem, calc(100vw - 8px));
+	padding: 6px 10px;
+	border-radius: 6px;
+	background: var(--rl-foreground);
+	box-shadow: 0 6px 20px rgb(0 0 0 / 18%);
+	color: var(--rl-background);
+	font-family: var(--rl-font, system-ui, sans-serif);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.45;
+	pointer-events: none;
+	white-space: normal;
+}
+
+.rooster-lms-tip[hidden] {
+	display: none;
+}
+
+.rooster-lms-tip::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: var(--rooster-lms-tip-arrow, 50%);
+	border: 5px solid transparent;
+	border-top-color: var(--rl-foreground);
+	transform: translateX(-50%);
+}
+
+.rooster-lms-tip.is-below::after {
+	top: auto;
+	bottom: 100%;
+	border-top-color: transparent;
+	border-bottom-color: var(--rl-foreground);
+}
+
+/* The pop-over variant (data-rl-tip-title; the persons' cards, owner 2026-10-19): a light card with a title. */
+
+.rooster-lms-tip--pop {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	max-width: min(22rem, calc(100vw - 8px));
+	padding: 12px 14px;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-shape-panel);
+	background: var(--rl-card, #fff);
+	box-shadow: 0 12px 32px rgb(15 23 42 / 18%);
+	color: var(--rl-card-fg, #09090b);
+	font-size: 0.8125rem;
+	font-weight: 400;
+}
+
+.rooster-lms-tip--pop .rooster-lms-tip__title {
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.rooster-lms-tip--pop .rooster-lms-tip__text {
+	color: var(--rl-muted-fg, #52525b);
+}
+
+.rooster-lms-tip--pop::after {
+	border-top-color: var(--rl-card, #fff);
+}
+
+.rooster-lms-tip--pop.is-below::after {
+	border-top-color: transparent;
+	border-bottom-color: var(--rl-card, #fff);
+}

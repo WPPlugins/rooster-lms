@@ -1,0 +1,419 @@
+<?php
+
+namespace Rooster\Admin;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Library {
+
+	public const VERSION = '0.75.4';
+
+	public const HANDLE = 'rooster-admin-chrome';
+
+	public const VIEW_HANDLE = 'rooster-admin-view';
+
+	private static string $dir = '';
+
+	private static string $url = '';
+
+	private static ?Registry $registry = null;
+
+	public static function boot( string $dir, string $url = '' ): void {
+		if ( null !== self::$registry || ( wp_doing_ajax() && ! is_user_logged_in() ) ) {
+			return;
+		}
+		self::registry_boot( $dir, $url );
+		add_action( 'admin_menu', array( HomePage::class, 'admin_menu' ), 9 );
+		add_action( 'admin_menu', array( SettingsScreen::class, 'admin_menu' ), 9 );
+		add_action( 'admin_enqueue_scripts', array( HomePage::class, 'enqueue_menu_css' ) );
+		add_filter( 'custom_menu_order', array( HomePage::class, 'custom_menu_order' ) );
+		add_filter( 'menu_order', array( HomePage::class, 'menu_order' ), 100 );
+		add_action( 'admin_head', array( self::class, 'early_scheme' ), 0 );
+		add_action( 'in_admin_header', array( Chrome::class, 'print' ) );
+		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ), 20 );
+		add_action( 'admin_footer', array( Chrome::class, 'palette' ) );
+		add_action( 'admin_footer', array( Chrome::class, 'dialogs' ) );
+		add_action( 'admin_footer', array( Chrome::class, 'speculation_rules' ) );
+		add_action( 'admin_footer', array( Icons::class, 'print_sprite' ), 99 );
+		add_filter( 'admin_body_class', array( self::class, 'body_class' ) );
+		add_action( 'admin_bar_menu', array( Toolbar::class, 'add' ), 41 );
+		add_filter( 'admin_body_class', array( Guidance::class, 'body_class' ) );
+		add_action( 'admin_enqueue_scripts', array( Guidance::class, 'enqueue' ), 21 );
+	}
+
+	public static function rest( string $dir, string $url = '' ): void {
+		self::$dir = rtrim( str_replace( '\\', '/', $dir ), '/' );
+		self::$url = rtrim( $url, '/' );
+		require_once self::$dir . '/includes/Prefs.php';
+		require_once self::$dir . '/includes/Rest.php';
+		Rest::routes();
+	}
+
+	public static function builders( string $dir, string $url = '' ): void {
+		if ( '' === self::$dir ) {
+			self::$dir = rtrim( str_replace( '\\', '/', $dir ), '/' );
+			self::$url = '' !== $url ? rtrim( $url, '/' ) : self::url_of( self::$dir );
+		}
+		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Ui', 'Fields', 'States', 'Guidance', 'Filters' ) as $class ) {
+			require_once self::$dir . '/includes/' . $class . '.php';
+		}
+		self::front_sprite();
+	}
+
+	public static function front_sprite(): void {
+		if ( Icons::storefront() && ! has_action( 'wp_footer', array( Icons::class, 'print_front_sprite' ) ) ) {
+			add_action( 'wp_footer', array( Icons::class, 'print_front_sprite' ), 99 );
+		}
+	}
+
+	public static function ensure_registry(): Registry {
+		if ( null === self::$registry ) {
+			self::registry_boot( self::$dir, self::$url );
+		}
+		return self::$registry;
+	}
+
+	private static function registry_boot( string $dir, string $url ): void {
+		self::$dir = rtrim( str_replace( '\\', '/', $dir ), '/' );
+		self::$url = '' !== $url ? rtrim( $url, '/' ) : self::url_of( self::$dir );
+		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Personas', 'Registry', 'Chrome', 'HomePage', 'SettingsScreen', 'Toolbar', 'Rest', 'Feedback', 'Welcome', 'Ui', 'Board', 'Fields', 'States', 'Guidance', 'Filters' ) as $class ) {
+			require_once self::$dir . '/includes/' . $class . '.php';
+		}
+		require_once self::$dir . '/includes/helpers.php';
+		require_once self::$dir . '/includes/adapters/RoosterLms.php';
+		require_once self::$dir . '/includes/adapters/RoosterOne.php';
+		Adapters\RoosterLms::register();
+		self::$registry = new Registry();
+		do_action( 'rooster/admin/register', self::$registry );
+	}
+
+	public static function registry(): ?Registry {
+		return self::$registry;
+	}
+
+	private static string $front_product = '';
+
+	public static function front_product( string $slug ): void {
+		self::$front_product = sanitize_key( $slug );
+	}
+
+	public static function product(): string {
+		$product = null !== self::$registry ? self::$registry->current_product() : '';
+		return '' !== $product ? $product : self::$front_product;
+	}
+
+	public static function rebuild(): ?Registry {
+		if ( null === self::$registry ) {
+			return null;
+		}
+		self::$registry = new Registry();
+		do_action( 'rooster/admin/register', self::$registry );
+		Prefs::forget();
+		return self::$registry;
+	}
+
+	public static function booted(): bool {
+		return null !== self::$registry;
+	}
+
+	public static function dir(): string {
+		return self::$dir;
+	}
+
+	public static function url(): string {
+		return self::$url;
+	}
+
+	public static function asset( string $path ): string {
+		return self::$url . '/' . ltrim( $path, '/' );
+	}
+
+	public static function url_of( string $dir ): string {
+		$dir    = rtrim( wp_normalize_path( $dir ), '/' );
+		$real   = rtrim( wp_normalize_path( (string) realpath( $dir ) ), '/' );
+		$themes = array(
+			array( get_stylesheet_directory(), get_stylesheet_directory_uri() ),
+			array( get_template_directory(), get_template_directory_uri() ),
+		);
+		foreach ( $themes as [ $root, $url ] ) {
+			$url = rtrim( $url, '/' );
+			foreach ( array_unique( array( rtrim( wp_normalize_path( $root ), '/' ), rtrim( wp_normalize_path( (string) realpath( $root ) ), '/' ) ) ) as $candidate ) {
+				foreach ( array( $dir, $real ) as $path ) {
+					if ( '' !== $candidate && '' !== $path && str_starts_with( $path . '/', $candidate . '/' ) ) {
+						return $url . substr( $path, strlen( $candidate ) );
+					}
+				}
+			}
+		}
+		return rtrim( plugins_url( '', $dir . '/rooster-admin.php' ), '/' );
+	}
+
+	public static function body_class( $classes ): string {
+		$classes = is_string( $classes ) ? $classes : '';
+		$product = self::$registry ? self::$registry->current_product() : '';
+		if ( '' === $product ) {
+			return $classes;
+		}
+		$theme = Prefs::theme( get_current_user_id() );
+		return $classes . ' rooster-admin-has-chrome rooster-admin-product-' . sanitize_html_class( $product ) . ( 'dark' === $theme ? ' rooster-admin-dark' : ( 'auto' === $theme ? ' rooster-admin-scheme-auto' : '' ) );
+	}
+
+	public static function early_scheme(): void {
+		if ( null === self::$registry || '' === self::$registry->current_product() ) {
+			return;
+		}
+		$theme = Prefs::theme( get_current_user_id() );
+		if ( 'dark' === $theme ) {
+			echo '<meta name="color-scheme" content="dark" /><style id="rooster-admin-early-scheme">html { background: #09090b; }</style>' . "
+";
+		} elseif ( 'auto' === $theme ) {
+			echo '<meta name="color-scheme" content="light dark" /><style id="rooster-admin-early-scheme">@media (prefers-color-scheme: dark) { html { background: #09090b; } }</style>' . "
+";
+		}
+	}
+
+	public static function suffix(): string {
+		return defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+	}
+
+	public static function enqueue(): void {
+		$registry = self::$registry;
+		if ( null === $registry ) {
+			return;
+		}
+		self::register_assets();
+		wp_enqueue_script(
+			self::VIEW_HANDLE,
+			self::asset( 'assets/view' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_add_inline_script( self::VIEW_HANDLE, 'var roosterAdminView = ' . wp_json_encode( Request::view_data( $registry ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		if ( '' === $registry->current_product() ) {
+			return;
+		}
+		wp_enqueue_style( self::HANDLE, self::asset( 'assets/chrome' . self::suffix() . '.css' ), array(), self::VERSION );
+		wp_add_inline_style( self::HANDLE, wp_strip_all_tags( Colour::css( $registry ) ) );
+		$slug = $registry->current_product();
+		$file = 'assets/adopt-' . $slug . self::suffix() . '.css';
+		if ( is_file( self::$dir . '/' . $file ) ) {
+			wp_enqueue_style( self::HANDLE . '-' . $slug, self::asset( $file ), array( self::HANDLE ), self::VERSION );
+		}
+		if ( SettingsScreen::is_current() ) {
+			wp_enqueue_style( 'wp-color-picker' );
+			wp_enqueue_script( 'wp-color-picker' );
+			$chrome = wp_scripts()->query( self::HANDLE );
+			if ( $chrome && ! in_array( 'wp-color-picker', $chrome->deps, true ) ) {
+				$chrome->deps[] = 'wp-color-picker';
+			}
+		}
+		wp_enqueue_script( self::HANDLE );
+		wp_add_inline_script( self::HANDLE, 'var roosterAdminChrome = ' . wp_json_encode( Chrome::script_data( $registry ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		wp_enqueue_script( 'rooster-admin-table' );
+		wp_enqueue_script(
+			'rooster-admin-select',
+			self::asset( 'assets/select' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
+	private static function register_assets(): void {
+		if ( wp_script_is( 'rooster-admin-table', 'registered' ) ) {
+			return;
+		}
+		wp_register_style( self::HANDLE, self::asset( 'assets/chrome' . self::suffix() . '.css' ), array(), self::VERSION );
+		wp_register_script(
+			self::HANDLE,
+			self::asset( 'assets/chrome' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table',
+			self::asset( 'assets/table' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table-twin',
+			self::asset( 'assets/table-twin' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table-edit',
+			self::asset( 'assets/table-edit' . self::suffix() . '.js' ),
+			array( 'rooster-admin-table' ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table-local',
+			self::asset( 'assets/table-local' . self::suffix() . '.js' ),
+			array( 'rooster-admin-table' ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table-totals',
+			self::asset( 'assets/table-totals' . self::suffix() . '.js' ),
+			array( 'rooster-admin-table-local' ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table-counts',
+			self::asset( 'assets/table-counts' . self::suffix() . '.js' ),
+			array( 'rooster-admin-table-local' ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_style( Filters::HANDLE, self::asset( 'assets/filters' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
+		wp_register_style( 'rooster-admin-table-cards', self::asset( 'assets/table-cards' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
+		wp_register_script(
+			Filters::HANDLE,
+			self::asset( 'assets/filters' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-board',
+			self::asset( 'assets/board' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-table-size',
+			self::asset( 'assets/table-size' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-panel',
+			self::asset( 'assets/panel' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-windows',
+			self::asset( 'assets/windows' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			'rooster-admin-fields',
+			self::asset( 'assets/fields' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		require_once dirname( __DIR__ ) . '/table-engine.php';
+		wp_add_inline_script( 'rooster-admin-table-edit', 'window.roosterTableEditLabels = ' . wp_json_encode( rooster_table_edit_labels() ) . ';', 'before' );
+	}
+
+	public static function off_chrome(): bool {
+		return is_admin() && ! wp_doing_ajax() && did_action( 'admin_enqueue_scripts' ) > 0 && null !== self::$registry && '' === self::$registry->current_product();
+	}
+
+	public static function table_assets( array $parts = array(), array $icons = array() ): void {
+		if ( ! self::island_style() ) {
+			return;
+		}
+		wp_enqueue_script( 'rooster-admin-table' );
+		$handles = array(
+			'local'   => 'rooster-admin-table-local',
+			'edit'    => 'rooster-admin-table-edit',
+			'move'    => 'rooster-admin-board',
+			'filters' => Filters::HANDLE,
+			'counts'  => 'rooster-admin-table-counts',
+			'totals'  => 'rooster-admin-table-totals',
+			'cards'   => 'rooster-admin-table-cards',
+			'twin'    => 'rooster-admin-table-twin',
+		);
+		foreach ( array_intersect_key( $handles, array_flip( $parts ) ) as $part => $handle ) {
+			if ( 'cards' === $part ) {
+				wp_enqueue_style( $handle );
+				continue;
+			}
+			wp_enqueue_script( $handle );
+			if ( 'filters' === $part ) {
+				wp_enqueue_style( $handle );
+			}
+		}
+		if ( in_array( 'twin', $parts, true ) ) {
+			Icons::need( array( 'chevron-down', 'check', 'minus' ) );
+		}
+		Icons::need( $icons );
+		if ( in_array( 'move', $parts, true ) && '' === self::$registry->current_product() && ! self::$board_words ) {
+			self::$board_words = true;
+			wp_add_inline_script( 'rooster-admin-board', 'window.roosterAdminBoardWords = ' . wp_json_encode( Chrome::board_words() ) . ';', 'before' );
+		}
+	}
+
+	public static function island_style(): bool {
+		if ( null === self::$registry || ! is_admin() ) {
+			return false;
+		}
+		self::register_assets();
+		wp_enqueue_style( self::HANDLE );
+		return true;
+	}
+
+	private static bool $board_words = false;
+}

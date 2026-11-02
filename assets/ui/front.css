@@ -1,0 +1,84 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step (A2-D04): 120-column comments and a deliberate cascade (state rules after base rules). */
+
+/* ── Round icon button (search, account) ────────────────────────────────── */
+
+.rooster-lms .rooster-lms-icon-button {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--rl-icon-size, 50px);
+	height: var(--rl-icon-size, 50px);
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	border-radius: 50%;
+	background: var(--rl-icon-bg, var(--e-global-color-primary, var(--rl-primary)));
+	color: var(--rl-icon-fg, var(--rl-primary-fg, #fff));
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rooster-lms .rooster-lms-icon-button .rooster-lms-icon {
+	width: calc(var(--rl-icon-size, 50px) * 0.4);
+	height: calc(var(--rl-icon-size, 50px) * 0.4);
+}
+
+.rooster-lms a.rooster-lms-icon-button:hover,
+.rooster-lms a.rooster-lms-icon-button:focus-visible {
+	background: var(--rl-icon-hover-bg, var(--e-global-color-accent, var(--rl-primary)));
+	color: var(--rl-icon-hover-fg, var(--rl-icon-fg, var(--rl-primary-fg, #fff)));
+}
+
+.rooster-lms a.rooster-lms-icon-button:focus-visible {
+	outline: 2px solid var(--rl-icon-bg, var(--rl-primary));
+	outline-offset: 2px;
+}
+
+.rooster-lms .rooster-lms-icon-button.has-avatar {
+	background: var(--rl-muted);
+}
+
+.rooster-lms .rooster-lms-icon-button.has-avatar img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* Our icons are line drawings (a magnifying glass, a person): no theme or kit rule fills or shrinks them (owner
+   2026-10-19: the search showed as a small ring with a dot). */
+
+.rooster-lms svg.rooster-lms-icon {
+	overflow: visible;
+	max-width: none;
+	fill: none;
+	stroke: currentcolor;
+}
+
+.rooster-lms svg.rooster-lms-icon :is(circle, path) {
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2.2;
+}
+
+/* Header widgets in a row (Elementor's auto width): Elementor 4 writes each widget's bottom margin as
+   calc(var(--kit-widget-spacing) + the margin set), so the site's widget spacing lifted the search button above the
+   row's centre line (academy rehearsal 2026-10-19: 10 px high). Cleared on these two widgets only; a bottom margin
+   set in Elementor still applies. One class more than the kit's .elementor-widget:not(:last-child), which loads later. */
+
+.elementor-widget.elementor-widget-rooster-lms-course-search.elementor-widget__width-auto,
+.elementor-widget.elementor-widget-rooster-lms-account-links.elementor-widget__width-auto {
+	--kit-widget-spacing: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-icon-button {
+		transition: none !important;
+	}
+}

@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/course-points",
+	"version": "1.0.0",
+	"title": "Course points",
+	"category": "rooster-lms",
+	"icon": "yes-alt",
+	"description": "What you'll learn, the requirements, who the course is for or what it includes.",
+	"keywords": [
+		"learn",
+		"requirements",
+		"audience",
+		"includes",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"kind": {
+			"type": "string",
+			"enum": [
+				"learn",
+				"requirements",
+				"audience",
+				"includes"
+			],
+			"default": "learn"
+		},
+		"columns": {
+			"type": "number",
+			"default": 1
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"align": {
+			"type": "string"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-points" ]
+}

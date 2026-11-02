@@ -1,0 +1,94 @@
+/**
+ * Rooster LMS "Report a problem" (QR): the quiet link under each reviewed question, the report's status and reply,
+ * and the dialog (assets/ui/quiz-report.js). Logical properties only (RTL-ready).
+ */
+
+.rooster-lms-report {
+	margin-block-start: 0.5em;
+	font-size: 0.875em;
+}
+
+.rooster-lms-report__open {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	opacity: 0.75;
+	cursor: pointer;
+}
+
+.rooster-lms-report__open:hover,
+.rooster-lms-report__open:focus-visible {
+	opacity: 1;
+}
+
+.rooster-lms-report__status {
+	margin: 0 0 0.25em;
+	font-weight: 600;
+}
+
+.rooster-lms-report__reply {
+	margin: 0 0 0.5em;
+	padding-inline-start: 0.75em;
+	border-inline-start: 3px solid currentcolor;
+}
+
+.rooster-lms-review__report {
+	margin-block-start: 1em;
+}
+
+.rooster-lms-review__corrected .rooster-lms-badge {
+	margin-inline-end: 0.5em;
+}
+
+.rooster-lms-report-dialog {
+	max-inline-size: min(32rem, 92vw);
+	padding: 1.25rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 8px;
+}
+
+.rooster-lms-report-dialog h2 {
+	margin: 0 0 0.75em;
+	font-size: 1.15em;
+}
+
+.rooster-lms-report-dialog__reasons {
+	margin: 0 0 0.75em;
+	padding: 0;
+	border: 0;
+}
+
+.rooster-lms-report-dialog__reasons label {
+	display: block;
+	margin-block: 0.25em;
+}
+
+.rooster-lms-report-dialog textarea {
+	box-sizing: border-box;
+	inline-size: 100%;
+}
+
+.rooster-lms-report-dialog__count {
+	margin: 0.25em 0 0;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+.rooster-lms-report-dialog__error:empty {
+	display: none;
+}
+
+.rooster-lms-report-dialog__error {
+	color: var(--rl-destructive, #b32d2e);
+}
+
+.rooster-lms-report-dialog__actions {
+	display: flex;
+	gap: 0.5em;
+	justify-content: flex-end;
+	margin: 1em 0 0;
+}

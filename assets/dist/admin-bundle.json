@@ -1,0 +1,102 @@
+{
+	"file": "admin.bundle.min.css",
+	"hash": "7bb369110b578585",
+	"sources": [
+		{
+			"bytes": 7750,
+			"path": "assets/ui/tokens.css",
+			"sha256": "54f8cff78a2d7fa718a1660fe9fe1846e7121bcfc840c08a377b6b1a8f4d8cb2"
+		},
+		{
+			"bytes": 3081,
+			"path": "assets/ui/kit/base.css",
+			"sha256": "5c426b3198d8be47ddf5455727e52896d001d7b02570aca375e4246172228dd4"
+		},
+		{
+			"bytes": 5354,
+			"path": "assets/ui/kit/button.css",
+			"sha256": "87ddca89b8f133116a0edc3900f457bfd9e6c2ed3d500f51fb50ad9d80900ffa"
+		},
+		{
+			"bytes": 3182,
+			"path": "assets/ui/kit/badge.css",
+			"sha256": "c8966bc99c2c29d8c7c1d96f5648ba1bfbf00f2ba8e7aaabc580bd203ad7b1fa"
+		},
+		{
+			"bytes": 7833,
+			"path": "assets/ui/kit/card.css",
+			"sha256": "f95950575dc0594e2dfcc0f49d8533b14ed1a9da66b182df1a9dc24df41ad9c7"
+		},
+		{
+			"bytes": 3790,
+			"path": "assets/ui/kit/tabs.css",
+			"sha256": "ab0d83a35d541652a4a52cb20a61bb94d1ac432972e2a14ed95b487b61279edd"
+		},
+		{
+			"bytes": 14763,
+			"path": "assets/ui/kit/form.css",
+			"sha256": "b821e20283d80bdfb488517a7f994961e02c22c153093fa08844ac4231e44ada"
+		},
+		{
+			"bytes": 1695,
+			"path": "assets/ui/kit/fieldrow.css",
+			"sha256": "b96bff1e69e6f23bdf3604f1b58f438ff3738d88f404e3dd56b4049bc05b13e8"
+		},
+		{
+			"bytes": 3305,
+			"path": "assets/ui/kit/notice.css",
+			"sha256": "64ee9e928364ce4bc40b13c80e763483c7ab0b972e7f20a03a14a011239d8982"
+		},
+		{
+			"bytes": 1760,
+			"path": "assets/ui/kit/dialog.css",
+			"sha256": "bc3a807a10fecb9c94af782d194279aa706236ca9d314ceca0158dc80c2e895e"
+		},
+		{
+			"bytes": 4662,
+			"path": "assets/ui/kit/toggle.css",
+			"sha256": "15c64a4e9056ae982ca600f436db925cb89e3bf512a6353d1b5d065dc89af25f"
+		},
+		{
+			"bytes": 1926,
+			"path": "assets/ui/kit/progress.css",
+			"sha256": "a34e7d3fabb4a0e664a8218319e54617c19d1e5b10440f08547c72486fb0bbda"
+		},
+		{
+			"bytes": 2254,
+			"path": "assets/ui/kit/tip.css",
+			"sha256": "703b1d0ecd7151a42178d0ae726fd842ecd7869a1284b38759fc65de1baa8629"
+		},
+		{
+			"bytes": 2388,
+			"path": "assets/ui/admin-ui.css",
+			"sha256": "6ca61939530c5cfc5c14f2483ff80e906f9c6a0b20df7d4a475eeaed6eab228e"
+		},
+		{
+			"bytes": 6229,
+			"path": "assets/ui/combo-shell.css",
+			"sha256": "21eb1b1400d164c483689716b26eac31316c9061d976bc0edb954c5617c73892"
+		},
+		{
+			"bytes": 8444,
+			"path": "assets/ui/combo.css",
+			"sha256": "46da5f559c9369e3acec327e4cebc369b105e18e985de12640e60af89cf92b25"
+		},
+		{
+			"bytes": 36091,
+			"path": "assets/ui/table.css",
+			"sha256": "4532d541fbc1f4510d07f85e277c588c999fc60838df72c362d81a646789a806"
+		},
+		{
+			"bytes": 1795,
+			"path": "assets/ui/row-actions.css",
+			"sha256": "ddbfba7583acc83b3cd8a9489e9d55adbf17ff8d870c1cb0675bbc5d580b1324"
+		},
+		{
+			"bytes": 64536,
+			"path": "assets/admin/admin.css",
+			"sha256": "2c250dbdf784d8dff9760dfe92d7f9f6d18e9e7b826a15be6cb8d5d1999f0ba1"
+		}
+	],
+	"version": 1
+}

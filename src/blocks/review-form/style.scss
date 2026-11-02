@@ -1,0 +1,73 @@
+/**
+ * The review form (Learn\ReviewForm): the Rooster One look, tokens only.
+ */
+
+.rooster-lms-review-form {
+	margin-block: var(--rl-space-4, 16px);
+
+	.rooster-lms-review-form__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-3, 12px);
+	}
+
+	.rooster-lms-review-form__heading {
+		margin: 0;
+		font-size: 1.125em;
+	}
+
+	.rooster-lms-review-form__stars {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+
+		legend {
+			width: 100%;
+			margin-bottom: var(--rl-space-1, 4px);
+		}
+
+		label {
+			font-size: 1.75em;
+			line-height: 1;
+			color: var(--rl-warning, #f59e0b);
+			cursor: pointer;
+		}
+
+		input:focus-visible + label {
+			outline: 2px solid var(--rl-ring, #2563eb);
+			outline-offset: 2px;
+			border-radius: 4px;
+		}
+
+		/* Nothing chosen yet: every star dimmed. */
+		&:not(:has(input:checked)) label {
+			color: var(--rl-border, #d4d4d8);
+		}
+
+		/* The stars after the checked one are dimmed. */
+		input:checked + label ~ label {
+			color: var(--rl-border, #d4d4d8);
+		}
+	}
+
+	.rooster-lms-review-form__rating {
+		margin: 0;
+		color: var(--rl-warning, #f59e0b);
+		font-size: 1.25em;
+	}
+
+	.rooster-lms-review-form__later,
+	.rooster-lms-review-form__reply {
+		margin: 0;
+	}
+
+	&.rooster-lms-review-form--account {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-4, 16px);
+	}
+}

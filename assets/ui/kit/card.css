@@ -1,0 +1,219 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: Cards, stat tiles, section and list cards, a table in a card.
+ * Handle rooster-lms-ui-card (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+/* ── Card and stat tile ─────────────────────────────────────────────────── */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card {
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0 0 var(--rl-space-4);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-card);
+	background: var(--rl-card);
+	color: var(--rl-card-fg);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__header,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-2) var(--rl-space-3);
+	padding: var(--rl-space-3) var(--rl-space-4);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__header {
+	border-bottom: 1px solid var(--rl-border);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__footer {
+	border-top: 1px solid var(--rl-border);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__title {
+	margin: 0;
+	font-size: var(--rl-text-base);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body {
+	padding: var(--rl-space-4);
+}
+
+/* Section card (admin cards, ADMIN-CARDS-CONTRACT 3.3): the header's title and description at the left, its tools
+   (actions, then the pin) at the top right; no rule under the header; 20 x 24 px padding. Text roles: description
+   (muted, under the title), note (muted, in the footer); the empty state and field help are their own blocks. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section > .rooster-lms-card__header {
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	padding: 20px 24px 0;
+	border-bottom: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section > .rooster-lms-card__body {
+	padding: 20px 24px;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section > .rooster-lms-card__footer {
+	padding: var(--rl-space-4) 24px;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section > .rooster-lms-card__body.is-flush {
+	padding: 0;
+}
+
+@media (max-width: 600px) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section > :is(.rooster-lms-card__header, .rooster-lms-card__body:not(.is-flush), .rooster-lms-card__footer) {
+		padding-inline: var(--rl-space-4);
+	}
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__heading {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section .rooster-lms-card__title {
+	color: var(--rl-foreground);
+	font-size: 0.9375rem;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__meta {
+	margin-inline-start: var(--rl-space-2);
+	font-size: var(--rl-text-sm);
+	font-weight: 400;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-card__desc, .rooster-lms-card__note) {
+	margin: 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	line-height: 1.5;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__heading > .rooster-lms-card__desc {
+	max-width: 80ch;
+	margin-block-start: var(--rl-space-1);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__tools {
+	display: flex;
+	flex: 0 0 auto;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--rl-space-2);
+}
+
+/* Another plugin's output hosted in a card: its own spacing; a leading heading reads as a sub-heading. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-hosted > :is(h2, h3):first-child {
+	margin: 0;
+	font-size: var(--rl-text-base);
+	font-weight: 600;
+}
+
+/* A data table directly in a section card: the card is its frame. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card--section > .rooster-lms-card__body > :is(.rooster-lms-table-frame, :where(div, form) > .rooster-lms-table-frame) .rooster-lms-table__scroll {
+	border: 0;
+	border-radius: 0;
+}
+
+/* A table frame one wrapper down (the FAQ library's sortable host, the Plans page's order form, Pro's Sales card…)
+   follows the same rules as a direct child (owner 2026-10-19: "no padding from left and right" on those pages). */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > .rooster-lms-table-frame,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > :where(div, form) > .rooster-lms-table-frame {
+	margin: 0;
+	padding-block-start: var(--rl-space-4);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > .rooster-lms-table-frame > :not(.rooster-lms-table__live),
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > :where(div, form) > .rooster-lms-table-frame > :not(.rooster-lms-table__live) {
+	padding-inline: 24px;
+}
+
+/* The list card (ADMIN-CARDS-CONTRACT 15.7): a hairline between the toolbar and the table's head, the footer under
+   its own hairline. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > .rooster-lms-table-frame .rooster-lms-table__scroll,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > :where(div, form) > .rooster-lms-table-frame .rooster-lms-table__scroll {
+	border-block-start: 1px solid var(--rl-border);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > .rooster-lms-table-frame > .rooster-lms-table__footer,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card__body.is-flush > :where(div, form) > .rooster-lms-table-frame > .rooster-lms-table__footer {
+	margin: 0;
+	padding-block: var(--rl-space-3);
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms :is(.rooster-lms-card__body:not(.rooster-lms-form-row), .rooster-lms-stack) > :not(dialog) {
+	margin-block-end: 0;
+}
+
+.rooster-lms :is(.rooster-lms-card__body:not(.rooster-lms-form-row), .rooster-lms-stack) > * + :not(dialog) {
+	margin-block-start: var(--rl-space-4);
+}
+
+.rooster-lms :is(.rooster-lms-card__body:not(.rooster-lms-form-row), .rooster-lms-stack) > * + .rooster-lms-field__help {
+	margin-block-start: var(--rl-space-2);
+}
+
+.rooster-lms :is(.rooster-lms-card__body:not(.rooster-lms-form-row), .rooster-lms-stack) > :first-child {
+	margin-block-start: 0;
+}
+
+/* Our tables keep no outer margin: themes' `.entry-content table { margin: 30px 0 }` (0,1,1) outranked
+   `.rooster-lms-table` and drew an empty 30 px band at the top and bottom of every table card. */
+
+:is(.rooster-lms, .rooster-lms-admin) table.rooster-lms-table {
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+	gap: var(--rl-space-3);
+	margin: 0 0 var(--rl-space-4);
+	padding: 0;
+	list-style: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-stat {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	margin: 0;
+	padding: var(--rl-space-3) var(--rl-space-4);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-card);
+	background: var(--rl-card);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-stat__value, .rooster-lms-stat > dd) {
+	color: var(--rl-foreground);
+	font-size: 1.5em;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-stat > :is(dt, dd) {
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) :is(.rooster-lms-stat__label, .rooster-lms-stat > dt) {
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+}

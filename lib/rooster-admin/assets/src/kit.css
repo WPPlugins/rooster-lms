@@ -1,0 +1,39 @@
+/*
+ * The kit's recipes (0.22.0, docs/UI-PLAN.md §2.3): the pieces every product's screen is built from, one look for
+ * all. Written as Tailwind 4.3 recipes: `@utility` helpers consumed through @apply (the one focus ring, the one
+ * control skin), `@variant` blocks for the states (stacked and compound), the tones as modifier classes on the
+ * tokens, container queries where the card is the unit, logical properties throughout. No raw utility reaches the
+ * markup: the builders of includes/Ui.php print these classes and nothing else.
+ */
+
+/* The helpers (ra-ring, ra-control, ra-button-*) live in utilities.css (0.29.0). */
+
+/* The recipes, one file per family (0.75.0), imported here in their order: this file is the admin's kit whole;
+   front-app.css imports the families every application page uses in the same order (the searchable select, the
+   toasts, the side panel, the showcase and the picker stay the admin's; the windows are their own opt-in sheet on
+   the storefront, kit/windows.css compiled on its own). Tailwind substitutes each import in place, so the cascade
+   is the one file's. */
+
+@import "./kit/buttons.css";
+@import "./kit/badges.css";
+@import "./kit/notices.css";
+@import "./kit/tabs.css";
+@import "./kit/controls.css"; /* the fields and controls, the filter bar, the select */
+@import "./kit/select.css"; /* the searchable select (0.36.0): the admin's, select.js */
+@import "./kit/dialogs.css";
+@import "./kit/toasts.css"; /* the admin's: the chrome's script draws them */
+@import "./kit/empty.css";
+@import "./kit/pager.css";
+@import "./kit/table.css";
+@import "./kit/table-wide.css";
+@import "./kit/panel.css"; /* the side panel (0.46.0): the admin's */
+@import "./kit/windows.css"; /* a page's windows (0.68.13): the admin's */
+@import "./kit/table-more.css"; /* the row actions, the footer, the flush card, the card's tools and footer, facts */
+@import "./kit/progress.css";
+@import "./kit/stars.css";
+@import "./kit/stats.css";
+@import "./kit/charts.css";
+@import "./kit/fold.css";
+@import "./kit/showcase.css"; /* the showcase's layout (demo/showcase.php): the admin's */
+@import "./kit/picker.css"; /* the picker: the admin's */
+@import "./kit/editable.css";

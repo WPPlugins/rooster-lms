@@ -1,0 +1,1175 @@
+/* stylelint-disable no-descending-specificity -- scoped components. */
+@use "../shared/layout";
+@use "../shared/lock";
+
+// Course cards (A2-PLAN 6): image, title, an excerpt of three lines, progress,
+// the lock line as a soft warning; filters and sort as selects.
+.rooster-lms-course-grid__list {
+	display: grid;
+	grid-template-columns: repeat(var(--rooster-lms-columns, 3), minmax(0, 1fr));
+	gap: var(--rl-space-5, 24px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@media (max-width: 781px) {
+		grid-template-columns: repeat(min(var(--rooster-lms-columns, 3), 2), minmax(0, 1fr));
+	}
+
+	@media (max-width: 480px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	> .rooster-lms-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-2, 8px);
+		min-width: 0;
+		margin: 0;
+		padding: var(--rl-space-4, 16px);
+		overflow: hidden;
+	}
+}
+
+.rooster-lms-course-grid .rooster-lms-card__image {
+	display: block;
+	margin: calc(-1 * var(--rl-space-4, 16px)) calc(-1 * var(--rl-space-4, 16px)) var(--rl-space-1, 4px);
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+}
+
+.rooster-lms-course-grid .rooster-lms-card__title {
+	margin: 0;
+	font-size: 1.125em;
+	font-weight: 600;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+}
+
+.rooster-lms-card__excerpt {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.rooster-lms-card__learners {
+	margin: 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-card__lock {
+	margin-top: auto;
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	border-inline-start: 3px solid var(--rl-warning, #facc15);
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	background: var(--rl-warning-soft, #fef9c3);
+	color: var(--rl-warning-soft-fg, #854d0e);
+}
+
+// The pills start at the grid's left edge: two classes outrank theme list
+// rules such as ".entry-content ul { padding-left: 20px }" and their items'
+// ".entry-content ul li { padding-left: 4px; margin-bottom: .6em }".
+.rooster-lms .rooster-lms-facets > ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	margin: 0 0 var(--rl-space-4, 16px);
+	padding: 0;
+	list-style: none;
+
+	// Each item is the pill (name and count together). The link covers the
+	// whole pill, so the highlight and the focus ring follow its radius.
+	> li {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--rl-space-1, 4px);
+		min-height: 28px;
+		margin: 0;
+		padding: 0 var(--rl-space-3, 12px);
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-pill, 999px);
+		background: var(--rl-background, #fff);
+		font-size: var(--rl-text-sm, 13px);
+		transition: background-color 0.12s ease, border-color 0.12s ease;
+
+		&:hover {
+			border-color: var(--rl-input, #e4e4e7);
+			background: var(--rl-accent, #f4f4f5);
+		}
+
+		&:focus-within {
+			box-shadow: var(--rl-focus, 0 0 0 3px rgb(59 130 246 / 30%));
+		}
+	}
+
+	a,
+	span[aria-current] {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: inherit;
+		text-decoration: none;
+	}
+
+	a {
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	> li.is-current,
+	> li:has(> [aria-current]) {
+		border-color: var(--rl-primary, #3b82f6);
+		background: var(--rl-primary-soft, #dbeafe);
+		color: var(--rl-primary-soft-fg, #1e40af);
+		font-weight: 600;
+
+		.rooster-lms-facets__count {
+			color: var(--rl-primary-soft-fg, #1e40af);
+		}
+	}
+}
+
+.rooster-lms-facets__count {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rooster-lms-sort {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+	margin: 0 0 var(--rl-space-4, 16px);
+
+	select {
+		min-height: var(--rl-control-h, 40px);
+		padding: 0 var(--rl-space-2, 8px);
+		border: 1px solid var(--rl-input, #e4e4e7);
+		border-radius: var(--rl-shape-control, 0.375rem);
+		background: var(--rl-background, #fff);
+	}
+}
+
+// CAT (MasterStudy's catalogue, owner 2026-10-20). The filter panel is a dock
+// (UI\Dock, the shared key "nav"): docked left or right it is a column of its
+// own, floating it sits over the page; below 782 px it is in the page above the
+// results (assets/ui/dock.css). The panel: a top accent line, rules between
+// the groups, check boxes, "Show results" and "Reset all".
+.rooster-lms-course-grid.has-side-filters.rooster-lms-dock {
+	--rl-dock-width: 17rem;
+	column-gap: var(--rl-space-6, 32px);
+
+	.rooster-lms-course-grid__main {
+		min-width: 0;
+	}
+
+	// Docked, the panel takes a column: at most three cards a row (two on
+	// small laptops); floating, the results take the whole width.
+	&.rooster-lms-dock--fixed .rooster-lms-course-grid__main:not(.is-view-list) .rooster-lms-course-grid__list {
+		grid-template-columns: repeat(min(var(--rooster-lms-columns, 3), 3), minmax(0, 1fr));
+
+		@media (max-width: 1100px) {
+			grid-template-columns: repeat(min(var(--rooster-lms-columns, 3), 2), minmax(0, 1fr));
+		}
+
+		@media (max-width: 480px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}
+
+.rooster-lms-course-grid .rooster-lms-catalogue-panel {
+	box-sizing: border-box;
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-top: 3px solid var(--rl-primary, #3b82f6);
+	border-radius: var(--rl-shape-card);
+	background: var(--rl-card, #fff);
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 14px);
+}
+
+// The dock's head sits right under the accent line.
+.rooster-lms-course-grid.rooster-lms-dock .rooster-lms-catalogue-panel > .rooster-lms-dock__head {
+	border-start-start-radius: 0;
+	border-start-end-radius: 0;
+}
+
+.rooster-lms .rooster-lms-catalogue-filters {
+	margin: 0;
+	padding: 0;
+
+	.rooster-lms-catalogue-filters__group {
+		margin: 0;
+		padding: var(--rl-space-3, 12px) 0;
+		border: 0;
+		border-bottom: 1px solid var(--rl-border, #ececee);
+
+		&:first-of-type {
+			padding-top: 0;
+		}
+	}
+
+	.rooster-lms-catalogue-filters__title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--rl-space-2, 8px);
+		margin: 0;
+		padding: var(--rl-space-1, 4px) 0;
+		font-size: var(--rl-text-base, 15px);
+		font-weight: 600;
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		// The collapse toggle: a chevron that turns when the group closes.
+		&::after {
+			flex: 0 0 auto;
+			width: 8px;
+			height: 8px;
+			margin-inline-end: 4px;
+			border-right: 2px solid currentcolor;
+			border-bottom: 2px solid currentcolor;
+			content: "";
+			opacity: 0.6;
+			transform: rotate(-135deg);
+			transition: transform 0.15s ease;
+		}
+
+		&:focus-visible {
+			outline: none;
+			border-radius: var(--rl-radius-sm, 0.25rem);
+			box-shadow: var(--rl-focus, 0 0 0 3px rgb(59 130 246 / 30%));
+		}
+	}
+
+	details:not([open]) > .rooster-lms-catalogue-filters__title::after {
+		transform: rotate(45deg);
+	}
+
+	ul.rooster-lms-catalogue-filters__options,
+	ul.rooster-lms-catalogue-filters__nested {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-1, 4px);
+		margin: var(--rl-space-2, 8px) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	ul.rooster-lms-catalogue-filters__nested {
+		margin-top: var(--rl-space-1, 4px);
+		padding-inline-start: var(--rl-space-5, 24px);
+	}
+
+	.rooster-lms-facets__option {
+		margin: 0;
+		padding: 0;
+	}
+
+	.rooster-lms-catalogue-filters__choice {
+		display: flex;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		margin: 0;
+		padding: 2px 0;
+		font-size: var(--rl-text-sm, 14px);
+		font-weight: 400;
+		cursor: pointer;
+
+		input {
+			flex: 0 0 auto;
+			width: 16px;
+			height: 16px;
+			margin: 0;
+			accent-color: var(--rl-primary, #3b82f6);
+		}
+	}
+
+	.rooster-lms-catalogue-filters__label {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	.rooster-lms-facets__count {
+		flex: 0 0 auto;
+		color: var(--rl-muted-fg, #71717a);
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	.rooster-lms-catalogue-filters__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--rl-space-3, 12px);
+		padding-top: var(--rl-space-4, 16px);
+
+		.rooster-lms-button {
+			flex: 1 1 auto;
+			min-height: var(--rl-control-h, 40px);
+		}
+	}
+
+	// A link: blue, as every link (the section colour stays on buttons).
+	.rooster-lms-catalogue-filters__reset {
+		font-size: var(--rl-text-sm, 14px);
+
+		&[aria-disabled="true"] {
+			color: var(--rl-muted-fg, #71717a);
+			pointer-events: none;
+		}
+	}
+}
+
+.rooster-lms-catalogue-panel .rooster-lms-course-grid__s1-filters {
+	margin-top: var(--rl-space-4, 16px);
+}
+
+// The toolbar: the search on the left; "Sort by", its select and the grid /
+// list switch on the right; one row that wraps on phones.
+.rooster-lms .rooster-lms-catalogue-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	margin: 0 0 var(--rl-space-5, 24px);
+
+	> .rooster-lms-archive-search {
+		flex: 1 1 18rem;
+		max-width: 28rem;
+		margin: 0;
+	}
+
+	.rooster-lms-catalogue-toolbar__end {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--rl-space-3, 12px);
+		margin-inline-start: auto;
+	}
+
+	.rooster-lms-sort {
+		flex-wrap: nowrap;
+		margin: 0;
+		white-space: nowrap;
+
+		label {
+			margin: 0;
+			color: var(--rl-muted-fg, #71717a);
+			font-size: var(--rl-text-sm, 14px);
+		}
+	}
+
+	@media (max-width: 600px) {
+
+		> .rooster-lms-archive-search {
+			flex-basis: 100%;
+			max-width: none;
+		}
+
+		.rooster-lms-catalogue-toolbar__end {
+			width: 100%;
+			justify-content: space-between;
+			margin-inline-start: 0;
+		}
+	}
+}
+
+.rooster-lms .rooster-lms-view-switch {
+	display: inline-flex;
+	gap: 0;
+	border: 1px solid var(--rl-input, #e4e4e7);
+	border-radius: var(--rl-shape-control, 0.375rem);
+	overflow: hidden;
+
+	a.rooster-lms-view-switch__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--rl-control-h, 40px);
+		height: var(--rl-control-h, 40px);
+		margin: 0;
+		background: var(--rl-background, #fff);
+		color: var(--rl-muted-fg, #71717a);
+		text-decoration: none;
+
+		+ a {
+			border-inline-start: 1px solid var(--rl-input, #e4e4e7);
+		}
+
+		&:hover {
+			background: var(--rl-accent, #f4f4f5);
+			color: var(--rl-foreground, #09090b);
+		}
+
+		&[aria-current="true"] {
+			background: var(--rl-primary, #3b82f6);
+			color: var(--rl-primary-fg, #fff);
+		}
+
+		&:focus-visible {
+			position: relative;
+			outline: none;
+			box-shadow: inset var(--rl-focus, 0 0 0 3px rgb(59 130 246 / 30%));
+		}
+	}
+}
+
+// Catalogue cards: the category small and grey above the title, then a footer
+// row under a rule (the duration on the left, the access badge on the right).
+.rooster-lms-course-grid .rooster-lms-card__category {
+	margin: 0;
+	overflow: hidden;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	letter-spacing: 0.02em;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-course-grid .rooster-lms-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-2, 8px);
+	margin-top: auto;
+	padding-top: var(--rl-space-3, 12px);
+	border-top: 1px solid var(--rl-border, #ececee);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+
+	.rooster-lms-card__badges {
+		margin: 0 0 0 auto;
+	}
+}
+
+.rooster-lms-course-grid :is(.rooster-lms-card__duration, .rooster-lms-card__meta li) {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.rooster-lms-course-grid .rooster-lms-card__icon {
+	flex: 0 0 auto;
+	opacity: 0.8;
+}
+
+.rooster-lms-course-grid ul.rooster-lms-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	margin: 0;
+	padding: 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 13px);
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+}
+
+// Pills keep a gap between their rows wherever they wrap.
+.rooster-lms-course-grid .rooster-lms-card__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+}
+
+// The hover summary (MasterStudy's popup, owner 2026-10-20): OVER its own
+// card, from 12 px outside its top-left corner, a little larger than the card
+// and raised, so the pointer is already inside it and nothing is crossed on
+// the way to its button. Wide screens with a fine pointer only; out of the flow
+// (no layout shift). front.js opens it with hover intent (is-summary-open),
+// grows it to the left near the window's right edge (is-summary-start) and
+// moves it up into the window (--rl-summary-top); keyboard focus inside the
+// card shows it (Escape: is-summary-dismissed).
+.rooster-lms-course-grid .rooster-lms-card__summary {
+	display: none;
+
+	.rooster-lms-card__summary-title {
+		margin: 0;
+		font-size: 1.125em;
+		font-weight: 600;
+		line-height: 1.3;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.rooster-lms-card__summary-text {
+		display: -webkit-box;
+		margin: 0;
+		overflow: hidden;
+		color: var(--rl-muted-fg, #71717a);
+		font-size: var(--rl-text-sm, 14px);
+		line-height: 1.5;
+		-webkit-line-clamp: 4;
+		-webkit-box-orient: vertical;
+	}
+
+	.rooster-lms-card__summary-cta {
+		margin: var(--rl-space-2, 8px) 0 0;
+
+		.rooster-lms-button {
+			display: flex;
+			justify-content: center;
+			width: 100%;
+			min-height: var(--rl-control-h, 40px);
+		}
+	}
+
+	.rooster-lms-card__summary-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--rl-space-2, 8px);
+		padding-top: var(--rl-space-3, 12px);
+		border-top: 1px solid var(--rl-border, #ececee);
+		font-size: var(--rl-text-sm, 13px);
+
+		.rooster-lms-card__badges {
+			margin: 0;
+		}
+	}
+
+	.rooster-lms-card__summary-save {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+
+		.rooster-lms-heart {
+			position: static;
+		}
+	}
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+
+	.rooster-lms-course-grid__list[data-rl-summaries] > .rooster-lms-card {
+		--rl-summary-pad: 12px;
+		position: relative;
+		overflow: visible;
+
+		&:is(.is-summary-open, :focus-within) {
+			z-index: 20;
+		}
+	}
+
+	.rooster-lms-course-grid__list[data-rl-summaries] > .rooster-lms-card > .rooster-lms-card__summary {
+		position: absolute;
+		top: var(--rl-summary-top, calc(-1 * var(--rl-summary-pad)));
+		left: calc(-1 * var(--rl-summary-pad));
+		z-index: 30;
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-2, 8px);
+		box-sizing: border-box;
+		width: max(calc(100% + 2 * var(--rl-summary-pad)), 17rem);
+		max-width: calc(100vw - 16px);
+		min-height: calc(100% + 2 * var(--rl-summary-pad));
+		padding: var(--rl-space-5, 20px);
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-shape-card);
+		background: var(--rl-card, #fff);
+		box-shadow: 0 18px 48px rgb(0 0 0 / 22%);
+		color: var(--rl-foreground, #09090b);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.12s ease, visibility 0.12s;
+	}
+
+	// Near the window's right edge it grows to the left, still covering its card.
+	.rooster-lms-course-grid__list[data-rl-summaries] > .rooster-lms-card.is-summary-start > .rooster-lms-card__summary {
+		right: calc(-1 * var(--rl-summary-pad));
+		left: auto;
+	}
+
+	.rooster-lms-course-grid__list[data-rl-summaries] > .rooster-lms-card:is(.is-summary-open, :focus-within:not(.is-summary-dismissed)) > .rooster-lms-card__summary {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+	}
+}
+
+// List view (CAT2, MasterStudy's list row): on the left the picture with
+// "Preview this course" under it; on the right the category, the title, the
+// meta row, the excerpt and a footer row (the heart with its words and the
+// access badge; the byline on the right). One column on phones.
+.rooster-lms-course-grid.is-view-list .rooster-lms-course-grid__list,
+.rooster-lms-course-grid__main.is-view-list .rooster-lms-course-grid__list {
+	grid-template-columns: minmax(0, 1fr);
+
+	> .rooster-lms-card {
+		flex-direction: row;
+		gap: var(--rl-space-5, 24px);
+		align-items: flex-start;
+
+		@media (max-width: 600px) {
+			flex-direction: column;
+		}
+	}
+
+	.rooster-lms-card__media {
+		display: flex;
+		flex: 0 0 clamp(10rem, 30%, 18rem);
+		flex-direction: column;
+		gap: var(--rl-space-3, 12px);
+		min-width: 0;
+
+		@media (max-width: 600px) {
+			flex-basis: auto;
+			width: 100%;
+		}
+
+		.rooster-lms-card__image {
+			margin: 0;
+			border-radius: var(--rl-shape-media);
+			overflow: hidden;
+		}
+
+		.rooster-lms-card__preview {
+			margin: 0;
+
+			.rooster-lms-button {
+				display: flex;
+				justify-content: center;
+				width: 100%;
+				box-sizing: border-box;
+				min-height: var(--rl-control-h, 40px);
+				text-transform: uppercase;
+				letter-spacing: 0.04em;
+			}
+		}
+	}
+
+	.rooster-lms-card__body {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		gap: var(--rl-space-2, 8px);
+		min-width: 0;
+		align-self: stretch;
+	}
+}
+
+.rooster-lms-course-grid .rooster-lms-card__footer--list {
+	flex-wrap: wrap;
+
+	.rooster-lms-card__footer-start {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	}
+}
+
+// The heart with its words (list rows, the hover summary).
+.rooster-lms-course-grid .rooster-lms-card__save {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+
+	button.rooster-lms-heart {
+		position: static;
+		width: 30px;
+		height: 30px;
+	}
+
+	.rooster-lms-card__save-label {
+		color: var(--rl-foreground, #09090b);
+		font-size: var(--rl-text-sm, 13px);
+		cursor: pointer;
+	}
+
+	.rooster-lms-card__save-label[hidden] {
+		display: none;
+	}
+}
+
+// The access badge: our badge-check icon and the words, or the price.
+.rooster-lms-course-grid .rooster-lms-access {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-inline-start: auto;
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	white-space: nowrap;
+
+	.rooster-lms-card__icon {
+		color: var(--rl-primary, #3b82f6);
+		opacity: 1;
+	}
+
+	&.rooster-lms-access--free .rooster-lms-card__icon {
+		color: var(--rl-success, #16a34a);
+	}
+}
+
+.rooster-lms-course-grid .rooster-lms-card__footer--list .rooster-lms-access {
+	margin-inline-start: 0;
+}
+
+// The byline: the instructor's avatar and name, or the organisation's logo.
+.rooster-lms-course-grid .rooster-lms-card__byline {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: auto;
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+
+	img {
+		flex: 0 0 auto;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+
+	img.rooster-lms-card__logo {
+		border-radius: var(--rl-radius-sm, 0.25rem);
+		object-fit: contain;
+	}
+}
+
+// The search row: the field and its button joined in one input group of one
+// height, then "Clear the search" as a secondary button of the same height
+// (its text hidden on phones, the × kept). Theme and Elementor kit rules style
+// every input and button (".elementor-kit-6 input:not([type=button])…" weighs
+// three classes): these selectors weigh four or more.
+.rooster-lms .rooster-lms-archive-search {
+	--rl-search-h: var(--rl-control-h, 40px);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: stretch;
+	// CAT: the toolbar's left part; alone, a row of its own.
+	max-width: 32rem;
+	margin: 0 0 var(--rl-space-4, 16px);
+	padding: 0;
+
+	.rooster-lms-input-group {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: stretch;
+		min-width: 0;
+	}
+
+	input.rooster-lms-input[type="search"] {
+		flex: 1 1 auto;
+		box-sizing: border-box;
+		width: auto;
+		min-width: 0;
+		height: var(--rl-search-h);
+		min-height: var(--rl-search-h);
+		margin: 0;
+		padding: 0 12px;
+		border: 1px solid var(--rl-input, #e4e4e7);
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+		border-start-start-radius: var(--rl-shape-control, 0.375rem);
+		border-end-start-radius: var(--rl-shape-control, 0.375rem);
+		background: var(--rl-background, #fff);
+		box-shadow: none;
+		color: var(--rl-foreground, #09090b);
+		font-size: var(--rl-text-sm, 14px);
+		line-height: normal;
+
+		&:focus {
+			position: relative;
+			z-index: 1;
+			outline: none;
+			border-color: var(--rl-ring, #a1a1aa);
+			box-shadow: var(--rl-field-focus, var(--rl-focus, 0 0 0 3px rgb(161 161 170 / 30%)));
+		}
+	}
+
+	button.rooster-lms-button[type="submit"],
+	a.rooster-lms-button.rooster-lms-archive-search__clear {
+		flex: 0 0 auto;
+		box-sizing: border-box;
+		height: var(--rl-search-h);
+		min-height: var(--rl-search-h);
+		margin: 0;
+		padding: 0 16px;
+		font-size: var(--rl-text-sm, 14px);
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: normal;
+		text-decoration: none;
+		text-transform: none;
+	}
+
+	button.rooster-lms-button.rooster-lms-archive-search__go {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--rl-search-h);
+		padding: 0;
+	}
+
+	button.rooster-lms-button[type="submit"] {
+		margin-inline-start: -1px;
+		border: 1px solid var(--rl-primary, #3b82f6);
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+		border-start-end-radius: var(--rl-shape-control, 0.375rem);
+		border-end-end-radius: var(--rl-shape-control, 0.375rem);
+		background: var(--rl-primary, #3b82f6);
+		box-shadow: none;
+		color: var(--rl-primary-fg, #fff);
+
+		&:hover {
+			background: var(--rl-primary, #3b82f6);
+			color: var(--rl-primary-fg, #fff);
+			filter: brightness(0.94);
+		}
+
+		&:focus-visible {
+			position: relative;
+			z-index: 1;
+			outline: none;
+			box-shadow: var(--rl-focus, 0 0 0 3px rgb(161 161 170 / 30%));
+		}
+	}
+
+	a.rooster-lms-button.rooster-lms-archive-search__clear {
+		display: inline-flex;
+		gap: 6px;
+		align-items: center;
+		border: 1px solid var(--rl-input, #e4e4e7);
+		border-radius: var(--rl-shape-control, 0.375rem);
+		background: var(--rl-background, #fff);
+		box-shadow: none;
+		color: var(--rl-secondary-fg, #18181b);
+
+		&:hover {
+			background: var(--rl-accent, #f4f4f5);
+			color: var(--rl-foreground, #09090b);
+		}
+
+		&:focus-visible {
+			outline: none;
+			border-color: var(--rl-ring, #a1a1aa);
+			box-shadow: var(--rl-focus, 0 0 0 3px rgb(161 161 170 / 30%));
+		}
+	}
+
+	.rooster-lms-archive-search__x {
+		font-size: 1.25em;
+		line-height: 1;
+	}
+
+	@media (max-width: 600px) {
+
+		a.rooster-lms-button.rooster-lms-archive-search__clear {
+			width: var(--rl-search-h);
+			padding: 0;
+			justify-content: center;
+		}
+
+		.rooster-lms-archive-search__clear-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			margin: -1px;
+			padding: 0;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			clip-path: inset(50%);
+			white-space: nowrap;
+			border: 0;
+		}
+	}
+}
+
+// The principal instructor of a course card (IN-D06).
+.rooster-lms-card__instructor {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	font-size: 0.875em;
+	opacity: 0.85;
+
+	img {
+		flex: 0 0 auto;
+		border-radius: 50%;
+	}
+}
+
+// Academy rehearsal 2026-10-19 (MasterStudy's card presets): a last row
+// that is not full sits in the middle.
+.rooster-lms-course-grid.is-centered .rooster-lms-course-grid__list {
+	--rl-grid-gap: var(--rl-space-5, 24px);
+	--rl-grid-cols: var(--rooster-lms-columns, 3);
+
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--rl-grid-gap);
+
+	@media (max-width: 781px) {
+		--rl-grid-cols: min(var(--rooster-lms-columns, 3), 2);
+	}
+
+	@media (max-width: 480px) {
+		--rl-grid-cols: 1;
+	}
+
+	> .rooster-lms-card {
+		flex: 0 0 calc((100% - (var(--rl-grid-cols) - 1) * var(--rl-grid-gap)) / var(--rl-grid-cols));
+	}
+}
+
+// Overlay cards (MasterStudy's "Full Size Image"): the picture fills the
+// card, the text sits on it at the bottom.
+.rooster-lms-course-grid.is-card-overlay .rooster-lms-card {
+	position: relative;
+	justify-content: flex-end;
+	min-height: var(--rl-card-overlay-height, 22rem);
+	padding: var(--rl-space-5, 20px);
+	border: 0;
+	background: var(--rl-card-overlay-bg, #1e2a52);
+	color: #fff;
+	isolation: isolate;
+	--rl-shade: var(--rl-card-overlay-shade, rgb(12 22 48 / 92%));
+
+	&::before {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: linear-gradient(to top, var(--rl-shade), transparent 80%);
+		content: "";
+		pointer-events: none;
+	}
+
+	.rooster-lms-card__image {
+		position: absolute;
+		z-index: -2;
+		inset: 0;
+		margin: 0;
+
+		img {
+			width: 100%;
+			height: 100%;
+			aspect-ratio: auto;
+			object-fit: cover;
+		}
+	}
+
+	.rooster-lms-card__title {
+		font-size: 1.05em;
+		line-height: 1.3;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+
+		a,
+		a:visited {
+			color: #fff;
+		}
+	}
+
+	:is(
+	.rooster-lms-card__excerpt,
+	.rooster-lms-card__learners,
+	.rooster-lms-card__instructor
+) {
+		color: rgb(255 255 255 / 82%);
+	}
+
+	.rooster-lms-card__excerpt {
+		-webkit-line-clamp: 2;
+	}
+}
+
+// Feature cards (MasterStudy's single course carousel): the picture beside
+// the text and a button; one per slide.
+.rooster-lms-course-grid.is-card-feature .rooster-lms-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: var(--rl-space-7, 48px);
+	row-gap: var(--rl-space-3, 12px);
+	align-content: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+
+	> * {
+		grid-column: 2;
+	}
+
+	.rooster-lms-card__image {
+		grid-column: 1;
+		grid-row: 1 / span 12;
+		align-self: center;
+		margin: 0;
+		border-radius: var(--rl-radius-lg, 10px);
+		overflow: hidden;
+
+		img {
+			aspect-ratio: 3 / 2;
+		}
+	}
+
+	.rooster-lms-card__title {
+		font-size: clamp(1.35em, 2.2vw, 1.85em);
+		line-height: 1.25;
+	}
+
+	// A grid item is blockified: the excerpt's `display: -webkit-box` becomes a block whose row is sized by the
+	// clamp alone, so its text ran under the progress bar (owner 2026-10-19, the academy's home slider). The whole
+	// excerpt shows here (the slide has the room); the clamp stays on the grid cards.
+	.rooster-lms-card__excerpt {
+		display: block;
+		overflow: visible;
+		-webkit-line-clamp: unset;
+		font-size: var(--rl-text-base, 15px);
+		line-height: 1.5;
+	}
+
+	.rooster-lms-progress {
+		margin-top: var(--rl-space-1, 4px);
+	}
+
+	.rooster-lms-card__cta {
+		margin: var(--rl-space-2, 8px) 0 0;
+	}
+
+	@media (max-width: 781px) {
+		grid-template-columns: minmax(0, 1fr);
+
+		> *,
+		.rooster-lms-card__image {
+			grid-column: 1;
+			grid-row: auto;
+		}
+	}
+}
+
+// Live catalogue (view.js): the results dim while the next ones load ("Show results" is printed in <noscript> there).
+.rooster-lms-course-grid__list.is-busy {
+	opacity: 0.55;
+	transition: opacity 0.15s;
+}
+
+// Brief item 31 (owner 2026-10-23): under a Rooster theme the filters are the
+// theme's shop filters: no card, no accent line; every heading a field's
+// height with a thin line under it and a chevron (up when open); the search a
+// field, a 1rem gap and its button, both a field's height.
+.rooster-lms-theme-docks .rooster-lms-course-grid .rooster-lms-catalogue-panel {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+
+.rooster-lms-theme-docks .rooster-lms .rooster-lms-catalogue-filters {
+
+	.rooster-lms-catalogue-filters__group {
+		padding: 0;
+
+		&:first-of-type {
+			padding-top: 0;
+		}
+	}
+
+	.rooster-lms-catalogue-filters__title {
+		min-height: var(--rl-control-h, 2.5rem);
+		padding: 0;
+		font-size: var(--rl-text-sm, 0.875rem);
+
+		&::after {
+			width: 7px;
+			height: 7px;
+			border-right-width: 1.5px;
+			border-bottom-width: 1.5px;
+			opacity: 1;
+		}
+	}
+
+	ul.rooster-lms-catalogue-filters__options {
+		margin: 0 0 var(--rl-space-3, 12px);
+	}
+}
+
+.rooster-lms-theme-docks .rooster-lms .rooster-lms-archive-search {
+
+	.rooster-lms-input-group {
+		gap: 1rem;
+	}
+
+	input.rooster-lms-input[type="search"] {
+		border-radius: var(--rl-shape-control, 0.375rem);
+	}
+
+	button.rooster-lms-button[type="submit"] {
+		margin-inline-start: 0;
+		border-radius: var(--rl-shape-button, var(--rl-shape-control, 0.375rem));
+	}
+}
+
+// Review of 28 Oct 2026: on a phone the filter panel waits behind "Filters
+// (n)" beside the sort, so the first course card is on the first screen. The
+// server draws it closed (has-filters-toggle); the link's target opens it
+// without the script, CourseGrid::FILTERS_SCRIPT toggles it in place.
+.rooster-lms-catalogue-toolbar__filters {
+	display: none;
+}
+
+@media (max-width: 781px) {
+
+	.rooster-lms-course-grid.has-filters-toggle .rooster-lms-catalogue-toolbar__filters {
+		display: inline-flex;
+	}
+
+	.rooster-lms-course-grid.has-filters-toggle:not(.is-filters-open) > .rooster-lms-catalogue-panel:not(:target) {
+		display: none;
+	}
+}

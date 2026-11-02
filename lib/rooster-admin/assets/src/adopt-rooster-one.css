@@ -1,0 +1,8 @@
+/*
+ * Rooster One's adoption layer, compiled on its own (0.31.0): ../adopt-rooster-one.css and its minified twin, which the loader
+ * enqueues after the chrome on a site where Rooster One is registered, and nowhere else. The reference brings the tokens,
+ * the utilities and the variants of chrome.css without emitting any of it.
+ */
+@import "./adopt/rooster-one.css";
+
+@reference "./chrome.css";

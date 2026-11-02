@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/live-sessions",
+	"version": "0.6.0",
+	"title": "Upcoming live sessions",
+	"category": "rooster-lms",
+	"icon": "calendar-alt",
+	"description": "The viewer's upcoming live sessions: theirs, a course's or an organisation's, with countdowns and Join buttons; or the next live lesson of a series (a course and its editions, or a category).",
+	"keywords": [
+		"live",
+		"zoom",
+		"meetings",
+		"calendar",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"scope": {
+			"type": "string",
+			"enum": [
+				"mine",
+				"course",
+				"org",
+				"all"
+			],
+			"default": "mine"
+		},
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"orgId": {
+			"type": "number",
+			"default": 0
+		},
+		"count": {
+			"type": "number",
+			"default": 5
+		},
+		"layout": {
+			"type": "string",
+			"enum": [
+				"list",
+				"grid"
+			],
+			"default": "list"
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		},
+		"mode": {
+			"type": "string",
+			"enum": [
+				"upcoming",
+				"series"
+			],
+			"default": "upcoming"
+		},
+		"categoryTerm": {
+			"type": "number",
+			"default": 0
+		},
+		"editions": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-live" ]
+}

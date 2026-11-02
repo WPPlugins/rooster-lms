@@ -1,0 +1,13 @@
+/*
+ * The page board on the storefront (0.75.0; the owner, 31 Oct 2026: the signed-in screens get the whole kit, "our own
+ * drag and drop"): the board's recipes (chrome/board.css: the bands, the columns, the cards' moves) against the
+ * application root's tokens, as its own sheet. rooster_admin_front( …, array( 'board' => true ) ) enqueues it in the
+ * head for the screen that asks and registers the moves' script (assets/board.js, on the storefront's base,
+ * assets/front.js), which Board::html() enqueues where something moves; never part of front-app.css, the common path
+ * (the owner's rule: a feature for a handful of screens is its own opt-in component). The reference brings the
+ * tokens, the utilities and the variants of front-app.css without emitting any of it.
+ */
+
+@reference "./front-app.css";
+
+@import "./chrome/board.css";

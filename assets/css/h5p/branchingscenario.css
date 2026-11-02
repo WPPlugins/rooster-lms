@@ -1,0 +1,45 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step. */
+
+/* H5PL: Branching Scenario (H5P.BranchingScenario 1.10/1.11): the stage stays dark (the type's identity) but in a neutral tinted by the CTA instead of slate, the mint buttons become the site's buttons, the type's Roboto web font gives way to the site's font (its faces are then never downloaded: C7 rule 5). */
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario {
+	--rl-h5p-stage: color-mix(in srgb, #18181b 84%, var(--rl-h5p-cta));
+
+	font-family: var(--rl-h5p-font);
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario :is(.h5p-start-screen, .h5p-end-screen, .h5p-current-screen, .h5p-next-screen) {
+	background: var(--rl-h5p-stage);
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) :is(.h5p-branching-scenario-title-text, .h5p-branching-scenario-subtitle-text, .h5p-branching-scenario .h5p-result-container, .h5p-branching-scenario .h5p-screen-header .h5p-title-wrapper :is(h1, h2), .h5p-branching-scenario .h5p-branching-question :is(h1, h2), .h5p-branching-scenario :is(.h5p-start-button, .h5p-end-button, .h5p-back-button, .h5p-nav-button), .h5p-branching-scenario .h5p-branching-question button) {
+	font-family: var(--rl-h5p-font);
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario-title-text {
+	font-weight: 600;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario :is(.h5p-start-button, .h5p-end-button, .h5p-back-button, .h5p-nav-button),
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario .h5p-branching-question button:not(.h5p-branching-question-alternative) {
+	border-color: var(--rl-h5p-btn-line);
+	border-radius: var(--rl-h5p-r-button);
+	background: var(--rl-h5p-btn-bg);
+	color: var(--rl-h5p-btn-fg);
+	font-weight: 600;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario :is(.h5p-start-button, .h5p-end-button, .h5p-back-button:not(.h5p-disabled), .h5p-nav-button:not(.h5p-disabled)):is(:hover, :active),
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario .h5p-branching-question button:not(.h5p-branching-question-alternative):is(:hover, :active) {
+	border-color: var(--h5p-theme-main-cta-light);
+	background: var(--h5p-theme-main-cta-light);
+	color: var(--h5p-theme-contrast-cta);
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario .h5p-branching-question {
+	border-radius: var(--rl-h5p-r-card);
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-branching-scenario .h5p-branching-question .h5p-branching-question-alternative {
+	border-radius: var(--rl-h5p-r-control);
+}

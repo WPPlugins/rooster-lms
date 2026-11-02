@@ -1,0 +1,74 @@
+@use "../shared/layout";
+@use "../shared/lock";
+
+// The primary action, large (A2-PLAN 6). The disabled "Start course" of a
+// locked course is the shared `.rooster-lms-button.is-disabled` (same size as
+// the enabled button, primary paint at half opacity, focusable).
+.rooster-lms-enrol-button {
+	// The state line and the button sit on one line when there is room and
+	// wrap with a gap when there is not, so they can never overlap.
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	margin-block: var(--rl-space-4, 16px);
+
+	// Owner 2026-10-21: the action (log in, enrol, start or continue the
+	// course) takes the box's full width, its text centred, like the
+	// admission box above it (Pro).
+	> .rooster-lms-button,
+	> form .rooster-lms-button,
+	> .rooster-lms-button.is-disabled {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--rl-control-h-lg, 40px);
+		padding: 0 var(--rl-space-5, 24px);
+		font-size: var(--rl-text-base, 14px);
+		text-align: center;
+	}
+
+	> form {
+		flex: 1 1 100%;
+	}
+
+	.rooster-lms-done {
+		margin: 0;
+		padding: 0 var(--rl-space-3, 12px);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-success-soft, #dcfce7);
+		color: var(--rl-success-soft-fg, #166534);
+		font-weight: 500;
+		line-height: 2;
+	}
+
+	.rooster-lms-unavailable,
+	.rooster-lms-message {
+		margin: 0;
+	}
+
+	// The staff notice sits beside the button: no notice margin, the button's
+	// height, its text centred, so both line up.
+	.rooster-lms-staff-notice {
+		display: flex;
+		align-items: center;
+		box-sizing: border-box;
+		min-height: var(--rl-control-h-lg, 40px);
+		margin: 0;
+	}
+
+	.rooster-lms-message {
+		flex-basis: 100%;
+	}
+
+	.rooster-lms-path {
+		flex-basis: 100%;
+		padding: var(--rl-space-4, 16px);
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-lg, 0.5rem);
+		background: var(--rl-card, #fff);
+	}
+
+	button[aria-busy="true"] {
+		cursor: progress;
+	}
+}

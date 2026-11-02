@@ -1,0 +1,472 @@
+/*
+ * The embedded H5P editor in our admin pages (QT S4a; H5P\Editor): the editor library's form inside the Designer's
+ * card, our chrome around it. The library's own stylesheet (application.css) paints the fields; this file scopes
+ * the host, hides the pieces our chooser replaces (the legacy library <select>, the tutorial / example links, the
+ * copy-paste buttons), maps the editor's variables to Rooster One's tokens, and gives "semi fullscreen" widgets the
+ * whole viewport without an iframe.
+ */
+.rl-h5p-editor-host {
+	background: var(--rl-surface, #fff);
+	border: 1px solid var(--rl-border, #e3e6ea);
+	border-radius: var(--rl-radius-lg, 12px);
+	padding: 16px;
+	min-height: 120px;
+	--h5p-theme-main-cta-base: var(--rl-primary, #2563eb);
+	--h5p-theme-font-name: var(--rl-font, inherit);
+}
+
+.rl-h5p-editor-host select[name="h5peditor-library"],
+.rl-h5p-editor-host .h5p-tutorial-url,
+.rl-h5p-editor-host .h5p-example-url,
+.rl-h5p-editor-host .h5peditor-copypaste-wrap,
+.rl-h5p-editor-host .h5peditor-copy-button,
+.rl-h5p-editor-host .h5peditor-paste-button {
+	display: none !important;
+}
+
+.rl-h5p-editor-host .h5peditor-form {
+	margin-top: 0;
+}
+
+.rl-h5p-editor-host .h5peditor-loading {
+	padding: 24px;
+	text-align: center;
+	color: var(--rl-muted, #5f6b7a);
+}
+
+/* A widget in "semi fullscreen" (the HTML widget's maximise, the drag-and-drop editor) takes the viewport. */
+.rl-h5p-semi-fullscreen .rl-h5p-editor-host .h5peditor-semi-fullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	overflow: auto;
+	background: #fff;
+	padding: 16px;
+}
+
+.rl-h5p-semi-fullscreen {
+	overflow: hidden !important;
+}
+
+/* The Designer's H5P form: the content card, the type chooser and the existing-content list. */
+.rl-h5p-form .rl-h5p-content-card {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 12px 16px;
+	border: 1px solid var(--rl-border, #e3e6ea);
+	border-radius: var(--rl-radius-lg, 12px);
+	background: var(--rl-surface-2, #f7f8fa);
+	margin: 8px 0 16px;
+}
+
+.rl-h5p-form .rl-h5p-content-card .rl-h5p-content-title {
+	font-weight: 600;
+}
+
+.rl-h5p-form .rl-h5p-content-card .rl-h5p-content-type {
+	color: var(--rl-muted, #5f6b7a);
+	font-size: 0.92em;
+}
+
+.rl-h5p-form .rl-h5p-content-card .rl-h5p-actions {
+	margin-left: auto;
+	display: flex;
+	gap: 8px;
+}
+
+.rl-h5p-form .rl-h5p-types {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 10px;
+	margin: 8px 0 16px;
+}
+
+.rl-h5p-form .rl-h5p-type {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--rl-border, #e3e6ea);
+	border-radius: var(--rl-radius-lg, 12px);
+	background: var(--rl-surface, #fff);
+	cursor: pointer;
+	text-align: left;
+	font: inherit;
+	color: inherit;
+}
+
+.rl-h5p-form .rl-h5p-type:hover,
+.rl-h5p-form .rl-h5p-type:focus-visible {
+	border-color: var(--rl-primary, #2563eb);
+	outline: none;
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--rl-primary, #2563eb) 30%, transparent);
+}
+
+.rl-h5p-form .rl-h5p-type img {
+	width: 32px;
+	height: 32px;
+	flex: none;
+}
+
+.rl-h5p-form .rl-h5p-type .rl-h5p-type-title {
+	font-weight: 600;
+}
+
+.rl-h5p-form .rl-h5p-existing {
+	margin: 8px 0 16px;
+}
+
+.rl-h5p-form .rl-h5p-existing ul {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+	max-height: 280px;
+	overflow: auto;
+	border: 1px solid var(--rl-border, #e3e6ea);
+	border-radius: var(--rl-radius-lg, 12px);
+}
+
+.rl-h5p-form .rl-h5p-existing li button {
+	display: flex;
+	width: 100%;
+	gap: 12px;
+	align-items: baseline;
+	padding: 10px 14px;
+	border: 0;
+	border-bottom: 1px solid var(--rl-border, #e3e6ea);
+	background: transparent;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.rl-h5p-form .rl-h5p-existing li:last-child button {
+	border-bottom: 0;
+}
+
+.rl-h5p-form .rl-h5p-existing li button:hover,
+.rl-h5p-form .rl-h5p-existing li button:focus-visible {
+	background: var(--rl-surface-2, #f7f8fa);
+	outline: none;
+}
+
+.rl-h5p-form .rl-h5p-existing .rl-h5p-existing-type {
+	color: var(--rl-muted, #5f6b7a);
+	font-size: 0.92em;
+	margin-left: auto;
+}
+
+.rl-h5p-form .rl-h5p-editor-bar {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0 0;
+}
+
+.rl-h5p-form .rl-h5p-editor-bar .rl-h5p-editor-status {
+	color: var(--rl-muted, #5f6b7a);
+	margin-left: auto;
+}
+
+@media (max-width: 600px) {
+	.rl-h5p-form .rl-h5p-types {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/*
+ * Owner 2026-10-22 ("needs a bit, if not a lot, of styling"): the editor's form in Rooster One's look, for every
+ * content type: one frame (our card; the library's own box, its grey head and its 918 px column go), our type scale
+ * (13 px semibold labels in the foreground colour, never H5P's blue; 12 px muted help), our inputs and selects (36 px,
+ * 6 px radius, the focus ring), quiet section bars instead of the blue / grey title bars, our buttons for the
+ * library's textual buttons, and a small outlined "Metadata" chip instead of the speech-bubble tag. Each rule is
+ * scoped to the host and only repaints: the library's layout and widgets keep working.
+ */
+.rl-h5p-editor-host .h5peditor {
+	color: var(--rl-foreground, #09090b);
+	font-family: var(--rl-font, inherit);
+	font-size: var(--rl-text-sm, 13px);
+	line-height: 1.45;
+}
+
+.rl-h5p-editor-host .h5peditor-form {
+	border: 0;
+	background: transparent;
+}
+
+.rl-h5p-editor-host .h5peditor-form.h5peditor-form-manager > .common,
+.rl-h5p-editor-host .h5peditor-form.h5peditor-form-manager > .field,
+.rl-h5p-editor-host .h5peditor-form.h5peditor-form-manager > .tree {
+	max-width: none;
+	margin: 16px 0 0;
+	padding: 0;
+}
+
+/* The head: the type's name and the full-screen button on the card, a rule under them. */
+.rl-h5p-editor-host .h5peditor-form-manager-head {
+	height: auto;
+	padding: 0 0 10px;
+	border-bottom: 1px solid var(--rl-border, #e4e4e7);
+	background: transparent;
+	box-shadow: none;
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-base, 14px);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.rl-h5p-editor-host .h5peditor-form-manager-button {
+	color: var(--rl-foreground, #09090b);
+}
+
+.rl-h5p-editor-host .h5peditor-form-manager-fullscreen {
+	margin-top: 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 16px;
+}
+
+/* Fields, labels and help. */
+.rl-h5p-editor-host .h5peditor .field {
+	margin: 0 0 16px;
+	font-size: inherit;
+}
+
+.rl-h5p-editor-host .h5peditor .h5peditor-label,
+.rl-h5p-editor-host .h5peditor .field.importance-high > .h5peditor-label-wrapper > .h5peditor-label {
+	margin-bottom: 4px;
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.rl-h5p-editor-host .h5peditor-required::after {
+	top: 0;
+	color: var(--rl-destructive, #dc2626);
+}
+
+.rl-h5p-editor-host .h5peditor .h5peditor-field-description,
+.rl-h5p-editor-host .h5peditor .h5p-help-text,
+.rl-h5p-editor-host .h5peditor .common > .fields > .desc {
+	margin: 0 0 6px;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 400;
+	letter-spacing: normal;
+	line-height: 1.45;
+}
+
+/* Inputs, text areas, the rich-text box and selects (the library's arrow image stays on selects). */
+.rl-h5p-editor-host .h5peditor .h5peditor-text,
+.rl-h5p-editor-host .h5peditor textarea,
+.rl-h5p-editor-host .h5peditor .ckeditor {
+	min-height: 36px;
+	padding: 7px 10px;
+	border: 1px solid var(--rl-input, #e4e4e7);
+	border-radius: var(--rl-radius-md, 6px);
+	box-shadow: none;
+	color: var(--rl-foreground, #09090b);
+	font-family: inherit;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-h5p-editor-host .h5peditor .field > select,
+.rl-h5p-editor-host .h5peditor .h5peditor-language-switcher select {
+	min-height: 36px;
+	padding: 6px 32px 6px 10px;
+	border: 1px solid var(--rl-input, #e4e4e7);
+	border-radius: var(--rl-radius-md, 6px);
+	background-color: var(--rl-background, #fff);
+	color: var(--rl-foreground, #09090b);
+	font-family: inherit;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-h5p-editor-host .h5peditor .h5peditor-text:focus,
+.rl-h5p-editor-host .h5peditor textarea:focus,
+.rl-h5p-editor-host .h5peditor .field > select:focus,
+.rl-h5p-editor-host .h5peditor .h5peditor-language-switcher select:focus {
+	border-color: var(--rl-ring, #2563eb);
+	outline: none;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--rl-ring, #2563eb) 18%, transparent);
+}
+
+.rl-h5p-editor-host .h5peditor .h5peditor-text.error,
+.rl-h5p-editor-host .h5peditor textarea.error {
+	border-color: var(--rl-destructive, #dc2626);
+}
+
+/* "Metadata": a small outlined chip beside the title's label. */
+.rl-h5p-editor-host .h5p-metadata-button-wrapper {
+	margin: 0 0 4px 8px;
+}
+
+.rl-h5p-editor-host .h5p-metadata-button-tip {
+	display: none;
+}
+
+.rl-h5p-editor-host .h5p-metadata-toggler {
+	height: auto;
+	max-height: none;
+	margin: 0;
+	padding: 1px 8px;
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: 999px;
+	background: var(--rl-background, #fff);
+	color: var(--rl-muted-fg, #71717a);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+.rl-h5p-editor-host .h5p-metadata-button-wrapper:hover .h5p-metadata-toggler,
+.rl-h5p-editor-host .h5p-metadata-button-wrapper:active .h5p-metadata-toggler {
+	border-color: var(--rl-foreground, #09090b);
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-foreground, #09090b);
+}
+
+/* Section bars (groups, list items, "Text overrides and translations"): quiet rows with the card's radius. */
+.rl-h5p-editor-host .h5peditor :is(.group, .group.importance-high, .group.importance-low) > .title,
+.rl-h5p-editor-host .h5peditor .h5p-li > :is(.list-item-title-bar, .list-item-title-bar.importance-high, .list-item-title-bar.importance-low),
+.rl-h5p-editor-host .h5peditor .common > .h5peditor-label {
+	height: auto;
+	min-height: 38px;
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	line-height: 38px;
+	text-transform: none;
+}
+
+.rl-h5p-editor-host .h5peditor .h5p-li > .list-item-title-bar > :is(.h5peditor-label, .title),
+.rl-h5p-editor-host .h5peditor .h5p-li > .list-item-title-bar.importance-high > :is(.h5peditor-label, .title),
+.rl-h5p-editor-host .h5peditor .h5p-li > .list-item-title-bar.importance-low > :is(.h5peditor-label, .title) {
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: 38px;
+}
+
+.rl-h5p-editor-host .h5peditor :is(.group, .h5p-li).expanded > :is(.title, .list-item-title-bar),
+.rl-h5p-editor-host .h5peditor .common:not(.collapsed) > .h5peditor-label {
+	border-radius: var(--rl-radius-md, 6px) var(--rl-radius-md, 6px) 0 0;
+}
+
+.rl-h5p-editor-host .h5peditor .group > .title::before,
+.rl-h5p-editor-host .h5peditor .list-item-title-bar > .title::before,
+.rl-h5p-editor-host .h5peditor .h5p-li > .list-item-title-bar .order-group,
+.rl-h5p-editor-host .h5peditor .h5p-li > .list-item-title-bar .remove {
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-h5p-editor-host .h5peditor .h5p-li > .list-item-title-bar :is(.order-group, .order-up, .order-down) {
+	background: transparent;
+}
+
+.rl-h5p-editor-host .h5peditor .group > .content,
+.rl-h5p-editor-host .h5peditor .common > .fields {
+	padding: 14px;
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-top: 0;
+	border-radius: 0 0 var(--rl-radius-md, 6px) var(--rl-radius-md, 6px);
+	background: var(--rl-background, #fff);
+}
+
+/* The library's textual buttons ("Add item", "Edit image"): our button; the important one ours in primary. */
+.rl-h5p-editor-host .h5peditor-button-textual {
+	height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--rl-input, #e4e4e7);
+	border-radius: var(--rl-radius-md, 6px);
+	background: var(--rl-background, #fff);
+	background-image: none;
+	color: var(--rl-foreground, #09090b);
+	font-family: inherit;
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+	line-height: 30px;
+	text-transform: none;
+}
+
+.rl-h5p-editor-host .h5peditor-button-textual::before,
+.rl-h5p-editor-host .h5peditor-button-textual::after {
+	color: inherit;
+}
+
+.rl-h5p-editor-host .h5peditor-button-textual:hover:not([disabled]) {
+	background: var(--rl-muted, #f4f4f5);
+	background-image: none;
+}
+
+.rl-h5p-editor-host .h5peditor-button-textual.importance-high {
+	height: 32px;
+	border-color: var(--rl-primary, #2563eb);
+	background: var(--rl-primary, #2563eb);
+	color: var(--rl-primary-fg, #fff);
+	line-height: 30px;
+}
+
+.rl-h5p-editor-host .h5peditor-button-textual.importance-high:hover:not([disabled]) {
+	border-color: color-mix(in srgb, var(--rl-primary, #2563eb) 88%, #000);
+	background: color-mix(in srgb, var(--rl-primary, #2563eb) 88%, #000);
+}
+
+.rl-h5p-editor-host .h5peditor .h5p-editor-flex-wrapper .h5peditor-button-collapse {
+	height: 32px;
+	border: 1px solid var(--rl-input, #e4e4e7);
+	border-radius: var(--rl-radius-md, 6px);
+	background-color: var(--rl-background, #fff);
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-h5p-editor-host .h5peditor .h5p-editor-flex-wrapper .h5peditor-button-collapse:hover:not([disabled]) {
+	border: 1px solid var(--rl-foreground, #09090b);
+	background-color: var(--rl-muted, #f4f4f5);
+}
+
+/* The language switcher of "Text overrides and translations". */
+.rl-h5p-editor-host .h5peditor .h5peditor-language-switcher {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rl-h5p-editor-host .h5peditor .h5peditor-language-switcher .language-label {
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+}
+
+/* A library's own texts inside "Text overrides and translations": a quiet framed block, its name as a toggle. */
+.rl-h5p-editor-host .h5peditor fieldset.common-fields-library-wrapper {
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: var(--rl-radius-md, 6px);
+}
+
+.rl-h5p-editor-host .h5peditor fieldset.common-fields-library-wrapper > legend {
+	padding: 4px 8px;
+	background: var(--rl-background, #fff);
+	color: var(--rl-foreground, #09090b);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 600;
+}
+
+/* The toggles' focus: our ring on the bar itself, not the library's dashed box around its icon. */
+.rl-h5p-editor-host .h5peditor :is(.group > .title, .list-item-title-bar > .title, fieldset.common-fields-library-wrapper > legend):focus::before {
+	outline: none;
+}
+
+.rl-h5p-editor-host .h5peditor :is(.group > .title, .list-item-title-bar > .title, .common > .h5peditor-label, fieldset.common-fields-library-wrapper > legend):focus-visible {
+	outline: 2px solid var(--rl-ring, #2563eb);
+	outline-offset: 1px;
+}

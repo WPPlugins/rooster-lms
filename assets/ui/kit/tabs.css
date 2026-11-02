@@ -1,0 +1,121 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: Tabs and the parts of a tab strip.
+ * Handle rooster-lms-ui-tabs (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it). Blocks list the kit parts they draw in block.json.
+ */
+
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs {
+	position: relative;
+	margin: 0 0 var(--rl-space-4);
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	border-bottom: 1px solid var(--rl-border);
+	scrollbar-width: thin;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > ul {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > ul > li {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > ul > li > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--rl-control-h);
+	padding: 0 var(--rl-space-2);
+	border-bottom: 2px solid transparent;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+@media (min-width: 782px) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs {
+		overflow-x: visible;
+	}
+
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > ul {
+		flex-wrap: wrap;
+	}
+}
+
+/* FB14: a strip that scrolls fades the edge it holds more at (the classes from UI\TabStrip's script). */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs.is-more-right {
+	mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs.is-more-left {
+	mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs.is-more-left.is-more-right {
+	mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > ul > li > a:hover {
+	color: var(--rl-foreground);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > ul > li > a[aria-current] {
+	border-bottom-color: var(--rl-primary);
+	color: var(--rl-foreground);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs a:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus);
+}
+
+/* The parts of a strip printed by UI\Admin\Tabs (ADMIN-CARDS-CONTRACT 3.4): left tabs, the pin of the active tab,
+   then the right-aligned group (`is-end`), and count badges. The admin tiles are in assets/admin/admin.css. */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > .rooster-lms-tabs__list {
+	align-items: flex-end;
+	gap: var(--rl-space-1);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > .rooster-lms-tabs__list > .rooster-lms-tabs__pin {
+	display: flex;
+	align-self: center;
+	align-items: center;
+}
+
+@media (min-width: 782px) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs > .rooster-lms-tabs__list > .rooster-lms-tabs__item.is-end {
+		margin-inline-start: auto;
+	}
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs__count {
+	box-sizing: border-box;
+	min-width: 18px;
+	margin-inline-start: 6px;
+	padding: 0 6px;
+	border-radius: var(--rl-shape-chip);
+	background: var(--rl-background);
+	font-size: var(--rl-text-2xs);
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-tabs--sub {
+	border-bottom: 0;
+}

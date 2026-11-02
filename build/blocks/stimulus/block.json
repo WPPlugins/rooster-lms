@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/stimulus",
+  "version": "1.0.0",
+  "title": "Stimulus",
+  "category": "rooster-lms",
+  "icon": "media-document",
+  "description": "A passage, picture, sound or video the questions after it refer to (a case). Shown with those questions, until the next stimulus.",
+  "keywords": [
+    "case",
+    "passage",
+    "quiz",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "uuid": {
+      "type": "string",
+      "default": ""
+    },
+    "text": {
+      "type": "string",
+      "default": ""
+    },
+    "media": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

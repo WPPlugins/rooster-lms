@@ -1,0 +1,49 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step (A2-D04): 120-column comments. */
+
+/*
+ * Kind icons (UI\KindIcon, owner 2026-10-20: the coloured type icons of the lists' lessons and quizzes). The Designer's
+ * twin is src/admin/course-builder/_curriculum.scss (.rl-cb-kind--*): change the colours together.
+ */
+.rooster-lms-kind {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	color: var(--rl-muted-fg, #71717a);
+	vertical-align: middle;
+}
+
+.rooster-lms-kind__icon {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.rooster-lms-kind--video,
+.rooster-lms-kind--stream {
+	color: #7c3aed;
+}
+
+.rooster-lms-kind--audio {
+	color: #0891b2;
+}
+
+.rooster-lms-kind--pdf {
+	color: #dc2626;
+}
+
+.rooster-lms-kind--live {
+	color: #16a34a;
+}
+
+.rooster-lms-kind--quiz,
+.rooster-lms-kind--assignment {
+	color: #d97706;
+}
+
+.rooster-lms-kind--h5p {
+	color: #0d9488;
+}

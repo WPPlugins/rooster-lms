@@ -1,0 +1,118 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/category-grid",
+	"version": "0.1.0",
+	"title": "Category grid",
+	"category": "rooster-lms",
+	"icon": "screenoptions",
+	"description": "Course or lesson categories as tiles with their image, icon, colour and number of courses.",
+	"keywords": [
+		"categories",
+		"catalogue",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"taxonomy": {
+			"type": "string",
+			"enum": [
+				"course",
+				"lesson"
+			],
+			"default": "course"
+		},
+		"parentTerm": {
+			"type": "number",
+			"default": 0
+		},
+		"include": {
+			"type": "array",
+			"items": {
+				"type": "number"
+			},
+			"default": []
+		},
+		"depth": {
+			"type": "number",
+			"default": 1
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDescription": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"default": false
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"singleCourseLink": {
+			"type": "boolean",
+			"default": false
+		},
+		"showLessonCount": {
+			"type": "boolean",
+			"default": false
+		},
+		"levelTargets": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"level": {
+						"type": "number"
+					},
+					"pageId": {
+						"type": "number"
+					}
+				}
+			},
+			"default": []
+		},
+		"parentFromUrl": {
+			"type": "boolean",
+			"default": false
+		},
+		"tileStyle": {
+			"type": "string",
+			"enum": [
+				"card",
+				"spotlight",
+				"overlay"
+			],
+			"default": "card"
+		},
+		"moreLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-notice" ]
+}

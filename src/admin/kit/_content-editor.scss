@@ -1,0 +1,177 @@
+// Kit (W2 cb4): the "Content" card and the content editor's overlay
+// (kit/content-editor.js, kit/content-editor-frame.js). The overlay sits
+// under the Designer's top bar (its `top` is set inline) and fills the
+// screen; inside, the block editor's frame or the portal editor.
+
+.rl-kit-content {
+	display: grid;
+	gap: var(--rl-space-2, 8px);
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-card, #fff);
+}
+
+.rl-kit-content__head {
+	display: flex;
+	gap: var(--rl-space-2, 8px);
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.rl-kit-content__words,
+.rl-kit-content__missing {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 0.875rem);
+}
+
+.rl-kit-content__excerpt {
+	margin: 0;
+	color: var(--rl-foreground, #09090b);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.rl-kit-content__error {
+	margin: 0;
+	color: var(--rl-destructive, #dc2626);
+}
+
+.rl-kit-content__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+}
+
+// While the editor is open, the Designer's top bar spans the top of the
+// screen (under the admin toolbar).
+html.rl-cef-open .rl-kit-topbar {
+	position: fixed;
+	z-index: 100001;
+	top: var(--wp-admin--admin-bar--height, 0);
+	right: 0;
+	left: 0;
+	border-radius: 0;
+}
+
+.rl-cef {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	background: var(--rl-card, #fff);
+	box-shadow: 0 -1px 0 var(--rl-border, #ececee);
+
+	&.is-inline {
+		position: relative;
+		inset: auto;
+		z-index: auto;
+		min-height: 70vh;
+		border: 1px solid var(--rl-border, #ececee);
+		border-radius: var(--rl-radius-lg, 0.5rem);
+	}
+}
+
+.rl-cef__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	align-items: center;
+	padding: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	border-bottom: 1px solid var(--rl-border, #ececee);
+	background: var(--rl-muted, #f4f4f5);
+}
+
+.rl-cef__title {
+	display: flex;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+	margin: 0;
+	font-size: var(--rl-text-base, 1rem);
+	font-weight: 600;
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 2px;
+	}
+}
+
+.rl-cef__lang {
+	padding: 0 6px;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	background: var(--rl-primary-soft, #dbeafe);
+	font-size: var(--rl-text-xs, 0.75rem);
+}
+
+.rl-cef__state {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-sm, 0.875rem);
+
+	&.is-error {
+		color: var(--rl-destructive, #dc2626);
+	}
+}
+
+.rl-cef__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	margin-inline-start: auto;
+}
+
+.rl-cef__ask {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: center;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
+	border-bottom: 1px solid var(--rl-border, #ececee);
+	background: var(--rl-primary-soft, #dbeafe);
+
+	p {
+		margin: 0;
+		margin-inline-end: auto;
+	}
+}
+
+.rl-cef__body {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.rl-cef__frame {
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 0;
+	border: 0;
+}
+
+.rl-cef__blocks {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.rl-cef__note {
+	margin: var(--rl-space-4, 16px);
+
+	&.is-error {
+		color: var(--rl-destructive, #dc2626);
+	}
+}
+
+.rl-cef__loading {
+	height: 12rem;
+	margin: var(--rl-space-4, 16px);
+	border-radius: var(--rl-radius-lg, 0.5rem);
+	background: var(--rl-muted, #f4f4f5);
+}

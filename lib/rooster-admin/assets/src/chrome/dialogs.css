@@ -1,0 +1,35 @@
+/* ── Dialogs ─────────────────────────────────────────────────────────── */
+.rooster-admin-dialog {
+	@apply ra-dialog;
+}
+
+.rooster-admin-dialog::backdrop {
+	background: rgb(9 9 11 / 40%);
+}
+
+.rooster-admin-dialog__header {
+	@apply ra-dialog-header;
+}
+
+.rooster-admin-dialog__header h2 {
+	@apply m-0 text-lg;
+}
+
+.rooster-admin-dialog__body {
+	@apply ra-dialog-body;
+}
+
+.rooster-admin-dialog__footer {
+	@apply ra-dialog-footer;
+}
+
+/* The brand bar's dialogs (0.20.0): the feedback dialog and the welcome, on the dialog recipe. */
+.rooster-admin-dialog__x {
+	@apply ra-dialog-x;
+}
+
+.rooster-admin-dialog__x:hover,
+.rooster-admin-dialog__x:focus-visible {
+	@apply bg-muted text-foreground;
+	outline: 0;
+}

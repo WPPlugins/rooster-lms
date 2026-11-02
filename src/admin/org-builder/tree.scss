@@ -1,0 +1,1262 @@
+/* stylelint-disable no-descending-specificity -- a deliberate cascade:
+   state rules (hover, focus, drop zones) after the base rules. */
+
+// The Structure Builder's frame, treegrid, drag and drop, menu, toasts and
+// the Saved indicator (SB-T; STRUCTURE-BUILDER-PLAN §2, §7). Rooster One on
+// the shared tokens of assets/ui/tokens.css (our own code; never Metronic).
+// Every colour has a fallback so the builder also looks right where the
+// tokens load late. Panels, dialogs, the top bar, the checklist and the
+// Levels pane are styled by panels.scss (SB-P).
+
+// W2 cb0: the Saved indicator, the toasts and the menu live in the shared kit
+// (src/admin/kit/_feedback.scss), unchanged; the course builder uses them too.
+@use "sass:meta";
+@use "../kit/dock-panel" as dock;
+
+@keyframes rl-ob-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+// Weight (owner 2026-10-23, inelso3): every rule sits under `html body`, so
+// a theme's or an Elementor kit's `button` paint (".elementor-kit-6 button":
+// a class and an element) never outranks the builder's own one-class rules
+// (its tabs turned into yellow pills). The order inside is unchanged.
+html body {
+
+	@include meta.load-css("../kit/feedback");
+
+	$rl-ob-cols: minmax(220px, 1fr) 128px 84px 112px 132px 64px 128px 44px;
+
+	.rl-org-builder.is-mounted {
+		display: block;
+	}
+
+	.rl-ob {
+		--rl-ob-row-h: 44px;
+		--rl-ob-indent: 20px;
+		--rl-ob-accent: var(--rl-primary, #3b82f6);
+		--rl-ob-accent-soft: var(--rl-primary-soft, #dbeafe);
+		--rl-ob-line: var(--rl-border, #ececee);
+		--rl-ob-muted: var(--rl-muted-fg, #71717a);
+		--rl-ob-card: var(--rl-card, #fff);
+		--rl-ob-fg: var(--rl-foreground, #09090b);
+		--rl-ob-radius: var(--rl-radius-lg, 0.5rem);
+		--rl-ob-shadow: 0 10px 30px -8px rgba(9, 9, 11, 0.18), 0 2px 6px -2px rgba(9, 9, 11, 0.08);
+
+		position: relative;
+		color: var(--rl-ob-fg);
+		font-family: var(--rl-font, inherit);
+		font-size: var(--rl-text-base, 14px);
+		line-height: 1.45;
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		&.is-coarse {
+			--rl-ob-row-h: 48px;
+		}
+
+		button {
+			font: inherit;
+		}
+	}
+
+	.rl-ob--loading,
+	.rl-ob--empty {
+		display: flex;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		padding: var(--rl-space-5, 24px);
+		border: 1px solid var(--rl-ob-line);
+		border-radius: var(--rl-ob-radius);
+		background: var(--rl-ob-card);
+		color: var(--rl-ob-muted);
+	}
+
+	.rl-ob-spinner {
+		width: 16px;
+		height: 16px;
+		border: 2px solid var(--rl-ob-line);
+		border-top-color: var(--rl-ob-accent);
+		border-radius: 50%;
+		animation: rl-ob-spin 0.8s linear infinite;
+	}
+
+
+	// ---- Layout (§2.1).
+
+	.rl-ob__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--rl-space-4, 16px);
+		align-items: start;
+		margin-top: var(--rl-space-3, 12px);
+	}
+
+	.rl-ob.is-wide .rl-ob__body {
+		grid-template-columns: 260px minmax(0, 1fr) 360px;
+	}
+
+	.rl-ob.is-medium .rl-ob__body {
+		grid-template-columns: minmax(0, 1fr) 340px;
+	}
+
+	.rl-ob.is-wide .rl-ob__body > .rl-ob__structure:first-child {
+		grid-column: 1 / 3;
+	}
+
+	.rl-ob__levels,
+	.rl-ob__structure,
+	.rl-ob__details {
+		min-width: 0;
+		border: 1px solid var(--rl-ob-line);
+		border-radius: var(--rl-ob-radius);
+		background: var(--rl-ob-card);
+	}
+
+	.rl-ob__levels {
+		padding: var(--rl-space-3, 12px);
+	}
+
+	.rl-ob__structure {
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.rl-ob__details {
+		position: sticky;
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + 12px);
+		max-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px) - 24px);
+		overflow: auto;
+		padding: var(--rl-space-4, 16px);
+	}
+
+	// Owner 2026-10-23: the details pane is a dock (kit/dock-panel.js, as the
+	// Designer's outline): on the right (as before), on the left, or floating.
+	@include dock.panel("rl-ob", 12px);
+
+	.rl-ob__details.is-docked {
+		position: static;
+		max-height: none;
+		overflow: visible;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	.rl-ob.is-dock-left .rl-ob-dock {
+		order: -1;
+	}
+
+	.rl-ob.is-wide.is-dock-left .rl-ob__body {
+		grid-template-columns: 360px 260px minmax(0, 1fr);
+	}
+
+	.rl-ob.is-medium.is-dock-left .rl-ob__body {
+		grid-template-columns: 340px minmax(0, 1fr);
+	}
+
+	.rl-ob.is-wide.is-dock-left .rl-ob__body > .rl-ob__structure:first-child {
+		grid-column: 2 / 4;
+	}
+
+	.rl-ob.is-wide.is-dock-floating .rl-ob__body {
+		grid-template-columns: 260px minmax(0, 1fr);
+	}
+
+	.rl-ob.is-medium.is-dock-floating .rl-ob__body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	// Floating, the panel is fixed: its column leaves the grid.
+	.rl-ob .rl-ob-dock.is-floating {
+		position: absolute;
+		width: 0;
+		height: 0;
+	}
+
+	.rl-ob__details-title {
+		margin: 0 0 var(--rl-space-3, 12px);
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.3;
+		overflow-wrap: anywhere;
+	}
+
+	.rl-ob-panes-tabs {
+		display: inline-flex;
+		gap: 2px;
+		margin-top: var(--rl-space-3, 12px);
+		padding: 3px;
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-muted, #f4f4f5);
+	}
+
+	.rl-ob-pane-tab {
+		min-height: 30px;
+		padding: 0 var(--rl-space-3, 12px);
+		border: 0;
+		border-radius: var(--rl-radius-sm, 0.25rem);
+		background: transparent;
+		color: var(--rl-ob-muted);
+		font-weight: 500;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--rl-ob-fg);
+		}
+
+		// Owner 2026-10-23: the active choice is the solid accent pill (same
+		// weight as the others: bold would widen it and shift the row).
+		&.is-active {
+			background: var(--rl-ob-accent);
+			box-shadow: var(--rl-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+			color: var(--rl-primary-fg, #fff);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: 1px;
+		}
+	}
+
+	// Bottom sheet (< 768 px).
+	.rl-ob__details.is-sheet {
+		position: fixed;
+		z-index: 99990;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		top: auto;
+		max-height: 72vh;
+		padding: 0 var(--rl-space-4, 16px) var(--rl-space-4, 16px);
+		border-width: 1px 0 0;
+		border-radius: 16px 16px 0 0;
+		box-shadow: 0 -12px 32px -12px rgba(9, 9, 11, 0.25);
+
+		&:not(.is-open) {
+			padding-bottom: 0;
+		}
+	}
+
+	.rl-ob-sheet-handle {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 6px;
+		width: 100%;
+		min-height: 48px;
+		padding: 8px 0;
+		border: 0;
+		background: transparent;
+		color: var(--rl-ob-fg);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.rl-ob-sheet-handle__bar {
+		width: 36px;
+		height: 4px;
+		border-radius: 2px;
+		background: var(--rl-input, #e4e4e7);
+	}
+
+	// ---- Details tabs.
+
+	.rl-ob-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0 calc(-1 * var(--rl-space-4, 16px)) var(--rl-space-3, 12px);
+		padding: 0 var(--rl-space-4, 16px) var(--rl-space-3, 12px);
+		border-bottom: 1px solid var(--rl-ob-line);
+	}
+
+	// Owner 2026-10-23: the pane's tabs are pills (they wrap in a narrow
+	// pane); the active one is the solid accent pill, no underline or bold.
+	.rl-ob-tab {
+		position: relative;
+		min-height: 32px;
+		padding: 0 var(--rl-space-3, 12px);
+		border: 0;
+		border-radius: var(--rl-shape-chip, 999px);
+		background: transparent;
+		color: var(--rl-ob-muted);
+		font-weight: 500;
+		line-height: 1.2;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--rl-muted, #f4f4f5);
+			color: var(--rl-ob-fg);
+		}
+
+		&.is-active {
+			background: var(--rl-ob-accent);
+			color: var(--rl-primary-fg, #fff);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: 2px;
+		}
+	}
+
+	.rl-ob-tabpanel:focus {
+		outline: none;
+	}
+
+	// ---- Toolbar of the Structure pane.
+
+	.rl-ob-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+		border-bottom: 1px solid var(--rl-ob-line);
+		background: var(--rl-thead-bg, #fbfbfc);
+	}
+
+	.rl-ob-toolbar__group {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.rl-ob-toolbar__end {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		margin-inline-start: auto;
+	}
+
+	// Ui::button's sizes (assets/ui/components.css .rooster-lms-button): the
+	// default is 40 px (padding 0 12px, gap 6px, --rl-text-sm), `--sm` is 28 px
+	// (padding 0 10px, gap 5px, --rl-text-xs); radius --rl-radius-md, weight 500,
+	// line-height 1.2. The toolbar and the banner take --sm like the top bar's
+	// controls; the empty states' calls to action keep the default. `.rl-ob`
+	// raises the specificity over `.rl-ob button { font: inherit }`.
+	.rl-ob .rl-ob-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		box-sizing: border-box;
+		min-height: var(--rl-control-h, 40px);
+		margin: 0;
+		padding: 0 12px;
+		border: 1px solid var(--rl-input, #e4e4e7);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-ob-card);
+		box-shadow: var(--rl-shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+		color: var(--rl-ob-fg);
+		font-size: var(--rl-text-sm, 13px);
+		font-weight: 500;
+		line-height: 1.2;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 0.12s ease, border-color 0.12s ease;
+
+		svg {
+			width: 16px;
+			height: 16px;
+			fill: currentcolor;
+		}
+
+		&:hover {
+			background: var(--rl-accent, #f4f4f5);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: 1px;
+		}
+
+		&[aria-disabled="true"] {
+			color: var(--rl-ob-muted);
+			cursor: default;
+			opacity: 0.7;
+		}
+	}
+
+	.rl-ob .rl-ob-btn--sm {
+		gap: 5px;
+		min-height: var(--rl-control-h-sm, 28px);
+		padding: 0 10px;
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	.rl-ob .rl-ob-btn--primary {
+		border-color: var(--rl-ob-accent);
+		background: var(--rl-ob-accent);
+		color: var(--rl-primary-fg, #fff);
+
+		&:hover {
+			background: var(--rl-ob-accent);
+			filter: brightness(0.94);
+		}
+	}
+
+	.rl-ob .rl-ob-btn--ghost {
+		border-color: transparent;
+		background: transparent;
+		box-shadow: none;
+
+		&:hover {
+			background: var(--rl-accent, #f4f4f5);
+		}
+	}
+
+	.rl-ob-undo__text {
+		max-width: 220px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	// SB-FIX BR-13: the toolbar's select as tall as its buttons (Ui::button's
+	// small size, 28 px), whatever the page's select styles (UI wave 2: above
+	// the library's `.rooster-admin select:not([multiple], [size])`, 32 px).
+	select.rl-ob-select:not([multiple], [size]) {
+		box-sizing: border-box;
+		height: var(--rl-control-h-sm, 28px);
+		min-height: var(--rl-control-h-sm, 28px);
+		padding: 0 28px 0 10px;
+		line-height: normal;
+		border: 1px solid var(--rl-input, #e4e4e7);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background-color: var(--rl-ob-card);
+		color: var(--rl-ob-fg);
+		font-size: var(--rl-text-sm, 13px);
+	}
+
+	.rl-ob-link {
+		padding: 0 2px;
+		border: 0;
+		background: none;
+		color: var(--rl-ob-accent);
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		cursor: pointer;
+
+		&:focus-visible {
+			border-radius: 2px;
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: 1px;
+		}
+	}
+
+	.rl-ob-muted {
+		color: var(--rl-ob-muted);
+	}
+
+	// ---- Search.
+
+	.rl-ob-search {
+		position: relative;
+		display: inline-flex;
+		flex: 1 1 220px;
+		align-items: center;
+		max-width: 360px;
+	}
+
+	.rl-ob-search__icon {
+		position: absolute;
+		inset-inline-start: 9px;
+		width: 16px;
+		height: 16px;
+		fill: var(--rl-ob-muted);
+		pointer-events: none;
+	}
+
+	// SB-FX: this selector outweighs wp-admin's `input[type="search"]`
+	// (forms.css: padding 0 8px) and themes' input rules, which put the
+	// placeholder ("Search units (/)") under the magnifier; the start padding
+	// clears the icon (9 + 16 px), the end padding the match status.
+	.rl-ob .rl-ob-search .rl-ob-search__input[type="search"] {
+		box-sizing: border-box;
+		width: 100%;
+		height: var(--rl-control-h-sm, 28px);
+		min-height: var(--rl-control-h-sm, 28px);
+		margin: 0;
+		padding-block: 0;
+		padding-inline: 34px 76px;
+		appearance: none;
+		text-indent: 0;
+		border: 1px solid var(--rl-input, #e4e4e7);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-ob-card);
+		color: var(--rl-ob-fg);
+		font-size: var(--rl-text-sm, 13px);
+
+		&:focus {
+			border-color: var(--rl-ob-accent);
+			outline: none;
+			box-shadow: 0 0 0 3px var(--rl-ob-accent-soft);
+		}
+	}
+
+	.rl-ob .rl-ob-search .rl-ob-search__input[type="search"]::-webkit-search-decoration {
+		appearance: none;
+	}
+
+	.rl-ob-search__status {
+		position: absolute;
+		inset-inline-end: 10px;
+		color: var(--rl-ob-muted);
+		font-size: var(--rl-text-xs, 12px);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+	}
+
+	.rl-ob-filter,
+	.rl-ob-banner {
+		display: flex;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		padding: 8px var(--rl-space-3, 12px);
+		border-bottom: 1px solid var(--rl-ob-line);
+		font-size: var(--rl-text-sm, 13px);
+	}
+
+	.rl-ob-filter {
+		background: var(--rl-ob-accent-soft);
+		color: var(--rl-primary-soft-fg, #1e40af);
+	}
+
+	.rl-ob-banner {
+		background: var(--rl-info-soft, #ede9fe);
+		color: var(--rl-info-soft-fg, #5b21b6);
+	}
+
+	// ---- The treegrid.
+
+	.rl-ob-tree {
+		position: relative;
+		outline: none;
+	}
+
+	.rl-ob-row {
+		position: relative;
+		display: grid;
+		// SB-FIX UX-4: the columns shown (--rl-ob-cols, set by columns.js).
+		grid-template-columns: var(--rl-ob-cols, #{$rl-ob-cols});
+		align-items: center;
+		min-height: var(--rl-ob-row-h);
+		border-bottom: 1px solid var(--rl-ob-line);
+		background: var(--rl-ob-card);
+		-webkit-touch-callout: none;
+		user-select: none;
+		transition: background-color 0.1s ease;
+
+		&:last-child {
+			border-bottom-color: transparent;
+		}
+
+		&:not(.is-head):hover {
+			background: var(--rl-row-hover, #fafafa);
+		}
+
+		&:focus-visible,
+		&:focus {
+			z-index: 1;
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: -2px;
+		}
+
+		&.is-selected,
+		&.is-selected:hover {
+			background: var(--rl-ob-accent-soft);
+
+			&::after {
+				position: absolute;
+				top: 4px;
+				bottom: 4px;
+				inset-inline-start: 0;
+				width: 3px;
+				border-radius: 0 3px 3px 0;
+				background: var(--rl-ob-accent);
+				content: "";
+			}
+		}
+
+		&.is-root {
+			background: var(--rl-thead-bg, #fbfbfc);
+			font-weight: 600;
+		}
+
+		&.is-context {
+			color: var(--rl-ob-muted);
+			font-style: italic;
+		}
+
+		&.is-pending .rl-ob-name__text {
+			opacity: 0.6;
+		}
+
+		&.is-cut {
+			opacity: 0.55;
+
+			.rl-ob-name__text {
+				text-decoration: underline dashed;
+			}
+		}
+
+		&.is-dragged {
+			opacity: 0.4;
+		}
+
+		&.has-error {
+			background: var(--rl-tone-danger-pale, #fef6f6);
+		}
+
+		&.is-draft {
+			background: var(--rl-tone-info-wash, #f5f3ff);
+		}
+	}
+
+	.rl-ob-row.is-head {
+		position: sticky;
+		z-index: 2;
+		top: 0;
+		min-height: 36px;
+		background: var(--rl-thead-bg, #fbfbfc);
+		color: var(--rl-ob-muted);
+		font-size: var(--rl-text-xs, 12px);
+		font-weight: 500;
+		letter-spacing: 0.01em;
+	}
+
+	.rl-ob-cell {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		padding: 4px 8px;
+		font-variant-numeric: tabular-nums;
+
+		&:focus-visible,
+		&:focus {
+			border-radius: var(--rl-radius-sm, 0.25rem);
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: -3px;
+		}
+	}
+
+	.rl-ob-cell--name {
+		gap: 4px;
+		padding-inline-start: 6px;
+	}
+
+	.rl-ob-cell--people,
+	.rl-ob-cell--pool {
+		justify-content: flex-end;
+	}
+
+	.rl-ob-cell--actions {
+		justify-content: center;
+		padding: 0;
+	}
+
+	// Indentation with faint guides, one per level.
+	$rl-ob-g1: transparent 0 9px;
+	$rl-ob-g2: var(--rl-ob-line) 9px 10px;
+	$rl-ob-g3: transparent 10px var(--rl-ob-indent);
+
+	.rl-ob-indent {
+		flex: none;
+		align-self: stretch;
+		width: calc(var(--rl-ob-level, 0) * var(--rl-ob-indent));
+		background-image: repeating-linear-gradient(90deg, $rl-ob-g1, $rl-ob-g2, $rl-ob-g3);
+	}
+
+	@at-root html[dir="rtl"] body .rl-ob-indent {
+		transform: scaleX(-1);
+	}
+
+	.rl-ob-grip,
+	.rl-ob-toggle {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 28px;
+		color: var(--rl-ob-muted);
+
+		svg {
+			width: 16px;
+			height: 16px;
+			fill: currentcolor;
+		}
+	}
+
+	.rl-ob-grip {
+		border-radius: var(--rl-radius-sm, 0.25rem);
+		cursor: grab;
+		opacity: 0;
+		touch-action: none;
+		transition: opacity 0.12s ease;
+
+		&:hover {
+			background: var(--rl-accent, #f4f4f5);
+			color: var(--rl-ob-fg);
+		}
+
+		&.is-empty {
+			cursor: default;
+		}
+	}
+
+	.rl-ob-row:hover .rl-ob-grip:not(.is-empty),
+	.rl-ob-row:focus-within .rl-ob-grip:not(.is-empty),
+	.rl-ob-row.is-selected .rl-ob-grip:not(.is-empty),
+	.rl-ob.is-coarse .rl-ob-grip:not(.is-empty) {
+		opacity: 1;
+	}
+
+	.rl-ob.is-coarse .rl-ob-grip:not(.is-empty) {
+		width: 32px;
+		height: 44px;
+	}
+
+	.rl-ob-toggle {
+		border-radius: var(--rl-radius-sm, 0.25rem);
+		cursor: pointer;
+
+		svg {
+			// SB-FIX I18N-3: an expanded chevron points down in both directions
+			// (rtlcss negates a rotation it sees, which would make it point up;
+			// it leaves custom properties alone).
+			--rl-ob-chevron: rotate(90deg);
+			transform: var(--rl-ob-chevron);
+			transition: transform 0.15s ease;
+		}
+
+		&.is-collapsed svg {
+			transform: none;
+		}
+
+		&:hover {
+			background: var(--rl-accent, #f4f4f5);
+			color: var(--rl-ob-fg);
+		}
+
+		&.is-empty {
+			cursor: default;
+		}
+	}
+
+	@at-root html[dir="rtl"] body .rl-ob-toggle.is-collapsed svg {
+		transform: scaleX(-1);
+	}
+
+	.rl-ob-chip {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 22px;
+		height: 22px;
+		margin-inline-end: 4px;
+		border-radius: 6px;
+		background: hsl(var(--rl-ob-hue, 220) 70% 94%);
+		color: hsl(var(--rl-ob-hue, 220) 55% 32%);
+		font-size: 11px;
+		font-style: normal;
+		font-weight: 700;
+
+		svg {
+			width: 15px;
+			height: 15px;
+			fill: currentcolor;
+		}
+
+		&.is-org {
+			background: var(--rl-ob-accent-soft);
+			color: var(--rl-primary-soft-fg, #1e40af);
+		}
+	}
+
+	.rl-ob-name {
+		display: flex;
+		flex: 1 1 auto;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 8px;
+		min-width: 0;
+	}
+
+	.rl-ob-name__text {
+		overflow: hidden;
+		font-weight: 500;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		mark {
+			border-radius: 2px;
+			background: var(--rl-warning-soft, #fef9c3);
+			color: inherit;
+		}
+
+		&.is-untranslated {
+			font-style: italic;
+		}
+	}
+
+	.rl-ob-row.is-root .rl-ob-name__text {
+		font-weight: 600;
+	}
+
+	.rl-ob-address,
+	.rl-ob-context-note {
+		overflow: hidden;
+		color: var(--rl-ob-muted);
+		font-size: var(--rl-text-xs, 12px);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.rl-ob-fold {
+		display: none;
+		flex-basis: 100%;
+		gap: 10px;
+		color: var(--rl-ob-muted);
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	.rl-ob-row-error {
+		flex: none;
+		max-width: 50%;
+		margin-inline-start: 6px;
+		overflow: hidden;
+		color: var(--rl-tone-danger, #b91c1c);
+		font-size: var(--rl-text-xs, 12px);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.rl-ob-hint {
+		color: var(--rl-ob-muted);
+		font-size: var(--rl-text-2xs, 11px);
+	}
+
+	.rl-ob-badge {
+		display: inline-block;
+		max-width: 100%;
+		padding: 1px 8px;
+		overflow: hidden;
+		border-radius: var(--rl-radius-pill, 999px);
+		background: var(--rl-secondary-soft, #f4f4f5);
+		color: var(--rl-secondary-soft-fg, #3f3f46);
+		font-size: var(--rl-text-xs, 12px);
+		font-style: normal;
+		font-weight: 500;
+		line-height: 20px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		&.is-org {
+			background: var(--rl-ob-accent-soft);
+			color: var(--rl-primary-soft-fg, #1e40af);
+		}
+
+		&.is-addon {
+			background: var(--rl-info-soft, #ede9fe);
+			color: var(--rl-info-soft-fg, #5b21b6);
+		}
+	}
+
+	.rl-ob-sub {
+		margin-inline-start: 4px;
+		color: var(--rl-ob-muted);
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	.rl-ob-avatar {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		margin-inline-start: -6px;
+		border: 2px solid var(--rl-ob-card);
+		border-radius: 50%;
+		background: hsl(var(--rl-ob-hue, 210) 60% 88%);
+		color: hsl(var(--rl-ob-hue, 210) 50% 28%);
+		font-size: 10px;
+		font-style: normal;
+		font-weight: 700;
+
+		&:first-child {
+			margin-inline-start: 0;
+		}
+
+		&.is-more {
+			background: var(--rl-muted, #f4f4f5);
+			color: var(--rl-ob-muted);
+		}
+	}
+
+	.rl-ob-pool {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--rl-tone-secondary, #52525b);
+		font-size: var(--rl-text-sm, 13px);
+
+		&.is-warn {
+			color: var(--rl-tone-warning, #a16207);
+		}
+
+		&.is-full {
+			color: var(--rl-tone-danger, #b91c1c);
+			font-weight: 600;
+		}
+	}
+
+	.rl-ob-pool__bar {
+		position: relative;
+		width: 36px;
+		height: 4px;
+		overflow: hidden;
+		border-radius: 2px;
+		background: var(--rl-track, #e4e4e7);
+
+		span {
+			position: absolute;
+			top: 0;
+			bottom: 0;
+			inset-inline-start: 0;
+			border-radius: 2px;
+			background: var(--rl-tone-success-fill, #22c55e);
+		}
+	}
+
+	.rl-ob-pool.is-warn .rl-ob-pool__bar span {
+		background: var(--rl-tone-warning-fill, #facc15);
+	}
+
+	.rl-ob-pool.is-full .rl-ob-pool__bar span {
+		background: var(--rl-tone-danger-fill, #ef4444);
+	}
+
+	.rl-ob-swatch {
+		display: inline-flex;
+		overflow: hidden;
+		border: 1px solid var(--rl-ob-line);
+		border-radius: var(--rl-radius-pill, 999px);
+
+		span[aria-hidden="true"] {
+			width: 9px;
+			height: 16px;
+		}
+	}
+
+	// The row's "more" button: Ui::button's small size (28 px square).
+	.rl-ob-more {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--rl-control-h-sm, 28px);
+		height: var(--rl-control-h-sm, 28px);
+		padding: 0;
+		border: 0;
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: transparent;
+		color: var(--rl-ob-muted);
+		cursor: pointer;
+		opacity: 0;
+
+		svg {
+			width: 18px;
+			height: 18px;
+			fill: currentcolor;
+		}
+
+		&:hover,
+		&:focus-visible {
+			background: var(--rl-accent, #f4f4f5);
+			color: var(--rl-ob-fg);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--rl-ob-accent);
+			outline-offset: -2px;
+		}
+	}
+
+	.rl-ob-row:hover .rl-ob-more,
+	.rl-ob-row:focus-within .rl-ob-more,
+	.rl-ob-row.is-selected .rl-ob-more,
+	.rl-ob.is-coarse .rl-ob-more {
+		opacity: 1;
+	}
+
+	.rl-ob.is-coarse .rl-ob-more {
+		width: 44px;
+		height: 44px;
+	}
+
+	// ---- Inline editor.
+
+	.rl-ob-edit {
+		display: inline-flex;
+		flex: 1 1 200px;
+		flex-direction: column;
+		min-width: 0;
+		user-select: text;
+	}
+
+	.rl-ob-edit__input {
+		width: 100%;
+		max-width: 420px;
+		min-height: 30px;
+		padding: 2px 8px;
+		border: 1px solid var(--rl-ob-accent);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-ob-card);
+		color: var(--rl-ob-fg);
+		font: inherit;
+		font-weight: 500;
+		box-shadow: 0 0 0 3px var(--rl-ob-accent-soft);
+
+		&:focus {
+			outline: none;
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--rl-destructive, #dc2626);
+			box-shadow: 0 0 0 3px var(--rl-destructive-soft, #fee2e2);
+		}
+	}
+
+	.rl-ob-edit__error {
+		margin-top: 2px;
+		color: var(--rl-tone-danger, #b91c1c);
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	// ---- Drop zones (§2.3). The line is an outline-coloured bar plus a dot, so
+	// Windows High Contrast keeps it (forced colours below).
+
+	.rl-ob-row.is-drop-before::before,
+	.rl-ob-row.is-drop-after::before {
+		position: absolute;
+		z-index: 3;
+		inset-inline-start: calc(var(--rl-ob-level, 0) * var(--rl-ob-indent) + 30px);
+		inset-inline-end: 8px;
+		height: 2px;
+		border-radius: 1px;
+		background: var(--rl-ob-accent);
+		box-shadow: 0 0 0 1px var(--rl-ob-card);
+		content: "";
+		pointer-events: none;
+	}
+
+	.rl-ob-row.is-drop-before::before {
+		top: -1px;
+	}
+
+	.rl-ob-row.is-drop-after::before {
+		bottom: -1px;
+	}
+
+	.rl-ob-row.is-drop-inside {
+		background: var(--rl-ob-accent-soft);
+		outline: 2px dashed var(--rl-ob-accent);
+		outline-offset: -2px;
+	}
+
+	.rl-ob-row.is-drop-refused {
+		background: var(--rl-tone-danger-pale, #fef6f6);
+		outline: 2px dashed var(--rl-destructive, #dc2626);
+		outline-offset: -2px;
+		cursor: not-allowed;
+	}
+
+	@at-root html.rl-ob-dragging,
+	html.rl-ob-dragging * {
+		cursor: grabbing !important;
+		user-select: none !important;
+	}
+
+	@at-root html.rl-ob-dragging .rl-ob-row.is-drop-refused,
+	html.rl-ob-dragging .rl-ob-row.is-drop-refused * {
+		cursor: not-allowed !important;
+	}
+
+	.rl-ob-ghost {
+		position: fixed;
+		z-index: 100001;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		max-width: 300px;
+		padding: 6px 12px;
+		border: 1px solid var(--rl-ob-line);
+		border-radius: var(--rl-radius-md, 0.375rem);
+		background: var(--rl-ob-card);
+		box-shadow: var(--rl-ob-shadow);
+		pointer-events: none;
+	}
+
+	.rl-ob-ghost__what {
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.rl-ob-ghost__hint {
+		color: var(--rl-ob-accent);
+		font-size: var(--rl-text-xs, 12px);
+	}
+
+	.rl-ob-ghost.is-refused {
+		border-color: var(--rl-destructive, #dc2626);
+
+		.rl-ob-ghost__hint {
+			color: var(--rl-tone-danger, #b91c1c);
+		}
+	}
+
+	// ---- Empty states (§2.7).
+
+	.rl-ob-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+		margin: var(--rl-space-4, 16px);
+		padding: var(--rl-space-5, 24px);
+		border: 1px dashed var(--rl-input, #e4e4e7);
+		border-radius: var(--rl-ob-radius);
+		color: var(--rl-ob-muted);
+		text-align: center;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.rl-ob-empty__title {
+		color: var(--rl-ob-fg);
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.rl-ob-empty__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--rl-space-2, 8px);
+	}
+
+	// ---- Narrow containers: the columns fold into the name cell (< 1024 px).
+
+	@container (max-width: 1023px) {
+
+		.rl-ob-row {
+			grid-template-columns: minmax(0, 1fr) 44px;
+		}
+
+		.rl-ob-cell--type,
+		.rl-ob-cell--people,
+		.rl-ob-cell--managers,
+		.rl-ob-cell--pool,
+		.rl-ob-cell--look,
+		.rl-ob-cell--addons {
+			display: none;
+		}
+
+		.rl-ob-row.is-head .rl-ob-cell--actions {
+			display: none;
+		}
+
+		.rl-ob-fold {
+			display: inline-flex;
+		}
+	}
+
+	// ---- Accessibility preferences.
+
+	@media (prefers-reduced-motion: reduce) {
+
+		.rl-ob *,
+		.rl-ob-menu,
+		.rl-ob-toast {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+
+	@media (forced-colors: active) {
+
+		.rl-ob-row.is-drop-before::before,
+		.rl-ob-row.is-drop-after::before {
+			background: Highlight;
+		}
+
+		.rl-ob-row.is-drop-inside,
+		.rl-ob-row.is-drop-refused {
+			outline-color: Highlight;
+		}
+
+		.rl-ob-row.is-selected::after {
+			background: Highlight;
+		}
+	}
+
+	// SB-AR (§3a): the levels above the apparent root, greyed and collapsed
+	// (site administrators only).
+	.rl-ob-ar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 0.5rem;
+		padding: 0.375rem 0.75rem;
+		border: 1px dashed var(--rl-ob-line);
+		border-radius: var(--rl-ob-radius);
+		color: var(--rl-ob-muted);
+		font-size: 0.8125rem;
+	}
+
+	.rl-ob-ar__toggle {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline dotted;
+		cursor: pointer;
+	}
+
+	.rl-ob-ar__path {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		opacity: 0.75;
+	}
+
+	.rl-ob-ar__step + .rl-ob-ar__step::before {
+		content: "›";
+		padding-inline: 0.375rem;
+	}
+
+	@at-root html[dir="rtl"] body .rl-ob-ar__step + .rl-ob-ar__step::before {
+		content: "‹";
+	}
+}

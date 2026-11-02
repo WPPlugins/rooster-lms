@@ -1,0 +1,40 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The fallback shell of classic themes (RX2, split out of components.css on 2026-10-21). Handle
+ * rooster-lms-shell, enqueued by Routing\Templates::shell_style().
+ */
+
+/* ── Classic themes: the Rooster shell (A2-PLAN 5, Templates::classic_wrapper()) ───────────────────────── */
+
+.rooster-lms-shell {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: calc(var(--rl-shell-max) + 2 * var(--rl-shell-pad));
+	margin-inline: auto;
+	padding-inline: var(--rl-shell-pad);
+}
+
+/* ms-lms-starter-theme: Rooster's copy of the theme's .container, the theme's own one around a page with a Rooster
+   block and, on such pages, the header's keep the theme's content box (its maximum width plus 15 px each side) but
+   never grow past the viewport (the theme's box is content-box at 100% + 30 px, 30 px wider than a phone). */
+
+.wrapper > .container:is(.rooster-lms-shell, :has(.rooster-lms)),
+body:has(.rooster-lms) #header > .container {
+	box-sizing: border-box;
+	max-width: calc(var(--container_width, 1200px) + 30px);
+	padding-inline: 15px;
+}
+
+/* The fallback shell's box (was an inline rule of Templates::shell_style()). */
+.rooster-lms-shell:not(.container) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--rl-shell-max, 1200px);
+	margin-inline: auto;
+	padding-inline: var(--rl-shell-pad, 15px);
+}
+
+.rooster-lms-shell > * {
+	min-width: 0;
+}

@@ -1,0 +1,44 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The admin kit (RX1, split out of components.css on 2026-10-21): every rule scoped under .rooster-lms-admin (wp-admin
+ * screens of Rooster LMS, Pro and LTI). The front end never needs it; most of the kit is shared through
+ * :is(.rooster-lms, .rooster-lms-admin) and stays in components.css.
+ */
+
+:root {
+	/* Admin cards: tab tiles and the page gap (RX2: moved out of tokens.css, which every front-end block loads). */
+	--rl-tab-bg: #e4e4e7;
+	--rl-tab-fg: #3f3f46;
+	--rl-tab-active-bg: #fff;
+	--rl-tab-edge: #7c8087;
+	--rl-tab-indicator: #2563eb;
+	--rl-page-gap: 24px;
+}
+
+.rooster-lms-admin :is(:where(:is(.rooster-lms-card--section, [data-rl-card])) > :is(.rooster-lms-card__body, .rooster-admin-card__body):not(.rooster-lms-form-row, .is-hosted), .rooster-lms-stack) > :not(dialog) {
+	margin-block-end: 0;
+}
+
+.rooster-lms-admin :is(:where(:is(.rooster-lms-card--section, [data-rl-card])) > :is(.rooster-lms-card__body, .rooster-admin-card__body):not(.rooster-lms-form-row, .is-hosted), .rooster-lms-stack) > :where(:not(input[type="hidden"], script, style, template)) ~ :not(dialog) {
+	margin-block-start: var(--rl-space-4);
+}
+
+.rooster-lms-admin :is(:where(:is(.rooster-lms-card--section, [data-rl-card])) > :is(.rooster-lms-card__body, .rooster-admin-card__body):not(.rooster-lms-form-row, .is-hosted), .rooster-lms-stack) > :where(:not(input[type="hidden"], script, style, template)) ~ .rooster-lms-field__help {
+	margin-block-start: var(--rl-space-2);
+}
+
+.rooster-lms-admin :is(:where(:is(.rooster-lms-card--section, [data-rl-card])) > :is(.rooster-lms-card__body, .rooster-admin-card__body):not(.rooster-lms-form-row, .is-hosted), .rooster-lms-stack) > :first-child,
+.rooster-lms-admin :is(:where(:is(.rooster-lms-card--section, [data-rl-card])) > :is(.rooster-lms-card__body, .rooster-admin-card__body):not(.rooster-lms-form-row, .is-hosted), .rooster-lms-stack) > :nth-child(1 of :where(:not(input[type="hidden"], script, style, template))) {
+	margin-block-start: 0;
+}
+
+.rooster-lms-admin .form-table td > :is(.rooster-lms-select, .rooster-lms-input) {
+	vertical-align: middle;
+}
+
+/* WordPress admin draws its own tick with ::before on these inputs: not on ours. */
+
+.rooster-lms-admin input:is([type="checkbox"], [type="radio"])::before {
+	content: none;
+}

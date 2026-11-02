@@ -1,0 +1,366 @@
+/**
+ * The calendar's look (Track H; design/CALENDAR-CONTRACT.md §6.2): FullCalendar's classic palette mapped to the
+ * Rooster One tokens (light, dark and the looks follow the tokens), 24 px targets (WCAG 2.5.8), the cancelled
+ * style, the skip link and live region, forced colours. Our own rules only, no vendor kit. The library's own
+ * stylesheet (build/calendar/calendar.css, handle rooster-lms-calendar-lib) loads before this one.
+ *
+ * H2: the controls (zone switch, colour by), the legend, the notice line, the dialog's facts and "Add to calendar",
+ * the phone layout, print. ≤ 8 KB gzip together with the library's CSS.
+ */
+
+.rooster-lms-calendar {
+	--fc-classic-primary: var(--rl-primary);
+	--fc-classic-primary-foreground: var(--rl-primary-fg);
+	--fc-classic-background: var(--rl-card);
+	--fc-classic-foreground: var(--rl-card-fg);
+	--rl-calendar-muted-fg: var(--rl-muted-fg);
+	--fc-classic-muted-foreground: var(--rl-calendar-muted-fg);
+	--fc-classic-faint-foreground: var(--rl-calendar-muted-fg);
+	--fc-classic-faint: var(--rl-muted);
+	--fc-classic-muted: var(--rl-muted);
+	--fc-classic-border: var(--rl-border);
+	--fc-classic-strong-border: var(--rl-border);
+	--fc-classic-today: var(--rl-primary-soft);
+	--fc-classic-highlight: var(--rl-primary-soft);
+	--fc-classic-now: var(--rl-destructive);
+	/* Owner 2026-10-18: one colour for every toolbar button, white letters; the chosen view a darker shade. */
+	--fc-classic-button: var(--rl-primary);
+	--fc-classic-button-border: var(--rl-primary);
+	--fc-classic-button-foreground: var(--rl-primary-fg);
+	--fc-classic-button-strong: color-mix(in srgb, var(--rl-primary) 72%, #000);
+	--fc-classic-button-strong-border: color-mix(in srgb, var(--rl-primary) 72%, #000);
+	--fc-classic-button-outline: var(--rl-ring);
+	position: relative;
+	color: var(--rl-card-fg);
+	font-family: var(--rl-font);
+}
+
+/* Targets: every control and date of the grid is at least 24 × 24 px (axe target-size). */
+.rooster-lms-calendar__mount a,
+.rooster-lms-calendar__mount button {
+	min-height: 24px;
+	min-width: 24px;
+}
+
+.rooster-lms-calendar__button {
+	border-radius: var(--rl-radius-sm);
+	font-size: var(--rl-text-sm);
+}
+
+/* Owner 2026-10-18: a gap between the buttons of a group (Month · Week · Day · List), each with its own corners. */
+.rooster-lms-calendar .rooster-lms-calendar__button + .rooster-lms-calendar__button {
+	margin-inline-start: 6px;
+}
+
+.rooster-lms-calendar .rooster-lms-calendar__button {
+	border-radius: var(--rl-radius-sm) !important; /* The library squares the joined edges of a group. */
+}
+
+.rooster-lms-calendar__event {
+	border-radius: var(--rl-radius-sm);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-calendar__time {
+	margin-inline-end: 0.35em;
+	font-variant-numeric: tabular-nums;
+}
+
+/* A timed date in the month's grid, as the week view draws it (the theme's brief of 28 Oct 2026, item 8; owner: "place
+   the hour over the text in two rows"): the dot and the time on the first row, the title on the second across the
+   whole date. The library's content box steps aside so the time and the title join the dot's row and wrap. */
+.rooster-lms-calendar .rooster-lms-calendar__event--dot {
+	flex-wrap: wrap;
+	align-items: center;
+	row-gap: 2px;
+}
+
+.rooster-lms-calendar .rooster-lms-calendar__event--dot > div:last-child {
+	display: contents;
+}
+
+.rooster-lms-calendar .rooster-lms-calendar__event--dot .rooster-lms-calendar__title {
+	flex: 1 0 100%;
+	min-width: 0;
+}
+
+/* Cancelled dates: muted colour (the palette), struck through, and the word "Cancelled" in the content and the
+   accessible name (never colour alone). */
+.rooster-lms-calendar .is-cancelled .rooster-lms-calendar__title {
+	text-decoration: line-through;
+}
+
+.rooster-lms-calendar__cancelled {
+	margin-inline-start: 0.35em;
+	font-size: 0.85em;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+}
+
+/* The skip link shows on focus, above the toolbar. */
+.rooster-lms-calendar__skip:focus {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	z-index: 2;
+	width: auto;
+	height: auto;
+	padding: var(--rl-space-2) var(--rl-space-3);
+	background: var(--rl-card);
+	color: var(--rl-card-fg);
+	clip: auto;
+	clip-path: none;
+	outline: 2px solid var(--rl-focus);
+}
+
+.rooster-lms-calendar__after {
+	display: block;
+	height: 0;
+}
+
+/* Until the library has measured its first rows (src/calendar/index.js): unseen, with what follows it (the legend),
+   so nothing is seen to move. */
+.rooster-lms-calendar.is-settling .rooster-lms-calendar__mount,
+.rooster-lms-calendar.is-settling .rooster-lms-calendar__mount ~ * {
+	visibility: hidden;
+}
+
+.rooster-lms-calendar.is-ready [data-rl-calendar-fallback] {
+	display: none;
+}
+
+@media (forced-colors: active) {
+	.rooster-lms-calendar__event {
+		forced-color-adjust: none;
+		border: 1px solid CanvasText;
+		background: Canvas;
+		color: CanvasText;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rooster-lms-calendar * {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* ── Our controls above the library's toolbar: the zone switch (K3) and "Colour by" (K4) ──────────────────── */
+.rooster-lms-calendar__controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2) var(--rl-space-4);
+	margin: 0 0 var(--rl-space-3);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-calendar__zone-note {
+	color: var(--rl-calendar-muted-fg);
+}
+
+.rooster-lms-calendar__colour-by {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+	margin-inline-start: auto;
+}
+
+.rooster-lms-calendar__colour-by select {
+	min-height: 24px;
+}
+
+/* Dark: the muted text of the calendar reads 4.5:1 on the dark card (the shared token is tuned for light). */
+.rooster-lms-dark .rooster-lms-calendar {
+	--rl-calendar-muted-fg: #a1a1aa;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.rooster-lms-dark-auto .rooster-lms-calendar {
+		--rl-calendar-muted-fg: #a1a1aa;
+	}
+}
+
+/* The dialog's call to action keeps 4.5:1 with white text whatever the brand's primary; links read as text. */
+.rooster-lms-calendar__dialog .rooster-lms-button--primary {
+	background: color-mix(in srgb, var(--rl-primary) 78%, #000);
+	color: var(--rl-primary-fg, #fff);
+}
+
+.rooster-lms-calendar__dialog a:not(.rooster-lms-button) {
+	color: var(--rl-card-fg);
+	text-decoration: underline;
+}
+
+/* ── The legend: one swatch per colour in use, the label beside it (never colour alone) ───────────────────── */
+.rooster-lms-calendar__legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-1) var(--rl-space-4);
+	margin: var(--rl-space-3) 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--rl-text-sm);
+	color: var(--rl-calendar-muted-fg);
+}
+
+.rooster-lms-calendar__legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-calendar__swatch {
+	display: inline-block;
+	width: 0.75em;
+	height: 0.75em;
+	border: 1px solid var(--rl-border);
+	border-radius: 2px;
+	background-color: var(--rl-swatch, currentColor);
+}
+
+/* ── The notice line (failed, truncated, beyond the horizon) ──────────────────────────────────────────────── */
+.rooster-lms-calendar__notice {
+	margin: var(--rl-space-2) 0 0;
+	font-size: var(--rl-text-sm);
+	color: var(--rl-calendar-muted-fg);
+}
+
+.rooster-lms-calendar__notice.is-error {
+	color: var(--rl-destructive);
+}
+
+/* ── The dialog of a date: facts as a definition list, the actions in the footer ──────────────────────────── */
+.rooster-lms-calendar__dialog .rooster-lms-dialog__header {
+	display: flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-calendar__facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--rl-space-1) var(--rl-space-3);
+	margin: 0;
+}
+
+.rooster-lms-calendar__facts dt {
+	color: var(--rl-calendar-muted-fg);
+}
+
+.rooster-lms-calendar__facts dd {
+	margin: 0;
+}
+
+.rooster-lms-calendar__zone {
+	display: block;
+	color: var(--rl-calendar-muted-fg);
+}
+
+.rooster-lms-calendar__add {
+	position: relative;
+}
+
+.rooster-lms-calendar__add summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.rooster-lms-calendar__add summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-calendar__add-list {
+	position: absolute;
+	inset-inline-start: 0;
+	bottom: 100%;
+	z-index: 1;
+	min-width: 12rem;
+	margin: 0 0 var(--rl-space-1);
+	padding: var(--rl-space-1);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-sm);
+	background: var(--rl-card);
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+	list-style: none;
+}
+
+.rooster-lms-calendar__add-list a {
+	display: block;
+	min-height: 24px;
+	padding: var(--rl-space-1) var(--rl-space-2);
+	color: var(--rl-card-fg);
+	text-decoration: none;
+}
+
+.rooster-lms-calendar__add-list a:hover,
+.rooster-lms-calendar__add-list a:focus-visible {
+	background: var(--rl-muted);
+}
+
+/* ── Phones: the list opens and the time grids hide (the toolbar is rebuilt by the module); no overflow ──── */
+.rooster-lms-calendar__mount {
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
+.rooster-lms-calendar.is-narrow .rooster-lms-calendar__controls {
+	gap: var(--rl-space-2);
+}
+
+.rooster-lms-calendar.is-narrow .rooster-lms-calendar__colour-by {
+	margin-inline-start: 0;
+}
+
+/* The review of 28 Oct 2026: on a phone the range title ("October 26 – November 1, 2026") ran past the mount's edge and
+   was cut; it takes the large text size and wraps inside its row. */
+.rooster-lms-calendar.is-narrow .rooster-lms-calendar__mount :has(> [role="heading"]) {
+	min-width: 0;
+}
+
+.rooster-lms-calendar.is-narrow .rooster-lms-calendar__mount [role="heading"] {
+	min-width: 0;
+	font-size: var(--rl-text-lg, 1.125rem);
+	overflow-wrap: anywhere;
+}
+
+/* ── The admin tab: the GET filter form in one row, the no-JS list ────────────────────────────────────────── */
+.rooster-lms-calendar-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--rl-space-2) var(--rl-space-3);
+	margin: 0 0 var(--rl-space-3);
+}
+
+.rooster-lms-calendar-filters label:not(.rooster-admin-switch):not(.rooster-admin-check) {
+	display: inline-flex;
+	flex-direction: column;
+	gap: var(--rl-space-1);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-calendar-filters .rooster-lms-toggle {
+	align-self: center;
+}
+
+.rooster-lms-calendar__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-calendar__list li {
+	padding: var(--rl-space-1) 0;
+	border-bottom: 1px solid var(--rl-border);
+}
+
+@media print {
+	.rooster-lms-calendar__controls,
+	.rooster-lms-calendar__skip,
+	.rooster-lms-calendar__notice,
+	.rooster-lms-calendar__add {
+		display: none;
+	}
+}

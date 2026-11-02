@@ -1,0 +1,56 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/course-intro",
+	"version": "1.0.0",
+	"title": "Course intro video",
+	"category": "rooster-lms",
+	"icon": "format-video",
+	"description": "The course's intro video, in place of its image when one is set; else the featured image.",
+	"keywords": [
+		"video",
+		"intro",
+		"image",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"fallbackImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"imageSize": {
+			"type": "string",
+			"enum": [
+				"large",
+				"medium_large",
+				"full"
+			],
+			"default": "large"
+		},
+		"align": {
+			"type": "string"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-notice", "rooster-lms-course-page" ]
+}

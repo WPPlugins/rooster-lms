@@ -1,0 +1,259 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS without a build step, 120-column comments. */
+
+/**
+ * The notification centre (S1-D26) on the Rooster One look: the design tokens (--rl-*) and components of
+ * assets/ui/tokens.css and components.css (buttons, badges, toggles, inputs, cards).
+ */
+
+/* The centre sits in the page's "Notification centre" card (ADMIN-CARDS-CONTRACT): the card gives the spacing. */
+.rooster-lms-admin .rooster-lms-centre {
+	margin: 0;
+}
+
+/* The server prints the app's first paint and the list without JavaScript (CentreView::html()); the body's js / no-js
+   class (set by wp-admin before the content paints) shows one of them, so the script's redraw moves nothing (§6.7). */
+.js .rooster-lms-centre__fallback,
+.no-js .rooster-lms-centre__app {
+	display: none;
+}
+
+.rooster-lms-centre__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0;
+}
+
+/* The search field in the data tables' look (owner 2026-10-19: "the search input box is too small, does not follow
+   the pattern"): the control height, 22rem, the search glyph inside; the timing select keeps a reading width instead
+   of the row's (its combobox wrapper would take 100 %). */
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-centre__toolbar > :is(.rooster-lms-select, .rooster-lms-combo) {
+	flex: 0 1 auto;
+	width: auto;
+	min-width: 14em;
+	max-width: 22em;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-centre__toolbar .rooster-lms-input[type="search"] {
+	flex: 0 1 22rem;
+	min-width: 16rem;
+	min-height: var(--rl-control-h);
+	height: var(--rl-control-h);
+	padding: 0 10px 0 34px;
+	background: var(--rl-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 10px center;
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-centre__sides {
+	display: inline-flex;
+	gap: 4px;
+	padding: 3px;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-muted);
+}
+
+.rooster-lms-centre__grid {
+	display: grid;
+	grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+@media (max-width: 960px) {
+
+	.rooster-lms-centre__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.rooster-lms-centre__list,
+.rooster-lms-centre__editor {
+	padding: 12px;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+}
+
+.rooster-lms-centre__group {
+	margin: 12px 0 6px;
+	font-size: var(--rl-text-xs);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-centre__group:first-child {
+	margin-top: 0;
+}
+
+.rooster-lms-centre__rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-centre__row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+	padding: 2px 4px;
+	border-radius: var(--rl-radius-md);
+}
+
+.rooster-lms-centre__row.is-current,
+.rooster-lms-centre__row:hover {
+	background: var(--rl-accent);
+}
+
+.rooster-lms-centre__open {
+	display: inline-flex;
+	flex: 1;
+	gap: 6px;
+	align-items: center;
+	min-height: 32px;
+	padding: 4px;
+	border: 0;
+	background: none;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	text-align: start;
+	cursor: pointer;
+}
+
+.rooster-lms-centre__open:focus-visible {
+	outline: 2px solid var(--rl-ring);
+	outline-offset: 1px;
+}
+
+.rooster-lms-centre__timed {
+	display: inline-flex;
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-centre__head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.rooster-lms-centre__head h3 {
+	margin: 0;
+}
+
+.rooster-lms-centre__form .rooster-lms-field {
+	margin: 12px 0;
+}
+
+.rooster-lms-centre__form .rooster-lms-field__label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+.rooster-lms-centre__form .rooster-lms-input[type="text"] {
+	width: 100%;
+}
+
+.rooster-lms-centre__visual,
+.rooster-lms-centre__code {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 220px;
+	padding: 10px 12px;
+	border: 1px solid var(--rl-input);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-background);
+}
+
+.rooster-lms-centre__code {
+	font-family: Consolas, Monaco, monospace;
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-centre__visual:focus,
+.rooster-lms-centre__code:focus {
+	outline: 2px solid var(--rl-ring);
+	outline-offset: 1px;
+}
+
+.rooster-lms-centre__modes {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 6px;
+}
+
+.rooster-lms-centre__modes [aria-pressed="true"] {
+	background: var(--rl-accent);
+}
+
+.rooster-lms-centre__placeholders details {
+	margin: 4px 0;
+}
+
+.rooster-lms-centre__placeholders summary {
+	cursor: pointer;
+	font-weight: 500;
+}
+
+.rooster-lms-centre__tokens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 6px 0;
+}
+
+.rooster-lms-centre__timing {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.rooster-lms-centre__timing .rooster-lms-field__label {
+	width: 100%;
+}
+
+.rooster-lms-centre__num {
+	width: 90px;
+}
+
+.rooster-lms-centre__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 16px 0 8px;
+}
+
+.rooster-lms-centre__actions .rooster-lms-input {
+	min-width: 200px;
+}
+
+.rooster-lms-centre .rooster-lms-mail-preview {
+	width: 100%;
+	min-height: 420px;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-md);
+	background: var(--rl-background);
+}
+
+.rooster-lms-centre__status {
+	min-height: 1.5em;
+	margin: 4px 0;
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-centre__status.is-error {
+	color: var(--rl-destructive);
+}
+
+.rooster-lms-centre__settings {
+	max-width: 760px;
+	margin: 8px 0 12px;
+}

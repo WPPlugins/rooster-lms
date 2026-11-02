@@ -1,0 +1,204 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The course search widget (RX2, split out of front.css on 2026-10-21). Handle rooster-lms-front-search.
+ */
+
+/* ── Course search ──────────────────────────────────────────────────────── */
+
+.rooster-lms-course-search {
+	position: relative;
+}
+
+.rooster-lms-course-search__form {
+	display: flex;
+	gap: var(--rl-space-2);
+	align-items: center;
+}
+
+.rooster-lms-course-search .rooster-lms-course-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.rooster-lms-course-search__submit .rooster-lms-icon {
+	display: none;
+}
+
+.rooster-lms-course-search__list {
+	position: absolute;
+	inset-inline: 0;
+	top: calc(100% + 6px);
+	z-index: 1001;
+	margin: 0;
+	padding: 6px 0;
+	overflow: hidden;
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-shape-panel);
+	background: var(--rl-background);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+	list-style: none;
+}
+
+.rooster-lms-course-search__list[hidden] {
+	display: none;
+}
+
+.rooster-lms-course-search__option a,
+.rooster-lms-course-search__empty {
+	display: flex;
+	gap: var(--rl-space-3);
+	align-items: center;
+	padding: 10px 16px;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	line-height: 1.35;
+	text-decoration: none;
+}
+
+.rooster-lms-course-search__empty {
+	color: var(--rl-muted-fg);
+}
+
+.rooster-lms-course-search__option + .rooster-lms-course-search__option {
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-course-search__option.is-active a,
+.rooster-lms-course-search__option a:hover {
+	background: var(--rl-accent);
+	color: var(--rl-primary-text, var(--rl-primary));
+}
+
+.rooster-lms-course-search__thumb {
+	flex: 0 0 auto;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--rl-shape-media);
+	background: var(--rl-muted);
+	object-fit: cover;
+}
+
+/* Icon mode: the round button and a centred panel over a dark backdrop. */
+
+.rooster-lms-course-search--icon {
+	display: inline-flex;
+}
+
+.rooster-lms-course-search__panel {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 18vh 16px 16px;
+	background: rgba(0, 0, 0, 0.78);
+}
+
+.rooster-lms-course-search__panel[hidden] {
+	display: none;
+}
+
+.rooster-lms-course-search__box {
+	position: relative;
+	width: min(560px, 100%);
+}
+
+.rooster-lms-course-search__panel .rooster-lms-course-search__form {
+	position: relative;
+	gap: 0;
+}
+
+.rooster-lms-course-search__panel .rooster-lms-course-search__input {
+	height: 60px;
+	min-height: 60px;
+	padding: 0 70px 0 20px;
+	border: 0;
+	border-radius: var(--rl-shape-control);
+	font-size: 1rem;
+}
+
+.rooster-lms-course-search__panel .rooster-lms-course-search__submit {
+	position: absolute;
+	top: 9px;
+	inset-inline-end: 9px;
+	width: 42px;
+	min-height: 42px;
+	height: 42px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--rl-icon-bg, var(--e-global-color-primary, var(--rl-primary)));
+	color: var(--rl-icon-fg, var(--rl-primary-fg, #fff));
+}
+
+.rooster-lms-course-search__panel .rooster-lms-course-search__submit .rooster-lms-icon {
+	display: block;
+	flex: 0 0 auto;
+	width: 22px;
+	height: 22px;
+}
+
+/* The magnifier and the cross in the middle of their circles (owner 2026-10-19: left of centre, and low), whatever
+   the theme's button display, padding or line height. */
+
+.rooster-lms .rooster-lms-course-search__panel .rooster-lms-course-search__submit,
+.rooster-lms .rooster-lms-course-search__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 0;
+	line-height: 0;
+	text-align: center;
+}
+
+.rooster-lms .rooster-lms-course-search__close .rooster-lms-icon {
+	display: block;
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+}
+
+/* Themes give a button's icon a margin beside its text (0.3em on the right here): our icon buttons have no text. */
+
+.rooster-lms .rooster-lms-course-search button svg.rooster-lms-icon,
+.rooster-lms .rooster-lms-course-search a svg.rooster-lms-icon {
+	margin: 0;
+}
+
+.rooster-lms-course-search__panel .rooster-lms-course-search__submit-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.rooster-lms-course-search__panel .rooster-lms-course-search__list {
+	top: calc(100% + 10px);
+	border: 0;
+	border-radius: 24px;
+}
+
+.rooster-lms-course-search__close {
+	position: absolute;
+	top: -56px;
+	inset-inline-end: 0;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+	font-size: 1.75rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.rooster-lms-course-search__close:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}

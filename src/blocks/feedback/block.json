@@ -1,0 +1,55 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/feedback",
+	"version": "0.6.0",
+	"title": "Course feedback",
+	"category": "rooster-lms",
+	"icon": "star-half",
+	"description": "The feedback questionnaires a learner can answer in a course: after each chapter and at the end of the course.",
+	"keywords": [
+		"feedback",
+		"survey",
+		"rating",
+		"satisfaction",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"section": {
+			"type": "number",
+			"default": -1
+		},
+		"display": {
+			"type": "string",
+			"enum": [
+				"forms",
+				"notice"
+			],
+			"default": "forms"
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-form", "rooster-lms-ui-notice" ],
+	"viewScriptModule": "file:./view.js"
+}

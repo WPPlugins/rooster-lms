@@ -1,0 +1,111 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: the toggle switch (an on/off option).
+ * Handle rooster-lms-ui-toggle (RX2, cut out of components.css on 2026-10-21; registered with its path, so
+ * WordPress can inline it).
+ */
+
+/* ── Toggle switch: an on/off option ──────────────────────────────────────
+   A native check box with role="switch" (forms, keyboard and screen readers work unchanged), drawn as a 36 × 20 px
+   track with a sliding knob; checked: the primary colour, the knob in the primary's own foreground (--rl-primary-fg;
+   theme brief item 44: a fixed white knob vanished on a dark palette, whose primary is a light accent). The knob is a
+   radial gradient sized to the track's height (a gradient has no size of its own, so `contain` would not do). The
+   label box is a control's height, so a toggle lines up with the inputs and selects of its row. Markup:
+   <label class="rooster-lms-toggle" title="What it does">
+     <input class="rooster-lms-toggle__input" type="checkbox" role="switch" aria-describedby="x-tip">
+     <span class="rooster-lms-toggle__label">Label</span>   (or a .screen-reader-text label in a table cell)
+   </label> <span class="screen-reader-text" id="x-tip">What it does</span>
+   Self-contained: (0,3,1) and more, above the general check box rule (0,2,1) and a theme's or an Elementor kit's
+   `.elementor-kit-N input[type="checkbox"]` (0,2,1). */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-2);
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: var(--rl-control-h);
+	margin: 0;
+	padding: 0;
+	color: var(--rl-foreground);
+	font-size: var(--rl-text-sm);
+	font-weight: 500;
+	line-height: 1.3;
+	vertical-align: middle;
+	cursor: pointer;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"] {
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	width: 2.25rem;
+	min-width: 2.25rem;
+	max-width: none;
+	height: 1.25rem;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--rl-radius-pill);
+	outline: none;
+	background-color: var(--rl-track);
+	background-image: radial-gradient(circle closest-side, #fff 72%, transparent 76%);
+	background-position: left center;
+	background-repeat: no-repeat;
+	background-size: 1.25rem 1.25rem;
+	box-shadow: inset 0 1px 2px rgb(0 0 0 / 10%);
+	cursor: pointer;
+	vertical-align: middle;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-position 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"]:checked {
+	border-color: transparent;
+	background-color: var(--rl-primary);
+	background-image: radial-gradient(circle closest-side, var(--rl-primary-fg, #fff) 72%, transparent 76%);
+	background-position: right center;
+	background-repeat: no-repeat; /* Again: form.css's checked rule sets `background` as a shorthand (repeat, size auto). */
+	background-size: 1.25rem 1.25rem;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"]:hover {
+	border-color: var(--rl-ring);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"]:focus-visible {
+	box-shadow: var(--rl-focus);
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"]:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"]::before,
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"]::after {
+	content: none;
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle input.rooster-lms-toggle__input[type="checkbox"] {
+		transition: none;
+	}
+}
+
+/* Toggle modifier (A5): `--sm`, the compact 28 × 16 px size (a player toolbar, a dense row). */
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle--sm input.rooster-lms-toggle__input[type="checkbox"] {
+	width: 1.75rem;
+	min-width: 1.75rem;
+	height: 1rem;
+	background-size: 1rem 1rem;
+}
+
+:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-toggle--sm input.rooster-lms-toggle__input[type="checkbox"]:checked {
+	background-repeat: no-repeat;
+	background-size: 1rem 1rem;
+}

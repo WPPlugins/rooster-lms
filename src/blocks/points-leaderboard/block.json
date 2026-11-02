@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/points-leaderboard",
+	"version": "1.0.0",
+	"title": "Points leaderboard",
+	"category": "rooster-lms",
+	"icon": "chart-bar",
+	"description": "The learners with the most points in the viewer's organisations.",
+	"keywords": [
+		"leaderboard",
+		"points",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"limit": {
+			"type": "number",
+			"default": 10
+		},
+		"heading": {
+			"type": "string",
+			"default": ""
+		},
+		"showHeading": {
+			"type": "boolean",
+			"default": true
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"align": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-points" ]
+}

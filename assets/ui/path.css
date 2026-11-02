@@ -1,0 +1,90 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * Prerequisite paths and unlock explanations (RX2, from the shared block partial on 2026-10-21). Handle
+ * rooster-lms-path, enqueued by Blocks\PathMarkup when a path or an explanation prints.
+ */
+
+.rooster-lms-path,
+.rooster-lms-why,
+.rooster-lms-path-staff {
+	margin: 1em 0 0;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-path__title,
+.rooster-lms-why__title {
+	margin: 0 0 0.5em;
+	font-size: 1.125em;
+}
+
+.rooster-lms-path__summary,
+.rooster-lms-path__staff,
+.rooster-lms-path__more,
+.rooster-lms-why__preview {
+	margin: 0 0 0.5em;
+}
+
+.rooster-lms-path__list,
+.rooster-lms-why__steps,
+.rooster-lms-why__chain {
+	margin: 0;
+	padding-inline-start: 1.5em;
+}
+
+.rooster-lms-path__node,
+.rooster-lms-why__step,
+.rooster-lms-why__item {
+	margin: 0 0 0.5em;
+}
+
+.rooster-lms-path__node > span,
+.rooster-lms-why__item > span {
+	display: inline-block;
+	max-width: 100%;
+	margin-inline-end: 0.5em;
+}
+
+.rooster-lms-path__node.is-next,
+.rooster-lms-why__item.is-next {
+	padding: 0.25em 0.5em;
+	border-inline-start: 3px solid var(--rl-primary, #3b82f6);
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	background: var(--rl-primary-soft, #dbeafe);
+}
+
+.rooster-lms-path__badge {
+	display: inline-block;
+	margin-inline-end: 0.25em;
+	padding: 0 0.4em;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-secondary, #f4f4f5);
+	color: var(--rl-secondary-fg, #18181b);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 500;
+}
+
+.rooster-lms-path__status,
+.rooster-lms-path__rule,
+.rooster-lms-path__for,
+.rooster-lms-path__access,
+.rooster-lms-path__lock {
+	font-size: 0.875em;
+}
+
+.rooster-lms-path__node.is-met .rooster-lms-path__course {
+	text-decoration-style: dotted;
+}
+
+.rooster-lms-why__more {
+	margin: 0.25em 0 0;
+}
+
+.rooster-lms-why__more > summary {
+	cursor: pointer;
+}
+
+.rooster-lms-why__more > summary:focus-visible {
+	outline: none;
+	box-shadow: var(--rl-focus, 0 0 0 3px rgba(161, 161, 170, 0.3));
+}

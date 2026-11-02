@@ -1,0 +1,92 @@
+// The Designer in the account's Teaching section (W2 cb5): the same app
+// inside the account's content column, in the account's Rooster One look.
+// Only what differs from wp-admin.
+
+.rl-course-builder--portal {
+	max-width: 100%;
+	margin-block-start: var(--rl-space-2, 8px);
+
+	// The theme's page: no wp-admin bar unless the toolbar is shown; the
+	// account's background behind the sticky tabs.
+	.rl-kit-topbar {
+		top: var(--wp-admin--admin-bar--height, 0);
+		background: var(--rl-background, #fff);
+	}
+
+	// Two panes need the room; below 960 px they stack.
+	.rl-cb-split {
+
+		@media (max-width: 960px) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+}
+
+// W2-LEFT 2: on the front end these rules sit in the cascade layer
+// `rooster-lms-designer` and every property of the Designer's elements rolls
+// back to them (CourseBuilder\Portal\StyleShield), so the theme's rules no
+// longer apply. What the theme gave before and the kit does not set: the
+// inherited type at the mount, the kit's menus and the content editor's
+// overlay (both open on <body>).
+:where(.rl-course-builder--portal, .rooster-lms-designer-portal :is(.rl-ob-menu-layer, .rl-cef-host)) {
+	color: var(--rl-foreground, #09090b);
+	font-family: var(--rl-font, inherit);
+	font-size: var(--rl-text-base, 14px);
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.45;
+	letter-spacing: normal;
+	text-align: start;
+	text-indent: 0;
+	text-shadow: none;
+	text-transform: none;
+	white-space: normal;
+	word-spacing: normal;
+}
+
+// W2-LEFT 5: WordPress's media window (wp.media) and the portal editor's
+// core Modal (a block's "Rename"), both on <body>, shielded too: the base
+// type, the fields' inherited font and the visually hidden labels that
+// wp-admin's common.css and forms.css give them there.
+$rl-wp-windows: ".media-modal, .media-modal-backdrop, .uploader-window, .components-modal__screen-overlay";
+$rl-wp-fields: "button, input, select, textarea";
+
+:where(.rooster-lms-designer-portal) :where(#{$rl-wp-windows}) {
+	color: #3c434a;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.4;
+	letter-spacing: normal;
+	text-align: start;
+	text-indent: 0;
+	text-shadow: none;
+	text-transform: none;
+	white-space: normal;
+	word-spacing: normal;
+}
+
+:where(.rooster-lms-designer-portal) :where(#{$rl-wp-windows}) :where(#{$rl-wp-fields}) {
+	box-sizing: border-box;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+:where(.rooster-lms-designer-portal .media-modal) .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+	word-wrap: normal;
+}
+
+.rooster-lms-teaching__back {
+	margin-block: 0 var(--rl-space-2, 8px);
+	font-size: 0.875rem;
+}

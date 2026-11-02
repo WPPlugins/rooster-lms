@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/live-lesson",
+  "version": "1.1.0",
+  "title": "Live lesson",
+  "category": "rooster-lms",
+  "icon": "video-alt3",
+  "description": "The live lesson page in its three phases: the countdown and Add to calendar, Join or the embedded stream with the materials shared live, then the recording and all materials; the trainer's Start, End, materials and recording.",
+  "keywords": [
+    "live",
+    "lesson",
+    "stream",
+    "recording",
+    "materials",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "lessonPost": {
+      "type": "number",
+      "default": 0
+    },
+    "showMaterials": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "viewScript": "file:./view.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-card",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice",
+    "rooster-lms-live",
+    "rooster-lms-ui-dialog"
+  ]
+}

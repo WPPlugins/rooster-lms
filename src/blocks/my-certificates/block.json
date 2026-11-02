@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/my-certificates",
+	"version": "0.5.0",
+	"title": "My certificates",
+	"category": "rooster-lms",
+	"icon": "awards",
+	"description": "The viewer's course certificates with their codes, status and print links.",
+	"keywords": [
+		"certificate",
+		"certificates",
+		"award",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-form", "rooster-lms-pager" ]
+}

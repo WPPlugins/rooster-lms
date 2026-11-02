@@ -1,0 +1,24 @@
+// W2 lt: the lesson type picker outside the Designer (Courses page, block
+// editor) on the Designer's own styles: the kit's dialog frame and the
+// Curriculum partial (kind marks, the picker's cards).
+@use "../kit/dialog";
+@use "../course-builder/curriculum";
+
+// The live step's note and its back link (the Designer's page styles them
+// under its own root).
+.rl-lesson-picker {
+
+	.rl-obp-muted {
+		color: var(--rl-muted-fg, #71717a);
+	}
+
+	.rl-ob-link {
+		margin-block-start: var(--rl-space-3, 12px);
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--rl-primary, #2563eb);
+		font: inherit;
+		cursor: pointer;
+	}
+}

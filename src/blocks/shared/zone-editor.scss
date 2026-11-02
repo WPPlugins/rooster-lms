@@ -1,0 +1,196 @@
+// QT S17 / S18: the zone editor and the Mark-the-words editor (block editor and Questions designer).
+
+.rooster-lms-zone-editor,
+.rooster-lms-mark-editor {
+	display: grid;
+	gap: 8px;
+	margin: 12px 0;
+
+	button {
+		min-height: 32px;
+		padding: 2px 10px;
+		border: 1px solid var(--rl-border, #d4d4d8);
+		border-radius: 6px;
+		background: var(--rl-card, #fff);
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+
+		&[aria-pressed="true"] {
+			border-color: var(--rl-primary, #2563eb);
+			background: var(--rl-primary-soft, #dbeafe);
+		}
+	}
+}
+
+.rooster-lms-zone-editor__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.rooster-lms-zone-editor__help {
+	margin: 0;
+	color: var(--rl-muted-fg, #52525b);
+	font-size: 13px;
+}
+
+.rooster-lms-zone-editor__stage {
+	position: relative;
+	width: fit-content;
+	max-width: 100%;
+	line-height: 0;
+	user-select: none;
+
+	img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		touch-action: none;
+		cursor: crosshair;
+
+		&[data-tool="move"] {
+			cursor: move;
+		}
+
+		rect,
+		ellipse,
+		polygon,
+		polyline {
+			fill: rgba(37, 99, 235, 0.18);
+			stroke: #2563eb;
+			stroke-width: 3;
+			vector-effect: non-scaling-stroke;
+		}
+
+		[data-correct="1"] {
+			fill: rgba(22, 163, 74, 0.25);
+			stroke: #15803d;
+		}
+
+		.is-selected {
+			stroke-dasharray: 6 3;
+			stroke-width: 4;
+		}
+
+		.is-draft {
+			fill: rgba(234, 179, 8, 0.2);
+			stroke: #a16207;
+			stroke-dasharray: 4 3;
+		}
+	}
+}
+
+.rooster-lms-zone-editor__loading {
+	padding: 40px;
+	line-height: 1.4;
+}
+
+.rooster-lms-zone-editor__badge {
+	position: absolute;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 5px;
+	border-radius: 11px;
+	background: #1e3a8a;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 22px;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.rooster-lms-zone-editor__list {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-zone-editor__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px;
+	padding: 8px;
+	border: 1px solid var(--rl-border, #e4e4e7);
+	border-radius: 6px;
+
+	&.is-selected {
+		border-color: var(--rl-primary, #2563eb);
+	}
+
+	label {
+		display: grid;
+		gap: 2px;
+		font-size: 12px;
+	}
+
+	input[type="number"] {
+		width: 5.5em;
+	}
+
+	input[type="text"] {
+		min-width: 10em;
+	}
+}
+
+.rooster-lms-zone-editor__number {
+	align-self: center;
+	min-width: 22px;
+	height: 22px;
+	border-radius: 11px;
+	background: #1e3a8a;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 22px;
+	text-align: center;
+}
+
+.rooster-lms-zone-editor__coord.is-wide input {
+	min-width: 18em;
+}
+
+.rooster-lms-zone-editor__check {
+	display: flex !important;
+	align-items: center;
+	gap: 4px;
+}
+
+.rooster-lms-zone-editor__delete {
+	margin-inline-start: auto;
+	color: var(--rl-destructive, #b91c1c) !important;
+}
+
+.rooster-lms-mark-editor__label {
+	display: grid;
+	gap: 4px;
+
+	textarea {
+		width: 100%;
+		font: inherit;
+	}
+}
+
+.rooster-lms-mark-editor__words {
+	margin: 0;
+	line-height: 2.2;
+	white-space: pre-wrap;
+
+	button {
+		min-height: 28px;
+		margin: 0 1px;
+		padding: 0 4px;
+	}
+}

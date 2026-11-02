@@ -1,0 +1,247 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/person",
+  "version": "1.0.0",
+  "title": "Person",
+  "category": "rooster-lms",
+  "icon": "id",
+  "description": "One person as a card or as the full profile: photo, name, headline, specialities, links, memberships, courses, CV and files.",
+  "keywords": [
+    "person",
+    "profile",
+    "biography",
+    "cv",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "person": {
+      "type": "number",
+      "default": 0
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "card",
+        "profile"
+      ],
+      "default": "card"
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 2
+    },
+    "showPhoto": {
+      "type": "boolean",
+      "default": true
+    },
+    "showHonorific": {
+      "type": "boolean",
+      "default": true
+    },
+    "showHeadline": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSummary": {
+      "type": "boolean",
+      "default": true
+    },
+    "showLinks": {
+      "type": "boolean",
+      "default": true
+    },
+    "showSpecialities": {
+      "type": "boolean",
+      "default": true
+    },
+    "showMemberships": {
+      "type": "boolean",
+      "default": true
+    },
+    "showContributions": {
+      "type": "boolean",
+      "default": true
+    },
+    "showCv": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFiles": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFormer": {
+      "type": "boolean",
+      "default": true
+    },
+    "photoShape": {
+      "type": "string",
+      "enum": [
+        "circle",
+        "rounded",
+        "square",
+        "none"
+      ],
+      "default": "circle"
+    },
+    "photoSize": {
+      "type": "string",
+      "default": "l"
+    },
+    "photoRatio": {
+      "type": "string",
+      "enum": [
+        "1:1",
+        "4:5",
+        "3:4",
+        "original"
+      ],
+      "default": "1:1"
+    },
+    "photoRadius": {
+      "type": "number",
+      "default": 12
+    },
+    "photoBorderWidth": {
+      "type": "number",
+      "default": 0
+    },
+    "photoBorderStyle": {
+      "type": "string",
+      "enum": [
+        "solid",
+        "dashed",
+        "dotted",
+        "double"
+      ],
+      "default": "solid"
+    },
+    "photoBorderColor": {
+      "type": "string",
+      "default": ""
+    },
+    "photoShadow": {
+      "type": "string",
+      "enum": [
+        "none",
+        "ring",
+        "soft"
+      ],
+      "default": "none"
+    },
+    "photoHover": {
+      "type": "string",
+      "enum": [
+        "none",
+        "lift",
+        "zoom"
+      ],
+      "default": "none"
+    },
+    "placeholder": {
+      "type": "string",
+      "enum": [
+        "initials",
+        "silhouette",
+        "none"
+      ],
+      "default": "initials"
+    },
+    "imageSize": {
+      "type": "string",
+      "default": ""
+    },
+    "linkPhoto": {
+      "type": "boolean",
+      "default": false
+    },
+    "cardLayout": {
+      "type": "string",
+      "enum": [
+        "stacked",
+        "side"
+      ],
+      "default": "stacked"
+    },
+    "cardStyle": {
+      "type": "string",
+      "enum": [
+        "flat",
+        "bordered",
+        "shadow"
+      ],
+      "default": "flat"
+    },
+    "textAlign": {
+      "type": "string",
+      "enum": [
+        "start",
+        "center"
+      ],
+      "default": "center"
+    },
+    "nameTag": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "p",
+        "div"
+      ],
+      "default": "auto"
+    },
+    "summaryWords": {
+      "type": "number",
+      "default": 0
+    },
+    "readMoreText": {
+      "type": "string",
+      "default": ""
+    },
+    "linkToPage": {
+      "type": "boolean",
+      "default": true
+    },
+    "align": {
+      "type": "string"
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-notice"
+  ]
+}

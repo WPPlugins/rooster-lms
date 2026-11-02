@@ -1,0 +1,304 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/question",
+	"version": "0.6.0",
+	"title": "Question",
+	"category": "rooster-lms",
+	"icon": "editor-help",
+	"description": "One quiz question with its answer key. It is shown to learners by the quiz, never by itself.",
+	"keywords": [
+		"question",
+		"quiz",
+		"answer",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"uuid": {
+			"type": "string",
+			"default": ""
+		},
+		"qtype": {
+			"type": "string",
+			"enum": [
+				"single",
+				"multiple",
+				"truefalse",
+				"gaps",
+				"short",
+				"order",
+				"match",
+				"essay",
+				"rating",
+				"h5p",
+				"hotspot",
+				"label",
+				"mark"
+			],
+			"default": "single"
+		},
+		"points": {
+			"type": "number",
+			"default": 1
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"explanation": {
+			"type": "string",
+			"default": ""
+		},
+		"options": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"uuid": {
+						"type": "string"
+					},
+					"label": {
+						"type": "string"
+					},
+					"correct": {
+						"type": "boolean"
+					},
+					"image": {
+						"type": "number"
+					},
+					"feedback": {
+						"type": "string"
+					}
+				}
+			}
+		},
+		"pairs": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"uuid": {
+						"type": "string"
+					},
+					"label": {
+						"type": "string"
+					},
+					"matchUuid": {
+						"type": "string"
+					},
+					"matchLabel": {
+						"type": "string"
+					},
+					"image": {
+						"type": "number"
+					},
+					"matchImage": {
+						"type": "number"
+					}
+				}
+			}
+		},
+		"gaps": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"uuid": {
+						"type": "string"
+					},
+					"answers": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"number": {
+						"type": [
+							"object",
+							"null"
+						]
+					}
+				}
+			}
+		},
+		"gapSelect": {
+			"type": "boolean",
+			"default": true
+		},
+		"gapExtra": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"answers": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "string"
+			}
+		},
+		"number": {
+			"type": [
+				"object",
+				"null"
+			],
+			"default": null
+		},
+		"fold": {
+			"type": "object",
+			"default": {
+				"accents": "caps",
+				"homoglyphs": true
+			}
+		},
+		"partial": {
+			"type": [
+				"boolean",
+				"null"
+			],
+			"default": null
+		},
+		"revision": {
+			"type": "number",
+			"default": 0
+		},
+		"timeLimit": {
+			"type": [
+				"number",
+				"null"
+			],
+			"default": null
+		},
+		"required": {
+			"type": "boolean",
+			"default": false
+		},
+		"scale": {
+			"type": "object",
+			"default": {
+				"min": 1,
+				"max": 5
+			}
+		},
+		"lowLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"highLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"self": {
+			"type": "boolean",
+			"default": false
+		},
+		"hint": {
+			"type": "string",
+			"default": ""
+		},
+		"image": {
+			"type": "number",
+			"default": 0
+		},
+		"media": {
+			"type": "number",
+			"default": 0
+		},
+		"interactive": {
+			"type": "string",
+			"enum": [ "", "on", "off" ],
+			"default": ""
+		},
+		"unitLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"slider": {
+			"type": "object",
+			"default": null
+		},
+		"nps": {
+			"type": "boolean",
+			"default": false
+		},
+		"many": {
+			"type": "boolean",
+			"default": false
+		},
+		"category": {
+			"type": "number",
+			"default": 0
+		},
+		"h5pContent": {
+			"type": "number",
+			"default": 0
+		},
+		"h5pLibrary": {
+			"type": "string",
+			"default": ""
+		},
+		"zones": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"uuid": { "type": "string" },
+					"label": { "type": "string" },
+					"shape": {
+						"type": "string",
+						"enum": [ "rect", "circle", "polygon" ]
+					},
+					"coords": {
+						"type": "array",
+						"items": { "type": "number" }
+					},
+					"correct": { "type": "boolean" },
+					"matchUuid": { "type": "string" },
+					"matchLabel": { "type": "string" }
+				}
+			}
+		},
+		"passage": {
+			"type": "string",
+			"default": ""
+		},
+		"difficulty": {
+			"type": "number",
+			"default": 0
+		},
+		"skill": {
+			"type": "number",
+			"default": 0
+		},
+		"expectedTime": {
+			"type": [
+				"number",
+				"null"
+			],
+			"default": null
+		},
+		"family": {
+			"type": "string",
+			"default": ""
+		},
+		"extra": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false,
+		"className": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css"
+}

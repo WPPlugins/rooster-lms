@@ -1,0 +1,180 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+.rooster-lms-account__menu[hidden],
+.rooster-lms-account__menu.rooster-lms-account__mega[hidden] {
+	display: none;
+}
+
+.rooster-lms-account__button:hover .rooster-lms-icon-button,
+.rooster-lms-account__button:focus-visible .rooster-lms-icon-button,
+.rooster-lms-account__button[aria-expanded="true"] .rooster-lms-icon-button {
+	background: var(--rl-icon-hover-bg, var(--e-global-color-accent, var(--rl-primary)));
+	color: var(--rl-icon-hover-fg, var(--rl-icon-fg, var(--rl-primary-fg, #fff)));
+}
+
+.rooster-lms-account__button:focus-visible .rooster-lms-icon-button {
+	outline: 2px solid var(--rl-icon-bg, var(--rl-primary));
+	outline-offset: 2px;
+}
+
+.rooster-lms-account {
+	position: relative;
+	display: inline-flex;
+	box-sizing: content-box;
+	max-width: 100%;
+	padding: var(--rl-account-pad, 0);
+}
+
+.rooster-lms-account > .rooster-action {
+	box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+	.rooster-lms-account.rooster-lms-account--member {
+		padding: 0;
+	}
+}
+
+.rooster-lms .rooster-lms-account__button:not(.rooster-action) {
+	display: inline-flex;
+	gap: 16px;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--rl-account-label, var(--rl-foreground));
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.rooster-lms .rooster-lms-account__button:not(.rooster-action):focus-visible {
+	outline: none;
+}
+
+.rooster-lms-account__label {
+	color: var(--rl-account-label, var(--rl-foreground));
+	font-size: 0.8125rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.rooster-lms .rooster-lms-account__pill:not(.rooster-action) {
+	gap: 8px;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: var(--rl-account-pill-max, 260px);
+	height: auto;
+	min-height: var(--rl-icon-size, 50px);
+	padding: 0 18px 0 0;
+	border-radius: var(--rl-shape-chip);
+	background: var(--rl-icon-bg, var(--e-global-color-primary, var(--rl-primary)));
+	color: var(--rl-icon-fg, var(--rl-primary-fg, #fff));
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rooster-lms .rooster-lms-account__pill:not(.rooster-action):hover,
+.rooster-lms .rooster-lms-account__pill:not(.rooster-action):focus-visible,
+.rooster-lms .rooster-lms-account__pill:not(.rooster-action)[aria-expanded="true"] {
+	background: var(--rl-icon-hover-bg, var(--e-global-color-accent, var(--rl-primary)));
+	color: var(--rl-icon-hover-fg, var(--rl-icon-fg, var(--rl-primary-fg, #fff)));
+}
+
+.rooster-lms .rooster-lms-account__pill:not(.rooster-action):focus-visible {
+	outline: 2px solid var(--rl-icon-bg, var(--rl-primary));
+	outline-offset: 2px;
+}
+
+:not(.rooster-action) > .rooster-lms-account__pill-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: var(--rl-icon-size, 50px);
+	height: var(--rl-icon-size, 50px);
+}
+
+:not(.rooster-action) > .rooster-lms-account__pill-icon .rooster-lms-icon {
+	width: calc(var(--rl-icon-size, 50px) * 0.4);
+	height: calc(var(--rl-icon-size, 50px) * 0.4);
+}
+
+:not(.rooster-action) > .rooster-lms-account__greeting {
+	display: -webkit-box;
+	min-width: 0;
+	overflow: hidden;
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.25;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.rooster-lms-account__caret {
+	flex: 0 0 auto;
+	width: 7px;
+	height: 7px;
+	margin: -3px 0 0 2px;
+	border-right: 1.5px solid currentcolor;
+	border-bottom: 1.5px solid currentcolor;
+	transform: rotate(45deg);
+}
+
+.rooster-lms-account__pill[aria-expanded="true"] .rooster-lms-account__caret {
+	margin-top: 3px;
+	transform: rotate(-135deg);
+}
+
+@media (max-width: 767px) {
+	.rooster-lms .rooster-lms-account__pill:not(.rooster-action) {
+		padding: 0;
+	}
+
+	.rooster-lms-account__pill .rooster-lms-account__greeting,
+	.rooster-lms-account__pill .rooster-lms-account__caret {
+		display: none;
+	}
+}
+
+.rooster-lms .rooster-lms-account button.rooster-lms-account__pill:not(.rooster-action),
+.rooster-lms .rooster-lms-account button.rooster-lms-account__pill:not(.rooster-action):focus {
+	border: 0;
+	background: var(--rl-icon-bg, var(--e-global-color-primary, var(--rl-primary)));
+	color: var(--rl-icon-fg, var(--rl-primary-fg, #fff));
+	text-transform: none;
+}
+
+.rooster-lms .rooster-lms-account button.rooster-lms-account__pill:not(.rooster-action):hover,
+.rooster-lms .rooster-lms-account button.rooster-lms-account__pill:not(.rooster-action):focus-visible,
+.rooster-lms .rooster-lms-account button.rooster-lms-account__pill:not(.rooster-action)[aria-expanded="true"] {
+	background: var(--rl-icon-hover-bg, var(--e-global-color-accent, var(--rl-primary)));
+	color: var(--rl-icon-hover-fg, var(--rl-icon-fg, var(--rl-primary-fg, #fff)));
+}
+
+.rooster-lms-account--split {
+	align-items: center;
+}
+
+.rooster-lms .rooster-lms-account__signup {
+	text-decoration: none;
+}
+
+.rooster-lms .rooster-lms-account__signup:hover,
+.rooster-lms .rooster-lms-account__signup:focus-visible {
+	text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+	.rooster-lms-account .rooster-lms-account__label:not(.screen-reader-text) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}

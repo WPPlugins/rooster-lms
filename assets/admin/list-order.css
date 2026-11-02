@@ -1,0 +1,90 @@
+/* The Order column at the end of the course, lesson, quiz and
+   certificate-template lists. */
+.wp-list-table .column-rooster_lms_order {
+	width: 104px;
+	text-align: end;
+}
+
+.rooster-lms-order {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.rooster-lms-order__handle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+	color: #8c8f94;
+	cursor: move;
+}
+
+.rooster-lms-order__handle:hover {
+	background: #f0f0f1;
+	color: #1d2327;
+}
+
+.wp-list-table .rooster-lms-order button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	min-height: 0;
+	margin: 0;
+	padding: 0;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	color: #50575e;
+	cursor: pointer;
+}
+
+.wp-list-table .rooster-lms-order button:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+.wp-list-table .rooster-lms-order button:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.wp-list-table .rooster-lms-order button:hover:not(:disabled) {
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
+.rooster-lms-order.is-disabled .rooster-lms-order__handle {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+
+.rooster-lms-order .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+#the-list .rooster-lms-order__placeholder td {
+	border: 2px dashed #c3c4c7;
+	background: #f6f7f7;
+}
+
+#the-list.ui-sortable tr.ui-sortable-helper {
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Post Types Order's checkbox-column handle is not used on these lists. */
+#the-list.ui-sortable > tr .check-column::after {
+	content: none;
+}
+
+#the-list[aria-busy="true"] {
+	opacity: 0.7;
+}

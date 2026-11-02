@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/org-locations",
+  "version": "0.4.0",
+  "title": "Organisation structure (previous block)",
+  "category": "rooster-lms",
+  "icon": "networking",
+  "description": "The previous name of the Organisation structure block, kept so that the pages made with it keep working. New pages use Organisation structure.",
+  "keywords": [
+    "structure",
+    "organisation",
+    "organization",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "orgId": {
+      "type": "number",
+      "default": 0
+    },
+    "align": {
+      "type": "string",
+      "default": "wide"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "interactivity": true,
+    "inserter": false
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "rooster-lms-org-structure-style",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-badge",
+    "rooster-lms-ui-card",
+    "rooster-lms-portal"
+  ],
+  "viewScriptModule": "file:./view.js"
+}

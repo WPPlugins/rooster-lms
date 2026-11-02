@@ -1,0 +1,623 @@
+/* stylelint-disable no-descending-specificity -- state rules after the base rules. */
+
+// Kit (W2 cb0; COURSE-BUILDER-PLAN §5.5): the builders' frame, top bar,
+// tabs, side menu, field rows, chips, rich-text field, media picker,
+// sortable list and skeleton. Rooster One tokens (assets/ui/tokens.css)
+// with fallbacks, logical properties (RTL for free), the dark look through
+// the tokens. Our own code; never Metronic.
+
+// UI-PLAN Phase 4's tail: on a chrome screen the tabs, field rows, inputs,
+// switches and chips are the admin chrome kit's own markup (kit/chrome-kit.js),
+// drawn by the library's stylesheet; the rules here on the LMS's classes
+// (rooster-lms-*, rl-kit-tabs, rl-kit-chip, rl-kit-number) style the markup
+// the same components print off the chrome: the Designer in the portal.
+
+// The variables the moved feedback styles (toasts, saved, menu) read.
+@mixin vars {
+	--rl-ob-accent: var(--rl-primary, #3b82f6);
+	--rl-ob-accent-soft: var(--rl-primary-soft, #dbeafe);
+	--rl-ob-line: var(--rl-border, #ececee);
+	--rl-ob-muted: var(--rl-muted-fg, #71717a);
+	--rl-ob-card: var(--rl-card, #fff);
+	--rl-ob-fg: var(--rl-foreground, #09090b);
+	--rl-ob-radius: var(--rl-radius-lg, 0.5rem);
+	--rl-ob-shadow: 0 10px 30px -8px rgba(9, 9, 11, 0.18), 0 2px 6px -2px rgba(9, 9, 11, 0.08);
+}
+
+.rl-kit-frame {
+	position: relative;
+	color: var(--rl-foreground, #09090b);
+	font-family: var(--rl-font, inherit);
+	font-size: var(--rl-text-base, 14px);
+	line-height: 1.45;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+}
+
+.rl-kit-frame__body {
+	padding-block: var(--rl-page-gap, 24px) var(--rl-space-4, 16px);
+}
+
+// ---- Top bar: sticky under the admin bar, on the page's background (it
+// covers what scrolls under it). The tabs are the admin screens' tab tiles
+// (assets/admin/admin.css, owner 2026-10-19: one look for every tab strip):
+// grey tiles on a baseline, the active one white and bold over a 2 px bar;
+// the tools at the end of the same baseline, centred on the tiles.
+.rl-kit-topbar {
+	position: sticky;
+	z-index: 20;
+	top: var(--wp-admin--admin-bar--height, 32px);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	justify-content: space-between;
+	padding-block-start: var(--rl-space-2, 8px);
+	background: #f0f0f1;
+}
+
+.rl-kit-topbar__tabs {
+	display: flex;
+	min-width: 0;
+	flex: 1 1 auto;
+	align-items: flex-end;
+	overflow-x: auto;
+	border-block-end: 1px solid var(--rl-tab-edge, #7c8087);
+	scrollbar-width: thin;
+}
+
+.rl-kit-topbar__tools {
+	display: flex;
+	flex: 1 0 auto;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--rl-space-2, 8px);
+	padding-block: 0 2px; // The tiles' 2 px bar: the tools centred on their text.
+	padding-inline-start: var(--rl-space-4, 16px);
+	border-block-end: 1px solid var(--rl-tab-edge, #7c8087);
+}
+
+// On a chrome screen the tabs are the kit's strip (frame.js Tabs), with its own
+// baseline and the space under it: the bar puts the strip on a row of its own,
+// the tools under it, and draws no line.
+.rl-kit-topbar:has(> .rl-kit-topbar__tabs > .rooster-admin-tabs) {
+	flex-direction: column;
+
+	> .rl-kit-topbar__tabs,
+	> .rl-kit-topbar__tools {
+		border-block-end: 0;
+	}
+}
+
+// ---- Tabs, off the chrome (on .rooster-lms-tabs: none of its own line or
+// gap here).
+.rl-kit-topbar .rl-kit-tabs.rooster-lms-tabs {
+	margin: 0;
+	overflow: visible;
+	border: 0;
+}
+
+.rl-kit-tabs .rl-kit-tabs__list {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--rl-space-1, 4px);
+	margin: 0;
+	border: 0;
+	white-space: nowrap;
+}
+
+.rl-kit-tabs .rl-kit-tabs__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: 0;
+	margin: 0;
+	padding: 8px 14px;
+	border: 0;
+	border-block-end: 2px solid transparent;
+	border-radius: var(--rl-radius-md, 0.375rem) var(--rl-radius-md, 0.375rem) 0 0;
+	background: var(--rl-tab-bg, #e4e4e7);
+	box-shadow: none;
+	color: var(--rl-tab-fg, #3f3f46);
+	font: inherit;
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--rl-tab-active-bg, #fff);
+		color: var(--rl-foreground, #09090b);
+	}
+
+	&.is-active {
+		border-block-end-color: var(--rl-tab-indicator, #2563eb);
+		background: var(--rl-tab-active-bg, #fff);
+		color: var(--rl-foreground, #09090b);
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-tab-indicator, #2563eb);
+		outline-offset: -2px;
+	}
+
+	&.is-active .rooster-lms-tabs__count {
+		background: var(--rl-tab-bg, #e4e4e7);
+	}
+}
+
+// ---- Side menu.
+.rl-kit-sidemenu__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rl-kit-sidemenu__item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 36px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: transparent;
+	color: var(--rl-foreground, #09090b);
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+
+	&:hover {
+		background: var(--rl-accent, #f4f4f5);
+	}
+
+	&.is-active {
+		background: var(--rl-primary-soft, #dbeafe);
+		color: var(--rl-primary, #2563eb);
+		font-weight: 600;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+	}
+}
+
+.rl-kit-sidemenu__badge {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+// ---- Fields. `rl-kit-field` is on both sides (the builders' layout hook);
+// the row's own spacing and read-only look are the LMS row's, off the chrome.
+.rl-kit-field.rooster-lms-fieldrow {
+	margin-block-end: var(--rl-space-4, 16px);
+
+	&.is-readonly .rooster-lms-input,
+	&.is-readonly .rooster-lms-textarea {
+		background: var(--rl-muted, #f4f4f5);
+		color: var(--rl-muted-fg, #71717a);
+	}
+}
+
+// The builders' own rich-text field, read-only in another language (on both
+// sides).
+.rl-kit-field.is-readonly .rl-kit-rte__area {
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-kit-field__label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+
+	// A field row's label stays level with the field's first line
+	// (components.css pads it to the control's centre); stretched to the
+	// row it sat in the middle of a tall field (owner 2026-10-19).
+	.rooster-lms-fieldrow > & {
+		align-self: start;
+	}
+
+	label {
+		font-weight: 500;
+	}
+}
+
+.rl-kit-field__hint {
+	margin: 4px 0 0;
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-kit-field__hint-label,
+.rl-kit-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 6px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+}
+
+.rl-kit-field__hint-label {
+	background: var(--rl-muted, #f4f4f5);
+}
+
+.rl-kit-chip.is-translating {
+	background: var(--rl-primary-soft, #dbeafe);
+	color: var(--rl-primary, #2563eb);
+}
+
+.rl-kit-chip.is-fixed {
+	background: var(--rl-muted, #f4f4f5);
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-kit-number,
+.rl-kit-datetime {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.rl-kit-number .rooster-lms-input {
+	width: 8em;
+}
+
+.rl-kit-number__unit,
+.rl-kit-datetime__zone {
+	color: var(--rl-muted-fg, #71717a);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+.rl-kit-duration {
+	max-width: 14em;
+}
+
+.rl-kit-select {
+	display: block;
+	max-width: 28rem;
+}
+
+// ---- Rich text.
+.rl-kit-rte {
+	border: 1px solid var(--rl-input, var(--rl-border, #e4e4e7));
+	border-radius: var(--rl-radius-md, 0.375rem);
+	background: var(--rl-background, #fff);
+
+	&:focus-within {
+		border-color: var(--rl-ring, #3b82f6);
+		box-shadow: 0 0 0 3px var(--rl-primary-soft, #dbeafe);
+	}
+}
+
+.rl-kit-rte__bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 4px;
+	border-block-end: 1px solid var(--rl-border, #ececee);
+}
+
+.rl-kit-rte__tool {
+	min-width: 30px;
+	height: 28px;
+	padding: 0 6px;
+	border: 0;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	background: transparent;
+	color: var(--rl-foreground, #09090b);
+	font: inherit;
+	font-size: var(--rl-text-sm, 13px);
+	cursor: pointer;
+
+	&.is-bold {
+		font-weight: 700;
+	}
+
+	&.is-italic {
+		font-style: italic;
+	}
+
+	&:hover,
+	&[aria-pressed="true"] {
+		background: var(--rl-accent, #f4f4f5);
+	}
+
+	&[aria-pressed="true"] {
+		color: var(--rl-primary, #2563eb);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+	}
+}
+
+.rl-kit-rte__link {
+	padding: 4px;
+	border-block-end: 1px solid var(--rl-border, #ececee);
+
+	.rooster-lms-input {
+		width: 100%;
+	}
+}
+
+// UI wave 2: the starting heights (rich-text.js ROWS), not inline styles.
+@each $rows in 3, 5, 6, 7, 8, 12, 16 {
+
+	.rl-kit-rte__area--rows-#{$rows} {
+		min-height: $rows * 1.6em;
+	}
+}
+
+// Owner 2026-10-19: the editor is dragged to the height its user wants (kept per user, kit/field-size.js).
+.rl-kit-rte__area {
+	padding: 8px 12px;
+	overflow: auto;
+	resize: vertical;
+	overflow-wrap: anywhere;
+	outline: 0;
+
+	> :first-child {
+		margin-block-start: 0;
+	}
+
+	> :last-child {
+		margin-block-end: 0;
+	}
+
+	h3 {
+		font-size: 1.15em;
+	}
+
+	h4 {
+		font-size: 1em;
+	}
+
+	ul,
+	ol {
+		padding-inline-start: 1.5em;
+	}
+
+	ul {
+		list-style: disc;
+	}
+
+	ol {
+		list-style: decimal;
+	}
+}
+
+// ---- Media.
+.rl-kit-media {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.rl-kit-media__file {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.rl-kit-media__thumb {
+	width: 48px;
+	height: 48px;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	object-fit: cover;
+}
+
+.rl-kit-media__name {
+	overflow-wrap: anywhere;
+}
+
+.rl-kit-media__none {
+	color: var(--rl-muted-fg, #71717a);
+}
+
+.rl-kit-media__actions {
+	display: inline-flex;
+	gap: 6px;
+}
+
+// ---- Sortable list.
+.rl-kit-sortable {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rl-kit-sortable__row {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-block-end: 1px solid var(--rl-border, #ececee);
+
+	&.is-dragging {
+		opacity: 0.5;
+	}
+
+	&.is-drop-before::before,
+	&.is-drop-after::after {
+		position: absolute;
+		inset-inline: 0;
+		height: 2px;
+		background: var(--rl-primary, #3b82f6);
+		content: "";
+	}
+
+	&.is-drop-before::before {
+		top: -1px;
+	}
+
+	&.is-drop-after::after {
+		bottom: -1px;
+	}
+}
+
+.rl-kit-sortable__grip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-radius-sm, 0.25rem);
+	background: transparent;
+	color: var(--rl-muted-fg, #71717a);
+	cursor: grab;
+	touch-action: none;
+
+	svg {
+		width: 16px;
+		height: 16px;
+		fill: currentcolor;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+	}
+}
+
+.rl-kit-sortable__content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+// ---- Language chip: a pill as small as the bar's buttons (owner
+// 2026-10-19: centred on the tab tiles), over core's 40 px select (the admin
+// field skin skips it: data-rl-skin="none").
+.rl-kit-lang {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+// UI wave 2: the bar's 28 px, above the library's 32 px rule
+// (`.rooster-admin select:not([multiple], [size])`).
+.rl-kit-lang select.rl-kit-lang__select:not([multiple], [size]) {
+	box-sizing: border-box;
+	height: var(--rl-control-h-sm, 28px);
+	min-height: var(--rl-control-h-sm, 28px);
+	padding: 0 24px 0 10px;
+	border: 1px solid var(--rl-border, #ececee);
+	border-radius: 999px;
+	background-color: var(--rl-card, #fff);
+	font-size: var(--rl-text-sm, 13px);
+	line-height: 1.4;
+}
+
+.rl-kit-lang.is-other .rl-kit-lang__select {
+	border-color: var(--rl-primary, #3b82f6);
+	background-color: var(--rl-primary-soft, #dbeafe);
+	color: var(--rl-primary, #2563eb);
+}
+
+// W2 tr: "+ EN" makes a missing language version (the lists' pill).
+.rl-kit-lang__create {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--rl-control-h-sm, 28px);
+	padding: 0 8px;
+	border: 1px dashed var(--rl-border, #d4d4d8);
+	border-radius: 999px;
+	color: var(--rl-primary, #2563eb);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:hover {
+		border-style: solid;
+		background: var(--rl-accent, #f4f4f5);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-ring, #3b82f6);
+		outline-offset: 1px;
+	}
+}
+
+// ---- Skeleton.
+.rl-kit-skeleton {
+	display: grid;
+	gap: 10px;
+	padding: var(--rl-space-4, 16px) 0;
+}
+
+.rl-kit-skeleton__line {
+	display: block;
+	height: 12px;
+	border-radius: 6px;
+	background: linear-gradient(90deg, var(--rl-muted, #f4f4f5) 25%, var(--rl-accent, #e4e4e7) 50%, var(--rl-muted, #f4f4f5) 75%);
+	background-size: 200% 100%;
+	animation: rl-kit-shimmer 1.2s linear infinite;
+}
+
+// UI wave 2: the lines' widths here, not inline (the visual scan); the first child is the "Loading…" text.
+.rl-kit-skeleton__line:nth-child(5n + 3) {
+	width: 83%;
+}
+
+.rl-kit-skeleton__line:nth-child(5n + 4) {
+	width: 66%;
+}
+
+.rl-kit-skeleton__line:nth-child(5n) {
+	width: 94%;
+}
+
+.rl-kit-skeleton__line:nth-child(5n + 1) {
+	width: 77%;
+}
+
+@keyframes rl-kit-shimmer {
+
+	from {
+		background-position: 200% 0;
+	}
+
+	to {
+		background-position: -200% 0;
+	}
+}
+
+// UI wave 2: the empty place of a button that cannot act there (ui.js Gap).
+.rl-kit-gap {
+	visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rl-kit-skeleton__line {
+		animation: none;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.rl-kit-tabs .rl-kit-tabs__item.is-active,
+	.rl-kit-sidemenu__item.is-active {
+		outline: 2px solid Highlight;
+	}
+}

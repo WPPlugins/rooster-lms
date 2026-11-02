@@ -1,0 +1,194 @@
+.wp-block-rooster-lms-question {
+	margin: 1.5em 0;
+	padding: 1em 1.25em;
+	border: 1px solid #c3c4c7;
+	border-radius: 6px;
+
+	.rooster-lms-question__head {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em 1em;
+		justify-content: space-between;
+		margin: 0 0 0.75em;
+		font-size: 13px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		opacity: 0.75;
+	}
+
+	.rooster-lms-question__text {
+		min-height: 1.5em;
+	}
+
+	.rooster-lms-question__preview {
+		margin: 0.75em 0 0;
+		padding-inline-start: 1.5em;
+		font-size: 0.9375em;
+
+		li.is-correct {
+			font-weight: 600;
+		}
+	}
+
+	.rooster-lms-question__help {
+		margin: 0.75em 0 0;
+		font-size: 12px;
+		opacity: 0.75;
+	}
+
+	.rooster-lms-question__problem {
+		margin: 0.75em 0 0;
+	}
+
+	.rooster-lms-question__impact,
+	.rooster-lms-question__todo {
+		margin: 0.75em 0;
+	}
+
+	.rooster-lms-question__todo {
+
+		p,
+		ul {
+			margin: 0;
+		}
+
+		ul {
+			padding-inline-start: 1.25em;
+			list-style: disc;
+		}
+	}
+}
+
+.rooster-lms-question-row {
+	margin: 0 0 12px;
+	padding: 0 0 12px;
+	border-bottom: 1px solid #f0f0f1;
+
+	.rooster-lms-question-row__buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-top: 4px;
+	}
+}
+
+.rooster-lms-change-type__current {
+	margin: 0 0 8px;
+}
+
+.rooster-lms-change-type {
+	margin: 0 0 16px;
+}
+
+.rooster-lms-change-type__modal {
+	max-width: 640px;
+}
+
+.rooster-lms-change-type__list {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.rooster-lms-change-type__option {
+	display: flex;
+	gap: 8px;
+	align-items: flex-start;
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+
+	&.is-selected {
+		border-color: var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&.is-disabled {
+		opacity: 0.7;
+	}
+
+	input {
+		margin-top: 3px;
+	}
+
+	label {
+		display: block;
+		flex: 1;
+	}
+}
+
+.rooster-lms-change-type__details,
+.rooster-lms-change-type__reason {
+	display: block;
+	margin-top: 4px;
+	font-size: 12px;
+
+	span {
+		display: block;
+	}
+}
+
+.rooster-lms-modal__buttons {
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.rooster-lms-versions__list {
+	margin: 0 0 12px;
+	padding-inline-start: 0;
+	list-style: none;
+
+	li {
+		margin: 0 0 10px;
+		padding: 0 0 10px;
+		font-size: 12px;
+		border-bottom: 1px solid #f0f0f1;
+	}
+
+	li.is-current strong {
+		color: var(--wp-admin-theme-color, #3858e9);
+	}
+}
+
+.rooster-lms-impact-panel__rule {
+	font-size: 12px;
+}
+
+.rooster-lms-impact-panel__line {
+	margin: 0 0 8px;
+}
+
+.rooster-lms-impact-panel__loading {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+// M4c: the rating scale's preview on the canvas; the answer key panel is
+// hidden for a rating (it has no key).
+.wp-block-rooster-lms-question .rooster-lms-question__rating {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	margin: 8px 0;
+	color: #50575e;
+	font-size: 13px;
+}
+
+.rooster-lms-question__point {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	min-height: 28px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.components-panel__body.is-hidden {
+	display: none;
+}
