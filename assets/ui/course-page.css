@@ -59,7 +59,8 @@
 }
 
 /* Stars (owner 2026-10-19: Rooster One's): one masked row filled up to the average (View::stars() sets --rl-stars-value
-   and --rl-stars-gaps), in em; the empty ones a tint of the text, faint in light and dark (review of 28 Oct 2026). */
+   and --rl-stars-gaps), in em; the empty ones a tint of the text, faint in light and dark (review of 28 Oct 2026). Filled
+   stars and bars: the theme's warning ink, else --rl-star-ink (2 Nov 2026: 3:1 and more in both schemes). */
 .rooster-lms-stars {
 	--rl-star: 1em;
 	--rl-star-gap: 0.15em;
@@ -68,7 +69,7 @@
 	flex: 0 0 auto;
 	width: calc(var(--rl-star) * 5 + var(--rl-star-gap) * 4);
 	height: var(--rl-star);
-	background: linear-gradient(90deg, var(--rl-star-filled, #f59e0b) var(--rl-stars-at), var(--rl-star-empty, color-mix(in srgb, currentcolor 20%, transparent)) var(--rl-stars-at));
+	background: linear-gradient(90deg, var(--rl-star-filled, var(--wp--preset--color--warning-ink, var(--rl-star-ink))) var(--rl-stars-at), var(--rl-star-empty, color-mix(in srgb, currentcolor 20%, transparent)) var(--rl-stars-at));
 	vertical-align: -0.125em;
 	-webkit-mask: var(--rl-star-shape) 0 0 / var(--rl-star) var(--rl-star) space no-repeat;
 	mask: var(--rl-star-shape) 0 0 / var(--rl-star) var(--rl-star) space no-repeat;
@@ -291,7 +292,7 @@
 }
 
 .rooster-lms-reviews__bar-star {
-	color: #f59e0b;
+	color: var(--rl-star-filled, var(--wp--preset--color--warning-ink, var(--rl-star-ink)));
 }
 
 .rooster-lms-reviews__bar-track {
@@ -304,7 +305,7 @@
 .rooster-lms-reviews__bar-fill {
 	display: block;
 	height: 100%;
-	background: #f59e0b;
+	background: var(--rl-star-filled, var(--wp--preset--color--warning-ink, var(--rl-star-ink)));
 }
 
 .rooster-lms-reviews__bar-count {

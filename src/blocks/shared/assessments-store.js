@@ -6,7 +6,7 @@
  * AQ T6r (T6's request 5): the dialog's extra policy fields (printed by the server for the organisation's levels) are
  * shown for the scope's level, filled, locked like free's and saved with them (R74/R75 keep what is not sent); a save
  * is always a PUT (the server deletes a row once nothing is left in it), "Inherit everything" sends every shown field
- * as null; a select set by script redraws its combobox's text.
+ * as null; a select set by script redraws its combobox's text. A quiz's answers (2 Nov 2026): their export.
  */
 import * as interactivity from '@wordpress/interactivity';
 import {
@@ -33,6 +33,7 @@ import {
 	scopeLevel,
 	valueOf,
 } from './assessments-extras'; // AQ T6r.
+import { outcomeOf } from './org-helpers';
 import { askAbout } from './ask'; // FB10: the site's dialog.
 import { lifecycleRun } from './lifecycle-helpers'; // HC-1.1 e.
 
@@ -537,6 +538,37 @@ store( NAMESPACE, {
 				ctx.notice = ctx.messages.noneFound;
 			}
 		} ),
+
+		// A quiz's answers (OrgAnswers, 2 Nov 2026): R87 signs the view's query (context.answers), then the browser
+		// downloads the file (Excel: both views as sheets; CSV: the view on screen).
+		*exportAnswers() {
+			const ctx = getContext();
+			const { ref } = getElement();
+			if ( ! ref || ctx.busy || ! ctx.answers ) {
+				return;
+			}
+			ctx.busy = true;
+			ctx.error = '';
+			let res;
+			try {
+				res = yield api( 'POST', 'reports/answers/exports', {
+					...ctx.answers,
+					format: ref.dataset.format === 'csv' ? 'csv' : 'xlsx',
+				} );
+			} catch ( e ) {
+				res = { ok: false, status: 0, data: null };
+			}
+			ctx.busy = false;
+			const out = outcomeOf( res );
+			if ( out.kind === 'ok' && res.data && res.data.url ) {
+				window.location.assign( res.data.url );
+				return;
+			}
+			ctx.error =
+				out.kind === 'expired'
+					? ctx.messages.expired
+					: out.message || ctx.messages.error;
+		},
 
 		// Extra time (R82): the select named by data-field, for data-user.
 		*saveFactor() {

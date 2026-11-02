@@ -10,16 +10,13 @@ final class MediaSettings {
 
 	public const HEARTBEAT_SEC = 15;
 
-	public const AFTER_COMPLETE = array( 'category', 'next', 'stay' );
-
 	private static ?array $memo = null;
 
 	public static function defaults(): array {
 		return array(
-			'sources'        => MediaSource::slugs(),
-			'strict'         => true,
-			'block_manual'   => true,
-			'after_complete' => self::AFTER_COMPLETE[0],
+			'sources'      => MediaSource::slugs(),
+			'strict'       => true,
+			'block_manual' => true,
 		);
 	}
 
@@ -41,10 +38,6 @@ final class MediaSettings {
 
 	public static function block_manual(): bool {
 		return self::all()['block_manual'];
-	}
-
-	public static function after_complete(): string {
-		return self::all()['after_complete'];
 	}
 
 	public static function required_in_use(): bool {
@@ -74,10 +67,6 @@ final class MediaSettings {
 					$out[ $key ] = $bool;
 				}
 			}
-		}
-		$after = $values['after_complete'] ?? null;
-		if ( is_string( $after ) && in_array( $after, self::AFTER_COMPLETE, true ) ) {
-			$out['after_complete'] = $after;
 		}
 		return $out;
 	}

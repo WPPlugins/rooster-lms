@@ -65,6 +65,7 @@ final class SettingsPage {
 		'rooster_lms_plans'         => 'plans',
 		'rooster_lms_files'         => 'files',
 		'rooster_lms_media'         => 'media',
+		'rooster_lms_lesson_buttons' => 'lesson_buttons',
 		'rooster_lms_community'     => 'community',
 		'rooster_lms_roles'         => 'roles',
 		'rooster_lms_access'        => 'access',
@@ -81,7 +82,7 @@ final class SettingsPage {
 
 	public const TABS = array(
 		'general'      => array( self::SECTION, 'rooster_lms_editing', 'rooster_lms_catalogue', 'rooster_lms_admin_notices' ),
-		'content'      => array( 'rooster_lms_files', 'rooster_lms_media', 'rooster_lms_community', 'rooster_lms_certificates', 'rooster_lms_persons' ),
+		'content'      => array( 'rooster_lms_files', 'rooster_lms_media', 'rooster_lms_lesson_buttons', 'rooster_lms_community', 'rooster_lms_certificates', 'rooster_lms_persons' ),
 		'account'      => array( 'rooster_lms_account', 'rooster_lms_portal' ),
 		'access'       => array( 'rooster_lms_roles', 'rooster_lms_access', 'rooster_lms_plans' ),
 		'emails'       => array( 'rooster_lms_notifications', 'rooster_lms_branding' ),

@@ -46,6 +46,7 @@
   "style": [
     "file:./style-index.css",
     "rooster-lms-ui-base",
+    "rooster-lms-ui-accordion",
     "rooster-lms-ui-button",
     "rooster-lms-ui-badge",
     "rooster-lms-ui-notice",

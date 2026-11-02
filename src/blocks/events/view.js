@@ -8,7 +8,13 @@
  *
  * Without this script the page stays complete: times in the session's zone, links and forms that work.
  */
-import { localTime, moveIndex, viewerZone } from './helpers';
+import {
+	countWords,
+	localTime,
+	matches,
+	moveIndex,
+	viewerZone,
+} from './helpers';
 
 const root = document.documentElement;
 const lang = root.getAttribute( 'lang' ) || '';
@@ -130,8 +136,119 @@ function liveCalendars() {
 		.catch( () => {} );
 }
 
+/**
+ * The filter bar (2 Nov 2026, the owner: "our own filter technique … extremely fast", and an option to apply each
+ * choice at once). Where every event is on the page (data-rl-ev-local), Show, or with data-rl-ev-instant each choice,
+ * filters the cards in the browser with no request: a card hides by its data, the address follows (a link to share),
+ * Clear shows while a filter holds a value, and the count is said politely. Elsewhere data-rl-ev-instant submits the
+ * form on each choice. Without this script the form is a GET form, as before.
+ */
+function filterBars() {
+	document
+		.querySelectorAll( 'form[data-rl-ev-filters]' )
+		.forEach( ( form ) => {
+			const instant = form.hasAttribute( 'data-rl-ev-instant' );
+			if ( ! form.hasAttribute( 'data-rl-ev-local' ) ) {
+				if ( instant ) {
+					form.addEventListener( 'change', () =>
+						form.requestSubmit
+							? form.requestSubmit()
+							: form.submit()
+					);
+				}
+				return;
+			}
+			const host = form.closest( '[data-rl-events]' ) || document;
+			const selects = Array.from(
+				form.querySelectorAll( 'select[data-rl-ev-f]' )
+			);
+			const clear = form.querySelector( '[data-rl-ev-clear]' );
+			const none = host.querySelector( '[data-rl-ev-none]' );
+			const say = host.querySelector( '[data-rl-ev-count]' );
+			const list = ( li, name ) =>
+				( li.getAttribute( name ) || '' )
+					.split( ' ' )
+					.filter( Boolean );
+			const cards = Array.from(
+				host.querySelectorAll( '.rooster-lms-events__item' )
+			).map( ( li ) => [
+				li,
+				{
+					category: list( li, 'data-f-category' ),
+					trainer: list( li, 'data-f-trainer' ),
+					city: [ li.getAttribute( 'data-f-city' ) || '' ],
+					month: [ li.getAttribute( 'data-f-month' ) || '' ],
+					delivery: [ li.getAttribute( 'data-delivery' ) || '' ],
+				},
+			] );
+			const apply = () => {
+				const chosen = {};
+				selects.forEach( ( select ) => {
+					chosen[ select.getAttribute( 'data-rl-ev-f' ) ] =
+						select.value;
+				} );
+				let shown = 0;
+				cards.forEach( ( [ li, card ] ) => {
+					const on = matches( chosen, card );
+					li.hidden = ! on;
+					shown += on ? 1 : 0;
+				} );
+				if ( none ) {
+					none.hidden = shown > 0;
+				}
+				if ( say ) {
+					say.textContent = countWords(
+						shown,
+						say.getAttribute( 'data-rl-ev-one' ),
+						say.getAttribute( 'data-rl-ev-many' )
+					);
+				}
+				if ( clear ) {
+					clear.hidden = ! selects.some(
+						( select ) => '' !== select.value
+					);
+				}
+				const url = new URL( window.location.href );
+				selects.forEach( ( select ) => {
+					if ( select.value ) {
+						url.searchParams.set( select.name, select.value );
+					} else {
+						url.searchParams.delete( select.name );
+					}
+				} );
+				url.searchParams.delete( 'rl_ev_page' );
+				window.history.replaceState(
+					window.history.state,
+					'',
+					url.toString()
+				);
+			};
+			form.addEventListener( 'submit', ( event ) => {
+				event.preventDefault();
+				apply();
+			} );
+			if ( instant ) {
+				form.addEventListener( 'change', apply );
+			}
+			if ( clear ) {
+				clear.addEventListener( 'click', ( event ) => {
+					event.preventDefault();
+					selects.forEach( ( select ) => {
+						select.value = '';
+					} );
+					apply();
+					// Clear hides itself: the focus goes to the first filter, not to the page.
+					if ( selects[ 0 ] ) {
+						selects[ 0 ].focus();
+					}
+				} );
+			}
+		} );
+}
+
 function boot() {
 	rewriteTimes();
+	filterBars();
 	copyLinks();
 	calendarKeys();
 	liveCalendars();

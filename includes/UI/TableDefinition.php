@@ -203,4 +203,8 @@ abstract class TableDefinition {
 	public function language(): string {
 		return '';
 	}
+
+	public function text_size(): ?bool {
+		return null;
+	}
 }

@@ -82,6 +82,26 @@ function player( root ) {
 				}
 				guard.setAttribute( 'data-state', 'done' );
 			} );
+		// The lesson bar's Next, held because the next lesson waited for this one: it leads there now.
+		document
+			.querySelectorAll( '[data-rl-media-next="' + cfg.item + '"]' )
+			.forEach( ( next ) => {
+				const why = next.getAttribute( 'aria-describedby' );
+				next.setAttribute(
+					'href',
+					next.getAttribute( 'data-href' ) || ''
+				);
+				[
+					'role',
+					'aria-disabled',
+					'tabindex',
+					'aria-describedby',
+				].forEach( ( name ) => next.removeAttribute( name ) );
+				const reason = why && document.getElementById( why );
+				if ( reason ) {
+					reason.hidden = true;
+				}
+			} );
 	}
 
 	/**

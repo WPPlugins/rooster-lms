@@ -116,6 +116,15 @@ final class ImportPage {
 	private static function migration_note(): void {
 		Card::footer();
 		Card::note( __( 'Bring your courses, lessons, quizzes, organisations, members, enrolments and progress over from another LMS in one step. It is meant to run once; back up the database first.', 'rooster-lms' ) );
+		if ( current_user_can( \RoosterLMS\Admin\MA\BanksPage::CAP ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- our capability.
+			Card::note_rich(
+				sprintf(
+					/* translators: %s: the link "Export questions". */
+					esc_html__( 'To export questions with their answers to Excel, also those no course uses, and to import them back after changing them offline, open %s.', 'rooster-lms' ),
+					'<a href="' . esc_url( \RoosterLMS\Admin\MA\BanksPage::url( array( 'tab' => \RoosterLMS\Admin\Questions\AllQuestions::TAB ) ) ) . '">' . esc_html__( 'Export questions', 'rooster-lms' ) . '</a>'
+				)
+			);
+		}
 	}
 
 	public static function short_name( Source $source ): string {

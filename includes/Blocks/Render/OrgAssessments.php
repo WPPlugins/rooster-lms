@@ -35,6 +35,10 @@ final class OrgAssessments {
 		if ( is_string( $ctx ) ) {
 			return $ctx;
 		}
+		$answers = $ctx->reports ? OrgAnswers::requested() : 0;
+		if ( $answers > 0 ) {
+			return OrgAnswers::render( $ctx, $answers, $block );
+		}
 		$org  = $ctx->org->id;
 		$lang = Switcher::current();
 		$zone = self::zone( $ctx );
@@ -61,7 +65,7 @@ final class OrgAssessments {
 		$html    = '<h3>' . esc_html__( 'Assessments', 'rooster-lms' ) . '</h3>'
 			. '<p>' . esc_html__( 'Your quizzes follow the site’s settings. Change them for your organisation or for one cohort; whatever you do not change stays inherited.', 'rooster-lms' ) . '</p>'
 			. self::org_all( $org, $items )
-			. self::placements_table( $items, $courses, Pager::with_summary( $page, self::PER_PAGE, count( $items ), $total, static fn( int $n ): string => add_query_arg( self::QUIZZES_ARG, $n ) ) )
+			. self::placements_table( $items, $courses, Pager::with_summary( $page, self::PER_PAGE, count( $items ), $total, static fn( int $n ): string => add_query_arg( self::QUIZZES_ARG, $n ) ), $ctx->reports )
 			. self::cohorts( $cohorts, $counts, $courses, $choices, $zone, Pager::with_summary( $cpage, self::PER_PAGE, count( $cohorts ), count( $all ), static fn( int $n ): string => add_query_arg( self::COHORTS_ARG, $n ) ), self::cohort_views( $states, $cview, $org ), 'archived' === $cview, $org )
 			. self::accommodations( $org )
 			. self::policy_dialog()
@@ -168,7 +172,7 @@ final class OrgAssessments {
 		return false === $time ? '' : $time->setTimezone( $zone )->format( 'Y-m-d H:i' );
 	}
 
-	private static function course_titles( array $ids, string $lang ): array {
+	public static function course_titles( array $ids, string $lang ): array {
 		$ids = array_values( array_unique( array_filter( array_map( 'intval', $ids ) ) ) );
 		$out = array();
 		foreach ( array() === $ids ? array() : Services::posts()->titles( ObjectType::COURSE, $ids, $lang ) as $id => $row ) {
@@ -197,7 +201,7 @@ final class OrgAssessments {
 			. '</section>';
 	}
 
-	private static function placements_table( array $items, array $courses, string $pages = '' ): string {
+	private static function placements_table( array $items, array $courses, string $pages = '', bool $answers = false ): string {
 		$html = '<section class="rooster-lms-org-assessments__quizzes" aria-labelledby="rooster-lms-assess-quizzes"><h4 id="rooster-lms-assess-quizzes">' . esc_html__( 'Quizzes', 'rooster-lms' ) . '</h4>';
 		if ( array() === $items ) {
 			return $html . '<p class="rooster-lms-notice">' . esc_html__( 'Your catalogue has no quizzes yet.', 'rooster-lms' ) . '</p></section>';
@@ -227,7 +231,9 @@ final class OrgAssessments {
 				. '<td>' . self::cell( self::value_text( 'window', $e['window'] ?? null ), array( 'window' ), $sources, $locks ) . '</td>'
 				. '<td>' . self::cell( self::value_text( 'max_attempts', $e['max_attempts'] ?? null ), array( 'max_attempts' ), $sources, $locks ) . '</td>'
 				. '<td>' . esc_html( $withheld ) . '</td>'
-				. '<td><button type="button" class="rooster-lms-button rooster-lms-button--outline rooster-lms-button--sm" data-wp-on--click="actions.openPolicy" data-item="' . esc_attr( (string) $item['item_id'] ) . '" data-cohort="0" data-title="' . esc_attr( $title ) . '">' . esc_html__( 'Change for our organisation', 'rooster-lms' ) . '</button></td>'
+				. '<td><span class="rooster-lms-org-assessments__quiz-actions"><button type="button" class="rooster-lms-button rooster-lms-button--outline rooster-lms-button--sm" data-wp-on--click="actions.openPolicy" data-item="' . esc_attr( (string) $item['item_id'] ) . '" data-cohort="0" data-title="' . esc_attr( $title ) . '">' . esc_html__( 'Change for our organisation', 'rooster-lms' ) . '</button>'
+				. ( $answers ? '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-button--sm" href="' . esc_url( BlocksRequest::url( array( OrgAnswers::ARG => (int) $item['item_id'] ), array( self::QUIZZES_ARG ) ) ) . '">' . esc_html__( 'Answers', 'rooster-lms' ) . '<span class="screen-reader-text"> ' . esc_html( $title ) . '</span></a>' : '' )
+				. '</span></td>'
 				. '</tr>';
 		}
 		return $html . Ui::table_scroll( '', 'rooster-lms-assess-quizzes' ) . '<table class="rooster-lms-table rooster-lms-org-assessments__table"><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table></div>' . $pages . '</section>';

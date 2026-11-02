@@ -390,7 +390,7 @@ final class QuizRepository {
 		return $out;
 	}
 
-	private static function view_meta( QuestionDisplay $d, ?QuestionKey $key, bool $required = false, int $version = 0 ): array {
+	public static function view_meta( QuestionDisplay $d, ?QuestionKey $key, bool $required = false, int $version = 0 ): array {
 		$meta = array();
 		if ( $required || ! empty( $d->meta['required'] ) ) {
 			$meta['required'] = true;

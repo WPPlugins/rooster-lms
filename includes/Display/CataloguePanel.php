@@ -166,7 +166,8 @@ final class CataloguePanel {
 	}
 
 	private static function group( string $slug, string $title, string $items ): string {
-		return '<details class="rooster-lms-catalogue-filters__group" data-group="' . esc_attr( $slug ) . '" open>'
+		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
+		return '<details class="rooster-lms-catalogue-filters__group rooster-lms-acc" data-group="' . esc_attr( $slug ) . '" open>'
 			. '<summary class="rooster-lms-catalogue-filters__title">' . esc_html( $title ) . '</summary>'
 			. '<div class="rooster-lms-catalogue-filters__set" role="group" aria-label="' . esc_attr( $title ) . '"><ul class="rooster-lms-catalogue-filters__options">' . $items . '</ul></div></details>';
 	}

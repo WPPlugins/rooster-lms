@@ -40,6 +40,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		months,
 		group,
 		showFilters,
+		applyOnChange,
 		showPrice,
 		showPlaces,
 		ctaStyle,
@@ -256,6 +257,17 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ showFilters }
 						onChange={ set( 'showFilters' ) }
 					/>
+					{ showFilters && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Apply each choice at once (no Show button)',
+								'rooster-lms'
+							) }
+							checked={ !! applyOnChange }
+							onChange={ set( 'applyOnChange' ) }
+						/>
+					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Show the price', 'rooster-lms' ) }

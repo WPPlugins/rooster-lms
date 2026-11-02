@@ -268,7 +268,7 @@ final class RegradePage {
 		return Field::row(
 			__( 'Notifications', 'rooster-lms' ),
 			Ui::check( '<input type="checkbox" name="notify" value="1" />', esc_html__( 'Notify the learners whose result changed', 'rooster-lms' ) ),
-			'',
+			\RoosterLMS\Core\Settings::get( 'points_enabled' ) ? __( 'Applying also sets the Quiz passed and Perfect quiz points of each learner to what their new results give.', 'rooster-lms' ) : '',
 			array(
 				'id'     => $id,
 				'layout' => 'check',

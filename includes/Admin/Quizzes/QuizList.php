@@ -62,6 +62,54 @@ final class QuizList {
 
 	private array $only = array();
 
+	private int $whole = 0;
+
+	public function load_whole( int $max ): void {
+		$this->whole = max( 1, $max );
+		$this->load();
+	}
+
+	public static function file_columns(): array {
+		return array(
+			'title'     => __( 'Quiz', 'rooster-lms' ),
+			'mode'      => __( 'Mode', 'rooster-lms' ),
+			'courses'   => __( 'Courses', 'rooster-lms' ),
+			'in_course' => __( 'In a course', 'rooster-lms' ),
+			'questions' => __( 'Questions', 'rooster-lms' ),
+			'attempts'  => __( 'Attempts', 'rooster-lms' ),
+			'pending'   => __( 'To grade', 'rooster-lms' ),
+			'last'      => __( 'Last attempt', 'rooster-lms' ),
+			'status'    => __( 'Status', 'rooster-lms' ),
+			'created'   => __( 'Created', 'rooster-lms' ),
+			'id'        => __( 'ID', 'rooster-lms' ),
+		);
+	}
+
+	public function file_rows(): array {
+		$out = array();
+		foreach ( $this->rows as $row ) {
+			$unit    = (int) $row['id'];
+			$mode    = QuizMode::tryFrom( (int) $row['quiz_mode'] ) ?? QuizMode::GRADED;
+			$courses = QuizMode::BANK === $mode ? array() : array_values( array_unique( array_map( static fn( array $chip ): string => (string) $chip['title'], $this->chip_list( $unit ) ) ) );
+			$status  = get_post_status_object( (string) $row['post_status'] );
+			$last    = (string) ( $this->figures['last'][ $unit ] ?? '' );
+			$out[]   = array(
+				'title'     => $this->title( $row ),
+				'mode'      => $mode->label(),
+				'courses'   => implode( "\n", $courses ),
+				'in_course' => array() !== $courses ? __( 'Yes', 'rooster-lms' ) : __( 'No', 'rooster-lms' ),
+				'questions' => (int) ( $this->figures['questions'][ $unit ] ?? 0 ),
+				'attempts'  => QuizMode::BANK === $mode ? '' : (int) ( $this->figures['attempts'][ $unit ] ?? 0 ),
+				'pending'   => QuizMode::BANK === $mode ? '' : (int) ( $this->figures['pending'][ $unit ] ?? 0 ),
+				'last'      => '' !== $last ? Format::datetime( $last ) : '',
+				'status'    => null !== $status ? (string) $status->label : (string) $row['post_status'],
+				'created'   => '' !== (string) ( $row['post_date'] ?? '' ) ? Format::datetime( (string) $row['post_date'] ) : '',
+				'id'        => $unit,
+			);
+		}
+		return $out;
+	}
+
 	public function only( array $units ): self {
 		$this->only = array_values( array_filter( array_map( 'intval', $units ) ) );
 		return $this;
@@ -121,7 +169,7 @@ final class QuizList {
 		$table       = new QuizzesTable();
 		$this->table = $table;
 		$page        = null;
-		if ( array() === $this->only ) {
+		if ( array() === $this->only && 0 === $this->whole ) {
 			$view = array_intersect_key( $filters, array_flip( array( 'placed' ) ) ) + array(
 				'status' => 'trash' === $this->state['view'] ? 'trash' : '',
 				'mode'   => 'banks' === $this->state['view'] ? 'bank' : '',
@@ -132,7 +180,9 @@ final class QuizList {
 				$this->local = true;
 			}
 		}
-		$query = new TableQuery( $this->state['paged'], self::PER_PAGE, 'title', 'asc', $this->state['s'], $filters );
+		$query = $this->whole > 0
+			? new TableQuery( 1, $this->whole, 'title', 'asc', $this->state['s'], $filters )
+			: new TableQuery( $this->state['paged'], self::PER_PAGE, 'title', 'asc', $this->state['s'], $filters );
 		$page  = $page ?? $table->page( $query );
 		if ( ! $this->local && array() === $page->rows && $this->state['paged'] > 1 && $page->total > 0 ) {
 			$this->state['paged'] = (int) ceil( $page->total / self::PER_PAGE );
@@ -431,7 +481,7 @@ final class QuizList {
 		}
 		$status = get_post_status_object( (string) $row['post_status'] );
 		$cells  = array(
-			'courses'   => array( 'html' => QuizMode::BANK === $mode ? '<span class="rooster-lms-muted">' . esc_html__( 'Never in a course', 'rooster-lms' ) . '</span>' : self::chips_html( $unit, $title, $this->chip_list( $unit ), 'trash' !== $this->state['view'] ) ),
+			'courses'   => array( 'html' => QuizMode::BANK === $mode ? '<span class="rooster-lms-muted">(' . esc_html__( 'Never in a course', 'rooster-lms' ) . ')</span>' : self::chips_html( $unit, $title, $this->chip_list( $unit ), 'trash' !== $this->state['view'] ) ),
 			'mode'      => array( 'html' => self::mode_html( $mode ) ),
 			'questions' => Format::number( (int) ( $this->figures['questions'][ $unit ] ?? 0 ) ),
 			'required'  => $settings->require_all ? __( 'All', 'rooster-lms' ) : ( $required > 0 ? Format::number( $required ) : '—' ),
@@ -488,7 +538,7 @@ final class QuizList {
 			return self::chips_kit( $unit, $quiz, $chips, $add );
 		}
 		if ( array() === $chips ) {
-			return '<span class="rooster-lms-quiz-chips is-empty" data-rl-quiz-chips="' . (int) $unit . '"><span class="rooster-lms-muted">' . esc_html__( 'Not in any course', 'rooster-lms' ) . '</span></span>';
+			return '<span class="rooster-lms-quiz-chips is-empty" data-rl-quiz-chips="' . (int) $unit . '"><span class="rooster-lms-muted">(' . esc_html__( 'Not in any course', 'rooster-lms' ) . ')</span></span>';
 		}
 		$html = '<span class="rooster-lms-quiz-chips" data-rl-quiz-chips="' . (int) $unit . '">';
 		foreach ( $chips as $chip ) {
@@ -529,7 +579,7 @@ final class QuizList {
 			)
 		) . '</span>' : '';
 		if ( array() === $chips ) {
-			return '<span class="rooster-admin-chips is-empty" data-rl-quiz-chips="' . (int) $unit . '"><span class="rooster-admin-chips__list"><span class="rooster-lms-muted">' . esc_html__( 'Not in any course', 'rooster-lms' ) . '</span></span>' . $action . '</span>';
+			return '<span class="rooster-admin-chips is-empty" data-rl-quiz-chips="' . (int) $unit . '"><span class="rooster-admin-chips__list"><span class="rooster-lms-muted">(' . esc_html__( 'Not in any course', 'rooster-lms' ) . ')</span></span>' . $action . '</span>';
 		}
 		$html = '<span class="rooster-admin-chips" data-rl-quiz-chips="' . (int) $unit . '"><span class="rooster-admin-chips__list">';
 		foreach ( $chips as $chip ) {

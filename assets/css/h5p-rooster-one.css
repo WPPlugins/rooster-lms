@@ -29,6 +29,9 @@
 	--rl-h5p-btn-bg: var(--rl-h5p-cta);
 	--rl-h5p-btn-fg: var(--rl-h5p-cta-fg);
 	--rl-h5p-btn-line: var(--rl-h5p-cta);
+	/* Hover, press: towards the theme's away colour, as its buttons (2 Nov 2026). */
+	--rl-h5p-cta-hover: color-mix(in srgb, var(--rl-h5p-cta) 85%, var(--wp--custom--rooster--button--away, var(--rl-h5p-fg)));
+	--rl-h5p-cta-press: color-mix(in srgb, var(--rl-h5p-cta) 70%, var(--wp--custom--rooster--button--away, var(--rl-h5p-fg)));
 
 		--h5p-theme-font-name: var(--rl-h5p-font);
 	--h5p-theme-background: var(--rl-h5p-bg);
@@ -46,8 +49,9 @@
 	--h5p-theme-secondary-contrast-cta: var(--rl-h5p-fg);
 	--h5p-theme-secondary-contrast-cta-hover: var(--rl-h5p-cta-fg); 	--h5p-theme-alternative-base: var(--rl-h5p-subtle);
 	--h5p-theme-alternative-light: color-mix(in srgb, var(--rl-h5p-subtle) 50%, var(--rl-h5p-bg));
-	--h5p-theme-alternative-dark: var(--rl-h5p-line);
-	--h5p-theme-alternative-darker: var(--rl-h5p-line-strong);
+	/* Opaque: H5P reads these through hsl(from … / 1), which drops the alpha (2 Nov 2026). */
+	--h5p-theme-alternative-dark: color-mix(in srgb, var(--rl-h5p-fg) 14%, var(--rl-h5p-bg));
+	--h5p-theme-alternative-darker: color-mix(in srgb, var(--rl-h5p-fg) 24%, var(--rl-h5p-bg));
 	--h5p-theme-stroke-1: var(--rl-h5p-line-strong);
 	--h5p-theme-stroke-2: var(--rl-h5p-line);
 	--h5p-theme-stroke-3: var(--rl-h5p-line-strong);
@@ -137,14 +141,15 @@
 
 :is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-joubelui-button:not(.h5p-theme-secondary-cta, .h5p-theme-button):is(:hover, :focus),
 :is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-theme-primary-cta:hover:not(:disabled) {
-	border-color: var(--h5p-theme-main-cta-light);
-	background: var(--h5p-theme-main-cta-light);
+	border-color: var(--rl-h5p-cta-hover);
+	background: var(--rl-h5p-cta-hover);
 	color: var(--h5p-theme-contrast-cta);
 }
 
-:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-joubelui-button:not(.h5p-theme-secondary-cta, .h5p-theme-button):active {
-	border-color: var(--h5p-theme-main-cta-dark);
-	background: var(--h5p-theme-main-cta-dark);
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-joubelui-button:not(.h5p-theme-secondary-cta, .h5p-theme-button):active,
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-theme-primary-cta:active:not(:disabled) {
+	border-color: var(--rl-h5p-cta-press);
+	background: var(--rl-h5p-cta-press);
 	box-shadow: none;
 }
 
@@ -248,6 +253,18 @@
 	border-bottom: 2px dashed var(--rl-h5p-control-line);
 	border-radius: var(--rl-h5p-r-control) var(--rl-h5p-r-control) 0 0;
 	background: var(--rl-h5p-subtle);
+}
+
+/* Drag cards: one border round the whole card, the handle inside it without a ring; focus keeps the radius (2 Nov 2026). */
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-draggable.h5p-draggable--has-handle::before {
+	box-shadow: none !important;
+	border-radius: calc(var(--h5p-theme-border-radius-medium) - var(--border-width, 2px)) 0 0 calc(var(--h5p-theme-border-radius-medium) - var(--border-width, 2px)) !important;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget) .h5p-draggable:focus-visible {
+	border-radius: var(--h5p-theme-border-radius-medium) !important;
+	outline: 2px solid var(--h5p-theme-focus) !important;
+	outline-offset: 2px !important;
 }
 
 /* FE-I1 (one icon set, Lucide): H5P's icon font in its Check and ordering buttons gives way to Lucide masks in currentcolor; the ordering buttons inside .h5p-sort-paragraphs, to outweigh H5P's later sheet. */

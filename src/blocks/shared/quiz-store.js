@@ -302,10 +302,13 @@ function ensureReviewStyles() {
  * Shows a try's result (DEMO-D11): the server's review under the form, each question's verdict at its end, the focus
  * on the result's heading; "Try again" reloads the page.
  *
- * @param {HTMLFormElement} form The answer form.
- * @param {Object}          data The try route's answer {html, verdicts}.
+ * A practice question's "Try again" clears the result and gives the form back, the focus on its first field.
+ *
+ * @param {HTMLFormElement} form     The answer form.
+ * @param {Object}          data     The try route's answer {html, verdicts}.
+ * @param {boolean}         practice A practice question (the page stays).
  */
-function showTry( form, data ) {
+function showTry( form, data, practice = false ) {
 	const root = form.closest( '[data-wp-interactive]' ) || form.parentNode;
 	const region = root ? root.querySelector( '[data-rl-try-result]' ) : null;
 	if ( ! region ) {
@@ -331,7 +334,21 @@ function showTry( form, data ) {
 		box.appendChild( mark );
 	} );
 	const again = region.querySelector( '[data-rl-try-again]' );
-	if ( again ) {
+	if ( again && practice ) {
+		again.addEventListener( 'click', () => {
+			region.hidden = true;
+			region.innerHTML = '';
+			form.querySelectorAll( '.rooster-lms-quiz__try-verdict' ).forEach(
+				( el ) => el.remove()
+			);
+			const first = form.querySelector(
+				'input:not([type="hidden"]), select, textarea, button'
+			);
+			if ( first ) {
+				first.focus();
+			}
+		} );
+	} else if ( again ) {
 		again.addEventListener( 'click', () => window.location.reload() );
 	}
 	const heading = region.querySelector( '.rooster-lms-quiz__try-heading' );
@@ -362,6 +379,41 @@ async function tryAnswers( ctx, form ) {
 			typeof res.data.html === 'string'
 		) {
 			showTry( form, res.data );
+		} else {
+			ctx.error = out.message || ctx.messages.error;
+		}
+	} catch ( e ) {
+		ctx.error = ctx.messages.error;
+	}
+	ctx.busy = false;
+	ctx.notice = '';
+}
+
+/**
+ * A practice question (a question block placed outside a quiz; owner 2 Nov 2026): the answer checked on the server
+ * against the block's key in the page's content, nothing saved; the review appears under the form.
+ *
+ * @param {Object}          ctx  Block context (postId, question).
+ * @param {HTMLFormElement} form The answer form.
+ * @return {Promise<void>} Done.
+ */
+async function checkPractice( ctx, form ) {
+	ctx.busy = true;
+	ctx.error = '';
+	ctx.notice = ctx.messages.checking || '';
+	try {
+		const res = await post( 'practice/check', {
+			post: ctx.postId,
+			question: ctx.question,
+			answers: buildAnswers( fieldsOf( form ) ),
+		} );
+		const out = outcomeOf( res );
+		if (
+			out.kind === 'ok' &&
+			res.data &&
+			typeof res.data.html === 'string'
+		) {
+			showTry( form, res.data, true );
 		} else {
 			ctx.error = out.message || ctx.messages.error;
 		}
@@ -905,6 +957,10 @@ store( NAMESPACE, {
 			if ( ctx.state === 'try' ) {
 				// DEMO-D11: checked, nothing final, so nothing to confirm.
 				yield tryAnswers( ctx, form );
+				return;
+			}
+			if ( ctx.state === 'practice' ) {
+				yield checkPractice( ctx, form );
 				return;
 			}
 			// A last check before answers are final, in the site's dialog with the answered count and the attempt it

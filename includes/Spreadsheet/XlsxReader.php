@@ -39,10 +39,43 @@ final class XlsxReader {
 		return new Sheet( $info['date1904'], static fn() => $rows );
 	}
 
+	public static function sheets( string $path, int $max_rows = 2000, int $max_sheets = 300 ): array {
+		$zip = ZipReader::open( $path );
+		if ( ! $zip->has( 'xl/workbook.xml' ) ) {
+			self::reject( 'type' );
+		}
+		$info = self::workbook( $zip->read( 'xl/workbook.xml', self::MAX_ENTRY ) );
+		if ( count( $info['sheets'] ) > $max_sheets ) {
+			self::reject( 'size' );
+		}
+		$rels    = $zip->has( 'xl/_rels/workbook.xml.rels' ) ? $zip->read( 'xl/_rels/workbook.xml.rels', self::MAX_ENTRY ) : '';
+		$strings = $zip->has( 'xl/sharedStrings.xml' ) ? self::shared_strings( $zip->read( 'xl/sharedStrings.xml', self::MAX_ENTRY ) ) : array();
+		$out     = array();
+		foreach ( $info['sheets'] as $i => $sheet ) {
+			$target = 'xl/worksheets/sheet' . ( $i + 1 ) . '.xml';
+			if ( '' !== $sheet['rid'] && '' !== $rels ) {
+				$found = self::relation( $rels, $sheet['rid'] );
+				if ( '' !== $found ) {
+					$target = str_starts_with( $found, '/' ) ? ltrim( $found, '/' ) : 'xl/' . $found;
+				}
+			}
+			if ( ! $zip->has( $target ) ) {
+				continue;
+			}
+			$rows  = self::rows( $zip->read( $target, self::MAX_ENTRY ), $strings, $max_rows );
+			$out[] = array(
+				'name'  => $sheet['name'],
+				'sheet' => new Sheet( $info['date1904'], static fn() => $rows ),
+			);
+		}
+		return $out;
+	}
+
 	private static function workbook( string $xml ): array {
 		$out    = array(
 			'date1904' => false,
 			'rid'      => '',
+			'sheets'   => array(),
 		);
 		$reader = self::reader( $xml );
 		while ( self::next( $reader ) ) {
@@ -52,8 +85,13 @@ final class XlsxReader {
 			if ( 'workbookPr' === $reader->localName ) {
 				$flag            = strtolower( (string) $reader->getAttribute( 'date1904' ) );
 				$out['date1904'] = in_array( $flag, array( '1', 'true' ), true );
-			} elseif ( 'sheet' === $reader->localName && '' === $out['rid'] ) {
-				$out['rid'] = (string) $reader->getAttributeNs( 'id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships' );
+			} elseif ( 'sheet' === $reader->localName ) {
+				$rid             = (string) $reader->getAttributeNs( 'id', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships' );
+				$out['rid']      = '' === $out['rid'] ? $rid : $out['rid'];
+				$out['sheets'][] = array(
+					'name' => (string) $reader->getAttribute( 'name' ),
+					'rid'  => $rid,
+				);
 			}
 		}
 		$reader->close();

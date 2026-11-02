@@ -225,14 +225,22 @@ final class Guidance {
 		$id     = (string) ( $opts['id'] ?? wp_unique_id( 'rooster-admin-export-' ) );
 		$scope  = (string) ( $opts['scope'] ?? '' );
 		$reason = (string) ( $opts['reason'] ?? '' );
-		$descr  = trim( ( '' !== $scope ? $id . '-scope' : '' ) . ( '' !== $reason ? ' ' . $id . '-why' : '' ) );
+		$prefix = (string) preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $opts['prefix'] ?? '' ) );
+		$cols   = 'visible' === ( $opts['columns'] ?? '' ) ? $prefix . 'columns' : '';
+		$sheets = 'sheets' === ( $opts['views'] ?? '' ) ? $prefix . 'sheets' : '';
+		$shown  = '' !== $cols && is_array( $opts['shown'] ?? null ) ? implode( ',', array_filter( array_map( 'strval', $opts['shown'] ), static fn( string $key ): bool => 1 === preg_match( self::KEY_PATTERN, $key ) ) ) : '';
+		$words  = '' !== $sheets ? (string) ( $opts['sheets'] ?? __( 'Every view, one sheet each', 'rooster-lms' ) ) : '';
 		$html   = '';
 		foreach ( array( 'csv' => __( 'Export CSV', 'rooster-lms' ), 'xlsx' => __( 'Export XLSX', 'rooster-lms' ) ) as $format => $label ) {
 			$url   = (string) ( $opts[ $format ] ?? '' );
+			$own   = 'xlsx' === $format && '' !== $words;
+			$url   = '' !== $url && '' !== $shown ? add_query_arg( $cols, rawurlencode( $shown ), $url ) : $url;
+			$url   = '' !== $url && $own ? add_query_arg( $sheets, '1', $url ) : $url;
 			$attrs = ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() ) + array( 'data-ra-export' => $format );
-			if ( '' !== $scope ) {
-				$attrs['data-ra-tip'] = $scope;
+			if ( '' !== $scope || $own ) {
+				$attrs['data-ra-tip'] = trim( $scope . ( $own ? ' ' . $words : '' ) );
 			}
+			$descr = trim( ( '' !== $scope ? $id . '-scope' : '' ) . ( $own ? ' ' . $id . '-sheets' : '' ) . ( '' !== $reason ? ' ' . $id . '-why' : '' ) );
 			if ( '' !== $descr ) {
 				$attrs['aria-describedby'] = $descr;
 			}
@@ -249,8 +257,11 @@ final class Guidance {
 		}
 		/* translators: %s: how many rows are ticked. */
 		$picked = (string) ( $opts['picked'] ?? __( 'Exports the %s rows you ticked', 'rooster-lms' ) );
-		return '<span class="rooster-admin-export" data-ra-scope="' . esc_attr( $scope ) . '" data-ra-picked="' . esc_attr( $picked ) . '"' . ( '' !== $scope ? ' data-ra-scope-id="' . esc_attr( $id . '-scope' ) . '"' : '' ) . '>' . $html
+		return '<span class="rooster-admin-export" data-ra-scope="' . esc_attr( $scope ) . '" data-ra-picked="' . esc_attr( $picked ) . '"' . ( '' !== $scope ? ' data-ra-scope-id="' . esc_attr( $id . '-scope' ) . '"' : '' )
+			. ( '' !== $cols ? ' data-ra-export-columns="' . esc_attr( $cols ) . '"' : '' )
+			. ( '' !== $sheets ? ' data-ra-export-views="' . esc_attr( $sheets ) . '" data-ra-sheets="' . esc_attr( $words ) . '" data-ra-sheets-id="' . esc_attr( $id . '-sheets' ) . '"' : '' ) . '>' . $html
 			. ( '' !== $scope ? '<span class="screen-reader-text" id="' . esc_attr( $id . '-scope' ) . '">' . esc_html( $scope ) . '</span>' : '' )
+			. ( '' !== $words ? '<span class="screen-reader-text" id="' . esc_attr( $id . '-sheets' ) . '">' . esc_html( $words ) . '</span>' : '' )
 			. ( '' !== $reason ? '<span class="rooster-admin-export__why" id="' . esc_attr( $id . '-why' ) . '">' . esc_html( $reason ) . '</span>' : '' ) . '</span>';
 	}
 

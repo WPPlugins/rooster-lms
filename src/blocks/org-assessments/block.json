@@ -34,6 +34,6 @@
 		"interactivity": true
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-ui-tabs", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-dialog", "rooster-lms-portal" ],
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-card", "rooster-lms-ui-tabs", "rooster-lms-ui-form", "rooster-lms-ui-notice", "rooster-lms-ui-dialog", "rooster-lms-ui-toggle", "rooster-lms-portal" ],
 	"viewScriptModule": "file:./view.js"
 }

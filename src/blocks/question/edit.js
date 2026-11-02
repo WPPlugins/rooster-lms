@@ -1335,12 +1335,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 			<div { ...useBlockProps() }>
 				{ postType && postType !== 'rooster_quiz' && (
 					<Notice
-						status="warning"
+						status="info"
 						isDismissible={ false }
 						className="rooster-lms-question__problem"
 					>
 						{ __(
-							'Questions only count inside a quiz. Move this block into a quiz post.',
+							'Outside a quiz this question is for practice: visitors answer it and press Check, nothing is saved, and checking shows the right answer. Do not reuse a graded quiz question here.',
 							'rooster-lms'
 						) }
 					</Notice>

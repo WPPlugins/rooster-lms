@@ -23,7 +23,7 @@ final class CommunitySettings {
 
 	public const ELIGIBILITY = array( 'enrolled', 'progress', 'completed' );
 
-	public const QA_PLACES = array( 'panel', 'end' );
+	public const QA_PLACES = array( 'panel', 'corner', 'end' );
 
 	public static function all(): array {
 		$stored = get_option( self::OPTION, array() );

@@ -238,5 +238,5 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-badge", "rooster-lms-ui-notice" ]
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-accordion", "rooster-lms-ui-badge", "rooster-lms-ui-notice" ]
 }

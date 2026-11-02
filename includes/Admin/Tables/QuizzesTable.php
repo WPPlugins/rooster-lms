@@ -33,6 +33,7 @@ final class QuizzesTable extends AdminTable {
 		3 => AdminModule::REGRADE_SLUG,
 		4 => AdminModule::REEVALUATE_SLUG,
 		5 => AdminModule::TIMING_SLUG,
+		6 => AdminModule::ANSWERS_SLUG,
 	);
 
 	private const COURSE_LIMIT = 500;
@@ -230,7 +231,7 @@ final class QuizzesTable extends AdminTable {
 			'u.unit_type = %d AND p.post_type = %s AND p.post_status IN (' . implode( ',', array_fill( 0, count( $statuses ), '%s' ) ) . ')',
 			array_merge( array( UnitType::QUIZ->value, PostTypes::QUIZ ), $statuses )
 		);
-		$where = $where->add( self::scope_sql( get_current_user_id() ) );
+		$where  = $where->add( self::scope_sql( get_current_user_id() ) );
 		$course = (int) $q->filter( 'course' );
 		if ( $course > 0 ) {
 			$where = $where->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i i WHERE i.unit_id = u.id AND i.course_id = %d AND i.state = 1 )', Db::table( 'items' ), $course ) );
@@ -249,7 +250,7 @@ final class QuizzesTable extends AdminTable {
 			$where = $where->add( SqlPart::of( ' AND u.quiz_mode <> %d AND NOT EXISTS ( SELECT 1 FROM %i i WHERE i.unit_id = u.id AND i.state = 1 )', QuizMode::BANK->value, Db::table( 'items' ) ) );
 		}
 		if ( '' !== $q->search ) {
-			$like   = '%' . $wpdb->esc_like( $q->search ) . '%';
+			$like  = '%' . $wpdb->esc_like( $q->search ) . '%';
 			$where = $where->add( SqlPart::of( ' AND ( p.post_title LIKE %s OR EXISTS ( SELECT 1 FROM %i os JOIN %i ps ON ps.ID = os.post_id WHERE os.object_type = %d AND os.object_id = u.id AND ps.post_status <> %s AND ps.post_title LIKE %s ) )', $like, Db::table( 'object_posts' ), $wpdb->posts, ObjectType::UNIT->value, 'trash', $like ) );
 		}
 		$dir   = 'desc' === $q->order ? 'DESC' : 'ASC';

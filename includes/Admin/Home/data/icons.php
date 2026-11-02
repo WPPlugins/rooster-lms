@@ -234,6 +234,14 @@ return array(
 		array( 'path', 'd', 'M12 17h.01' ),
 		array( 'path', 'd', 'M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3' ),
 	),
+	'file-spreadsheet'     => array(
+		array( 'path', 'd', 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z' ),
+		array( 'path', 'd', 'M14 2v4a2 2 0 0 0 2 2h4' ),
+		array( 'path', 'd', 'M8 13h2' ),
+		array( 'path', 'd', 'M14 13h2' ),
+		array( 'path', 'd', 'M8 17h2' ),
+		array( 'path', 'd', 'M14 17h2' ),
+	),
 	'file-text'            => array(
 		array( 'path', 'd', 'M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z' ),
 		array( 'path', 'd', 'M14 2v5a1 1 0 0 0 1 1h5' ),
@@ -345,6 +353,12 @@ return array(
 	'link'                 => array(
 		array( 'path', 'd', 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71' ),
 		array( 'path', 'd', 'M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' ),
+	),
+	'list-check'           => array(
+		array( 'path', 'd', 'M16 5H3' ),
+		array( 'path', 'd', 'M16 12H3' ),
+		array( 'path', 'd', 'M11 19H3' ),
+		array( 'path', 'd', 'm15 18 2 2 4-4' ),
 	),
 	'list-checks'          => array(
 		array( 'path', 'd', 'M13 5h8' ),

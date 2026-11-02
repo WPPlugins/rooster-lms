@@ -1025,6 +1025,37 @@
 			clearSelection( frame );
 			return;
 		}
+		// The library's export (0.76.0, columns => visible): a link naming the request's columns argument
+		// (data-rl-export-columns) gets the shown columns' keys, in their order, before it is followed.
+		const columnsLink = target.closest( 'a[data-rl-export-columns]' );
+		if ( columnsLink ) {
+			const state = stateOf( frame );
+			const hide = prefs( state.id ).hide;
+			const shown = (
+				Array.isArray( state.columns ) ? state.columns : []
+			)
+				.filter( ( column ) => {
+					if ( ! column || ! column.key ) {
+						return false;
+					}
+					if ( Array.isArray( hide ) ) {
+						return ! (
+							column.hideable && hide.indexOf( column.key ) > -1
+						);
+					}
+					return false !== column.visible;
+				} )
+				.map( ( column ) => column.key );
+			try {
+				const url = new URL( columnsLink.href, root.location.href );
+				url.searchParams.set(
+					columnsLink.getAttribute( 'data-rl-export-columns' ),
+					shown.join( ',' )
+				);
+				columnsLink.href = url.toString();
+			} catch ( e ) {}
+			return;
+		}
 		const exporter = target.closest( '[data-rl-export]' );
 		if ( exporter ) {
 			event.preventDefault();

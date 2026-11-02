@@ -19,6 +19,11 @@ return array(
 			'desc'     => __( 'A quiz\'s or bank\'s questions as a list, each opened in place, or as a table grouped by category with the editor beside it: reorder, duplicate, copy to other quizzes', 'rooster-lms' ),
 			'keywords' => 'questions list table designer editor reorder duplicate copy ερωτήσεις λίστα πίνακας σχεδιαστής επεξεργασία',
 		),
+		'all'        => array(
+			'title'    => __( 'All questions', 'rooster-lms' ),
+			'desc'     => __( 'Every question of every quiz and bank with its answers and the right ones: filter, search, export to Excel or print a test paper or an answer key', 'rooster-lms' ),
+			'keywords' => 'all questions answers correct export excel xlsx csv print paper test answer key όλες οι ερωτήσεις απαντήσεις σωστές εξαγωγή εκτύπωση',
+		),
 	),
 	'cards' => array(
 		'questions'  => array(
@@ -49,6 +54,24 @@ return array(
 			'desc'     => __( 'Open a bank to edit its questions, and see which quizzes draw from it', 'rooster-lms' ),
 			'keywords' => 'banks questions quizzes edit τράπεζες',
 			'listed'   => false,
+		),
+		'all_questions' => array(
+			'tab'      => 'all',
+			'title'    => __( 'All questions', 'rooster-lms' ),
+			'desc'     => __( 'One row per question: its quiz or bank, type, text, answers with the right ones ticked and the right answer in words', 'rooster-lms' ),
+			'keywords' => 'questions answers correct type category quiz bank ερωτήσεις απαντήσεις σωστή',
+		),
+		'all_options'   => array(
+			'tab'      => 'all',
+			'title'    => __( 'Answer options', 'rooster-lms' ),
+			'desc'     => __( 'One row per answer option of the questions shown: whether it is right, its question and its quiz or bank', 'rooster-lms' ),
+			'keywords' => 'answer options choices correct επιλογές απαντήσεων σωστή',
+		),
+		'all_import'    => array(
+			'tab'      => 'all',
+			'title'    => __( 'Import from Excel', 'rooster-lms' ),
+			'desc'     => __( 'Upload the workbook of a sheet per quiz after changing it offline: preview the changed, new and refused questions, apply, undo', 'rooster-lms' ),
+			'keywords' => 'import excel xlsx upload questions answers offline changes preview undo εισαγωγή excel ερωτήσεις αλλαγές αναίρεση',
 		),
 		'categories' => array(
 			'tab'      => 'categories',

@@ -1131,6 +1131,7 @@ final class OrgTabs {
 					),
 					self::notify_above_root_row( $org ),
 					self::portal_tabs_row( $org ),
+					self::lesson_buttons_row( $org ),
 				)
 			),
 			Kses::admin()
@@ -1223,6 +1224,33 @@ final class OrgTabs {
 			'<input type="hidden" name="portal_tabs_marker" value="1" /><div class="rooster-lms-portal-tabs">' . $tabs . '</div>',
 			__( 'Which tabs this organisation\'s portal offers. "The site setting" follows Rooster LMS → Settings → Manager portal; a choice here applies to this organisation only. Rights do not change.', 'rooster-lms' ),
 			array( 'id' => 'rooster-lms-org-portal-tabs-row' )
+		);
+	}
+
+	private static function lesson_buttons_row( Org $org ): string {
+		$site   = \RoosterLMS\Learn\LessonButtons::site();
+		$own    = $org->settings->lesson_buttons ?? array();
+		$labels = array(
+			'complete'       => array( __( '"Mark as complete" button', 'rooster-lms' ), _x( 'Shown', 'lesson button', 'rooster-lms' ), _x( 'Hidden', 'lesson button', 'rooster-lms' ) ),
+			'nav'            => array( __( 'Previous and Next buttons', 'rooster-lms' ), _x( 'Shown', 'lesson button', 'rooster-lms' ), _x( 'Hidden', 'lesson button', 'rooster-lms' ) ),
+			'next_completes' => array( __( 'Next marks the lesson complete', 'rooster-lms' ), __( 'Yes', 'rooster-lms' ), __( 'No', 'rooster-lms' ) ),
+		);
+		$rows   = '';
+		foreach ( $labels as $key => list( $label, $yes, $no ) ) {
+			$id     = 'rooster-lms-org-lesson-' . str_replace( '_', '-', $key );
+			$choice = isset( $own[ $key ] ) ? ( $own[ $key ] ? '1' : '0' ) : '';
+			/* translators: %s: the site's value, e.g. "Shown" or "Yes". */
+			$inherit = sprintf( __( 'The site setting (%s)', 'rooster-lms' ), $site[ $key ] ? $yes : $no );
+			$rows   .= '<div class="rooster-lms-portal-tabs__tab" data-lesson-button="' . esc_attr( $key ) . '"><label class="rooster-lms-portal-tabs__name" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label> <select id="' . esc_attr( $id ) . '" name="lesson_buttons[' . esc_attr( $key ) . ']">'
+				. '<option value=""' . selected( '' === $choice, true, false ) . '>' . esc_html( $inherit ) . '</option>'
+				. '<option value="1"' . selected( '1' === $choice, true, false ) . '>' . esc_html( $yes ) . '</option>'
+				. '<option value="0"' . selected( '0' === $choice, true, false ) . '>' . esc_html( $no ) . '</option></select></div>';
+		}
+		return \RoosterLMS\UI\Admin\Field::row(
+			__( 'Lesson buttons', 'rooster-lms' ),
+			'<input type="hidden" name="lesson_buttons_marker" value="1" /><div class="rooster-lms-portal-tabs">' . $rows . '</div>',
+			__( 'What this organisation\'s learners see under a lesson. "The site setting" follows Rooster LMS → Settings → Content and media → Lesson buttons. A learner taking a course through this organisation gets its choices.', 'rooster-lms' ),
+			array( 'id' => 'rooster-lms-org-lesson-buttons-row' )
 		);
 	}
 

@@ -71,6 +71,8 @@ final class AdminModule {
 
 	public const TIMING_SLUG = 'rooster-lms-timing';
 
+	public const ANSWERS_SLUG = 'rooster-lms-quiz-answers';
+
 	public const FEEDBACK_FORMS_SLUG = 'rooster-lms-feedback-forms';
 
 	public const FEEDBACK_REPORT_SLUG = 'rooster-lms-feedback-report';
@@ -112,6 +114,7 @@ final class AdminModule {
 		self::GRADING_SLUG,
 		self::RELEASE_SLUG,
 		self::TIMING_SLUG,
+		self::ANSWERS_SLUG,
 		self::CERTIFICATES_SLUG,
 		self::CERT_TEMPLATES_SLUG,
 		self::FEEDBACK_FORMS_SLUG,
@@ -162,10 +165,14 @@ final class AdminModule {
 			new CertificateTemplatesPage(),
 			new PrivacyPage(),
 			new \RoosterLMS\H5P\Admin\ContentsPage(),
+			new \RoosterLMS\Admin\Lists\ListExports(),
+			new \RoosterLMS\Admin\Questions\ImportScreen(),
 			new \RoosterLMS\H5P\Admin\SettingsCards(),
 			new OrgAssessments(),
 			new ReleasePage(),
 			new FeedbackFormsPage(),
+			new Questions\AllQuestions(),
+			new AnswersPage(),
 			new LivePage(),
 			new Invitations\InvitationsTab(),
 			new OrgLifecycle(),
@@ -279,6 +286,7 @@ final class AdminModule {
 			self::GRADING_SLUG         => array( __( 'Grading', 'rooster-lms' ), __( 'Grading', 'rooster-lms' ), GradingPage::CAP, GradingPage::class ),
 			self::RELEASE_SLUG         => array( __( 'Release results', 'rooster-lms' ), __( 'Release results', 'rooster-lms' ), ReleasePage::CAP, ReleasePage::class ),
 			self::TIMING_SLUG          => array( __( 'Quiz timing', 'rooster-lms' ), __( 'Quiz timing', 'rooster-lms' ), TimingPage::CAP, TimingPage::class ),
+			self::ANSWERS_SLUG         => array( __( 'Quiz answers', 'rooster-lms' ), __( 'Quiz answers', 'rooster-lms' ), AnswersPage::CAP, AnswersPage::class ),
 			self::CERTIFICATES_SLUG    => array( __( 'Certificates', 'rooster-lms' ), __( 'Certificates', 'rooster-lms' ), self::ORGS_CAP, CertificatesPage::class ),
 			self::CERT_TEMPLATES_SLUG  => array( __( 'Certificate templates', 'rooster-lms' ), __( 'Certificate templates', 'rooster-lms' ), CertificateTemplatesPage::CAP, CertificateTemplatesPage::class ),
 			self::FEEDBACK_FORMS_SLUG  => array( __( 'Feedback forms', 'rooster-lms' ), __( 'Feedback forms', 'rooster-lms' ), FeedbackFormsPage::CAP, FeedbackFormsPage::class ),

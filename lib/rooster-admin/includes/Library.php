@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.75.4';
+	public const VERSION = '0.76.0';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
@@ -76,7 +76,7 @@ final class Library {
 	private static function registry_boot( string $dir, string $url ): void {
 		self::$dir = rtrim( str_replace( '\\', '/', $dir ), '/' );
 		self::$url = '' !== $url ? rtrim( $url, '/' ) : self::url_of( self::$dir );
-		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Personas', 'Registry', 'Chrome', 'HomePage', 'SettingsScreen', 'Toolbar', 'Rest', 'Feedback', 'Welcome', 'Ui', 'Board', 'Fields', 'States', 'Guidance', 'Filters' ) as $class ) {
+		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Personas', 'Registry', 'Chrome', 'HomePage', 'SettingsScreen', 'Toolbar', 'Rest', 'Feedback', 'Welcome', 'Ui', 'Board', 'Fields', 'States', 'Guidance', 'Filters', 'Export' ) as $class ) {
 			require_once self::$dir . '/includes/' . $class . '.php';
 		}
 		require_once self::$dir . '/includes/helpers.php';

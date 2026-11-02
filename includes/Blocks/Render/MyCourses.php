@@ -148,8 +148,9 @@ final class MyCourses {
 				. '<h3 class="rooster-lms-my-courses__title">' . $title . '</h3>'
 				. '<p class="rooster-lms-my-courses__meta">' . $meta . '</p></li>';
 		}
+		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
 		$n = count( $rows );
-		return '<details class="rooster-lms-my-courses__past" data-count="' . esc_attr( (string) $n ) . '"><summary>'
+		return '<details class="rooster-lms-my-courses__past rooster-lms-acc" data-count="' . esc_attr( (string) $n ) . '"><summary>'
 			/* translators: %s: number of courses. */
 			. esc_html( sprintf( __( 'Past courses (%s)', 'rooster-lms' ), Format::number( $n ) ) )
 			. '</summary><p class="rooster-lms-my-courses__past-note">' . esc_html__( 'Courses whose enrolment has ended: your progress and results stay, the content is no longer open.', 'rooster-lms' ) . '</p>'

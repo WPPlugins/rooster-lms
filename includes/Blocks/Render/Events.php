@@ -9,6 +9,7 @@ use RoosterLMS\Blocks\Request;
 use RoosterLMS\Core\Clock;
 use RoosterLMS\Events\Cards;
 use RoosterLMS\Events\Cta;
+use RoosterLMS\Events\Event;
 use RoosterLMS\Events\EventOffers;
 use RoosterLMS\Events\EventPosts;
 use RoosterLMS\Events\EventQuery;
@@ -40,6 +41,7 @@ final class Events {
 			'trainer'       => max( 0, (int) ( $attributes['trainer'] ?? 0 ) ),
 			'months'        => max( 1, min( EventQuery::MAX_MONTHS, (int) ( $attributes['months'] ?? 3 ) ) ),
 			'showFilters'   => $bool( 'showFilters', true ),
+			'applyOnChange' => $bool( 'applyOnChange', false ),
 			'showPrice'     => $bool( 'showPrice', true ),
 			'showPlaces'    => $bool( 'showPlaces', true ),
 			'ctaStyle'      => 'link' === ( $attributes['ctaStyle'] ?? '' ) ? 'link' : 'button',
@@ -85,6 +87,11 @@ final class Events {
 			$next   = count( $events ) > $q->per_page;
 			$events = array_slice( $events, 0, $q->per_page );
 		}
+		$filters = $a['showFilters'] && ! Facets::hidden();
+		$local   = null;
+		if ( $filters && 'calendar' !== $a['view'] && $q->page <= 1 ) {
+			list( $events, $next, $local ) = self::local( $a, $q, $events, $next, $user, $now, $who );
+		}
 		$posts  = EventPosts::of( $events );
 		$offers = new EventOffers( $events );
 		$extra  = array(
@@ -100,8 +107,8 @@ final class Events {
 			$level = (int) $a['headingLevel'];
 			$html .= '<h' . $level . ' class="rooster-lms-events__heading">' . esc_html( '' !== $a['heading'] ? $a['heading'] : self::default_heading() ) . '</h' . $level . '>';
 		}
-		if ( $a['showFilters'] && ! Facets::hidden() ) {
-			$html .= Cards::filters( $q, $a, Facets::choices(), $now );
+		if ( $filters ) {
+			$html .= Cards::filters( $q, $a, Facets::choices(), $now, null !== $local );
 		}
 		if ( 'calendar' === $a['view'] ) {
 			$table = Cards::calendar( $events, $posts, (string) $q->month, $nav );
@@ -111,12 +118,23 @@ final class Events {
 		} else {
 			$return = Request::url( array(), array( 'rl_ev_notify', 'rl_ev_o' ) );
 			$html  .= '<ul class="rooster-lms-events__list" role="list">';
+			$shown  = 0;
 			foreach ( $events as $e ) {
-				$post  = $posts[ $e->id() ] ?? array();
-				$cta   = Cta::choose( $e, $post, $user, $offers, $now, (string) $a['ctaStyle'], $return );
-				$html .= Cards::card( $e, $post, $cta, $a, $user );
+				$post   = $posts[ $e->id() ] ?? array();
+				$cta    = Cta::choose( $e, $post, $user, $offers, $now, (string) $a['ctaStyle'], $return );
+				$facet  = null === $local ? null : ( $local['cards'][ $e->id() ] ?? null );
+				$html  .= Cards::card( $e, $post, $cta, $a, $user, $facet );
+				$shown += null === $facet || empty( $facet['hidden'] ) ? 1 : 0;
 			}
-			$html .= '</ul>' . Cards::pager( $q->page, $next );
+			$html .= '</ul>';
+			if ( null !== $local ) {
+				$one = __( '1 live lesson', 'rooster-lms' );
+				/* translators: %d: how many live lessons the filters show (2 or more). */
+				$many  = __( '%d live lessons', 'rooster-lms' );
+				$html .= '<p class="rooster-lms-events__none" data-rl-ev-none' . ( 0 === $shown ? '' : ' hidden' ) . '>' . esc_html__( 'No live lessons match these filters.', 'rooster-lms' ) . '</p>'
+					. '<p class="screen-reader-text" role="status" aria-live="polite" data-rl-ev-count data-rl-ev-one="' . esc_attr( $one ) . '" data-rl-ev-many="' . esc_attr( $many ) . '"></p>';
+			}
+			$html .= Cards::pager( $q->page, $next );
 		}
 		$prices = array();
 		foreach ( $events as $e ) {
@@ -129,26 +147,54 @@ final class Events {
 		return $html . '</div>';
 	}
 
+	private static function local( array $a, EventQuery $q, array $events, bool $next, int $user, \DateTimeImmutable $now, string $who ): array {
+		$open     = EventQuery::from_block( $a, false );
+		$narrowed = $q->filter_term !== $open->filter_term || $q->delivery !== $open->delivery || $q->city !== $open->city || $q->trainer !== $open->trainer || $q->month !== $open->month;
+		$every    = $events;
+		if ( $narrowed ) {
+			$every = EventRepository::find( $open, $user, $now, $who );
+			if ( count( $every ) > $open->per_page ) {
+				return array( $events, $next, null );
+			}
+		} elseif ( $next ) {
+			return array( $events, $next, null );
+		}
+		$kept   = array_flip( array_map( static fn( Event $e ): int => $e->id(), $events ) );
+		$facets = Facets::of_courses( array_map( static fn( Event $e ): int => $e->course_id, $every ) );
+		$cards  = array();
+		foreach ( $every as $e ) {
+			$cards[ $e->id() ] = array(
+				'category' => $facets[ $e->course_id ]['c'] ?? array(),
+				'trainer'  => $facets[ $e->course_id ]['t'] ?? array(),
+				'city'     => null !== $e->venue ? (string) ( $e->venue['city'] ?? '' ) : '',
+				'month'    => (string) wp_date( 'Y-m', $e->occurrence->start()->getTimestamp(), wp_timezone() ),
+				'hidden'   => ! isset( $kept[ $e->id() ] ),
+			);
+		}
+		return array( $every, false, array( 'cards' => $cards ) );
+	}
+
 	public static function shortcode( $atts = array() ): string {
 		$map   = array(
-			'view'           => 'view',
-			'count'          => 'count',
-			'categories'     => 'categories',
-			'courses'        => 'courses',
-			'delivery'       => 'delivery',
-			'city'           => 'city',
-			'trainer'        => 'trainer',
-			'months'         => 'months',
-			'show_filters'   => 'showFilters',
-			'show_price'     => 'showPrice',
-			'show_places'    => 'showPlaces',
-			'cta_style'      => 'ctaStyle',
-			'heading'        => 'heading',
-			'show_heading'   => 'showHeading',
-			'heading_level'  => 'headingLevel',
-			'group'          => 'group',
-			'calendar_views' => 'calendarViews',
-			'calendar_view'  => 'calendarView',
+			'view'            => 'view',
+			'count'           => 'count',
+			'categories'      => 'categories',
+			'courses'         => 'courses',
+			'delivery'        => 'delivery',
+			'city'            => 'city',
+			'trainer'         => 'trainer',
+			'months'          => 'months',
+			'show_filters'    => 'showFilters',
+			'apply_on_change' => 'applyOnChange',
+			'show_price'      => 'showPrice',
+			'show_places'     => 'showPlaces',
+			'cta_style'       => 'ctaStyle',
+			'heading'         => 'heading',
+			'show_heading'    => 'showHeading',
+			'heading_level'   => 'headingLevel',
+			'group'           => 'group',
+			'calendar_views'  => 'calendarViews',
+			'calendar_view'   => 'calendarView',
 		);
 		$atts  = shortcode_atts( array_fill_keys( array_keys( $map ), null ), is_array( $atts ) ? $atts : array(), self::SHORTCODE );
 		$attrs = array();

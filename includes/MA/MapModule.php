@@ -4,7 +4,6 @@ namespace RoosterLMS\MA;
 
 use RoosterLMS\Blocks\BlockRegistry;
 use RoosterLMS\Learn\AssignmentView;
-use RoosterLMS\Learn\CompletionGuard;
 use RoosterLMS\Learn\Front;
 use RoosterLMS\Learn\LessonExtras;
 use RoosterLMS\Learn\MediaPlayer;
@@ -40,7 +39,6 @@ final class MapModule {
 		add_action( 'init', array( self::class, 'add_shortcodes' ) );
 		add_filter( 'rooster_lms_elementor_blocks', array( self::class, 'elementor_blocks' ) );
 		add_filter( 'the_content', array( LessonExtras::class, 'content' ), 8, 1 );
-		add_filter( 'render_block_rooster-lms/mark-complete', array( CompletionGuard::class, 'filter' ), 10, 3 );
 		add_filter( 'rooster_lms_account_sections', array( ReviewForm::class, 'account' ) );
 		add_filter( 'mime_types', array( self::class, 'mime_types' ) );
 		add_action( 'rooster_lms_media_changed', array( LessonExtras::class, 'media_changed' ), 10, 4 );

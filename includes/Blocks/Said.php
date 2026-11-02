@@ -5,7 +5,7 @@ namespace RoosterLMS\Blocks;
 use RoosterLMS\Content\ObjectType;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Switcher;
-use RoosterLMS\Learn\AfterComplete;
+use RoosterLMS\Learn\LessonNav;
 use RoosterLMS\Progress\ProgressStatus;
 use RoosterLMS\UI\EarlyScripts;
 
@@ -16,7 +16,7 @@ final class Said {
 	private static bool $said = false;
 
 	public static function arrival( int $course_id ): string {
-		$said    = Request::key( AfterComplete::SAID );
+		$said    = Request::key( LessonNav::SAID );
 		$user_id = get_current_user_id();
 		if ( self::$said || '' === $said || $course_id <= 0 || $user_id <= 0 ) {
 			return '';
@@ -31,8 +31,9 @@ final class Said {
 		} elseif ( 1 === preg_match( '/^done-(\d+)$/', $said, $m ) ) {
 			$item_id = (int) $m[1];
 			$item    = Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ] ?? null;
-			if ( null !== $item && $item->course_id === $course_id && ProgressStatus::COMPLETED === ( Learner::item_statuses( $user_id, $course_id )[ $item_id ] ?? null ) ) {
-				$text = self::lesson_done( $item->unit_id );
+			if ( null !== $item && ProgressStatus::COMPLETED === ( Learner::item_statuses( $user_id, $item->course_id )[ $item_id ] ?? null ) ) {
+				$text      = self::lesson_done( $item->unit_id );
+				$course_id = $item->course_id;
 			}
 		}
 		if ( '' === $text ) {
@@ -42,7 +43,7 @@ final class Said {
 		return EarlyScripts::after( Markup::notice( $text, 'success' ) . self::completion( $user_id, $course_id ), self::CLEAN );
 	}
 
-	private const CLEAN = '(function(){var u=new URL(location.href);if(u.searchParams.has("' . AfterComplete::SAID . '")){u.searchParams.delete("' . AfterComplete::SAID . '");history.replaceState(history.state,"",u.href);}})();';
+	private const CLEAN = '(function(){var u=new URL(location.href);if(u.searchParams.has("' . LessonNav::SAID . '")){u.searchParams.delete("' . LessonNav::SAID . '");history.replaceState(history.state,"",u.href);}})();';
 
 	public static function completion( int $user_id, int $course_id ): string {
 		$snapshot = $user_id > 0 ? Learner::snapshot( $user_id, $course_id ) : null;

@@ -8,6 +8,7 @@ use RoosterLMS\Assessment\AttemptStart;
 use RoosterLMS\Assessment\AttemptStatus;
 use RoosterLMS\Assessment\Delivery;
 use RoosterLMS\Assessment\Disclosure;
+use RoosterLMS\Assessment\Practice;
 use RoosterLMS\Assessment\QuestionStep;
 use RoosterLMS\Assessment\QuizTry;
 use RoosterLMS\Domain\Actor;
@@ -54,6 +55,27 @@ final class AttemptsController extends Controller {
 						'id'      => Args::id( __( 'Canonical curriculum item ID of the quiz placement.', 'rooster-lms' ) ),
 						'answers' => Args::answers(),
 						'lang'    => Args::lang(),
+					),
+				),
+			)
+		);
+		$this->route(
+			'/practice/check',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'practice' ),
+					'permission_callback' => array( $this, 'can_practice' ),
+					'args'                => array(
+						'post'     => Args::id( __( 'The post whose content holds the question block.', 'rooster-lms' ) ),
+						'question' => array(
+							'description' => __( 'The question block\'s UUID.', 'rooster-lms' ),
+							'type'        => 'string',
+							'required'    => true,
+							'maxLength'   => 64,
+						),
+						'answers'  => Args::answers(),
+						'lang'     => Args::lang(),
 					),
 				),
 			)
@@ -228,6 +250,38 @@ final class AttemptsController extends Controller {
 				$item    = Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ];
 				$answers = $request->get_param( 'answers' );
 				return self::no_store( QuizTry::check( $item, is_array( $answers ) ? $answers : array(), $lang ) );
+			}
+		);
+	}
+
+	public function can_practice( \WP_REST_Request $request ) {
+		return null === Practice::in_post( self::int( $request, 'post' ), (string) $request->get_param( 'question' ) ) ? Errors::not_found() : true;
+	}
+
+	public function practice( \WP_REST_Request $request ) {
+		return $this->run(
+			$request,
+			static function () use ( $request ) {
+				if ( ! FeedRate::count( Practice::RATE_SUBJECT, Practice::rate_limit() ) ) {
+					$response = new \WP_REST_Response(
+						array(
+							'code'    => 'rooster_lms_rate_limited',
+							'message' => __( 'Too many requests. Try again later.', 'rooster-lms' ),
+							'data'    => array( 'status' => 429 ),
+						),
+						429
+					);
+					$response->header( 'Retry-After', (string) FeedRate::WINDOW );
+					$response->header( 'Cache-Control', 'no-store' );
+					return $response;
+				}
+				$question = Practice::in_post( self::int( $request, 'post' ), (string) $request->get_param( 'question' ) );
+				if ( null === $question ) {
+					return Errors::not_found();
+				}
+				$answers = $request->get_param( 'answers' );
+				$answers = is_array( $answers ) ? $answers : array();
+				return self::no_store( Practice::check( $question, $answers[ $question->uuid ] ?? array() ) );
 			}
 		);
 	}

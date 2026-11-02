@@ -130,10 +130,11 @@ final class Faq {
 				'question' => $faq->question,
 				'answer'   => $faq->answer,
 			);
-			$html .= '<details class="rooster-lms-faq__item" data-faq="' . esc_attr( (string) $faq->id ) . '"' . ( $open && 0 === $i ? ' open' : '' ) . '>'
+			$html .= '<details class="rooster-lms-faq__item rooster-lms-acc rooster-lms-acc--lines" data-faq="' . esc_attr( (string) $faq->id ) . '"' . ( $open && 0 === $i ? ' open' : '' ) . '>'
 				. '<summary class="rooster-lms-faq__question">' . esc_html( $t['question'] ) . '</summary>'
 				. '<div class="rooster-lms-faq__answer">' . wp_kses_post( wpautop( $t['answer'] ) ) . '</div></details>';
 		}
+		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
 		return '<div class="rooster-lms-faq__accordion">' . $html . '</div>';
 	}
 

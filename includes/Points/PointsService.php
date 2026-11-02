@@ -30,13 +30,35 @@ final class PointsService {
 		return (int) Transaction::run(
 			static function () use ( $user_id, $event, $type, $object_id, $points ): int {
 			self::lock_total( $user_id );
-				$have = Db::delta_rows( 'SELECT id FROM %i WHERE user_id = %d AND event = %d AND object_type = %d AND object_id = %d LIMIT 1 FOR UPDATE', Db::table( 'points_ledger' ), $user_id, $event->value, $type->value, $object_id );
-				if ( array() !== $have ) {
+				if ( 0 !== self::net( $user_id, $event, $type, $object_id ) ) {
 					return 0;
 				}
 				return self::write( $user_id, $event, $type, $object_id, $points, Transaction::now() );
 			}
 		);
+	}
+
+	public function settle( int $user_id, PointsEvent $event, PointsObject $type, int $object_id, bool $should ): int {
+		if ( $user_id <= 0 || ! Settings::get( 'points_enabled' ) ) {
+			return 0;
+		}
+		$points = Services::points_repo()->points_for( $event );
+		if ( 0 === $points ) {
+			return 0;
+		}
+		return (int) Transaction::run(
+			static function () use ( $user_id, $event, $type, $object_id, $points, $should ): int {
+				self::lock_total( $user_id );
+				$net    = self::net( $user_id, $event, $type, $object_id );
+				$target = $should ? $points : 0;
+				return $net === $target ? 0 : self::write( $user_id, $event, $type, $object_id, $target - $net, Transaction::now() );
+			}
+		);
+	}
+
+	private static function net( int $user_id, PointsEvent $event, PointsObject $type, int $object_id ): int {
+		$rows = Db::delta_rows( 'SELECT points FROM %i WHERE user_id = %d AND event = %d AND object_type = %d AND object_id = %d FOR UPDATE', Db::table( 'points_ledger' ), $user_id, $event->value, $type->value, $object_id );
+		return (int) array_sum( array_map( static fn( array $r ): int => (int) $r['points'], $rows ) );
 	}
 
 	public function adjust( int $user_id, int $points, Actor $actor ): int {

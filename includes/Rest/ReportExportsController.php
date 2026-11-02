@@ -2,6 +2,7 @@
 
 namespace RoosterLMS\Rest;
 
+use RoosterLMS\Assessment\Reports\AnswersViews;
 use RoosterLMS\Core\Clock;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Domain\Users;
@@ -16,14 +17,14 @@ final class ReportExportsController extends Controller {
 
 	public function register_routes(): void {
 		$this->route(
-			'/reports/(?P<kind>feedback|timing|favourites)/exports',
+			'/reports/(?P<kind>feedback|timing|favourites|answers)/exports',
 			array(
 				array(
 					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( $this, 'create' ),
 					'permission_callback' => array( $this, 'can_export' ),
 					'args'                => array(
-						'kind'       => Args::choice( array( 'feedback', 'timing', 'favourites' ), 'feedback', __( 'Report.', 'rooster-lms' ) ) + array( 'required' => true ),
+						'kind'       => Args::choice( array( 'feedback', 'timing', 'favourites', 'answers' ), 'feedback', __( 'Report.', 'rooster-lms' ) ) + array( 'required' => true ),
 						'format'     => Args::choice( array_map( static fn( ExportFormat $f ): string => $f->value, ExportFormat::cases() ), ExportFormat::XLSX->value, __( 'File format.', 'rooster-lms' ) ),
 						'org'        => Args::integer( __( 'Organisation (0 = every organisation).', 'rooster-lms' ), 0, null, 0 ),
 						'cohort'     => Args::integer( __( 'Cohort (0 = all).', 'rooster-lms' ), 0, null, 0 ),
@@ -37,11 +38,61 @@ final class ReportExportsController extends Controller {
 						'user'       => Args::integer( __( 'One learner (timing, by learner).', 'rooster-lms' ), 0, null, 0 ),
 						'group'      => Args::choice( array( 'question', 'learner', 'cohort' ), 'question', __( 'Rows per question, learner or cohort (timing).', 'rooster-lms' ) ),
 						'days'       => Args::integer( __( 'The last days (favourites; 0 = all time).', 'rooster-lms' ), 0, 365, 0 ),
+						'every'      => Args::integer( __( 'Every attempt (answers; 0 = each learner’s best).', 'rooster-lms' ), 0, 1, 0 ),
 						'lang'       => Args::lang(),
 					),
 				),
 			)
 		);
+		$this->route(
+			'/reports/answers/print',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'print_answers' ),
+					'permission_callback' => array( $this, 'can_print' ),
+					'args'                => array(
+						'item_id' => Args::integer( __( 'Quiz placement.', 'rooster-lms' ), 1, null, null ) + array( 'required' => true ),
+						'org'     => Args::integer( __( 'Organisation (0 = every organisation).', 'rooster-lms' ), 0, null, 0 ),
+						'cohort'  => Args::integer( __( 'Cohort (0 = all).', 'rooster-lms' ), 0, null, 0 ),
+						'user'    => Args::integer( __( 'One learner (0 = all).', 'rooster-lms' ), 0, null, 0 ),
+						'every'   => Args::integer( __( 'Every attempt (0 = each learner’s best).', 'rooster-lms' ), 0, 1, 0 ),
+						'mode'    => Args::choice( array( 'answers', 'learners' ), 'answers', __( 'Each answer with its learners, or the learners with their answers.', 'rooster-lms' ) ),
+						'lang'    => Args::lang(),
+					),
+				),
+			)
+		);
+	}
+
+	public function can_print( \WP_REST_Request $request ) {
+		$user = self::user();
+		if ( $user <= 0 ) {
+			return Errors::not_logged_in();
+		}
+		return self::allowed( 'answers', self::query( $request ), $user ) ? true : Errors::forbidden();
+	}
+
+	public function print_answers( \WP_REST_Request $request ) {
+		$query = self::query( $request );
+		$mode  = self::str( $request, 'mode' );
+		$user  = self::user();
+		return $this->run(
+			$request,
+			fn() => $this->deliver(
+				static function () use ( $query, $mode, $user ): void {
+					$report = self::answers( $query, OrgScope::for_user( $user ) );
+					nocache_headers();
+					header( 'Content-Type: text/html; charset=utf-8' );
+					header( 'X-Content-Type-Options: nosniff' );
+					\RoosterLMS\Admin\AnswersPage::print_page( $report, \RoosterLMS\Admin\QuizScreens::names( array_keys( $report['learners'] ) ), 'learners' === $mode, (int) $query['item_id'] );
+				}
+			)
+		);
+	}
+
+	private static function answers( array $q, OrgScope $scope ): array {
+		return Services::answers_report()->read( (int) ( $q['item_id'] ?? 0 ), (int) ( $q['org'] ?? 0 ), (int) ( $q['cohort'] ?? 0 ), $scope, (int) ( $q['user'] ?? 0 ), ! empty( $q['every'] ) );
 	}
 
 	public function can_export( \WP_REST_Request $request ) {
@@ -76,7 +127,7 @@ final class ReportExportsController extends Controller {
 	public static function allowed( string $kind, array $query, int $user ): bool {
 		$scope = OrgScope::for_user( $user );
 		$org   = (int) ( $query['org'] ?? 0 );
-		if ( 'timing' === $kind ) {
+		if ( 'timing' === $kind || 'answers' === $kind ) {
 			return Services::timing_report()->can_view( (int) ( $query['item_id'] ?? 0 ), $org, $scope );
 		}
 		if ( $org <= 0 ) {
@@ -88,6 +139,20 @@ final class ReportExportsController extends Controller {
 	public static function stream( array $verified, int $user, $out = null ): int {
 		$q     = (array) $verified['query'];
 		$scope = OrgScope::for_user( $user );
+		if ( 'answers' === $verified['kind'] ) {
+			$report = self::answers( $q, $scope );
+			$names  = \RoosterLMS\Admin\QuizScreens::names( array_keys( $report['learners'] ) );
+			$views  = ExportFormat::XLSX === $verified['format'] ? AnswersViews::VIEWS : array( 'learner' === ( $q['group'] ?? '' ) ? 'learners' : 'answers' );
+			$sheets = array();
+			foreach ( $views as $view ) {
+				$sheets[] = array(
+					'name'    => AnswersViews::labels()[ $view ],
+					'columns' => AnswersViews::columns()[ $view ],
+					'rows'    => AnswersViews::rows( $view, $report, $names ),
+				);
+			}
+			return Services::report_export()->stream_sheets( 'quiz-answers-' . (int) ( $q['item_id'] ?? 0 ) . '-' . gmdate( 'Y-m-d' ), $sheets, $verified['format'], $out );
+		}
 		if ( 'timing' === $verified['kind'] ) {
 			$rows = Services::timing_report()->rows( (string) ( $q['group'] ?? 'question' ), (int) ( $q['item_id'] ?? 0 ), (int) ( $q['org'] ?? 0 ), (int) ( $q['cohort'] ?? 0 ), $scope, (int) ( $q['user'] ?? 0 ) );
 		} elseif ( 'favourites' === $verified['kind'] ) {
@@ -115,6 +180,7 @@ final class ReportExportsController extends Controller {
 			'user'       => self::int( $request, 'user' ),
 			'group'      => self::str( $request, 'group' ),
 			'days'       => self::int( $request, 'days' ),
+			'every'      => self::int( $request, 'every' ),
 		);
 	}
 

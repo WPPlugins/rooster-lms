@@ -290,6 +290,66 @@ final class QuestionStore {
 		return $done;
 	}
 
+	public function import( array $patches, array $adds, Actor $actor ): array {
+		$all     = $this->questions();
+		$patched = array();
+		$added   = array();
+		foreach ( $patches as $uuid => $fields ) {
+			if ( ! isset( $all[ $uuid ] ) ) {
+				continue;
+			}
+			$next = $all[ $uuid ];
+			foreach ( (array) $fields as $field => $value ) {
+				if ( in_array( $field, self::FIELDS, true ) ) {
+					$next[ $field ] = $value;
+				}
+			}
+			$this->replace( (string) $uuid, self::clean( $next, $this->is_survey() ) );
+			$patched[] = (string) $uuid;
+		}
+		$blocks = $this->blocks();
+		foreach ( $adds as $attrs ) {
+			$attrs = self::clean( self::with_uuids( $attrs ), $this->is_survey() );
+			if ( isset( $all[ $attrs['uuid'] ] ) || in_array( $attrs['uuid'], $added, true ) ) {
+				$attrs = self::renew_uuids( $attrs );
+			}
+			$blocks[] = self::block( $attrs );
+			$added[]  = (string) $attrs['uuid'];
+		}
+		$this->blocks = $blocks;
+		if ( array() !== $patched || array() !== $added ) {
+			$this->enforce_families();
+			$this->write( $actor );
+		}
+		return array(
+			'patched' => $patched,
+			'added'   => $added,
+		);
+	}
+
+	public function revert( array $restore, array $remove, Actor $actor ): void {
+		$all = $this->questions();
+		$any = false;
+		foreach ( $restore as $uuid => $attrs ) {
+			if ( isset( $all[ $uuid ] ) ) {
+				$this->replace( (string) $uuid, self::clean( $attrs, $this->is_survey() ) );
+				$any = true;
+			}
+		}
+		$blocks = $this->blocks();
+		foreach ( $remove as $uuid ) {
+			if ( isset( $all[ $uuid ] ) ) {
+				$this->drop( $blocks, (string) $uuid );
+				$any = true;
+			}
+		}
+		$this->blocks = $blocks;
+		if ( $any ) {
+			$this->enforce_families();
+			$this->write( $actor );
+		}
+	}
+
 	public function remove_many( array $uuids, Actor $actor ): array {
 		$all    = $this->questions();
 		$order  = array_keys( $all );

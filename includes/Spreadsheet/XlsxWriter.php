@@ -85,6 +85,14 @@ final class XlsxWriter {
 		$this->write_row( $sheet, $cells );
 	}
 
+	public function add_header_to( int $sheet, array $headers ): void {
+		if ( $sheet < 1 || ! isset( $this->sheets[ $sheet ] ) ) {
+			return;
+		}
+		$this->sheets[ $sheet ]['columns'] = max( $this->sheets[ $sheet ]['columns'], count( $headers ) );
+		$this->write_row( $sheet, $headers, array(), false, self::HEADER_STYLE );
+	}
+
 	public function define_name( string $name, int $sheet, string $range ): void {
 		if ( isset( $this->sheets[ $sheet ] ) && 1 === preg_match( '/^[A-Za-z_][A-Za-z0-9_.]{0,254}$/', $name ) && 1 === preg_match( '/^\$?[A-Z]{1,3}\$?\d+(:\$?[A-Z]{1,3}\$?\d+)?$/', $range ) ) {
 			$this->names[ $name ] = array( $sheet, $range );

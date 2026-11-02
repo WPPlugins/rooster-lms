@@ -29,6 +29,8 @@ final class Icons {
 		'quiz'                     => 'list-checks',
 		'question'                 => 'file-question-mark',
 		'timing'                   => 'timer',
+		'quiz_answers'             => 'list-check',
+		'export_questions'         => 'file-spreadsheet',
 		'attempt'                  => 'clipboard-list',
 		'grading'                  => 'pencil-line',
 		'regrade'                  => 'refresh-cw',

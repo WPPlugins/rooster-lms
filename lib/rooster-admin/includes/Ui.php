@@ -1358,9 +1358,8 @@ final class Ui {
 		$hide    = '';
 		$hidden  = array();
 		$aside   = '';
-		if ( is_array( $opts['export'] ?? null ) ) {
-			$aside .= Guidance::export( $opts['export'] );
-		}
+		$picker  = '';
+		$visible = array();
 		if ( $choose ) {
 			$default = is_array( $chooser ) && is_array( $chooser['shown'] ?? null ) ? $chooser['shown'] : null;
 			$shown   = Guidance::shown( $id, $columns, $default );
@@ -1369,9 +1368,11 @@ final class Ui {
 				if ( $i > 0 && empty( $col['always'] ) && $place <= Guidance::HIDE_MAX && ! in_array( (string) ( $col['key'] ?? '' ), $shown, true ) ) {
 					$hide            .= ' is-hide-' . $place;
 					$hidden[ $place ] = true;
+				} else {
+					$visible[] = (string) ( $col['key'] ?? '' );
 				}
 			}
-			$aside .= Guidance::columns(
+			$picker = Guidance::columns(
 				$id,
 				$columns,
 				array(
@@ -1381,7 +1382,12 @@ final class Ui {
 				)
 			);
 		}
-		$drop = array();
+		if ( is_array( $opts['export'] ?? null ) ) {
+			$conf   = is_array( $opts['remote'] ?? null ) && '' !== (string) ( $opts['remote']['url'] ?? '' ) ? $opts['remote'] : ( is_array( $opts['local'] ?? null ) ? $opts['local'] : array() );
+			$aside .= Guidance::export( $opts['export'] + array( 'prefix' => (string) ( $conf['prefix'] ?? '' ) ) + ( $choose && count( $visible ) < count( $columns ) ? array( 'shown' => $visible ) : array() ) );
+		}
+		$aside .= $picker;
+		$drop   = array();
 		foreach ( $columns as $i => $col ) {
 			$place = $i + 1 + $lead;
 			if ( $i > 0 && 'low' === (string) ( $col['priority'] ?? '' ) && empty( $col['always'] ) && $place <= Guidance::HIDE_MAX ) {

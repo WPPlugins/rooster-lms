@@ -33,7 +33,7 @@
 		label {
 			font-size: 1.75em;
 			line-height: 1;
-			color: var(--rl-warning, #f59e0b);
+			color: var(--wp--preset--color--warning-ink, var(--rl-star-ink, #896610));
 			cursor: pointer;
 		}
 
@@ -43,20 +43,23 @@
 			border-radius: 4px;
 		}
 
-		/* Nothing chosen yet: every star dimmed. */
+		/* Nothing chosen yet: every star dimmed. 2 Nov 2026: the muted ink,
+		   3:1 and more on the page in both schemes, as Rooster One's empty
+		   stars (the border's grey was 1.2:1 for a control); the chosen ones
+		   are the theme's warning ink. */
 		&:not(:has(input:checked)) label {
-			color: var(--rl-border, #d4d4d8);
+			color: var(--wp--preset--color--muted, var(--rl-muted-fg, #52525b));
 		}
 
 		/* The stars after the checked one are dimmed. */
 		input:checked + label ~ label {
-			color: var(--rl-border, #d4d4d8);
+			color: var(--wp--preset--color--muted, var(--rl-muted-fg, #52525b));
 		}
 	}
 
 	.rooster-lms-review-form__rating {
 		margin: 0;
-		color: var(--rl-warning, #f59e0b);
+		color: var(--wp--preset--color--warning-ink, var(--rl-star-ink, #896610));
 		font-size: 1.25em;
 	}
 

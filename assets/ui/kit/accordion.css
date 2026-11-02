@@ -1,0 +1,73 @@
+/* stylelint-disable @stylistic/max-line-length -- plain CSS shared by Rooster LMS, Pro and LTI without a build step. */
+
+/**
+ * Rooster LMS kit: the accordion, as the theme's (2 Nov 2026, the owner: "similar to the one we have in the theme's
+ * footer or the my account page sections"). <details class="rooster-lms-acc">: the summary a full-width row, the
+ * theme's chevron at its end turning when open, no browser marker, the accent's readable shade when open, hovered or
+ * focused; no script. --lines: a hairline under each row, the heading's size and weight. Handle rooster-lms-ui-accordion.
+ */
+
+.rooster-lms-acc > summary {
+	--rl-acc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rl-space-4, 16px);
+	list-style: none;
+	cursor: pointer;
+}
+
+.rooster-lms-acc > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-acc > summary::after {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	background: currentcolor;
+	content: "";
+	opacity: 0.75;
+	-webkit-mask: var(--rl-acc-chevron) center / contain no-repeat;
+	mask: var(--rl-acc-chevron) center / contain no-repeat;
+	transition: rotate 0.2s ease;
+}
+
+.rooster-lms-acc[open] > summary::after {
+	opacity: 1;
+	rotate: 180deg;
+}
+
+.rooster-lms-acc:is([open], :has(> summary:hover), :has(> summary:focus-visible)) > summary {
+	color: var(--wp--preset--color--accent-text, currentcolor);
+}
+
+.rooster-lms-acc > summary:focus-visible {
+	outline: none;
+	box-shadow: var(--wp--custom--rooster--focus-ring, 0 0 0 2px var(--rl-ring, #2563eb));
+}
+
+.rooster-lms-acc--lines {
+	border-block-end: 1px solid var(--wp--preset--color--line, var(--rl-border, #e4e4e7));
+}
+
+.rooster-lms-acc--lines > summary {
+	padding-block: var(--rl-space-3, 12px);
+	font-size: var(--wp--preset--font-size--md, inherit);
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.rooster-lms-acc > summary::after {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.rooster-lms-acc > summary::after {
+		background: ButtonText;
+		forced-color-adjust: none;
+	}
+}

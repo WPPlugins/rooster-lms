@@ -177,7 +177,7 @@ final class LibraryTable {
 		if ( null !== $chooser ) {
 			$opts['chooser'] = $chooser;
 		}
-		if ( count( $columns ) >= 7 ) {
+		if ( $d->text_size() ?? count( $columns ) >= 7 ) {
 			$opts['text_size'] = true;
 		}
 		$dialogs = '';
@@ -691,6 +691,12 @@ final class LibraryTable {
 			}
 			if ( ExportLink::URL === $export->kind ) {
 				$out[ $export->format ] = $export->target;
+				if ( $export->shown ) {
+					$out['columns'] = 'visible';
+				}
+				if ( $export->sheets && 'xlsx' === $export->format ) {
+					$out['views'] = 'sheets';
+				}
 				continue;
 			}
 			$out[ $export->format ] = '';
@@ -701,7 +707,12 @@ final class LibraryTable {
 			);
 		}
 		if ( array() !== $out ) {
-			$out['scope'] = __( 'Exports every row that matches the filters and the search, every column', 'rooster-lms' );
+			$out['scope'] = isset( $out['columns'] )
+				? __( 'Exports every row that matches the filters and the search, with the columns shown', 'rooster-lms' )
+				: __( 'Exports every row that matches the filters and the search, every column', 'rooster-lms' );
+			if ( isset( $out['views'] ) ) {
+				$out['sheets'] = __( 'Excel: every view as a sheet', 'rooster-lms' );
+			}
 			$out['id']    = $id . '-export';
 		}
 		return $out;

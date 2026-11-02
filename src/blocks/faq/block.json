@@ -83,5 +83,5 @@
 		}
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-course-parts" ]
+	"style": [ "rooster-lms-ui-base", "rooster-lms-ui-accordion", "rooster-lms-ui-button", "rooster-lms-ui-notice", "rooster-lms-course-page", "rooster-lms-course-parts" ]
 }

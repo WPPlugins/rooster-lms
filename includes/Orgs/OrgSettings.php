@@ -39,7 +39,8 @@ final class OrgSettings {
 		public readonly ?array $registration = null,
 		public readonly int $types_epoch = 0,
 		public readonly string $kind = '',
-		public readonly ?array $top_word = null
+		public readonly ?array $top_word = null,
+		public readonly ?array $lesson_buttons = null
 	) {}
 
 	public function top_word( bool $plural = false ): ?string {
@@ -241,6 +242,7 @@ final class OrgSettings {
 			'types_epoch'       => $this->types_epoch > 0 ? $this->types_epoch : null,
 			'kind'              => '' !== $this->kind ? $this->kind : null,
 			'top_word'          => $this->top_word,
+			'lesson_buttons'    => $this->lesson_buttons,
 		);
 		foreach ( $hc11 as $key => $value ) {
 			if ( null !== $value ) {
@@ -380,7 +382,8 @@ final class OrgSettings {
 			$registration,
 			$types_epoch,
 			$kind,
-			array_key_exists( 'top_word', $data ) ? self::word( $data['top_word'] ) : $base->top_word
+			array_key_exists( 'top_word', $data ) ? self::word( $data['top_word'] ) : $base->top_word,
+			array_key_exists( 'lesson_buttons', $data ) ? \RoosterLMS\Learn\LessonButtons::clean_map( $data['lesson_buttons'] ) : $base->lesson_buttons
 		);
 	}
 

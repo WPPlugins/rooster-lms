@@ -86,6 +86,7 @@ final class QuizScreens {
 			'question_versions' => array( AdminModule::VERSIONS_SLUG, __( 'Question versions', 'rooster-lms' ) ),
 			'regrade'           => array( AdminModule::REGRADE_SLUG, __( 'Regrade', 'rooster-lms' ) ),
 			'reevaluate'        => array( AdminModule::REEVALUATE_SLUG, __( 'Re-evaluate', 'rooster-lms' ) ),
+			'quiz_answers'      => array( AdminModule::ANSWERS_SLUG, __( 'Answers', 'rooster-lms' ) ),
 		) as $key => $tab ) {
 			$tabs[ $key ] = array(
 				'label' => $tab[1],

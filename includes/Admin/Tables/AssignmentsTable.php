@@ -15,6 +15,7 @@ use RoosterLMS\Data\Db;
 use RoosterLMS\Data\SqlPart;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Format;
+use RoosterLMS\UI\ExportLink;
 use RoosterLMS\I18n\Names;
 use RoosterLMS\I18n\Providers;
 use RoosterLMS\UI\Column;
@@ -339,6 +340,42 @@ final class AssignmentsTable extends AdminTable {
 			$title = (string) $row['post_title'];
 		}
 		return '' !== trim( $title ) ? $title : __( '(no title)', 'rooster-lms' );
+	}
+
+	public function exports(): array {
+		$args = 'all' !== $this->view() ? array( 'view' => $this->view() ) : array();
+		return array(
+			new ExportLink( 'xlsx', __( 'Export to Excel', 'rooster-lms' ), ExportLink::URL, \RoosterLMS\Admin\Lists\ListExports::url( \RoosterLMS\Admin\Lists\ListExports::ASSIGNMENTS, 'xlsx', $args ), shown: true ),
+			new ExportLink( 'csv', __( 'Export to CSV', 'rooster-lms' ), ExportLink::URL, \RoosterLMS\Admin\Lists\ListExports::url( \RoosterLMS\Admin\Lists\ListExports::ASSIGNMENTS, 'csv', $args ), shown: true ),
+		);
+	}
+
+	public static function file_columns(): array {
+		return array(
+			'title'    => __( 'Assignment', 'rooster-lms' ),
+			'courses'  => __( 'Courses', 'rooster-lms' ),
+			'status'   => __( 'Status', 'rooster-lms' ),
+			'tries'    => __( 'Submissions', 'rooster-lms' ),
+			'modified' => __( 'Last edited', 'rooster-lms' ),
+			'id'       => __( 'ID', 'rooster-lms' ),
+		);
+	}
+
+	public function file_row( array $row ): array {
+		$unit  = (int) $row['id'];
+		$names = array();
+		foreach ( $this->figures['courses'][ $unit ] ?? array() as $course ) {
+			$names[] = wp_strip_all_tags( (string) ( $this->figures['course_t'][ $course ]['title'] ?? '#' . $course ) );
+		}
+		$status = get_post_status_object( (string) $row['post_status'] );
+		return array(
+			'title'    => $this->title_of( $row ),
+			'courses'  => implode( "\n", $names ),
+			'status'   => null !== $status ? (string) $status->label : (string) $row['post_status'],
+			'tries'    => (int) ( $this->figures['tries'][ $unit ] ?? 0 ),
+			'modified' => Format::date( (string) ( $row['modified'] ?? '' ) ),
+			'id'       => $unit,
+		);
 	}
 
 	public function row( mixed $row ): string {

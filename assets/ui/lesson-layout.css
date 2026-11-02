@@ -117,25 +117,7 @@
 	list-style: none;
 }
 
-.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-course-outline .rooster-lms-outline__section > summary::-webkit-details-marker {
-	display: none;
-}
-
-.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-course-outline .rooster-lms-outline__section > summary::after {
-	flex: 0 0 auto;
-	width: 7px;
-	height: 7px;
-	margin-inline-end: 4px;
-	border-right: 1.5px solid currentcolor;
-	border-bottom: 1.5px solid currentcolor;
-	content: "";
-	transform: rotate(45deg);
-	transition: transform 0.15s ease;
-}
-
-.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-course-outline .rooster-lms-outline__section[open] > summary::after {
-	transform: rotate(-135deg);
-}
+/* The section's chevron and states: the accordion recipe (kit/accordion.css, 2 Nov 2026). */
 
 .rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-course-outline .rooster-lms-outline__items {
 	padding: 0;

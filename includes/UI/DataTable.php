@@ -724,7 +724,7 @@ final class DataTable {
 							'icon'  => 'download',
 							'href'  => $export->target,
 							'class' => 'rooster-lms-table__export',
-							'attrs' => array( 'data-rl-export-url' => '1' ),
+							'attrs' => array( 'data-rl-export-url' => '1' ) + ( $export->shown ? array( 'data-rl-export-columns' => 'columns' ) : array() ),
 						)
 					)
 					: \Rooster\Admin\Ui::button(
@@ -743,7 +743,7 @@ final class DataTable {
 				continue;
 			}
 			if ( ExportLink::URL === $export->kind ) {
-				$items .= '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-table__export" href="' . esc_url( $export->target ) . '" data-rl-export-url="1">' . self::icon( 'download' ) . esc_html( $export->label ) . '</a>';
+				$items .= '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-table__export" href="' . esc_url( $export->target ) . '" data-rl-export-url="1"' . ( $export->shown ? ' data-rl-export-columns="columns"' : '' ) . '>' . self::icon( 'download' ) . esc_html( $export->label ) . '</a>';
 			} else {
 				$items .= '<button type="button" class="rooster-lms-button rooster-lms-button--outline rooster-lms-table__export" data-rl-js="1" data-rl-export="' . esc_attr( $export->target ) . '" data-rl-format="' . esc_attr( $export->format ) . '" data-rl-map="' . esc_attr( (string) wp_json_encode( (object) $export->map ) ) . '">' . self::icon( 'download' ) . esc_html( $export->label ) . '</button>';
 			}

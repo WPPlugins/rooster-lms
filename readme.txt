@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -140,7 +140,7 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * Certificate verification `[rooster_lms_certificate_verify]`
 * Coming soon `[rooster_lms_coming_soon]`
 * Committees `[rooster_lms_person_groups]`
-* Course breadcrumbs `[rooster_lms_breadcrumbs]`
+* Course breadcrumbs `[rooster_lms_breadcrumbs]` (`post`, or `term` and `taxonomy`: the path to any post, product, page or term)
 * Course details `[rooster_lms_course_details]`
 * Course facts `[rooster_lms_course_header]`
 * Course feedback `[rooster_lms_feedback]`
@@ -188,11 +188,11 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * Persons `[rooster_lms_persons]`
 * Plans grid `[rooster_lms_plans]`
 * Points leaderboard `[rooster_lms_leaderboard]`
-* Question: inside a quiz only
+* Question: inside a quiz, or on any other page as a practice question with Check (block only)
 * Quiz `[rooster_lms_quiz]`
 * Registration form `[rooster_lms_register]` (`form`)
 * Stimulus: a case that the quiz questions after it refer to (block only)
-* Upcoming events `[rooster_lms_events]` (`view` grid, list or calendar, with Add to calendar and the feed `/rooster-lms/events.ics`)
+* Upcoming events `[rooster_lms_events]` (`view` grid, list or calendar; `apply_on_change` filters as each choice is made; with Add to calendar and the feed `/rooster-lms/events.ics`)
 * Upcoming live sessions `[rooster_lms_live_sessions]` (`scope`; `mode=series`, the next lesson of a series)
 
 `[lms_company_portal]`, `[om_latest_conference]` and eRoom's `[stm_*]` shortcodes are compatibility aliases, registered only after migrating from LMS Registration Manager / Student Enroller / eRoom, and never while that plugin is active.
@@ -396,6 +396,22 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 13. Points for every step that matters, set per event, with a ledger and a leaderboard.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: lesson buttons. A Previous, Mark as complete and Next bar on every lesson; Next can complete the lesson. Three site settings, each with a per-organisation override.
+* New: Question banks, All questions. Every question with its answers, with filters (the questions no course uses among them), Excel and CSV, and a printable test paper and answer key. H5P questions are read as text.
+* New: Quiz answers. What every learner answered, by answer or by learner, per organisation and cohort, with Excel and print. Managers see their own organisations' answers in the portal's Assessments tab.
+* New: Import from Excel. Export a quiz's questions as a workbook, change them offline and import them back, with a preview, apply and undo. A wording fix is made in place.
+* New: when an import changes the right answers, the points or the number of answers, past attempts are regraded at once, and scores, results and the learners' quiz points follow. Removing an answer learners chose asks first.
+* New: Excel and CSV of the Quizzes, Lessons and Assignments lists, with a "Not in any course" view.
+* New: a question or stimulus block outside a quiz is a practice item. Learners answer and check it; nothing is stored.
+* New: the Breadcrumbs block can show the path to a chosen post, page or term.
+* New: the Upcoming live lessons block filters without reloading when every event fits on one page, and can apply each choice at once.
+* Improved: the lesson Q&A opens from a tab in the middle of the page's edge on desktop; the corner stays a choice.
+* Improved: the Feedback block shows a labelled preview to who may edit the course.
+* Improved: the FAQ, the course outline, My courses and the catalogue filters share one accordion look.
+* Improved: review stars, rating bars and every state of the question widgets are readable in light and dark schemes.
+* Fixed: sorting Quizzes and Lessons by course keeps the "(Not in any course)" rows together.
 
 = 1.0.0 =
 * Initial release.

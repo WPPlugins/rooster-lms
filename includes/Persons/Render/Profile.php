@@ -113,7 +113,8 @@ final class Profile {
 		};
 		$body = $list( $facts['memberships']['current'] );
 		if ( $show_former && array() !== $facts['memberships']['former'] ) {
-			$body .= '<details class="' . esc_attr( $base . '__former' ) . '"><summary>' . esc_html__( 'Former memberships', 'rooster-lms' ) . '</summary>' . $list( $facts['memberships']['former'] ) . '</details>';
+			\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
+			$body .= '<details class="' . esc_attr( $base . '__former' ) . ' rooster-lms-acc"><summary>' . esc_html__( 'Former memberships', 'rooster-lms' ) . '</summary>' . $list( $facts['memberships']['former'] ) . '</details>';
 		}
 		return '' === $body ? '' : self::section( 'memberships', __( 'Member of', 'rooster-lms' ), $level, $body, $base );
 	}

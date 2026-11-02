@@ -2,6 +2,8 @@
 
 namespace RoosterLMS\Points;
 
+use RoosterLMS\Assessment\AttemptStatus;
+use RoosterLMS\Assessment\QuizResult;
 use RoosterLMS\Content\UnitType;
 use RoosterLMS\Core\Settings;
 use RoosterLMS\Data\Db;
@@ -17,6 +19,7 @@ final class Awards {
 		add_action( 'rooster_lms_enrolled', array( self::class, 'enrolled' ), 20, 3 );
 		add_action( 'rooster_lms_item_completed', array( self::class, 'item_completed' ), 20, 2 );
 		add_action( 'rooster_lms_attempt_graded', array( self::class, 'attempt_graded' ), 20, 5 );
+		add_action( 'rooster_lms_regrade_applied', array( self::class, 'regrade_applied' ), 20, 3 );
 		add_action( 'rooster_lms_course_completed', array( self::class, 'course_completed' ), 20, 2 );
 		add_action( 'rooster_lms_certificate_issued', array( self::class, 'certificate_issued' ), 20, 2 );
 		add_action( 'rooster_lms_cohort_membership_changed', array( self::class, 'cohort_changed' ), 20, 3 );
@@ -69,6 +72,24 @@ final class Awards {
 		Services::points()->award( (int) $user_id, PointsEvent::QUIZ_PASSED, PointsObject::UNIT, $unit['id'] );
 		if ( null !== $score_pct && (float) $score_pct >= 100.0 ) {
 			Services::points()->award( (int) $user_id, PointsEvent::PERFECT_QUIZ, PointsObject::UNIT, $unit['id'] );
+		}
+	}
+
+	public static function regrade_applied( $run_id, $unit_id, $changed ): void {
+		unset( $changed );
+		if ( ! self::on() ) {
+			return;
+		}
+		$run     = Services::runs()->get( (int) $run_id );
+		$preview = null === $run ? 0 : $run->parent_id;
+		$unit    = (int) $unit_id;
+		if ( $preview <= 0 || $unit <= 0 ) {
+			return;
+		}
+		foreach ( array_map( 'intval', Db::col( 'SELECT DISTINCT user_id FROM %i WHERE run_id = %d AND applied_at IS NOT NULL', Db::table( 'regrades' ), $preview ) ) as $user ) {
+			$best = Db::row( 'SELECT MAX(result = %d) AS passed, MAX(result = %d AND score_pct >= 100) AS perfect FROM %i WHERE unit_id = %d AND user_id = %d AND status IN (%d, %d)', QuizResult::PASSED->value, QuizResult::PASSED->value, Db::table( 'attempts' ), $unit, $user, AttemptStatus::GRADED->value, AttemptStatus::NEEDS_REVIEW->value );
+			Services::points()->settle( $user, PointsEvent::QUIZ_PASSED, PointsObject::UNIT, $unit, ! empty( $best['passed'] ) );
+			Services::points()->settle( $user, PointsEvent::PERFECT_QUIZ, PointsObject::UNIT, $unit, ! empty( $best['perfect'] ) );
 		}
 	}
 

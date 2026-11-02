@@ -114,7 +114,7 @@ final class QuizMarkup {
 		$survey    = 'survey' === $view->mode;
 		foreach ( array_values( $view->questions ) as $i => $q ) {
 			$name   = 'q[' . $q->uuid . ']';
-			$legend = sprintf(
+			$legend = isset( $opts['legend'] ) ? (string) $opts['legend'] : sprintf(
 				/* translators: 1: question number, 2: number of questions. */
 				__( 'Question %1$s of %2$s', 'rooster-lms' ),
 				Format::number( $first + $i ),

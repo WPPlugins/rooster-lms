@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import { PanelBody, ToggleControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
+import ItemSelect from '../shared/item-select';
 import metadata from './block.json';
 
 /**
@@ -34,10 +35,23 @@ function Placeholder() {
 export default function Edit( { attributes, setAttributes, context } ) {
 	const { showHome, showArchive, showCurrent } = attributes;
 	const postId = context && context.postId ? context.postId : 0;
+	// Owner 2 Nov 2026: the path to a named post or term, on any page.
+	const named = attributes.postId > 0 || attributes.termId > 0;
 	return (
 		<>
 			<InspectorControls>
 				<PanelBody title={ __( 'Settings', 'rooster-lms' ) }>
+					<ItemSelect
+						label={ __( 'Show the path to', 'rooster-lms' ) }
+						help={ __(
+							'Any course, lesson, post, product, page or category. Empty: the page the block is on.',
+							'rooster-lms'
+						) }
+						postId={ attributes.postId }
+						taxonomy={ attributes.taxonomy }
+						termId={ attributes.termId }
+						onChange={ setAttributes }
+					/>
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Show home', 'rooster-lms' ) }
@@ -65,7 +79,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 				</PanelBody>
 			</InspectorControls>
 			<div { ...useBlockProps() }>
-				{ postId > 0 ? (
+				{ postId > 0 || named ? (
 					<ServerSideRender
 						block={ metadata.name }
 						attributes={ attributes }

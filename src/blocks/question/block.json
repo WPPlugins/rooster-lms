@@ -6,7 +6,7 @@
 	"title": "Question",
 	"category": "rooster-lms",
 	"icon": "editor-help",
-	"description": "One quiz question with its answer key. It is shown to learners by the quiz, never by itself.",
+	"description": "One quiz question with its answer key. In a quiz the quiz shows it; anywhere else it is a practice question, checked on the server.",
 	"keywords": [
 		"question",
 		"quiz",

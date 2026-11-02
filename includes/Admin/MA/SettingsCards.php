@@ -6,6 +6,7 @@ use RoosterLMS\Admin\AdminModule;
 use RoosterLMS\Admin\SettingsPage;
 use RoosterLMS\Community\CommunitySettings;
 use RoosterLMS\Core\Settings;
+use RoosterLMS\Learn\LessonButtons;
 use RoosterLMS\Media\MediaSettings;
 use RoosterLMS\Media\MediaSource;
 
@@ -16,6 +17,8 @@ final class SettingsCards {
 	public const MEDIA = 'rooster_lms_media';
 
 	public const COMMUNITY = 'rooster_lms_community';
+
+	public const LESSON_BUTTONS = 'rooster_lms_lesson_buttons';
 
 	public function admin_init(): void {
 		register_setting(
@@ -36,12 +39,25 @@ final class SettingsCards {
 				'show_in_rest'      => false,
 			)
 		);
+		register_setting(
+			SettingsPage::GROUP,
+			LessonButtons::OPTION,
+			array(
+				'type'              => 'object',
+				'sanitize_callback' => array( self::class, 'sanitize_lesson_buttons' ),
+				'show_in_rest'      => false,
+			)
+		);
 		$page = AdminModule::SETTINGS_SLUG;
 		add_settings_section( self::MEDIA, __( 'Media', 'rooster-lms' ), '__return_false', $page );
 		add_settings_field( 'rooster_lms_media_sources', __( 'Media sources', 'rooster-lms' ), array( $this, 'sources_field' ), $page, self::MEDIA );
 		add_settings_field( 'rooster_lms_media_strict', __( 'Strict mode', 'rooster-lms' ), array( $this, 'media_flag' ), $page, self::MEDIA, array( 'key' => 'strict', 'label_for' => 'rooster-lms-media-strict' ) );
 		add_settings_field( 'rooster_lms_media_block_manual', __( 'Completion', 'rooster-lms' ), array( $this, 'media_flag' ), $page, self::MEDIA, array( 'key' => 'block_manual', 'label_for' => 'rooster-lms-media-block_manual' ) );
-		add_settings_field( 'rooster_lms_media_after_complete', __( 'After "Mark as complete"', 'rooster-lms' ), array( $this, 'after_complete_field' ), $page, self::MEDIA, array( 'label_for' => 'rooster-lms-media-after_complete' ) );
+
+		add_settings_section( self::LESSON_BUTTONS, __( 'Lesson buttons', 'rooster-lms' ), '__return_false', $page );
+		add_settings_field( 'rooster_lms_lesson_complete', __( '"Mark as complete"', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'complete', 'label_for' => 'rooster-lms-lesson-complete' ) );
+		add_settings_field( 'rooster_lms_lesson_nav', __( 'Previous and Next', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'nav', 'label_for' => 'rooster-lms-lesson-nav' ) );
+		add_settings_field( 'rooster_lms_lesson_next_completes', __( 'Next', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'next_completes', 'label_for' => 'rooster-lms-lesson-next-completes' ) );
 
 		add_settings_section( self::COMMUNITY, __( 'Course community', 'rooster-lms' ), '__return_false', $page );
 		add_settings_field( 'rooster_lms_qa_enabled', __( 'Questions and answers', 'rooster-lms' ), array( $this, 'community_flag' ), $page, self::COMMUNITY, array( 'key' => 'qa_enabled', 'label_for' => 'rooster-lms-community-qa_enabled' ) );
@@ -62,7 +78,7 @@ final class SettingsCards {
 		global $wp_settings_sections;
 		$sections = (array) ( $wp_settings_sections[ $page ] ?? array() );
 		$ours     = array();
-		foreach ( array( self::MEDIA, self::COMMUNITY ) as $id ) {
+		foreach ( array( self::MEDIA, self::LESSON_BUTTONS, self::COMMUNITY ) as $id ) {
 			if ( isset( $sections[ $id ] ) ) {
 				$ours[ $id ] = $sections[ $id ];
 				unset( $sections[ $id ] );
@@ -90,6 +106,11 @@ final class SettingsCards {
 
 	public static function sanitize_community( $value ): array {
 		return is_array( $value ) ? CommunitySettings::sanitize( array_merge( CommunitySettings::all(), $value ) ) : CommunitySettings::all();
+	}
+
+	public static function sanitize_lesson_buttons( $value ): array {
+		LessonButtons::forget();
+		return is_array( $value ) ? LessonButtons::sanitize( array_merge( LessonButtons::site(), $value ) ) : LessonButtons::site();
 	}
 
 	public static function source_labels(): array {
@@ -133,19 +154,20 @@ final class SettingsCards {
 		self::toggle( MediaSettings::OPTION, $key, 'rooster-lms-media-' . $key, true === MediaSettings::all()[ $key ], $labels[ $key ] );
 	}
 
-	public function after_complete_field(): void {
-		$options = array(
-			'category' => __( 'The next lesson, when it is in the same lesson category', 'rooster-lms' ),
-			'next'     => __( 'The next lesson, whatever its category', 'rooster-lms' ),
-			'stay'     => __( 'Stay on the lesson', 'rooster-lms' ),
+	public function lesson_flag( $args ): void {
+		$key    = is_array( $args ) ? (string) ( $args['key'] ?? '' ) : '';
+		$labels = array(
+			'complete'       => __( 'Learners see a "Mark as complete" button under a lesson. It marks the lesson complete; the learner stays on the page', 'rooster-lms' ),
+			'nav'            => __( 'Learners see Previous and Next buttons under a lesson or quiz. Next leads to the next lesson the learner may open, and after the last one to the next course', 'rooster-lms' ),
+			'next_completes' => __( 'Next marks the lesson complete before it opens the next one', 'rooster-lms' ),
 		);
-		$value   = MediaSettings::after_complete();
-		printf( '<select id="rooster-lms-media-after_complete" name="%s">', esc_attr( MediaSettings::OPTION . '[after_complete]' ) );
-		foreach ( $options as $option => $label ) {
-			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $option, $value, false ), esc_html( $label ) );
+		if ( ! isset( $labels[ $key ] ) ) {
+			return;
 		}
-		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'A lesson without a lesson category counts its curriculum section instead. The last lesson of a course stays, and says that the course is complete.', 'rooster-lms' ) . '</p>';
+		self::toggle( LessonButtons::OPTION, $key, 'rooster-lms-lesson-' . str_replace( '_', '-', $key ), true === LessonButtons::site()[ $key ], $labels[ $key ] );
+		if ( 'next_completes' === $key ) {
+			echo '<p class="description">' . esc_html__( 'Each organisation may choose otherwise for its learners, on its Settings tab. A quiz is never completed by Next: it completes through its attempts.', 'rooster-lms' ) . '</p>';
+		}
 	}
 
 	public function community_flag( $args ): void {
@@ -182,8 +204,9 @@ final class SettingsCards {
 				'1' => __( 'Closed: no new questions', 'rooster-lms' ),
 			),
 			'qa_place'            => array(
-				'panel' => __( 'In a side panel, opened by a button in the corner of the lesson page', 'rooster-lms' ),
-				'end'   => __( 'At the end of the lesson, after its quiz', 'rooster-lms' ),
+				'panel'  => __( 'In a side panel, opened by a tab in the middle of the page\'s edge (in the corner on phones and tablets)', 'rooster-lms' ),
+				'corner' => __( 'In a side panel, opened by a button in the corner of the lesson page', 'rooster-lms' ),
+				'end'    => __( 'At the end of the lesson, after its quiz', 'rooster-lms' ),
 			),
 			'reviews_eligibility' => array(
 				'enrolled'  => __( 'Every enrolled learner', 'rooster-lms' ),

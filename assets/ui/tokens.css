@@ -119,6 +119,7 @@
 	--rl-brand-fg: var(--rl-primary-fg);
 	--rl-brand-2: var(--rl-primary);
 	--rl-track: var(--rooster-lms-track, #e4e4e7);
+	--rl-star-ink: #896610; /* Stars without the theme's warning ink (course-page.css). */
 
 	/* Table density (A2-PLAN 4.2). */
 	--rl-table-pad-x: 16px;
@@ -190,6 +191,7 @@ html[data-rooster-scheme="dark"] {
 	--rl-tone-success-pale: #0c130e;
 	--rl-tone-danger-pale: #150e0f;
 	--rl-track: var(--rooster-lms-track, #27272a);
+	--rl-star-ink: #fbbf24;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -242,6 +244,7 @@ html[data-rooster-scheme="dark"] {
 		--rl-tone-success-pale: #0c130e;
 		--rl-tone-danger-pale: #150e0f;
 		--rl-track: var(--rooster-lms-track, #27272a);
+		--rl-star-ink: #fbbf24;
 	}
 }
 

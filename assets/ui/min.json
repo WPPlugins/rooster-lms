@@ -41,9 +41,9 @@
 			"twin_sha256": "f3dde8e1f14f00396eb09cfbb809baa54fb05ab7530111d51ce58555b03da62d"
 		},
 		"assets/ui/course-page.css": {
-			"sha256": "4c5f6fd91f82d19a4790e47f3146a9598a1602b284381b0815ab6eac0b2cc077",
+			"sha256": "412766fe7f6cf559cc7f3f61cecf0a5f4c1d4ec9fa83574a809d59850fb56e1a",
 			"twin": "assets/ui/course-page.min.css",
-			"twin_sha256": "3a4fb83e5b0c7221eda7b59ee161e98aa11be4ea4704309cd2629ed535159537"
+			"twin_sha256": "dc0c73729cded4969d98cf7e0978382bd37b962d5ce696cb5d0641e90ff9b206"
 		},
 		"assets/ui/course-page.js": {
 			"sha256": "23b02562949ff2c64d29e2d70a85a1ffea0ae1aa34d6d8d013209c014ba53f58",
@@ -51,9 +51,9 @@
 			"twin_sha256": "65901faf549370fa1133797c585b2f1f13166324c96003eb80f274f7a8976569"
 		},
 		"assets/ui/course-parts.css": {
-			"sha256": "77f106b4f97a03ee664aec35830a1b621f66bcf0a468dcd22618d45e5210ba60",
+			"sha256": "352a4bd300c499e3d58df1e18bb4d737ac11e6f54b9be27bcbff1637b74867e6",
 			"twin": "assets/ui/course-parts.min.css",
-			"twin_sha256": "6219b0acb2a72d498a05958effb2d9db4a6600024c80bc3af15086a80a0403aa"
+			"twin_sha256": "838c9c34fc4f4ff45ae38b192279028d4a825eaa28792c39927a28c94a287db7"
 		},
 		"assets/ui/dock.css": {
 			"sha256": "f925f730f672bb6c61fab57a938d8ebdd75ed06c65f89e315e5361dfd9f08a3d",
@@ -119,6 +119,11 @@
 			"sha256": "811fb17de7e4732decb73d0a46727ee62b76ea3ceff71ca3d56bd8b6ad193f5e",
 			"twin": "assets/ui/kinds.min.css",
 			"twin_sha256": "5afae83945823351f2497e72221cea548ea3296f889ab54beb950e90772320fc"
+		},
+		"assets/ui/kit/accordion.css": {
+			"sha256": "d6925d5d98f7388821d22b564514f6c7c84508ddfa1cfd70cf8b7e8a24c7da9e",
+			"twin": "assets/ui/kit/accordion.min.css",
+			"twin_sha256": "56bb236644eb4438a1478c24299a289c58fa3e66a888e029c4dfc84b14cf6a29"
 		},
 		"assets/ui/kit/badge.css": {
 			"sha256": "c8966bc99c2c29d8c7c1d96f5648ba1bfbf00f2ba8e7aaabc580bd203ad7b1fa",
@@ -191,9 +196,9 @@
 			"twin_sha256": "1c0d2ea2edb9fa332e6c505b14fd772c83cae2195af66a29fa83853c300c0723"
 		},
 		"assets/ui/lesson-layout.css": {
-			"sha256": "2c246b4c1206fd777084dbe9cb04c261b03b74c0c19691c15158810d3130fd3f",
+			"sha256": "c884ba870352576ddd3c1d22b94c710422b132fa6223da835f32a254a37d3a7f",
 			"twin": "assets/ui/lesson-layout.min.css",
-			"twin_sha256": "9ced5460a9f468fbcdaeff690bcbe57619d740c49b0c05996baa7e23d38e0d25"
+			"twin_sha256": "337939f2d7f66a74e62d4f7fac1bb5e7ca03c23a240f193b249f3a79fa3838d4"
 		},
 		"assets/ui/live-eroom-guard.js": {
 			"sha256": "f93e096f177b6c0186eccf752cfee36d27a1a62c30886b691d6cc6e5ba5462fb",
@@ -336,9 +341,9 @@
 			"twin_sha256": "7072831769ca754e0ca18edfebeebac1f8491f2db4ff225faa3d88918464d722"
 		},
 		"assets/ui/table.js": {
-			"sha256": "a267421d60ead6b4a2ab611e024a80f4d062c11aec40e9b5778bd9e48330fa51",
+			"sha256": "c02c5797849ae594b73978c010cf81f421f594b2f36bb7b42aaac408690dd52b",
 			"twin": "assets/ui/table.min.js",
-			"twin_sha256": "47878702c7fc4a8c1f448c77b4c36af23310bce689cdbb8f6af69dec1ea77c6a"
+			"twin_sha256": "971b450464072f267d0fdf007457e9e79d5efce8a9520be69a47ddcba9d5aedd"
 		},
 		"assets/ui/tell-earlier.js": {
 			"sha256": "616b0cab533f0aeba2656eb9b83fe0af9145777ba945622ceed581fe55fc6394",
@@ -351,9 +356,9 @@
 			"twin_sha256": "097a7a5957a3d239103c39c978fddc2b52832fde33ce2978927047f258f35592"
 		},
 		"assets/ui/tokens.css": {
-			"sha256": "54f8cff78a2d7fa718a1660fe9fe1846e7121bcfc840c08a377b6b1a8f4d8cb2",
+			"sha256": "511def15b4e162c781405c5a95c0348a3a53ce047c25766c769804cce32ca62c",
 			"twin": "assets/ui/tokens.min.css",
-			"twin_sha256": "9f8ebd75c0ea24c3ccf5624bc3082612ff5eb14d9b61bbf24af4b6218cd20d0c"
+			"twin_sha256": "4f62837525e5b44ad748f85fb93d4543df236d642a3ae81231695fc80572ec8e"
 		},
 		"assets/ui/tree-table.css": {
 			"sha256": "3fdca583e84a2504fdb008ecc164701ae28c638154f96b2091a74b561beab048",
@@ -361,9 +366,9 @@
 			"twin_sha256": "d3bb8074dc92c6c0fb5e0bd888c903ea42bde4997e36d6f81e695b40ffe3307e"
 		},
 		"assets/ui/tree-table.js": {
-			"sha256": "b73a49b424b93cd39a621ea4ff9af7f92ff26479db21bd16b9331aa80aa42386",
+			"sha256": "7042cff9de50254c059813895fb142174c3a7f799aa0ea4c849d68b9c4db0dd3",
 			"twin": "assets/ui/tree-table.min.js",
-			"twin_sha256": "53a147d73c5216b1df0038aabe7bcc560b6f93f215e0b77af80788592bc8e627"
+			"twin_sha256": "0f4a4722280211ad9f5e7386a6a2be571d32fcb4bbe46523e8b8f2d13d694702"
 		}
 	},
 	"version": 1

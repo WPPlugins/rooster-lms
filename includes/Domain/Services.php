@@ -380,6 +380,10 @@ final class Services {
 		return self::get( \RoosterLMS\Assessment\TimingReport::class );
 	}
 
+	public static function answers_report(): \RoosterLMS\Assessment\Reports\AnswersReport {
+		return self::get( \RoosterLMS\Assessment\Reports\AnswersReport::class );
+	}
+
 	public static function cohort_repo(): \RoosterLMS\Orgs\CohortRepository {
 		return self::get( \RoosterLMS\Orgs\CohortRepository::class );
 	}

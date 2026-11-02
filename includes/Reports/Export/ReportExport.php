@@ -134,10 +134,65 @@ final class ReportExport {
 	public static function title( string $kind ): string {
 		return match ( $kind ) {
 			'timing' => __( 'Timing', 'rooster-lms' ),
+			'answers' => __( 'Quiz answers', 'rooster-lms' ),
 			'favourites' => __( 'Favourites and ratings', 'rooster-lms' ),
 			'course_learners' => __( 'Learners', 'rooster-lms' ),
 			default => __( 'Feedback', 'rooster-lms' ),
 		};
+	}
+
+	public function stream_sheets( string $name, array $sheets, ExportFormat $f, $out = null ): int {
+		$own = null === $out;
+		if ( $own ) {
+			$out = fopen( 'php://output', 'wb' );
+			if ( ! headers_sent() ) {
+				nocache_headers();
+				header( 'Content-Type: ' . $f->content_type() );
+				header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $name . '.' . $f->value ) . '"' );
+				header( 'X-Content-Type-Options: nosniff' );
+			}
+		}
+		$count = 0;
+		$cells = static function ( array $row, array $keys ): array {
+			$out = array();
+			foreach ( $keys as $key ) {
+				$value = $row[ $key ] ?? null;
+				$out[] = is_bool( $value ) ? ( $value ? 1 : 0 ) : ( is_scalar( $value ) || null === $value ? $value : (string) wp_json_encode( $value ) );
+			}
+			return $out;
+		};
+		if ( ExportFormat::CSV === $f ) {
+			$sheet = $sheets[0] ?? array(
+				'columns' => array( 'none' => __( 'No data', 'rooster-lms' ) ),
+				'rows'    => array(),
+			);
+			$csv   = new CsvWriter( $out, array_values( $sheet['columns'] ) );
+			foreach ( $sheet['rows'] as $row ) {
+				$csv->add_row( $cells( (array) $row, array_keys( $sheet['columns'] ) ) );
+				++$count;
+			}
+		} else {
+			$xlsx = null;
+			foreach ( $sheets as $sheet ) {
+				$keys = array_keys( $sheet['columns'] );
+				if ( null === $xlsx ) {
+					$xlsx  = new XlsxWriter( $sheet['name'], array_values( $sheet['columns'] ) );
+					$index = 0;
+				} else {
+					$index = $xlsx->add_sheet( $sheet['name'] );
+					$xlsx->add_header_to( $index, array_values( $sheet['columns'] ) );
+				}
+				foreach ( $sheet['rows'] as $row ) {
+					$xlsx->add_row_to( $index, $cells( (array) $row, $keys ) );
+					++$count;
+				}
+			}
+			( $xlsx ?? new XlsxWriter( __( 'No data', 'rooster-lms' ), array( __( 'No data', 'rooster-lms' ) ) ) )->write_to( $out );
+		}
+		if ( $own ) {
+			fclose( $out );
+		}
+		return $count;
 	}
 
 	public static function label( string $key ): string {

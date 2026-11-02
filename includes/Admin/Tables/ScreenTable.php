@@ -23,7 +23,7 @@ final class ScreenTable extends TableDefinition implements TableSource {
 		private readonly array $opts = array()
 	) {}
 
-	public static function row_of( string $html, array $sort = array(), string $search = '', array $filters = array() ): array {
+	public static function row_of( string|\Closure $html, array $sort = array(), string $search = '', array $filters = array() ): array {
 		return array(
 			'html'    => $html,
 			'sort'    => $sort,
@@ -101,6 +101,10 @@ final class ScreenTable extends TableDefinition implements TableSource {
 		return (string) ( $this->opts['class'] ?? '' );
 	}
 
+	public function text_size(): ?bool {
+		return isset( $this->opts['text_size'] ) ? (bool) $this->opts['text_size'] : null;
+	}
+
 	public function base_url(): string {
 		return isset( $this->opts['base'] ) ? (string) $this->opts['base'] : parent::base_url();
 	}
@@ -158,6 +162,10 @@ final class ScreenTable extends TableDefinition implements TableSource {
 	}
 
 	public function row( mixed $row ): string {
-		return is_array( $row ) && is_string( $row['html'] ?? null ) ? $row['html'] : '';
+		$html = is_array( $row ) ? ( $row['html'] ?? null ) : null;
+		if ( $html instanceof \Closure ) {
+			$html = $html();
+		}
+		return is_string( $html ) ? $html : '';
 	}
 }

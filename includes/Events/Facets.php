@@ -53,6 +53,37 @@ final class Facets {
 		);
 	}
 
+	public static function of_courses( array $course_ids ): array {
+		$ids = array_values( array_unique( array_filter( array_map( 'intval', $course_ids ) ) ) );
+		if ( array() === $ids ) {
+			return array();
+		}
+		$rows = Db::rows(
+			SqlPart::of( "SELECT 'c' AS k, fco.object_id AS course, ct.term_id AS id FROM %i fco JOIN %i fcp ON fcp.descendant_id = fco.category_id JOIN %i ct ON ct.category_id = fcp.ancestor_id WHERE fco.object_type = %d AND fco.object_id IN (", Db::table( 'category_objects' ), Db::table( 'category_paths' ), Db::table( 'category_terms' ), ObjectType::COURSE->value )
+				->add( SqlPart::in_list( $ids ) )
+				->add( ") UNION ALL SELECT 't', fs.course_id, fs.user_id FROM %i fs WHERE fs.course_id IN (", Db::table( 'course_staff' ) )
+				->add( SqlPart::in_list( $ids ) )
+				->add( ')' )
+		);
+		$out  = array_fill_keys(
+			$ids,
+			array(
+				'c' => array(),
+				't' => array(),
+			)
+		);
+		foreach ( $rows as $row ) {
+			$out[ (int) $row['course'] ][ 'c' === (string) $row['k'] ? 'c' : 't' ][] = (int) $row['id'];
+		}
+		foreach ( $out as $course => $sets ) {
+			$out[ $course ] = array(
+				'c' => array_values( array_unique( $sets['c'] ) ),
+				't' => array_values( array_unique( $sets['t'] ) ),
+			);
+		}
+		return $out;
+	}
+
 	public static function hidden(): bool {
 		return ! is_user_logged_in() && \RoosterLMS\Domain\Services::visibility()->viewer( 0 )->guest_hidden;
 	}

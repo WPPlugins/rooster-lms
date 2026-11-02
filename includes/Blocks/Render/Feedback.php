@@ -8,15 +8,19 @@ use RoosterLMS\Blocks\Interactivity;
 use RoosterLMS\Blocks\Learner;
 use RoosterLMS\Blocks\Markup;
 use RoosterLMS\Blocks\QuizMarkup;
+use RoosterLMS\Content\ObjectType;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Feedback\FeedbackPrivacy;
 use RoosterLMS\Feedback\FeedbackPrompt;
 use RoosterLMS\Feedback\FeedbackReport;
 use RoosterLMS\Feedback\FeedbackRepository;
+use RoosterLMS\Feedback\FeedbackScope;
+use RoosterLMS\Feedback\FeedbackService;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\I18n\Switcher;
 use RoosterLMS\Routing\RouteContext;
 use RoosterLMS\Routing\Urls;
+use RoosterLMS\UI\Ui;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,14 +43,14 @@ final class Feedback {
 			return '';
 		}
 		$course_id = Context::course_id( $attributes, $block );
-		if ( $course_id <= 0 || ! Learner::is_enrolled( $user_id, $course_id ) || ! Learner::may_have_feedback( $user_id, $course_id ) ) {
+		if ( $course_id <= 0 ) {
 			return '';
+		}
+		$prompts = Learner::is_enrolled( $user_id, $course_id ) && Learner::may_have_feedback( $user_id, $course_id ) ? Services::feedback()->prompts( $user_id, $course_id ) : array();
+		if ( array() === $prompts ) {
+			return self::may_preview( $course_id ) ? self::preview( $block, $course_id, $attributes ) : '';
 		}
 		Interactivity::no_page_cache();
-		$prompts = Services::feedback()->prompts( $user_id, $course_id );
-		if ( array() === $prompts ) {
-			return '';
-		}
 		return 'notice' === $attributes['display']
 			? self::notice( $block, $user_id, $course_id, $prompts, $attributes['section'] )
 			: self::forms( $block, $user_id, $course_id, $prompts, $attributes['section'] );
@@ -220,6 +224,125 @@ final class Feedback {
 			. $markup['html']
 			. '<p class="rooster-lms-feedback__actions"><button type="submit" class="rooster-lms-button wp-element-button" data-wp-bind--disabled="context.busy" data-wp-bind--aria-busy="context.busy">' . esc_html( $label ) . '</button></p>'
 			. '</form>';
+	}
+
+	private static function may_preview( int $course_id ): bool {
+		$post_id = Services::posts()->for_objects( ObjectType::COURSE, array( $course_id ), Switcher::current() )[ $course_id ] ?? 0;
+		if ( $post_id <= 0 || ! current_user_can( 'edit_post', $post_id ) ) {
+			return false;
+		}
+		if ( wp_is_json_request() || \RoosterLMS\Persons\Render\Presentation::is_editor_preview() ) {
+			return true;
+		}
+		if ( RouteContext::course_id() > 0 ) {
+			return RouteContext::course_id() !== $course_id;
+		}
+		$queried = get_queried_object();
+		return ! ( $queried instanceof \WP_Post && Services::courses()->resolve_post( (int) $queried->ID ) === $course_id );
+	}
+
+	private static function preview( ?\WP_Block $block, int $course_id, array $attributes ): string {
+		$forms = Services::feedback_repo()->forms_for( 0, $course_id );
+		if ( array() === $forms ) {
+			return '';
+		}
+		Interactivity::no_page_cache();
+		$note = Ui::notice( __( 'Preview: learners see this when the course asks for their feedback.', 'rooster-lms' ), 'info', array( 'attrs' => array( 'data-feedback-preview' => '1' ) ) );
+		if ( 'notice' === $attributes['display'] ) {
+			$url = Urls::course_url( $course_id, Switcher::current() );
+			return '<div ' . Markup::wrapper(
+				'feedback',
+				$block,
+				array(
+					'data-course'  => $course_id,
+					'data-display' => 'notice',
+					'data-preview' => '1',
+				)
+			) . '>' . $note . '<p class="rooster-lms-notice rooster-lms-feedback__notice" data-section="0">' . esc_html__( 'You have completed the course. Tell us what you thought of it.', 'rooster-lms' )
+				. ' <a href="' . esc_url( $url . '#rooster-lms-feedback-0' ) . '">' . esc_html__( 'Rate this course', 'rooster-lms' ) . '</a></p></div>';
+		}
+		$sections = Learner::outline( $course_id )->sections;
+		$first    = array() === $sections ? null : $sections[0];
+		$points   = array();
+		$category = array();
+		foreach ( FeedbackService::category_points( $course_id, $forms ) as list( $category_id, $form ) ) {
+			$category[ $form->id ] = $category[ $form->id ] ?? (int) $category_id;
+		}
+		foreach ( $forms as $form ) {
+			if ( $form->covers( FeedbackScope::COURSE_END ) ) {
+				$points['0'][] = $form;
+			} elseif ( null !== $first && $form->covers( FeedbackScope::CHAPTER ) ) {
+				$points[ (string) $first->id ][] = $form;
+			} elseif ( isset( $category[ $form->id ] ) ) {
+				$points[ 'c' . $category[ $form->id ] ][] = $form;
+			}
+		}
+		$names = self::category_names( array_values( $category ) );
+		$lang  = Switcher::current();
+		$order = array();
+		$html  = '';
+		foreach ( $points as $point => $list ) {
+			$point = (string) $point;
+			if ( str_starts_with( $point, 'c' ) ) {
+				/* translators: %s: course category (a module or programme) whose courses the learner completed. */
+				$title = sprintf( __( 'Your feedback on %s', 'rooster-lms' ), $names[ (int) substr( $point, 1 ) ] ?? '' );
+			} elseif ( '0' === $point ) {
+				$title = __( 'Your feedback on the course', 'rooster-lms' );
+			} else {
+				/* translators: %s: chapter (section) title. */
+				$title = sprintf( __( 'Your feedback on the chapter: %s', 'rooster-lms' ), null !== $first ? $first->title : '' );
+			}
+			$body    = '';
+			$privacy = array();
+			foreach ( $list as $form ) {
+				$view = Services::feedback()->view( $form->id, $lang );
+				if ( array() === $view->questions ) {
+					continue;
+				}
+				$privacy[ $form->privacy->value ] = true;
+
+				$markup = QuizMarkup::form(
+					$view,
+					QuizMarkup::gap_uuids( $view, array() ),
+					false,
+					array(
+						'values' => array(),
+						'points' => false,
+						'prefix' => 'p' . $form->id . '-' . $point,
+					)
+				);
+				$order += $markup['order'];
+				$body  .= '<div class="rooster-lms-feedback__form" data-form="' . esc_attr( (string) $form->id ) . '">' . $markup['html']
+					. '<p class="rooster-lms-feedback__actions"><button type="button" class="rooster-lms-button wp-element-button" disabled>' . esc_html__( 'Send feedback', 'rooster-lms' ) . '</button></p></div>';
+			}
+			if ( '' !== $body ) {
+				$html .= '<section class="rooster-lms-feedback__point" data-section="' . esc_attr( $point ) . '"><h2 class="rooster-lms-feedback__title">' . esc_html( $title ) . '</h2>'
+					. self::privacy_text( $privacy ) . $body . '</section>';
+			}
+		}
+		if ( '' === $html ) {
+			return '';
+		}
+		Interactivity::quiz_config();
+		BlockRegistry::enqueue_view_module( 'feedback' );
+		$context = array(
+			'courseId' => 0,
+			'busy'     => false,
+			'error'    => '',
+			'notice'   => '',
+			'order'    => (object) $order,
+			'messages' => Interactivity::messages(),
+		);
+		return '<div ' . Markup::wrapper(
+			'feedback',
+			$block,
+			array(
+				'data-wp-interactive' => Interactivity::QUIZ_STORE,
+				'data-course'         => $course_id,
+				'data-display'        => 'forms',
+				'data-preview'        => '1',
+			)
+		) . ' ' . wp_interactivity_data_wp_context( $context ) . '>' . $note . $html . '</div>';
 	}
 
 	private static function category_names( array $ids ): array {

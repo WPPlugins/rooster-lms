@@ -2,9 +2,7 @@
 
 namespace RoosterLMS\Learn;
 
-use RoosterLMS\Blocks\Context;
 use RoosterLMS\Blocks\Learner;
-use RoosterLMS\Blocks\Markup;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\Media\Media;
@@ -19,32 +17,11 @@ defined( 'ABSPATH' ) || exit;
 
 final class CompletionGuard {
 
-	public static function filter( $html, $parsed = array(), $instance = null ) {
-		if ( ! is_string( $html ) || '' === $html || str_contains( $html, 'data-state="closed"' ) || ! MediaSettings::required_in_use() || ! MediaSettings::block_manual() ) {
-			return $html;
+	public static function why( int $user_id, int $item_id ): string {
+		if ( $user_id <= 0 || ! MediaSettings::required_in_use() || ! MediaSettings::block_manual() ) {
+			return '';
 		}
-		$user = get_current_user_id();
-		if ( $user <= 0 ) {
-			return $html;
-		}
-		$attrs   = is_array( $parsed ) && is_array( $parsed['attrs'] ?? null ) ? $parsed['attrs'] : array();
-		$block   = $instance instanceof \WP_Block ? $instance : null;
-		$item_id = Context::item_id( $attrs, $block );
-		$why     = self::reason( $user, $item_id );
-		if ( '' === $why ) {
-			return $html;
-		}
-		$label = isset( $attrs['label'] ) && is_string( $attrs['label'] ) && '' !== trim( $attrs['label'] ) ? sanitize_text_field( $attrs['label'] ) : __( 'Mark as complete', 'rooster-lms' );
-		return '<div ' . Markup::wrapper(
-			'mark-complete',
-			$block,
-			array(
-				'data-state'          => 'media',
-				'data-item'           => $item_id,
-				'data-rl-media-guard' => $item_id,
-			)
-		) . '><button type="button" class="rooster-lms-button wp-element-button" disabled aria-describedby="rl-media-guard-' . esc_attr( (string) $item_id ) . '">' . esc_html( $label ) . '</button>'
-			. '<p class="rooster-lms-message rooster-lms-mark-complete__why" id="rl-media-guard-' . esc_attr( (string) $item_id ) . '" aria-live="polite">' . esc_html( $why ) . '</p></div>';
+		return self::reason( $user_id, $item_id );
 	}
 
 	public static function reason( int $user_id, int $item_id ): string {

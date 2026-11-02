@@ -93,6 +93,13 @@ return array(
 			'keywords' => 'media video audio youtube vimeo embed sources strict mode skip ahead complete lesson πολυμέσα βίντεο ήχος πηγές',
 			'anchor'   => 'rooster_lms_media',
 		),
+		'lesson_buttons' => array(
+			'tab'      => 'content',
+			'title'    => __( 'Lesson buttons', 'rooster-lms' ),
+			'desc'     => __( 'Show or hide "Mark as complete" and the Previous and Next buttons under lessons, and choose whether Next marks the lesson complete', 'rooster-lms' ),
+			'keywords' => 'lesson buttons mark as complete previous next navigation complete lesson κουμπιά ενότητας επόμενο προηγούμενο ολοκλήρωση',
+			'anchor'   => 'rooster_lms_lesson_buttons',
+		),
 		'community'     => array(
 			'tab'      => 'content',
 			'title'    => __( 'Course community', 'rooster-lms' ),

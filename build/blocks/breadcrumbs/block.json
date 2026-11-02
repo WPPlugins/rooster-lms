@@ -6,7 +6,7 @@
   "title": "Course breadcrumbs",
   "category": "rooster-lms",
   "icon": "arrow-right-alt2",
-  "description": "The path to the current course, lesson or category: home, courses, categories.",
+  "description": "The path to the current course, lesson or category, or to any post, product, page or term you pick: home, courses, categories.",
   "keywords": [
     "breadcrumbs",
     "navigation",
@@ -25,6 +25,18 @@
     "showCurrent": {
       "type": "boolean",
       "default": true
+    },
+    "postId": {
+      "type": "number",
+      "default": 0
+    },
+    "taxonomy": {
+      "type": "string",
+      "default": ""
+    },
+    "termId": {
+      "type": "number",
+      "default": 0
     }
   },
   "usesContext": [

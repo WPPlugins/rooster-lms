@@ -77,9 +77,10 @@ final class CourseOutline {
 		if ( '' !== $loose ) {
 			$lists .= '<ol class="rooster-lms-outline__items">' . $loose . '</ol>';
 		}
+		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
 		foreach ( $outline->sections as $section ) {
 			$items  = self::items( $user_id, $outline->items_in( $section->id ), $course_id, $lang, $decisions, $statuses, $posts, $current, $href, $releases, $live );
-			$lists .= '<details class="rooster-lms-outline__section" open><summary>' . esc_html( $section->title ) . '</summary>'
+			$lists .= '<details class="rooster-lms-outline__section rooster-lms-acc" open><summary>' . esc_html( $section->title ) . '</summary>'
 				. ( '' !== $items ? '<ol class="rooster-lms-outline__items">' . $items . '</ol>' : '' )
 				. ( $rate[ $section->id ] ?? '' )
 				. '</details>';

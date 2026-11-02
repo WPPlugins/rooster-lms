@@ -3792,6 +3792,37 @@
 			const kit = root.roosterAdminTable;
 			return kit ? kit.address( win.location.href, state() ) : win.location.href;
 		};
+		// The owner, 2 Nov 2026 (phase 1 of the exports): an export link of the bar (data-rl-tree-export) carries the
+		// bar's fields and its search on the click, so the file holds what the tree shows.
+		form.addEventListener( 'click', ( event ) => {
+			const link =
+				event.target && event.target.closest
+					? event.target.closest( 'a[data-rl-tree-export]' )
+					: null;
+			if ( ! link || ! form.contains( link ) ) {
+				return;
+			}
+			try {
+				const url = new URL( link.href, win.location.href );
+				fields().forEach( ( f ) => {
+					const v = valueOf( f );
+					if ( v ) {
+						url.searchParams.set( f.name, v );
+					} else {
+						url.searchParams.delete( f.name );
+					}
+				} );
+				if ( query && query.name ) {
+					const term = query.value.trim();
+					if ( term ) {
+						url.searchParams.set( query.name, term );
+					} else {
+						url.searchParams.delete( query.name );
+					}
+				}
+				link.href = url.toString();
+			} catch ( e ) {}
+		} );
 		// The links that carry the list's state (the views above the bar): the bar's fields and the address's sort.
 		const relink = () => {
 			const kit = root.roosterAdminTable;

@@ -193,3 +193,32 @@ export function toggleView( views, view, checked ) {
 export function defaultView( view, views ) {
 	return views.includes( view ) ? view : views[ 0 ] || 'list';
 }
+
+/**
+ * Whether a card matches the chosen filters (2 Nov 2026, the cards that filter in the browser): every filter with a
+ * value names one of the card's values (a card's category list holds its categories' and their ancestors' terms, its
+ * trainer list the course's staff); a filter without a value matches every card.
+ *
+ * @param {Object<string, string>}        chosen Filter key => value ('' = any).
+ * @param {Object<string, Array<string>>} card   Filter key => the card's values.
+ * @return {boolean} Whether the card shows.
+ */
+export function matches( chosen, card ) {
+	return Object.keys( chosen ).every(
+		( key ) =>
+			'' === chosen[ key ] ||
+			( card[ key ] || [] ).includes( String( chosen[ key ] ) )
+	);
+}
+
+/**
+ * The count's words: the one form for 1, the other with the number.
+ *
+ * @param {number} n    How many.
+ * @param {string} one  "1 live lesson".
+ * @param {string} many "%d live lessons".
+ * @return {string} Words.
+ */
+export function countWords( n, one, many ) {
+	return 1 === n ? one : String( many ).replace( '%d', String( n ) );
+}

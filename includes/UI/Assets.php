@@ -43,6 +43,7 @@ final class Assets {
 	public const UI_PROGRESS = 'rooster-lms-ui-progress';
 	public const UI_TIP      = 'rooster-lms-ui-tip';
 	public const UI_CAROUSEL = 'rooster-lms-ui-carousel';
+	public const UI_ACCORDION = 'rooster-lms-ui-accordion';
 	public const UI_BUTTON_THEME = 'rooster-lms-ui-button-theme';
 
 	public const KIT = array( 'base', 'button', 'badge', 'card', 'tabs', 'form', 'fieldrow', 'notice', 'dialog', 'toggle', 'progress', 'tip' );
@@ -244,6 +245,7 @@ final class Assets {
 			wp_styles()->registered[ self::UI_BUTTON ]->deps[] = self::UI_BUTTON_THEME;
 		}
 		wp_register_style( self::UI_CAROUSEL, $url . 'kit/carousel.css', array( self::UI_BUTTON ), self::ver( 'kit/carousel.css' ) );
+		wp_register_style( self::UI_ACCORDION, $url . 'kit/accordion.css', array( self::UI_BASE ), self::ver( 'kit/accordion.css' ) );
 		wp_register_style( self::LESSON_LAYOUT, $url . 'lesson-layout.css', array( self::TOKENS ), self::ver( 'lesson-layout.css' ) );
 		wp_register_style( self::SHELL, $url . 'shell.css', array( self::TOKENS ), self::ver( 'shell.css' ) );
 		wp_register_style( self::PATH, $url . 'path.css', array( self::UI_BASE ), self::ver( 'path.css' ) );

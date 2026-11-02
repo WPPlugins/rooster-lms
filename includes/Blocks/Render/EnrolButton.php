@@ -14,8 +14,8 @@ use RoosterLMS\Blocks\Said;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Enrolment\AccessReason;
 use RoosterLMS\Enrolment\StaffAccess;
-use RoosterLMS\Learn\AfterComplete;
 use RoosterLMS\I18n\Switcher;
+use RoosterLMS\Learn\LessonNav;
 use RoosterLMS\Progress\ProgressStatus;
 use RoosterLMS\Routing\Urls;
 
@@ -86,7 +86,7 @@ final class EnrolButton {
 			'courseId' => $course_id,
 			'busy'     => false,
 			'error'    => '',
-			'startUrl' => add_query_arg( AfterComplete::SAID, 'enrolled', '' !== $first_url ? $first_url : Request::url() ),
+			'startUrl' => add_query_arg( LessonNav::SAID, 'enrolled', '' !== $first_url ? $first_url : Request::url() ),
 			'messages' => Interactivity::messages(),
 		);
 		$wrapper   = Markup::wrapper(

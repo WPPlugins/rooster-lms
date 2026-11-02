@@ -181,7 +181,7 @@
 .rooster-lms-qa-panel__open {
 	position: fixed;
 	right: var(--rl-space-4, 1rem);
-	bottom: calc(var(--rl-space-4, 1rem) + var(--rooster-fab-offset, 0px));
+	bottom: calc(var(--rl-space-4, 1rem) + var(--rooster-fab-offset, 0px) + var(--rl-qa-fab-lift, 0px));
 	z-index: 999998;
 	min-height: 3.75rem; /* Tall enough to cover a 56px corner button that sits 20px in. */
 	display: inline-flex;
@@ -204,18 +204,57 @@
 	}
 }
 
-body:has(.rooster-fab:not([hidden])) .rooster-lms-qa-panel__open {
-	bottom: calc(var(--rl-space-4, 1rem) + var(--rooster-fab-offset, 0px) + 60px);
+body:has(.rooster-fab:not([hidden])) {
+	--rl-qa-fab-lift: 60px;
+}
+
+// Owner 2 Nov 2026 ("the questions and answers ought to be in the middle of
+// the page by default, on desktop"): under qa_place 'panel' (QaView prints
+// --side) a tab at the middle of the end edge, away from the corner's stack
+// (the chat, the cookie button, a shop's cart); it opens the drawer on that
+// side. In the theme's floating layer (C11), so the backdrop, drawers and
+// dialogs cover it. 40 px wide: the theme's page margin from 1000 px
+// (clamp(1rem, 4vw, 2.5rem)), so it covers nothing of a lesson's Contents
+// panel docked at the end (measured 2 Nov: 44 px covered its buttons at
+// 1280 px). Below 1024 px (narrower margins, the Contents under the lesson)
+// and on phones, the corner.
+@media (min-width: 1024px) {
+
+	.rooster-lms-qa-panel--side .rooster-lms-qa-panel__open {
+		top: 50%;
+		right: 0;
+		bottom: auto;
+		z-index: var(--wp--custom--rooster--z--floating, 150);
+		box-sizing: border-box;
+		flex-direction: column;
+		width: 2.5rem;
+		min-height: 0;
+		padding: 0.875rem 0;
+		border-radius: 0.75rem 0 0 0.75rem;
+		box-shadow: -4px 0 16px rgb(0 0 0 / 16%);
+		transform: translateY(-50%);
+	}
+
+	.rooster-lms-qa-panel--side .rooster-lms-qa-panel__label {
+		writing-mode: vertical-rl;
+	}
+
+	.rooster-lms-qa-panel--side .rooster-lms-qa-panel__count {
+		min-width: 0;
+		min-height: 1.6em;
+		padding: 0.2em 0.4em;
+	}
 }
 
 .rooster-lms-qa-panel__icon {
-	display: inline-grid;
-	place-items: center;
-	width: 1.5em;
-	height: 1.5em;
-	border-radius: 50%;
-	background: rgb(255 255 255 / 22%);
-	font-weight: 700;
+	display: inline-flex;
+	flex: none;
+
+	svg,
+	.rooster-icon {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
 }
 
 .rooster-lms-qa-panel__count {
@@ -292,7 +331,7 @@ body:has(.rooster-fab:not([hidden])) .rooster-lms-qa-panel__open {
 
 @media (max-width: 600px) {
 
-	.rooster-lms-qa-panel__open > span:not(.rooster-lms-qa-panel__icon):not(.rooster-lms-qa-panel__count) {
+	.rooster-lms-qa-panel__label {
 		position: absolute;
 		width: 1px;
 		height: 1px;

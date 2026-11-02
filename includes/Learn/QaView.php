@@ -39,12 +39,23 @@ final class QaView {
 			return '';
 		}
 		$raw   = $block instanceof \WP_Block ? (array) ( $block->parsed_block['attrs'] ?? array() ) : $attributes;
-		$panel = ! empty( $raw['panel'] ) || self::panel_by_setting( $raw );
+		$panel = ! empty( $raw['panel'] ) || self::panel_by_setting( $raw, $item_id );
 		return $panel ? self::panel( $item_id, $block ) : self::shell( $item_id, $block );
 	}
 
-	private static function panel_by_setting( array $attributes ): bool {
-		return ! isset( $attributes['panel'] ) && 'end' !== \RoosterLMS\Community\CommunitySettings::get( 'qa_place' ) && ! is_admin() && ! wp_is_json_request();
+	private static function panel_by_setting( array $attributes, int $item_id ): bool {
+		return ! isset( $attributes['panel'] ) && 'end' !== \RoosterLMS\Community\CommunitySettings::get( 'qa_place' ) && ! is_admin() && ! wp_is_json_request() && self::own_page( $item_id );
+	}
+
+	private static function own_page( int $item_id ): bool {
+		if ( $item_id <= 0 ) {
+			return false;
+		}
+		if ( \RoosterLMS\Routing\RouteContext::item_id() > 0 ) {
+			return \RoosterLMS\Routing\RouteContext::item_id() === $item_id;
+		}
+		$queried = is_singular() ? get_queried_object() : null;
+		return $queried instanceof \WP_Post && Context::is_unit_post( $queried ) && Context::item_id( array( 'lessonPost' => (int) $queried->ID ), null ) === $item_id;
 	}
 
 	public static function deferred( $deferred, $block = array() ) {
@@ -52,7 +63,7 @@ final class QaView {
 			return $deferred;
 		}
 		$attributes = is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
-		return ! empty( $attributes['panel'] ) || self::panel_by_setting( $attributes ) ? false : $deferred;
+		return ! empty( $attributes['panel'] ) || self::panel_by_setting( $attributes, Context::item_id( self::attributes( $attributes ), null ) ) ? false : $deferred;
 	}
 
 	public static function panel( int $item_id, ?\WP_Block $block ): string {
@@ -61,14 +72,31 @@ final class QaView {
 		}
 		self::$panels[ $item_id ] = true;
 		$id                       = 'rl-qa-panel-' . $item_id;
-		return '<div class="rooster-lms rooster-lms-qa-panel" data-rl-qa-panel' . Markup::ui_attr( 'lesson-qa/panel' ) . '>'
+		$place                    = 'corner' === \RoosterLMS\Community\CommunitySettings::get( 'qa_place' ) ? 'corner' : 'side';
+		return '<div class="rooster-lms rooster-lms-qa-panel rooster-lms-qa-panel--' . $place . '" data-rl-qa-panel' . Markup::ui_attr( 'lesson-qa/panel' ) . '>'
 			. '<button type="button" class="rooster-lms-qa-panel__open" aria-haspopup="dialog" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" data-rl-qa-open>'
-			. '<span class="rooster-lms-qa-panel__icon" aria-hidden="true">?</span><span>' . esc_html__( 'Questions and answers', 'rooster-lms' ) . '</span>'
+			. '<span class="rooster-lms-qa-panel__icon" aria-hidden="true">' . self::icon() . '</span><span class="rooster-lms-qa-panel__label">' . esc_html__( 'Questions and answers', 'rooster-lms' ) . '</span>'
 			. '<span class="rooster-lms-qa-panel__count" data-rl-qa-count hidden></span></button>'
 			. '<div class="rooster-lms-qa-panel__backdrop" data-rl-qa-close hidden></div>'
 			. '<div class="rooster-lms-qa-panel__drawer" id="' . esc_attr( $id ) . '" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'Questions and answers', 'rooster-lms' ) . '" tabindex="-1" hidden>'
 			. '<button type="button" class="rooster-lms-qa-panel__close" data-rl-qa-close>' . \RoosterLMS\Elementor\CourseSearch::icon( 'close' ) . '<span class="screen-reader-text">' . esc_html__( 'Close', 'rooster-lms' ) . '</span></button>'
 			. self::shell( $item_id, $block ) . '</div></div>';
+	}
+
+	private static function icon(): string {
+		if ( function_exists( 'rooster_icon' ) && \RoosterLMS\UI\Theme::declares( 'C11' ) ) {
+			$icon = (string) rooster_icon(
+				'circle-question-mark',
+				array(
+					'width'  => 20,
+					'height' => 20,
+				)
+			);
+			if ( '' !== $icon ) {
+				return $icon;
+			}
+		}
+		return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
 	}
 
 	public static function shell( int $item_id, ?\WP_Block $block ): string {

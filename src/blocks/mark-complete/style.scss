@@ -9,7 +9,9 @@
 	margin-block: var(--rl-space-5, 24px);
 
 	> .rooster-lms-button,
-	> form .rooster-lms-button {
+	> form .rooster-lms-button,
+	.rooster-lms-lesson-nav__middle .rooster-lms-button,
+	.rooster-lms-mark-complete__guard .rooster-lms-button {
 		min-height: var(--rl-control-h-lg, 40px);
 		padding: 0 var(--rl-space-5, 24px);
 	}
@@ -35,5 +37,134 @@
 	.rooster-lms-message {
 		flex-basis: 100%;
 		margin: 0;
+	}
+
+	&.has-nav {
+		display: block;
+
+		> .rooster-lms-message,
+		> .rooster-lms-notice {
+			margin-block-start: var(--rl-space-3, 12px);
+		}
+	}
+}
+
+.rooster-lms-mark-complete__guard {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--rl-space-2, 8px);
+	text-align: center;
+}
+
+// The owner, 2 Nov 2026: the lesson bar as a centred pagination: a rule
+// above, Previous on the left with its long arrow, "Mark as complete" in the
+// middle, Next on the right; each side names where it leads under its label.
+.rooster-lms-lesson-nav {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: var(--rl-space-4, 16px);
+	padding-block-start: var(--rl-space-4, 16px);
+	border-top: 1px solid var(--rl-border, #ececee);
+}
+
+.rooster-lms-lesson-nav__side {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: var(--rl-space-1, 4px);
+
+	&--prev {
+		align-items: flex-start;
+	}
+
+	&--next {
+		align-items: flex-end;
+		text-align: end;
+	}
+}
+
+.rooster-lms-lesson-nav__middle {
+	display: flex;
+	justify-content: center;
+}
+
+.rooster-lms-lesson-nav__label {
+	color: var(--rl-foreground, #111827);
+}
+
+.rooster-lms-lesson-nav__step {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rl-space-3, 12px);
+	max-width: 100%;
+	min-height: var(--rl-control-h-lg, 40px);
+	color: var(--rl-muted-fg, #6b7280);
+	font-size: var(--rl-text-sm, 13px);
+	font-weight: 500;
+	text-decoration: none;
+
+	&:any-link:hover,
+	&:any-link:focus-visible {
+		color: var(--rl-foreground, #111827);
+	}
+
+	&:any-link:hover .rooster-lms-lesson-nav__label,
+	&:any-link:focus-visible .rooster-lms-lesson-nav__label {
+		text-decoration: underline;
+	}
+
+	&[aria-disabled="true"] {
+		cursor: not-allowed;
+		opacity: 0.55;
+	}
+
+	&[aria-busy="true"] {
+		cursor: progress;
+	}
+}
+
+.rooster-lms-lesson-nav__arrow {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.rooster-lms-lesson-nav__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.rooster-lms-lesson-nav__title {
+	overflow: hidden;
+	color: var(--rl-muted-fg, #6b7280);
+	font-size: var(--rl-text-xs, 12px);
+	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.rooster-lms-lesson-nav__why {
+	margin: 0;
+	color: var(--rl-muted-fg, #6b7280);
+	font-size: var(--rl-text-xs, 12px);
+}
+
+// The phone: the middle on its own row above, Previous and Next side by side
+// under it.
+@media (max-width: 600px) {
+
+	.rooster-lms-lesson-nav {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.rooster-lms-lesson-nav__middle {
+		grid-column: 1 / -1;
+		order: -1;
+	}
+
+	.rooster-lms-lesson-nav__middle:empty {
+		display: none;
 	}
 }

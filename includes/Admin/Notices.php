@@ -304,6 +304,12 @@ final class Notices {
 		'cs_import_started'             => 'success',
 		'cs_import_nobody'              => 'error',
 		'cs_import_bad_file'            => 'error',
+		'qx_import_bad_file'            => 'error',
+		'qx_import_empty'               => 'error',
+		'qx_import_expired'             => 'warning',
+		'qx_import_nothing'             => 'warning',
+		'qx_import_done'                => 'success',
+		'qx_import_undone'              => 'success',
 	);
 
 	public static function exists( string $key ): bool {
@@ -370,6 +376,10 @@ final class Notices {
 			'catalogue_saved' => __( 'Catalogue saved.', 'rooster-lms' ),
 			'grant_added' => __( 'Course assigned.', 'rooster-lms' ),
 			'cs_import_bad_file' => __( 'Nothing was imported: choose a CSV or Excel file (.csv, .xlsx) of up to 2 MB.', 'rooster-lms' ),
+			'qx_import_bad_file' => __( 'Nothing was imported: choose the Excel file (.xlsx, up to 10 MB) of "Excel: a sheet per quiz".', 'rooster-lms' ),
+			'qx_import_empty' => __( 'Nothing was imported: no sheet of the file has the columns of "Excel: a sheet per quiz" (Quiz ID, Question ID, Type, Question).', 'rooster-lms' ),
+			'qx_import_expired' => __( 'Nothing was imported: the preview has expired or was applied already. Upload the file again.', 'rooster-lms' ),
+			'qx_import_nothing' => __( 'There is no import to undo.', 'rooster-lms' ),
 			'grant_unchanged' => __( 'Nothing changed: the course was already assigned.', 'rooster-lms' ),
 			'grant_revoked' => __( 'Course revoked. The learner\'s progress is kept.', 'rooster-lms' ),
 			'user_not_found' => __( 'No user matches that ID or e-mail address.', 'rooster-lms' ),
@@ -762,6 +772,25 @@ final class Notices {
 				$out = sprintf( _n( 'The enrolment of %s learner of the list has started; its progress shows below.', 'The enrolment of %s learners of the list has started; its progress shows below.', $n[0], 'rooster-lms' ), $num( 0 ) );
 				/* translators: %s: number of rows. */
 				return $out . ( $n[1] > 0 ? ' ' . sprintf( _n( '%s row named no account of this site.', '%s rows named no account of this site.', $n[1], 'rooster-lms' ), $num( 1 ) ) : '' );
+			case 'qx_import_done':
+				/* translators: %s: number of questions. */
+				$changed = sprintf( _n( '%s question changed', '%s questions changed', $n[0], 'rooster-lms' ), $num( 0 ) );
+				/* translators: %s: number of questions. */
+				$added = sprintf( _n( '%s added', '%s added', $n[1], 'rooster-lms' ), $num( 1 ) );
+				/* translators: %s: number of quizzes or banks. */
+				$where = sprintf( _n( 'in %s quiz or bank', 'in %s quizzes or banks', $n[2], 'rooster-lms' ), $num( 2 ) );
+				/* translators: 1: questions changed, 2: questions added, 3: in how many quizzes. */
+				$out = sprintf( __( 'Imported: %1$s and %2$s %3$s.', 'rooster-lms' ), $changed, $added, $where );
+				return $out . ' ' . __( 'The import card shows how the past attempts were re-aligned.', 'rooster-lms' );
+			case 'qx_import_undone':
+				/* translators: %s: number of questions. */
+				$back = sprintf( _n( '%s question is back as it was', '%s questions are back as they were', $n[0], 'rooster-lms' ), $num( 0 ) );
+				/* translators: %s: number of questions. */
+				$removed = sprintf( _n( '%s new one removed', '%s new ones removed', $n[1], 'rooster-lms' ), $num( 1 ) );
+				/* translators: 1: questions restored, 2: questions removed. */
+				$out = sprintf( __( 'The last import was undone: %1$s, %2$s.', 'rooster-lms' ), $back, $removed );
+				/* translators: %s: number of questions. */
+				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s question changed since the import was left as it is.', '%s questions changed since the import were left as they are.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
 			case 'cs_import_nobody':
 				/* translators: %s: number of rows. */
 				return sprintf( _n( 'Nothing was imported: the %s row of the list names no account of this site.', 'Nothing was imported: none of the %s rows of the list names an account of this site.', $n[1], 'rooster-lms' ), $num( 1 ) );

@@ -109,11 +109,15 @@ final class ContentInfo {
 		if ( '' === trim( $content ) ) {
 			return '';
 		}
+		$previous        = $GLOBALS['post'] ?? null;
+		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- put back below.
 		try {
 			$html = has_blocks( $content ) ? do_blocks( $content ) : wpautop( $content );
 			$html = do_shortcode( shortcode_unautop( $html ) );
 		} catch ( \Throwable $e ) {
 			$html = wpautop( esc_html( wp_strip_all_tags( $content ) ) );
+		} finally {
+			$GLOBALS['post'] = $previous; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the caller's.
 		}
 		$html = wp_kses_post( (string) preg_replace( '/<!--.*?-->/s', '', $html ) );
 		return strlen( $html ) > self::PREVIEW_MAX ? wp_kses_post( force_balance_tags( substr( $html, 0, self::PREVIEW_MAX ) ) ) : trim( $html );

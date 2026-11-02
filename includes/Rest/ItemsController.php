@@ -57,7 +57,6 @@ final class ItemsController extends Controller {
 					'course_completed_now' => $result->course_completed_now,
 					'progress'             => Presenter::progress( $result->progress, Services::progress_repo()->scoped()->one( $user, $result->course_id ) ),
 					'certificate_url'      => $result->course_completed_now ? \RoosterLMS\Blocks\Said::certificate_url( $user, $result->course_id, $result->progress->cycle ) : '',
-					'next_url'             => $result->course_completed_now ? '' : \RoosterLMS\Learn\AfterComplete::next_url( $result->course_id, $result->item_id ),
 				);
 			}
 		);

@@ -1,11 +1,11 @@
 {
 	"file": "admin-chrome.bundle.min.css",
-	"hash": "c7b6bed72f1a2d94",
+	"hash": "d91d8e8a264d6e40",
 	"sources": [
 		{
-			"bytes": 7750,
+			"bytes": 7889,
 			"path": "assets/ui/tokens.css",
-			"sha256": "54f8cff78a2d7fa718a1660fe9fe1846e7121bcfc840c08a377b6b1a8f4d8cb2"
+			"sha256": "511def15b4e162c781405c5a95c0348a3a53ce047c25766c769804cce32ca62c"
 		},
 		{
 			"bytes": 2388,

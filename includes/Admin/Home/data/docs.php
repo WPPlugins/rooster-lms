@@ -69,6 +69,7 @@ return array(
 	't_grading_assignments'   => 'author-guide/grading-assignments',
 	'c_settings_media'        => 'author-guide/media-and-community-settings',
 	'c_settings_community'    => 'author-guide/media-and-community-settings',
+	'c_settings_lesson_buttons' => 'author-guide/lesson-buttons',
 
 	'c_courses_list'          => 'author-guide/reorder-courses-in-a-category',
 	'c_courses_curriculum'    => 'author-guide/the-curriculum-under-a-course',

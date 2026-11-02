@@ -1,7 +1,8 @@
 /**
  * The feedback block's editor (M4C-PLAN 8, 10): the course (empty = the current one), the chapter (all due points by
  * default) and the display (the questionnaires, or a short notice with a link to them on a lesson page). The server
- * renders the preview; editors without an enrolment see the placeholder.
+ * renders the preview: the learner's questionnaires, or (owner 2 Nov 2026) for who may edit the course a labelled
+ * preview of its forms; the placeholder while no course or no form applies.
  */
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
@@ -21,8 +22,9 @@ function Placeholder() {
 	);
 }
 
-export default function Edit( { attributes, setAttributes } ) {
+export default function Edit( { attributes, setAttributes, context } ) {
 	const { coursePost, section, display } = attributes;
+	const postId = context && context.postId ? context.postId : 0;
 	return (
 		<>
 			<InspectorControls>
@@ -87,6 +89,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				<ServerSideRender
 					block={ metadata.name }
 					attributes={ attributes }
+					urlQueryArgs={ postId > 0 ? { post_id: postId } : {} }
 					EmptyResponsePlaceholder={ Placeholder }
 				/>
 			</div>

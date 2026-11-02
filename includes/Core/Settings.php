@@ -110,6 +110,7 @@ final class Settings {
 		'page_templates_in_use'      => false,
 		'demo_page'                  => 0,
 		'media_required_in_use'      => false,
+		'lesson_buttons_orgs'        => false,
 		'assignment_file_types'      => array( 'pdf', 'doc', 'docx', 'odt', 'rtf', 'txt', 'jpg', 'jpeg', 'png', 'gif', 'zip' ),
 		'assignment_max_file_mb'     => 10,
 		'assignment_max_files'       => 5,

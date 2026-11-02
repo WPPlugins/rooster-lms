@@ -16,14 +16,19 @@ defined( 'ABSPATH' ) || exit;
 
 final class Cards {
 
-	public static function card( Event $e, array $post, array $cta, array $a, int $user ): string {
+	public static function card( Event $e, array $post, array $cta, array $a, int $user, ?array $facet = null ): string {
 		$level   = max( 3, min( 6, (int) ( $a['headingLevel'] ?? 2 ) + 1 ) );
 		$title   = (string) ( $post['title'] ?? '' );
 		$url     = (string) ( $post['url'] ?? '' );
 		$name    = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
 		$image   = $post['image'] ?? null;
 		$classes = 'rooster-lms-card rooster-lms-events__card' . ( empty( $a['showPrice'] ) ? ' is-no-price' : '' );
-		$html    = '<li class="rooster-lms-events__item" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '">'
+		$filter  = '';
+		if ( null !== $facet ) {
+			$filter = ' data-f-category="' . esc_attr( implode( ' ', array_map( 'intval', (array) $facet['category'] ) ) ) . '" data-f-trainer="' . esc_attr( implode( ' ', array_map( 'intval', (array) $facet['trainer'] ) ) ) . '"'
+				. ' data-f-city="' . esc_attr( (string) $facet['city'] ) . '" data-f-month="' . esc_attr( (string) $facet['month'] ) . '"' . ( empty( $facet['hidden'] ) ? '' : ' hidden' );
+		}
+		$html = '<li class="rooster-lms-events__item" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '"' . $filter . '>'
 			. '<article class="' . esc_attr( $classes ) . '">';
 		if ( is_array( $image ) && '' !== (string) ( $image['src'] ?? '' ) ) {
 			$html .= '<img class="rooster-lms-events__image" src="' . esc_url( (string) $image['src'] ) . '" alt="' . esc_attr( (string) $image['alt'] ) . '"'
@@ -191,20 +196,25 @@ final class Cards {
 			. '<table class="rooster-lms-events__month"><caption>' . esc_html( $caption ) . '</caption><thead><tr>' . $head . '</tr></thead><tbody>' . $rows . '</tbody></table>' . $none . '</div>';
 	}
 
-	public static function filters( EventQuery $q, array $a, array $facets, \DateTimeImmutable $now ): string {
+	public static function filters( EventQuery $q, array $a, array $facets, \DateTimeImmutable $now, bool $local = false ): string {
 		$fields = '';
+		$f      = static fn( string $key ): string => ' data-rl-ev-f="' . esc_attr( $key ) . '"';
+		$set    = false;
 		if ( array() !== $facets['categories'] ) {
-			$fields .= Markup::select( EventQuery::ARG_CATEGORY, __( 'Category', 'rooster-lms' ), array( '' => __( 'All categories', 'rooster-lms' ) ) + $facets['categories'], $q->filter_term > 0 ? (string) $q->filter_term : '' );
+			$fields .= Markup::select( EventQuery::ARG_CATEGORY, __( 'Category', 'rooster-lms' ), array( '' => __( 'All categories', 'rooster-lms' ) ) + $facets['categories'], $q->filter_term > 0 ? (string) $q->filter_term : '', $f( 'category' ) );
+			$set     = $set || $q->filter_term > 0;
 		}
 		if ( '' === (string) ( $a['delivery'] ?? '' ) && count( $facets['deliveries'] ) > 1 ) {
 			$options = array( '' => __( 'Any way', 'rooster-lms' ) );
 			foreach ( $facets['deliveries'] as $slug ) {
 				$options[ $slug ] = self::delivery_label( (string) $slug );
 			}
-			$fields .= Markup::select( EventQuery::ARG_DELIVERY, __( 'How', 'rooster-lms' ), $options, $q->delivery );
+			$fields .= Markup::select( EventQuery::ARG_DELIVERY, __( 'How', 'rooster-lms' ), $options, $q->delivery, ' data-rl-ev-f="delivery"' );
+			$set     = $set || '' !== $q->delivery;
 		}
 		if ( '' === (string) ( $a['city'] ?? '' ) && array() !== $facets['cities'] ) {
-			$fields .= Markup::select( EventQuery::ARG_CITY, __( 'City', 'rooster-lms' ), array( '' => __( 'Any city', 'rooster-lms' ) ) + array_combine( $facets['cities'], $facets['cities'] ), $q->city );
+			$fields .= Markup::select( EventQuery::ARG_CITY, __( 'City', 'rooster-lms' ), array( '' => __( 'Any city', 'rooster-lms' ) ) + array_combine( $facets['cities'], $facets['cities'] ), $q->city, $f( 'city' ) );
+			$set     = $set || '' !== $q->city;
 		}
 		if ( 'calendar' !== ( $a['view'] ?? '' ) ) {
 			$months = array( '' => __( 'Any month', 'rooster-lms' ) );
@@ -214,21 +224,26 @@ final class Cards {
 				$m                             = $first->modify( '+' . $i . ' months' );
 				$months[ $m->format( 'Y-m' ) ] = (string) wp_date( 'F Y', $m->getTimestamp(), wp_timezone() );
 			}
-			$fields .= Markup::select( EventQuery::ARG_MONTH, __( 'Month', 'rooster-lms' ), $months, $q->month );
+			$fields .= Markup::select( EventQuery::ARG_MONTH, __( 'Month', 'rooster-lms' ), $months, $q->month, $f( 'month' ) );
+			$set     = $set || '' !== $q->month;
 		}
 		if ( 0 === (int) ( $a['trainer'] ?? 0 ) && array() !== $facets['trainers'] ) {
-			$fields .= Markup::select( EventQuery::ARG_TRAINER, __( 'Trainer', 'rooster-lms' ), array( '' => __( 'Any trainer', 'rooster-lms' ) ) + $facets['trainers'], $q->trainer > 0 ? (string) $q->trainer : '' );
+			$fields .= Markup::select( EventQuery::ARG_TRAINER, __( 'Trainer', 'rooster-lms' ), array( '' => __( 'Any trainer', 'rooster-lms' ) ) + $facets['trainers'], $q->trainer > 0 ? (string) $q->trainer : '', $f( 'trainer' ) );
+			$set     = $set || $q->trainer > 0;
 		}
 		if ( '' === $fields ) {
 			return '';
 		}
-		$skip  = array( EventQuery::ARG_CATEGORY, EventQuery::ARG_DELIVERY, EventQuery::ARG_CITY, EventQuery::ARG_TRAINER, EventQuery::ARG_PAGE, Notify::ARG_OUTCOME, Notify::FIELD_OCCURRENCE );
-		$skip  = 'calendar' === ( $a['view'] ?? '' ) ? $skip : array_merge( $skip, array( EventQuery::ARG_MONTH ) );
-		$clear = Request::url( array(), array_merge( $skip, array( EventQuery::ARG_MONTH ) ) );
-		return '<form method="get" action="' . esc_url( Request::base() ) . '" class="rooster-lms-events__filters" role="search" aria-label="' . esc_attr__( 'Filter the events', 'rooster-lms' ) . '">'
+		$skip    = array( EventQuery::ARG_CATEGORY, EventQuery::ARG_DELIVERY, EventQuery::ARG_CITY, EventQuery::ARG_TRAINER, EventQuery::ARG_PAGE, Notify::ARG_OUTCOME, Notify::FIELD_OCCURRENCE );
+		$skip    = 'calendar' === ( $a['view'] ?? '' ) ? $skip : array_merge( $skip, array( EventQuery::ARG_MONTH ) );
+		$clear   = Request::url( array(), array_merge( $skip, array( EventQuery::ARG_MONTH ) ) );
+		$instant = ! empty( $a['applyOnChange'] );
+		$show    = '<button type="submit" class="rooster-lms-button rooster-lms-button--secondary" data-rl-ev-show>' . esc_html__( 'Show', 'rooster-lms' ) . '</button>';
+		$reset = $set || $local ? '<a class="rooster-lms-button rooster-lms-button--secondary rooster-lms-events__clear" href="' . esc_url( $clear ) . '" data-rl-ev-clear' . ( $set ? '' : ' hidden' ) . '>' . esc_html__( 'Clear filters', 'rooster-lms' ) . '</a>' : '';
+		return '<form method="get" action="' . esc_url( Request::base() ) . '" class="rooster-lms-events__filters" role="search" aria-label="' . esc_attr__( 'Filter the events', 'rooster-lms' ) . '" data-rl-ev-filters'
+			. ( $local ? ' data-rl-ev-local' : '' ) . ( $instant ? ' data-rl-ev-instant' : '' ) . '>'
 			. Markup::hidden_args( $skip ) . $fields
-			. '<button type="submit" class="rooster-lms-button rooster-lms-button--secondary rooster-lms-button--sm">' . esc_html__( 'Show', 'rooster-lms' ) . '</button> '
-			. '<a class="rooster-lms-events__clear" href="' . esc_url( $clear ) . '">' . esc_html__( 'Clear filters', 'rooster-lms' ) . '</a></form>';
+			. '<div class="rooster-lms-events__filter-actions">' . ( $instant ? '<noscript>' . $show . '</noscript>' : $show ) . $reset . '</div></form>';
 	}
 
 	public static function pager( int $page, bool $next ): string {

@@ -44,6 +44,7 @@
     "rooster-lms-ui-form",
     "rooster-lms-ui-notice",
     "rooster-lms-ui-dialog",
+    "rooster-lms-ui-toggle",
     "rooster-lms-portal"
   ],
   "viewScriptModule": "file:./view.js"

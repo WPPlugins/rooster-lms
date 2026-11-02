@@ -8,6 +8,7 @@ import {
 	getContext,
 	getElement,
 	getConfig,
+	withSyncEvent,
 } from '@wordpress/interactivity';
 import { markOutline } from './outline-mark';
 
@@ -106,8 +107,7 @@ const { state } = store( NAMESPACE, {
 		},
 		// The front-end review of 28 Oct 2026: busy on the button at once (FB12), the bar, the outline's count and mark
 		// in the same response (FB2), the word in a live region with the focus on it (FB1, FB6), the course's completion
-		// with its certificate (FB13); then the next lesson when the site's setting leads there (owner R6: the answer's
-		// next_url), which opens with its own word (Blocks\Said).
+		// with its certificate (FB13). The owner, 2 Nov 2026: "Mark as complete" only marks; the learner stays.
 		*complete() {
 			const ctx = getContext();
 			if ( ctx.busy || ctx.done ) {
@@ -130,11 +130,6 @@ const { state } = store( NAMESPACE, {
 							res.data.progress;
 					}
 					markOutline( document, ctx.itemId, ctx.messages.flag );
-					if ( res.data.next_url && ! finished ) {
-						ctx.said = ctx.messages.opening;
-						window.location.assign( res.data.next_url );
-						return;
-					}
 					if ( finished ) {
 						ctx.courseDone = true;
 						ctx.certificateUrl = res.data.certificate_url || '';
@@ -150,5 +145,41 @@ const { state } = store( NAMESPACE, {
 			}
 			ctx.busy = false;
 		},
+		// The owner, 2 Nov 2026: Next completes the lesson first when the setting says so (nextCompletes), then opens
+		// the next page with the word for it (nextUrl; Blocks\Said says it there, FB1). Busy on the link at once (FB12).
+		// A refused completion stays with its word when the next lesson waits for this one (nextNeeds); otherwise the
+		// link leads on. Without the setting, or once the lesson is done, the link is followed as it is.
+		next: withSyncEvent( function* ( event ) {
+			const ctx = getContext();
+			if ( ! ctx.nextCompletes || ctx.done ) {
+				return;
+			}
+			event.preventDefault();
+			if ( ctx.busy ) {
+				return;
+			}
+			const { ref } = getElement();
+			const href = ref && ref.href ? ref.href : '';
+			ctx.busy = true;
+			ctx.error = '';
+			ctx.said = '';
+			try {
+				const res = yield post( `items/${ ctx.itemId }/complete`, {} );
+				if ( res.ok ) {
+					ctx.done = true;
+					ctx.said = ctx.messages.opening;
+					window.location.assign( ctx.nextUrl || href );
+					return;
+				}
+				if ( ! ctx.nextNeeds && href ) {
+					window.location.assign( href );
+					return;
+				}
+				ctx.error = message( ctx, res.data );
+			} catch ( e ) {
+				ctx.error = ctx.messages.error;
+			}
+			ctx.busy = false;
+		} ),
 	},
 } );

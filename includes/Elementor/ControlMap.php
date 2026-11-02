@@ -206,6 +206,10 @@ final class ControlMap {
 			'showHome'              => __( 'Show the home link', 'rooster-lms' ),
 			'showArchive'           => __( 'Show the course archive link', 'rooster-lms' ),
 			'showCurrent'           => __( 'Show the current page', 'rooster-lms' ),
+			'breadcrumbs.postId'    => __( 'Show the path to', 'rooster-lms' ),
+			'events.applyOnChange' => __( 'Apply each choice at once (no Show button)', 'rooster-lms' ),
+			'breadcrumbs.termId'    => __( 'Or the path to a term', 'rooster-lms' ),
+			'breadcrumbs.taxonomy'  => __( 'Taxonomy of the term', 'rooster-lms' ),
 			'singleCourseLink'      => __( 'Link straight to a single course', 'rooster-lms' ),
 			'showLessonCount'       => __( 'Show the number of lessons', 'rooster-lms' ),
 			'levelTargets'          => __( 'Level target pages', 'rooster-lms' ),
@@ -666,6 +670,9 @@ final class ControlMap {
 			);
 		}
 		$out['person.person'] = array( 'source' => 'person' );
+		$out['breadcrumbs.postId']   = array( 'source' => 'item' );
+		$out['breadcrumbs.termId']   = array( 'source' => 'any_term' );
+		$out['breadcrumbs.taxonomy'] = array( 'source' => 'taxonomy' );
 		return $out;
 	}
 
@@ -727,7 +734,76 @@ final class ControlMap {
 			'person_tag'        => $persons,
 			'org_unit'          => $persons,
 			'category'          => $persons,
+			'item'              => static fn(): ?array => self::items(),
+			'any_term'          => static fn(): ?array => self::any_terms(),
+			'taxonomy'          => static fn(): array => self::taxonomies(),
 		);
+	}
+
+	private static function items(): ?array {
+		$types = array_diff( get_post_types( array( 'public' => true ) ), array( 'attachment' ) );
+		$posts = get_posts(
+			array(
+				'post_type'              => array_values( $types ),
+				'post_status'            => 'publish',
+				'posts_per_page'         => self::MAX_POSTS + 1,
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'no_found_rows'          => true,
+				'suppress_filters'       => false,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+		if ( count( $posts ) > self::MAX_POSTS ) {
+			return null;
+		}
+		$out = array( '0' => __( 'The page the block is on', 'rooster-lms' ) );
+		foreach ( $posts as $post ) {
+			$type  = get_post_type_object( $post->post_type );
+			$title = wp_strip_all_tags( get_the_title( $post ) );
+
+			/* translators: 1: a post's title, 2: its type (Page, Product, Course…). */
+			$out[ (string) $post->ID ] = sprintf( __( '%1$s (%2$s)', 'rooster-lms' ), '' !== $title ? $title : '#' . $post->ID, null !== $type ? (string) $type->labels->singular_name : $post->post_type );
+		}
+		return $out;
+	}
+
+	private static function any_terms(): ?array {
+		$taxonomies = array_values( array_filter( get_taxonomies( array( 'public' => true ) ), 'is_taxonomy_viewable' ) );
+		$terms      = array() === $taxonomies ? array() : get_terms(
+			array(
+				'taxonomy'               => $taxonomies,
+				'hide_empty'             => false,
+				'number'                 => self::MAX_POSTS + 1,
+				'orderby'                => 'name',
+				'update_term_meta_cache' => false,
+			)
+		);
+		if ( ! is_array( $terms ) ) {
+			$terms = array();
+		}
+		if ( count( $terms ) > self::MAX_POSTS ) {
+			return null;
+		}
+		$out = array( '0' => __( 'None', 'rooster-lms' ) );
+		foreach ( $terms as $term ) {
+			$taxonomy = get_taxonomy( $term->taxonomy );
+
+			/* translators: 1: a term's name, 2: its taxonomy (Category, Product category…). */
+			$out[ (string) $term->term_id ] = sprintf( __( '%1$s (%2$s)', 'rooster-lms' ), $term->name, false !== $taxonomy ? (string) $taxonomy->labels->singular_name : $term->taxonomy );
+		}
+		return $out;
+	}
+
+	private static function taxonomies(): array {
+		$out = array( '' => __( 'The term\'s own', 'rooster-lms' ) );
+		foreach ( get_taxonomies( array( 'public' => true ), 'objects' ) as $taxonomy ) {
+			if ( is_taxonomy_viewable( $taxonomy ) ) {
+				$out[ $taxonomy->name ] = (string) $taxonomy->labels->singular_name;
+			}
+		}
+		return $out;
 	}
 
 	public static function styles( string $block, array $handles ): array {

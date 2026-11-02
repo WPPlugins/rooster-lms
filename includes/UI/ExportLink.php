@@ -15,6 +15,8 @@ final class ExportLink {
 		public readonly string $label,
 		public readonly string $kind,
 		public readonly string $target,
-		public readonly array $map = array()
+		public readonly array $map = array(),
+		public readonly bool $shown = false,
+		public readonly bool $sheets = false
 	) {}
 }

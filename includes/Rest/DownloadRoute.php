@@ -22,6 +22,7 @@ final class DownloadRoute {
 		'roster'         => array( '#^/orgs/\d{1,20}/offerings/\d{1,20}/roster$#', array( 'format', 'status', 'lang' ) ),
 		'staff_template' => array( '#^/orgs/\d{1,20}/staff-imports/template$#', array( 'lang' ) ),
 		'h5p_export'     => array( '#^/h5p/contents/\d{1,20}/export$#', array() ),
+		'answers_print'  => array( '#^/reports/answers/print$#', array( 'item_id', 'org', 'cohort', 'user', 'every', 'mode', 'lang' ) ),
 	);
 
 	private static bool $registered = false;
@@ -97,7 +98,7 @@ final class DownloadRoute {
 			return;
 		}
 		$query = array();
-		foreach ( array( 'format', 'answer', 'status', 'lang' ) as $name ) {
+		foreach ( array_unique( array_merge( ...array_column( self::ROUTES, 1 ) ) ) as $name ) {
 			$value = BlocksRequest::text( $name, 20 );
 			if ( '' !== $value ) {
 				$query[ $name ] = $value;

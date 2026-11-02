@@ -43,5 +43,5 @@
 		"html": false
 	},
 	"editorScript": "file:./index.js",
-	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-notice", "rooster-lms-dock", "rooster-lms-path" ]
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-accordion", "rooster-lms-ui-button", "rooster-lms-ui-badge", "rooster-lms-ui-notice", "rooster-lms-dock", "rooster-lms-path" ]
 }

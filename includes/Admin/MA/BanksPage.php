@@ -7,6 +7,7 @@ use RoosterLMS\Admin\AdminPost;
 use RoosterLMS\Admin\Bulk;
 use RoosterLMS\Admin\MA\Tables\BanksTable;
 use RoosterLMS\Admin\MA\Tables\QuestionCategoriesTable;
+use RoosterLMS\Admin\Questions\AllQuestions;
 use RoosterLMS\Admin\Questions\QuestionsPage;
 use RoosterLMS\Admin\Request;
 use RoosterLMS\Admin\StateViews;
@@ -53,6 +54,7 @@ final class BanksPage {
 				'count' => count( array_filter( $categories, static fn( array $c ): bool => 1 === $c['state'] ) ),
 			),
 			QuestionsPage::TAB => __( 'Questions', 'rooster-lms' ),
+			AllQuestions::TAB  => __( 'All questions', 'rooster-lms' ),
 		);
 		$tab        = Tabs::current( $tabs, array( 'default' => 'banks' ) );
 		$store      = QuestionsPage::TAB === $tab ? QuestionsPage::store() : null;
@@ -60,6 +62,13 @@ final class BanksPage {
 			Page::open( self::PAGE, QuestionsPage::page_opts( $store ) );
 			Tabs::strip( self::PAGE, $tabs, $tab, null !== $store ? array( 'base_args' => array( 'quiz' => $store->unit->id ) ) : array() );
 			( new QuestionsPage() )->render( $store );
+			Page::close();
+			return;
+		}
+		if ( AllQuestions::TAB === $tab ) {
+			Page::open( self::PAGE, array( 'class' => 'rooster-lms-ma-banks-page' ) );
+			Tabs::strip( self::PAGE, $tabs, $tab );
+			( new AllQuestions() )->render();
 			Page::close();
 			return;
 		}

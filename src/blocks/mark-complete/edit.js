@@ -9,7 +9,7 @@ function Placeholder() {
 	return (
 		<p>
 			{ __(
-				'The button appears to enrolled learners on a lesson.',
+				'The buttons appear to learners on a lesson or quiz.',
 				'rooster-lms'
 			) }
 		</p>
@@ -34,7 +34,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					<TextControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
-						label={ __( 'Button label', 'rooster-lms' ) }
+						label={ __(
+							'"Mark as complete" label',
+							'rooster-lms'
+						) }
 						help={ __(
 							'Leave empty for the default text.',
 							'rooster-lms'
@@ -46,7 +49,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 					<p className="components-base-control__help">
 						{ __(
-							'Where the button leads afterwards is a site setting: Rooster LMS → Settings → Media.',
+							'Which buttons show, and whether Next completes the lesson, are settings: Rooster LMS → Settings → Content and media → Lesson buttons.',
 							'rooster-lms'
 						) }
 					</p>

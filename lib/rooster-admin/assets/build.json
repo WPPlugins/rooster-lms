@@ -1,6 +1,6 @@
 {
-	"version": "0.75.4",
-	"built": "2026-11-01T12:37:46.853Z",
+	"version": "0.76.0",
+	"built": "2026-11-02T12:17:33.144Z",
 	"tailwind": "4.3.3",
 	"esbuild": "0.28.2",
 	"sources": {
@@ -78,11 +78,11 @@
 		"assets/states.js": "dfb45bc831c5754a0f769f799b3d1bf41e40aa5beac6378402a407fb7642680a",
 		"assets/table-counts.js": "f0d6a9a0b283ad34fb89f824bb437d0714f6edc38043e0f79b67edd08c814365",
 		"assets/table-edit.js": "9922f72e449c2ff7fa9e21c225ecc4b78c09802b391badf852e3783d2ca08868",
-		"assets/table-local.js": "f62962e79c8fe2d5f8c503a8b48e83df6fe887d5f880e274ee043e5aa43c4715",
+		"assets/table-local.js": "39b9d62f2f2ec6003592d7c5964e9bff96b243724deecb2ebc7dc7efa0aa3cc7",
 		"assets/table-size.js": "6ee13dedcd9ce06fc76267130810693ebf25f662cccfd249eec7499bcbd7027c",
 		"assets/table-totals.js": "6761be075f8ffae695e306f1cb0658b8083b9c27c123d8cbccb2c04d8cf9ed56",
 		"assets/table-twin.js": "d708414bac911adf0358bfdbfdd6bd5fd406af66a6cdfd8118790c704bb74884",
-		"assets/table.js": "4ae3595a567905b617f9ec051a529bd4caadeaf66bc2374dc1308cc14cb85fc7",
+		"assets/table.js": "c4bf6e7993c7c52fa1cd4205bd8ccf976f58612bcc2514ff032983ce473f642c",
 		"assets/view.js": "8e78fcc43fbdbbb0015bfe1a1f6186195c899faf7206822ee96f312edf677ea1",
 		"assets/windows.js": "04629ce78ebb33cda1d21482f2369b27399ed1dca41b7fad905342aae18b0c50"
 	},
@@ -208,14 +208,14 @@
 			"sha256": "e3eb0b523c168f52d84b3bd97dcfc128e47b9002f6ea35ef7fc21f1e12f802af"
 		},
 		"assets/table.js": {
-			"bytes": 38871,
-			"gzip": 12560,
-			"sha256": "4ae3595a567905b617f9ec051a529bd4caadeaf66bc2374dc1308cc14cb85fc7"
+			"bytes": 40153,
+			"gzip": 12940,
+			"sha256": "c4bf6e7993c7c52fa1cd4205bd8ccf976f58612bcc2514ff032983ce473f642c"
 		},
 		"assets/table.min.js": {
-			"bytes": 14278,
-			"gzip": 5355,
-			"sha256": "d16a0258060a291fc8e077f32fbe726e3943ed17cf6f65c6bc943a59a0c3577e"
+			"bytes": 14726,
+			"gzip": 5481,
+			"sha256": "6f90676c00e6ba574c0ad7f25e8fa57a4063492f8516deeedbeb2c53e6611c52"
 		},
 		"assets/table-edit.js": {
 			"bytes": 22194,
@@ -228,14 +228,14 @@
 			"sha256": "e9e5bfbdf06192b3ea8ae91e1aba5414a21c8cb1239730487bddddf1211ab325"
 		},
 		"assets/table-local.js": {
-			"bytes": 45781,
-			"gzip": 13453,
-			"sha256": "f62962e79c8fe2d5f8c503a8b48e83df6fe887d5f880e274ee043e5aa43c4715"
+			"bytes": 46898,
+			"gzip": 13808,
+			"sha256": "39b9d62f2f2ec6003592d7c5964e9bff96b243724deecb2ebc7dc7efa0aa3cc7"
 		},
 		"assets/table-local.min.js": {
-			"bytes": 21317,
-			"gzip": 7646,
-			"sha256": "f5a1c8cfcca7d7c5fc4e7a21b7c46a4c1fb9db65b3776265c05724a431740ed4"
+			"bytes": 21731,
+			"gzip": 7752,
+			"sha256": "76c35784053fc30ce1a4f01309b15a51d37c4f922181f071ad48c243ba22bae9"
 		},
 		"assets/table-counts.js": {
 			"bytes": 6962,

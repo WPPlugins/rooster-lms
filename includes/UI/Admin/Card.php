@@ -119,6 +119,10 @@ final class Card {
 		echo wp_kses( self::note_html( $text ), Kses::admin() );
 	}
 
+	public static function note_rich( string $html ): void {
+		echo wp_kses( str_replace( '%%NOTE%%', $html, self::note_html( '%%NOTE%%' ) ), Kses::admin() );
+	}
+
 	public static function note_html( string $text ): string {
 		if ( 'footer' !== ( self::$stack[ count( self::$stack ) - 1 ] ?? '' ) ) {
 			_doing_it_wrong( self::class . '::note', esc_html__( 'Card::note() belongs in a card footer (Card::footer()).', 'rooster-lms' ), '1.0.0' );

@@ -37,25 +37,9 @@
 }
 
 
-/* FAQ. */
-.rooster-lms-faq__item {
-	border-block-end: 1px solid var(--rl-border, #e5e7eb);
-}
-
-details.rooster-lms-faq__item > summary {
-	padding-block: var(--rl-space-3, 12px);
-	font-weight: 600;
-	cursor: pointer;
-	list-style-position: outside;
-}
-
-details.rooster-lms-faq__item > summary:focus-visible {
-	outline: 2px solid var(--rl-focus, #2563eb);
-	outline-offset: 2px;
-}
-
+/* FAQ: the accordion's rows, lines and states are kit/accordion.css (2 Nov 2026: the theme's accordion look). */
 .rooster-lms-faq__answer {
-	padding-block-end: var(--rl-space-3, 12px);
+	padding-block-end: var(--rl-space-4, 16px);
 }
 
 .rooster-lms-faq__answer > :last-child {

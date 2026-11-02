@@ -7,18 +7,46 @@
 	margin: 0 0 var(--rl-space-4, 16px);
 }
 
+// The filter bar as the library's (2 Nov 2026, the owner on the demo): one
+// line, bottom-aligned, each label over its control, the controls 12rem (a
+// phone's column), Show and Clear buttons at the controls' height.
 .rooster-lms-events__filters {
 	display: flex;
 	flex-wrap: wrap;
-	gap: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	gap: var(--rl-space-3, 12px) var(--rl-space-4, 16px);
 	align-items: flex-end;
 	margin: 0 0 var(--rl-space-4, 16px);
 
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: var(--rl-space-1, 4px);
+		width: 12rem;
+		max-width: 100%;
 		font-size: var(--rl-text-sm, 0.875rem);
+	}
+
+	select {
+		width: 100%;
+	}
+}
+
+.rooster-lms-events__filter-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	align-items: flex-end;
+
+	.rooster-lms-button {
+		box-sizing: border-box;
+		min-height: var(--rl-control-h, 2.5rem);
+	}
+}
+
+@media (max-width: 600px) {
+
+	.rooster-lms-events__filters label {
+		width: 100%;
 	}
 }
 

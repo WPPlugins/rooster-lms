@@ -79,7 +79,7 @@ final class TimingReport {
 		return $post > 0 && Users::can( $scope->user_id(), 'edit_post', $post );
 	}
 
-	private function members_sql( Item $item, int $org_id, OrgScope $scope ): SqlPart {
+	public function members_sql( Item $item, int $org_id, OrgScope $scope ): SqlPart {
 		if ( $org_id <= 0 ) {
 			return SqlPart::of( '' );
 		}
@@ -138,10 +138,10 @@ final class TimingReport {
 		return $org_id > 0 ? 'by_org_unit' : 'by_unit_status';
 	}
 
-	private function chosen_attempts( Item $item, int $org_id, int $cohort_id, int $user_id, bool $all, SqlPart $members ): array {
+	public function chosen_attempts( Item $item, int $org_id, int $cohort_id, int $user_id, bool $all, SqlPart $members, bool $sequential = true ): array {
 		global $wpdb;
 		$index = $user_id > 0 ? 'numbering' : self::index( $org_id, $cohort_id );
-		$sql   = SqlPart::of( 'SELECT a.id, a.user_id, a.attempt_no, a.cycle, a.score_pct, a.submitted_at, a.release_at, a.released_at FROM %i a FORCE INDEX (%i) WHERE ', Db::table( 'attempts' ), $index )->add( self::scope_sql( $item, $org_id, $cohort_id, true ) )->add( $members )->add( $user_id > 0 ? SqlPart::of( ' AND a.user_id = %d', $user_id ) : SqlPart::of( '' ) )->add( ' ORDER BY a.user_id, a.id' );
+		$sql   = SqlPart::of( 'SELECT a.id, a.user_id, a.attempt_no, a.cycle, a.score_pct, a.submitted_at, a.release_at, a.released_at, a.org_id, a.cohort_id FROM %i a FORCE INDEX (%i) WHERE ', Db::table( 'attempts' ), $index )->add( self::scope_sql( $item, $org_id, $cohort_id, $sequential ) )->add( $members )->add( $user_id > 0 ? SqlPart::of( ' AND a.user_id = %d', $user_id ) : SqlPart::of( '' ) )->add( ' ORDER BY a.user_id, a.id' );
 		$best  = array();
 		$out   = array();
 		foreach ( Db::rows( $sql ) as $r ) {
@@ -153,6 +153,8 @@ final class TimingReport {
 				'submitted_at' => null === $r['submitted_at'] ? null : (string) $r['submitted_at'],
 				'withheld'     => null !== $r['release_at'] && null === $r['released_at'],
 				'release_at'   => null === $r['release_at'] ? null : (string) $r['release_at'],
+				'org_id'       => (int) $r['org_id'],
+				'cohort_id'    => (int) $r['cohort_id'],
 			);
 			$rank = null === $r['score_pct'] ? -1.0 : (float) $r['score_pct'];
 			if ( $all ) {
@@ -307,7 +309,7 @@ final class TimingReport {
 		return $out;
 	}
 
-	private function authorize( int $item_id, int $org_id, int $cohort_id, OrgScope $scope ): Item {
+	public function authorize( int $item_id, int $org_id, int $cohort_id, OrgScope $scope ): Item {
 		$item = $item_id > 0 ? ( Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ] ?? null ) : null;
 		$unit = null === $item ? null : ( Services::unit_repo()->get_many( array( $item->unit_id ) )[ $item->unit_id ] ?? null );
 		if ( null === $item || null === $unit || UnitType::QUIZ !== $unit->type ) {

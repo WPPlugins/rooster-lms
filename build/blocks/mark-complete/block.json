@@ -3,12 +3,14 @@
   "apiVersion": 3,
   "name": "rooster-lms/mark-complete",
   "version": "0.1.0",
-  "title": "Mark complete",
+  "title": "Lesson buttons",
   "category": "rooster-lms",
   "icon": "yes-alt",
-  "description": "Lets an enrolled learner complete the current lesson.",
+  "description": "Previous and Next, and the learner's own Mark as complete, under a lesson or quiz.",
   "keywords": [
     "complete",
+    "next",
+    "previous",
     "lesson",
     "lms"
   ],

@@ -413,6 +413,7 @@ final class QuizzesPage {
 				),
 			)
 		);
+		$html .= \RoosterLMS\Admin\Lists\ListExports::pair( \RoosterLMS\Admin\Lists\ListExports::QUIZZES, self::filter_args( $state, true ) );
 		return $html . '</div></form>';
 	}
 

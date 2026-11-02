@@ -796,6 +796,18 @@ final class OrgHandlers {
 		if ( Request::posted_flag( 'portal_tabs_marker' ) ) {
 			$patch['portal_tabs'] = self::posted_portal_tabs( $in['org'] );
 		}
+		if ( Request::posted_flag( 'lesson_buttons_marker' ) ) {
+			$buttons = array();
+			foreach ( Request::posted_fields( 'lesson_buttons' ) as $key => $choice ) {
+				if ( '1' === $choice || '0' === $choice ) {
+					$buttons[ $key ] = '1' === $choice;
+				}
+			}
+			$patch['lesson_buttons'] = $buttons;
+			if ( array() !== $buttons ) {
+				\RoosterLMS\Learn\LessonButtons::note_org_override();
+			}
+		}
 		$key = $this->attempt(
 			static function () use ( $in, $seats, $zone, $lang, $patch ): string {
 				Transaction::run(

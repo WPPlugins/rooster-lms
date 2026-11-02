@@ -455,6 +455,7 @@ final class LessonsPage {
 				),
 			)
 		);
+		$html .= \RoosterLMS\Admin\Lists\ListExports::pair( \RoosterLMS\Admin\Lists\ListExports::LESSONS, ( 'all' === $f->view ? array() : array( LessonsFilter::VIEW => $f->view ) ) + $f->args() );
 		return $html . '</div></form>';
 	}
 

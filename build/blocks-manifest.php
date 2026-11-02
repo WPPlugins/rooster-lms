@@ -130,7 +130,7 @@ return array(
 		'title' => 'Course breadcrumbs',
 		'category' => 'rooster-lms',
 		'icon' => 'arrow-right-alt2',
-		'description' => 'The path to the current course, lesson or category: home, courses, categories.',
+		'description' => 'The path to the current course, lesson or category, or to any post, product, page or term you pick: home, courses, categories.',
 		'keywords' => array(
 			'breadcrumbs',
 			'navigation',
@@ -149,6 +149,18 @@ return array(
 			'showCurrent' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'postId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'taxonomy' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'termId' => array(
+				'type' => 'number',
+				'default' => 0
 			)
 		),
 		'usesContext' => array(
@@ -822,6 +834,7 @@ return array(
 		'style' => array(
 			'file:./style-index.css',
 			'rooster-lms-ui-base',
+			'rooster-lms-ui-accordion',
 			'rooster-lms-ui-button',
 			'rooster-lms-ui-card',
 			'rooster-lms-ui-form',
@@ -1070,6 +1083,7 @@ return array(
 		'style' => array(
 			'file:./style-index.css',
 			'rooster-lms-ui-base',
+			'rooster-lms-ui-accordion',
 			'rooster-lms-ui-button',
 			'rooster-lms-ui-badge',
 			'rooster-lms-ui-notice',
@@ -1548,6 +1562,10 @@ return array(
 				'type' => 'boolean',
 				'default' => true
 			),
+			'applyOnChange' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
 			'showPrice' => array(
 				'type' => 'boolean',
 				'default' => true
@@ -1686,6 +1704,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'style' => array(
 			'rooster-lms-ui-base',
+			'rooster-lms-ui-accordion',
 			'rooster-lms-ui-button',
 			'rooster-lms-ui-notice',
 			'rooster-lms-course-page',
@@ -2131,12 +2150,14 @@ return array(
 		'apiVersion' => 3,
 		'name' => 'rooster-lms/mark-complete',
 		'version' => '0.1.0',
-		'title' => 'Mark complete',
+		'title' => 'Lesson buttons',
 		'category' => 'rooster-lms',
 		'icon' => 'yes-alt',
-		'description' => 'Lets an enrolled learner complete the current lesson.',
+		'description' => 'Previous and Next, and the learner\'s own Mark as complete, under a lesson or quiz.',
 		'keywords' => array(
 			'complete',
+			'next',
+			'previous',
 			'lesson',
 			'lms'
 		),
@@ -2254,6 +2275,7 @@ return array(
 		'style' => array(
 			'file:./style-index.css',
 			'rooster-lms-ui-base',
+			'rooster-lms-ui-accordion',
 			'rooster-lms-ui-badge',
 			'rooster-lms-ui-tabs',
 			'rooster-lms-ui-notice',
@@ -2410,6 +2432,7 @@ return array(
 			'rooster-lms-ui-form',
 			'rooster-lms-ui-notice',
 			'rooster-lms-ui-dialog',
+			'rooster-lms-ui-toggle',
 			'rooster-lms-portal'
 		),
 		'viewScriptModule' => 'file:./view.js'
@@ -3342,6 +3365,7 @@ return array(
 		'style' => array(
 			'file:./style-index.css',
 			'rooster-lms-ui-base',
+			'rooster-lms-ui-accordion',
 			'rooster-lms-ui-badge',
 			'rooster-lms-ui-notice'
 		)
@@ -4439,7 +4463,7 @@ return array(
 		'title' => 'Question',
 		'category' => 'rooster-lms',
 		'icon' => 'editor-help',
-		'description' => 'One quiz question with its answer key. It is shown to learners by the quiz, never by itself.',
+		'description' => 'One quiz question with its answer key. In a quiz the quiz shows it; anywhere else it is a practice question, checked on the server.',
 		'keywords' => array(
 			'question',
 			'quiz',

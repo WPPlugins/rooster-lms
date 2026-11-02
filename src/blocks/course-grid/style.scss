@@ -248,36 +248,7 @@
 		padding: var(--rl-space-1, 4px) 0;
 		font-size: var(--rl-text-base, 15px);
 		font-weight: 600;
-		list-style: none;
-		cursor: pointer;
-
-		&::-webkit-details-marker {
-			display: none;
-		}
-
-		// The collapse toggle: a chevron that turns when the group closes.
-		&::after {
-			flex: 0 0 auto;
-			width: 8px;
-			height: 8px;
-			margin-inline-end: 4px;
-			border-right: 2px solid currentcolor;
-			border-bottom: 2px solid currentcolor;
-			content: "";
-			opacity: 0.6;
-			transform: rotate(-135deg);
-			transition: transform 0.15s ease;
-		}
-
-		&:focus-visible {
-			outline: none;
-			border-radius: var(--rl-radius-sm, 0.25rem);
-			box-shadow: var(--rl-focus, 0 0 0 3px rgb(59 130 246 / 30%));
-		}
-	}
-
-	details:not([open]) > .rooster-lms-catalogue-filters__title::after {
-		transform: rotate(45deg);
+		// The row, its chevron and its states: the accordion recipe (kit/accordion.css, 2 Nov 2026).
 	}
 
 	ul.rooster-lms-catalogue-filters__options,
@@ -1124,14 +1095,6 @@
 		min-height: var(--rl-control-h, 2.5rem);
 		padding: 0;
 		font-size: var(--rl-text-sm, 0.875rem);
-
-		&::after {
-			width: 7px;
-			height: 7px;
-			border-right-width: 1.5px;
-			border-bottom-width: 1.5px;
-			opacity: 1;
-		}
 	}
 
 	ul.rooster-lms-catalogue-filters__options {

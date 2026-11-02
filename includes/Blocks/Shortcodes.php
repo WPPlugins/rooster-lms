@@ -103,6 +103,9 @@ final class Shortcodes {
 				'show_home'    => array( 'showHome', 'bool' ),
 				'show_archive' => array( 'showArchive', 'bool' ),
 				'show_current' => array( 'showCurrent', 'bool' ),
+				'post'         => array( 'postId', 'int' ),
+				'taxonomy'     => array( 'taxonomy', 'key' ),
+				'term'         => array( 'termId', 'int' ),
 			),
 		),
 		'rooster_lms_org_portal'              => array(

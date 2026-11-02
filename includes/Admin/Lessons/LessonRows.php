@@ -381,7 +381,7 @@ final class LessonRows {
 			}
 			$html .= '</ul>';
 		} elseif ( array() === $placements ) {
-			$html .= '<span class="rooster-lms-muted rooster-lms-lesson-courses__none">' . esc_html__( 'Not in any course', 'rooster-lms' ) . '</span>';
+			$html .= '<span class="rooster-lms-muted rooster-lms-lesson-courses__none">(' . esc_html__( 'Not in any course', 'rooster-lms' ) . ')</span>';
 		} else {
 			$html .= '<ul class="rooster-lms-lesson-courses__list" aria-label="' . esc_attr(
 				/* translators: %s: lesson title. */
