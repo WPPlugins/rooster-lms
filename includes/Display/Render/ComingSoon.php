@@ -51,7 +51,7 @@ final class ComingSoon {
 			if ( null === $ms ) {
 				return '';
 			}
-			return View::section( self::NAME, $block, $a, '', self::countdown( $ms ), array( 'class' => 'is-countdown-only' ) );
+			return View::section( self::NAME, $block, $a, '', self::body( '', self::countdown( $ms ) ), array( 'class' => 'is-countdown-only' ) );
 		}
 		$id     = Context::course_id( $a, $block );
 		$viewer = get_current_user_id();
@@ -65,36 +65,51 @@ final class ComingSoon {
 		$course = $page->course;
 		$flags  = $course->coming_soon_flags;
 		$launch = $course->available_from;
+		$ms     = null !== $launch ? Clock::datetime_ms( $launch ) : null;
 		$show   = $a['show'];
-		$body   = '';
+		$intro  = '';
+		$action = '';
+		$dated  = false;
 		if ( in_array( $show, array( 'all', 'message' ), true ) ) {
 			$message = trim( $page->text( CourseTextKind::COMING_SOON ) );
-			$body   .= '<div class="rooster-lms-coming-soon__message">' . ( '' !== $message ? wp_kses_post( $message ) : '<p>' . esc_html__( 'This course is coming soon.', 'rooster-lms' ) . '</p>' ) . '</div>';
+			$intro  .= '<div class="rooster-lms-coming-soon__message">' . ( '' !== $message ? wp_kses_post( $message ) : '<p>' . esc_html__( 'This course is coming soon.', 'rooster-lms' ) . '</p>' ) . '</div>';
 			if ( null !== $launch ) {
+				$when = esc_html( Format::date( $launch, (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ) );
+				if ( null !== $ms ) {
+					$when = '<time datetime="' . esc_attr( gmdate( 'c', intdiv( $ms, 1000 ) ) ) . '">' . $when . '</time>';
+				}
 				/* translators: %s: date and time the course opens. */
-				$body .= '<p class="rooster-lms-coming-soon__date">' . esc_html( sprintf( __( 'Opens on %s', 'rooster-lms' ), Format::date( $launch, (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ) ) ) . '</p>';
+				$intro .= '<p class="rooster-lms-coming-soon__date">' . sprintf( esc_html__( 'Opens on %s', 'rooster-lms' ), $when ) . '</p>';
+				$dated  = true;
 			}
 		}
 		$countdown = 'countdown' === $show || ( 'all' === $show && 0 !== ( $flags & ComingSoonFlag::COUNTDOWN->value ) );
-		if ( $countdown && null !== $launch ) {
-			$ms = Clock::datetime_ms( $launch );
-			if ( null !== $ms ) {
-				$body .= self::countdown( $ms );
-			}
+		if ( $countdown && null !== $ms ) {
+			$action .= self::countdown( $ms, ! $dated );
 		}
 		if ( 'all' === $show && 0 !== ( $flags & ComingSoonFlag::SHOW_PRICE->value ) ) {
 			$price = apply_filters( 'rooster_lms_coming_soon_price', '', $id );
 			if ( is_string( $price ) && '' !== $price ) {
-				$body .= '<div class="rooster-lms-coming-soon__price">' . wp_kses_post( $price ) . '</div>';
+				$intro .= '<div class="rooster-lms-coming-soon__price">' . wp_kses_post( $price ) . '</div>';
 			}
 		}
 		if ( in_array( $show, array( 'all', 'waitlist' ), true ) ) {
-			$body .= self::waitlist( $id, $viewer );
+			$action .= self::waitlist( $id, $viewer );
 		}
-		return View::section( self::NAME, $block, $a, __( 'Coming soon', 'rooster-lms' ), $body, array( 'data-course' => $id ) );
+		return View::section( self::NAME, $block, $a, __( 'Coming soon', 'rooster-lms' ), self::body( $intro, $action ), array( 'data-course' => $id ) );
 	}
 
-	public static function countdown( int $until_ms ): string {
+	private static function body( string $intro, string $action ): string {
+		if ( '' === $intro && '' === $action ) {
+			return '';
+		}
+		return '<div class="rooster-lms-coming-soon__body">'
+			. ( '' !== $intro ? '<div class="rooster-lms-coming-soon__intro">' . $intro . '</div>' : '' )
+			. ( '' !== $action ? '<div class="rooster-lms-coming-soon__action">' . $action . '</div>' : '' )
+			. '</div>';
+	}
+
+	public static function countdown( int $until_ms, bool $with_date = true ): string {
 		View::enqueue_script();
 		$left  = self::remaining( $until_ms, Clock::milliseconds() );
 		$units = array(
@@ -107,11 +122,15 @@ final class ComingSoon {
 		foreach ( $units as $key => $label ) {
 			$cells .= '<li class="rooster-lms-countdown__unit"><span class="rooster-lms-countdown__value" data-unit="' . esc_attr( $key ) . '">' . esc_html( str_pad( (string) $left[ $key ], 2, '0', STR_PAD_LEFT ) ) . '</span><span class="rooster-lms-countdown__label">' . esc_html( $label ) . '</span></li>';
 		}
-		$iso = gmdate( 'c', intdiv( $until_ms, 1000 ) );
-		/* translators: %s: date and time. */
-		$until = sprintf( __( 'Until %s', 'rooster-lms' ), Format::date( gmdate( 'Y-m-d H:i:s', intdiv( $until_ms, 1000 ) ), (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ) );
+		$line = '';
+		if ( $with_date ) {
+			$iso = gmdate( 'c', intdiv( $until_ms, 1000 ) );
+			/* translators: %s: date and time. */
+			$until = sprintf( __( 'Until %s', 'rooster-lms' ), Format::date( gmdate( 'Y-m-d H:i:s', intdiv( $until_ms, 1000 ) ), (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ) );
+			$line  = '<p class="rooster-lms-countdown__until"><time datetime="' . esc_attr( $iso ) . '">' . esc_html( $until ) . '</time></p>';
+		}
 		return '<div class="rooster-lms-countdown" data-rl-countdown="" data-until="' . esc_attr( (string) $until_ms ) . '"' . ( $left['done'] ? ' data-done="true"' : '' ) . '>'
-			. '<p class="rooster-lms-countdown__until"><time datetime="' . esc_attr( $iso ) . '">' . esc_html( $until ) . '</time></p>'
+			. $line
 			. '<ol class="rooster-lms-countdown__units" aria-hidden="true">' . $cells . '</ol>'
 			. '<p class="rooster-lms-countdown__done"' . ( $left['done'] ? '' : ' hidden' ) . '>' . esc_html__( 'Now open.', 'rooster-lms' ) . '</p></div>';
 	}
@@ -143,7 +162,7 @@ final class ComingSoon {
 			Interactivity::no_page_cache();
 			$joined = Services::waitlist()->has( $viewer, $course_id );
 			return '<div class="rooster-lms-waitlist"' . $attrs . '>'
-				. '<button type="button" class="rooster-lms-button rooster-lms-button--primary wp-element-button rooster-lms-waitlist__toggle" aria-pressed="' . ( $joined ? 'true' : 'false' ) . '"'
+				. '<button type="button" class="rooster-lms-button rooster-lms-button--primary rooster-lms-button--block wp-element-button rooster-lms-waitlist__toggle" aria-pressed="' . ( $joined ? 'true' : 'false' ) . '"'
 				. ' data-join="' . esc_attr__( 'Notify me when it opens', 'rooster-lms' ) . '" data-leave="' . esc_attr__( 'Leave the waitlist', 'rooster-lms' ) . '">'
 				. esc_html( $joined ? __( 'Leave the waitlist', 'rooster-lms' ) : __( 'Notify me when it opens', 'rooster-lms' ) ) . '</button>'
 				. '<p class="rooster-lms-waitlist__status" role="status">' . ( $joined ? esc_html__( 'You are on the waitlist. We will e-mail you when the course opens.', 'rooster-lms' ) : '' ) . '</p></div>';

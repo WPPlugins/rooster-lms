@@ -681,5 +681,6 @@ final class Services {
 		\RoosterLMS\Display\CoursePage::forget();
 		\RoosterLMS\Display\FaqQuery::forget();
 		\RoosterLMS\Attendance\DoorAccess::forget();
+		\RoosterLMS\Invitations\InvitationRepository::forget();
 	}
 }

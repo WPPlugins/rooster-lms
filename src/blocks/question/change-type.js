@@ -4,10 +4,10 @@
  * what it drops, what the author will need to do and whether earlier answers can be regraded; confirming applies the
  * conversion (the editor's undo restores it). A new question keeps the plain select, which applies the same
  * conversion. Either way the next save creates a new version of a saved question (its type is part of the version),
- * and earlier answers keep their grades until a regrade. Whether they can be regraded is judged against the versions
- * that hold them (R60 'answered'), as the regrade will judge it, not against the type in the editor (which may be an
- * unsaved conversion already). On a translation post the type is shown only: types and answer keys come from the
- * main language (M4-D06).
+ * and the save re-aligns earlier answers to it where the conversion maps them (Assessment\Realign). Whether they can
+ * be regraded is judged against the versions that hold them (R60 'answered'), as the regrade will judge it, not
+ * against the type in the editor (which may be an unsaved conversion already). On a translation post the type is
+ * shown only: types and answer keys come from the main language (M4-D06).
  */
 import { Button, Modal, SelectControl } from '@wordpress/components';
 import { useMemo, useState } from '@wordpress/element';
@@ -257,7 +257,7 @@ export default function ChangeType( {
 				>
 					<p>
 						{ __(
-							'Saving after a type change creates a new version of the question. Learners’ earlier answers keep their grades until you regrade them.',
+							'Saving after a type change creates a new version of the question and re-aligns learners’ earlier answers to it; answers the new type cannot map keep their grades.',
 							'rooster-lms'
 						) }
 					</p>

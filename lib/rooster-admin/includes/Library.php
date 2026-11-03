@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.76.0';
+	public const VERSION = '0.77.0';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
@@ -54,7 +54,7 @@ final class Library {
 			self::$dir = rtrim( str_replace( '\\', '/', $dir ), '/' );
 			self::$url = '' !== $url ? rtrim( $url, '/' ) : self::url_of( self::$dir );
 		}
-		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Ui', 'Fields', 'States', 'Guidance', 'Filters' ) as $class ) {
+		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Ui', 'Fields', 'States', 'Guidance', 'Filters', 'Export' ) as $class ) {
 			require_once self::$dir . '/includes/' . $class . '.php';
 		}
 		self::front_sprite();

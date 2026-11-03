@@ -41,6 +41,7 @@ final class QuizSync {
 		self::$registered = true;
 		add_action( 'save_post_' . PostTypes::QUIZ, array( $this, 'on_save' ), 20, 2 );
 		add_action( 'rooster_lms_h5p_content_saved', array( $this, 'on_h5p_content_saved' ), 10, 2 );
+		add_action( 'rooster_lms_questions_versioned', array( Realign::class, 'on_versioned' ), 10, 2 );
 	}
 
 	public function on_h5p_content_saved( int $content_id, Actor $actor ): array {
@@ -334,6 +335,17 @@ final class QuizSync {
 					foreach ( $versioned as $v ) {
 						do_action( 'rooster_lms_question_versioned', (int) $v['question_id'], (int) $v['version_id'], (int) $v['version_no'], (int) $v['changes'], $unit_id );
 					}
+					do_action(
+						'rooster_lms_questions_versioned',
+						array_map(
+							static fn( array $v ): array => array(
+								'question_id' => (int) $v['question_id'],
+								'changes'     => (int) $v['changes'],
+							),
+							array_values( $versioned )
+						),
+						$unit_id
+					);
 				}
 			);
 		}

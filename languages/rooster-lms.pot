@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rooster LMS 1.1.0\n"
+"Project-Id-Version: Rooster LMS 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rooster-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-02T16:37:28+00:00\n"
+"POT-Creation-Date: 2026-11-03T08:31:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rooster-lms\n"
@@ -1118,7 +1118,7 @@ msgstr ""
 #: includes/Account/Render/Notifications.php:44
 #: includes/Admin/AdminModule.php:470
 #: includes/Admin/NotificationsPage.php:83
-#: includes/Admin/RegradePage.php:348
+#: includes/Admin/RegradePage.php:372
 msgid "Notifications"
 msgstr ""
 
@@ -2736,7 +2736,7 @@ msgstr ""
 #: includes/Admin/Questions/AllQuestions.php:750
 #: includes/Admin/Questions/AllQuestions.php:771
 #: includes/Admin/Questions/QuestionRows.php:76
-#: includes/Admin/RegradePage.php:448
+#: includes/Admin/RegradePage.php:472
 #: includes/Admin/Tables/QuizReportsTable.php:86
 #: includes/Admin/TimingPage.php:382
 #: includes/Admin/TimingPage.php:407
@@ -11663,7 +11663,7 @@ msgid "The run that gives the previewed attempts their new results, with its pro
 msgstr ""
 
 #: includes/Admin/Home/data/cards/reevaluate.php:52
-#: includes/Admin/RegradePage.php:297
+#: includes/Admin/RegradePage.php:321
 #: includes/Admin/Tables/ReevalRowsTable.php:75
 msgid "Attempts that change"
 msgstr ""
@@ -11770,7 +11770,7 @@ msgid "The attempts whose score or result changes, with the score and result bef
 msgstr ""
 
 #: includes/Admin/Home/data/cards/regrade.php:46
-#: includes/Admin/RegradePage.php:450
+#: includes/Admin/RegradePage.php:474
 msgid "Keep their grades"
 msgstr ""
 
@@ -17347,7 +17347,7 @@ msgid "No one is on a waitlist. A course marked \"coming soon\" offers one on it
 msgstr ""
 
 #: includes/Admin/MA/Tables/WaitlistsTable.php:164
-#: includes/Display/Render/ComingSoon.php:135
+#: includes/Display/Render/ComingSoon.php:141
 #: build/admin/course-builder-settings-access.js:1
 msgid "Coming soon"
 msgstr ""
@@ -18471,8 +18471,8 @@ msgstr ""
 #. translators: %s: number of questions.
 #: includes/Admin/Notices.php:795
 #, php-format
-msgid "%s question got a new version; earlier answers keep their grades. Regrade them from the quiz settings box when you are ready."
-msgid_plural "%s questions got a new version; earlier answers keep their grades. Regrade them from the quiz settings box when you are ready."
+msgid "%s question got a new version; its past attempts were re-aligned to it (the Regrade screen shows how)."
+msgid_plural "%s questions got a new version; their past attempts were re-aligned to them (the Regrade screen shows how)."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -22806,7 +22806,7 @@ msgstr ""
 
 #. translators: %d: the answer's number.
 #: includes/Admin/Questions/AllQuestions.php:415
-#: includes/Admin/Questions/QuestionImport.php:165
+#: includes/Admin/Questions/QuestionImport.php:166
 #, php-format
 msgid "Answer %d"
 msgstr ""
@@ -23041,86 +23041,86 @@ msgstr ""
 msgid "%1$s, row %2$s"
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:199
+#: includes/Admin/Questions/QuestionImport.php:200
 msgid "The row has no Quiz ID."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:224
+#: includes/Admin/Questions/QuestionImport.php:225
 msgid "No quiz or bank you may change has this Quiz ID."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:237
+#: includes/Admin/Questions/QuestionImport.php:238
 msgid "This Question ID is not a question of this quiz."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:241
+#: includes/Admin/Questions/QuestionImport.php:242
 msgid "This question is in the file twice: only its first row counts."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:246
+#: includes/Admin/Questions/QuestionImport.php:247
 msgid "The type cannot change here: change it in the question editor."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:256
+#: includes/Admin/Questions/QuestionImport.php:257
 msgid "Questions of this type change in the question editor only."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:263
-#: includes/Admin/Questions/QuestionImport.php:294
+#: includes/Admin/Questions/QuestionImport.php:264
+#: includes/Admin/Questions/QuestionImport.php:295
 msgid "The question would not be valid."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:282
+#: includes/Admin/Questions/QuestionImport.php:283
 msgid "New questions of this type are added in the question editor."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:286
+#: includes/Admin/Questions/QuestionImport.php:287
 msgid "A new question needs its text."
 msgstr ""
 
 #. translators: 1: an answer, 2: number of past attempts.
-#: includes/Admin/Questions/QuestionImport.php:458
+#: includes/Admin/Questions/QuestionImport.php:406
 #, php-format
 msgid "Removes “%1$s”, which %2$s past attempt chose: that answer keeps its grade (Regrade can give it full points)."
 msgid_plural "Removes “%1$s”, which %2$s past attempts chose: those answers keep their grades (Regrade can give them full points)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Questions/QuestionImport.php:649
+#: includes/Admin/Questions/QuestionImport.php:597
 msgid "Points go from 0 to 100."
 msgstr ""
 
 #. translators: %s: a category name.
-#: includes/Admin/Questions/QuestionImport.php:657
+#: includes/Admin/Questions/QuestionImport.php:605
 #, php-format
 msgid "No question category is named “%s”."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:666
+#: includes/Admin/Questions/QuestionImport.php:614
 msgid "An answer column between two answers is empty."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:670
+#: includes/Admin/Questions/QuestionImport.php:618
 msgid "A short answer question needs at least one accepted answer."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:678
+#: includes/Admin/Questions/QuestionImport.php:626
 msgid "A true/false question has exactly two answers."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:678
+#: includes/Admin/Questions/QuestionImport.php:626
 msgid "A choice question needs at least two answers."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:681
+#: includes/Admin/Questions/QuestionImport.php:629
 msgid "A number in Right answers names no answer."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:684
+#: includes/Admin/Questions/QuestionImport.php:632
 msgid "Name at least one right answer."
 msgstr ""
 
-#: includes/Admin/Questions/QuestionImport.php:684
+#: includes/Admin/Questions/QuestionImport.php:632
 msgid "Name exactly one right answer."
 msgstr ""
 
@@ -24276,7 +24276,7 @@ msgid "Earlier answers"
 msgstr ""
 
 #: includes/Admin/QuizMetaBox.php:778
-msgid "Fixing the wording of a question, an option or an explanation, reordering, and translating never create a version: earlier results stay as they are and reviews show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version: earlier answers keep their grades until you regrade them."
+msgid "Fixing the wording of a question, an option or an explanation, reordering, and translating never create a version: earlier results stay as they are and reviews show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version, and saving re-aligns the earlier answers to it (scores, results and points follow)."
 msgstr ""
 
 #: includes/Admin/QuizMetaBox.php:780
@@ -24772,7 +24772,7 @@ msgid "Rules used: mode %1$s, pass mark %2$s."
 msgstr ""
 
 #: includes/Admin/ReevaluatePage.php:283
-#: includes/Admin/RegradePage.php:296
+#: includes/Admin/RegradePage.php:320
 #: includes/Admin/Tables/ReevalHistoryTable.php:80
 #: includes/Admin/Tables/RegradeHistoryTable.php:77
 msgid "Attempts checked"
@@ -24820,71 +24820,85 @@ msgstr ""
 msgid "No re-evaluation has been applied to this quiz."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:119
-msgid "Every answer was graded with the current answer key of its question: there is nothing to regrade."
+#. translators: %s: date and time.
+#: includes/Admin/RegradePage.php:127
+#, php-format
+msgid "A save on %s re-aligns the past attempts in the background: its run is below."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:134
+#. translators: 1: date and time, 2: past attempts, 3: with a new score, 4: now passed, 5: no longer passed.
+#: includes/Admin/RegradePage.php:130
+#, php-format
+msgid "Last re-aligned automatically on %1$s: %2$s past attempt (%3$s with a new score, %4$s now passed, %5$s no longer passed)."
+msgid_plural "Last re-aligned automatically on %1$s: %2$s past attempts (%3$s with a new score, %4$s now passed, %5$s no longer passed)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/RegradePage.php:143
+msgid "Every past attempt is aligned with the current answer keys of its questions: there is nothing to regrade."
+msgstr ""
+
+#: includes/Admin/RegradePage.php:158
 msgid "Questions to regrade"
 msgstr ""
 
 #. translators: 1: question number, 2: question type, 3: current version number.
-#: includes/Admin/RegradePage.php:148
+#: includes/Admin/RegradePage.php:172
 #, php-format
 msgid "Question %1$s (%2$s), answer key version %3$s"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:161
+#: includes/Admin/RegradePage.php:185
 msgid "Preview the regrade"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:162
+#: includes/Admin/RegradePage.php:186
 msgid "These questions have a newer version than some of the answers given. Preview shows which attempts would change; nothing changes until you apply it. Essays, imported answers and answers whose question changed in a way that cannot be mapped keep their grades: the preview lists them and lets you award them full points instead."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:178
+#: includes/Admin/RegradePage.php:202
 msgid "When a question changed type"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:180
+#: includes/Admin/RegradePage.php:204
 msgid "Keep each answer right or wrong"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:180
+#: includes/Admin/RegradePage.php:204
 msgid "Every earlier answer moves to the new type and stays right, partly right or wrong as it was graded; its points follow the question's points now."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:181
+#: includes/Admin/RegradePage.php:205
 msgid "Grade the answers again with the new answer key"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:181
+#: includes/Admin/RegradePage.php:205
 msgid "Every earlier answer moves to the new type and is graded with the correct answers of the new version."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:193
+#: includes/Admin/RegradePage.php:217
 msgid "Answers that were right stay right"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:194
+#: includes/Admin/RegradePage.php:218
 msgid "Also when the correct answers changed: nobody loses the points of a right answer."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:207
+#: includes/Admin/RegradePage.php:231
 msgid "Questions that changed type: each earlier answer keeps its right or wrong."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:208
+#: includes/Admin/RegradePage.php:232
 msgid "Questions that changed type: the earlier answers are graded again with the new answer key."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:210
+#: includes/Admin/RegradePage.php:234
 #: includes/Rest/RegradesController.php:46
 msgid "Answers that were right stay right."
 msgstr ""
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:224
+#: includes/Admin/RegradePage.php:248
 #, php-format
 msgid "Can be regraded: %s earlier answer."
 msgid_plural "Can be regraded: %s earlier answers."
@@ -24892,7 +24906,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:228
+#: includes/Admin/RegradePage.php:252
 #, php-format
 msgid "Partly: %s earlier answer can be regraded unless the learner chose several options (those keep their grades)."
 msgid_plural "Partly: %s earlier answers can be regraded unless the learner chose several options (those keep their grades)."
@@ -24900,7 +24914,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:232
+#: includes/Admin/RegradePage.php:256
 #, php-format
 msgid "Cannot be regraded: %s earlier answer keeps its grade (the question changed in a way that cannot be mapped, or the answer was imported). Preview to award full points instead."
 msgid_plural "Cannot be regraded: %s earlier answers keep their grades (the question changed in a way that cannot be mapped, or the answers were imported). Preview to award full points instead."
@@ -24908,98 +24922,98 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:236
+#: includes/Admin/RegradePage.php:260
 #, php-format
 msgid "%s earlier answer was given full points."
 msgid_plural "%s earlier answers were given full points."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/RegradePage.php:298
+#: includes/Admin/RegradePage.php:322
 #: includes/Admin/Tables/RegradeHistoryTable.php:79
 msgid "Failed → passed"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:299
+#: includes/Admin/RegradePage.php:323
 #: includes/Admin/Tables/RegradeHistoryTable.php:80
 msgid "Passed → failed"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:300
+#: includes/Admin/RegradePage.php:324
 msgid "Attempts whose answers move to the new key, same score"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:301
+#: includes/Admin/RegradePage.php:325
 msgid "Answers moved to the new version with their right or wrong kept"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:302
+#: includes/Admin/RegradePage.php:326
 msgid "Answers that keep their grades"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:303
+#: includes/Admin/RegradePage.php:327
 msgid "Answers given full points"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:325
+#: includes/Admin/RegradePage.php:349
 msgid "Apply the regrade"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:329
+#: includes/Admin/RegradePage.php:353
 msgid "Apply the regrade to these attempts?"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:334
+#: includes/Admin/RegradePage.php:358
 msgid "Applying updates the scores and results above. Completed lessons and courses stay completed, completion dates and certificates are not changed."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:349
+#: includes/Admin/RegradePage.php:373
 msgid "Notify the learners whose result changed"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:351
+#: includes/Admin/RegradePage.php:375
 msgid "Applying also sets the Quiz passed and Perfect quiz points of each learner to what their new results give."
 msgstr ""
 
 #. translators: 1: why an answer keeps its grade, 2: number of answers.
-#: includes/Admin/RegradePage.php:414
+#: includes/Admin/RegradePage.php:438
 #, php-format
 msgid "%1$s (answers: %2$s)"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:425
+#: includes/Admin/RegradePage.php:449
 msgid "Award full points for this question to every affected attempt"
 msgstr ""
 
 #. translators: 1: question number, 2: question type.
-#: includes/Admin/RegradePage.php:434
+#: includes/Admin/RegradePage.php:458
 #, php-format
 msgid "Question %1$s (%2$s)"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:449
+#: includes/Admin/RegradePage.php:473
 msgid "Regraded on the new version"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:451
+#: includes/Admin/RegradePage.php:475
 #: includes/Admin/Structure/LevelsEditor.php:582
 #: build/admin/org-builder-mapping.js:2
 msgid "Why"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:452
+#: includes/Admin/RegradePage.php:476
 msgid "Given full points"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:459
+#: includes/Admin/RegradePage.php:483
 msgid "Preview again"
 msgstr ""
 
-#: includes/Admin/RegradePage.php:461
+#: includes/Admin/RegradePage.php:485
 msgid "These answers cannot be regraded on the current version of their question, so they keep the grade they were given. Nothing changes for them unless you award full points for their question and preview again."
 msgstr ""
 
-#: includes/Admin/RegradePage.php:487
+#: includes/Admin/RegradePage.php:511
 #: includes/Admin/Tables/RegradeHistoryTable.php:90
 msgid "No regrade has been applied to this quiz."
 msgstr ""
@@ -28653,7 +28667,7 @@ msgid "Only the newest 50 live sessions are listed."
 msgstr ""
 
 #: includes/Admin/VersionsPage.php:87
-msgid "Fixing the wording of a question, an option or an explanation, or reordering options and questions, never creates a version: reviews of the current version show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version; answers given on earlier versions keep their grades until you regrade them, and their reviews show the question exactly as it was."
+msgid "Fixing the wording of a question, an option or an explanation, or reordering options and questions, never creates a version: reviews of the current version show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version, and saving re-aligns the answers given on earlier versions to it (their scores, results and points follow); answers that cannot be mapped and answers staff corrected by hand keep their grades. Reviews show the question exactly as the learner answered it."
 msgstr ""
 
 #: includes/Admin/VersionsPage.php:102
@@ -37852,7 +37866,7 @@ msgid "Removed from your saved courses."
 msgstr ""
 
 #: includes/Display/DisplayModule.php:120
-#: includes/Display/Render/ComingSoon.php:213
+#: includes/Display/Render/ComingSoon.php:241
 msgid "You are on the waitlist. We will e-mail you when the course opens."
 msgstr ""
 
@@ -37890,60 +37904,60 @@ msgstr ""
 msgid "This course is open: the coming-soon notice is hidden."
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:104
+#: includes/Display/Render/ComingSoon.php:107
 msgid "This course is coming soon."
 msgstr ""
 
 #. translators: %s: date and time the course opens.
-#: includes/Display/Render/ComingSoon.php:107
+#: includes/Display/Render/ComingSoon.php:114
 #, php-format
 msgid "Opens on %s"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:147
+#: includes/Display/Render/ComingSoon.php:171
 #: includes/Import/Amelia/Admin/AmeliaPage.php:256
 msgid "Days"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:148
+#: includes/Display/Render/ComingSoon.php:172
 msgid "Hours"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:149
+#: includes/Display/Render/ComingSoon.php:173
 msgid "Minutes"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:150
+#: includes/Display/Render/ComingSoon.php:174
 #: includes/Import/PreviewLabels.php:634
 msgid "Seconds"
 msgstr ""
 
 #. translators: %s: date and time.
-#: includes/Display/Render/ComingSoon.php:158
+#: includes/Display/Render/ComingSoon.php:184
 #, php-format
 msgid "Until %s"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:162
+#: includes/Display/Render/ComingSoon.php:190
 msgid "Now open."
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:211
-#: includes/Display/Render/ComingSoon.php:212
-#: includes/Display/Render/ComingSoon.php:222
+#: includes/Display/Render/ComingSoon.php:239
+#: includes/Display/Render/ComingSoon.php:240
+#: includes/Display/Render/ComingSoon.php:250
 msgid "Notify me when it opens"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:211
-#: includes/Display/Render/ComingSoon.php:212
+#: includes/Display/Render/ComingSoon.php:239
+#: includes/Display/Render/ComingSoon.php:240
 msgid "Leave the waitlist"
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:216
+#: includes/Display/Render/ComingSoon.php:244
 msgid "Log in to join the waitlist."
 msgstr ""
 
-#: includes/Display/Render/ComingSoon.php:220
+#: includes/Display/Render/ComingSoon.php:248
 msgid "Your e-mail address"
 msgstr ""
 
@@ -58304,22 +58318,22 @@ msgstr ""
 
 #: build/admin/course-builder-questions.js:1
 #: build/admin/questions.js:20
-msgid "Past attempts keep the version they answered; this change starts a new version."
+msgid "This change started a new version: the past attempts were re-aligned to it (their scores, results and points follow)."
 msgstr ""
 
 #: build/admin/course-builder-questions.js:1
 #: build/admin/questions.js:20
-msgid "When you regrade, earlier answers keep their right or wrong."
+msgid "Answers that do not fit the new type keep their grades."
 msgstr ""
 
 #: build/admin/course-builder-questions.js:1
 #: build/admin/questions.js:20
-msgid "Regrade past attempts…"
+msgid "See the re-alignment…"
 msgstr ""
 
 #: build/admin/course-builder-questions.js:1
 #: build/admin/questions.js:20
-msgid "Learners answered this question: past attempts keep the version they answered. A change of the type, the right answers or the points starts a new version."
+msgid "Learners answered this question. A change of the type, the right answers, the points or the options starts a new version and re-aligns their past attempts to it; wording changes do not."
 msgstr ""
 
 #. translators: %d: question number.
@@ -65058,7 +65072,7 @@ msgid "Saving creates version %1$s of question %2$s."
 msgstr ""
 
 #: build/blocks/question/index.js:18
-msgid "Its earlier answers keep their grades."
+msgid "Saving re-aligns its earlier answers to the new version."
 msgstr ""
 
 #: build/blocks/question/index.js:18
@@ -65068,37 +65082,33 @@ msgstr ""
 #. translators: %s: number of learners (a lower bound).
 #: build/blocks/question/index.js:19
 #, js-format
-msgid "More than %s learners answered earlier versions; they keep their grades."
+msgid "More than %s learners answered earlier versions: saving re-aligns their attempts to the new version (their scores, results and points follow)."
 msgstr ""
 
 #. translators: %s: number of learners.
 #: build/blocks/question/index.js:20
 #, js-format
-msgid "%s learner answered earlier versions; they keep their grades."
-msgid_plural "%s learners answered earlier versions; they keep their grades."
+msgid "%s learner answered earlier versions: saving re-aligns their attempt to the new version (score, result and points follow)."
+msgid_plural "%s learners answered earlier versions: saving re-aligns their attempts to the new version (their scores, results and points follow)."
 msgstr[0] ""
 msgstr[1] ""
 
 #: build/blocks/question/index.js:20
-msgid "Regrade: available."
+msgid "Re-aligned in part: answers with several options keep their grades."
 msgstr ""
 
 #: build/blocks/question/index.js:20
-msgid "Regrade: partly (answers with several options keep their grades)."
+msgid "Re-aligned in part: answers that chose a removed option keep their grades (Regrade can give them full points)."
 msgstr ""
 
 #: build/blocks/question/index.js:20
-msgid "Regrade: partly (answers that chose a removed option keep their grades)."
-msgstr ""
-
-#: build/blocks/question/index.js:20
-msgid "Regrade: partly (some answers keep their grades)."
+msgid "Re-aligned in part: some answers keep their grades."
 msgstr ""
 
 #. translators: %s: why, e.g. "the type changed from Ordering to Matching".
 #: build/blocks/question/index.js:21
 #, js-format
-msgid "Regrade: not possible because %s."
+msgid "Not re-aligned because %s: earlier answers keep their grades."
 msgstr ""
 
 #. translators: %s: number of attempts in progress.
@@ -65175,7 +65185,7 @@ msgid "Change the question type"
 msgstr ""
 
 #: build/blocks/question/index.js:30
-msgid "Saving after a type change creates a new version of the question. Learners’ earlier answers keep their grades until you regrade them."
+msgid "Saving after a type change creates a new version of the question and re-aligns learners’ earlier answers to it; answers the new type cannot map keep their grades."
 msgstr ""
 
 #. translators: %s: the new question type.
@@ -65342,8 +65352,8 @@ msgstr ""
 #. translators: %s: number of questions.
 #: build/blocks/question/index.js:56
 #, js-format
-msgid "%s question got a new version; earlier answers keep their grades."
-msgid_plural "%s questions got a new version; earlier answers keep their grades."
+msgid "%s question got a new version; its past attempts were re-aligned to it."
+msgid_plural "%s questions got a new version; their past attempts were re-aligned to them."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -65360,7 +65370,7 @@ msgid "Learners’ answers"
 msgstr ""
 
 #: build/blocks/question/index.js:57
-msgid "A question gets a new version when its answer key, type, points or options change. Wording and order changes never do. Earlier answers always keep their grades until you regrade them."
+msgid "A question gets a new version when its answer key, type, points or options change. Wording and order changes never do. Saving re-aligns the earlier answers to the new version; answers that cannot be mapped and answers staff corrected by hand keep their grades."
 msgstr ""
 
 #: build/blocks/question/index.js:57
@@ -65368,7 +65378,7 @@ msgid "Checking what saving would change…"
 msgstr ""
 
 #: build/blocks/question/index.js:57
-msgid "What saving would change could not be checked. Saving still keeps every earlier grade."
+msgid "What saving would change could not be checked. You can still save: the Regrade screen then shows what was re-aligned."
 msgstr ""
 
 #: build/blocks/question/index.js:57

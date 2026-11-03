@@ -265,7 +265,7 @@ function QuizImpact() {
 			{ ! translation && (
 				<p className="rooster-lms-impact-panel__rule">
 					{ __(
-						'A question gets a new version when its answer key, type, points or options change. Wording and order changes never do. Earlier answers always keep their grades until you regrade them.',
+						'A question gets a new version when its answer key, type, points or options change. Wording and order changes never do. Saving re-aligns the earlier answers to the new version; answers that cannot be mapped and answers staff corrected by hand keep their grades.',
 						'rooster-lms'
 					) }
 				</p>
@@ -282,7 +282,7 @@ function QuizImpact() {
 			{ impactStatus === 'error' && (
 				<Notice status="warning" isDismissible={ false }>
 					{ __(
-						'What saving would change could not be checked. Saving still keeps every earlier grade.',
+						'What saving would change could not be checked. You can still save: the Regrade screen then shows what was re-aligned.',
 						'rooster-lms'
 					) }
 				</Notice>

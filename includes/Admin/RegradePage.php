@@ -72,10 +72,24 @@ final class RegradePage {
 		return $run;
 	}
 
+	public static function realigned_text( int $unit_id ): string {
+		$last = \RoosterLMS\Assessment\Realign::last( $unit_id );
+		if ( null === $last ) {
+			return '';
+		}
+		$when = \RoosterLMS\I18n\Format::datetime( gmdate( 'Y-m-d H:i:s', (int) $last['time'] ) );
+		if ( (int) ( $last['queued'] ?? 0 ) > 0 ) {
+			/* translators: %s: date and time. */
+			return sprintf( __( 'A save on %s re-aligns the past attempts in the background: its run is below.', 'rooster-lms' ), $when );
+		}
+		/* translators: 1: date and time, 2: past attempts, 3: with a new score, 4: now passed, 5: no longer passed. */
+		return sprintf( _n( 'Last re-aligned automatically on %1$s: %2$s past attempt (%3$s with a new score, %4$s now passed, %5$s no longer passed).', 'Last re-aligned automatically on %1$s: %2$s past attempts (%3$s with a new score, %4$s now passed, %5$s no longer passed).', (int) $last['aligned'], 'rooster-lms' ), $when, number_format_i18n( (int) $last['aligned'] ), number_format_i18n( (int) $last['recalculated'] ), number_format_i18n( (int) $last['now_pass'] ), number_format_i18n( (int) $last['no_longer_pass'] ) );
+	}
+
 	private function render_questions( Unit $unit ): void {
-		$listed  = self::earlier_questions( $unit->id );
-		$stale   = array_values( array_filter( $listed, static fn( array $q ): bool => $q['regradable'] + $q['partly'] > 0 ) );
-		$nothing = __( 'Every answer was graded with the current answer key of its question: there is nothing to regrade.', 'rooster-lms' );
+		$listed = self::earlier_questions( $unit->id );
+		$stale  = array_values( array_filter( $listed, static fn( array $q ): bool => $q['regradable'] + $q['partly'] > 0 ) );
+		$nothing = trim( __( 'Every past attempt is aligned with the current answer keys of its questions: there is nothing to regrade.', 'rooster-lms' ) . ' ' . self::realigned_text( $unit->id ) );
 		if ( array() === $listed ) {
 			Card::open( self::PAGE, 'questions' );
 			Card::empty_state( $nothing );

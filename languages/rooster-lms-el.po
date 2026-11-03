@@ -1,10 +1,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Rooster LMS 1.1.0\n"
+"Project-Id-Version: Rooster LMS 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rooster-lms\n"
 "POT-Creation-Date: 2026-10-10T22:10:10+00:00\n"
-"PO-Revision-Date: 2026-11-02 16:38+0000\n"
+"PO-Revision-Date: 2026-11-03 08:33+0000\n"
 "Last-Translator: Rooster LMS\n"
 "Language-Team: Greek\n"
 "Language: el\n"
@@ -59,7 +59,7 @@ msgstr "Μαζική εγγραφή"
 msgid "Category tree"
 msgstr "Δέντρο κατηγοριών"
 
-#: includes/Account/Render/Notifications.php:44 includes/Admin/AdminModule.php:470 includes/Admin/NotificationsPage.php:83 includes/Admin/RegradePage.php:348
+#: includes/Account/Render/Notifications.php:44 includes/Admin/AdminModule.php:470 includes/Admin/NotificationsPage.php:83 includes/Admin/RegradePage.php:372
 msgid "Notifications"
 msgstr "Ειδοποιήσεις"
 
@@ -1725,14 +1725,6 @@ msgid "A new cycle (%s) has started for the learner. Their earlier progress, att
 msgstr "Ξεκίνησε νέος κύκλος (%s) για τον εκπαιδευόμενο. Η προηγούμενη πρόοδος, οι προσπάθειες και τα πιστοποιητικά του διατηρούνται ως ιστορικό."
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:795
-#, php-format
-msgid "%s question got a new version; earlier answers keep their grades. Regrade them from the quiz settings box when you are ready."
-msgid_plural "%s questions got a new version; earlier answers keep their grades. Regrade them from the quiz settings box when you are ready."
-msgstr[0] "%s ερώτηση απέκτησε νέα έκδοση· οι προηγούμενες απαντήσεις διατηρούν τους βαθμούς τους. Επαναβαθμολογήστε τες από το πλαίσιο ρυθμίσεων του κουίζ όταν είστε έτοιμοι."
-msgstr[1] "%s ερωτήσεις απέκτησαν νέα έκδοση· οι προηγούμενες απαντήσεις διατηρούν τους βαθμούς τους. Επαναβαθμολογήστε τες από το πλαίσιο ρυθμίσεων του κουίζ όταν είστε έτοιμοι."
-
-#. translators: %s: number of questions.
 #: includes/Admin/Notices.php:800
 #, php-format
 msgid "The wording of %s question was updated in place."
@@ -2483,10 +2475,6 @@ msgstr "Προηγούμενες απαντήσεις"
 msgid "Last change"
 msgstr "Τελευταία αλλαγή"
 
-#: includes/Admin/QuizMetaBox.php:778
-msgid "Fixing the wording of a question, an option or an explanation, reordering, and translating never create a version: earlier results stay as they are and reviews show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version: earlier answers keep their grades until you regrade them."
-msgstr "Η διόρθωση της διατύπωσης μιας ερώτησης, μιας επιλογής ή μιας εξήγησης, η αναδιάταξη και η μετάφραση δεν δημιουργούν ποτέ έκδοση: τα προηγούμενα αποτελέσματα μένουν όπως είναι και οι ανασκοπήσεις δείχνουν τη διορθωμένη διατύπωση. Η αλλαγή των σωστών απαντήσεων, του τύπου, των βαθμών ή του συνόλου των επιλογών δημιουργεί νέα έκδοση: οι προηγούμενες απαντήσεις κρατούν τους βαθμούς τους μέχρι να τις επαναβαθμολογήσετε."
-
 #: includes/Admin/QuizMetaBox.php:780
 msgid "Essays are graded by hand: attempts wait under Grading until course staff or an organisation manager grades them."
 msgstr "Τα δοκίμια βαθμολογούνται χειροκίνητα: οι προσπάθειες περιμένουν στη Βαθμολόγηση μέχρι να τις βαθμολογήσει το προσωπικό του μαθήματος ή ένας διαχειριστής οργανισμού."
@@ -2700,7 +2688,7 @@ msgstr "Δεν υπάρχει τίποτα για επαναξιολόγηση: 
 msgid "Applying the re-evaluation"
 msgstr "Εφαρμογή της επαναξιολόγησης"
 
-#: includes/Admin/ReevaluatePage.php:283 includes/Admin/RegradePage.php:296 includes/Admin/Tables/ReevalHistoryTable.php:80 includes/Admin/Tables/RegradeHistoryTable.php:77
+#: includes/Admin/ReevaluatePage.php:283 includes/Admin/RegradePage.php:320 includes/Admin/Tables/ReevalHistoryTable.php:80 includes/Admin/Tables/RegradeHistoryTable.php:77
 msgid "Attempts checked"
 msgstr "Προσπάθειες που ελέγχθηκαν"
 
@@ -2742,7 +2730,7 @@ msgstr "Εφαρμογή"
 msgid "Applying gives these attempts their new result under the current rules and completes the lessons listed. Nobody loses a pass or a completion; completion dates and certificates already issued are not changed. A learner whose course completes now gets the course certificate."
 msgstr "Η εφαρμογή δίνει σε αυτές τις προσπάθειες το νέο τους αποτέλεσμα με τους τρέχοντες κανόνες και ολοκληρώνει τις ενότητες που αναφέρονται. Κανείς δεν χάνει επιτυχία ή ολοκλήρωση· οι ημερομηνίες ολοκλήρωσης και τα πιστοποιητικά που έχουν ήδη εκδοθεί δεν αλλάζουν. Ο εκπαιδευόμενος του οποίου το μάθημα ολοκληρώνεται τώρα λαμβάνει το πιστοποιητικό του μαθήματος."
 
-#: includes/Admin/RegradePage.php:349
+#: includes/Admin/RegradePage.php:373
 msgid "Notify the learners whose result changed"
 msgstr "Ειδοποίηση των εκπαιδευομένων των οποίων άλλαξε το αποτέλεσμα"
 
@@ -2786,30 +2774,26 @@ msgstr "Ενότητες που ολοκληρώθηκαν"
 msgid "Changed questions"
 msgstr "Ερωτήσεις που άλλαξαν"
 
-#: includes/Admin/RegradePage.php:119
-msgid "Every answer was graded with the current answer key of its question: there is nothing to regrade."
-msgstr "Κάθε απάντηση βαθμολογήθηκε με το τρέχον κλειδί απαντήσεων της ερώτησής της: δεν υπάρχει τίποτα για επαναβαθμολόγηση."
-
-#: includes/Admin/RegradePage.php:162
+#: includes/Admin/RegradePage.php:186
 msgid "These questions have a newer version than some of the answers given. Preview shows which attempts would change; nothing changes until you apply it. Essays, imported answers and answers whose question changed in a way that cannot be mapped keep their grades: the preview lists them and lets you award them full points instead."
 msgstr "Αυτές οι ερωτήσεις έχουν νεότερη έκδοση από ορισμένες από τις απαντήσεις που δόθηκαν. Η προεπισκόπηση δείχνει ποιες προσπάθειες θα άλλαζαν· τίποτα δεν αλλάζει μέχρι να την εφαρμόσετε. Τα δοκίμια, οι απαντήσεις που εισήχθησαν και οι απαντήσεις των οποίων η ερώτηση άλλαξε με τρόπο που δεν μπορεί να αντιστοιχιστεί διατηρούν τους βαθμούς τους: η προεπισκόπηση τα απαριθμεί και σας επιτρέπει να τους δώσετε αντ' αυτού τον μέγιστο αριθμό βαθμών."
 
-#: includes/Admin/RegradePage.php:134
+#: includes/Admin/RegradePage.php:158
 msgid "Questions to regrade"
 msgstr "Ερωτήσεις προς επαναβαθμολόγηση"
 
 #. translators: 1: question number, 2: question type, 3: current version number.
-#: includes/Admin/RegradePage.php:148
+#: includes/Admin/RegradePage.php:172
 #, php-format
 msgid "Question %1$s (%2$s), answer key version %3$s"
 msgstr "Ερώτηση %1$s (%2$s), έκδοση κλειδιού απαντήσεων %3$s"
 
-#: includes/Admin/RegradePage.php:161
+#: includes/Admin/RegradePage.php:185
 msgid "Preview the regrade"
 msgstr "Προεπισκόπηση της επαναβαθμολόγησης"
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:224
+#: includes/Admin/RegradePage.php:248
 #, php-format
 msgid "Can be regraded: %s earlier answer."
 msgid_plural "Can be regraded: %s earlier answers."
@@ -2817,7 +2801,7 @@ msgstr[0] "Μπορεί να επαναβαθμολογηθεί: %s προηγο
 msgstr[1] "Μπορούν να επαναβαθμολογηθούν: %s προηγούμενες απαντήσεις."
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:228
+#: includes/Admin/RegradePage.php:252
 #, php-format
 msgid "Partly: %s earlier answer can be regraded unless the learner chose several options (those keep their grades)."
 msgid_plural "Partly: %s earlier answers can be regraded unless the learner chose several options (those keep their grades)."
@@ -2825,7 +2809,7 @@ msgstr[0] "Μερικώς: %s προηγούμενη απάντηση μπορε
 msgstr[1] "Μερικώς: %s προηγούμενες απαντήσεις μπορούν να επαναβαθμολογηθούν, εκτός αν ο εκπαιδευόμενος επέλεξε περισσότερες επιλογές (αυτές διατηρούν τους βαθμούς τους)."
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:232
+#: includes/Admin/RegradePage.php:256
 #, php-format
 msgid "Cannot be regraded: %s earlier answer keeps its grade (the question changed in a way that cannot be mapped, or the answer was imported). Preview to award full points instead."
 msgid_plural "Cannot be regraded: %s earlier answers keep their grades (the question changed in a way that cannot be mapped, or the answers were imported). Preview to award full points instead."
@@ -2833,7 +2817,7 @@ msgstr[0] "Δεν μπορεί να επαναβαθμολογηθεί: %s πρ�
 msgstr[1] "Δεν μπορούν να επαναβαθμολογηθούν: %s προηγούμενες απαντήσεις διατηρούν τους βαθμούς τους (η ερώτηση άλλαξε με τρόπο που δεν μπορεί να αντιστοιχιστεί ή οι απαντήσεις εισήχθησαν). Κάντε προεπισκόπηση για να δώσετε αντ' αυτού τον μέγιστο αριθμό βαθμών."
 
 #. translators: %s: number of answers.
-#: includes/Admin/RegradePage.php:236
+#: includes/Admin/RegradePage.php:260
 #, php-format
 msgid "%s earlier answer was given full points."
 msgid_plural "%s earlier answers were given full points."
@@ -2844,27 +2828,27 @@ msgstr[1] "Δόθηκε ο μέγιστος αριθμός βαθμών σε %s 
 msgid "Applying the regrade"
 msgstr "Εφαρμογή της επαναβαθμολόγησης"
 
-#: includes/Admin/Home/data/cards/reevaluate.php:52 includes/Admin/RegradePage.php:297 includes/Admin/Tables/ReevalRowsTable.php:75
+#: includes/Admin/Home/data/cards/reevaluate.php:52 includes/Admin/RegradePage.php:321 includes/Admin/Tables/ReevalRowsTable.php:75
 msgid "Attempts that change"
 msgstr "Προσπάθειες που αλλάζουν"
 
-#: includes/Admin/RegradePage.php:298 includes/Admin/Tables/RegradeHistoryTable.php:79
+#: includes/Admin/RegradePage.php:322 includes/Admin/Tables/RegradeHistoryTable.php:79
 msgid "Failed → passed"
 msgstr "Αποτυχία → επιτυχία"
 
-#: includes/Admin/RegradePage.php:299 includes/Admin/Tables/RegradeHistoryTable.php:80
+#: includes/Admin/RegradePage.php:323 includes/Admin/Tables/RegradeHistoryTable.php:80
 msgid "Passed → failed"
 msgstr "Επιτυχία → αποτυχία"
 
-#: includes/Admin/RegradePage.php:300
+#: includes/Admin/RegradePage.php:324
 msgid "Attempts whose answers move to the new key, same score"
 msgstr "Προσπάθειες των οποίων οι απαντήσεις μεταφέρονται στο νέο κλειδί, με την ίδια βαθμολογία"
 
-#: includes/Admin/RegradePage.php:302
+#: includes/Admin/RegradePage.php:326
 msgid "Answers that keep their grades"
 msgstr "Απαντήσεις που διατηρούν τους βαθμούς τους"
 
-#: includes/Admin/RegradePage.php:303
+#: includes/Admin/RegradePage.php:327
 msgid "Answers given full points"
 msgstr "Απαντήσεις στις οποίες δόθηκε ο μέγιστος αριθμός βαθμών"
 
@@ -2872,63 +2856,63 @@ msgstr "Απαντήσεις στις οποίες δόθηκε ο μέγιστ�
 msgid "Changed"
 msgstr "Άλλαξε"
 
-#: includes/Admin/RegradePage.php:334
+#: includes/Admin/RegradePage.php:358
 msgid "Applying updates the scores and results above. Completed lessons and courses stay completed, completion dates and certificates are not changed."
 msgstr "Η εφαρμογή ενημερώνει τις βαθμολογίες και τα αποτελέσματα παραπάνω. Οι ολοκληρωμένες ενότητες και τα ολοκληρωμένα μαθήματα παραμένουν ολοκληρωμένα· οι ημερομηνίες ολοκλήρωσης και τα πιστοποιητικά δεν αλλάζουν."
 
-#: includes/Admin/RegradePage.php:325
+#: includes/Admin/RegradePage.php:349
 msgid "Apply the regrade"
 msgstr "Εφαρμογή της επαναβαθμολόγησης"
 
-#: includes/Admin/RegradePage.php:329
+#: includes/Admin/RegradePage.php:353
 msgid "Apply the regrade to these attempts?"
 msgstr "Εφαρμογή της επαναβαθμολόγησης σε αυτές τις προσπάθειες;"
 
-#: includes/Admin/Home/data/cards/regrade.php:46 includes/Admin/RegradePage.php:450
+#: includes/Admin/Home/data/cards/regrade.php:46 includes/Admin/RegradePage.php:474
 msgid "Keep their grades"
 msgstr "Διατήρηση των βαθμών τους"
 
-#: includes/Admin/RegradePage.php:461
+#: includes/Admin/RegradePage.php:485
 msgid "These answers cannot be regraded on the current version of their question, so they keep the grade they were given. Nothing changes for them unless you award full points for their question and preview again."
 msgstr "Αυτές οι απαντήσεις δεν μπορούν να επαναβαθμολογηθούν στην τρέχουσα έκδοση της ερώτησής τους, γι' αυτό διατηρούν τον βαθμό που τους δόθηκε. Δεν αλλάζει τίποτα για αυτές, εκτός αν δώσετε τον μέγιστο αριθμό βαθμών για την ερώτησή τους και κάνετε ξανά προεπισκόπηση."
 
 #. translators: 1: why an answer keeps its grade, 2: number of answers.
-#: includes/Admin/RegradePage.php:414
+#: includes/Admin/RegradePage.php:438
 #, php-format
 msgid "%1$s (answers: %2$s)"
 msgstr "%1$s (απαντήσεις: %2$s)"
 
-#: includes/Admin/RegradePage.php:425
+#: includes/Admin/RegradePage.php:449
 msgid "Award full points for this question to every affected attempt"
 msgstr "Απονομή του μέγιστου αριθμού βαθμών για αυτή την ερώτηση σε κάθε προσπάθεια που επηρεάζεται"
 
 #. translators: 1: question number, 2: question type.
-#: includes/Admin/RegradePage.php:434
+#: includes/Admin/RegradePage.php:458
 #, php-format
 msgid "Question %1$s (%2$s)"
 msgstr "Ερώτηση %1$s (%2$s)"
 
-#: includes/Admin/AnswersPage.php:388 includes/Admin/AnswersPage.php:401 includes/Admin/AnswersPage.php:463 includes/Admin/AnswersPage.php:478 includes/Admin/FeedbackReportPage.php:244 includes/Admin/FeedbackReportPage.php:395 includes/Admin/MA/FaqPage.php:425 includes/Admin/MA/Tables/FaqTable.php:158 includes/Admin/MA/Tables/FaqTable.php:402 includes/Admin/MA/Tables/QaTable.php:487 includes/Admin/Questions/AllQuestions.php:410 includes/Admin/Questions/AllQuestions.php:445 includes/Admin/Questions/AllQuestions.php:455 includes/Admin/Questions/AllQuestions.php:750 includes/Admin/Questions/AllQuestions.php:771 includes/Admin/Questions/QuestionRows.php:76 includes/Admin/RegradePage.php:448 includes/Admin/Tables/QuizReportsTable.php:86 includes/Admin/TimingPage.php:382 includes/Admin/TimingPage.php:407 includes/Admin/VersionsPage.php:157 includes/Assessment/Reports/AnswersViews.php:49 includes/Assessment/Reports/AnswersViews.php:60 includes/Import/PreviewLabels.php:626 includes/Privacy/UserDataRegistry.php:111 includes/Reports/Export/ReportExport.php:278 build/admin/course-builder-faq.js:3 build/admin/questions.js:43 build/blocks/question/index.js:57
+#: includes/Admin/AnswersPage.php:388 includes/Admin/AnswersPage.php:401 includes/Admin/AnswersPage.php:463 includes/Admin/AnswersPage.php:478 includes/Admin/FeedbackReportPage.php:244 includes/Admin/FeedbackReportPage.php:395 includes/Admin/MA/FaqPage.php:425 includes/Admin/MA/Tables/FaqTable.php:158 includes/Admin/MA/Tables/FaqTable.php:402 includes/Admin/MA/Tables/QaTable.php:487 includes/Admin/Questions/AllQuestions.php:410 includes/Admin/Questions/AllQuestions.php:445 includes/Admin/Questions/AllQuestions.php:455 includes/Admin/Questions/AllQuestions.php:750 includes/Admin/Questions/AllQuestions.php:771 includes/Admin/Questions/QuestionRows.php:76 includes/Admin/RegradePage.php:472 includes/Admin/Tables/QuizReportsTable.php:86 includes/Admin/TimingPage.php:382 includes/Admin/TimingPage.php:407 includes/Admin/VersionsPage.php:157 includes/Assessment/Reports/AnswersViews.php:49 includes/Assessment/Reports/AnswersViews.php:60 includes/Import/PreviewLabels.php:626 includes/Privacy/UserDataRegistry.php:111 includes/Reports/Export/ReportExport.php:278 build/admin/course-builder-faq.js:3 build/admin/questions.js:43 build/blocks/question/index.js:57
 msgid "Question"
 msgstr "Ερώτηση"
 
-#: includes/Admin/RegradePage.php:449
+#: includes/Admin/RegradePage.php:473
 msgid "Regraded on the new version"
 msgstr "Επαναβαθμολογήθηκαν στη νέα έκδοση"
 
-#: includes/Admin/RegradePage.php:451 includes/Admin/Structure/LevelsEditor.php:582 build/admin/org-builder-mapping.js:2
+#: includes/Admin/RegradePage.php:475 includes/Admin/Structure/LevelsEditor.php:582 build/admin/org-builder-mapping.js:2
 msgid "Why"
 msgstr "Λόγος"
 
-#: includes/Admin/RegradePage.php:452
+#: includes/Admin/RegradePage.php:476
 msgid "Given full points"
 msgstr "Δόθηκε ο μέγιστος αριθμός βαθμών"
 
-#: includes/Admin/RegradePage.php:459
+#: includes/Admin/RegradePage.php:483
 msgid "Preview again"
 msgstr "Νέα προεπισκόπηση"
 
-#: includes/Admin/RegradePage.php:487 includes/Admin/Tables/RegradeHistoryTable.php:90
+#: includes/Admin/RegradePage.php:511 includes/Admin/Tables/RegradeHistoryTable.php:90
 msgid "No regrade has been applied to this quiz."
 msgstr "Δεν έχει εφαρμοστεί καμία επαναβαθμολόγηση σε αυτό το κουίζ."
 
@@ -4038,10 +4022,6 @@ msgstr "Αυτή η ενότητα δεν ανήκει ακόμη σε κανέ�
 #: includes/Admin/UnitCoursesBox.php:720
 msgid "Open the Courses box"
 msgstr "Άνοιγμα του πλαισίου Μαθήματα"
-
-#: includes/Admin/VersionsPage.php:87
-msgid "Fixing the wording of a question, an option or an explanation, or reordering options and questions, never creates a version: reviews of the current version show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version; answers given on earlier versions keep their grades until you regrade them, and their reviews show the question exactly as it was."
-msgstr "Η διόρθωση της διατύπωσης μιας ερώτησης, μιας επιλογής ή μιας εξήγησης, ή η αλλαγή της σειράς των επιλογών και των ερωτήσεων, δεν δημιουργεί ποτέ έκδοση: οι ανασκοπήσεις της τρέχουσας έκδοσης εμφανίζουν τη διορθωμένη διατύπωση. Η αλλαγή των σωστών απαντήσεων, του τύπου, των βαθμών ή του συνόλου των επιλογών δημιουργεί νέα έκδοση· οι απαντήσεις που δόθηκαν σε προηγούμενες εκδόσεις διατηρούν τους βαθμούς τους μέχρι να τις επαναβαθμολογήσετε, και οι ανασκοπήσεις τους εμφανίζουν την ερώτηση ακριβώς όπως ήταν."
 
 #: includes/Admin/VersionsPage.php:102 includes/Blocks/Render/Quiz.php:305 includes/OnlineTests/OnlineTestView.php:147
 msgid "This quiz has no questions yet."
@@ -9161,48 +9141,8 @@ msgid "Saving creates version %1$s of question %2$s."
 msgstr "Η αποθήκευση δημιουργεί την έκδοση %1$s της ερώτησης %2$s."
 
 #: build/blocks/question/index.js:18
-msgid "Its earlier answers keep their grades."
-msgstr "Οι προηγούμενες απαντήσεις της διατηρούν τον βαθμό τους."
-
-#: build/blocks/question/index.js:18
 msgid "No learner has answered it yet."
 msgstr "Κανένας εκπαιδευόμενος δεν την έχει απαντήσει ακόμη."
-
-#. translators: %s: number of learners (a lower bound).
-#: build/blocks/question/index.js:19
-#, js-format
-msgid "More than %s learners answered earlier versions; they keep their grades."
-msgstr "Περισσότεροι από %s εκπαιδευόμενοι απάντησαν σε προηγούμενες εκδόσεις· διατηρούν τον βαθμό τους."
-
-#. translators: %s: number of learners.
-#: build/blocks/question/index.js:20
-#, js-format
-msgid "%s learner answered earlier versions; they keep their grades."
-msgid_plural "%s learners answered earlier versions; they keep their grades."
-msgstr[0] "%s εκπαιδευόμενος απάντησε σε προηγούμενες εκδόσεις· διατηρεί τον βαθμό του."
-msgstr[1] "%s εκπαιδευόμενοι απάντησαν σε προηγούμενες εκδόσεις· διατηρούν τον βαθμό τους."
-
-#: build/blocks/question/index.js:20
-msgid "Regrade: available."
-msgstr "Επαναβαθμολόγηση: διαθέσιμη."
-
-#: build/blocks/question/index.js:20
-msgid "Regrade: partly (answers with several options keep their grades)."
-msgstr "Επαναβαθμολόγηση: εν μέρει (οι απαντήσεις με πολλές επιλογές διατηρούν τον βαθμό τους)."
-
-#: build/blocks/question/index.js:20
-msgid "Regrade: partly (answers that chose a removed option keep their grades)."
-msgstr "Επαναβαθμολόγηση: εν μέρει (οι απαντήσεις που επέλεξαν αφαιρεμένη επιλογή διατηρούν τον βαθμό τους)."
-
-#: build/blocks/question/index.js:20
-msgid "Regrade: partly (some answers keep their grades)."
-msgstr "Επαναβαθμολόγηση: εν μέρει (ορισμένες απαντήσεις διατηρούν τον βαθμό τους)."
-
-#. translators: %s: why, e.g. "the type changed from Ordering to Matching".
-#: build/blocks/question/index.js:21
-#, js-format
-msgid "Regrade: not possible because %s."
-msgstr "Επαναβαθμολόγηση: δεν είναι δυνατή επειδή %s."
 
 #. translators: %s: number of attempts in progress.
 #: build/blocks/question/index.js:22
@@ -9301,10 +9241,6 @@ msgstr "Αλλαγή τύπου…"
 #: build/blocks/question/index.js:30
 msgid "Change the question type"
 msgstr "Αλλαγή του τύπου της ερώτησης"
-
-#: build/blocks/question/index.js:30
-msgid "Saving after a type change creates a new version of the question. Learners’ earlier answers keep their grades until you regrade them."
-msgstr "Η αποθήκευση μετά από αλλαγή τύπου δημιουργεί νέα έκδοση της ερώτησης. Οι προηγούμενες απαντήσεις των εκπαιδευομένων διατηρούν τον βαθμό τους μέχρι να τις βαθμολογήσετε ξανά."
 
 #: includes/Admin/Structure/LevelsEditor.php:423 build/admin/org-builder.js:83 build/blocks/question/index.js:30
 msgid "New type"
@@ -9494,14 +9430,6 @@ msgid "To finish this question:"
 msgstr "Για να ολοκληρώσετε αυτή την ερώτηση:"
 
 #. translators: %s: number of questions.
-#: build/blocks/question/index.js:56
-#, js-format
-msgid "%s question got a new version; earlier answers keep their grades."
-msgid_plural "%s questions got a new version; earlier answers keep their grades."
-msgstr[0] "%s ερώτηση έλαβε νέα έκδοση· οι προηγούμενες απαντήσεις διατηρούν τους βαθμούς τους."
-msgstr[1] "%s ερωτήσεις έλαβαν νέα έκδοση· οι προηγούμενες απαντήσεις διατηρούν τους βαθμούς τους."
-
-#. translators: %s: number of questions.
 #: build/blocks/question/index.js:57
 #, js-format
 msgid "%s question has wording changes only: no new version; reviews show the corrected wording and grades stay."
@@ -9514,16 +9442,8 @@ msgid "Learners’ answers"
 msgstr "Απαντήσεις των εκπαιδευόμενων"
 
 #: build/blocks/question/index.js:57
-msgid "A question gets a new version when its answer key, type, points or options change. Wording and order changes never do. Earlier answers always keep their grades until you regrade them."
-msgstr "Μια ερώτηση παίρνει νέα έκδοση όταν αλλάζει το κλειδί απαντήσεων, ο τύπος, οι βαθμοί ή οι επιλογές της. Οι αλλαγές στη διατύπωση και τη σειρά δεν δημιουργούν ποτέ νέα έκδοση. Οι προηγούμενες απαντήσεις διατηρούν πάντα τους βαθμούς τους μέχρι να τις επαναβαθμολογήσετε."
-
-#: build/blocks/question/index.js:57
 msgid "Checking what saving would change…"
 msgstr "Έλεγχος του τι θα άλλαζε η αποθήκευση…"
-
-#: build/blocks/question/index.js:57
-msgid "What saving would change could not be checked. Saving still keeps every earlier grade."
-msgstr "Δεν ήταν δυνατός ο έλεγχος του τι θα άλλαζε η αποθήκευση. Η αποθήκευση διατηρεί σε κάθε περίπτωση όλους τους προηγούμενους βαθμούς."
 
 #: build/blocks/question/index.js:57
 msgid "Saving now creates no new version."
@@ -16223,7 +16143,7 @@ msgstr "Πωλείται σε δόσεις: ένα κεφάλαιο ανά δό�
 msgid "First day"
 msgstr "Πρώτη ημέρα"
 
-#: includes/Display/Render/ComingSoon.php:147 includes/Import/Amelia/Admin/AmeliaPage.php:256
+#: includes/Display/Render/ComingSoon.php:171 includes/Import/Amelia/Admin/AmeliaPage.php:256
 msgid "Days"
 msgstr "Ημέρες"
 
@@ -37572,7 +37492,7 @@ msgstr "Κατάσταση μαθήματος"
 msgid "No one is on a waitlist. A course marked \"coming soon\" offers one on its page."
 msgstr "Κανείς δεν είναι σε λίστα αναμονής. Ένα μάθημα με σήμανση «σύντομα» προσφέρει λίστα στη σελίδα του."
 
-#: includes/Admin/MA/Tables/WaitlistsTable.php:164 includes/Display/Render/ComingSoon.php:135 build/admin/course-builder-settings-access.js:1
+#: includes/Admin/MA/Tables/WaitlistsTable.php:164 includes/Display/Render/ComingSoon.php:141 build/admin/course-builder-settings-access.js:1
 msgid "Coming soon"
 msgstr "Έρχεται σύντομα"
 
@@ -37905,7 +37825,7 @@ msgstr "Αποθηκεύτηκε στα μαθήματά σας."
 msgid "Removed from your saved courses."
 msgstr "Αφαιρέθηκε από τα αγαπημένα σας."
 
-#: includes/Display/DisplayModule.php:120 includes/Display/Render/ComingSoon.php:213
+#: includes/Display/DisplayModule.php:120 includes/Display/Render/ComingSoon.php:241
 msgid "You are on the waitlist. We will e-mail you when the course opens."
 msgstr "Είστε στη λίστα αναμονής. Θα σας στείλουμε e-mail όταν ανοίξει το μάθημα."
 
@@ -37937,51 +37857,51 @@ msgstr "Η ειδοποίηση «Έρχεται σύντομα» εμφανίζ
 msgid "This course is open: the coming-soon notice is hidden."
 msgstr "Το μάθημα είναι ανοιχτό: η ειδοποίηση «Έρχεται σύντομα» δεν εμφανίζεται."
 
-#: includes/Display/Render/ComingSoon.php:104
+#: includes/Display/Render/ComingSoon.php:107
 msgid "This course is coming soon."
 msgstr "Αυτό το μάθημα έρχεται σύντομα."
 
 #. translators: %s: date and time the course opens.
-#: includes/Display/Render/ComingSoon.php:107
+#: includes/Display/Render/ComingSoon.php:114
 #, php-format
 msgid "Opens on %s"
 msgstr "Ανοίγει στις %s"
 
-#: includes/Display/Render/ComingSoon.php:148
+#: includes/Display/Render/ComingSoon.php:172
 msgid "Hours"
 msgstr "Ώρες"
 
-#: includes/Display/Render/ComingSoon.php:149
+#: includes/Display/Render/ComingSoon.php:173
 msgid "Minutes"
 msgstr "Λεπτά"
 
-#: includes/Display/Render/ComingSoon.php:150 includes/Import/PreviewLabels.php:634
+#: includes/Display/Render/ComingSoon.php:174 includes/Import/PreviewLabels.php:634
 msgid "Seconds"
 msgstr "Δευτερόλεπτα"
 
 #. translators: %s: date and time.
-#: includes/Display/Render/ComingSoon.php:158
+#: includes/Display/Render/ComingSoon.php:184
 #, php-format
 msgid "Until %s"
 msgstr "Έως %s"
 
-#: includes/Display/Render/ComingSoon.php:162
+#: includes/Display/Render/ComingSoon.php:190
 msgid "Now open."
 msgstr "Ανοιχτό τώρα."
 
-#: includes/Display/Render/ComingSoon.php:211 includes/Display/Render/ComingSoon.php:212 includes/Display/Render/ComingSoon.php:222
+#: includes/Display/Render/ComingSoon.php:239 includes/Display/Render/ComingSoon.php:240 includes/Display/Render/ComingSoon.php:250
 msgid "Notify me when it opens"
 msgstr "Ενημερώστε με όταν ανοίξει"
 
-#: includes/Display/Render/ComingSoon.php:211 includes/Display/Render/ComingSoon.php:212
+#: includes/Display/Render/ComingSoon.php:239 includes/Display/Render/ComingSoon.php:240
 msgid "Leave the waitlist"
 msgstr "Αποχώρηση από τη λίστα αναμονής"
 
-#: includes/Display/Render/ComingSoon.php:216
+#: includes/Display/Render/ComingSoon.php:244
 msgid "Log in to join the waitlist."
 msgstr "Συνδεθείτε για να μπείτε στη λίστα αναμονής."
 
-#: includes/Display/Render/ComingSoon.php:220
+#: includes/Display/Render/ComingSoon.php:248
 msgid "Your e-mail address"
 msgstr "Η διεύθυνση e-mail σας"
 
@@ -47860,47 +47780,47 @@ msgstr "Εμφάνιση των ερωτήσεων ως"
 msgid "A question learners answered is archived, not erased: past attempts keep it with their answers, scores and results; new attempts will not show it. Undo is offered right after."
 msgstr "Μια ερώτηση που έχουν απαντήσει εκπαιδευόμενοι αρχειοθετείται, δεν σβήνεται: οι προηγούμενες προσπάθειες την κρατούν μαζί με τις απαντήσεις, τις βαθμολογίες και τα αποτελέσματά τους· οι νέες προσπάθειες δεν θα τη δείχνουν. Αμέσως μετά προσφέρεται Αναίρεση."
 
-#: includes/Admin/RegradePage.php:178
+#: includes/Admin/RegradePage.php:202
 msgid "When a question changed type"
 msgstr "Όταν μια ερώτηση άλλαξε τύπο"
 
-#: includes/Admin/RegradePage.php:180
+#: includes/Admin/RegradePage.php:204
 msgid "Keep each answer right or wrong"
 msgstr "Κάθε απάντηση μένει σωστή ή λάθος"
 
-#: includes/Admin/RegradePage.php:180
+#: includes/Admin/RegradePage.php:204
 msgid "Every earlier answer moves to the new type and stays right, partly right or wrong as it was graded; its points follow the question's points now."
 msgstr "Κάθε προηγούμενη απάντηση περνά στον νέο τύπο και μένει σωστή, εν μέρει σωστή ή λάθος, όπως βαθμολογήθηκε· οι μονάδες της ακολουθούν τις τωρινές μονάδες της ερώτησης."
 
-#: includes/Admin/RegradePage.php:181
+#: includes/Admin/RegradePage.php:205
 msgid "Grade the answers again with the new answer key"
 msgstr "Νέα βαθμολόγηση των απαντήσεων με τις νέες σωστές απαντήσεις"
 
-#: includes/Admin/RegradePage.php:181
+#: includes/Admin/RegradePage.php:205
 msgid "Every earlier answer moves to the new type and is graded with the correct answers of the new version."
 msgstr "Κάθε προηγούμενη απάντηση περνά στον νέο τύπο και βαθμολογείται με τις σωστές απαντήσεις της νέας έκδοσης."
 
-#: includes/Admin/RegradePage.php:193
+#: includes/Admin/RegradePage.php:217
 msgid "Answers that were right stay right"
 msgstr "Οι απαντήσεις που ήταν σωστές μένουν σωστές"
 
-#: includes/Admin/RegradePage.php:194
+#: includes/Admin/RegradePage.php:218
 msgid "Also when the correct answers changed: nobody loses the points of a right answer."
 msgstr "Και όταν άλλαξαν οι σωστές απαντήσεις: κανείς δεν χάνει τις μονάδες μιας σωστής απάντησης."
 
-#: includes/Admin/RegradePage.php:207
+#: includes/Admin/RegradePage.php:231
 msgid "Questions that changed type: each earlier answer keeps its right or wrong."
 msgstr "Ερωτήσεις που άλλαξαν τύπο: κάθε προηγούμενη απάντηση μένει σωστή ή λάθος."
 
-#: includes/Admin/RegradePage.php:208
+#: includes/Admin/RegradePage.php:232
 msgid "Questions that changed type: the earlier answers are graded again with the new answer key."
 msgstr "Ερωτήσεις που άλλαξαν τύπο: οι προηγούμενες απαντήσεις βαθμολογούνται ξανά με τις νέες σωστές απαντήσεις."
 
-#: includes/Admin/RegradePage.php:210 includes/Rest/RegradesController.php:46
+#: includes/Admin/RegradePage.php:234 includes/Rest/RegradesController.php:46
 msgid "Answers that were right stay right."
 msgstr "Οι απαντήσεις που ήταν σωστές μένουν σωστές."
 
-#: includes/Admin/RegradePage.php:301
+#: includes/Admin/RegradePage.php:325
 msgid "Answers moved to the new version with their right or wrong kept"
 msgstr "Απαντήσεις που πέρασαν στη νέα έκδοση και έμειναν σωστές ή λάθος"
 
@@ -47941,22 +47861,6 @@ msgstr "Το βήμα: μετακίνηση, επεξεργασία ή η σει
 #: includes/Rest/RegradesController.php:45
 msgid "Questions that changed type: keep each earlier answer right or wrong, or grade it again with the new answer key."
 msgstr "Ερωτήσεις που άλλαξαν τύπο: κάθε προηγούμενη απάντηση μένει σωστή ή λάθος, ή βαθμολογείται ξανά με τις νέες σωστές απαντήσεις."
-
-#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
-msgid "Past attempts keep the version they answered; this change starts a new version."
-msgstr "Οι προηγούμενες προσπάθειες κρατούν την έκδοση που απάντησαν· αυτή η αλλαγή ξεκινά νέα έκδοση."
-
-#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
-msgid "When you regrade, earlier answers keep their right or wrong."
-msgstr "Στη νέα βαθμολόγηση οι προηγούμενες απαντήσεις μένουν σωστές ή λάθος."
-
-#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
-msgid "Regrade past attempts…"
-msgstr "Επαναβαθμολόγηση προηγούμενων προσπαθειών…"
-
-#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
-msgid "Learners answered this question: past attempts keep the version they answered. A change of the type, the right answers or the points starts a new version."
-msgstr "Εκπαιδευόμενοι έχουν απαντήσει αυτή την ερώτηση: οι προηγούμενες προσπάθειες κρατούν την έκδοση που απάντησαν. Μια αλλαγή του τύπου, των σωστών απαντήσεων ή των βαθμών ξεκινά νέα έκδοση."
 
 #. translators: %d: question number.
 #: build/admin/course-builder-questions.js:2 build/admin/questions.js:21
@@ -53881,7 +53785,7 @@ msgstr "Ολοκληρώθηκε η εισαγωγή: %1$s και %2$s %3$s."
 
 #: includes/Admin/Notices.php:922
 msgid "The import card shows how the past attempts were re-aligned."
-msgstr "Η κάρτα της εισαγωγής δείχνει πώς αναπροσαρμόστηκαν οι προηγούμενες προσπάθειες."
+msgstr "Η κάρτα της εισαγωγής δείχνει πώς επανευθυγραμμίστηκαν οι προηγούμενες προσπάθειες."
 
 #. translators: %s: number of questions.
 #: includes/Admin/Notices.php:925
@@ -54031,7 +53935,7 @@ msgid "Question ID"
 msgstr "ID ερώτησης"
 
 #. translators: %d: the answer's number.
-#: includes/Admin/Questions/AllQuestions.php:415 includes/Admin/Questions/QuestionImport.php:165
+#: includes/Admin/Questions/AllQuestions.php:415 includes/Admin/Questions/QuestionImport.php:166
 #, php-format
 msgid "Answer %d"
 msgstr "Απάντηση %d"
@@ -54108,23 +54012,23 @@ msgstr "Αναίρεση: επαναφορά %1$s όπως ήταν, αφαίρ�
 #: includes/Admin/Questions/ImportScreen.php:120
 #, php-format
 msgid "Past attempts re-aligned to the new rules: %1$s (%2$s with a new score, %3$s now passed, %4$s no longer passed); the points of the learners follow."
-msgstr "Προηγούμενες προσπάθειες που προσαρμόστηκαν στους νέους κανόνες: %1$s (με νέα βαθμολογία: %2$s, πλέον επιτυχείς: %3$s, όχι πλέον επιτυχείς: %4$s)· οι πόντοι των εκπαιδευομένων ενημερώνονται αναλόγως."
+msgstr "Προηγούμενες προσπάθειες που επανευθυγραμμίστηκαν στους νέους κανόνες: %1$s (με νέα βαθμολογία: %2$s, πλέον επιτυχείς: %3$s, πλέον ανεπιτυχείς: %4$s)· οι πόντοι των εκπαιδευομένων ενημερώνονται αναλόγως."
 
 #. translators: %s: number of quizzes.
 #: includes/Admin/Questions/ImportScreen.php:124
 #, php-format
 msgid "The past attempts of %s quiz are re-aligned in the background: Regrade shows the progress."
 msgid_plural "The past attempts of %s quizzes are re-aligned in the background: Regrade shows the progress."
-msgstr[0] "Οι προηγούμενες προσπάθειες %s κουίζ προσαρμόζονται στο παρασκήνιο: η πρόοδος φαίνεται στην Επαναβαθμολόγηση."
-msgstr[1] "Οι προηγούμενες προσπάθειες %s κουίζ προσαρμόζονται στο παρασκήνιο: η πρόοδος φαίνεται στην Επαναβαθμολόγηση."
+msgstr[0] "Οι προηγούμενες προσπάθειες %s κουίζ επανευθυγραμμίζονται στο παρασκήνιο: η πρόοδος φαίνεται στην Επαναβαθμολόγηση."
+msgstr[1] "Οι προηγούμενες προσπάθειες %s κουίζ επανευθυγραμμίζονται στο παρασκήνιο: η πρόοδος φαίνεται στην Επαναβαθμολόγηση."
 
 #. translators: %s: number of quizzes.
 #: includes/Admin/Questions/ImportScreen.php:128
 #, php-format
 msgid "The past attempts of %s quiz could not be re-aligned here: open Regrade for it."
 msgid_plural "The past attempts of %s quizzes could not be re-aligned here: open Regrade for them."
-msgstr[0] "Οι προηγούμενες προσπάθειες %s κουίζ δεν ήταν δυνατό να προσαρμοστούν εδώ: ανοίξτε την Επαναβαθμολόγηση για αυτό."
-msgstr[1] "Οι προηγούμενες προσπάθειες %s κουίζ δεν ήταν δυνατό να προσαρμοστούν εδώ: ανοίξτε την Επαναβαθμολόγηση για αυτά."
+msgstr[0] "Οι προηγούμενες προσπάθειες %s κουίζ δεν ήταν δυνατό να επανευθυγραμμιστούν εδώ: ανοίξτε την Επαναβαθμολόγηση για αυτό."
+msgstr[1] "Οι προηγούμενες προσπάθειες %s κουίζ δεν ήταν δυνατό να επανευθυγραμμιστούν εδώ: ανοίξτε την Επαναβαθμολόγηση για αυτά."
 
 #. translators: %s: number of questions.
 #: includes/Admin/Questions/ImportScreen.php:132
@@ -54145,8 +54049,8 @@ msgstr "Με αλλαγές: %1$s, νέες: %2$s, αμετάβλητες: %3$s,
 #, php-format
 msgid "Applying re-aligns %s past attempt to the new right answers and points: its score, its result and the learner's points follow."
 msgid_plural "Applying re-aligns %s past attempts to the new right answers and points: their scores, their results and the learners' points follow."
-msgstr[0] "Η εφαρμογή προσαρμόζει %s προηγούμενη προσπάθεια στις νέες σωστές απαντήσεις και στους νέους βαθμούς: η βαθμολογία της, το αποτέλεσμά της και οι πόντοι του εκπαιδευόμενου ενημερώνονται αναλόγως."
-msgstr[1] "Η εφαρμογή προσαρμόζει %s προηγούμενες προσπάθειες στις νέες σωστές απαντήσεις και στους νέους βαθμούς: οι βαθμολογίες τους, τα αποτελέσματά τους και οι πόντοι των εκπαιδευομένων ενημερώνονται αναλόγως."
+msgstr[0] "Η εφαρμογή επανευθυγραμμίζει %s προηγούμενη προσπάθεια στις νέες σωστές απαντήσεις και στους νέους βαθμούς: η βαθμολογία της, το αποτέλεσμά της και οι πόντοι του εκπαιδευόμενου ενημερώνονται αναλόγως."
+msgstr[1] "Η εφαρμογή επανευθυγραμμίζει %s προηγούμενες προσπάθειες στις νέες σωστές απαντήσεις και στους νέους βαθμούς: οι βαθμολογίες τους, τα αποτελέσματά τους και οι πόντοι των εκπαιδευομένων ενημερώνονται αναλόγως."
 
 #. translators: %s: number of warnings.
 #: includes/Admin/Questions/ImportScreen.php:170
@@ -54222,85 +54126,85 @@ msgstr "Δεν υπάρχει τίποτα για εφαρμογή: το αρχ�
 msgid "%1$s, row %2$s"
 msgstr "%1$s, γραμμή %2$s"
 
-#: includes/Admin/Questions/QuestionImport.php:199
+#: includes/Admin/Questions/QuestionImport.php:200
 msgid "The row has no Quiz ID."
 msgstr "Η γραμμή δεν έχει ID κουίζ."
 
-#: includes/Admin/Questions/QuestionImport.php:224
+#: includes/Admin/Questions/QuestionImport.php:225
 msgid "No quiz or bank you may change has this Quiz ID."
 msgstr "Κανένα κουίζ ή τράπεζα που μπορείτε να αλλάξετε δεν έχει αυτό το ID κουίζ."
 
-#: includes/Admin/Questions/QuestionImport.php:237
+#: includes/Admin/Questions/QuestionImport.php:238
 msgid "This Question ID is not a question of this quiz."
 msgstr "Αυτό το ID ερώτησης δεν αντιστοιχεί σε ερώτηση αυτού του κουίζ."
 
-#: includes/Admin/Questions/QuestionImport.php:241
+#: includes/Admin/Questions/QuestionImport.php:242
 msgid "This question is in the file twice: only its first row counts."
 msgstr "Αυτή η ερώτηση υπάρχει δύο φορές στο αρχείο: μετράει μόνο η πρώτη της γραμμή."
 
-#: includes/Admin/Questions/QuestionImport.php:246
+#: includes/Admin/Questions/QuestionImport.php:247
 msgid "The type cannot change here: change it in the question editor."
 msgstr "Ο τύπος δεν μπορεί να αλλάξει εδώ: αλλάξτε τον στον επεξεργαστή ερωτήσεων."
 
-#: includes/Admin/Questions/QuestionImport.php:256
+#: includes/Admin/Questions/QuestionImport.php:257
 msgid "Questions of this type change in the question editor only."
 msgstr "Οι ερωτήσεις αυτού του τύπου αλλάζουν μόνο στον επεξεργαστή ερωτήσεων."
 
-#: includes/Admin/Questions/QuestionImport.php:263 includes/Admin/Questions/QuestionImport.php:294
+#: includes/Admin/Questions/QuestionImport.php:264 includes/Admin/Questions/QuestionImport.php:295
 msgid "The question would not be valid."
 msgstr "Η ερώτηση δεν θα ήταν έγκυρη."
 
-#: includes/Admin/Questions/QuestionImport.php:282
+#: includes/Admin/Questions/QuestionImport.php:283
 msgid "New questions of this type are added in the question editor."
 msgstr "Οι νέες ερωτήσεις αυτού του τύπου προστίθενται στον επεξεργαστή ερωτήσεων."
 
-#: includes/Admin/Questions/QuestionImport.php:286
+#: includes/Admin/Questions/QuestionImport.php:287
 msgid "A new question needs its text."
 msgstr "Μια νέα ερώτηση χρειάζεται το κείμενό της."
 
 #. translators: 1: an answer, 2: number of past attempts.
-#: includes/Admin/Questions/QuestionImport.php:458
+#: includes/Admin/Questions/QuestionImport.php:406
 #, php-format
 msgid "Removes “%1$s”, which %2$s past attempt chose: that answer keeps its grade (Regrade can give it full points)."
 msgid_plural "Removes “%1$s”, which %2$s past attempts chose: those answers keep their grades (Regrade can give them full points)."
 msgstr[0] "Αφαιρεί την απάντηση «%1$s», την οποία επέλεξε %2$s προηγούμενη προσπάθεια: αυτή η απάντηση διατηρεί τον βαθμό της (η Επαναβαθμολόγηση μπορεί να της δώσει πλήρη βαθμολογία)."
 msgstr[1] "Αφαιρεί την απάντηση «%1$s», την οποία επέλεξαν %2$s προηγούμενες προσπάθειες: αυτές οι απαντήσεις διατηρούν τους βαθμούς τους (η Επαναβαθμολόγηση μπορεί να τους δώσει πλήρη βαθμολογία)."
 
-#: includes/Admin/Questions/QuestionImport.php:649
+#: includes/Admin/Questions/QuestionImport.php:597
 msgid "Points go from 0 to 100."
 msgstr "Οι βαθμοί κυμαίνονται από 0 έως 100."
 
 #. translators: %s: a category name.
-#: includes/Admin/Questions/QuestionImport.php:657
+#: includes/Admin/Questions/QuestionImport.php:605
 #, php-format
 msgid "No question category is named “%s”."
 msgstr "Καμία κατηγορία ερωτήσεων δεν ονομάζεται «%s»."
 
-#: includes/Admin/Questions/QuestionImport.php:666
+#: includes/Admin/Questions/QuestionImport.php:614
 msgid "An answer column between two answers is empty."
 msgstr "Μια στήλη απάντησης ανάμεσα σε δύο απαντήσεις είναι κενή."
 
-#: includes/Admin/Questions/QuestionImport.php:670
+#: includes/Admin/Questions/QuestionImport.php:618
 msgid "A short answer question needs at least one accepted answer."
 msgstr "Μια ερώτηση σύντομης απάντησης χρειάζεται τουλάχιστον μία αποδεκτή απάντηση."
 
-#: includes/Admin/Questions/QuestionImport.php:678
+#: includes/Admin/Questions/QuestionImport.php:626
 msgid "A true/false question has exactly two answers."
 msgstr "Μια ερώτηση σωστού/λάθους έχει ακριβώς δύο απαντήσεις."
 
-#: includes/Admin/Questions/QuestionImport.php:678
+#: includes/Admin/Questions/QuestionImport.php:626
 msgid "A choice question needs at least two answers."
 msgstr "Μια ερώτηση επιλογής χρειάζεται τουλάχιστον δύο απαντήσεις."
 
-#: includes/Admin/Questions/QuestionImport.php:681
+#: includes/Admin/Questions/QuestionImport.php:629
 msgid "A number in Right answers names no answer."
 msgstr "Ένας αριθμός στις «Σωστές απαντήσεις» δεν αντιστοιχεί σε καμία απάντηση."
 
-#: includes/Admin/Questions/QuestionImport.php:684
+#: includes/Admin/Questions/QuestionImport.php:632
 msgid "Name at least one right answer."
 msgstr "Ορίστε τουλάχιστον μία σωστή απάντηση."
 
-#: includes/Admin/Questions/QuestionImport.php:684
+#: includes/Admin/Questions/QuestionImport.php:632
 msgid "Name exactly one right answer."
 msgstr "Ορίστε ακριβώς μία σωστή απάντηση."
 
@@ -54402,7 +54306,7 @@ msgstr "Η δεξιότητα της κατηγορίας κάθε ερώτησ�
 msgid "Set the skill"
 msgstr "Ορισμός της δεξιότητας"
 
-#: includes/Admin/RegradePage.php:351
+#: includes/Admin/RegradePage.php:375
 msgid "Applying also sets the Quiz passed and Perfect quiz points of each learner to what their new results give."
 msgstr "Η εφαρμογή ορίζει επίσης τους πόντους κάθε εκπαιδευόμενου για «Επιτυχία σε κουίζ» και «Τέλειο κουίζ» σύμφωνα με όσα δίνουν τα νέα του αποτελέσματα."
 
@@ -57621,3 +57525,109 @@ msgstr "προηγούμενο"
 msgctxt "block description"
 msgid "One quiz question with its answer key. In a quiz the quiz shows it; anywhere else it is a practice question, checked on the server."
 msgstr "Μία ερώτηση κουίζ με το κλειδί απαντήσεών της. Μέσα σε κουίζ την εμφανίζει το κουίζ· οπουδήποτε αλλού είναι ερώτηση εξάσκησης, που ελέγχεται στον διακομιστή."
+
+#. translators: %s: number of questions.
+#: includes/Admin/Notices.php:795
+#, php-format
+msgid "%s question got a new version; its past attempts were re-aligned to it (the Regrade screen shows how)."
+msgid_plural "%s questions got a new version; their past attempts were re-aligned to them (the Regrade screen shows how)."
+msgstr[0] "%s ερώτηση απέκτησε νέα έκδοση· οι προηγούμενες προσπάθειές της επανευθυγραμμίστηκαν σε αυτήν (η οθόνη Επαναβαθμολόγηση δείχνει πώς)."
+msgstr[1] "%s ερωτήσεις απέκτησαν νέα έκδοση· οι προηγούμενες προσπάθειές τους επανευθυγραμμίστηκαν σε αυτές (η οθόνη Επαναβαθμολόγηση δείχνει πώς)."
+
+#: includes/Admin/QuizMetaBox.php:778
+msgid "Fixing the wording of a question, an option or an explanation, reordering, and translating never create a version: earlier results stay as they are and reviews show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version, and saving re-aligns the earlier answers to it (scores, results and points follow)."
+msgstr "Η διόρθωση της διατύπωσης μιας ερώτησης, μιας επιλογής ή μιας επεξήγησης, η αλλαγή σειράς και η μετάφραση δεν δημιουργούν ποτέ έκδοση: τα προηγούμενα αποτελέσματα μένουν ως έχουν και οι ανασκοπήσεις δείχνουν τη διορθωμένη διατύπωση. Η αλλαγή των σωστών απαντήσεων, του τύπου, των βαθμών ή του συνόλου των επιλογών δημιουργεί νέα έκδοση, και η αποθήκευση επανευθυγραμμίζει σε αυτήν τις προηγούμενες απαντήσεις (οι βαθμολογίες, τα αποτελέσματα και οι πόντοι ακολουθούν)."
+
+#. translators: %s: date and time.
+#: includes/Admin/RegradePage.php:127
+#, php-format
+msgid "A save on %s re-aligns the past attempts in the background: its run is below."
+msgstr "Μια αποθήκευση στις %s επανευθυγραμμίζει τις προηγούμενες προσπάθειες στο παρασκήνιο: η εκτέλεσή της φαίνεται παρακάτω."
+
+#. translators: 1: date and time, 2: past attempts, 3: with a new score, 4: now passed, 5: no longer passed.
+#: includes/Admin/RegradePage.php:130
+#, php-format
+msgid "Last re-aligned automatically on %1$s: %2$s past attempt (%3$s with a new score, %4$s now passed, %5$s no longer passed)."
+msgid_plural "Last re-aligned automatically on %1$s: %2$s past attempts (%3$s with a new score, %4$s now passed, %5$s no longer passed)."
+msgstr[0] "Τελευταία αυτόματη επανευθυγράμμιση στις %1$s: %2$s προηγούμενη προσπάθεια (με νέα βαθμολογία: %3$s, πλέον επιτυχείς: %4$s, πλέον ανεπιτυχείς: %5$s)."
+msgstr[1] "Τελευταία αυτόματη επανευθυγράμμιση στις %1$s: %2$s προηγούμενες προσπάθειες (με νέα βαθμολογία: %3$s, πλέον επιτυχείς: %4$s, πλέον ανεπιτυχείς: %5$s)."
+
+#: includes/Admin/RegradePage.php:143
+msgid "Every past attempt is aligned with the current answer keys of its questions: there is nothing to regrade."
+msgstr "Κάθε προηγούμενη προσπάθεια είναι ευθυγραμμισμένη με τα τρέχοντα κλειδιά απαντήσεων των ερωτήσεών της: δεν υπάρχει τίποτα για επαναβαθμολόγηση."
+
+#: includes/Admin/VersionsPage.php:87
+msgid "Fixing the wording of a question, an option or an explanation, or reordering options and questions, never creates a version: reviews of the current version show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version, and saving re-aligns the answers given on earlier versions to it (their scores, results and points follow); answers that cannot be mapped and answers staff corrected by hand keep their grades. Reviews show the question exactly as the learner answered it."
+msgstr "Η διόρθωση της διατύπωσης μιας ερώτησης, μιας επιλογής ή μιας επεξήγησης, ή η αλλαγή σειράς επιλογών και ερωτήσεων, δεν δημιουργεί ποτέ έκδοση: οι ανασκοπήσεις της τρέχουσας έκδοσης δείχνουν τη διορθωμένη διατύπωση. Η αλλαγή των σωστών απαντήσεων, του τύπου, των βαθμών ή του συνόλου των επιλογών δημιουργεί νέα έκδοση, και η αποθήκευση επανευθυγραμμίζει σε αυτήν τις απαντήσεις που δόθηκαν σε προηγούμενες εκδόσεις (οι βαθμολογίες, τα αποτελέσματα και οι πόντοι τους ακολουθούν)· οι απαντήσεις που δεν μπορούν να αντιστοιχιστούν και όσες διόρθωσε με το χέρι το προσωπικό διατηρούν τους βαθμούς τους. Οι ανασκοπήσεις δείχνουν την ερώτηση ακριβώς όπως την απάντησε ο εκπαιδευόμενος."
+
+#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
+msgid "This change started a new version: the past attempts were re-aligned to it (their scores, results and points follow)."
+msgstr "Αυτή η αλλαγή ξεκίνησε νέα έκδοση: οι προηγούμενες προσπάθειες επανευθυγραμμίστηκαν σε αυτήν (οι βαθμολογίες, τα αποτελέσματα και οι πόντοι τους ακολουθούν)."
+
+#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
+msgid "Answers that do not fit the new type keep their grades."
+msgstr "Οι απαντήσεις που δεν ταιριάζουν στον νέο τύπο διατηρούν τους βαθμούς τους."
+
+#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
+msgid "See the re-alignment…"
+msgstr "Δείτε την επανευθυγράμμιση…"
+
+#: build/admin/course-builder-questions.js:1 build/admin/questions.js:20
+msgid "Learners answered this question. A change of the type, the right answers, the points or the options starts a new version and re-aligns their past attempts to it; wording changes do not."
+msgstr "Εκπαιδευόμενοι απάντησαν σε αυτή την ερώτηση. Μια αλλαγή του τύπου, των σωστών απαντήσεων, των βαθμών ή των επιλογών ξεκινά νέα έκδοση και επανευθυγραμμίζει σε αυτήν τις προηγούμενες προσπάθειές τους· οι αλλαγές διατύπωσης όχι."
+
+#: build/blocks/question/index.js:18
+msgid "Saving re-aligns its earlier answers to the new version."
+msgstr "Η αποθήκευση επανευθυγραμμίζει τις προηγούμενες απαντήσεις της στη νέα έκδοση."
+
+#. translators: %s: number of learners (a lower bound).
+#: build/blocks/question/index.js:19
+#, js-format
+msgid "More than %s learners answered earlier versions: saving re-aligns their attempts to the new version (their scores, results and points follow)."
+msgstr "Περισσότεροι από %s εκπαιδευόμενοι απάντησαν σε προηγούμενες εκδόσεις: η αποθήκευση επανευθυγραμμίζει τις προσπάθειές τους στη νέα έκδοση (οι βαθμολογίες, τα αποτελέσματα και οι πόντοι τους ακολουθούν)."
+
+#. translators: %s: number of learners.
+#: build/blocks/question/index.js:20
+#, js-format
+msgid "%s learner answered earlier versions: saving re-aligns their attempt to the new version (score, result and points follow)."
+msgid_plural "%s learners answered earlier versions: saving re-aligns their attempts to the new version (their scores, results and points follow)."
+msgstr[0] "%s εκπαιδευόμενος απάντησε σε προηγούμενες εκδόσεις: η αποθήκευση επανευθυγραμμίζει την προσπάθειά του στη νέα έκδοση (η βαθμολογία, το αποτέλεσμα και οι πόντοι ακολουθούν)."
+msgstr[1] "%s εκπαιδευόμενοι απάντησαν σε προηγούμενες εκδόσεις: η αποθήκευση επανευθυγραμμίζει τις προσπάθειές τους στη νέα έκδοση (οι βαθμολογίες, τα αποτελέσματα και οι πόντοι τους ακολουθούν)."
+
+#: build/blocks/question/index.js:20
+msgid "Re-aligned in part: answers with several options keep their grades."
+msgstr "Επανευθυγράμμιση εν μέρει: οι απαντήσεις με περισσότερες επιλογές διατηρούν τους βαθμούς τους."
+
+#: build/blocks/question/index.js:20
+msgid "Re-aligned in part: answers that chose a removed option keep their grades (Regrade can give them full points)."
+msgstr "Επανευθυγράμμιση εν μέρει: οι απαντήσεις που επέλεξαν μια επιλογή που αφαιρέθηκε διατηρούν τους βαθμούς τους (η Επαναβαθμολόγηση μπορεί να τους δώσει τον μέγιστο αριθμό βαθμών)."
+
+#: build/blocks/question/index.js:20
+msgid "Re-aligned in part: some answers keep their grades."
+msgstr "Επανευθυγράμμιση εν μέρει: ορισμένες απαντήσεις διατηρούν τους βαθμούς τους."
+
+#. translators: %s: why, e.g. "the type changed from Ordering to Matching".
+#: build/blocks/question/index.js:21
+#, js-format
+msgid "Not re-aligned because %s: earlier answers keep their grades."
+msgstr "Δεν έγινε επανευθυγράμμιση επειδή %s: οι προηγούμενες απαντήσεις διατηρούν τους βαθμούς τους."
+
+#. translators: %s: number of questions.
+#: build/blocks/question/index.js:56
+#, js-format
+msgid "%s question got a new version; its past attempts were re-aligned to it."
+msgid_plural "%s questions got a new version; their past attempts were re-aligned to them."
+msgstr[0] "%s ερώτηση απέκτησε νέα έκδοση· οι προηγούμενες προσπάθειές της επανευθυγραμμίστηκαν σε αυτήν."
+msgstr[1] "%s ερωτήσεις απέκτησαν νέα έκδοση· οι προηγούμενες προσπάθειές τους επανευθυγραμμίστηκαν σε αυτές."
+
+#: build/blocks/question/index.js:30
+msgid "Saving after a type change creates a new version of the question and re-aligns learners’ earlier answers to it; answers the new type cannot map keep their grades."
+msgstr "Η αποθήκευση μετά από αλλαγή τύπου δημιουργεί νέα έκδοση της ερώτησης και επανευθυγραμμίζει σε αυτήν τις προηγούμενες απαντήσεις των εκπαιδευομένων· οι απαντήσεις που ο νέος τύπος δεν μπορεί να αντιστοιχίσει διατηρούν τους βαθμούς τους."
+
+#: build/blocks/question/index.js:57
+msgid "A question gets a new version when its answer key, type, points or options change. Wording and order changes never do. Saving re-aligns the earlier answers to the new version; answers that cannot be mapped and answers staff corrected by hand keep their grades."
+msgstr "Μια ερώτηση αποκτά νέα έκδοση όταν αλλάζουν το κλειδί απαντήσεων, ο τύπος, οι βαθμοί ή οι επιλογές της. Οι αλλαγές διατύπωσης και σειράς δεν δημιουργούν ποτέ έκδοση. Η αποθήκευση επανευθυγραμμίζει τις προηγούμενες απαντήσεις στη νέα έκδοση· οι απαντήσεις που δεν μπορούν να αντιστοιχιστούν και όσες διόρθωσε με το χέρι το προσωπικό διατηρούν τους βαθμούς τους."
+
+#: build/blocks/question/index.js:57
+msgid "What saving would change could not be checked. You can still save: the Regrade screen then shows what was re-aligned."
+msgstr "Δεν ήταν δυνατό να ελεγχθεί τι θα άλλαζε η αποθήκευση. Μπορείτε να αποθηκεύσετε κανονικά: η οθόνη Επαναβαθμολόγηση δείχνει έπειτα τι επανευθυγραμμίστηκε."

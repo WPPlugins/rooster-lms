@@ -105,6 +105,7 @@ final class Uninstaller {
 			'rooster_lms_h5p_verify',
 			\RoosterLMS\H5P\QuestionTexts::OPTION,
 			\RoosterLMS\Admin\Questions\QuestionImport::UNDO_OPTION,
+			\RoosterLMS\Assessment\Realign::OPTION,
 			Transaction::RECOUNT_OPTION,
 			\RoosterLMS\Content\CourseCatalogue::COUNTS_OPTION,
 			\RoosterLMS\Privacy\UserCleanup::LAST_OPTION,

@@ -23,8 +23,9 @@ function num( n ) {
 
 /**
  * The sentence of a question that a save would version (R59 entry with change 'version'): "Saving creates version N
- * of question n. K learners answered earlier versions; they keep their grades. Regrade: … " and the attempts in
- * progress.
+ * of question n. K learners answered earlier versions: saving re-aligns their attempts to it. …" (the owner,
+ * 2 Nov 2026: a save re-aligns past attempts to the new rules, Assessment\Realign), what a re-alignment cannot map,
+ * and the attempts in progress.
  *
  * @param {Object} entry R59 question.
  * @return {string} Sentence.
@@ -47,7 +48,10 @@ export function versionSentence( entry ) {
 	const learners = Number( entry.learners ) || 0;
 	if ( answers === null || answers === undefined ) {
 		parts.push(
-			__( 'Its earlier answers keep their grades.', 'rooster-lms' )
+			__(
+				'Saving re-aligns its earlier answers to the new version.',
+				'rooster-lms'
+			)
 		);
 	} else if ( Number( answers ) === 0 ) {
 		parts.push( __( 'No learner has answered it yet.', 'rooster-lms' ) );
@@ -56,7 +60,7 @@ export function versionSentence( entry ) {
 			sprintf(
 				/* translators: %s: number of learners (a lower bound). */
 				__(
-					'More than %s learners answered earlier versions; they keep their grades.',
+					'More than %s learners answered earlier versions: saving re-aligns their attempts to the new version (their scores, results and points follow).',
 					'rooster-lms'
 				),
 				num( learners )
@@ -67,8 +71,8 @@ export function versionSentence( entry ) {
 			sprintf(
 				/* translators: %s: number of learners. */
 				_n(
-					'%s learner answered earlier versions; they keep their grades.',
-					'%s learners answered earlier versions; they keep their grades.',
+					'%s learner answered earlier versions: saving re-aligns their attempt to the new version (score, result and points follow).',
+					'%s learners answered earlier versions: saving re-aligns their attempts to the new version (their scores, results and points follow).',
 					learners,
 					'rooster-lms'
 				),
@@ -105,7 +109,8 @@ export function translationMarkersSentence() {
 }
 
 /**
- * "Regrade: available." / "partly (…)" / "not possible because …".
+ * What the save's re-alignment cannot map: '' when it maps every answer; "Re-aligned in part: …" / "Not re-aligned
+ * because …: earlier answers keep their grades." (TypeConversion's verdict, R59).
  *
  * @param {Object} entry R59 question (regrade, reason, from_type, to_type).
  * @return {string} Sentence ('' for none).
@@ -113,28 +118,31 @@ export function translationMarkersSentence() {
 export function regradeSentence( entry ) {
 	switch ( entry.regrade ) {
 		case 'possible':
-			return __( 'Regrade: available.', 'rooster-lms' );
+			return '';
 		case 'partly':
 			if ( entry.reason === 'several_options' ) {
 				return __(
-					'Regrade: partly (answers with several options keep their grades).',
+					'Re-aligned in part: answers with several options keep their grades.',
 					'rooster-lms'
 				);
 			}
 			if ( entry.reason === 'option_removed' ) {
 				return __(
-					'Regrade: partly (answers that chose a removed option keep their grades).',
+					'Re-aligned in part: answers that chose a removed option keep their grades (Regrade can give them full points).',
 					'rooster-lms'
 				);
 			}
 			return __(
-				'Regrade: partly (some answers keep their grades).',
+				'Re-aligned in part: some answers keep their grades.',
 				'rooster-lms'
 			);
 		case 'impossible':
 			return sprintf(
 				/* translators: %s: why, e.g. "the type changed from Ordering to Matching". */
-				__( 'Regrade: not possible because %s.', 'rooster-lms' ),
+				__(
+					'Not re-aligned because %s: earlier answers keep their grades.',
+					'rooster-lms'
+				),
 				reasonText( entry.reason, entry.from_type, entry.to_type )
 			);
 		default:
@@ -364,8 +372,8 @@ export function savedSnackbar( before, after ) {
 		text: sprintf(
 			/* translators: %s: number of questions. */
 			_n(
-				'%s question got a new version; earlier answers keep their grades.',
-				'%s questions got a new version; earlier answers keep their grades.',
+				'%s question got a new version; its past attempts were re-aligned to it.',
+				'%s questions got a new version; their past attempts were re-aligned to them.',
 				count,
 				'rooster-lms'
 			),

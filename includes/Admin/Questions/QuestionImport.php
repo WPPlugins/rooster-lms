@@ -3,6 +3,7 @@
 namespace RoosterLMS\Admin\Questions;
 
 use RoosterLMS\Assessment\QuestionText;
+use RoosterLMS\Assessment\Realign;
 use RoosterLMS\Assessment\QuizMode;
 use RoosterLMS\Assessment\Reports\QuestionCatalogue;
 use RoosterLMS\Data\Db;
@@ -280,7 +281,7 @@ final class QuestionImport {
 					$realign[] = (int) $c['id'];
 				}
 			}
-			$done  = $store->import( $patches, array_column( $p['added'], 'attrs' ), $actor );
+			$done  = Realign::deferred( static fn(): array => $store->import( $patches, array_column( $p['added'], 'attrs' ), $actor ) );
 			$after = $store->questions();
 			$keep  = array(
 				'before'  => array(),
@@ -299,51 +300,10 @@ final class QuestionImport {
 			$out['added']                += count( $done['added'] );
 			++$out['quizzes'];
 		}
-		$out += self::realign( $realign, $actor );
+		$out += Realign::questions( $realign, $actor );
 		if ( array() !== $undo['units'] ) {
 			$undo['outcome'] = $out;
 			update_option( self::UNDO_OPTION, $undo, false );
-		}
-		return $out;
-	}
-
-	public static function realign( array $questions, Actor $actor ): array {
-		$out       = array(
-			'aligned'        => 0,
-			'recalculated'   => 0,
-			'now_pass'       => 0,
-			'no_longer_pass' => 0,
-			'queued'         => 0,
-			'failed'         => 0,
-		);
-		$questions = array_values( array_unique( array_filter( array_map( 'intval', $questions ) ) ) );
-		if ( array() === $questions ) {
-			return $out;
-		}
-		$by = array();
-		foreach ( Db::rows( 'SELECT DISTINCT a.unit_id, aa.question_id FROM %i aa JOIN %i a ON a.id = aa.attempt_id WHERE (aa.flags & %d) = 0 AND aa.question_id IN (' . implode( ',', array_fill( 0, count( $questions ), '%d' ) ) . ')', array_merge( array( Db::table( 'attempt_answers' ), Db::table( 'attempts' ), \RoosterLMS\Assessment\AttemptRepository::KEEPS_GRADE ), $questions ) ) as $row ) {
-			$by[ (int) $row['unit_id'] ][] = (int) $row['question_id'];
-		}
-		$regrades = Services::regrades();
-		foreach ( $by as $unit => $ids ) {
-			try {
-				$preview = $regrades->preview( $unit, $ids, $actor, array(), \RoosterLMS\Assessment\RegradeService::REGRADE );
-				if ( \RoosterLMS\Jobs\RunStatus::DONE !== $preview->status ) {
-					++$out['queued'];
-					continue;
-				}
-				$out['aligned']        += (int) ( $preview->totals['scanned'] ?? 0 );
-				$out['recalculated']   += (int) ( $preview->totals['changed'] ?? 0 );
-				$out['now_pass']       += (int) ( $preview->totals['fail_to_pass'] ?? 0 );
-				$out['no_longer_pass'] += (int) ( $preview->totals['pass_to_fail'] ?? 0 );
-				$run                    = $regrades->apply( $preview->id, false, $actor );
-				if ( (int) ( $preview->totals['scanned'] ?? 0 ) <= \RoosterLMS\Assessment\RegradeService::INLINE ) {
-					Services::runs()->run_until_done( $run->id );
-				}
-			} catch ( DomainError $e ) {
-				unset( $e );
-				++$out['failed'];
-			}
 		}
 		return $out;
 	}
@@ -430,7 +390,7 @@ final class QuestionImport {
 					++$out['kept'];
 				}
 			}
-			$store->revert( $restore, $remove, $actor );
+			Realign::deferred( static fn() => $store->revert( $restore, $remove, $actor ) );
 			$out['restored'] += count( $restore );
 			$out['removed']  += count( $remove );
 			foreach ( array_keys( $restore ) as $uuid ) {
@@ -445,7 +405,7 @@ final class QuestionImport {
 				$stale[] = $question_id;
 			}
 		}
-		self::realign( $stale, $actor );
+		Realign::questions( $stale, $actor );
 		return $out;
 	}
 

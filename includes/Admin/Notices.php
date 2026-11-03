@@ -667,7 +667,7 @@ final class Notices {
 				return sprintf( __( 'A new cycle (%s) has started for the learner. Their earlier progress, attempts and certificates are kept as history.', 'rooster-lms' ), $num( 0 ) );
 			case 'quiz_versions_created':
 				/* translators: %s: number of questions. */
-				$versions = sprintf( _n( '%s question got a new version; earlier answers keep their grades. Regrade them from the quiz settings box when you are ready.', '%s questions got a new version; earlier answers keep their grades. Regrade them from the quiz settings box when you are ready.', $n[0], 'rooster-lms' ), $num( 0 ) );
+				$versions = sprintf( _n( '%s question got a new version; its past attempts were re-aligned to it (the Regrade screen shows how).', '%s questions got a new version; their past attempts were re-aligned to them (the Regrade screen shows how).', $n[0], 'rooster-lms' ), $num( 0 ) );
 				if ( $n[1] <= 0 ) {
 					return $versions;
 				}

@@ -51,9 +51,9 @@
 			"twin_sha256": "65901faf549370fa1133797c585b2f1f13166324c96003eb80f274f7a8976569"
 		},
 		"assets/ui/course-parts.css": {
-			"sha256": "352a4bd300c499e3d58df1e18bb4d737ac11e6f54b9be27bcbff1637b74867e6",
+			"sha256": "4da3c1ebc3c914dd5a7b8c306a579a2f6521933b88608ab4fce1eb27341c1721",
 			"twin": "assets/ui/course-parts.min.css",
-			"twin_sha256": "838c9c34fc4f4ff45ae38b192279028d4a825eaa28792c39927a28c94a287db7"
+			"twin_sha256": "b0962426f796e9c2026a27d01076076cd674fcf38b007f4c25713828b06c2b6d"
 		},
 		"assets/ui/dock.css": {
 			"sha256": "f925f730f672bb6c61fab57a938d8ebdd75ed06c65f89e315e5361dfd9f08a3d",

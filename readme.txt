@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -397,6 +397,11 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 1.2.0 =
+* New: saving a quiz re-grades its past attempts when a question's right answers, points or answers change. Scores, results and the learners' quiz points follow; the editor says so before and after the save, and the Regrade screen shows what the last save did. An answer that cannot be mapped to the new version keeps its grade.
+* Improved: an answer staff corrected by hand keeps its correction when its question changes; the rest of the attempt follows the new answer key.
+* Improved: the coming-soon notice lines its countdown up with the waitlist form, shows the message beside the countdown on wide screens, and gives the opening date once.
+
 = 1.1.0 =
 * New: lesson buttons. A Previous, Mark as complete and Next bar on every lesson; Next can complete the lesson. Three site settings, each with a per-organisation override.
 * New: Question banks, All questions. Every question with its answers, with filters (the questions no course uses among them), Excel and CSV, and a printable test paper and answer key. H5P questions are read as text.
@@ -415,3 +420,8 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 = 1.0.0 =
 * Initial release.
+
+== Upgrade Notice ==
+
+= 1.2.0 =
+Saving a quiz now re-grades its past attempts when a question's answers change; answers staff corrected by hand keep their corrections.

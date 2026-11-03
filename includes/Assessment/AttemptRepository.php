@@ -25,7 +25,7 @@ final class AttemptRepository {
 
 	public const FLAG_RETRY = 128;
 
-	public const KEEPS_GRADE = 15;
+	public const KEEPS_GRADE = 31;
 
 	private array $attempts = array();
 

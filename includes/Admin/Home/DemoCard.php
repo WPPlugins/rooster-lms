@@ -53,8 +53,9 @@ final class DemoCard {
 		$title = __( 'See it in action: the demo course', 'rooster-lms' );
 		$form  = static fn( string $action, string $id, string $inner = '' ): string => '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" id="' . esc_attr( $id ) . '">' . AdminPost::fields( $action ) . $inner . '</form>';
 		$opts  = array(
-			'dom_id' => self::ANCHOR,
-			'icon'   => 'graduation-cap',
+			'dom_id'      => self::ANCHOR,
+			'icon'        => 'graduation-cap',
+			'dismissible' => true,
 		);
 		if ( ! Demo::installed() ) {
 			$body = '<p class="rooster-lms-trial__lead">' . esc_html__( 'Add a demo course to try every question type (each as plain form fields and as an interactive H5P version), the H5P games and interactive lessons, a survey and a demo page. Guests can open it too. You can remove it again with one click.', 'rooster-lms' ) . '</p>'

@@ -54,7 +54,7 @@ final class VersionsPage {
 
 	private static function note(): void {
 		Card::footer();
-		Card::note( __( 'Fixing the wording of a question, an option or an explanation, or reordering options and questions, never creates a version: reviews of the current version show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version; answers given on earlier versions keep their grades until you regrade them, and their reviews show the question exactly as it was.', 'rooster-lms' ) );
+		Card::note( __( 'Fixing the wording of a question, an option or an explanation, or reordering options and questions, never creates a version: reviews of the current version show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version, and saving re-aligns the answers given on earlier versions to it (their scores, results and points follow); answers that cannot be mapped and answers staff corrected by hand keep their grades. Reviews show the question exactly as the learner answered it.', 'rooster-lms' ) );
 	}
 
 	private function render_list( Unit $unit ): void {

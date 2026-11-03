@@ -24,6 +24,11 @@ final class Export {
 
 	public const DIGITS_MAX = 15;
 
+	public const DATES = array(
+		'date'     => 'yyyy-mm-dd',
+		'datetime' => 'yyyy-mm-dd hh:mm',
+	);
+
 	private const ID_MAX = 191;
 
 	private const SPOOL = 'php://temp/maxmemory:2097152';
@@ -137,16 +142,17 @@ final class Export {
 	public static function write_xlsx( $out, array $sheets ): void {
 		$parts = array();
 		$names = array();
+		$codes = array();
 		foreach ( array_values( $sheets ) as $i => $sheet ) {
 			$sheet   = is_array( $sheet ) ? $sheet : array();
 			$spec    = self::spec( is_array( $sheet['columns'] ?? null ) ? $sheet['columns'] : array() );
 			$name    = self::sheet_name( (string) ( $sheet['name'] ?? '' ), $names, $i + 1 );
 			$names[] = $name;
 			$rows    = is_iterable( $sheet['rows'] ?? null ) ? $sheet['rows'] : array();
-			$parts[] = self::spool( $name, $spec, $rows );
+			$parts[] = self::spool( $name, $spec, $rows, $codes );
 		}
 		if ( array() === $parts ) {
-			$parts[] = self::spool( self::sheet_name( '', array(), 1 ), array(), array() );
+			$parts[] = self::spool( self::sheet_name( '', array(), 1 ), array(), array(), $codes );
 		}
 		$zip   = array(
 			'out'     => $out,
@@ -159,7 +165,7 @@ final class Export {
 		self::zip_entry( $zip, '_rels/.rels', array( self::root_rels() ) );
 		self::zip_entry( $zip, 'xl/workbook.xml', array( self::workbook( $parts ) ) );
 		self::zip_entry( $zip, 'xl/_rels/workbook.xml.rels', array( self::workbook_rels( $count ) ) );
-		self::zip_entry( $zip, 'xl/styles.xml', array( self::styles() ) );
+		self::zip_entry( $zip, 'xl/styles.xml', array( self::styles( $codes ) ) );
 		foreach ( $parts as $index => $part ) {
 			self::zip_entry( $zip, 'xl/worksheets/sheet' . ( $index + 1 ) . '.xml', array( self::sheet_head( $part, 0 === $index ), $part['body'], self::sheet_tail( $part ) ) );
 			fclose( $part['body'] );
@@ -212,13 +218,75 @@ final class Export {
 				continue;
 			}
 			$seen[ $key ] = true;
+			$type         = in_array( $type, array( 'number', 'num' ), true ) ? 'number' : ( 'code' === $type || ( ! $listed && 'text' === $type ) ? 'text' : ( 'date' === $type ? 'date' : '' ) );
+			$shown        = in_array( $type, array( 'text', 'date' ), true ) || ! is_array( $col ) ? null : self::number_code( $col['format'] ?? null );
 			$out[]        = array(
-				'key'   => $key,
-				'label' => is_array( $col ) ? (string) ( $col['label'] ?? $key ) : (string) $col,
-				'type'  => in_array( $type, array( 'number', 'num' ), true ) ? 'number' : ( 'code' === $type || ( ! $listed && 'text' === $type ) ? 'text' : '' ),
+				'key'      => $key,
+				'label'    => is_array( $col ) ? (string) ( $col['label'] ?? $key ) : (string) $col,
+				'type'     => null !== $shown ? 'number' : $type,
+				'code'     => $shown['code'] ?? '',
+				'pad'      => $shown['pad'] ?? 0,
+				'decimals' => $shown['decimals'] ?? 0,
 			);
 		}
 		return $out;
+	}
+
+	private static function number_code( $format ): ?array {
+		if ( 'money' === $format ) {
+			$symbol   = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( (string) get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '';
+			$pos      = (string) get_option( 'woocommerce_currency_pos', 'left' );
+			$space    = in_array( $pos, array( 'left_space', 'right_space' ), true ) && '' !== $symbol ? ' ' : '';
+			$prefix   = in_array( $pos, array( 'right', 'right_space' ), true ) ? '' : $symbol . $space;
+			$suffix   = in_array( $pos, array( 'right', 'right_space' ), true ) ? $space . $symbol : '';
+			$decimals = function_exists( 'wc_get_price_decimals' ) ? (int) wc_get_price_decimals() : 2;
+			$red      = true;
+		} elseif ( is_array( $format ) ) {
+			$prefix   = (string) ( $format['prefix'] ?? '' );
+			$suffix   = (string) ( $format['suffix'] ?? '' );
+			$decimals = isset( $format['decimals'] ) ? (int) $format['decimals'] : 2;
+			$red      = false;
+		} else {
+			return null;
+		}
+		$decimals = max( 0, min( 10, $decimals ) );
+		$body     = self::literal( $prefix ) . '#,##0' . ( $decimals > 0 ? '.' . str_repeat( '0', $decimals ) : '' ) . self::literal( $suffix );
+		return array(
+			'code'     => $red ? $body . ';[Red]-' . $body : $body,
+			'pad'      => self::width( $prefix . $suffix ) + 1,
+			'decimals' => $decimals,
+		);
+	}
+
+	private static function literal( string $text ): string {
+		$text = str_replace( array( '"', '\\' ), '', self::utf8( $text ) );
+		return '' === $text ? '' : '"' . $text . '"';
+	}
+
+	private static function style( array &$codes, string $code ): int {
+		$at = array_search( $code, $codes, true );
+		if ( false === $at ) {
+			$codes[] = $code;
+			$at      = count( $codes ) - 1;
+		}
+		return 2 + (int) $at;
+	}
+
+	private static function serial( string $text ): ?array {
+		if ( 1 !== preg_match( '/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/', trim( $text ), $m ) ) {
+			return null;
+		}
+		list( $year, $month, $day ) = array( (int) $m[1], (int) $m[2], (int) $m[3] );
+		$time                       = isset( $m[4] ) ? array( (int) $m[4], (int) $m[5], (int) ( $m[6] ?? 0 ) ) : null;
+		if ( ! checkdate( $month, $day, $year ) || $year * 10000 + $month * 100 + $day < 19000301 || ( null !== $time && ( $time[0] > 23 || $time[1] > 59 || $time[2] > 59 ) ) ) {
+			return null;
+		}
+		$days = intdiv( gmmktime( 0, 0, 0, $month, $day, $year ), 86400 ) + 25569;
+		if ( null === $time ) {
+			return array( (string) $days, 'date' );
+		}
+		$serial = rtrim( rtrim( sprintf( '%.10F', $days + ( $time[0] * 3600 + $time[1] * 60 + $time[2] ) / 86400 ), '0' ), '.' );
+		return array( $serial, 'datetime' );
 	}
 
 	private static function value_of( $row, string $key ) {
@@ -242,16 +310,22 @@ final class Export {
 			$value = 0 + trim( $value );
 		}
 		if ( is_int( $value ) ) {
-			return array( 'text' !== $type && strlen( (string) abs( $value ) ) <= self::DIGITS_MAX ? 'n' : 's', (string) $value );
+			return array( 'text' !== $type && strlen( (string) abs( $value ) ) <= self::DIGITS_MAX ? 'n' : 's', (string) $value, '' );
 		}
 		if ( is_float( $value ) ) {
-			return is_finite( $value ) ? array( 'text' === $type ? 's' : 'n', sprintf( '%.15H', $value ) ) : array( '', '' );
+			return is_finite( $value ) ? array( 'text' === $type ? 's' : 'n', sprintf( '%.15H', $value ), '' ) : array( '', '', '' );
 		}
 		$text = self::utf8( is_scalar( $value ) ? (string) $value : '' );
+		if ( $xml && 'date' === $type ) {
+			$serial = self::serial( $text );
+			if ( null !== $serial ) {
+				return array( 'n', $serial[0], $serial[1] );
+			}
+		}
 		if ( $xml ) {
 			$text = self::fit( (string) preg_replace( '/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', $text ), self::CELL_MAX );
 		}
-		return '' === $text ? array( '', '' ) : array( 's', $text );
+		return '' === $text ? array( '', '', '' ) : array( 's', $text, '' );
 	}
 
 	private static function utf8( string $text ): string {
@@ -277,12 +351,20 @@ final class Export {
 		return $longest;
 	}
 
-	private static function spool( string $name, array $spec, iterable $rows ): array {
+	private static function spool( string $name, array $spec, iterable $rows, array &$codes ): array {
 		$body   = fopen( self::SPOOL, 'w+b' );
 		$widths = array();
 		$labels = array();
+		$styles = array();
 		foreach ( $spec as $c => $col ) {
 			$labels[ $c ] = self::cell( $col['label'], 'text', true );
+			if ( '' !== $col['code'] ) {
+				$styles[ $c ] = self::style( $codes, $col['code'] );
+			} elseif ( 'date' === $col['type'] ) {
+				foreach ( self::DATES as $which => $code ) {
+					$styles[ $c ][ $which ] = self::style( $codes, $code );
+				}
+			}
 		}
 		$r = 0;
 		if ( array() !== $spec ) {
@@ -291,7 +373,13 @@ final class Export {
 		foreach ( $rows as $row ) {
 			$cells = array();
 			foreach ( $spec as $c => $col ) {
-				$cells[ $c ] = self::cell( self::value_of( $row, $col['key'] ), $col['type'], true );
+				$cell = self::cell( self::value_of( $row, $col['key'] ), $col['type'], true );
+				if ( 'n' === $cell[0] && '' !== $cell[2] ) {
+					$cell = array( 'n', $cell[1], $styles[ $c ][ $cell[2] ], 'date' === $cell[2] ? 10 : 16 );
+				} elseif ( 'n' === $cell[0] && isset( $styles[ $c ] ) && is_int( $styles[ $c ] ) ) {
+					$cell = array( 'n', $cell[1], $styles[ $c ], strlen( number_format( abs( (float) $cell[1] ), $col['decimals'] ) ) + $col['pad'] );
+				}
+				$cells[ $c ] = $cell;
 			}
 			fwrite( $body, self::row( ++$r, $cells, $widths ) );
 		}
@@ -306,16 +394,18 @@ final class Export {
 
 	private static function row( int $r, array $cells, array &$widths, int $style = 0 ): string {
 		$xml = '<row r="' . $r . '">';
-		$s   = $style > 0 ? ' s="' . $style . '"' : '';
-		foreach ( $cells as $c => list( $kind, $text ) ) {
+		foreach ( $cells as $c => $cell ) {
+			list( $kind, $text ) = array( (string) $cell[0], (string) $cell[1] );
 			if ( '' === $kind ) {
 				continue;
 			}
+			$own          = is_int( $cell[2] ?? null ) ? $cell[2] : $style;
+			$s            = $own > 0 ? ' s="' . $own . '"' : '';
 			$ref          = self::column( $c ) . $r;
 			$xml         .= 'n' === $kind
 				? '<c r="' . $ref . '"' . $s . '><v>' . $text . '</v></c>'
 				: '<c r="' . $ref . '"' . $s . ' t="inlineStr"><is><t xml:space="preserve">' . htmlspecialchars( $text, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) . '</t></is></c>';
-			$widths[ $c ] = max( $widths[ $c ] ?? 0, self::width( $text ) );
+			$widths[ $c ] = max( $widths[ $c ] ?? 0, is_int( $cell[3] ?? null ) ? $cell[3] : self::width( $text ) );
 		}
 		return $xml . '</row>';
 	}
@@ -400,14 +490,21 @@ final class Export {
 			. '</workbook>';
 	}
 
-	private static function styles(): string {
+	private static function styles( array $codes = array() ): string {
+		$formats = '';
+		$xfs     = '';
+		foreach ( array_values( $codes ) as $n => $code ) {
+			$formats .= '<numFmt numFmtId="' . ( 164 + $n ) . '" formatCode="' . htmlspecialchars( $code, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) . '"/>';
+			$xfs     .= '<xf numFmtId="' . ( 164 + $n ) . '" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>';
+		}
 		return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
 			. '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+			. ( '' !== $formats ? '<numFmts count="' . count( $codes ) . '">' . $formats . '</numFmts>' : '' )
 			. '<fonts count="2"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font><font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font></fonts>'
 			. '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEDEDED"/><bgColor indexed="64"/></patternFill></fill></fills>'
 			. '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
 			. '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-			. '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>'
+			. '<cellXfs count="' . ( 2 + count( $codes ) ) . '"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' . $xfs . '</cellXfs>'
 			. '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
 			. '</styleSheet>';
 	}

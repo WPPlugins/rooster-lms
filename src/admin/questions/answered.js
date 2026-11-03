@@ -31,14 +31,14 @@ export function AnsweredNote( { question } ) {
 		return (
 			<Notice tone="warning" className="rl-qd-answered is-versioned">
 				{ __(
-					'Past attempts keep the version they answered; this change starts a new version.',
+					'This change started a new version: the past attempts were re-aligned to it (their scores, results and points follow).',
 					'rooster-lms'
 				) }
 				{ type !== firstType.current ? (
 					<>
 						{ ' ' }
 						{ __(
-							'When you regrade, earlier answers keep their right or wrong.',
+							'Answers that do not fit the new type keep their grades.',
 							'rooster-lms'
 						) }
 					</>
@@ -47,7 +47,7 @@ export function AnsweredNote( { question } ) {
 					<>
 						{ ' ' }
 						<a href={ question.regrade }>
-							{ __( 'Regrade past attempts…', 'rooster-lms' ) }
+							{ __( 'See the re-alignment…', 'rooster-lms' ) }
 						</a>
 					</>
 				) : null }
@@ -57,7 +57,7 @@ export function AnsweredNote( { question } ) {
 	return (
 		<p className="rl-qd-answered rl-cb-muted">
 			{ __(
-				'Learners answered this question: past attempts keep the version they answered. A change of the type, the right answers or the points starts a new version.',
+				'Learners answered this question. A change of the type, the right answers, the points or the options starts a new version and re-aligns their past attempts to it; wording changes do not.',
 				'rooster-lms'
 			) }
 		</p>

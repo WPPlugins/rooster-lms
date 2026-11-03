@@ -51,9 +51,15 @@
 }
 
 
-/* Coming soon and countdown. */
+/* Coming soon and countdown. The notice's two groups (ComingSoon::body()) sit side by side where the column has room
+   for both, the message, date and price at the start and the countdown and waitlist at the end, and one under the
+   other where it has not (the owner, 3 Nov 2026: the desktop's empty two thirds). The countdown, the e-mail field and
+   the buttons share the action's width, so the fourth unit ends where the field and its button end. The wrap is
+   intrinsic, not a container query on the notice: in a row of Elementor's flex containers a widget is as wide as its
+   content, and size containment would collapse it. */
 .rooster-lms-course-coming-soon {
-	padding: var(--rl-space-5, 20px);
+	--rl-coming-soon-width: 32rem;
+	padding: var(--rl-space-5, 24px);
 	border: 1px solid var(--rl-border, #e5e7eb);
 	border-radius: var(--rl-shape-card);
 	background: var(--rl-card, #fff);
@@ -65,15 +71,59 @@
 	background: none;
 }
 
+.rooster-lms-coming-soon__body {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-5, 24px) var(--rl-space-6, 32px);
+	align-items: center;
+}
+
+.rooster-lms-coming-soon__intro {
+	flex: 1 1 18rem;
+	min-width: 0;
+}
+
+.rooster-lms-coming-soon__intro > *,
+.rooster-lms-coming-soon__message > * {
+	margin-block: 0;
+}
+
+.rooster-lms-coming-soon__intro > * + *,
+.rooster-lms-coming-soon__message > * + * {
+	margin-block-start: var(--rl-space-2, 8px);
+}
+
 .rooster-lms-coming-soon__date {
 	color: var(--rl-muted-fg, #64748b);
 }
 
-.rooster-lms-countdown__units {
+/* An explicit width, so the group keeps it in a column sized by its content too. */
+.rooster-lms-coming-soon__action {
 	display: flex;
-	flex-wrap: wrap;
+	flex-direction: column;
+	gap: var(--rl-space-4, 16px);
+	width: var(--rl-coming-soon-width);
+	max-width: 100%;
+}
+
+/* A size container (its width is the action's): the digits grow with the units, and a column too narrow for four units
+   side by side gets two rows of two. */
+.rooster-lms-countdown {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-2, 8px);
+	container: rooster-countdown / inline-size;
+}
+
+.rooster-lms-countdown > p {
+	margin: 0;
+}
+
+.rooster-lms-countdown__units {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
 	gap: var(--rl-space-3, 12px);
-	margin: var(--rl-space-3, 12px) 0;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -82,8 +132,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	min-width: 64px;
-	padding: var(--rl-space-2, 8px);
+	padding: var(--rl-space-3, 12px) var(--rl-space-1, 4px);
 	border-radius: var(--rl-radius-md, 8px);
 	background: var(--rl-primary-soft, #dbeafe);
 	color: var(--rl-primary-soft-fg, #1e3a8a);
@@ -91,7 +140,9 @@
 
 .rooster-lms-countdown__value {
 	font-size: 1.75rem;
+	font-size: clamp(1.5rem, 8cqi, 2.5rem);
 	font-weight: 700;
+	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -100,14 +151,16 @@
 	text-transform: uppercase;
 }
 
-.rooster-lms-countdown__until {
-	margin: 0;
-	color: var(--rl-muted-fg, #64748b);
-	font-size: var(--rl-text-sm, 14px);
+@container rooster-countdown (max-width: 19rem) {
+
+	.rooster-lms-countdown__units {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 
-.rooster-lms-waitlist {
-	margin-block-start: var(--rl-space-4, 16px);
+.rooster-lms-countdown__until {
+	color: var(--rl-muted-fg, #64748b);
+	font-size: var(--rl-text-sm, 14px);
 }
 
 .rooster-lms-waitlist__form label {
@@ -126,7 +179,6 @@
 	flex-wrap: wrap;
 	gap: var(--rl-space-2, 8px);
 	width: 100%;
-	max-width: 32rem;
 }
 
 .rooster-lms-waitlist__form .rooster-lms-input-group > .rooster-lms-input {

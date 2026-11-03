@@ -604,7 +604,7 @@ final class QuizMetaBox {
 				$body,
 				'rooster-lms-questions'
 			);
-			echo '<p class="description rooster-lms-version-rules">' . esc_html__( 'Fixing the wording of a question, an option or an explanation, reordering, and translating never create a version: earlier results stay as they are and reviews show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version: earlier answers keep their grades until you regrade them.', 'rooster-lms' ) . '</p>';
+			echo '<p class="description rooster-lms-version-rules">' . esc_html__( 'Fixing the wording of a question, an option or an explanation, reordering, and translating never create a version: earlier results stay as they are and reviews show the corrected wording. Changing the correct answers, the type, the points or the set of options creates a new version, and saving re-aligns the earlier answers to it (scores, results and points follow).', 'rooster-lms' ) . '</p>';
 			if ( array_key_exists( QuestionType::ESSAY->label(), $types ) ) {
 				echo '<p class="description">' . esc_html__( 'Essays are graded by hand: attempts wait under Grading until course staff or an organisation manager grades them.', 'rooster-lms' ) . '</p>';
 			}
