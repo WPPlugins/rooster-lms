@@ -32,6 +32,20 @@ final class Roles {
 		add_action( 'rooster_lms_member_changed', array( $this, 'on_member_changed' ), 10, 2 );
 		add_action( 'admin_init', array( self::class, 'ensure_editor' ), 1 );
 		add_filter( 'gettext_with_context_default', array( self::class, 'translate_role' ), 10, 3 );
+		add_filter( 'rooster_role_notes', array( self::class, 'role_notes' ) );
+	}
+
+	public static function role_notes( $notes ) {
+		if ( ! is_array( $notes ) ) {
+			return $notes;
+		}
+		$synced = true === Settings::get( 'learner_role' );
+		foreach ( self::CREATED as $role ) {
+			$notes[ $role ][] = $synced && in_array( $role, array( self::LEARNER, self::STAFF ), true )
+				? __( 'Rooster LMS sets it from organisation memberships', 'rooster-lms' )
+				: __( 'A role of Rooster LMS', 'rooster-lms' );
+		}
+		return $notes;
 	}
 
 	public static function translate_role( $translation, $text, $context ) {

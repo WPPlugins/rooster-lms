@@ -45,10 +45,12 @@ final class ProgressService {
 		Services::unit_repo()->get_many( array( $item->unit_id ) );
 		$course    = Services::course_repo()->get( $item->course_id );
 		$enrolment = Services::enrolment_repo()->for_user( $user_id, array( $item->course_id ) )[ $item->course_id ] ?? null;
-		$decision = CompletedBy::LEARNER === $by || CompletedBy::NONE === $by
-			? Services::gate()->can_complete_item( $user_id, $item_id )
-			: Services::gate()->can_complete_earlier( $user_id, $item_id, $done_at );
-		$content  = ! $decision->allowed && AccessReason::CONTENT_CONTROLLED === $decision->reason;
+		$decision = match ( true ) {
+			CompletedBy::LEARNER === $by || CompletedBy::NONE === $by => Services::gate()->can_complete_item( $user_id, $item_id ),
+			CompletedBy::ADMIN === $by && $actor->is_site_admin() => Services::gate()->can_complete_by_staff( $user_id, $item_id ),
+			default => Services::gate()->can_complete_earlier( $user_id, $item_id, $done_at ),
+		};
+		$content = ! $decision->allowed && AccessReason::CONTENT_CONTROLLED === $decision->reason;
 		if ( $content && ! self::may_complete_content( $by, $actor ) ) {
 			self::refuse( AccessReason::CONTENT_CONTROLLED );
 		}
@@ -93,6 +95,48 @@ final class ProgressService {
 				return new ItemCompletion( true, $item->id, $course_id, $after, $completed_now );
 			}
 		);
+	}
+
+	public function uncomplete_item( int $user_id, int $item_id, Actor $actor ): bool {
+		if ( ! $actor->is_trusted() && ! $actor->is_site_admin() ) {
+			DomainError::raise( ErrorCode::FORBIDDEN );
+		}
+		$item = Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ] ?? null;
+		if ( null === $item ) {
+			DomainError::raise( ErrorCode::NOT_FOUND, array( 'reason' => AccessReason::ITEM_NOT_FOUND->value ) );
+		}
+		$course    = Services::course_repo()->get( $item->course_id );
+		$enrolment = Services::enrolment_repo()->for_user( $user_id, array( $item->course_id ) )[ $item->course_id ] ?? null;
+		if ( null === $course || null === $enrolment ) {
+			self::refuse( AccessReason::NOT_ENROLLED );
+		}
+		$cycle = $enrolment->cycle;
+		$done  = Transaction::run(
+			function () use ( $user_id, $item, $course, $cycle, $actor ): bool {
+				$now = Transaction::now();
+				Services::people()->lock( $user_id );
+				list( $orgs, $counted ) = self::active_grants( $user_id, $course->id );
+				if ( array() === $orgs ) {
+					self::refuse( AccessReason::NOT_ENROLLED );
+				}
+				$progress = $this->lock_progress( $user_id, $course->id, $cycle, $now );
+				$changed  = Db::query( 'UPDATE %i SET status = %d, completed_at = NULL, completed_by = %d, updated_at = %s WHERE user_id = %d AND item_id = %d AND cycle = %d AND status = %d', Db::table( 'item_progress' ), ProgressStatus::IN_PROGRESS->value, CompletedBy::NONE->value, $now, $user_id, $item->id, $cycle, ProgressStatus::COMPLETED->value ) > 0;
+				if ( ! $changed ) {
+					return false;
+				}
+				$this->apply( $user_id, $course, $cycle, $progress, $orgs, $counted, $actor, $now, false, array() );
+				$item_id   = $item->id;
+				$course_id = $course->id;
+				Transaction::after_commit(
+					static function () use ( $user_id, $item_id, $course_id, $cycle ): void {
+						do_action( 'rooster_lms_item_uncompleted', $user_id, $item_id, $course_id, $cycle );
+					}
+				);
+				return true;
+			}
+		);
+		Services::gate()->forget();
+		return $done;
 	}
 
 	public function recompute_learner( int $user_id, int $course_id, Actor $actor ): ProgressSnapshot {

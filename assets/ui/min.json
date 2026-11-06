@@ -106,7 +106,7 @@
 			"twin_sha256": "94aafc6810668854db262cc57cd5fead6bed2a4014dc69365e805aa8c8f3e723"
 		},
 		"assets/ui/front.js": {
-			"sha256": "c3c729dce343c4312e28dcccbc212da833ef295d7707fb5ff0c117b3eb65e62e",
+			"sha256": "fbfd276234a3712b02d0c4cb0401bb803a516de5029fe2f6ebe50977ea16f174",
 			"twin": "assets/ui/front.min.js",
 			"twin_sha256": "ee03c275e3a03467d2bd23e4a93eb92dd93f2f8abd78ef43e80d6f9cc7edfc3b"
 		},
@@ -341,9 +341,9 @@
 			"twin_sha256": "7072831769ca754e0ca18edfebeebac1f8491f2db4ff225faa3d88918464d722"
 		},
 		"assets/ui/table.js": {
-			"sha256": "c02c5797849ae594b73978c010cf81f421f594b2f36bb7b42aaac408690dd52b",
+			"sha256": "007927858c02934a29ce3aad0fd0a779d0b23901c3346d74647074cb95557fdd",
 			"twin": "assets/ui/table.min.js",
-			"twin_sha256": "971b450464072f267d0fdf007457e9e79d5efce8a9520be69a47ddcba9d5aedd"
+			"twin_sha256": "6a2784cfc0affbc96bb23c25b64404153c86a1f0793d7d3bba82dd7a6adf9369"
 		},
 		"assets/ui/tell-earlier.js": {
 			"sha256": "616b0cab533f0aeba2656eb9b83fe0af9145777ba945622ceed581fe55fc6394",
@@ -351,9 +351,9 @@
 			"twin_sha256": "0cb8b8ce1299adfb3e4fe614d987cced58b170d2cf92d267e0d274a32e941cc2"
 		},
 		"assets/ui/tip.js": {
-			"sha256": "fa97813ad521f1cebfccc310a2a650d4bc3d7e444a03d95729ef58eeb2ff7a43",
+			"sha256": "38bb2c6f900771cf5b257b2141f802332d1ee7917f2eda1febd0f8daece67b38",
 			"twin": "assets/ui/tip.min.js",
-			"twin_sha256": "097a7a5957a3d239103c39c978fddc2b52832fde33ce2978927047f258f35592"
+			"twin_sha256": "4efbcc8e7ca54a710966ee49115f51fd633b2ba320ad30f69f3fdd9705c6c58c"
 		},
 		"assets/ui/tokens.css": {
 			"sha256": "511def15b4e162c781405c5a95c0348a3a53ce047c25766c769804cce32ca62c",

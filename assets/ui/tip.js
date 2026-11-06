@@ -15,10 +15,18 @@
 		if ( ! script || ! script.src || doc.querySelector( '#rooster-lms-ui-tip-css, #rooster-lms-ui-tip-inline-css, #rooster-lms-admin-bundle-css' ) ) {
 			return;
 		}
+		// tip.min.js takes kit/tip.min.css; another src (a combined file) none, never the script itself (6 Nov 2026).
+		const href = script.src.replace(
+			/tip(\.min)?\.js(\?.*)?$/,
+			'kit/tip$1.css$2'
+		);
+		if ( href === script.src ) {
+			return;
+		}
 		const link = doc.createElement( 'link' );
 		link.rel = 'stylesheet';
 		link.id = 'rooster-lms-ui-tip-css';
-		link.href = script.src.replace( /tip\.js(\?.*)?$/, 'kit/tip.css$1' );
+		link.href = href;
 		doc.head.appendChild( link );
 	}
 	if ( ! doc || root.roosterLmsTip ) {

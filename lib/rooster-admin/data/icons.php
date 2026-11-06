@@ -337,6 +337,11 @@ return array(
 		array( 'circle', 'cx', '19', 'cy', '12', 'r', '1' ),
 		array( 'circle', 'cx', '5', 'cy', '12', 'r', '1' ),
 	),
+	'ellipsis-vertical'    => array(
+		array( 'circle', 'cx', '12', 'cy', '12', 'r', '1' ),
+		array( 'circle', 'cx', '12', 'cy', '5', 'r', '1' ),
+		array( 'circle', 'cx', '12', 'cy', '19', 'r', '1' ),
+	),
 	'external-link'        => array(
 		array( 'path', 'd', 'M15 3h6v6' ),
 		array( 'path', 'd', 'M10 14 21 3' ),

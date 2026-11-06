@@ -9,13 +9,26 @@ final class Board {
 	public const THRESHOLDS = array( 45, 50, 55, 60, 65, 69, 75, 80, 90, 100, 120 );
 
 	public const DEFAULT_AT = array(
-		2 => 69,
-		3 => 90,
+		'1:1'   => 69,
+		'2:1'   => 69,
+		'1:2'   => 69,
+		'1:1:1' => 90,
 	);
+
+	public const LAYOUTS = array( '1', '1:1', '1:2', '2:1', '1:3', '3:1', '1:1:1', '1:2:1', '2:1:1', '1:1:2', '1:1:1:1' );
+
+	public const LAYOUT_MIN = 16;
+
+	public const MAX_COLS = 4;
+
+	public const ROW_PATTERN = '/^u\.row-[1-9][0-9]?$/';
+	public const MAX_ROWS    = 20;
 
 	public const GAP = 1.25;
 
 	public const MAX_BYTES = Prefs::LIMITS[ Prefs::BOARDS ];
+
+	public const VALUE_BYTES = 8192;
 
 	public const MAX_BANDS = 40;
 	public const MAX_CARDS = 80;
@@ -32,6 +45,10 @@ final class Board {
 	private static int $bands = 0;
 
 	private static bool $dialog = false;
+
+	private static array $head_edit = array();
+
+	private static bool $tools = false;
 
 	private static ?array $page = null;
 
@@ -250,6 +267,7 @@ final class Board {
 				continue;
 			}
 			[ $cols, $ratio ] = self::cols( $band['cols'] ?? 1 );
+			$layout           = self::layout_of( $cols, $ratio );
 			$rows             = ! empty( $band['rows'] );
 			$units            = array();
 			if ( isset( $band['full'] ) ) {
@@ -279,6 +297,8 @@ final class Board {
 				'description' => (string) ( $band['description'] ?? '' ),
 				'cols'        => $cols,
 				'ratio'       => $ratio,
+				'layout'      => $layout,
+				'default'     => $layout,
 				'rows'        => $rows,
 				'fixed'       => ! empty( $band['fixed'] ),
 				'min'         => (float) ( $band['min'] ?? 0 ),
@@ -299,6 +319,7 @@ final class Board {
 					$band['id']          = '';
 				}
 				$band['cards'] = $cards;
+				$band['had']   = true;
 				$band['full']  = $alone;
 				if ( $alone && ! empty( $cards[0]['alone'] ) ) {
 					$band['fixed'] = true;
@@ -339,10 +360,36 @@ final class Board {
 	}
 
 	private static function cols( $cols ): array {
-		if ( '2:1' === $cols || '1:2' === $cols ) {
-			return array( 2, str_replace( ':', '-', $cols ) );
+		if ( is_string( $cols ) && in_array( $cols, self::LAYOUTS, true ) ) {
+			return self::shape( $cols );
 		}
-		return array( max( 1, min( 3, (int) $cols ) ), '' );
+		return array( max( 1, min( self::MAX_COLS, (int) $cols ) ), '' );
+	}
+
+	public static function shape( string $layout ): array {
+		$parts = self::parts( $layout );
+		return array( count( $parts ), count( array_unique( $parts ) ) > 1 ? implode( '-', $parts ) : '' );
+	}
+
+	public static function parts( string $layout ): array {
+		return array_map( 'intval', explode( ':', $layout ) );
+	}
+
+	public static function layout_of( int $cols, string $ratio ): string {
+		return '' !== $ratio ? str_replace( '-', ':', $ratio ) : implode( ':', array_fill( 0, max( 1, $cols ), '1' ) );
+	}
+
+	public static function flex( array $band ): bool {
+		return ! isset( $band['raw'] ) && empty( $band['fixed'] ) && empty( $band['full'] ) && empty( $band['rows'] );
+	}
+
+	private static function holds_wide( array $band ): bool {
+		foreach ( (array) ( $band['cards'] ?? array() ) as $unit ) {
+			if ( ! empty( $unit['span'] ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public static function units( string $html ): array {
@@ -508,6 +555,43 @@ final class Board {
 	public static function arrange( array $bands, ?array $saved ): array {
 		$order   = is_array( $saved['o'] ?? null ) ? $saved['o'] : array();
 		$columns = is_array( $saved['c'] ?? null ) ? $saved['c'] : array();
+		$layouts = is_array( $saved['l'] ?? null ) ? $saved['l'] : array();
+		$keys = array();
+		foreach ( $bands as $band ) {
+			$keys[ (string) ( $band['key'] ?? '' ) ] = true;
+		}
+		$added = array();
+		foreach ( is_array( $saved['r'] ?? null ) ? array_slice( $saved['r'], 0, self::MAX_ROWS ) : array() as $row ) {
+			if ( is_string( $row ) && 1 === preg_match( self::ROW_PATTERN, $row ) && ! isset( $keys[ $row ] ) ) {
+				$keys[ $row ] = true;
+				$added[]      = array(
+					'title'       => '',
+					'description' => '',
+					'cols'        => 2,
+					'ratio'       => '',
+					'layout'      => '1:1',
+					'default'     => '',
+					'rows'        => false,
+					'fixed'       => false,
+					'min'         => 0.0,
+					'id'          => '',
+					'key'         => $row,
+					'cards'       => array(),
+					'full'        => false,
+					'person'      => true,
+				);
+			}
+		}
+		if ( $added ) {
+			$first = count( $bands );
+			foreach ( $bands as $i => $band ) {
+				if ( empty( $band['fixed'] ) ) {
+					$first = $i;
+					break;
+				}
+			}
+			array_splice( $bands, $first, 0, $added );
+		}
 		$moving = array();
 		foreach ( $bands as $i => $band ) {
 			if ( empty( $band['fixed'] ) ) {
@@ -535,13 +619,79 @@ final class Board {
 				$band = $bands[ $moving[ $keys[ $next ] ] ];
 				++$next;
 			}
-			if ( isset( $band['raw'] ) ) {
-				$out[] = $band;
+			$wide = self::flex( $band ) && self::holds_wide( $band );
+			if ( $wide ) {
+				$band['wide'] = true;
+			}
+			$layout = self::flex( $band ) && ! $wide ? ( $layouts[ (string) $band['key'] ] ?? '' ) : '';
+			if ( is_string( $layout ) && in_array( $layout, self::LAYOUTS, true ) ) {
+				[ $band['cols'], $band['ratio'] ] = self::shape( $layout );
+				$band['layout']                   = $layout;
+			}
+			$out[] = $band;
+		}
+		$pool = array();
+		$n    = 0;
+		foreach ( $out as $i => $band ) {
+			if ( ! self::flex( $band ) ) {
 				continue;
 			}
-			$saved_cols      = ! empty( $band['fixed'] ) ? null : ( $columns[ (string) $band['key'] ] ?? null );
-			$band['columns'] = self::place( $band['cards'], ! empty( $band['full'] ) || ! empty( $band['rows'] ) ? 1 : (int) $band['cols'], is_array( $saved_cols ) ? $saved_cols : null );
-			$out[]           = $band;
+			foreach ( $band['cards'] as $j => $unit ) {
+				$unit['n']                = ++$n;
+				$unit['min']              = max( (float) $unit['min'], (float) $band['min'] );
+				$out[ $i ]['cards'][ $j ] = $unit;
+				$key                      = (string) $unit['key'];
+				if ( '' !== $key && ! empty( $unit['movable'] ) && empty( $unit['span'] ) && ! isset( $pool[ $key ] ) ) {
+					$pool[ $key ] = $unit;
+				}
+			}
+		}
+		$placed = array();
+		$filled = array();
+		foreach ( $out as $i => $band ) {
+			if ( ! self::flex( $band ) ) {
+				continue;
+			}
+			$own = array();
+			foreach ( $band['cards'] as $unit ) {
+				$key = (string) $unit['key'];
+				if ( '' !== $key && ! isset( $own[ $key ] ) && ( ! isset( $pool[ $key ] ) || $pool[ $key ]['n'] !== $unit['n'] ) ) {
+					$own[ $key ] = $unit;
+				}
+			}
+			$cols         = max( 1, (int) $band['cols'] );
+			$filled[ $i ] = array_fill( 0, $cols, array() );
+			$saved_cols   = $columns[ (string) $band['key'] ] ?? array();
+			foreach ( array_values( is_array( $saved_cols ) ? $saved_cols : array() ) as $c => $column ) {
+				foreach ( is_array( $column ) ? $column : array() as $key ) {
+					if ( ! is_string( $key ) ) {
+						continue;
+					}
+					$unit = isset( $pool[ $key ] ) && ! isset( $placed[ $pool[ $key ]['n'] ] ) ? $pool[ $key ] : null;
+					$unit = null === $unit && isset( $own[ $key ] ) && ! isset( $placed[ $own[ $key ]['n'] ] ) ? $own[ $key ] : $unit;
+					if ( null !== $unit ) {
+						$filled[ $i ][ min( $c, $cols - 1 ) ][] = $unit;
+						$placed[ $unit['n'] ]                   = true;
+					}
+				}
+			}
+		}
+		foreach ( $out as $i => $band ) {
+			if ( isset( $band['raw'] ) ) {
+				continue;
+			}
+			if ( ! self::flex( $band ) ) {
+				$saved_cols            = ! empty( $band['fixed'] ) ? null : ( $columns[ (string) $band['key'] ] ?? null );
+				$out[ $i ]['columns'] = self::place( $band['cards'], ! empty( $band['full'] ) || ! empty( $band['rows'] ) ? 1 : (int) $band['cols'], is_array( $saved_cols ) ? $saved_cols : null );
+				continue;
+			}
+			$rest = array();
+			foreach ( $band['cards'] as $unit ) {
+				if ( ! isset( $placed[ $unit['n'] ] ) ) {
+					$rest[] = $unit;
+				}
+			}
+			$out[ $i ]['columns'] = self::spread( $filled[ $i ], $rest );
 		}
 		return $out;
 	}
@@ -564,18 +714,26 @@ final class Board {
 				}
 			}
 		}
+		$rest = array();
 		foreach ( $units as $i => $unit ) {
-			if ( isset( $placed[ $i ] ) ) {
-				continue;
+			if ( ! isset( $placed[ $i ] ) ) {
+				$rest[] = $unit;
 			}
+		}
+		return self::spread( $out, $rest );
+	}
+
+	private static function spread( array $columns, array $units ): array {
+		$cols = max( 1, count( $columns ) );
+		foreach ( $units as $unit ) {
 			$col = (int) $unit['col'];
 			if ( $col < 1 ) {
-				$load = array_map( 'count', $out );
+				$load = array_map( 'count', $columns );
 				$col  = (int) array_search( min( $load ), $load, true ) + 1;
 			}
-			$out[ min( $col, $cols ) - 1 ][] = $unit;
+			$columns[ min( $col, $cols ) - 1 ][] = $unit;
 		}
-		return $out;
+		return $columns;
 	}
 
 	public static function threshold( array $band ): int {
@@ -583,14 +741,20 @@ final class Board {
 		if ( $cols < 2 || ! empty( $band['full'] ) ) {
 			return 0;
 		}
-		$min = (float) $band['min'];
-		foreach ( (array) $band['cards'] as $unit ) {
+		$layout = (string) ( $band['layout'] ?? self::layout_of( $cols, (string) $band['ratio'] ) );
+		$parts  = self::parts( $layout );
+		$min    = (float) $band['min'];
+		$units = isset( $band['columns'] ) && is_array( $band['columns'] ) ? array_merge( array(), ...array_values( $band['columns'] ) ) : (array) $band['cards'];
+		foreach ( $units as $unit ) {
 			$min = max( $min, (float) $unit['min'] );
 		}
 		if ( $min <= 0 ) {
-			return self::DEFAULT_AT[ $cols ];
+			if ( isset( self::DEFAULT_AT[ $layout ] ) && (string) ( $band['default'] ?? $layout ) === $layout ) {
+				return self::DEFAULT_AT[ $layout ];
+			}
+			$min = self::LAYOUT_MIN;
 		}
-		$need = ( '' !== (string) $band['ratio'] ? 3 * $min : $cols * $min ) + ( $cols - 1 ) * self::GAP;
+		$need = array_sum( $parts ) / max( 1, min( $parts ) ) * $min + ( $cols - 1 ) * self::GAP;
 		foreach ( self::THRESHOLDS as $at ) {
 			if ( $at >= $need ) {
 				return $at;
@@ -607,6 +771,18 @@ final class Board {
 				++$slots;
 			}
 		}
+		$flex_cards = 0;
+		$flex_rows  = 0;
+		foreach ( $bands as $band ) {
+			if ( $movable && self::flex( $band ) ) {
+				++$flex_rows;
+				foreach ( (array) ( $band['columns'] ?? array() ) as $column ) {
+					foreach ( $column as $unit ) {
+						$flex_cards += ( '' !== (string) $unit['key'] && $unit['movable'] && empty( $unit['span'] ) ) ? 1 : 0;
+					}
+				}
+			}
+		}
 		$any  = false;
 		$body = '';
 		foreach ( $bands as $band ) {
@@ -615,6 +791,7 @@ final class Board {
 				continue;
 			}
 			$free  = $movable && empty( $band['fixed'] );
+			$flex  = $free && self::flex( $band );
 			$cards = 0;
 			foreach ( $band['columns'] as $column ) {
 				foreach ( $column as $unit ) {
@@ -625,7 +802,7 @@ final class Board {
 			foreach ( $band['columns'] as $c => $column ) {
 				$inner = '';
 				foreach ( $column as $unit ) {
-					$can    = $free && '' !== (string) $unit['key'] && $unit['movable'] && ( ! empty( $band['full'] ) ? $slots > 1 : $cards > 1 );
+					$can    = $free && '' !== (string) $unit['key'] && $unit['movable'] && ( ! empty( $band['full'] ) ? $slots > 1 : ( $flex && empty( $unit['span'] ) ? $flex_cards > 1 : $cards > 1 ) );
 					$any    = $any || $can;
 					$inner .= self::card( $unit, $can );
 				}
@@ -635,23 +812,30 @@ final class Board {
 			$title = (string) $band['title'];
 			$id    = '' !== $title ? 'rooster-admin-band-' . ( ++self::$bands ) : '';
 			$tag   = '' !== $title ? 'section' : 'div';
-			$class = 'rooster-admin-band' . ( (int) $band['cols'] > 1 && empty( $band['full'] ) ? ' is-cols-' . (int) $band['cols'] : '' ) . ( '' !== (string) $band['ratio'] ? ' is-ratio-' . $band['ratio'] : '' )
-				. ( ! empty( $band['rows'] ) ? ' is-rows' : '' ) . ( ! empty( $band['full'] ) ? ' is-full' : '' ) . ( $at > 0 ? ' is-at-' . $at : '' );
-			$body .= '<' . $tag . ( '' !== (string) ( $band['id'] ?? '' ) ? ' id="' . esc_attr( (string) $band['id'] ) . '"' : '' ) . ' class="' . esc_attr( $class ) . '" data-ra-band="' . esc_attr( (string) $band['key'] ) . '"' . ( ! $free ? ' data-ra-fixed=""' : '' ) . ( '' !== $id ? ' aria-labelledby="' . esc_attr( $id ) . '"' : '' ) . '>'
+			$person = ! empty( $band['person'] );
+			$empty  = $flex && 0 === array_sum( array_map( 'count', $band['columns'] ) ) && ( $person || ! empty( $band['had'] ) );
+			$class  = 'rooster-admin-band' . ( (int) $band['cols'] > 1 && empty( $band['full'] ) ? ' is-cols-' . (int) $band['cols'] : '' ) . ( '' !== (string) $band['ratio'] ? ' is-ratio-' . $band['ratio'] : '' )
+				. ( ! empty( $band['rows'] ) ? ' is-rows' : '' ) . ( ! empty( $band['full'] ) ? ' is-full' : '' ) . ( $at > 0 ? ' is-at-' . $at : '' )
+				. ( $person ? ' is-person' : '' ) . ( $empty ? ' is-empty' : '' );
+			$flex_attrs = $flex && $flex_cards > 1
+				? ' data-ra-flex="" data-ra-layout="' . esc_attr( (string) ( $band['layout'] ?? self::layout_of( (int) $band['cols'], (string) $band['ratio'] ) ) ) . '" data-ra-default-layout="' . esc_attr( (string) ( $band['default'] ?? '' ) ) . '"'
+					. ( $person ? ' data-ra-person=""' : '' ) . ( ! empty( $band['had'] ) ? ' data-ra-had=""' : '' ) . ( (float) $band['min'] > 0 ? ' data-ra-min="' . esc_attr( (string) (float) $band['min'] ) . '"' : '' )
+					. ( ! empty( $band['wide'] ) ? ' data-ra-layout-fixed=""' : '' )
+				: '';
+			$body .= '<' . $tag . ( '' !== (string) ( $band['id'] ?? '' ) ? ' id="' . esc_attr( (string) $band['id'] ) . '"' : '' ) . ' class="' . esc_attr( $class ) . '" data-ra-band="' . esc_attr( (string) $band['key'] ) . '"' . ( ! $free ? ' data-ra-fixed=""' : '' ) . $flex_attrs . ( '' !== $id ? ' aria-labelledby="' . esc_attr( $id ) . '"' : '' ) . '>'
 				. ( '' !== $title ? '<div class="rooster-admin-band__head"><p class="rooster-admin-band__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</p>' . ( '' !== (string) $band['description'] ? '<p class="rooster-admin-band__desc">' . esc_html( (string) $band['description'] ) . '</p>' : '' ) . '</div>' : '' )
 				. '<div class="' . ( ! empty( $band['full'] ) ? 'rooster-admin-band__full' : 'rooster-admin-band__grid' ) . '">' . $cols . '</div></' . $tag . '>';
 		}
-		$bar = '';
-		if ( $any && ! isset( self::$head_reset[ $key ] ) && false !== ( $opts['reset'] ?? true ) ) {
-			$bar = '<div class="rooster-admin-board__bar">' . self::reset_button( $key ) . '</div>';
-		}
+		$edit = $movable && $flex_rows > 0 && $flex_cards > 1;
+		$bar  = ( $edit && ! isset( self::$head_edit[ $key ] ) ? self::edit_button( $key ) : '' )
+			. ( $any && ! isset( self::$head_reset[ $key ] ) && false !== ( $opts['reset'] ?? true ) ? self::reset_button( $key ) : '' );
+		$bar  = '' !== $bar ? '<div class="rooster-admin-board__bar">' . $bar . '</div>' : '';
 		if ( $any ) {
 			wp_enqueue_script( 'rooster-admin-board' );
 		}
-		$store = 'layout' === ( $opts['store'] ?? '' ) ? ' data-ra-board-store="layout"' : '';
-		$head  = '' !== (string) ( $opts['head'] ?? '' ) ? '<div class="rooster-admin-board__head">' . $opts['head'] . '</div>' : '';
-		return '<div class="rooster-admin-board' . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" id="' . esc_attr( 'rooster-admin-board-' . sanitize_html_class( str_replace( '/', '-', $key ) ) ) . '" data-ra-board="' . esc_attr( $key ) . '"' . $store . '>'
-			. $head . $bar . $body . '</div>' . ( $any ? self::reset_dialog() : '' );
+		$head = '' !== (string) ( $opts['head'] ?? '' ) ? '<div class="rooster-admin-board__head">' . $opts['head'] . '</div>' : '';
+		return '<div class="rooster-admin-board' . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" id="' . esc_attr( 'rooster-admin-board-' . sanitize_html_class( str_replace( '/', '-', $key ) ) ) . '" data-ra-board="' . esc_attr( $key ) . '">'
+			. $head . $bar . $body . '</div>' . ( $any ? self::reset_dialog() : '' ) . ( $edit ? self::tools() : '' );
 	}
 
 	private static function card( array $unit, bool $can ): string {
@@ -663,6 +847,10 @@ final class Board {
 		}
 		if ( false === strpos( (string) strstr( $html, '>', true ), 'data-ra-key=' ) ) {
 			$html = (string) preg_replace( '#^(\s*<section\b)#i', '$1 data-ra-key="' . esc_attr( $key ) . '"', $html, 1 );
+		}
+		$min = (float) ( $unit['min'] ?? 0 );
+		if ( $min > 0 && false === strpos( (string) strstr( $html, '>', true ), 'data-ra-min=' ) ) {
+			$html = (string) preg_replace( '#^(\s*<section\b[^>]*)>#i', '$1 data-ra-min="' . esc_attr( (string) $min ) . '">', $html, 1 );
 		}
 		if ( $can ) {
 			$html = (string) preg_replace( '#(<header class="rooster-admin-card__head"[^>]*>)#', '$1' . self::grip( (string) $unit['title'] ), $html, 1 );
@@ -703,10 +891,93 @@ final class Board {
 		self::$dialog = true;
 		return '<dialog class="rooster-admin-dialog rooster-admin-home__reset" id="rooster-admin-reset-dialog" aria-labelledby="rooster-admin-reset-title"><form method="dialog">'
 			. '<div class="rooster-admin-dialog__header"><h2 id="rooster-admin-reset-title">' . esc_html__( 'Reset this page\'s layout?', 'rooster-lms' ) . '</h2></div>'
-			. '<div class="rooster-admin-dialog__body"><p>' . esc_html__( 'Every card goes back to where the page puts it, in its own column and order. Your pinned items are kept.', 'rooster-lms' ) . '</p>'
+			. '<div class="rooster-admin-dialog__body"><p>' . esc_html__( 'Every card goes back to where the page puts it, in its own column and order; the rows you added go and every row takes the page\'s own layout again. Your pinned items are kept.', 'rooster-lms' ) . '</p>'
 			. '<p data-ra-reset-cards="" hidden>' . esc_html__( 'The cards you hid on this page come back too.', 'rooster-lms' ) . '</p></div>'
 			. '<div class="rooster-admin-dialog__footer"><button type="submit" value="cancel" class="rooster-admin-button rooster-admin-button--secondary">' . esc_html__( 'Cancel', 'rooster-lms' ) . '</button>'
 			. '<button type="submit" value="reset" class="rooster-admin-button rooster-admin-button--primary">' . esc_html__( 'Reset layout', 'rooster-lms' ) . '</button></div></form></dialog>';
+	}
+
+	public static function edit_button( string $key, bool $head = false ): string {
+		if ( $head ) {
+			self::$head_edit[ $key ] = true;
+		}
+		return Ui::button(
+			__( 'Edit layout', 'rooster-lms' ),
+			array(
+				'variant' => 'ghost',
+				'size'    => 'sm',
+				'icon'    => 'layout-grid',
+				'class'   => 'is-tip-end',
+				'attrs'   => array(
+					'data-ra-board-edit' => $key,
+					'aria-pressed'       => 'false',
+					'data-ra-tip'        => __( 'Choose the columns of each row, add rows, move cards between them', 'rooster-lms' ),
+					'hidden'             => true,
+				),
+			)
+		);
+	}
+
+	public static function layout_names(): array {
+		return array(
+			'1'       => __( 'One column', 'rooster-lms' ),
+			'1:1'     => __( 'Two equal columns', 'rooster-lms' ),
+			'1:2'     => __( 'Two columns, the second twice as wide', 'rooster-lms' ),
+			'2:1'     => __( 'Two columns, the first twice as wide', 'rooster-lms' ),
+			'1:3'     => __( 'Two columns, the second three times as wide', 'rooster-lms' ),
+			'3:1'     => __( 'Two columns, the first three times as wide', 'rooster-lms' ),
+			'1:1:1'   => __( 'Three equal columns', 'rooster-lms' ),
+			'1:2:1'   => __( 'Three columns, the middle one twice as wide', 'rooster-lms' ),
+			'2:1:1'   => __( 'Three columns, the first twice as wide', 'rooster-lms' ),
+			'1:1:2'   => __( 'Three columns, the last twice as wide', 'rooster-lms' ),
+			'1:1:1:1' => __( 'Four equal columns', 'rooster-lms' ),
+		);
+	}
+
+	public static function layout_picture( string $layout ): string {
+		$bars = '';
+		foreach ( self::parts( $layout ) as $part ) {
+			$bars .= '<span class="is-w' . (int) $part . '"></span>';
+		}
+		return '<span class="rooster-admin-layoutpic" aria-hidden="true">' . $bars . '</span>';
+	}
+
+	public static function tools(): string {
+		if ( self::$tools ) {
+			return '';
+		}
+		self::$tools = true;
+		$items       = '';
+		foreach ( self::layout_names() as $layout => $name ) {
+			$items .= '<button type="button" class="rooster-admin-layoutmenu__item" role="menuitemradio" aria-checked="false" data-ra-layout-choice="' . esc_attr( $layout ) . '" data-ra-layout-name="' . esc_attr( $name ) . '">'
+				. self::layout_picture( (string) $layout ) . '<span class="rooster-admin-layoutmenu__ratio">' . esc_html( (string) $layout ) . '</span><span class="rooster-admin-layoutmenu__name">' . esc_html( $name ) . '</span></button>';
+		}
+		$grid = array(
+			't' => self::THRESHOLDS,
+			'd' => self::DEFAULT_AT,
+			'm' => self::LAYOUT_MIN,
+			'g' => self::GAP,
+			'x' => self::MAX_ROWS,
+		);
+		$small = static fn( string $label, string $icon, array $attrs ): string => Ui::button(
+			$label,
+			array(
+				'variant'   => 'ghost',
+				'size'      => 'sm',
+				'icon'      => $icon,
+				'icon_only' => true,
+				'attrs'     => $attrs,
+			)
+		);
+		return '<template id="rooster-admin-board-tools" data-ra-grid="' . esc_attr( (string) wp_json_encode( $grid ) ) . '">'
+			. '<div class="rooster-admin-board__add" data-ra-add-bar=""><button type="button" class="rooster-admin-button rooster-admin-button--sm" data-ra-row-add="">' . Icons::svg( 'plus', 15 ) . esc_html__( 'Add a row', 'rooster-lms' ) . '</button>'
+			. '<p class="rooster-admin-board__hint">' . esc_html__( 'A new row starts at the top: choose its layout, drag cards into its columns, move it where you like. Done keeps your layout; Reset layout brings back the page\'s own.', 'rooster-lms' ) . '</p></div>'
+			. '<div class="rooster-admin-band__tools" data-ra-row-tools=""><span class="rooster-admin-band__label" data-ra-row-label=""></span>'
+			. '<button type="button" class="rooster-admin-button rooster-admin-button--sm rooster-admin-layoutbtn" data-ra-layout-open="" aria-haspopup="menu" aria-expanded="false" aria-label="' . esc_attr__( 'Layout of this row', 'rooster-lms' ) . '"><span data-ra-layout-pic=""></span><span data-ra-layout-text=""></span></button>'
+			. $small( __( 'Move this row up', 'rooster-lms' ), 'arrow-up', array( 'data-ra-row-move' => 'up' ) )
+			. $small( __( 'Move this row down', 'rooster-lms' ), 'arrow-down', array( 'data-ra-row-move' => 'down' ) )
+			. $small( __( 'Remove this row (its cards go to the row above)', 'rooster-lms' ), 'trash-2', array( 'data-ra-row-remove' => '' ) )
+			. '</div><div data-ra-layout-items="">' . $items . '</div></template>';
 	}
 
 	public static function saved( string $key ): ?array {
@@ -719,12 +990,30 @@ final class Board {
 	}
 
 	public static function clean( $value ): ?array {
-		if ( ! is_array( $value ) || array() !== array_diff( array_keys( $value ), array( 'o', 'c' ) ) ) {
+		if ( ! is_array( $value ) || array() !== array_diff( array_keys( $value ), array( 'o', 'c', 'l', 'r' ) ) ) {
 			return null;
+		}
+		$layouts = $value['l'] ?? array();
+		$rows    = $value['r'] ?? array();
+		if ( ! is_array( $layouts ) || count( $layouts ) > self::MAX_BANDS + self::MAX_ROWS || ! is_array( $rows ) || count( $rows ) > self::MAX_ROWS ) {
+			return null;
+		}
+		$extra = array();
+		foreach ( $layouts as $band => $layout ) {
+			if ( ! is_string( $band ) || 1 !== preg_match( self::KEY_PATTERN, $band ) || ! is_string( $layout ) || ! in_array( $layout, self::LAYOUTS, true ) ) {
+				return null;
+			}
+			$extra['l'][ $band ] = $layout;
+		}
+		foreach ( array_values( $rows ) as $row ) {
+			if ( ! is_string( $row ) || 1 !== preg_match( self::ROW_PATTERN, $row ) || in_array( $row, $extra['r'] ?? array(), true ) ) {
+				return null;
+			}
+			$extra['r'][] = $row;
 		}
 		$order = $value['o'] ?? array();
 		$cols  = $value['c'] ?? array();
-		if ( ! is_array( $order ) || count( $order ) > self::MAX_BANDS || ! is_array( $cols ) || count( $cols ) > self::MAX_BANDS ) {
+		if ( ! is_array( $order ) || count( $order ) > self::MAX_BANDS + self::MAX_ROWS || ! is_array( $cols ) || count( $cols ) > self::MAX_BANDS + self::MAX_ROWS ) {
 			return null;
 		}
 		$out = array(
@@ -738,7 +1027,7 @@ final class Board {
 			$out['o'][] = $band;
 		}
 		foreach ( $cols as $band => $columns ) {
-			if ( ! is_string( $band ) || 1 !== preg_match( self::KEY_PATTERN, $band ) || ! is_array( $columns ) || count( $columns ) < 1 || count( $columns ) > 3 ) {
+			if ( ! is_string( $band ) || 1 !== preg_match( self::KEY_PATTERN, $band ) || ! is_array( $columns ) || count( $columns ) < 1 || count( $columns ) > self::MAX_COLS ) {
 				return null;
 			}
 			$seen = array();
@@ -759,7 +1048,7 @@ final class Board {
 			}
 			$out['c'][ $band ] = $list;
 		}
-		return $out;
+		return $out + $extra;
 	}
 
 	public static function store( $boards, string $key, ?array $layout ): array {
@@ -777,22 +1066,46 @@ final class Board {
 	public static function words(): array {
 		return array(
 			/* translators: 1: the column, 2: the columns, 3: the card's place in its column, 4: the cards in it. */
-			'column'   => __( 'Moved to column %1$s of %2$s, position %3$s of %4$s', 'rooster-lms' ),
+			'column'     => __( 'Moved to column %1$s of %2$s, position %3$s of %4$s', 'rooster-lms' ),
 			/* translators: 1: the card's place, 2: the cards. */
-			'position' => __( 'Moved to position %1$s of %2$s', 'rooster-lms' ),
+			'position'   => __( 'Moved to position %1$s of %2$s', 'rooster-lms' ),
 			/* translators: 1: the band's place on the page, 2: the bands that move. */
-			'band'     => __( 'Moved to place %1$s of %2$s on the page', 'rooster-lms' ),
-			'already'  => __( 'Already there', 'rooster-lms' ),
+			'band'       => __( 'Moved to place %1$s of %2$s on the page', 'rooster-lms' ),
+			'already'    => __( 'Already there', 'rooster-lms' ),
 			/* translators: %s: the card's title. */
-			'menu'     => __( 'Move "%s"', 'rooster-lms' ),
-			'up'       => __( 'Move up', 'rooster-lms' ),
-			'down'     => __( 'Move down', 'rooster-lms' ),
-			'left'     => __( 'Move left', 'rooster-lms' ),
-			'right'    => __( 'Move right', 'rooster-lms' ),
+			'menu'       => __( 'Move "%s"', 'rooster-lms' ),
+			'up'         => __( 'Move up', 'rooster-lms' ),
+			'down'       => __( 'Move down', 'rooster-lms' ),
+			'left'       => __( 'Move left', 'rooster-lms' ),
+			'right'      => __( 'Move right', 'rooster-lms' ),
 			/* translators: %s: a column's number. */
-			'toColumn' => __( 'Move to column %s', 'rooster-lms' ),
-			'top'      => __( 'Move to the top', 'rooster-lms' ),
-			'first'    => __( 'Move to the top of the page', 'rooster-lms' ),
+			'toColumn'   => __( 'Move to column %s', 'rooster-lms' ),
+			'top'        => __( 'Move to the top', 'rooster-lms' ),
+			'first'      => __( 'Move to the top of the page', 'rooster-lms' ),
+			/* translators: 1: the row, 2: the rows, 3: the column, 4: the columns, 5: the card's place in its column, 6: the cards in it. */
+			'rowColumn'  => __( 'Moved to row %1$s of %2$s, column %3$s of %4$s, position %5$s of %6$s', 'rooster-lms' ),
+			'rowAbove'   => __( 'Move to the row above', 'rooster-lms' ),
+			'rowBelow'   => __( 'Move to the row below', 'rooster-lms' ),
+			'edit'       => __( 'Edit layout', 'rooster-lms' ),
+			'done'       => __( 'Done', 'rooster-lms' ),
+			'editing'    => __( 'Editing the layout: each row has its layout and its tools; drag cards between rows. Done to finish.', 'rooster-lms' ),
+			'edited'     => __( 'Layout saved.', 'rooster-lms' ),
+			/* translators: 1: the row's place, 2: the rows. */
+			'row'        => __( 'Row %1$s of %2$s', 'rooster-lms' ),
+			/* translators: 1: the row's place, 2: the rows, 3: its layout's name. */
+			'layoutOf'   => __( 'Layout of row %1$s of %2$s: %3$s. Change it', 'rooster-lms' ),
+			/* translators: %s: the row's place. */
+			'layoutMenu' => __( 'Layouts for row %s', 'rooster-lms' ),
+			/* translators: 1: the row's place, 2: its layout's name. */
+			'layoutSet'  => __( 'Row %1$s: %2$s', 'rooster-lms' ),
+			'rowAdded'   => __( 'A row was added at the top. Choose its layout, then drag cards into it.', 'rooster-lms' ),
+			/* translators: 1: the row's new place, 2: the rows. */
+			'rowMoved'   => __( 'The row moved to place %1$s of %2$s', 'rooster-lms' ),
+			'rowRemoved' => __( 'The row was removed; its cards went to the row above.', 'rooster-lms' ),
+			'rowFirst'   => __( 'The row was removed; its cards went to the row below.', 'rooster-lms' ),
+			'dropHere'   => __( 'Drop a card here', 'rooster-lms' ),
+			'maxRows'    => __( 'This page has as many added rows as it can take.', 'rooster-lms' ),
+			'wideRow'    => __( 'This row keeps one column: a card in it needs the page\'s width.', 'rooster-lms' ),
 		);
 	}
 
@@ -803,9 +1116,11 @@ final class Board {
 	public static function forget(): void {
 		self::$stack      = array();
 		self::$head_reset = array();
+		self::$head_edit  = array();
 		self::$problems   = array();
 		self::$bands      = 0;
 		self::$dialog     = false;
+		self::$tools      = false;
 		self::$page       = null;
 	}
 }

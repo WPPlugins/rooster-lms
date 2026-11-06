@@ -769,6 +769,7 @@ final class Chrome {
 					'table'         => __( 'Table', 'rooster-lms' ),
 					'progress'      => __( 'Progress', 'rooster-lms' ),
 					'sortBy'        => __( 'Sort by', 'rooster-lms' ),
+					'actions'       => __( 'Actions', 'rooster-lms' ),
 				),
 				'tooMany'  => __( 'The menu bar holds 32 pins. Unpin one first.', 'rooster-lms' ),
 				'card'     => array(

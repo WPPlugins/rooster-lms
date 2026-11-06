@@ -1,8 +1,8 @@
 /**
  * Rooster LMS front-end widgets (A4b): the menu (burger below its breakpoint, submenu buttons, Escape and outside
  * clicks close), the course search (round-button panel, live suggestions as a combobox: arrows, Enter, Escape), the
- * account button (login dialog posting to REST /session with a nonce fetched when needed, the form posted to
- * wp-login.php when that is not possible; the member menu) and the course carousel (previous and next buttons).
+ * account button (login dialog posting to REST /session with a nonce fetched when needed, the form posted to its
+ * own target, the account page, when that is not possible; the member menu) and the course carousel (previous and next buttons).
  * Every widget works without this script: links and forms keep their own targets.
  *
  * @param {Window}   root    Global object.
@@ -634,7 +634,7 @@
 		}
 
 		function nativeSubmit() {
-			// The form's own target (wp-login.php), without this handler.
+			// The form's own target (the account page, Account\LoginPost; never wp-login.php), without this handler.
 			root.HTMLFormElement.prototype.submit.call( form );
 		}
 
@@ -716,7 +716,7 @@
 					form.elements.pwd.select();
 				} )
 				.catch( () => {
-					// No REST, no nonce or no network: wp-login.php does the same work.
+					// No REST, no nonce or no network: the form's own target does the same work.
 					nativeSubmit();
 				} );
 		}

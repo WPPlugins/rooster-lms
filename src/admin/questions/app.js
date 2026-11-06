@@ -12,7 +12,7 @@ import {
 	useRef,
 	useState,
 } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _x, sprintf } from '@wordpress/i18n';
 import { SaveStatus } from '../course-builder/status';
 import { SideMenu } from '../kit/frame';
 import { Badge, Button } from '../kit/ui';
@@ -311,7 +311,11 @@ export default function App( { boot, model, glue, saving } ) {
 					{ 'suspended' === question.state && (
 						<>
 							<Badge tone="warning" className="rl-qd-state">
-								{ __( 'Suspended', 'rooster-lms' ) }
+								{ _x(
+									'Suspended',
+									'a question taken out of delivery',
+									'rooster-lms'
+								) }
 							</Badge>{ ' ' }
 						</>
 					) }

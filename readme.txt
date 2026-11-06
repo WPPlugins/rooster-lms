@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -397,6 +397,17 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 1.3.0 =
+* New: a learner's progress, managed from their page in Courses, Learners. A site administrator's menu on each lesson marks it completed or not completed, and the learner's menu marks the whole course completed or restarts it.
+* New: every Rooster LMS admin screen can take your own layout. Edit layout chooses each row's columns from eleven layouts, each drawn as a picture, adds your own rows and moves any card into any row; Reset layout brings back the screen's own. Nothing changes for anyone who does not personalise.
+* New: Rooster LMS's roles say what they are on Rooster One's Roles screen.
+* Fixed: in Firefox on a classic theme, a lesson's interactive blocks (Mark as complete among them) did nothing.
+* Fixed: the account page's login form signs in on its own page, so it also works where a site hides wp-login.php.
+* Fixed: an Excel or CSV link takes the filters, the search and the sort in force when it is clicked.
+* Fixed: the help tips' styles load on a site that serves the minified files.
+* Improved: the Greek translation is complete again, with the question review's terms: a question «για επανέλεγχο», a «γρήγορη απάντηση», an «ερώτηση-πυλώνας».
+* Improved: admin tables and buttons: a first column keeps the width it declares, a pressed primary button keeps its colour, a finished action shows its check.
+
 = 1.2.0 =
 * New: saving a quiz re-grades its past attempts when a question's right answers, points or answers change. Scores, results and the learners' quiz points follow; the editor says so before and after the save, and the Regrade screen shows what the last save did. An answer that cannot be mapped to the new version keeps its grade.
 * Improved: an answer staff corrected by hand keeps its correction when its question changes; the rest of the attempt follows the new answer key.
@@ -422,6 +433,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+Manage a learner's lessons and course from their page, give every admin screen your own layout, and fixes for Firefox and for sites that hide wp-login.php.
 
 = 1.2.0 =
 Saving a quiz now re-grades its past attempts when a question's answers change; answers staff corrected by hand keep their corrections.

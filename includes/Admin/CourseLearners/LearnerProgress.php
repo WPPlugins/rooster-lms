@@ -3,9 +3,11 @@
 namespace RoosterLMS\Admin\CourseLearners;
 
 use RoosterLMS\Admin\MA\Screen;
+use RoosterLMS\Admin\RowActions;
 use RoosterLMS\CourseBuilder\Lessons\Kinds;
 use RoosterLMS\Data\Db;
 use RoosterLMS\Domain\Services;
+use RoosterLMS\Enrolment\EnrolmentStatus;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\I18n\Strings;
 use RoosterLMS\I18n\Switcher;
@@ -76,9 +78,16 @@ final class LearnerProgress {
 	}
 
 	public static function html( int $course_id, int $user_id ): string {
+		return self::view( $course_id, $user_id )['body'];
+	}
+
+	public static function view( int $course_id, int $user_id ): array {
 		$enrolment = Services::enrolment_repo()->for_user( $user_id, array( $course_id ) )[ $course_id ] ?? null;
 		if ( null === $enrolment ) {
-			return Ui::empty_state( __( 'Not a learner of this course', 'rooster-lms' ), __( 'This person has never been enrolled in the course.', 'rooster-lms' ) );
+			return array(
+				'body' => Ui::empty_state( __( 'Not a learner of this course', 'rooster-lms' ), __( 'This person has never been enrolled in the course.', 'rooster-lms' ) ),
+				'menu' => '',
+			);
 		}
 		$snap   = Services::progress_repo()->for_user( $user_id, array( $course_id ) )[ $course_id ] ?? null;
 		$status = null === $snap ? ProgressStatus::NOT_STARTED : $snap->status;
@@ -92,12 +101,25 @@ final class LearnerProgress {
 			. '</dl>';
 		$items  = self::items( $course_id, $user_id, $enrolment->cycle );
 		if ( array() === $items ) {
-			return $html . Ui::empty_state( __( 'The course has no lessons yet', 'rooster-lms' ) );
+			return array(
+				'body' => $html . Ui::empty_state( __( 'The course has no lessons yet', 'rooster-lms' ) ),
+				'menu' => '',
+			);
 		}
 		$attempts = self::attempts( $course_id, $user_id, $enrolment->cycle );
-		$body     = '';
+		$may      = EnrolmentStatus::ACTIVE === $enrolment->status && LearnerActions::may_act( $course_id );
+		$left     = count( array_filter( $items, static fn( array $i ): bool => $i['required'] && ProgressStatus::COMPLETED !== $i['status'] ) );
+		$done     = ProgressStatus::COMPLETED === $status;
+		$menu     = '';
+		if ( $may ) {
+			$user = get_userdata( $user_id );
+			$name = $user instanceof \WP_User ? (string) $user->display_name : '';
+			$menu = RowActions::menu( LearnerActions::learner_items( $course_id, $user_id, $name, $status, $left ), $name );
+		}
+		$body = '';
 		foreach ( $items as $item ) {
 			$label = Kinds::label( $item['kind'] );
+			$last  = $item['required'] && 1 === $left && ProgressStatus::COMPLETED !== $item['status'];
 			$body .= '<tr data-item="' . esc_attr( (string) $item['item'] ) . '" data-status="' . esc_attr( $item['status']->slug() ) . '">'
 				. '<td><span class="rooster-lms-course-learners__item">' . KindIcon::labelled( $item['kind'], $label ) . ' <span>' . esc_html( $item['title'] ) . '</span></span>'
 				. ( '' !== $item['section'] ? '<br /><span class="rooster-lms-muted">' . esc_html( $item['section'] ) . '</span>' : '' )
@@ -107,21 +129,25 @@ final class LearnerProgress {
 				. '<td>' . esc_html( self::when( $item['completed'] ) ) . '</td>'
 				. '<td>' . esc_html( null === $item['score'] ? '—' : Screen::percent( $item['score'] ) ) . '</td>'
 				. '<td>' . esc_html( $item['attempts'] > 0 ? Format::number( $item['attempts'] ) : '—' ) . '</td>'
-				. '<td>' . esc_html( $item['seconds'] > 0 ? self::duration( $item['seconds'] ) : '—' ) . '</td></tr>';
+				. '<td>' . esc_html( $item['seconds'] > 0 ? self::duration( $item['seconds'] ) : '—' ) . '</td>'
+				. ( $may ? '<td class="rooster-lms-course-learners__actions">' . RowActions::menu( LearnerActions::item_items( $course_id, $user_id, $item['item'], $item['status'], $last, $done ), $item['title'] ) . '</td>' : '' )
+				. '</tr>';
 		}
-		return $html . DataTable::bare(
-			array(
-				__( 'Lesson', 'rooster-lms' ),
-				__( 'Required', 'rooster-lms' ),
-				__( 'Status', 'rooster-lms' ),
-				__( 'Completed', 'rooster-lms' ),
-				new Column( 'score', __( 'Score', 'rooster-lms' ), false, 'end' ),
-				new Column( 'attempts', __( 'Attempts', 'rooster-lms' ), false, 'end' ),
-				new Column( 'time', __( 'Time spent', 'rooster-lms' ), false, 'end' ),
-			),
-			$body,
-			'rooster-lms-course-learners__progress',
-			__( 'The learner\'s progress in each lesson', 'rooster-lms' )
+		$head = array(
+			__( 'Lesson', 'rooster-lms' ),
+			__( 'Required', 'rooster-lms' ),
+			__( 'Status', 'rooster-lms' ),
+			__( 'Completed', 'rooster-lms' ),
+			new Column( 'score', __( 'Score', 'rooster-lms' ), false, 'end' ),
+			new Column( 'attempts', __( 'Attempts', 'rooster-lms' ), false, 'end' ),
+			new Column( 'time', __( 'Time spent', 'rooster-lms' ), false, 'end' ),
+		);
+		if ( $may ) {
+			$head[] = new Column( 'actions', __( 'Actions', 'rooster-lms' ), false, 'end', false, true, false, true );
+		}
+		return array(
+			'body' => $html . DataTable::bare( $head, $body, 'rooster-lms-course-learners__progress', __( 'The learner\'s progress in each lesson', 'rooster-lms' ) ),
+			'menu' => $menu,
 		);
 	}
 

@@ -54,6 +54,28 @@ span.rooster-admin-reason {
 	@apply mt-1;
 }
 
+/* ── The range (0.78.0): the browser's slider in the section's accent, its value beside it, 16rem with the value. ── */
+.rooster-admin-range {
+	@apply inline-flex max-w-full items-center gap-3 align-middle;
+}
+
+.rooster-admin .rooster-admin-range__input {
+	@apply m-0 h-5 w-52 max-w-full flex-auto cursor-pointer bg-transparent p-0;
+	accent-color: var(--ra-accent);
+
+	@variant focus-visible {
+		@apply ra-ring rounded-full;
+	}
+
+	@variant disabled {
+		@apply cursor-not-allowed opacity-60;
+	}
+}
+
+.rooster-admin-range__value {
+	@apply min-w-10 flex-none text-end text-sm font-medium text-foreground tabular-nums;
+}
+
 /* ── The colour field: the swatch and its hex, 10rem in all, one look everywhere. ─────────────────────────────── */
 .rooster-admin-colour {
 	@apply inline-flex max-w-full items-center gap-1.5 align-middle;
@@ -324,6 +346,12 @@ span.rooster-admin-reason {
 
 .rooster-admin-change__sep {
 	@apply text-secondary-foreground;
+}
+
+/* Its link in the chrome's link colour, which reads in both schemes (0.80.1): the page's rule for plain links leaves
+   the library's own classes out, so WordPress's blue stayed on the dark scheme (3.54:1 on its card). */
+a.rooster-admin-change__link {
+	@apply text-link;
 }
 
 /* ── A secret (FR18): masked, monospace, 40rem, Replace beside it. ────────────────────────────────────────────── */

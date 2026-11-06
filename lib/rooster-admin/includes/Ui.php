@@ -50,8 +50,9 @@ final class Ui {
 			. ( in_array( $opts['size'] ?? '', array( 'sm', 'lg' ), true ) ? ' rooster-admin-button--' . $opts['size'] : '' )
 			. ( ! empty( $opts['block'] ) ? ' rooster-admin-button--block' : '' )
 			. ( ! empty( $opts['icon_only'] ) ? ' rooster-admin-button--icon' : '' )
+			. ( ! empty( $opts['done'] ) ? ' is-done' : '' )
 			. ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' );
-		$icon    = '' !== (string) ( $opts['icon'] ?? '' ) ? Icons::svg( (string) $opts['icon'], ! empty( $opts['icon_only'] ) ? 16 : 15 ) : '';
+		$icon    ='' !== (string) ( $opts['icon'] ?? '' ) ? Icons::svg( (string) $opts['icon'], ! empty( $opts['icon_only'] ) ? 16 : 15 ) : '';
 		$text    = ! empty( $opts['icon_only'] ) ? '<span class="screen-reader-text">' . esc_html( $label ) . '</span>' : esc_html( $label );
 		$attrs   = is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array();
 		$attrs   = array( 'class' => $class ) + $attrs;
@@ -619,7 +620,7 @@ final class Ui {
 		$meta    = (string) ( $opts['meta'] ?? '' );
 		$desc    = (string) ( $opts['description'] ?? '' );
 		$board   = (string) ( $opts['board'] ?? '' );
-		$tools   = (string) ( $opts['aside'] ?? '' ) . (string) ( $opts['actions'] ?? '' ) . ( '' !== $board ? Board::reset_button( $board, true ) : '' ) . (string) ( $opts['pin'] ?? '' );
+		$tools   = (string) ( $opts['aside'] ?? '' ) . (string) ( $opts['actions'] ?? '' ) . ( '' !== $board ? Board::edit_button( $board, true ) . Board::reset_button( $board, true ) : '' ) . (string) ( $opts['pin'] ?? '' );
 		$class   = trim( 'rooster-admin-card rooster-admin-pagehead' . ( ! empty( $opts['record'] ) ? ' is-record' : '' ) . ' ' . (string) ( $opts['class'] ?? '' ) );
 		return '<div class="' . esc_attr( $class ) . '"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '><div class="rooster-admin-card__head">'
 			. '<h1 class="rooster-admin-pagehead__title"' . ( '' !== $id ? ' id="' . esc_attr( $id . '-title' ) . '"' : '' ) . '>'
@@ -996,6 +997,88 @@ final class Ui {
 			}
 		}
 		return '' === $html ? '' : '<div class="rooster-admin-table__actions">' . $html . '</div>';
+	}
+
+	public static function row_menu( array $items, array $opts = array() ): string {
+		$items = array_values( array_filter( $items, static fn( $item ): bool => is_array( $item ) && '' !== (string) ( $item['label'] ?? '' ) ) );
+		if ( array() === $items ) {
+			return '';
+		}
+		usort( $items, static fn( array $a, array $b ): int => (int) ! empty( $a['destructive'] ) <=> (int) ! empty( $b['destructive'] ) );
+		$id   = '' !== (string) ( $opts['id'] ?? '' ) ? (string) $opts['id'] : wp_unique_id( 'rooster-admin-rowmenu-' );
+		$row  = (string) ( $opts['name'] ?? '' );
+		$name = (string) ( $opts['label'] ?? '' );
+		if ( '' === $name ) {
+			/* translators: %s: what the actions act on (a row's name: "Lesson 3"). */
+			$name = '' !== $row ? sprintf( __( 'Actions for %s', 'rooster-lms' ), $row ) : __( 'Actions', 'rooster-lms' );
+		}
+		$list    = '';
+		$dialogs = '';
+		$run     = null;
+		$grouped = false;
+		foreach ( $items as $i => $item ) {
+			$group = (string) ( $item['group'] ?? '' );
+			$key   = ( ! empty( $item['destructive'] ) ? 'd' : 'n' ) . '|' . $group;
+			if ( $key !== $run ) {
+				$list   .= ( $grouped ? '</div>' : '' ) . ( null !== $run ? '<div class="rooster-admin-rowmenu__sep" role="separator"></div>' : '' );
+				$grouped = '' !== $group;
+				$list   .= $grouped ? '<div class="rooster-admin-rowmenu__group" role="group" aria-label="' . esc_attr( $group ) . '"><span class="rooster-admin-rowmenu__head" aria-hidden="true">' . esc_html( $group ) . '</span>' : '';
+				$run     = $key;
+			}
+			$list    .= self::row_menu_item( $item, $id . '-' . $i );
+			$dialogs .= (string) ( $item['dialog'] ?? '' );
+		}
+		$list  .= $grouped ? '</div>' : '';
+		$button = self::button(
+			$name,
+			array(
+				'variant'   => 'ghost',
+				'size'      => 'sm',
+				'icon'      => 'ellipsis-vertical',
+				'icon_only' => true,
+				'class'     => 'rooster-admin-rowmenu__button',
+				'attrs'     => array(
+					'popovertarget' => $id,
+					'aria-haspopup' => 'menu',
+					'aria-expanded' => 'false',
+					'aria-controls' => $id,
+				),
+			)
+		);
+		if ( function_exists( 'wp_enqueue_script' ) ) {
+			wp_enqueue_script( 'rooster-admin-row-menu' );
+			wp_enqueue_style( 'rooster-admin-row-menu' );
+		}
+		return '<div class="rooster-admin-rowmenu" data-ra-rowmenu="">' . $button
+			. '<div class="rooster-admin-rowmenu__list" id="' . esc_attr( $id ) . '" popover="auto" role="menu" aria-label="' . esc_attr( $name ) . '">' . $list . '</div>'
+			. $dialogs . '</div>';
+	}
+
+	private static function row_menu_item( array $item, string $id ): string {
+		$reason   = (string) ( $item['reason'] ?? '' );
+		$disabled = ! empty( $item['disabled'] ) || '' !== $reason;
+		$note     = $disabled && '' !== $reason ? $reason : (string) ( $item['description'] ?? '' );
+		$given    = is_array( $item['attrs'] ?? null ) ? $item['attrs'] : array();
+		$given    = $disabled ? array_intersect_key( $given, array( 'id' => true ) ) : $given;
+		$attrs    = array(
+			'class' => 'rooster-admin-rowmenu__item' . ( ! empty( $item['destructive'] ) ? ' is-destructive' : '' ) . ( $disabled ? ' is-disabled' : '' ),
+			'role'  => 'menuitem',
+		);
+		$text     = '<span class="rooster-admin-rowmenu__label">' . esc_html( (string) $item['label'] ) . '</span>';
+		if ( '' !== $note ) {
+			$attrs['aria-describedby'] = trim( (string) ( $given['aria-describedby'] ?? '' ) . ' ' . $id . '-note' );
+			$text                     .= '<span class="rooster-admin-rowmenu__note" id="' . esc_attr( $id . '-note' ) . '" aria-hidden="true">' . esc_html( $note ) . '</span>';
+		}
+		$attrs += $given;
+		$inner  = ( '' !== (string) ( $item['icon'] ?? '' ) ? Icons::svg( (string) $item['icon'], 15, 'rooster-admin-rowmenu__icon' ) : '' ) . '<span class="rooster-admin-rowmenu__text">' . $text . '</span>';
+		$url    = (string) ( $item['url'] ?? '' );
+		if ( $disabled ) {
+			return '<button' . self::attrs( array( 'type' => 'button' ) + $attrs + array( 'aria-disabled' => 'true' ) ) . '>' . $inner . '</button>';
+		}
+		if ( '' !== $url ) {
+			return '<a' . self::attrs( array( 'href' => $url ) + $attrs ) . '>' . $inner . '</a>';
+		}
+		return '<button' . self::attrs( array( 'type' => 'button' ) + $attrs ) . '>' . $inner . '</button>';
 	}
 
 	public static function combo( string $name, array $options, $value = '', array $opts = array() ): string {
@@ -1489,6 +1572,8 @@ final class Ui {
 			$html .= '<th class="rooster-admin-table__th is-' . esc_attr( $type ) . ( $stick && 0 === $i ? ' is-first' : '' ) . self::col_classes( $col ) . '" scope="col"' . ( '' !== $sort && 'none' !== $sort ? ' aria-sort="' . ( 'asc' === $sort ? 'ascending' : 'descending' ) . '"' : '' ) . '>';
 			if ( isset( $col['sort'] ) && '' !== (string) ( $col['sort_url'] ?? '' ) ) {
 				$html .= '<a class="rooster-admin-table__sort' . ( '' !== $sort && 'none' !== $sort ? ' is-on' : '' ) . '" href="' . esc_url( (string) $col['sort_url'] ) . '" data-ra-sort="' . esc_attr( (string) ( $col['key'] ?? '' ) ) . '" data-ra-sort-type="' . esc_attr( self::sort_type( $col ) ) . '">' . esc_html( (string) $col['label'] ) . Icons::ui( 'caret', 12 ) . '</a>';
+			} elseif ( 'actions' === $type ) {
+				$html .= '<span class="screen-reader-text">' . esc_html( '' !== (string) ( $col['label'] ?? '' ) ? (string) $col['label'] : __( 'Actions', 'rooster-lms' ) ) . '</span>';
 			} else {
 				$html .= esc_html( (string) $col['label'] );
 			}

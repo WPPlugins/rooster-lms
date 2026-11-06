@@ -46,6 +46,28 @@ final class RowActions {
 		return '<div class="row-actions rooster-lms-row-actions">' . $html . '</div>';
 	}
 
+	public static function menu( array $items, string $name ): string {
+		if ( ! \RoosterLMS\UI\Ui::kit_markup() ) {
+			return self::html( $items );
+		}
+		$menu = array();
+		foreach ( $items as $item ) {
+			if ( ! is_array( $item ) || '' === (string) ( $item['label'] ?? '' ) || '' === (string) ( $item['url'] ?? '' ) ) {
+				continue;
+			}
+			$confirm = (string) ( $item['confirm'] ?? '' );
+			$asks    = '' !== $confirm ? \RoosterLMS\UI\Ui::confirm( $confirm, (string) $item['label'], ! empty( $item['destructive'] ) ) : null;
+			$menu[]  = array(
+				'label'       => (string) $item['label'],
+				'url'         => (string) $item['url'],
+				'destructive' => ! empty( $item['destructive'] ),
+				'attrs'       => null !== $asks ? $asks['attrs'] : array(),
+				'dialog'      => null !== $asks ? $asks['dialog'] : '',
+			);
+		}
+		return array() === $menu ? '' : \Rooster\Admin\Ui::row_menu( $menu, array( 'name' => $name ) );
+	}
+
 	public static function buttons( array $items ): string {
 		$html = '';
 		if ( \RoosterLMS\UI\Ui::kit_markup() ) {

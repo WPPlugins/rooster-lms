@@ -52,6 +52,32 @@ final class Fields {
 		return '<span class="rooster-admin-colour' . ( '' === $hex ? ' is-empty' : '' ) . '" data-ra-colour=""><input' . Ui::attrs( $picker ) . ' />' . $text . '</span>';
 	}
 
+	public static function range( string $name, $value, array $opts = array() ): string {
+		$id   = (string) ( $opts['id'] ?? $name );
+		$min  = is_numeric( $opts['min'] ?? null ) ? (float) $opts['min'] : 0.0;
+		$max  = is_numeric( $opts['max'] ?? null ) ? (float) $opts['max'] : 100.0;
+		$step = is_numeric( $opts['step'] ?? null ) && (float) $opts['step'] > 0 ? (float) $opts['step'] : 1.0;
+		$now  = max( $min, min( $max, is_numeric( $value ) ? (float) $value : $min ) );
+		$unit = (string) ( $opts['unit'] ?? '' );
+		$num  = static fn( float $n ): string => rtrim( rtrim( number_format( $n, 4, '.', '' ), '0' ), '.' );
+		wp_enqueue_script( 'rooster-admin-fields' );
+		$slider = array(
+			'type'             => 'range',
+			'class'            => 'rooster-admin-range__input',
+			'id'               => '' !== $id ? $id : null,
+			'name'             => '' !== $name ? $name : null,
+			'min'              => $num( $min ),
+			'max'              => $num( $max ),
+			'step'             => $num( $step ),
+			'value'            => $num( $now ),
+			'aria-label'       => '' !== (string) ( $opts['aria-label'] ?? '' ) ? (string) $opts['aria-label'] : null,
+			'aria-describedby' => ! empty( $opts['help'] ) ? $id . '-help' : null,
+			'disabled'         => ! empty( $opts['disabled'] ),
+			'data-ra-range'    => '',
+		) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		return '<span class="rooster-admin-range"><input' . Ui::attrs( $slider ) . ' /><output class="rooster-admin-range__value"' . ( '' !== $id ? ' for="' . esc_attr( $id ) . '"' : '' ) . ' data-ra-range-unit="' . esc_attr( $unit ) . '">' . esc_html( $num( $now ) . $unit ) . '</output></span>';
+	}
+
 	public static function hex( string $value ): string {
 		$value = strtolower( trim( $value ) );
 		$value = '' !== $value && '#' !== $value[0] ? '#' . $value : $value;

@@ -490,12 +490,14 @@ final class Assets {
 
 	private static bool $boot = false;
 
+	public const BOOT_PRIORITY = 11;
+
 	public static function enqueue_boot(): void {
 		if ( self::$boot ) {
 			return;
 		}
 		self::$boot = true;
-		add_action( 'wp_footer', array( self::class, 'print_boot_data' ), 2 );
+		add_action( 'wp_footer', array( self::class, 'print_boot_data' ), self::BOOT_PRIORITY );
 	}
 
 	public static function boot_enqueued(): bool {

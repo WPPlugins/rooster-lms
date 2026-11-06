@@ -82,18 +82,22 @@ final class Account {
 	}
 
 	private static function login(): string {
+		$back = \RoosterLMS\Account\LoginPost::back();
 		$form = wp_login_form(
 			array(
 				'echo'           => false,
-				'redirect'       => Request::url(),
+				'redirect'       => '' !== $back ? $back : Request::url(),
 				'form_id'        => 'rooster-lms-account-login',
 				'label_username' => __( 'Username or e-mail address', 'rooster-lms' ),
 				'remember'       => true,
+				'value_username' => \RoosterLMS\Account\LoginPost::typed(),
 			)
 		);
 		$form = str_replace( 'class="button button-primary"', 'class="button button-primary wp-element-button rooster-lms-button rooster-lms-button--primary"', (string) $form );
+		$form = \RoosterLMS\Account\LoginPost::to_this_page( $form );
 		$html = '<div class="rooster-lms-card rooster-lms-account-page__login"><div class="rooster-lms-card__body">'
 			. '<h2 class="rooster-lms-account-page__title">' . esc_html__( 'Log in to your account', 'rooster-lms' ) . '</h2>'
+			. \RoosterLMS\Account\LoginPost::error_html()
 			. $form
 			. '<p class="rooster-lms-account-page__login-links"><a href="' . esc_url( wp_lostpassword_url( Request::url() ) ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a>';
 		if ( get_option( 'users_can_register' ) ) {

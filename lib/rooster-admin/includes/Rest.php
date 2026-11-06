@@ -173,7 +173,7 @@ final class Rest {
 			return new \WP_Error( 'rooster_admin_product', __( 'Unknown product.', 'rooster-lms' ), array( 'status' => 400 ) );
 		}
 		if ( null !== $value ) {
-			if ( strlen( (string) wp_json_encode( $value ) ) > Prefs::MAX_BYTES ) {
+			if ( strlen( (string) wp_json_encode( $value ) ) > ( Prefs::BOARDS === $key ? Board::VALUE_BYTES : Prefs::MAX_BYTES ) ) {
 				return new \WP_Error( 'rooster_admin_value', __( 'The value is too large.', 'rooster-lms' ), array( 'status' => 400 ) );
 			}
 			$value = self::clean( $registry, $key, $value, $def );

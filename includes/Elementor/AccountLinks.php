@@ -169,7 +169,7 @@ final class AccountLinks {
 		$title = self::text( $settings, 'loginLabel', __( 'Log in', 'rooster-lms' ) );
 		$title = 1 === substr_count( $title, '/' ) ? trim( explode( '/', $title, 2 )[0] ) : $title;
 		return '<dialog class="rooster-lms-dialog rooster-lms-account__dialog" id="' . esc_attr( $id ) . '-dialog" data-rl-dialog="login" aria-labelledby="' . esc_attr( $id ) . '-title"' . Markup::ui_attr( 'login-dialog' ) . '>'
-			. '<form class="rooster-lms-account__form" method="post" action="' . esc_url( wp_login_url() ) . '" data-session="' . esc_url( rest_url( 'rooster-lms/v1/session' ) ) . '" novalidate>'
+			. '<form class="rooster-lms-account__form" method="post" action="' . esc_url( \RoosterLMS\Account\LoginPost::dialog_action() ) . '" data-session="' . esc_url( rest_url( 'rooster-lms/v1/session' ) ) . '" novalidate>'
 			. '<div class="rooster-lms-dialog__header"><h2 id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>'
 			. '<button type="button" class="rooster-lms-account__close" data-rl-close>' . CourseSearch::icon( 'close' ) . '<span class="screen-reader-text">' . esc_html__( 'Close', 'rooster-lms' ) . '</span></button></div>'
 			. '<div class="rooster-lms-dialog__body">'

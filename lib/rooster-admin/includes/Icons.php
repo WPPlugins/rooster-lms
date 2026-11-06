@@ -44,6 +44,7 @@ final class Icons {
 		'filter'    => 'list-filter',
 		'columns'   => 'columns-3',
 		'more'      => 'ellipsis',
+		'row-menu'  => 'ellipsis-vertical',
 		'calendar'  => 'calendar',
 		'user'      => 'user',
 		'upload'    => 'upload',

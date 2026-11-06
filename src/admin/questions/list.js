@@ -10,7 +10,7 @@
  * table (List / Table).
  */
 import { useEffect, useReducer, useRef, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
 import { SortableList, moveItem } from '../kit/reorder-list';
 import { Menu } from '../kit/menu';
 import { Badge, Button, Empty, cx } from '../kit/ui';
@@ -547,7 +547,11 @@ export function QuestionList( {
 							className="rl-qd-q__type is-state"
 							tone="warning"
 						>
-							{ __( 'Suspended', 'rooster-lms' ) }
+							{ _x(
+								'Suspended',
+								'a question taken out of delivery',
+								'rooster-lms'
+							) }
 						</Badge>
 					) }
 					<Badge className="rl-qd-q__type" tone={ typeTone( type ) }>

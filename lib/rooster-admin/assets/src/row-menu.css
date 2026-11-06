@@ -1,0 +1,10 @@
+/*
+ * A row's menu (0.79.0, Ui::row_menu(); CONTRACT §8.5): the list and its items, compiled on its own (assets/row-menu.css)
+ * and loaded with assets/row-menu.js by the first menu a screen prints (or rooster_admin_table_assets( array(
+ * 'row-menu' ) )), so the common path pays nothing (the owner's rule). The wrapper's one rule, which the first paint needs, stays in
+ * chrome.css (kit/table-more.css); the list is hidden until opened, so this sheet may come with the page's footer.
+ */
+
+@reference "./chrome.css";
+
+@import "./kit/row-menu.css";

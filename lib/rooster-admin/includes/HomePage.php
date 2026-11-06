@@ -286,35 +286,26 @@ final class HomePage {
 			. '<span class="rooster-admin-summary__icon" aria-hidden="true">i</span><div class="rooster-admin-summary__text">'
 			. '<h2 id="rooster-admin-catalogue-title">' . esc_html( $title ) . '</h2><p>' . esc_html( $lead ) . '</p>'
 			. '<p class="rooster-admin-summary__filter" data-ra-filter-note=""' . ( array() === $selected ? ' hidden' : '' ) . '>' . esc_html__( 'Showing the functions of the roles chosen under "For:" in the menu bar.', 'rooster-lms' ) . '</p>'
-			. '</div><button type="button" class="rooster-admin-summary__reset is-tip-end" data-ra-reset="" aria-label="' . esc_attr__( 'Reset layout', 'rooster-lms' ) . '" data-ra-tip="' . esc_attr__( 'Reset the layout: every block back to its own place and width, as the product arranged them.', 'rooster-lms' ) . '">' . Icons::ui( 'reset', 20 ) . '</button></div>';
+			. '</div>' . Board::edit_button( 'home', true ) . '<button type="button" class="rooster-admin-summary__reset is-tip-end" data-ra-reset="" aria-label="' . esc_attr__( 'Reset layout', 'rooster-lms' ) . '" data-ra-tip="' . esc_attr__( 'Reset the layout: every block back to its own place and width, as the product arranged them.', 'rooster-lms' ) . '">' . Icons::ui( 'reset', 20 ) . '</button></div>';
 		$columns = array();
 		foreach ( $layout as $column ) {
-			$units = array();
+			$blocks = array();
 			foreach ( $column as $key ) {
-				$units[] = Board::unit( self::block( $registry, $product, $key, $sections[ $key ], $selected ) );
+				$blocks[] = self::block( $registry, $product, $key, $sections[ $key ], $selected );
 			}
-			$columns[] = $units;
+			$columns[] = $blocks;
 		}
-		$band   = array(
-			'key'         => 'catalogue',
-			'title'       => '',
-			'description' => '',
-			'cols'        => self::COLUMNS,
-			'ratio'       => '',
-			'rows'        => false,
-			'fixed'       => false,
-			'full'        => false,
-			'min'         => self::MIN,
-			'cards'       => array_merge( array(), ...$columns ),
-			'columns'     => $columns,
-		);
-		$html .= Board::html(
+		$html .= Board::render(
 			'home',
-			array( $band ),
 			array(
-				'store' => 'layout',
-				'reset' => false,
-			)
+				array(
+					'key'     => 'catalogue',
+					'cols'    => self::COLUMNS,
+					'min'     => self::MIN,
+					'columns' => $columns,
+				),
+			),
+			array( 'reset' => false )
 		) . self::rest( $product, Personas::sections( $product, $sections, $selected )['folded'], $sections );
 		return $html . '<p class="rooster-admin-home__none" data-ra-none=""' . ( self::any_match( $product, $visible, $selected ) ? ' hidden' : '' ) . '>' . esc_html__( 'Nothing here for the chosen roles. Choose "Everything" under "For:" in the menu bar.', 'rooster-lms' ) . '</p></section>';
 	}

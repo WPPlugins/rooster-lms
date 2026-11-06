@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.77.0';
+	public const VERSION = '0.80.3';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
@@ -353,6 +353,17 @@ final class Library {
 				'strategy'  => 'defer',
 			)
 		);
+		wp_register_style( 'rooster-admin-row-menu', self::asset( 'assets/row-menu' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
+		wp_register_script(
+			'rooster-admin-row-menu',
+			self::asset( 'assets/row-menu' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_register_script(
 			'rooster-admin-fields',
 			self::asset( 'assets/fields' . self::suffix() . '.js' ),
@@ -377,14 +388,15 @@ final class Library {
 		}
 		wp_enqueue_script( 'rooster-admin-table' );
 		$handles = array(
-			'local'   => 'rooster-admin-table-local',
-			'edit'    => 'rooster-admin-table-edit',
-			'move'    => 'rooster-admin-board',
-			'filters' => Filters::HANDLE,
-			'counts'  => 'rooster-admin-table-counts',
-			'totals'  => 'rooster-admin-table-totals',
-			'cards'   => 'rooster-admin-table-cards',
-			'twin'    => 'rooster-admin-table-twin',
+			'local'    => 'rooster-admin-table-local',
+			'edit'     => 'rooster-admin-table-edit',
+			'move'     => 'rooster-admin-board',
+			'filters'  => Filters::HANDLE,
+			'counts'   => 'rooster-admin-table-counts',
+			'totals'   => 'rooster-admin-table-totals',
+			'cards'    => 'rooster-admin-table-cards',
+			'twin'     => 'rooster-admin-table-twin',
+			'row-menu' => 'rooster-admin-row-menu',
 		);
 		foreach ( array_intersect_key( $handles, array_flip( $parts ) ) as $part => $handle ) {
 			if ( 'cards' === $part ) {
@@ -392,12 +404,15 @@ final class Library {
 				continue;
 			}
 			wp_enqueue_script( $handle );
-			if ( 'filters' === $part ) {
+			if ( 'filters' === $part || 'row-menu' === $part ) {
 				wp_enqueue_style( $handle );
 			}
 		}
 		if ( in_array( 'twin', $parts, true ) ) {
 			Icons::need( array( 'chevron-down', 'check', 'minus' ) );
+		}
+		if ( in_array( 'row-menu', $parts, true ) ) {
+			Icons::need( array( 'ellipsis-vertical' ) );
 		}
 		Icons::need( $icons );
 		if ( in_array( 'move', $parts, true ) && '' === self::$registry->current_product() && ! self::$board_words ) {

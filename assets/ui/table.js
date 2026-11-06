@@ -958,6 +958,41 @@
 			.finally( () => button.removeAttribute( 'aria-busy' ) );
 	}
 
+	// An export link's filters, sort and search set to the table's current ones (the academy's Admissions export, 6 Nov
+	// 2026): the filters and the sort from the address (rest mode keeps it current, replaceState), the search from its
+	// box (never in the address). A filter left empty leaves the link.
+	function refreshExportLink( frame, link ) {
+		const args = stateOf( frame ).args;
+		if ( ! args || ! root.URL ) {
+			return;
+		}
+		try {
+			const url = new URL( link.href, root.location.href );
+			const here = new URL( root.location.href ).searchParams;
+			Object.keys( args.filters || {} )
+				.map( ( key ) => args.filters[ key ] )
+				.concat( [ args.orderby, args.order ] )
+				.filter( Boolean )
+				.forEach( ( name ) => {
+					[ name, name + '[]' ].forEach( ( n ) => {
+						url.searchParams.delete( n );
+						here.getAll( n ).forEach( ( v ) =>
+							url.searchParams.append( n, v )
+						);
+					} );
+				} );
+			if ( args.search ) {
+				const input = searchInput( frame );
+				const typed = input ? input.value : searches.get( frame ) || '';
+				url.searchParams.delete( args.search );
+				if ( typed ) {
+					url.searchParams.set( args.search, typed );
+				}
+			}
+			link.href = url.toString();
+		} catch ( e ) {}
+	}
+
 	function closeMenus( except ) {
 		root.document
 			.querySelectorAll( '[data-rl-columns][aria-expanded="true"]' )
@@ -1024,6 +1059,12 @@
 			event.preventDefault();
 			clearSelection( frame );
 			return;
+		}
+		// An export link (ExportLink::URL) names the filters of the page it was drawn on; R64 redraws the rows and
+		// never the toolbar, so the file followed the old filters. They go on the link from the address now.
+		const exportLink = target.closest( 'a[data-rl-export-url]' );
+		if ( exportLink ) {
+			refreshExportLink( frame, exportLink );
 		}
 		// The library's export (0.76.0, columns => visible): a link naming the request's columns argument
 		// (data-rl-export-columns) gets the shown columns' keys, in their order, before it is followed.

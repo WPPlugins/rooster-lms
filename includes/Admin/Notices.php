@@ -29,7 +29,7 @@ final class Notices {
 
 	private const DETAIL_ITEMS_SHOWN = 20;
 
-	private const BULK_KEYS = array( 'bulk_archived', 'bulk_restored', 'bulk_deleted', 'bulk_trashed', 'w2_bulk_updated', 'cs_learners_removed' );
+	private const BULK_KEYS = array( 'bulk_archived', 'bulk_restored', 'bulk_deleted', 'bulk_trashed', 'w2_bulk_updated', 'cs_learners_removed', 'cs_course_marked', 'cs_course_marked_completed' );
 
 	private const KEYS = array(
 		'org_saved'                     => 'success',
@@ -304,6 +304,12 @@ final class Notices {
 		'cs_import_started'             => 'success',
 		'cs_import_nobody'              => 'error',
 		'cs_import_bad_file'            => 'error',
+		'cs_item_completed'             => 'success',
+		'cs_item_completed_course'      => 'success',
+		'cs_item_uncompleted'           => 'success',
+		'cs_item_unchanged'             => 'info',
+		'cs_course_marked'              => 'success',
+		'cs_course_marked_completed'    => 'success',
 		'qx_import_bad_file'            => 'error',
 		'qx_import_empty'               => 'error',
 		'qx_import_expired'             => 'warning',
@@ -376,6 +382,10 @@ final class Notices {
 			'catalogue_saved' => __( 'Catalogue saved.', 'rooster-lms' ),
 			'grant_added' => __( 'Course assigned.', 'rooster-lms' ),
 			'cs_import_bad_file' => __( 'Nothing was imported: choose a CSV or Excel file (.csv, .xlsx) of up to 2 MB.', 'rooster-lms' ),
+			'cs_item_completed' => __( 'The lesson is marked as completed.', 'rooster-lms' ),
+			'cs_item_completed_course' => __( 'The lesson is marked as completed, and the course is completed too.', 'rooster-lms' ),
+			'cs_item_uncompleted' => __( 'The lesson is marked as not completed.', 'rooster-lms' ),
+			'cs_item_unchanged' => __( 'Nothing changed: the lesson already had that status.', 'rooster-lms' ),
 			'qx_import_bad_file' => __( 'Nothing was imported: choose the Excel file (.xlsx, up to 10 MB) of "Excel: a sheet per quiz".', 'rooster-lms' ),
 			'qx_import_empty' => __( 'Nothing was imported: no sheet of the file has the columns of "Excel: a sheet per quiz" (Quiz ID, Question ID, Type, Question).', 'rooster-lms' ),
 			'qx_import_expired' => __( 'Nothing was imported: the preview has expired or was applied already. Upload the file again.', 'rooster-lms' ),
@@ -762,6 +772,13 @@ final class Notices {
 				$out .= $n[1] > 0 ? ' ' . sprintf( _n( '%s was a learner already.', '%s were learners already.', $n[1], 'rooster-lms' ), $num( 1 ) ) : '';
 				/* translators: %s: number of people. */
 				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s could not be added.', '%s could not be added.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
+			case 'cs_course_marked':
+			case 'cs_course_marked_completed':
+				/* translators: %s: number of lessons. */
+				$out  = sprintf( _n( '%s lesson marked as completed.', '%s lessons marked as completed.', $n[0], 'rooster-lms' ), $num( 0 ) );
+				$out .= 'cs_course_marked_completed' === $key ? ' ' . __( 'The course is completed.', 'rooster-lms' ) : '';
+				/* translators: %s: number of lessons. */
+				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s could not be marked.', '%s could not be marked.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
 			case 'cs_learners_removed':
 				/* translators: %s: number of learners. */
 				$out = sprintf( _n( '%s learner removed from the course. Their progress and certificates are kept.', '%s learners removed from the course. Their progress and certificates are kept.', $n[0], 'rooster-lms' ), $num( 0 ) );

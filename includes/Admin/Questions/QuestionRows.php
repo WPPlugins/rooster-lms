@@ -400,7 +400,7 @@ final class QuestionRows {
 				'sort' => (string) $position,
 			),
 			'type'       => array(
-				'html' => self::type_badge( $type ) . ( null !== $row && QuestionState::SUSPENDED->value === (int) $row['state'] ? ' ' . Ui::badge( __( 'Suspended', 'rooster-lms' ), 'warning sm' ) : '' ),
+				'html' => self::type_badge( $type ) . ( null !== $row && QuestionState::SUSPENDED->value === (int) $row['state'] ? ' ' . Ui::badge( _x( 'Suspended', 'a question taken out of delivery', 'rooster-lms' ), 'warning sm' ) : '' ),
 				'sort' => $type->label(),
 			),
 			'points'     => array(

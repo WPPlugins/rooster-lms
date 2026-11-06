@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rooster LMS 1.2.0\n"
+"Project-Id-Version: Rooster LMS 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rooster-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-03T08:31:27+00:00\n"
+"POT-Creation-Date: 2026-11-06T14:01:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rooster-lms\n"
 
 #. Plugin Name of the plugin
 #: rooster-lms.php
-#: includes/Account/AccountModule.php:68
+#: includes/Account/AccountModule.php:69
 #: includes/Admin/AdminMenuSections.php:1040
 #: includes/Admin/Home/StatusRows.php:115
 #: includes/Blocks/BlockRegistry.php:158
@@ -68,7 +68,7 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:267
 #: includes/Admin/SettingsPage.php:769
 #: includes/Blocks/Render/Account.php:102
-#: includes/Blocks/Render/Account.php:331
+#: includes/Blocks/Render/Account.php:336
 #: includes/Elementor/AccountLinks.php:129
 #: includes/Elementor/AccountLinks.php:196
 msgid "My account"
@@ -90,7 +90,7 @@ msgstr ""
 #: includes/Admin/BulkEnrolPage.php:576
 #: includes/Admin/CertificatesPage.php:55
 #: includes/Admin/CertificateTemplatesPage.php:82
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:289
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:290
 #: includes/Admin/Courses/CoursesPage.php:164
 #: includes/Admin/FavouritesRatingsPage.php:458
 #: includes/Admin/Home/data/capabilities.php:56
@@ -259,8 +259,8 @@ msgid "Learning area"
 msgstr ""
 
 #: includes/Account/AccountMenu.php:164
-#: includes/Blocks/Render/Account.php:323
-#: includes/Blocks/Render/Account.php:365
+#: includes/Blocks/Render/Account.php:328
+#: includes/Blocks/Render/Account.php:370
 #: includes/Elementor/AccountLinks.php:130
 msgid "Log out"
 msgstr ""
@@ -281,7 +281,7 @@ msgstr ""
 #: includes/Admin/Home/TrialCard.php:297
 #: includes/Admin/Home/TrialCard.php:383
 #: includes/Admin/Home/TrialCard.php:420
-#: includes/Blocks/Render/Account.php:318
+#: includes/Blocks/Render/Account.php:323
 #: includes/Blocks/Render/OrgAnswers.php:255
 #: includes/Display/Render/CourseFiles.php:96
 #: includes/Events/CalendarLinks.php:254
@@ -298,7 +298,7 @@ msgstr ""
 #: lib/rooster-admin/includes/helpers.php:283
 #: lib/rooster-admin/includes/HomePage.php:379
 #: lib/rooster-admin/includes/HomePage.php:384
-#: lib/rooster-admin/includes/Ui.php:106
+#: lib/rooster-admin/includes/Ui.php:109
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -311,40 +311,40 @@ msgid "Learner mode"
 msgstr ""
 
 #: includes/Account/AccountMode.php:66
-#: includes/Blocks/Render/Account.php:278
+#: includes/Blocks/Render/Account.php:283
 msgid "Instructor mode"
 msgstr ""
 
-#: includes/Account/AccountModule.php:55
+#: includes/Account/AccountModule.php:56
 msgid "Account page"
 msgstr ""
 
-#: includes/Account/AccountModule.php:73
+#: includes/Account/AccountModule.php:74
 msgid "Learners have an account page"
 msgstr ""
 
-#: includes/Account/AccountModule.php:76
+#: includes/Account/AccountModule.php:77
 msgid "Every \"My account\" link opens the Rooster account page."
 msgstr ""
 
-#: includes/Account/AccountModule.php:82
+#: includes/Account/AccountModule.php:83
 msgid "Choose an account page for your learners"
 msgstr ""
 
-#: includes/Account/AccountModule.php:85
+#: includes/Account/AccountModule.php:86
 msgid "Without an account page, the \"My account\" links of Rooster LMS open the login page."
 msgstr ""
 
-#: includes/Account/AccountModule.php:86
+#: includes/Account/AccountModule.php:87
 msgid "Choose or create the account page"
 msgstr ""
 
-#: includes/Account/AccountModule.php:115
-#: includes/Account/AccountModule.php:143
+#: includes/Account/AccountModule.php:116
+#: includes/Account/AccountModule.php:144
 msgid "Rooster LMS: announcements"
 msgstr ""
 
-#: includes/Account/AccountModule.php:147
+#: includes/Account/AccountModule.php:148
 #: includes/Account/Render/Announcements.php:144
 #: includes/Admin/Courses/CoursesPage.php:433
 #: includes/Admin/Courses/CoursesTree.php:129
@@ -375,7 +375,7 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: includes/Account/AccountModule.php:151
+#: includes/Account/AccountModule.php:152
 #: includes/Account/Render/Announcements.php:146
 #: includes/Blocks/Render/OrgRegistrationFields.php:572
 #: includes/Community/Privacy.php:75
@@ -390,7 +390,7 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: includes/Account/AccountModule.php:155
+#: includes/Account/AccountModule.php:156
 #: includes/Account/Render/Announcements.php:166
 #: includes/Admin/CertificateTemplatesPage.php:162
 #: includes/Admin/Courses/CoursesPage.php:651
@@ -424,13 +424,34 @@ msgstr ""
 #: includes/Account/Charts.php:95
 #: includes/Account/Charts.php:170
 #: includes/Account/Render/ScopeForm.php:78
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:471
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:472
 #: includes/Admin/FavouritesRatingsPage.php:168
 #: includes/Admin/Home/data/cards/course_learners.php:65
 #: includes/Admin/Plans/OrgPlanTab.php:125
 #: includes/Admin/Plans/PlansPage.php:495
 #: includes/Blocks/Render/OrgFavourites.php:194
 msgid "Period"
+msgstr ""
+
+#: includes/Account/LoginPost.php:85
+#: includes/Rest/FrontController.php:249
+msgid "The login form expired. Try again."
+msgstr ""
+
+#: includes/Account/LoginPost.php:120
+#: includes/Rest/FrontController.php:244
+msgid "Log in from this site."
+msgstr ""
+
+#: includes/Account/LoginPost.php:135
+#: includes/Rest/FrontController.php:258
+msgid "Enter your username or e-mail address and your password."
+msgstr ""
+
+#: includes/Account/LoginPost.php:169
+#: includes/Account/LoginPost.php:172
+#: includes/Rest/FrontController.php:269
+msgid "The username, e-mail address or password is not correct."
 msgstr ""
 
 #: includes/Account/ProfileService.php:70
@@ -496,7 +517,7 @@ msgstr ""
 
 #: includes/Account/Render/Analytics.php:54
 #: includes/Admin/AdminMenuSections.php:916
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:581
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:582
 #: includes/Admin/Home/data/capabilities.php:994
 msgid "Engagement"
 msgstr ""
@@ -508,12 +529,12 @@ msgstr ""
 #: includes/Admin/BulkEnrolPage.php:225
 #: includes/Admin/BulkEnrolPage.php:499
 #: includes/Admin/BulkEnrolPage.php:575
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:133
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:216
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:531
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:542
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:632
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:639
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:134
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:217
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:532
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:543
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:634
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:641
 #: includes/Admin/Courses/CoursesTree.php:157
 #: includes/Admin/Courses/CoursesTree.php:1024
 #: includes/Admin/FeedbackReportPage.php:313
@@ -584,9 +605,9 @@ msgstr ""
 #: includes/Account/Render/Analytics.php:368
 #: includes/Account/Render/LearnerDashboard.php:51
 #: includes/Account/Render/StaffDashboard.php:84
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:532
-#: includes/Admin/CourseLearners/LearnerProgress.php:121
-#: includes/Admin/CourseLearners/LearnerProgress.php:148
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:533
+#: includes/Admin/CourseLearners/LearnerProgress.php:143
+#: includes/Admin/CourseLearners/LearnerProgress.php:184
 #: includes/Admin/CurriculumMetaBox.php:1153
 #: includes/Admin/Tables/OrgProgressTable.php:117
 #: includes/Blocks/PathMarkup.php:544
@@ -618,7 +639,7 @@ msgstr ""
 #: includes/Account/Render/Analytics.php:244
 #: includes/Account/Render/LearnerDashboard.php:52
 #: includes/Admin/AdminModule.php:480
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:535
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:536
 #: includes/Admin/CourseLearners/CourseStats.php:205
 #: includes/Admin/Home/data/cards/certificates.php:49
 #: includes/Admin/SettingsPage.php:272
@@ -652,7 +673,7 @@ msgstr ""
 #: includes/Account/Render/Analytics.php:270
 #: includes/Account/Render/Analytics.php:305
 #: includes/Account/Render/StaffDashboard.php:82
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:534
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:535
 #: includes/Blocks/PathMarkup.php:554
 #: includes/Blocks/Render/CourseOutline.php:217
 #: includes/Blocks/Render/OrgDashboard.php:85
@@ -667,7 +688,7 @@ msgstr ""
 #: includes/Account/Render/Analytics.php:306
 #: includes/Account/Render/LearnerDashboard.php:50
 #: includes/Account/Render/StaffDashboard.php:83
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:533
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:534
 #: includes/Assessment/AttemptStatus.php:44
 #: includes/Blocks/Render/CourseOutline.php:215
 #: includes/Blocks/Render/CourseOutline.php:279
@@ -888,7 +909,7 @@ msgstr ""
 #: includes/Admin/TimingPage.php:357
 #: includes/Admin/TimingPage.php:380
 #: includes/Assessment/Reports/AnswersViews.php:56
-#: includes/Blocks/Render/Account.php:223
+#: includes/Blocks/Render/Account.php:228
 #: includes/Blocks/Render/OrgAnswers.php:169
 #: includes/Blocks/Render/OrgDashboard.php:80
 #: includes/Blocks/Render/OrgMembers.php:176
@@ -951,7 +972,7 @@ msgstr ""
 
 #: includes/Account/Render/Announcements.php:143
 #: includes/Account/Render/ScopeForm.php:80
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:473
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:474
 #: includes/Admin/FeedbackReportPage.php:180
 #: lib/rooster-admin/includes/Filters.php:443
 #: lib/rooster-admin/includes/Filters.php:444
@@ -1268,7 +1289,7 @@ msgstr ""
 #: includes/Admin/TimingPage.php:200
 #: includes/Assessment/PolicyLevel.php:67
 #: includes/Assessment/Reports/AnswersViews.php:57
-#: includes/Blocks/Render/Account.php:252
+#: includes/Blocks/Render/Account.php:257
 #: includes/Blocks/Render/CertificateVerify.php:120
 #: includes/Blocks/Render/OrgAssessments.php:385
 #: includes/Blocks/Render/OrgPortal.php:436
@@ -1341,7 +1362,7 @@ msgid "Custom"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:79
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:472
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:473
 #: includes/Admin/FeedbackReportPage.php:179
 #: includes/Admin/FeedbackReportPage.php:397
 #: includes/Admin/OrgTabs.php:1109
@@ -1370,13 +1391,13 @@ msgstr ""
 #: includes/Account/Render/ScopeForm.php:87
 #: includes/Admin/AnswersPage.php:331
 #: includes/Admin/AnswersPage.php:353
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:468
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:469
 #: includes/Admin/FavouritesRatingsPage.php:173
 #: includes/Admin/FeedbackReportPage.php:181
 #: includes/Admin/LiveCalendarTab.php:197
 #: includes/Admin/Questions/AllQuestions.php:152
 #: includes/Admin/TimingPage.php:223
-#: includes/Blocks/Render/Account.php:254
+#: includes/Blocks/Render/Account.php:259
 #: includes/Blocks/Render/OrgAnswers.php:171
 #: includes/Blocks/Render/OrgMatrix.php:152
 #: includes/Blocks/Render/OrgPortal.php:605
@@ -1403,7 +1424,7 @@ msgid "Profile"
 msgstr ""
 
 #: includes/Account/Render/SettingsSection.php:46
-#: includes/Elementor/AccountLinks.php:268
+#: includes/Elementor/AccountLinks.php:270
 #: includes/Registration/Front/Fields.php:48
 msgid "Password"
 msgstr ""
@@ -1436,7 +1457,7 @@ msgstr ""
 
 #: includes/Account/Render/SettingsSection.php:53
 #: includes/Account/Render/StaffDashboard.php:93
-#: includes/Blocks/Render/Account.php:199
+#: includes/Blocks/Render/Account.php:204
 msgid "My organisations"
 msgstr ""
 
@@ -1732,7 +1753,7 @@ msgstr ""
 #: lib/rooster-admin/includes/Filters.php:322
 #: lib/rooster-admin/includes/Filters.php:350
 #: lib/rooster-admin/includes/Filters.php:956
-#: lib/rooster-admin/includes/Ui.php:2764
+#: lib/rooster-admin/includes/Ui.php:2887
 #: build/admin/org-builder-invite.js:1
 msgid "Yes"
 msgstr ""
@@ -1776,7 +1797,7 @@ msgstr ""
 #: lib/rooster-admin/includes/Filters.php:323
 #: lib/rooster-admin/includes/Filters.php:351
 #: lib/rooster-admin/includes/Filters.php:957
-#: lib/rooster-admin/includes/Ui.php:2764
+#: lib/rooster-admin/includes/Ui.php:2887
 #: build/admin/org-builder-invite.js:1
 msgid "No"
 msgstr ""
@@ -1862,7 +1883,7 @@ msgstr ""
 
 #: includes/Account/Sections.php:191
 #: includes/Admin/AdminMenuSections.php:324
-#: includes/Admin/CourseLearners/LearnerProgress.php:119
+#: includes/Admin/CourseLearners/LearnerProgress.php:141
 #: includes/Admin/MA/GradebookPage.php:180
 #: includes/Admin/MA/Tables/GradebookTable.php:159
 #: includes/Admin/Tables/CourseLearnersTable.php:123
@@ -1876,7 +1897,7 @@ msgstr ""
 #: includes/Reports/Export/ReportExport.php:87
 #: includes/Rest/OfferingsController.php:656
 #: lib/rooster-admin/includes/Chrome.php:1209
-#: lib/rooster-admin/includes/Ui.php:2798
+#: lib/rooster-admin/includes/Ui.php:2921
 #: build/blocks/grading-queue/index.js:1
 #: build/blocks/org-assessments/index.js:1
 #: build/blocks/org-branding/index.js:1
@@ -2552,7 +2573,8 @@ msgstr ""
 #: includes/Admin/AdminPost.php:80
 #: includes/Admin/Bulk.php:100
 #: includes/Admin/CertificatesPage.php:200
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:824
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:826
+#: includes/Admin/CourseLearners/LearnerActions.php:229
 #: includes/Admin/Courses/CoursesPage.php:299
 #: includes/Admin/Courses/CoursesPage.php:304
 #: includes/Admin/MA/GradebookPage.php:153
@@ -2943,7 +2965,7 @@ msgstr ""
 #: includes/Admin/MA/CommunityPage.php:216
 #: includes/Admin/MA/CommunityPage.php:408
 #: includes/Admin/Quizzes/QuizzesPage.php:348
-#: includes/Admin/RowActions.php:240
+#: includes/Admin/RowActions.php:270
 #: includes/Admin/Tables/CertTemplatesTable.php:497
 #: includes/Admin/Tables/LiveSessionsTable.php:492
 #: build/admin/course-builder-moderation.js:5
@@ -3260,7 +3282,7 @@ msgstr ""
 #: includes/Admin/CurriculumMetaBox.php:1230
 #: includes/Admin/CurriculumMetaBox.php:1356
 #: includes/Admin/CurriculumMetaBox.php:1397
-#: includes/Admin/Home/DemoCard.php:98
+#: includes/Admin/Home/DemoCard.php:101
 #: includes/Admin/InstructorsBox.php:122
 #: includes/Admin/Lessons/LessonsPage.php:466
 #: includes/Admin/Lessons/LessonsPage.php:827
@@ -3383,7 +3405,7 @@ msgstr ""
 #: includes/Admin/MA/Tables/QuestionCategoriesTable.php:184
 #: includes/Admin/Quizzes/QuizList.php:996
 #: includes/Admin/Quizzes/QuizzesPage.php:573
-#: includes/Admin/RowActions.php:214
+#: includes/Admin/RowActions.php:244
 #: includes/Admin/Skills/SkillsPage.php:244
 #: includes/Admin/Structure/CohortsPage.php:314
 #: includes/Admin/Tables/CertificatesTable.php:424
@@ -3406,7 +3428,7 @@ msgstr ""
 #: includes/Admin/Questions/QuestionRows.php:614
 #: includes/Admin/Questions/QuestionsPage.php:335
 #: includes/Admin/Questions/QuestionsPage.php:504
-#: includes/Admin/RowActions.php:228
+#: includes/Admin/RowActions.php:258
 #: includes/Admin/Skills/SkillsPage.php:254
 #: includes/Blocks/Render/OrgAssessments.php:214
 #: includes/Blocks/Render/OrgRegistrationFields.php:640
@@ -3446,7 +3468,7 @@ msgstr ""
 #: includes/Admin/MA/Tables/QuestionCategoriesTable.php:184
 #: includes/Admin/OrgOfferings.php:742
 #: includes/Admin/OrgTabs.php:961
-#: includes/Admin/RowActions.php:202
+#: includes/Admin/RowActions.php:232
 #: includes/Admin/Skills/SkillsPage.php:249
 #: includes/Admin/Tables/UnitsTable.php:626
 #: includes/Blocks/Render/OrgAssessments.php:600
@@ -3459,7 +3481,7 @@ msgstr ""
 
 #: includes/Admin/Bulk.php:84
 #: includes/Admin/Courses/CoursesTree.php:993
-#: includes/Admin/RowActions.php:251
+#: includes/Admin/RowActions.php:281
 #: includes/Admin/Tables/OrgsTable.php:249
 #: includes/Blocks/Render/OrgDashboard.php:314
 #: build/admin/org-builder-ui.js:16
@@ -3693,7 +3715,7 @@ msgstr ""
 
 #: includes/Admin/BulkEnrolPage.php:514
 #: includes/Messages/Placeholders.php:123
-#: lib/rooster-admin/includes/Ui.php:2280
+#: lib/rooster-admin/includes/Ui.php:2403
 #: build/admin/questions-skill-depth.js:3
 msgid "Total"
 msgstr ""
@@ -4178,7 +4200,7 @@ msgstr ""
 #: includes/UI/TreeTable.php:538
 #: lib/rooster-admin/includes/Chrome.php:1218
 #: lib/rooster-admin/includes/States.php:120
-#: lib/rooster-admin/includes/Ui.php:741
+#: lib/rooster-admin/includes/Ui.php:744
 #: build/admin/course-builder-lesson-app.js:4
 #: build/admin/course-builder.js:3
 #: build/admin/course-builder.js:5
@@ -4223,7 +4245,7 @@ msgid "Confirm and save"
 msgstr ""
 
 #: includes/Admin/Confirmation.php:131
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:714
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:716
 #: includes/Admin/Courses/CoursesPage.php:443
 #: includes/Admin/Home/TrialCard.php:229
 #: includes/Admin/Home/TrialCard.php:234
@@ -4254,16 +4276,16 @@ msgstr ""
 #: includes/Invitations/Panel.php:271
 #: includes/Learn/QaView.php:506
 #: includes/Live/Lesson/LessonView.php:748
-#: includes/UI/Assets.php:1010
-#: includes/UI/Assets.php:1072
+#: includes/UI/Assets.php:1019
+#: includes/UI/Assets.php:1081
 #: includes/UI/DataTable.php:750
 #: includes/UI/TreeTable.php:528
 #: includes/UI/Ui.php:661
-#: lib/rooster-admin/includes/Board.php:1030
+#: lib/rooster-admin/includes/Board.php:1315
 #: lib/rooster-admin/includes/Chrome.php:1199
 #: lib/rooster-admin/includes/Feedback.php:175
-#: lib/rooster-admin/includes/Ui.php:1571
-#: lib/rooster-admin/includes/Ui.php:1613
+#: lib/rooster-admin/includes/Ui.php:1694
+#: lib/rooster-admin/includes/Ui.php:1736
 #: build/admin/course-builder-curriculum.js:3
 #: build/admin/course-builder-faq.js:5
 #: build/admin/course-builder-faq.js:11
@@ -4368,7 +4390,7 @@ msgstr ""
 #: includes/Elementor/ControlMap.php:926
 #: includes/Elementor/ControlMap.php:1129
 #: includes/UI/AccessMatrix.php:406
-#: lib/rooster-admin/includes/Ui.php:1765
+#: lib/rooster-admin/includes/Ui.php:1888
 #: build/admin/course-builder-settings-live.js:2
 #: build/admin/course-builder-settings-live.js:7
 #: build/admin/course-builder-settings-people.js:3
@@ -4566,7 +4588,7 @@ msgid "A course that stops using it gets the built-in certificate. Certificates 
 msgstr ""
 
 #: includes/Admin/Connections/CertificateTemplateCoursesBox.php:473
-#: includes/Admin/Notices.php:502
+#: includes/Admin/Notices.php:513
 #: includes/Admin/Persons/PersonsNotice.php:122
 #: includes/Admin/Plans/PlanNotice.php:117
 msgid "Nothing changed."
@@ -4653,7 +4675,7 @@ msgstr ""
 #: includes/Admin/Connections/CourseConnectionsBox.php:355
 #: includes/Admin/Connections/PersonsTile.php:109
 #: includes/Admin/MA/Tables/BanksTable.php:223
-#: includes/Admin/Notices.php:1113
+#: includes/Admin/Notices.php:1131
 #: includes/Admin/Questions/QuestionRows.php:1038
 #: includes/Messages/NotifierBridge.php:183
 #, php-format
@@ -4718,11 +4740,11 @@ msgstr ""
 #. translators: 1: a filter, 2: its value ("Status: Low").
 #: includes/Admin/Connections/CourseConnectionsBox.php:499
 #: includes/Admin/Connections/CourseConnectionsBox.php:845
-#: includes/Admin/Notices.php:1106
+#: includes/Admin/Notices.php:1124
 #: includes/Admin/Questions/QuestionRows.php:1110
 #: includes/Admin/Questions/QuestionsPage.php:405
 #: includes/Admin/StarterSurveys.php:44
-#: includes/Blocks/Render/Account.php:189
+#: includes/Blocks/Render/Account.php:194
 #: includes/Blocks/Render/MarkComplete.php:220
 #: includes/Blocks/Render/OrgMembers.php:184
 #: includes/Blocks/Render/OrgStructure.php:409
@@ -4731,7 +4753,7 @@ msgstr ""
 #: lib/rooster-admin/includes/Chrome.php:521
 #: lib/rooster-admin/includes/Filters.php:484
 #: lib/rooster-admin/includes/Filters.php:896
-#: lib/rooster-admin/includes/Ui.php:2619
+#: lib/rooster-admin/includes/Ui.php:2742
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -4964,8 +4986,8 @@ msgid "Asked at"
 msgstr ""
 
 #: includes/Admin/Connections/CourseConnectionsBox.php:927
-#: includes/Admin/CourseLearners/LearnerProgress.php:118
-#: includes/Admin/CourseLearners/LearnerProgress.php:147
+#: includes/Admin/CourseLearners/LearnerProgress.php:140
+#: includes/Admin/CourseLearners/LearnerProgress.php:183
 #: includes/Admin/Courses/CoursesPage.php:435
 #: includes/Admin/Courses/CoursesPage.php:703
 #: includes/Admin/Courses/CoursesPage.php:755
@@ -5207,13 +5229,13 @@ msgstr ""
 msgid "Instructors with a profile: %s"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:217
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:218
 #: includes/Admin/Courses/CoursesTree.php:1025
 #: includes/Admin/Home/data/cards/course_learners.php:28
 msgid "Statistics"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:218
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:219
 #: includes/Admin/Courses/CoursesTree.php:1026
 #: includes/Admin/Home/data/cards/course_learners.php:22
 #: includes/Admin/Home/data/cards/course_learners.php:85
@@ -5224,11 +5246,11 @@ msgstr ""
 msgid "Grades"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:268
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:269
 msgid "Sorry, you are not allowed to see the learners of this course."
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:286
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:287
 #: includes/Admin/Home/data/cards/course_builder.php:168
 #: includes/Admin/MA/GradebookPage.php:69
 #: includes/Admin/MA/GradebookPage.php:92
@@ -5236,12 +5258,12 @@ msgstr ""
 msgid "Choose a course"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:287
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:288
 msgid "Open a course's learners, statistics and grades from its row in the Courses list, or from the Designer."
 msgstr ""
 
 #. translators: %d: course ID.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:354
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:355
 #: includes/Admin/Questions/QuestionRows.php:871
 #: includes/Admin/Quizzes/QuizActions.php:174
 #: includes/Admin/Quizzes/QuizList.php:573
@@ -5250,96 +5272,96 @@ msgstr ""
 msgid "Course #%d"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:362
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:363
 #: includes/Admin/MA/Tables/PointsLedgerTable.php:96
 #: includes/Blocks/Render/OrgProgress.php:531
 msgid "All learners"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:371
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:641
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:372
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:643
 #: includes/Admin/Home/data/cards/orgs.php:494
 msgid "Add learners"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:379
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:380
 msgid "Import CSV"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:390
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:391
 msgid "Edit the course"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:400
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:401
 #, php-format
 msgid "Statistics of “%s”"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:402
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:403
 #, php-format
 msgid "Grades of “%s”"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:404
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:405
 #, php-format
 msgid "Learners of “%s”"
 msgstr ""
 
 #. translators: %s: course title.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:425
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:426
 #, php-format
 msgid "Sections of “%s”"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:483
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:484
 msgid "Engagement by lesson"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:501
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:502
 msgid "Enrolments per day"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:501
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:502
 msgid "Completions per day"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:502
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:503
 msgid "Enrolments per week"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:502
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:503
 msgid "Completions per week"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:503
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:504
 msgid "Enrolments per month"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:503
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:504
 msgid "Completions per month"
 msgstr ""
 
 #. translators: 1: first day, 2: last day.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:507
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:508
 #, php-format
 msgid "From %1$s to %2$s."
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:546
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:547
 #: includes/Admin/Tables/OrgProgressTable.php:149
 #: includes/Blocks/Render/OrgProgress.php:652
 msgid "Former learners"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:552
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:553
 msgid "Learners shown"
 msgstr ""
 
 #. translators: %d: user ID.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:577
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:578
 #: includes/Admin/QuizScreens.php:224
 #: includes/Admin/Tables/CohortMembersTable.php:421
 #: includes/Admin/Tables/CohortProgrammeMembersTable.php:375
@@ -5357,49 +5379,50 @@ msgid "Deleted user #%d"
 msgstr ""
 
 #. translators: %s: learner name.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:601
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:603
 #, php-format
 msgid "Progress of %s"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:626
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:628
 msgid "Search users by name or e-mail…"
 msgstr ""
 
 #. translators: %s: the most learners one request may add.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:630
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:632
 #, php-format
 msgid "Each person gets the course at site level, as Bulk enrol gives it; people already enrolled are left as they are. Up to %s at a time."
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:641
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:643
 msgid "Add to the course"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:655
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:657
 msgid "CSV or Excel"
 msgstr ""
 
 #. translators: %s: the most rows a list may hold.
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:660
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:662
 #, php-format
 msgid "One learner per row, in the first column: their e-mail address, login or user ID (a header row is fine). Up to %s rows; the accounts must exist. The enrolment runs in the background, as Bulk enrol does, and its progress shows here."
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:663
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:670
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:665
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:672
 msgid "List of learners"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:672
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:674
 msgid "Import learners"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:672
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:674
 msgid "Import and enrol"
 msgstr ""
 
-#: includes/Admin/CourseLearners/CourseLearnersPage.php:732
+#: includes/Admin/CourseLearners/CourseLearnersPage.php:734
+#: includes/Admin/CourseLearners/LearnerActions.php:226
 msgid "That course does not exist."
 msgstr ""
 
@@ -5473,28 +5496,65 @@ msgstr ""
 msgid "Of the current learners"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:112
+#: includes/Admin/CourseLearners/LearnerActions.php:97
+msgid "Mark as completed"
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerActions.php:101
+msgid "This is the last required lesson left: the course completes too, with its certificate and messages, as when the learner finishes it. Mark it as completed?"
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerActions.php:107
+msgid "Mark as not completed"
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerActions.php:111
+msgid "The lesson goes back to in progress. The course stays completed, with its certificate: to take it again, restart the course. Mark the lesson as not completed?"
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerActions.php:132
+msgid "Mark the course completed"
+msgstr ""
+
+#. translators: 1: number of lessons, 2: learner name.
+#: includes/Admin/CourseLearners/LearnerActions.php:137
+#, php-format
+msgid "Mark the %1$s required lesson left as completed for %2$s? The course completes, with its certificate and messages, as when the learner finishes it."
+msgid_plural "Mark the %1$s required lessons left as completed for %2$s? The course completes, with its certificate and messages, as when the learner finishes it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/CourseLearners/LearnerActions.php:142
+msgid "Restart the course"
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerActions.php:146
+#: includes/Admin/Tables/OrgProgressTable.php:390
+msgid "Start a new cycle of this course for the learner? Their progress starts again from zero; the earlier round stays as history."
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerProgress.php:132
 msgid "Not a learner of this course"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:112
+#: includes/Admin/CourseLearners/LearnerProgress.php:132
 msgid "This person has never been enrolled in the course."
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:117
+#: includes/Admin/CourseLearners/LearnerProgress.php:139
 #: includes/Admin/CurriculumMetaBox.php:1006
 #: includes/Admin/CurriculumMetaBox.php:1018
 msgid "Enrolment"
 msgstr ""
 
 #. translators: 1: items done, 2: required items.
-#: includes/Admin/CourseLearners/LearnerProgress.php:119
+#: includes/Admin/CourseLearners/LearnerProgress.php:141
 #, php-format
 msgid "%1$s of %2$s required"
 msgstr ""
 
 #. translators: 1: items done, 2: required items.
-#: includes/Admin/CourseLearners/LearnerProgress.php:120
+#: includes/Admin/CourseLearners/LearnerProgress.php:142
 #: includes/Admin/MA/Tables/QaTable.php:126
 #: includes/Admin/Tables/CourseLearnersTable.php:122
 #: includes/Admin/Tables/OrgProgressTable.php:118
@@ -5504,7 +5564,7 @@ msgstr ""
 msgid "Last activity"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:122
+#: includes/Admin/CourseLearners/LearnerProgress.php:144
 #: includes/Admin/Tables/OfferingRosterTable.php:102
 #: includes/H5P/Privacy.php:55
 #: includes/H5P/Privacy.php:75
@@ -5523,12 +5583,12 @@ msgstr ""
 msgid "Cycle"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:126
+#: includes/Admin/CourseLearners/LearnerProgress.php:149
 msgid "The course has no lessons yet"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:136
-#: includes/Admin/CourseLearners/LearnerProgress.php:146
+#: includes/Admin/CourseLearners/LearnerProgress.php:171
+#: includes/Admin/CourseLearners/LearnerProgress.php:182
 #: includes/Admin/CurriculumMetaBox.php:1395
 #: includes/Admin/Lessons/LessonRows.php:378
 #: includes/Admin/Questions/QuestionRows.php:1257
@@ -5552,7 +5612,7 @@ msgstr ""
 msgid "Required"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:136
+#: includes/Admin/CourseLearners/LearnerProgress.php:171
 #: includes/Admin/Courses/CoursesPage.php:439
 #: includes/Admin/Courses/CoursesTree.php:1224
 #: includes/Admin/Lessons/LessonRows.php:378
@@ -5564,7 +5624,7 @@ msgstr ""
 msgid "Optional"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:145
+#: includes/Admin/CourseLearners/LearnerProgress.php:181
 #: includes/Admin/CurriculumMetaBox.php:1395
 #: includes/Admin/Lists/ListExports.php:117
 #: includes/Admin/LivePage.php:1140
@@ -5591,7 +5651,7 @@ msgstr ""
 msgid "Lesson"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:149
+#: includes/Admin/CourseLearners/LearnerProgress.php:185
 #: includes/Admin/ReleasePage.php:408
 #: includes/Admin/Tables/AttemptsTable.php:96
 #: includes/Admin/Tables/ReevalRowsTable.php:56
@@ -5606,7 +5666,7 @@ msgstr ""
 msgid "Score"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:150
+#: includes/Admin/CourseLearners/LearnerProgress.php:186
 #: includes/Admin/Home/data/cards/attempts.php:21
 #: includes/Admin/OrgAssessments.php:232
 #: includes/Admin/PolicyForm.php:94
@@ -5629,16 +5689,54 @@ msgstr ""
 msgid "Attempts"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:151
+#: includes/Admin/CourseLearners/LearnerProgress.php:187
 msgid "Time spent"
 msgstr ""
 
-#: includes/Admin/CourseLearners/LearnerProgress.php:155
+#. translators: %s: what the actions act on (a row's name: "Lesson 3").
+#: includes/Admin/CourseLearners/LearnerProgress.php:190
+#: includes/Admin/ImportPage.php:716
+#: includes/Admin/LiveCourseBox.php:169
+#: includes/Admin/MA/GradeScalesPage.php:215
+#: includes/Admin/MA/Tables/AssignmentQueueTable.php:89
+#: includes/Admin/OrgAssessments.php:234
+#: includes/Admin/OrgAssessments.php:489
+#: includes/Admin/OrgsPage.php:707
+#: includes/Admin/OrgTabs.php:830
+#: includes/Admin/OrgTabs.php:1111
+#: includes/Admin/OrgTabs.php:1451
+#: includes/Admin/Persons/PersonPage.php:476
+#: includes/Admin/Persons/PersonPage.php:565
+#: includes/Admin/Persons/PersonPage.php:644
+#: includes/Admin/ReleasePage.php:291
+#: includes/Admin/Tables/CertificatesTable.php:146
+#: includes/Admin/Tables/CertificatesTable.php:157
+#: includes/Admin/Tables/GradingTable.php:87
+#: includes/Admin/Tables/LiveSessionsTable.php:162
+#: includes/Admin/Tables/PlanAssignmentsTable.php:86
+#: includes/Blocks/Render/MyCertificates.php:110
+#: includes/Blocks/Render/OrgAssessments.php:217
+#: includes/Blocks/Render/OrgAssessments.php:326
+#: includes/Blocks/Render/OrgAssessments.php:603
+#: includes/Blocks/Tables/PortalMembersTable.php:288
+#: includes/Blocks/Tables/PortalOfferingsTable.php:148
+#: includes/Commerce/WooCommerce/SellBox.php:245
+#: includes/CourseBuilder/Portal/TeachingList.php:156
+#: includes/UI/TreeTable.php:502
+#: lib/rooster-admin/includes/Ui.php:1517
+#: build/admin/category-tree.js:11
+#: build/admin/course-builder-settings-access.js:10
+#: build/admin/course-builder-settings-people.js:1
+#: build/admin/org-builder.js:73
+msgid "Actions"
+msgstr ""
+
+#: includes/Admin/CourseLearners/LearnerProgress.php:193
 msgid "The learner's progress in each lesson"
 msgstr ""
 
 #. translators: 1: attempt number, 2: score, 3: result or status.
-#: includes/Admin/CourseLearners/LearnerProgress.php:188
+#: includes/Admin/CourseLearners/LearnerProgress.php:227
 #, php-format
 msgid "Attempt %1$s · %2$s · %3$s"
 msgstr ""
@@ -5646,7 +5744,7 @@ msgstr ""
 #. translators: %s: seconds.
 #. translators: %s: number of seconds, e.g. 12.3.
 #. translators: %s: a duration in seconds.
-#: includes/Admin/CourseLearners/LearnerProgress.php:235
+#: includes/Admin/CourseLearners/LearnerProgress.php:274
 #: includes/Admin/Questions/QuestionRows.php:568
 #: includes/Admin/Skills/SkillsPage.php:267
 #: includes/Admin/TimingPage.php:562
@@ -5658,7 +5756,7 @@ msgstr ""
 
 #. translators: %s: minutes.
 #. translators: %s: number of minutes.
-#: includes/Admin/CourseLearners/LearnerProgress.php:240
+#: includes/Admin/CourseLearners/LearnerProgress.php:279
 #: includes/Blocks/LiveMarkup.php:344
 #, php-format
 msgid "%s min"
@@ -5666,7 +5764,7 @@ msgstr ""
 
 #. translators: 1: hours, 2: minutes (two digits).
 #. translators: 1: hours, 2: minutes.
-#: includes/Admin/CourseLearners/LearnerProgress.php:243
+#: includes/Admin/CourseLearners/LearnerProgress.php:282
 #: includes/Blocks/LiveMarkup.php:352
 #, php-format
 msgid "%1$s h %2$s min"
@@ -5833,8 +5931,8 @@ msgid "Search lessons and quizzes"
 msgstr ""
 
 #: includes/Admin/Courses/CoursesPage.php:445
-#: includes/UI/Assets.php:945
-#: includes/UI/Assets.php:1570
+#: includes/UI/Assets.php:954
+#: includes/UI/Assets.php:1579
 #: lib/rooster-admin/includes/Chrome.php:1226
 #: build/admin/org-builder-panels.js:11
 msgid "Searching…"
@@ -5847,7 +5945,7 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:447
 #: includes/Admin/MA/Screen.php:63
 #: includes/Blocks/Render/OrgRegistrationFields.php:907
-#: includes/UI/Assets.php:1006
+#: includes/UI/Assets.php:1015
 #: includes/UI/TreeTable.php:541
 #: build/admin/course-builder-content-editor.js:1
 #: build/admin/course-builder-kind-h5p.js:2
@@ -5862,8 +5960,8 @@ msgstr ""
 
 #: includes/Admin/Courses/CoursesPage.php:448
 #: includes/Admin/MA/Screen.php:58
-#: includes/Admin/Notices.php:503
-#: includes/Admin/Notices.php:520
+#: includes/Admin/Notices.php:514
+#: includes/Admin/Notices.php:531
 #: includes/Admin/Persons/PersonsNotice.php:118
 #: includes/Blocks/OrgView.php:179
 #: includes/Blocks/Render/GradingQueue.php:210
@@ -5871,7 +5969,7 @@ msgstr ""
 #: includes/Invitations/Panel.php:218
 #: includes/Messages/CentreView.php:257
 #: includes/Rest/AccountController.php:237
-#: includes/UI/Assets.php:1007
+#: includes/UI/Assets.php:1016
 #: build/admin/skills.js:2
 msgid "Saved."
 msgstr ""
@@ -5937,9 +6035,9 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:462
 #: includes/Admin/Lessons/LessonsPage.php:478
 #: includes/Admin/Quizzes/QuizzesPage.php:766
-#: lib/rooster-admin/includes/Fields.php:527
+#: lib/rooster-admin/includes/Fields.php:565
 #: lib/rooster-admin/includes/States.php:115
-#: lib/rooster-admin/includes/Ui.php:737
+#: lib/rooster-admin/includes/Ui.php:740
 #: build/admin/course-builder-content-editor.js:2
 #: build/admin/course-builder.js:2
 #: build/admin/questions.js:19
@@ -5994,8 +6092,8 @@ msgstr ""
 #: includes/Blocks/Render/OrgMembers.php:689
 #: includes/Blocks/Render/OrgRegistrationFields.php:670
 #: includes/Blocks/Tables/PortalOfferingsTable.php:289
-#: includes/Elementor/AccountLinks.php:263
-#: includes/Elementor/AccountLinks.php:313
+#: includes/Elementor/AccountLinks.php:265
+#: includes/Elementor/AccountLinks.php:315
 #: includes/H5P/Player.php:807
 #: includes/Invitations/Panel.php:237
 #: includes/Learn/QaView.php:180
@@ -6004,9 +6102,9 @@ msgstr ""
 #: includes/UI/TreeTable.php:540
 #: lib/rooster-admin/includes/Chrome.php:1198
 #: lib/rooster-admin/includes/Feedback.php:145
-#: lib/rooster-admin/includes/Ui.php:1558
-#: lib/rooster-admin/includes/Ui.php:1608
-#: lib/rooster-admin/includes/Ui.php:2687
+#: lib/rooster-admin/includes/Ui.php:1681
+#: lib/rooster-admin/includes/Ui.php:1731
+#: lib/rooster-admin/includes/Ui.php:2810
 #: lib/rooster-admin/includes/Welcome.php:119
 #: build/admin/category-tree.js:16
 #: build/admin/course-builder-content-editor.js:3
@@ -6076,9 +6174,9 @@ msgstr[1] ""
 #. translators: %s: number of ordering items.
 #: includes/Admin/Courses/CoursesPage.php:553
 #: lib/rooster-admin/includes/Chrome.php:639
-#: lib/rooster-admin/includes/Ui.php:1683
-#: lib/rooster-admin/includes/Ui.php:2601
-#: lib/rooster-admin/includes/Ui.php:2603
+#: lib/rooster-admin/includes/Ui.php:1806
+#: lib/rooster-admin/includes/Ui.php:2724
+#: lib/rooster-admin/includes/Ui.php:2726
 #: build/blocks/question/index.js:4
 #, php-format,js-format
 msgid "%s item"
@@ -6216,8 +6314,8 @@ msgstr ""
 #: includes/UI/DataTable.php:946
 #: lib/rooster-admin/includes/Filters.php:880
 #: lib/rooster-admin/includes/States.php:311
-#: lib/rooster-admin/includes/Ui.php:2320
-#: lib/rooster-admin/includes/Ui.php:2622
+#: lib/rooster-admin/includes/Ui.php:2443
+#: lib/rooster-admin/includes/Ui.php:2745
 msgid "Clear filters"
 msgstr ""
 
@@ -10023,7 +10121,7 @@ msgstr ""
 #: includes/Live/Calendar/CalendarAssets.php:304
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:123
 #: includes/Newsletter/EventsBlock.php:593
-#: lib/rooster-admin/includes/Ui.php:2246
+#: lib/rooster-admin/includes/Ui.php:2369
 #: build/admin/course-builder-settings-access.js:1
 #: build/admin/org-builder.js:92
 #: build/admin/org-builder.js:96
@@ -12645,27 +12743,27 @@ msgid "See it in action: the demo course"
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:55
-#: includes/Admin/Home/DemoCard.php:84
+#: includes/Admin/Home/DemoCard.php:87
 msgid "Add a demo course to try every question type (each as plain form fields and as an interactive H5P version), the H5P games and interactive lessons, a survey and a demo page. Guests can open it too. You can remove it again with one click."
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:56
-#: includes/Admin/Home/DemoCard.php:87
+#: includes/Admin/Home/DemoCard.php:90
 msgid "Add the demo course"
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:61
-#: includes/Admin/Home/DemoCard.php:99
+#: includes/Admin/Home/DemoCard.php:102
 msgid "The demo course is installed. Open it as a learner would, or look at its quizzes in the Designer."
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:62
-#: includes/Admin/Home/DemoCard.php:101
+#: includes/Admin/Home/DemoCard.php:104
 msgid "Open the demo course"
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:63
-#: includes/Admin/Home/DemoCard.php:102
+#: includes/Admin/Home/DemoCard.php:105
 msgid "Open it in the Designer"
 msgstr ""
 
@@ -12674,20 +12772,20 @@ msgid "Remove the demo course…"
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:65
-#: includes/Admin/Home/DemoCard.php:98
+#: includes/Admin/Home/DemoCard.php:101
 msgid "This deletes the demo course with its lessons, quizzes, learners' attempts and results, its interactive contents and its picture. Nothing else is touched."
 msgstr ""
 
 #: includes/Admin/Home/DemoCard.php:66
-#: includes/Admin/Home/DemoCard.php:104
+#: includes/Admin/Home/DemoCard.php:107
 msgid "Remove the demo course"
 msgstr ""
 
-#: includes/Admin/Home/DemoCard.php:98
+#: includes/Admin/Home/DemoCard.php:101
 msgid "Remove the demo course?"
 msgstr ""
 
-#: includes/Admin/Home/DemoCard.php:123
+#: includes/Admin/Home/DemoCard.php:126
 msgid "Also download the interactive content types that do not come with the plugin from the H5P Hub (h5p.org), such as Interactive Video, Course Presentation and Branching Scenario. This turns the H5P Hub on for this site."
 msgstr ""
 
@@ -13405,8 +13503,9 @@ msgstr ""
 #: includes/Admin/RunView.php:72
 #: includes/Blocks/Render/OrgDashboard.php:194
 #: includes/Blocks/Render/OrgRegistrationFields.php:792
+#: lib/rooster-admin/includes/Board.php:1565
 #: lib/rooster-admin/includes/Feedback.php:184
-#: lib/rooster-admin/includes/Ui.php:1614
+#: lib/rooster-admin/includes/Ui.php:1737
 #: build/admin/course-builder-curriculum.js:15
 #: build/admin/org-builder-invite.js:4
 #: build/admin/org-builder-ui.js:32
@@ -13571,41 +13670,6 @@ msgstr ""
 
 #: includes/Admin/ImportPage.php:715
 msgid "Components"
-msgstr ""
-
-#: includes/Admin/ImportPage.php:716
-#: includes/Admin/LiveCourseBox.php:169
-#: includes/Admin/MA/GradeScalesPage.php:215
-#: includes/Admin/MA/Tables/AssignmentQueueTable.php:89
-#: includes/Admin/OrgAssessments.php:234
-#: includes/Admin/OrgAssessments.php:489
-#: includes/Admin/OrgsPage.php:707
-#: includes/Admin/OrgTabs.php:830
-#: includes/Admin/OrgTabs.php:1111
-#: includes/Admin/OrgTabs.php:1451
-#: includes/Admin/Persons/PersonPage.php:476
-#: includes/Admin/Persons/PersonPage.php:565
-#: includes/Admin/Persons/PersonPage.php:644
-#: includes/Admin/ReleasePage.php:291
-#: includes/Admin/Tables/CertificatesTable.php:146
-#: includes/Admin/Tables/CertificatesTable.php:157
-#: includes/Admin/Tables/GradingTable.php:87
-#: includes/Admin/Tables/LiveSessionsTable.php:162
-#: includes/Admin/Tables/PlanAssignmentsTable.php:86
-#: includes/Blocks/Render/MyCertificates.php:110
-#: includes/Blocks/Render/OrgAssessments.php:217
-#: includes/Blocks/Render/OrgAssessments.php:326
-#: includes/Blocks/Render/OrgAssessments.php:603
-#: includes/Blocks/Tables/PortalMembersTable.php:288
-#: includes/Blocks/Tables/PortalOfferingsTable.php:148
-#: includes/Commerce/WooCommerce/SellBox.php:245
-#: includes/CourseBuilder/Portal/TeachingList.php:156
-#: includes/UI/TreeTable.php:502
-#: build/admin/category-tree.js:11
-#: build/admin/course-builder-settings-access.js:10
-#: build/admin/course-builder-settings-people.js:1
-#: build/admin/org-builder.js:73
-msgid "Actions"
 msgstr ""
 
 #. translators: %s: source name.
@@ -13790,7 +13854,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgRegistrationFields.php:594
 #: includes/Blocks/Render/OrgRegistrationFields.php:789
 #: includes/UI/TreeTable.php:519
-#: lib/rooster-admin/includes/Board.php:1138
+#: lib/rooster-admin/includes/Board.php:1551
 #: build/admin/category-tree.js:6
 #: build/admin/category-tree.js:12
 #: build/admin/course-builder-curriculum.js:28
@@ -13815,7 +13879,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgRegistrationFields.php:594
 #: includes/Blocks/Render/OrgRegistrationFields.php:790
 #: includes/UI/TreeTable.php:520
-#: lib/rooster-admin/includes/Board.php:1139
+#: lib/rooster-admin/includes/Board.php:1552
 #: build/admin/category-tree.js:7
 #: build/admin/category-tree.js:13
 #: build/admin/course-builder-curriculum.js:28
@@ -14138,7 +14202,7 @@ msgstr ""
 #: includes/Admin/Quizzes/QuizList.php:847
 #: includes/Admin/Quizzes/QuizList.php:902
 #: includes/Blocks/Render/OrgDashboard.php:206
-#: lib/rooster-admin/includes/Ui.php:2438
+#: lib/rooster-admin/includes/Ui.php:2561
 #: build/admin/org-builder.js:59
 #, php-format,js-format
 msgid "%1$s of %2$s"
@@ -14860,7 +14924,7 @@ msgstr ""
 
 #: includes/Admin/Lessons/LessonsPage.php:583
 #: includes/Admin/Lessons/LessonsPage.php:641
-#: includes/UI/Assets.php:1577
+#: includes/UI/Assets.php:1586
 #: lib/rooster-admin/includes/Chrome.php:1233
 #: lib/rooster-admin/includes/Filters.php:512
 #: build/admin/org-builder.js:96
@@ -14994,7 +15058,7 @@ msgstr ""
 
 #: includes/Admin/ListOrder.php:190
 #: includes/Admin/MA/Screen.php:59
-#: includes/Admin/Notices.php:508
+#: includes/Admin/Notices.php:519
 #: includes/Admin/Persons/PersonsNotice.php:117
 #: includes/Admin/Persons/PersonsNotice.php:120
 #: includes/Admin/Plans/PlanNotice.php:109
@@ -15133,7 +15197,7 @@ msgstr ""
 #: includes/Admin/Persons/GroupPage.php:325
 #: includes/Admin/Persons/PersonPage.php:279
 #: includes/Admin/Questions/QuestionRows.php:584
-#: includes/Admin/RowActions.php:190
+#: includes/Admin/RowActions.php:220
 #: includes/Admin/Skills/SkillsPage.php:235
 #: includes/Admin/Tables/InvitationsTable.php:645
 #: includes/Admin/Tables/OrgMembersTable.php:1042
@@ -16638,7 +16702,7 @@ msgstr ""
 
 #: includes/Admin/MA/Screen.php:61
 #: includes/UI/TreeTable.php:539
-#: lib/rooster-admin/includes/Ui.php:742
+#: lib/rooster-admin/includes/Ui.php:745
 #: build/admin/questions.js:54
 #: build/admin/questions.js:55
 #: build/admin/questions.js:67
@@ -16652,7 +16716,7 @@ msgstr ""
 
 #. translators: %s: what is loading, in the plural ("orders").
 #: includes/Admin/MA/Screen.php:64
-#: includes/Elementor/AccountLinks.php:314
+#: includes/Elementor/AccountLinks.php:316
 #: includes/Invitations/Panel.php:215
 #: includes/Learn/QaView.php:222
 #: includes/Learn/QaView.php:508
@@ -16660,7 +16724,7 @@ msgstr ""
 #: includes/UI/DataTable.php:746
 #: includes/UI/TreeTable.php:547
 #: lib/rooster-admin/includes/States.php:283
-#: lib/rooster-admin/includes/Ui.php:2617
+#: lib/rooster-admin/includes/Ui.php:2740
 #: build/admin/course-builder-kind-h5p.js:1
 #: build/admin/course-builder-lesson.js:15
 #: build/admin/course-builder-lesson.js:17
@@ -16722,7 +16786,7 @@ msgstr ""
 #: includes/Blocks/Render/MarkComplete.php:216
 #: includes/Learn/QaView.php:306
 #: includes/Live/Calendar/CalendarAssets.php:249
-#: lib/rooster-admin/includes/Ui.php:3308
+#: lib/rooster-admin/includes/Ui.php:3431
 msgid "Next"
 msgstr ""
 
@@ -17391,941 +17455,957 @@ msgstr ""
 msgid "Shared by all languages."
 msgstr ""
 
-#: includes/Admin/Notices.php:478
+#: includes/Admin/Notices.php:485
 msgid "Organisation saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:479
+#: includes/Admin/Notices.php:486
 msgid "Member added."
 msgstr ""
 
-#: includes/Admin/Notices.php:480
+#: includes/Admin/Notices.php:487
 msgid "Member roles saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:481
+#: includes/Admin/Notices.php:488
 msgid "Nothing changed: the member already had those roles."
 msgstr ""
 
-#: includes/Admin/Notices.php:482
+#: includes/Admin/Notices.php:489
 msgid "Member removed. Their courses in this organisation were revoked; their progress is kept."
 msgstr ""
 
-#: includes/Admin/Notices.php:483
+#: includes/Admin/Notices.php:490
 msgid "Catalogue saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:484
+#: includes/Admin/Notices.php:491
 msgid "Course assigned."
 msgstr ""
 
-#: includes/Admin/Notices.php:485
+#: includes/Admin/Notices.php:492
 msgid "Nothing was imported: choose a CSV or Excel file (.csv, .xlsx) of up to 2 MB."
 msgstr ""
 
-#: includes/Admin/Notices.php:486
-msgid "Nothing was imported: choose the Excel file (.xlsx, up to 10 MB) of \"Excel: a sheet per quiz\"."
-msgstr ""
-
-#: includes/Admin/Notices.php:487
-msgid "Nothing was imported: no sheet of the file has the columns of \"Excel: a sheet per quiz\" (Quiz ID, Question ID, Type, Question)."
-msgstr ""
-
-#: includes/Admin/Notices.php:488
-msgid "Nothing was imported: the preview has expired or was applied already. Upload the file again."
-msgstr ""
-
-#: includes/Admin/Notices.php:489
-msgid "There is no import to undo."
-msgstr ""
-
-#: includes/Admin/Notices.php:490
-msgid "Nothing changed: the course was already assigned."
-msgstr ""
-
-#: includes/Admin/Notices.php:491
-msgid "Course revoked. The learner's progress is kept."
-msgstr ""
-
-#: includes/Admin/Notices.php:492
-msgid "No user matches that ID or e-mail address."
-msgstr ""
-
 #: includes/Admin/Notices.php:493
-msgid "The category rebuild is queued. It runs in the background; the counts and the tree are updated when it finishes."
+msgid "The lesson is marked as completed."
 msgstr ""
 
 #: includes/Admin/Notices.php:494
-msgid "Copying the category tree and filings to every translation is queued. It runs in the background."
+msgid "The lesson is marked as completed, and the course is completed too."
 msgstr ""
 
 #: includes/Admin/Notices.php:495
-msgid "The mirror check is done. Its counts are shown under Maintenance."
+msgid "The lesson is marked as not completed."
 msgstr ""
 
 #: includes/Admin/Notices.php:496
-msgid "The counts check is done. Its result is shown under Maintenance."
+msgid "Nothing changed: the lesson already had that status."
 msgstr ""
 
 #: includes/Admin/Notices.php:497
-msgid "The categories were rebuilt and every count is correct now."
+msgid "Nothing was imported: choose the Excel file (.xlsx, up to 10 MB) of \"Excel: a sheet per quiz\"."
 msgstr ""
 
 #: includes/Admin/Notices.php:498
-msgid "The categories were rebuilt, but some counts still differ. They are listed under Maintenance."
+msgid "Nothing was imported: no sheet of the file has the columns of \"Excel: a sheet per quiz\" (Quiz ID, Question ID, Type, Question)."
 msgstr ""
 
 #: includes/Admin/Notices.php:499
-msgid "The rebuild did not finish in time and continues in the background. Check the counts again when it is done."
+msgid "Nothing was imported: the preview has expired or was applied already. Upload the file again."
 msgstr ""
 
 #: includes/Admin/Notices.php:500
-msgid "The parent of this category was kept: the change would have conflicted with the category tree of another language. The term's parent was put back."
+msgid "There is no import to undo."
 msgstr ""
 
 #: includes/Admin/Notices.php:501
-msgid "Clear your page cache so visitors stop seeing cached course lists."
+msgid "Nothing changed: the course was already assigned."
+msgstr ""
+
+#: includes/Admin/Notices.php:502
+msgid "Course revoked. The learner's progress is kept."
+msgstr ""
+
+#: includes/Admin/Notices.php:503
+msgid "No user matches that ID or e-mail address."
 msgstr ""
 
 #: includes/Admin/Notices.php:504
-msgid "Job role added."
+msgid "The category rebuild is queued. It runs in the background; the counts and the tree are updated when it finishes."
 msgstr ""
 
 #: includes/Admin/Notices.php:505
-msgid "Job role saved."
+msgid "Copying the category tree and filings to every translation is queued. It runs in the background."
 msgstr ""
 
 #: includes/Admin/Notices.php:506
-msgid "Job role archived. Members keep it; it is no longer offered in lists."
+msgid "The mirror check is done. Its counts are shown under Maintenance."
 msgstr ""
 
 #: includes/Admin/Notices.php:507
-msgid "Job role deleted."
+msgid "The counts check is done. Its result is shown under Maintenance."
+msgstr ""
+
+#: includes/Admin/Notices.php:508
+msgid "The categories were rebuilt and every count is correct now."
 msgstr ""
 
 #: includes/Admin/Notices.php:509
-msgid "Audience added."
+msgid "The categories were rebuilt, but some counts still differ. They are listed under Maintenance."
 msgstr ""
 
 #: includes/Admin/Notices.php:510
-msgid "Audience saved."
+msgid "The rebuild did not finish in time and continues in the background. Check the counts again when it is done."
 msgstr ""
 
 #: includes/Admin/Notices.php:511
-msgid "Audience deleted."
+msgid "The parent of this category was kept: the change would have conflicted with the category tree of another language. The term's parent was put back."
 msgstr ""
 
 #: includes/Admin/Notices.php:512
-msgid "Access template added."
-msgstr ""
-
-#: includes/Admin/Notices.php:513
-msgid "Access template saved."
-msgstr ""
-
-#: includes/Admin/Notices.php:514
-msgid "Access template deleted."
+msgid "Clear your page cache so visitors stop seeing cached course lists."
 msgstr ""
 
 #: includes/Admin/Notices.php:515
-msgid "Branding saved."
+msgid "Job role added."
 msgstr ""
 
 #: includes/Admin/Notices.php:516
-msgid "Location added."
+msgid "Job role saved."
 msgstr ""
 
 #: includes/Admin/Notices.php:517
-msgid "Locations saved."
+msgid "Job role archived. Members keep it; it is no longer offered in lists."
 msgstr ""
 
 #: includes/Admin/Notices.php:518
+msgid "Job role deleted."
+msgstr ""
+
+#: includes/Admin/Notices.php:520
+msgid "Audience added."
+msgstr ""
+
+#: includes/Admin/Notices.php:521
+msgid "Audience saved."
+msgstr ""
+
+#: includes/Admin/Notices.php:522
+msgid "Audience deleted."
+msgstr ""
+
+#: includes/Admin/Notices.php:523
+msgid "Access template added."
+msgstr ""
+
+#: includes/Admin/Notices.php:524
+msgid "Access template saved."
+msgstr ""
+
+#: includes/Admin/Notices.php:525
+msgid "Access template deleted."
+msgstr ""
+
+#: includes/Admin/Notices.php:526
+msgid "Branding saved."
+msgstr ""
+
+#: includes/Admin/Notices.php:527
+msgid "Location added."
+msgstr ""
+
+#: includes/Admin/Notices.php:528
+msgid "Locations saved."
+msgstr ""
+
+#: includes/Admin/Notices.php:529
 #: includes/Blocks/Render/OrgRegistrationFields.php:906
 msgid "Registration fields saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:519
+#: includes/Admin/Notices.php:530
 msgid "Organisation settings saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:521
+#: includes/Admin/Notices.php:532
 msgid "The run has started. It continues in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:522
+#: includes/Admin/Notices.php:533
 msgid "The migration has started. It continues in the background: you can leave this page, which shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:523
+#: includes/Admin/Notices.php:534
 msgid "Undoing the import has started. It continues in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:524
+#: includes/Admin/Notices.php:535
 msgid "Nothing was undone: type the run number exactly as shown to confirm."
 msgstr ""
 
-#: includes/Admin/Notices.php:525
+#: includes/Admin/Notices.php:536
 msgid "The run will pause after its current batch."
 msgstr ""
 
-#: includes/Admin/Notices.php:526
+#: includes/Admin/Notices.php:537
 msgid "The run continues."
 msgstr ""
 
-#: includes/Admin/Notices.php:527
+#: includes/Admin/Notices.php:538
 msgid "The run will stop after its current batch."
 msgstr ""
 
-#: includes/Admin/Notices.php:528
+#: includes/Admin/Notices.php:539
 msgid "The audiences were not saved: the change removes many course assignments. Review the counts in the course box, tick the confirmation and save again."
 msgstr ""
 
-#: includes/Admin/Notices.php:529
+#: includes/Admin/Notices.php:540
 msgid "Nothing was saved: a required course already requires this course, directly or through other courses. Prerequisites cannot form a circle."
 msgstr ""
 
-#: includes/Admin/Notices.php:530
+#: includes/Admin/Notices.php:541
 msgid "Nothing was saved: a course cannot require itself."
 msgstr ""
 
-#: includes/Admin/Notices.php:531
+#: includes/Admin/Notices.php:542
 msgid "Nothing was saved: a required course no longer exists."
 msgstr ""
 
-#: includes/Admin/Notices.php:532
+#: includes/Admin/Notices.php:543
 msgid "Nothing was saved: a course can require at most 50 courses."
 msgstr ""
 
-#: includes/Admin/Notices.php:533
+#: includes/Admin/Notices.php:544
 msgid "Nothing was saved: \"days after enrolment\" needs a number of days from 0 to 65,535."
 msgstr ""
 
-#: includes/Admin/Notices.php:534
+#: includes/Admin/Notices.php:545
 msgid "Nothing was saved: \"on a date\" needs a valid date and time."
 msgstr ""
 
-#: includes/Admin/Notices.php:535
+#: includes/Admin/Notices.php:546
 msgid "Nothing was saved: the chosen certificate template does not exist."
 msgstr ""
 
-#: includes/Admin/Notices.php:536
+#: includes/Admin/Notices.php:547
 msgid "The quiz settings were not saved: the pass mark is 0 to 100, attempts at least 1 and the time limit 1 to 1,440 minutes."
 msgstr ""
 
-#: includes/Admin/Notices.php:537
+#: includes/Admin/Notices.php:548
 msgid "Nothing was saved: choose a role for the staff member."
 msgstr ""
 
-#: includes/Admin/Notices.php:538
+#: includes/Admin/Notices.php:549
 msgid "The preview is ready. Check the changes below, then apply them."
 msgstr ""
 
-#: includes/Admin/Notices.php:539
 #: includes/Admin/Notices.php:550
+#: includes/Admin/Notices.php:561
 msgid "The preview runs in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:540
+#: includes/Admin/Notices.php:551
 msgid "No answers need a regrade: every answer was graded with the current version of its question."
 msgstr ""
 
-#: includes/Admin/Notices.php:541
+#: includes/Admin/Notices.php:552
 msgid "The regrade is being applied in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:542
+#: includes/Admin/Notices.php:553
 msgid "Grades saved. The attempt is fully graded."
 msgstr ""
 
-#: includes/Admin/Notices.php:543
+#: includes/Admin/Notices.php:554
 msgid "Grades saved. Some answers still need a grade."
 msgstr ""
 
-#: includes/Admin/Notices.php:544
+#: includes/Admin/Notices.php:555
 msgid "The grades were not saved: give each answer points from 0 to the question's points."
 msgstr ""
 
-#: includes/Admin/Notices.php:545
+#: includes/Admin/Notices.php:556
 msgid "The grades were not saved: the feedback is too long."
 msgstr ""
 
-#: includes/Admin/Notices.php:546
+#: includes/Admin/Notices.php:557
 msgid "Certificate revoked. Verification by its code now shows it as revoked."
 msgstr ""
 
-#: includes/Admin/Notices.php:547
+#: includes/Admin/Notices.php:558
 msgid "Certificate restored."
 msgstr ""
 
-#: includes/Admin/Notices.php:548
+#: includes/Admin/Notices.php:559
 msgid "Issuing the missing certificates has started. It continues in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:549
+#: includes/Admin/Notices.php:560
 msgid "The preview is ready. Check the attempts below, then apply the re-evaluation."
 msgstr ""
 
-#: includes/Admin/Notices.php:551
+#: includes/Admin/Notices.php:562
 msgid "Nothing to re-evaluate: every earlier result already agrees with the current rules of the quiz."
 msgstr ""
 
-#: includes/Admin/Notices.php:552
+#: includes/Admin/Notices.php:563
 msgid "The re-evaluation is being applied in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:553
+#: includes/Admin/Notices.php:564
 msgid "The curriculum was changed in the curriculum builder; your changes to its order in this box were not saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:554
+#: includes/Admin/Notices.php:565
 msgid "The quiz mode was not changed: a graded or practice quiz needs a correct answer in every question. Mark the correct answers, save, then change the mode."
 msgstr ""
 
-#: includes/Admin/Notices.php:555
+#: includes/Admin/Notices.php:566
 msgid "Nothing was saved: a value is not valid. Times per question are 5 to 3,600 seconds, attempts 0 (unlimited) to 65,535, dates real dates and times, and a window in days needs its last day."
 msgstr ""
 
-#: includes/Admin/Notices.php:556
+#: includes/Admin/Notices.php:567
 msgid "Nothing was saved: the exam window must close after it opens."
 msgstr ""
 
-#: includes/Admin/Notices.php:557
+#: includes/Admin/Notices.php:568
 msgid "Nothing was saved: showing the correct answer after each question needs one question at a time."
 msgstr ""
 
-#: includes/Admin/Notices.php:558
+#: includes/Admin/Notices.php:569
 msgid "Cohort added. Put learners in it from its page."
 msgstr ""
 
-#: includes/Admin/Notices.php:559
+#: includes/Admin/Notices.php:570
 msgid "Cohort archived. New attempts no longer use it; its learners keep their history."
 msgstr ""
 
-#: includes/Admin/Notices.php:560
+#: includes/Admin/Notices.php:571
 msgid "Nothing was saved: the class needs a start and an end, and the end must come after the start."
 msgstr ""
 
-#: includes/Admin/Notices.php:561
+#: includes/Admin/Notices.php:572
 msgid "Nothing was saved: give the cohort a name."
 msgstr ""
 
-#: includes/Admin/Notices.php:562
+#: includes/Admin/Notices.php:573
 msgid "Accommodations saved. They apply to attempts started from now on."
 msgstr ""
 
-#: includes/Admin/Notices.php:563
+#: includes/Admin/Notices.php:574
 msgid "Feedback form saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:564
+#: includes/Admin/Notices.php:575
 msgid "Nothing was saved: a feedback form must be a quiz in survey mode."
 msgstr ""
 
-#: includes/Admin/Notices.php:565
+#: includes/Admin/Notices.php:576
 msgid "Nothing was saved: choose where the form is asked (the end of each chapter, the end of the course, or both; the ends of subcategories and of the whole category need a course category)."
 msgstr ""
 
-#: includes/Admin/Notices.php:566
+#: includes/Admin/Notices.php:577
 msgid "Nothing was saved: choose a course category or a course, not both, and a category of courses."
 msgstr ""
 
-#: includes/Admin/Notices.php:567
+#: includes/Admin/Notices.php:578
 msgid "Nothing was set up: choose a questionnaire for at least one level."
 msgstr ""
 
-#: includes/Admin/Notices.php:568
+#: includes/Admin/Notices.php:579
 msgid "Nothing was saved: learners answered this form as confidential; it cannot become attributed. Attach a new form instead."
 msgstr ""
 
-#: includes/Admin/Notices.php:569
+#: includes/Admin/Notices.php:580
 msgid "Nothing was saved: learners answered this form; its questionnaire cannot be replaced. Archive it and attach a new form instead."
 msgstr ""
 
-#: includes/Admin/Notices.php:570
+#: includes/Admin/Notices.php:581
 msgid "The release runs in the background; this page shows its progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:571
+#: includes/Admin/Notices.php:582
 msgid "Nothing to release: no results of this quiz are waiting in this scope."
 msgstr ""
 
-#: includes/Admin/Notices.php:572
+#: includes/Admin/Notices.php:583
 msgid "The account page was created and chosen as \"My account page\". Add it to your menu, or use the Account menu block or widget in your header."
 msgstr ""
 
-#: includes/Admin/Notices.php:573
+#: includes/Admin/Notices.php:584
 msgid "An account page is already chosen. Choose \"None\" first to create a new one."
 msgstr ""
 
-#: includes/Admin/Notices.php:574
+#: includes/Admin/Notices.php:585
 msgid "The verification page was created and chosen: every certificate now links to it. Add it to your menu or footer if you like."
 msgstr ""
 
-#: includes/Admin/Notices.php:575
+#: includes/Admin/Notices.php:586
 msgid "A verification page is already chosen; it was kept."
 msgstr ""
 
-#: includes/Admin/Notices.php:576
+#: includes/Admin/Notices.php:587
 msgid "Live session created."
 msgstr ""
 
-#: includes/Admin/Notices.php:577
+#: includes/Admin/Notices.php:588
 msgid "Live session saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:578
+#: includes/Admin/Notices.php:589
 msgid "Live session cancelled. It stays listed as cancelled; its meeting was removed."
 msgstr ""
 
-#: includes/Admin/Notices.php:579
+#: includes/Admin/Notices.php:590
 msgid "This date was cancelled. The other dates of the series stay."
 msgstr ""
 
-#: includes/Admin/Notices.php:580
+#: includes/Admin/Notices.php:591
 msgid "Live session moved to the trash."
 msgstr ""
 
-#: includes/Admin/Notices.php:581
+#: includes/Admin/Notices.php:592
 msgid "Live session settings saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:582
+#: includes/Admin/Notices.php:593
 msgid "Invitation defaults saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:583
+#: includes/Admin/Notices.php:594
 msgid "Invitation stopped. Nothing more is sent and its links stop working."
 msgstr ""
 
-#: includes/Admin/Notices.php:584
+#: includes/Admin/Notices.php:595
 msgid "Give the session a title."
 msgstr ""
 
-#: includes/Admin/Notices.php:585
+#: includes/Admin/Notices.php:596
 msgid "Check the date, time, time zone and duration: one of them is not valid."
 msgstr ""
 
-#: includes/Admin/Notices.php:586
+#: includes/Admin/Notices.php:597
 msgid "Check the repeat settings: this rule is not possible (for example, an end date before the start)."
 msgstr ""
 
-#: includes/Admin/Notices.php:587
+#: includes/Admin/Notices.php:598
 msgid "Paste a meeting link that starts with https:// (no user name or password in it)."
 msgstr ""
 
-#: includes/Admin/Notices.php:588
+#: includes/Admin/Notices.php:599
 msgid "Choose where the session goes: a course you can edit and, for an activity, one of its lessons."
 msgstr ""
 
-#: includes/Admin/Notices.php:589
+#: includes/Admin/Notices.php:600
 msgid "This meeting provider cannot be used now."
 msgstr ""
 
-#: includes/Admin/Notices.php:590
+#: includes/Admin/Notices.php:601
 msgid "One of the chosen organisations does not exist any more."
 msgstr ""
 
-#: includes/Admin/Notices.php:591
+#: includes/Admin/Notices.php:602
 msgid "Check the certificate of attendance: choose an attendance template, and use the series rule only for a series with an end (a number of times or an end date) and a share from 1 to 100."
 msgstr ""
 
-#: includes/Admin/Notices.php:592
+#: includes/Admin/Notices.php:603
 msgid "The certificates of attendance are being issued in the background; this screen shows the progress."
 msgstr ""
 
-#: includes/Admin/Notices.php:593
+#: includes/Admin/Notices.php:604
 msgid "This session has no host link now. For Zoom, check that Zoom is connected in Rooster LMS → Live sessions → Settings."
 msgstr ""
 
-#: includes/Admin/Notices.php:594
+#: includes/Admin/Notices.php:605
 msgid "Nothing was saved: this meeting belongs to eRoom. Change its date, time, repeats and passcode in eRoom."
 msgstr ""
 
-#: includes/Admin/Notices.php:595
+#: includes/Admin/Notices.php:606
 msgid "The session was sent to its meeting provider again."
 msgstr ""
 
-#: includes/Admin/Notices.php:597
+#: includes/Admin/Notices.php:608
 msgid "Archived."
 msgstr ""
 
-#: includes/Admin/Notices.php:598
+#: includes/Admin/Notices.php:609
 #: includes/Admin/Quizzes/QuizzesPage.php:769
 msgid "Restored."
 msgstr ""
 
-#: includes/Admin/Notices.php:599
+#: includes/Admin/Notices.php:610
 msgid "Deleted."
 msgstr ""
 
-#: includes/Admin/Notices.php:600
+#: includes/Admin/Notices.php:611
 #: includes/Admin/Quizzes/QuizzesPage.php:768
 msgid "Moved to the Trash."
 msgstr ""
 
-#: includes/Admin/Notices.php:601
+#: includes/Admin/Notices.php:612
 msgid "Copied as a draft assignment with the same settings. It is in no course yet."
 msgstr ""
 
-#: includes/Admin/Notices.php:602
+#: includes/Admin/Notices.php:613
 msgid "Copied. The copy is used nowhere yet."
 msgstr ""
 
-#: includes/Admin/Notices.php:603
+#: includes/Admin/Notices.php:614
 msgid "The package was imported as a new content (its content types installed when missing)."
 msgstr ""
 
-#: includes/Admin/Notices.php:604
+#: includes/Admin/Notices.php:615
 msgid "Nothing was imported: choose a .h5p package no larger than the upload limit, and one the engine can read."
 msgstr ""
 
-#: includes/Admin/Notices.php:605
+#: includes/Admin/Notices.php:616
 msgid "Registered with the H5P Hub. Refresh the list to see the content types it offers."
 msgstr ""
 
-#: includes/Admin/Notices.php:606
+#: includes/Admin/Notices.php:617
 msgid "The list of content types was refreshed from the H5P Hub."
 msgstr ""
 
-#: includes/Admin/Notices.php:607
+#: includes/Admin/Notices.php:618
 #: includes/Cli/H5PCommand.php:493
 #: includes/Rest/H5PController.php:1268
 msgid "The H5P Hub could not be reached. Please try again later."
 msgstr ""
 
-#: includes/Admin/Notices.php:608
+#: includes/Admin/Notices.php:619
 msgid "The content type was installed or updated."
 msgstr ""
 
-#: includes/Admin/Notices.php:609
+#: includes/Admin/Notices.php:620
 msgid "Restricted: only administrators may use this content type for new contents."
 msgstr ""
 
-#: includes/Admin/Notices.php:610
+#: includes/Admin/Notices.php:621
 msgid "Allowed: everyone who edits lessons may use this content type."
 msgstr ""
 
-#: includes/Admin/Notices.php:611
+#: includes/Admin/Notices.php:622
 msgid "Imported from the H5P plugin: its new contents, resume data and results are in, and its lesson shortcodes are Rooster blocks. The counts above show what is left."
 msgstr ""
 
-#: includes/Admin/Notices.php:612
+#: includes/Admin/Notices.php:623
 msgid "Counted only: nothing was imported. The counts above show what an import would bring over."
 msgstr ""
 
-#: includes/Admin/Notices.php:613
+#: includes/Admin/Notices.php:624
 msgid "The quiz set is installed: its question types are in the Designer's \"Interactive (H5P)\" menu."
 msgstr ""
 
-#: includes/Admin/Notices.php:614
+#: includes/Admin/Notices.php:625
 msgid "The quiz set could not be downloaded from rooster.systems. Try again later, or download the file yourself and run `wp rooster-lms h5p install <file> --only-libraries`."
 msgstr ""
 
-#: includes/Admin/Notices.php:615
+#: includes/Admin/Notices.php:626
 msgid "The downloaded file does not match the fingerprint built into Rooster LMS, so nothing was installed. Try again later; if it keeps happening, update Rooster LMS."
 msgstr ""
 
-#: includes/Admin/Notices.php:616
+#: includes/Admin/Notices.php:627
 msgid "The report was closed."
 msgstr ""
 
-#: includes/Admin/Notices.php:617
+#: includes/Admin/Notices.php:628
 msgid "The report was reopened."
 msgstr ""
 
-#: includes/Admin/Notices.php:618
+#: includes/Admin/Notices.php:629
 msgid "The answer was corrected and the attempt's score and result recomputed."
 msgstr ""
 
-#: includes/Admin/Notices.php:619
+#: includes/Admin/Notices.php:630
 msgid "Nothing was saved: a manual verdict needs a short reason (at most 500 characters)."
 msgstr ""
 
-#: includes/Admin/Notices.php:620
+#: includes/Admin/Notices.php:631
 msgid "Nothing was saved: choose a verdict and give points from 0 to the question's points."
 msgstr ""
 
-#: includes/Admin/Notices.php:621
+#: includes/Admin/Notices.php:632
 msgid "Nothing was saved: an essay or a rating is corrected with a manual verdict and points."
 msgstr ""
 
-#: includes/Admin/Notices.php:622
+#: includes/Admin/Notices.php:633
 msgid "Nothing was saved: only a submitted or graded attempt of a graded quiz can be corrected."
 msgstr ""
 
-#: includes/Admin/Notices.php:623
+#: includes/Admin/Notices.php:634
 msgid "Nothing was saved: the answer names an option the question does not have, or a text is too long."
 msgstr ""
 
-#: includes/Admin/Notices.php:624
+#: includes/Admin/Notices.php:635
 msgid "The changed answers were corrected and the attempt's score and result recomputed."
 msgstr ""
 
-#: includes/Admin/Notices.php:625
+#: includes/Admin/Notices.php:636
 msgid "No answer was changed, so nothing was saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:626
+#: includes/Admin/Notices.php:637
 msgid "The learner may take this quiz once more."
 msgstr ""
 
-#: includes/Admin/Notices.php:627
+#: includes/Admin/Notices.php:638
 msgid "The learner may already take this quiz once more."
 msgstr ""
 
-#: includes/Admin/Notices.php:628
+#: includes/Admin/Notices.php:639
 msgid "The organisation was not deleted: something listed on the confirmation screen still prevents it."
 msgstr ""
 
-#: includes/Admin/Notices.php:629
+#: includes/Admin/Notices.php:640
 msgid "Only an archived organisation can be restored or deleted permanently. Archive it first."
 msgstr ""
 
-#: includes/Admin/Notices.php:630
+#: includes/Admin/Notices.php:641
 msgid "This organisation is being deleted: it cannot be changed any more."
 msgstr ""
 
-#: includes/Admin/Notices.php:631
+#: includes/Admin/Notices.php:642
 msgid "Nothing was saved: an earlier attempt to delete this organisation already removed some of its data. Confirm the change of its status when you are asked, or restore it from its row in the Archived list."
 msgstr ""
 
-#: includes/Admin/Notices.php:632
+#: includes/Admin/Notices.php:643
 msgid "Your Rooster account is connected."
 msgstr ""
 
-#: includes/Admin/Notices.php:633
+#: includes/Admin/Notices.php:644
 msgid "Your Rooster account is disconnected. Nothing is sent to rooster.systems any more."
 msgstr ""
 
-#: includes/Admin/Notices.php:634
+#: includes/Admin/Notices.php:645
 msgid "The demo course is ready. Open it from the demo card below."
 msgstr ""
 
-#: includes/Admin/Notices.php:635
+#: includes/Admin/Notices.php:646
 msgid "The demo course is ready, without its interactive (H5P) parts: the H5P engine or its content types are not available on this site."
 msgstr ""
 
-#: includes/Admin/Notices.php:636
+#: includes/Admin/Notices.php:647
 msgid "The demo course is installed already."
 msgstr ""
 
-#: includes/Admin/Notices.php:637
+#: includes/Admin/Notices.php:648
 msgid "The demo course could not be installed completely. Remove it and try again."
 msgstr ""
 
-#: includes/Admin/Notices.php:638
+#: includes/Admin/Notices.php:649
 msgid "The demo course and everything it made are removed."
 msgstr ""
 
-#: includes/Admin/Notices.php:639
+#: includes/Admin/Notices.php:650
 msgid "The credits balance was read again."
 msgstr ""
 
-#: includes/Admin/Notices.php:640
+#: includes/Admin/Notices.php:651
 msgid "That does not look like an account key: paste it again, without spaces."
 msgstr ""
 
-#: includes/Admin/Notices.php:641
+#: includes/Admin/Notices.php:652
 msgid "The Hub URL must be an https:// address."
 msgstr ""
 
-#: includes/Admin/Notices.php:642
+#: includes/Admin/Notices.php:653
 msgid "rooster.systems did not accept this account key. Nothing was saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:643
+#: includes/Admin/Notices.php:654
 msgid "Could not reach rooster.systems just now. Nothing was changed; try again shortly."
 msgstr ""
 
-#: includes/Admin/Notices.php:644
+#: includes/Admin/Notices.php:655
 msgid "Check your inbox: rooster.systems sent you a confirmation link. Your trial starts when you confirm, and this site connects by itself."
 msgstr ""
 
-#: includes/Admin/Notices.php:645
+#: includes/Admin/Notices.php:656
 msgid "Enter a valid e-mail address to start the trial."
 msgstr ""
 
-#: includes/Admin/Notices.php:646
+#: includes/Admin/Notices.php:657
 msgid "Enter your first name, surname and company to start the trial."
 msgstr ""
 
-#: includes/Admin/Notices.php:647
+#: includes/Admin/Notices.php:658
 msgid "Too many signup attempts: try again in an hour."
 msgstr ""
 
-#: includes/Admin/Notices.php:649
+#: includes/Admin/Notices.php:660
 msgid "Could not reach rooster.systems just now. Nothing was sent; try again shortly."
 msgstr ""
 
-#: includes/Admin/Notices.php:650
+#: includes/Admin/Notices.php:661
 msgid "The trial could not be started. Try again, or paste an account key below."
 msgstr ""
 
-#: includes/Admin/Notices.php:651
+#: includes/Admin/Notices.php:662
 msgid "Not confirmed yet: open the link in the e-mail from rooster.systems."
 msgstr ""
 
-#: includes/Admin/Notices.php:652
+#: includes/Admin/Notices.php:663
 msgid "Waiting for the approval of the account this site belongs to."
 msgstr ""
 
-#: includes/Admin/Notices.php:653
+#: includes/Admin/Notices.php:664
 msgid "Connected: your Rooster LMS Pro trial has started. Download Rooster LMS Pro from your Rooster account (the link is below), then upload it under Plugins → Add New Plugin → Upload Plugin."
 msgstr ""
 
-#: includes/Admin/Notices.php:654
+#: includes/Admin/Notices.php:665
 msgid "Your account is ready, but connecting this site did not complete. Press \"Check now\" again in a minute."
 msgstr ""
 
-#: includes/Admin/Notices.php:655
+#: includes/Admin/Notices.php:666
 msgid "The trial signup ended: it expired, was already used or is unknown. Start the trial again, or paste your account key below."
 msgstr ""
 
-#: includes/Admin/Notices.php:656
+#: includes/Admin/Notices.php:667
 msgid "The manager of the account this site belongs to did not approve the request. Ask them for an account key and paste it below."
 msgstr ""
 
-#: includes/Admin/Notices.php:657
+#: includes/Admin/Notices.php:668
 msgid "This signup was started from another site. Start the trial again from here."
 msgstr ""
 
-#: includes/Admin/Notices.php:658
+#: includes/Admin/Notices.php:669
 msgid "The trial signup was cancelled."
 msgstr ""
 
-#: includes/Admin/Notices.php:659
+#: includes/Admin/Notices.php:670
 msgid "Some course links were not saved: you can link this course only to courses you may edit (an earlier edition, the next course or a related course). Ask an administrator to link the others."
 msgstr ""
 
-#: includes/Admin/Notices.php:661
+#: includes/Admin/Notices.php:672
 msgid "Unit added."
 msgstr ""
 
-#: includes/Admin/Notices.php:662
+#: includes/Admin/Notices.php:673
 msgid "Structure saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:663
+#: includes/Admin/Notices.php:674
 msgid "Unit moved."
 msgstr ""
 
-#: includes/Admin/Notices.php:664
+#: includes/Admin/Notices.php:675
 msgid "Seat pool saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:665
+#: includes/Admin/Notices.php:676
 msgid "Levels saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:666
+#: includes/Admin/Notices.php:677
 msgid "Template applied."
 msgstr ""
 
-#: includes/Admin/Notices.php:667
+#: includes/Admin/Notices.php:678
 msgid "Role given."
 msgstr ""
 
-#: includes/Admin/Notices.php:668
+#: includes/Admin/Notices.php:679
 msgid "Role revoked."
 msgstr ""
 
-#: includes/Admin/Notices.php:669
+#: includes/Admin/Notices.php:680
 msgid "Nothing was archived: archive or move the units below it first."
 msgstr ""
 
-#: includes/Admin/Notices.php:670
+#: includes/Admin/Notices.php:681
 msgid "Nothing was saved: a unit would be deeper than the levels of the structure allow."
 msgstr ""
 
-#: includes/Admin/Notices.php:671
+#: includes/Admin/Notices.php:682
 msgid "Nothing was moved: a unit cannot move below itself."
 msgstr ""
 
-#: includes/Admin/Notices.php:672
+#: includes/Admin/Notices.php:683
 msgid "Nothing was saved: units of this level have no seat pool. Allow it in the Levels panel first."
 msgstr ""
 
-#: includes/Admin/Notices.php:673
+#: includes/Admin/Notices.php:684
 msgid "Nothing was saved: a seat pool cannot have more seats than the seat pool above it, or fewer than a seat pool below it."
 msgstr ""
 
-#: includes/Admin/Notices.php:674
+#: includes/Admin/Notices.php:685
 msgid "Nothing was moved: its learners do not fit in a seat pool of its new place."
 msgstr ""
 
-#: includes/Admin/Notices.php:675
+#: includes/Admin/Notices.php:686
 msgid "Nothing was saved: every level needs a singular and a plural label of 1 to 60 characters, from the organisation down without gaps."
 msgstr ""
 
-#: includes/Admin/Notices.php:676
+#: includes/Admin/Notices.php:687
 msgid "Nothing was saved: units would keep members, seat pools or managers that their level would no longer allow. Move or remove them first, or keep what the level allows."
 msgstr ""
 
-#: includes/Admin/Notices.php:678
+#: includes/Admin/Notices.php:689
 msgid "The member's units were saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:679
+#: includes/Admin/Notices.php:690
 msgid "Structure settings saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:680
+#: includes/Admin/Notices.php:691
 msgid "Nothing was saved: a unit chosen does not take members or is not an active unit of this organisation."
 msgstr ""
 
 #. translators: %s: the most units a member can belong to.
-#: includes/Admin/Notices.php:682
+#: includes/Admin/Notices.php:693
 #, php-format
 msgid "Nothing was saved: a member can belong to at most %s units."
 msgstr ""
 
-#: includes/Admin/Notices.php:683
+#: includes/Admin/Notices.php:694
 msgid "Nothing was saved: the seat pool of a unit chosen is full."
 msgstr ""
 
-#: includes/Admin/Notices.php:684
+#: includes/Admin/Notices.php:695
 msgid "Nothing was saved: this organisation places each member at one unit. Switch on \"Members can be placed at several units\" on the Structure tab first."
 msgstr ""
 
-#: includes/Admin/Notices.php:685
+#: includes/Admin/Notices.php:696
 msgid "This setting cannot be switched yet."
 msgstr ""
 
-#: includes/Admin/Notices.php:688
+#: includes/Admin/Notices.php:699
 msgid "Type saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:689
+#: includes/Admin/Notices.php:700
 msgid "Types saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:690
+#: includes/Admin/Notices.php:701
 msgid "This organisation uses unit types now: each level became a type with the same words and flags."
 msgstr ""
 
-#: includes/Admin/Notices.php:691
+#: includes/Admin/Notices.php:702
 msgid "This organisation uses levels again."
 msgstr ""
 
-#: includes/Admin/Notices.php:692
+#: includes/Admin/Notices.php:703
 msgid "Nothing was saved: this type is not allowed here (the type above does not contain it), or the organisation has no such type."
 msgstr ""
 
-#: includes/Admin/Notices.php:693
+#: includes/Admin/Notices.php:704
 msgid "Nothing was saved: the units below it have types that the new type may not contain."
 msgstr ""
 
-#: includes/Admin/Notices.php:694
+#: includes/Admin/Notices.php:705
 msgid "Nothing was saved: units would keep members, seat pools or managers that their type would no longer allow. Move or remove them first, or keep what the type allows."
 msgstr ""
 
-#: includes/Admin/Notices.php:695
+#: includes/Admin/Notices.php:706
 msgid "Nothing was saved: units sit where the changed types no longer allow them (a type no longer contains theirs, or no longer sits at the top). Move them first."
 msgstr ""
 
-#: includes/Admin/Notices.php:696
+#: includes/Admin/Notices.php:707
 msgid "Nothing was saved: a type you removed still has units. Archive or move them first."
 msgstr ""
 
-#: includes/Admin/Notices.php:697
+#: includes/Admin/Notices.php:708
 msgid "Nothing was applied: some units do not fit the template as mapped. Choose a type for each of them."
 msgstr ""
 
-#: includes/Admin/Notices.php:698
+#: includes/Admin/Notices.php:709
 msgid "Nothing was saved: this organisation uses unit types. Change them in the Types panel."
 msgstr ""
 
-#: includes/Admin/Notices.php:699
+#: includes/Admin/Notices.php:710
 msgid "Nothing was saved: every type needs a singular and a plural of 1 to 60 characters, and at least one type must sit at the top."
 msgstr ""
 
-#: includes/Admin/Notices.php:700
+#: includes/Admin/Notices.php:711
 msgid "Nothing was changed: the types do not form one chain, so they cannot become levels."
 msgstr ""
 
-#: includes/Admin/Notices.php:701
+#: includes/Admin/Notices.php:712
 msgid "Nothing was applied: the template's sections are not valid."
 msgstr ""
 
-#: includes/Admin/Notices.php:702
+#: includes/Admin/Notices.php:713
 msgid "Nothing was saved: a word needs a singular and a plural of 1 to 60 characters."
 msgstr ""
 
-#: includes/Admin/Notices.php:704
+#: includes/Admin/Notices.php:715
 msgid "Nothing was saved: units of this level have no managers of their own. Allow them in the Levels panel first."
 msgstr ""
 
-#: includes/Admin/Notices.php:706
+#: includes/Admin/Notices.php:717
 msgid "Nothing was saved: units of this type have no seat pool. Allow it in the Types panel first."
 msgstr ""
 
-#: includes/Admin/Notices.php:707
+#: includes/Admin/Notices.php:718
 msgid "Nothing was saved: units of this type have no managers of their own. Allow them in the Types panel first."
 msgstr ""
 
-#: includes/Admin/Notices.php:708
+#: includes/Admin/Notices.php:719
 msgid "Nothing was saved: the days are not valid, or the last day is before the first."
 msgstr ""
 
-#: includes/Admin/Notices.php:709
+#: includes/Admin/Notices.php:720
 msgid "Nothing was saved: choose at least one role (manager, instructor or reporter)."
 msgstr ""
 
-#: includes/Admin/Notices.php:712
+#: includes/Admin/Notices.php:723
 msgid "Offering opened. Add its learners from its page."
 msgstr ""
 
-#: includes/Admin/Notices.php:713
+#: includes/Admin/Notices.php:724
 msgid "This course already has an offering for that cohort and period: here it is."
 msgstr ""
 
-#: includes/Admin/Notices.php:714
+#: includes/Admin/Notices.php:725
 msgid "Offering saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:715
+#: includes/Admin/Notices.php:726
 msgid "Offering closed: its learners keep it read only."
 msgstr ""
 
-#: includes/Admin/Notices.php:716
+#: includes/Admin/Notices.php:727
 msgid "Offering open again: its learners can carry on."
 msgstr ""
 
-#: includes/Admin/Notices.php:717
+#: includes/Admin/Notices.php:728
 msgid "Offering archived."
 msgstr ""
 
-#: includes/Admin/Notices.php:718
+#: includes/Admin/Notices.php:729
 msgid "This offering is closed: open it again to add learners."
 msgstr ""
 
-#: includes/Admin/Notices.php:719
+#: includes/Admin/Notices.php:730
 msgid "That cohort is an intake of another course."
 msgstr ""
 
-#: includes/Admin/Notices.php:720
+#: includes/Admin/Notices.php:731
 msgid "Check the dates: the end must come after the start."
 msgstr ""
 
-#: includes/Admin/Notices.php:722
+#: includes/Admin/Notices.php:733
 msgid "The offering of this course for that cohort is archived and takes no learners any more: choose another cohort to run the course again."
 msgstr ""
 
-#: includes/Admin/Notices.php:725
+#: includes/Admin/Notices.php:736
 msgid "The default registration form cannot be archived or deleted."
 msgstr ""
 
-#: includes/Admin/Notices.php:726
+#: includes/Admin/Notices.php:737
 #: includes/Blocks/Render/OrgAssessments.php:230
 msgid "Nothing was restored: the cohort's part of the organisation is archived. Restore that first."
 msgstr ""
 
-#: includes/Admin/Notices.php:727
+#: includes/Admin/Notices.php:738
 msgid "Nothing was restored: the unit above it is archived. Restore that one first."
 msgstr ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:744
+#: includes/Admin/Notices.php:755
 #, php-format
 msgid "%s learner updated"
 msgid_plural "%s learners updated"
@@ -18333,7 +18413,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of course assignments.
-#: includes/Admin/Notices.php:746
+#: includes/Admin/Notices.php:757
 #, php-format
 msgid "%s course assignment added"
 msgid_plural "%s course assignments added"
@@ -18341,7 +18421,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of course assignments.
-#: includes/Admin/Notices.php:748
+#: includes/Admin/Notices.php:759
 #, php-format
 msgid "%s course assignment removed"
 msgid_plural "%s course assignments removed"
@@ -18349,13 +18429,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: learners updated, 2: course assignments added, 3: course assignments removed (each with its number).
-#: includes/Admin/Notices.php:750
+#: includes/Admin/Notices.php:761
 #, php-format
 msgid "Saved: %1$s, %2$s, %3$s."
 msgstr ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:753
+#: includes/Admin/Notices.php:764
 #, php-format
 msgid "Saved. The course assignments of %s learner are updated in the background."
 msgid_plural "Saved. The course assignments of %s learners are updated in the background."
@@ -18363,7 +18443,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rules.
-#: includes/Admin/Notices.php:756
+#: includes/Admin/Notices.php:767
 #, php-format
 msgid "%s rule added"
 msgid_plural "%s rules added"
@@ -18371,7 +18451,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rules.
-#: includes/Admin/Notices.php:758
+#: includes/Admin/Notices.php:769
 #, php-format
 msgid "%s rule removed"
 msgid_plural "%s rules removed"
@@ -18379,13 +18459,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: rules added, 2: rules removed (each with its number).
-#: includes/Admin/Notices.php:760
+#: includes/Admin/Notices.php:771
 #, php-format
 msgid "Access template saved: %1$s, %2$s."
 msgstr ""
 
 #. translators: %s: number of members.
-#: includes/Admin/Notices.php:763
+#: includes/Admin/Notices.php:774
 #, php-format
 msgid "Location archived. It was cleared from %s member."
 msgid_plural "Location archived. It was cleared from %s members."
@@ -18393,7 +18473,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of questionnaires.
-#: includes/Admin/Notices.php:766
+#: includes/Admin/Notices.php:777
 #, php-format
 msgid "%s questionnaire attached"
 msgid_plural "%s questionnaires attached"
@@ -18401,7 +18481,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of questionnaires.
-#: includes/Admin/Notices.php:768
+#: includes/Admin/Notices.php:779
 #, php-format
 msgid "%s starter questionnaire created"
 msgid_plural "%s starter questionnaires created"
@@ -18409,7 +18489,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of levels.
-#: includes/Admin/Notices.php:770
+#: includes/Admin/Notices.php:781
 #, php-format
 msgid "%s level already asked"
 msgid_plural "%s levels already asked"
@@ -18417,13 +18497,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: questionnaires attached, 2: starters created, 3: levels skipped (each with its number).
-#: includes/Admin/Notices.php:772
+#: includes/Admin/Notices.php:783
 #, php-format
 msgid "Satisfaction surveys set up: %1$s, %2$s, %3$s."
 msgstr ""
 
 #. translators: %s: number of courses.
-#: includes/Admin/Notices.php:775
+#: includes/Admin/Notices.php:786
 #, php-format
 msgid "%s course of the category was added to the catalogue."
 msgid_plural "%s courses of the category were added to the catalogue."
@@ -18431,8 +18511,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of deleted accounts.
-#: includes/Admin/Notices.php:778
-#: includes/Admin/Notices.php:785
+#: includes/Admin/Notices.php:789
+#: includes/Admin/Notices.php:796
 #, php-format
 msgid "%s deleted account"
 msgid_plural "%s deleted accounts"
@@ -18440,8 +18520,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows.
-#: includes/Admin/Notices.php:780
-#: includes/Admin/Notices.php:787
+#: includes/Admin/Notices.php:791
+#: includes/Admin/Notices.php:798
 #: includes/UI/TreeTable.php:495
 #: includes/UI/TreeTable.php:497
 #, php-format
@@ -18451,25 +18531,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: deleted accounts, 2: rows (each with its number).
-#: includes/Admin/Notices.php:782
+#: includes/Admin/Notices.php:793
 #, php-format
 msgid "Clean-up done: the data of %1$s removed (%2$s)."
 msgstr ""
 
 #. translators: 1: deleted accounts, 2: rows (each with its number).
-#: includes/Admin/Notices.php:789
+#: includes/Admin/Notices.php:800
 #, php-format
 msgid "Clean-up started: the data of %1$s removed so far (%2$s). The rest continues in the background."
 msgstr ""
 
 #. translators: %s: cycle number.
-#: includes/Admin/Notices.php:792
+#: includes/Admin/Notices.php:803
 #, php-format
 msgid "A new cycle (%s) has started for the learner. Their earlier progress, attempts and certificates are kept as history."
 msgstr ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:795
+#: includes/Admin/Notices.php:806
 #, php-format
 msgid "%s question got a new version; its past attempts were re-aligned to it (the Regrade screen shows how)."
 msgid_plural "%s questions got a new version; their past attempts were re-aligned to them (the Regrade screen shows how)."
@@ -18477,7 +18557,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:800
+#: includes/Admin/Notices.php:811
 #, php-format
 msgid "The wording of %s question was updated in place."
 msgid_plural "The wording of %s questions was updated in place."
@@ -18485,13 +18565,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: the sentence about new versions, 2: the sentence about wording updates.
-#: includes/Admin/Notices.php:802
+#: includes/Admin/Notices.php:813
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
 #. translators: %s: number of e-mails.
-#: includes/Admin/Notices.php:805
+#: includes/Admin/Notices.php:816
 #, php-format
 msgid "%s sent"
 msgid_plural "%s sent"
@@ -18499,7 +18579,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of e-mails.
-#: includes/Admin/Notices.php:807
+#: includes/Admin/Notices.php:818
 #, php-format
 msgid "%s skipped"
 msgid_plural "%s skipped"
@@ -18507,7 +18587,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of e-mails.
-#: includes/Admin/Notices.php:809
+#: includes/Admin/Notices.php:820
 #, php-format
 msgid "%s failed"
 msgid_plural "%s failed"
@@ -18515,25 +18595,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: e-mails sent, 2: e-mails skipped, 3: e-mails failed (each with its number).
-#: includes/Admin/Notices.php:811
+#: includes/Admin/Notices.php:822
 #, php-format
 msgid "Due notifications processed: %1$s, %2$s, %3$s."
 msgstr ""
 
-#: includes/Admin/Notices.php:815
+#: includes/Admin/Notices.php:826
 msgid "The changes were removed: the rules are inherited again."
 msgstr ""
 
-#: includes/Admin/Notices.php:815
+#: includes/Admin/Notices.php:826
 msgid "Cohort saved."
 msgstr ""
 
-#: includes/Admin/Notices.php:815
+#: includes/Admin/Notices.php:826
 msgid "Exam rules saved. They apply to attempts started from now on."
 msgstr ""
 
 #. translators: %s: number of attempts.
-#: includes/Admin/Notices.php:820
+#: includes/Admin/Notices.php:831
 #, php-format
 msgid "The release of %s attempt whose results are not published yet moved to the new end of the class period."
 msgid_plural "The release of %s attempts whose results are not published yet moved to the new end of the class period."
@@ -18541,7 +18621,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:823
+#: includes/Admin/Notices.php:834
 #, php-format
 msgid "Cohort learners saved: %s learner changed."
 msgid_plural "Cohort learners saved: %s learners changed."
@@ -18549,7 +18629,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of attempts.
-#: includes/Admin/Notices.php:826
+#: includes/Admin/Notices.php:837
 #, php-format
 msgid "Results released: %s attempt. Its learner sees the result now."
 msgid_plural "Results released: %s attempts. Their learners see the results now."
@@ -18557,20 +18637,20 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of members moved to the nearest level above that takes members.
-#: includes/Admin/Notices.php:830
+#: includes/Admin/Notices.php:841
 #, php-format
 msgid "Unit archived. Members moved: %s."
 msgid_plural "Unit archived. Members moved: %s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Notices.php:836
+#: includes/Admin/Notices.php:847
 #: includes/Blocks/Render/OrgOfferings.php:118
 msgid "Learners are still active in this offering: close it, or withdraw them first."
 msgstr ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:839
+#: includes/Admin/Notices.php:850
 #, php-format
 msgid "%s learner is still active in this offering: close it, or withdraw them first."
 msgid_plural "%s learners are still active in this offering: close it, or withdraw them first."
@@ -18578,7 +18658,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of learners added, 2: number of learners refused.
-#: includes/Admin/Notices.php:842
+#: includes/Admin/Notices.php:853
 #, php-format
 msgid "%1$s learner added to the offering (%2$s refused: not a member, or not enrolled in the course)."
 msgid_plural "%1$s learners added to the offering (%2$s refused: not members, or not enrolled in the course)."
@@ -18586,7 +18666,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:845
+#: includes/Admin/Notices.php:856
 #, php-format
 msgid "%s learner withdrawn from the offering. Their progress stays."
 msgid_plural "%s learners withdrawn from the offering. Their progress stays."
@@ -18594,7 +18674,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:848
+#: includes/Admin/Notices.php:859
 #, php-format
 msgid "%s learner joined the cohort."
 msgid_plural "%s learners joined the cohort."
@@ -18602,7 +18682,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:851
+#: includes/Admin/Notices.php:862
 #, php-format
 msgid "%s learner left the cohort."
 msgid_plural "%s learners left the cohort."
@@ -18610,7 +18690,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of invitations.
-#: includes/Admin/Notices.php:856
+#: includes/Admin/Notices.php:867
 #, php-format
 msgid "%s invitation stopped."
 msgid_plural "%s invitations stopped."
@@ -18618,7 +18698,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of invitations.
-#: includes/Admin/Notices.php:861
+#: includes/Admin/Notices.php:872
 #, php-format
 msgid "%s was left as it was (already stopped, or not an RSVP invitation)."
 msgid_plural "%s were left as they were (already stopped, or not RSVP invitations)."
@@ -18626,13 +18706,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the most organisations one permanent delete takes.
-#: includes/Admin/Notices.php:872
+#: includes/Admin/Notices.php:883
 #, php-format
 msgid "Select at most %s organisations to delete permanently at a time. Nothing was changed."
 msgstr ""
 
 #. translators: %s: number of members.
-#: includes/Admin/Notices.php:877
+#: includes/Admin/Notices.php:888
 #, php-format
 msgid "Nothing was saved: %s member still belongs to several units. End their other units first."
 msgid_plural "Nothing was saved: %s members still belong to several units. End their other units first."
@@ -18640,7 +18720,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of members.
-#: includes/Admin/Notices.php:880
+#: includes/Admin/Notices.php:891
 #, php-format
 msgid "Nothing was saved: %s member also belongs to another organisation."
 msgid_plural "Nothing was saved: %s members also belong to another organisation."
@@ -18648,7 +18728,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of role assignments.
-#: includes/Admin/Notices.php:885
+#: includes/Admin/Notices.php:896
 #, php-format
 msgid "%s role assignment revoked."
 msgid_plural "%s role assignments revoked."
@@ -18656,7 +18736,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:889
+#: includes/Admin/Notices.php:900
 #, php-format
 msgid "%s item changed."
 msgid_plural "%s items changed."
@@ -18664,7 +18744,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:891
+#: includes/Admin/Notices.php:902
 #, php-format
 msgid "%s item could not be changed."
 msgid_plural "%s items could not be changed."
@@ -18672,7 +18752,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of seat pools.
-#: includes/Admin/Notices.php:894
+#: includes/Admin/Notices.php:905
 #, php-format
 msgid "%s seat pool cleared."
 msgid_plural "%s seat pools cleared."
@@ -18680,7 +18760,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:898
+#: includes/Admin/Notices.php:909
 #, php-format
 msgid "%s learner added to the course."
 msgid_plural "%s learners added to the course."
@@ -18688,7 +18768,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of people.
-#: includes/Admin/Notices.php:900
+#: includes/Admin/Notices.php:911
 #, php-format
 msgid "%s was a learner already."
 msgid_plural "%s were learners already."
@@ -18696,15 +18776,35 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of people.
-#: includes/Admin/Notices.php:902
+#: includes/Admin/Notices.php:913
 #, php-format
 msgid "%s could not be added."
 msgid_plural "%s could not be added."
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: number of lessons.
+#: includes/Admin/Notices.php:917
+#, php-format
+msgid "%s lesson marked as completed."
+msgid_plural "%s lessons marked as completed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Notices.php:918
+msgid "The course is completed."
+msgstr ""
+
+#. translators: %s: number of lessons.
+#: includes/Admin/Notices.php:920
+#, php-format
+msgid "%s could not be marked."
+msgid_plural "%s could not be marked."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:905
+#: includes/Admin/Notices.php:923
 #, php-format
 msgid "%s learner removed from the course. Their progress and certificates are kept."
 msgid_plural "%s learners removed from the course. Their progress and certificates are kept."
@@ -18712,7 +18812,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:907
+#: includes/Admin/Notices.php:925
 #, php-format
 msgid "%s could not be removed."
 msgid_plural "%s could not be removed."
@@ -18720,7 +18820,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of learners.
-#: includes/Admin/Notices.php:910
+#: includes/Admin/Notices.php:928
 #, php-format
 msgid "The enrolment of %s learner of the list has started; its progress shows below."
 msgid_plural "The enrolment of %s learners of the list has started; its progress shows below."
@@ -18728,7 +18828,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows.
-#: includes/Admin/Notices.php:912
+#: includes/Admin/Notices.php:930
 #, php-format
 msgid "%s row named no account of this site."
 msgid_plural "%s rows named no account of this site."
@@ -18736,7 +18836,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:915
+#: includes/Admin/Notices.php:933
 #, php-format
 msgid "%s question changed"
 msgid_plural "%s questions changed"
@@ -18744,7 +18844,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:917
+#: includes/Admin/Notices.php:935
 #, php-format
 msgid "%s added"
 msgid_plural "%s added"
@@ -18752,7 +18852,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of quizzes or banks.
-#: includes/Admin/Notices.php:919
+#: includes/Admin/Notices.php:937
 #: includes/Admin/Questions/ImportScreen.php:100
 #, php-format
 msgid "in %s quiz or bank"
@@ -18761,17 +18861,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: questions changed, 2: questions added, 3: in how many quizzes.
-#: includes/Admin/Notices.php:921
+#: includes/Admin/Notices.php:939
 #, php-format
 msgid "Imported: %1$s and %2$s %3$s."
 msgstr ""
 
-#: includes/Admin/Notices.php:922
+#: includes/Admin/Notices.php:940
 msgid "The import card shows how the past attempts were re-aligned."
 msgstr ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:925
+#: includes/Admin/Notices.php:943
 #, php-format
 msgid "%s question is back as it was"
 msgid_plural "%s questions are back as they were"
@@ -18779,7 +18879,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:927
+#: includes/Admin/Notices.php:945
 #, php-format
 msgid "%s new one removed"
 msgid_plural "%s new ones removed"
@@ -18787,13 +18887,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: questions restored, 2: questions removed.
-#: includes/Admin/Notices.php:929
+#: includes/Admin/Notices.php:947
 #, php-format
 msgid "The last import was undone: %1$s, %2$s."
 msgstr ""
 
 #. translators: %s: number of questions.
-#: includes/Admin/Notices.php:931
+#: includes/Admin/Notices.php:949
 #, php-format
 msgid "%s question changed since the import was left as it is."
 msgid_plural "%s questions changed since the import were left as they are."
@@ -18801,7 +18901,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows.
-#: includes/Admin/Notices.php:934
+#: includes/Admin/Notices.php:952
 #, php-format
 msgid "Nothing was imported: the %s row of the list names no account of this site."
 msgid_plural "Nothing was imported: none of the %s rows of the list names an account of this site."
@@ -18809,13 +18909,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: organisation name, already in quotes.
-#: includes/Admin/Notices.php:950
+#: includes/Admin/Notices.php:968
 #, php-format
 msgid "Deletion of %s has started; it disappears from the list when it is done."
 msgstr ""
 
 #. translators: %s: number of organisations.
-#: includes/Admin/Notices.php:953
+#: includes/Admin/Notices.php:971
 #, php-format
 msgid "Deletion of %s organisation has started; it disappears from the list when it is done."
 msgid_plural "Deletion of %s organisations has started; they disappear from the list when it is done."
@@ -18823,7 +18923,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:968
+#: includes/Admin/Notices.php:986
 #, php-format
 msgid "%s item archived."
 msgid_plural "%s items archived."
@@ -18831,7 +18931,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:970
+#: includes/Admin/Notices.php:988
 #, php-format
 msgid "%s item could not be archived."
 msgid_plural "%s items could not be archived."
@@ -18839,7 +18939,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:974
+#: includes/Admin/Notices.php:992
 #, php-format
 msgid "%s item restored."
 msgid_plural "%s items restored."
@@ -18847,7 +18947,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:976
+#: includes/Admin/Notices.php:994
 #, php-format
 msgid "%s item could not be restored."
 msgid_plural "%s items could not be restored."
@@ -18855,7 +18955,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:980
+#: includes/Admin/Notices.php:998
 #, php-format
 msgid "%s item moved to the Trash."
 msgid_plural "%s items moved to the Trash."
@@ -18863,7 +18963,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:982
+#: includes/Admin/Notices.php:1000
 #, php-format
 msgid "%s item could not be moved to the Trash."
 msgid_plural "%s items could not be moved to the Trash."
@@ -18871,7 +18971,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:986
+#: includes/Admin/Notices.php:1004
 #, php-format
 msgid "%s item deleted."
 msgid_plural "%s items deleted."
@@ -18879,7 +18979,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:988
+#: includes/Admin/Notices.php:1006
 #, php-format
 msgid "%s item could not be deleted."
 msgid_plural "%s items could not be deleted."
@@ -18887,14 +18987,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of items.
-#: includes/Admin/Notices.php:992
+#: includes/Admin/Notices.php:1010
 #, php-format
 msgid "%s item is still in use and was not deleted."
 msgid_plural "%s items are still in use and were not deleted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Notices.php:1235
+#: includes/Admin/Notices.php:1253
 msgid "How to fix this"
 msgstr ""
 
@@ -19573,11 +19673,7 @@ msgid "Open again"
 msgstr ""
 
 #: includes/Admin/OrgsPage.php:62
-#: includes/Admin/Questions/QuestionRows.php:545
 #: includes/Privacy/UserDataRegistry.php:435
-#: build/admin/course-builder-questions.js:23
-#: build/admin/questions.js:44
-#: build/admin/questions.js:48
 msgid "Suspended"
 msgstr ""
 
@@ -20294,7 +20390,7 @@ msgstr ""
 #: includes/Admin/OrgWizardPage.php:760
 #: includes/Admin/OrgWizardPage.php:805
 #: includes/Admin/SurveyWizard.php:481
-#: lib/rooster-admin/includes/Ui.php:3333
+#: lib/rooster-admin/includes/Ui.php:3456
 #: build/admin/course-builder-kind-h5p.js:2
 msgid "Back"
 msgstr ""
@@ -20313,7 +20409,7 @@ msgstr ""
 #. translators: %s: the row's name.
 #: includes/Admin/OrgWizardPage.php:478
 #: includes/Admin/OrgWizardPage.php:550
-#: lib/rooster-admin/includes/Ui.php:2435
+#: lib/rooster-admin/includes/Ui.php:2558
 #, php-format
 msgid "Choose %s"
 msgstr ""
@@ -20346,7 +20442,7 @@ msgstr ""
 #: includes/Admin/OrgWizardPage.php:572
 #: includes/Admin/TermFields.php:191
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:100
-#: lib/rooster-admin/includes/Ui.php:2670
+#: lib/rooster-admin/includes/Ui.php:2793
 msgid "Image"
 msgstr ""
 
@@ -20769,12 +20865,12 @@ msgstr ""
 #: includes/Admin/Persons/Fields.php:141
 #: includes/Admin/Persons/TargetPersons.php:226
 #: includes/Learn/AssignmentView.php:334
-#: includes/UI/Assets.php:1576
+#: includes/UI/Assets.php:1585
 #: lib/rooster-admin/includes/Chrome.php:1232
-#: lib/rooster-admin/includes/Fields.php:351
-#: lib/rooster-admin/includes/Fields.php:408
+#: lib/rooster-admin/includes/Fields.php:389
+#: lib/rooster-admin/includes/Fields.php:446
 #: lib/rooster-admin/includes/Filters.php:866
-#: lib/rooster-admin/includes/Ui.php:2621
+#: lib/rooster-admin/includes/Ui.php:2744
 #: build/admin/course-builder-curriculum.js:21
 #: build/admin/course-builder-questions.js:16
 #: build/admin/questions.js:39
@@ -20917,7 +21013,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgPortal.php:592
 #: includes/Blocks/ZoneMarkup.php:84
 #: includes/Registration/Front/RegisterBlock.php:398
-#: includes/UI/Assets.php:1568
+#: includes/UI/Assets.php:1577
 #: lib/rooster-admin/includes/Chrome.php:1224
 #: build/admin/course-builder-lesson.js:29
 #: build/admin/course-builder-questions.js:5
@@ -23156,6 +23252,14 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
+#: includes/Admin/Questions/QuestionRows.php:545
+#: build/admin/course-builder-questions.js:23
+#: build/admin/questions.js:44
+#: build/admin/questions.js:48
+msgctxt "a question taken out of delivery"
+msgid "Suspended"
+msgstr ""
+
 #: includes/Admin/Questions/QuestionRows.php:594
 #: includes/Admin/Questions/QuestionRows.php:1273
 msgid "Add a question above"
@@ -23732,7 +23836,7 @@ msgstr ""
 #: includes/UI/LibraryTable.php:113
 #: includes/UI/LibraryTable.php:265
 #: lib/rooster-admin/includes/Chrome.php:1208
-#: lib/rooster-admin/includes/Ui.php:2237
+#: lib/rooster-admin/includes/Ui.php:2360
 #: build/admin/course-builder-settings-access.js:13
 #: build/admin/course-builder-settings-live.js:12
 #: build/admin/course-builder-settings-people.js:6
@@ -25130,12 +25234,12 @@ msgstr ""
 msgid "Send the reply"
 msgstr ""
 
-#: includes/Admin/RowActions.php:261
+#: includes/Admin/RowActions.php:291
 msgid "Delete this item? This cannot be undone."
 msgstr ""
 
 #. translators: %s: the name of the item.
-#: includes/Admin/RowActions.php:264
+#: includes/Admin/RowActions.php:294
 #, php-format
 msgid "Delete “%s”? This cannot be undone."
 msgstr ""
@@ -27827,10 +27931,6 @@ msgid "Former learner"
 msgstr ""
 
 #: includes/Admin/Tables/OrgProgressTable.php:390
-msgid "Start a new cycle of this course for the learner? Their progress starts again from zero; the earlier round stays as history."
-msgstr ""
-
-#: includes/Admin/Tables/OrgProgressTable.php:390
 msgid "Start a new cycle"
 msgstr ""
 
@@ -28186,7 +28286,7 @@ msgstr ""
 #: includes/Enrolment/EnrolmentStatus.php:42
 #: includes/Live/Lesson/LessonView.php:689
 #: includes/Privacy/UserDataRegistry.php:244
-#: includes/UI/Assets.php:983
+#: includes/UI/Assets.php:992
 msgid "Ended"
 msgstr ""
 
@@ -28740,9 +28840,9 @@ msgstr ""
 
 #: includes/Admin/VersionsPage.php:285
 #: includes/Community/Privacy.php:121
-#: lib/rooster-admin/includes/Fields.php:525
+#: lib/rooster-admin/includes/Fields.php:563
 #: lib/rooster-admin/includes/States.php:112
-#: lib/rooster-admin/includes/Ui.php:735
+#: lib/rooster-admin/includes/Ui.php:738
 #: lib/rooster-admin/table-engine.php:239
 #: build/admin/course-builder-content-editor.js:1
 #: build/admin/course-builder.js:2
@@ -28949,7 +29049,7 @@ msgstr ""
 #: includes/Blocks/Render/Quiz.php:313
 #: includes/Learn/AssignmentView.php:216
 #: includes/UI/TreeTable.php:550
-#: lib/rooster-admin/includes/Ui.php:2338
+#: lib/rooster-admin/includes/Ui.php:2461
 #: build/admin/course-builder-lesson.js:17
 #: build/admin/course-builder-moderation.js:5
 #: build/admin/course-builder-questions.js:4
@@ -29199,7 +29299,7 @@ msgid "Report a problem with this attempt"
 msgstr ""
 
 #: includes/Assessment/Reports/ReviewExtras.php:61
-#: includes/UI/Assets.php:1066
+#: includes/UI/Assets.php:1075
 msgid "Report a problem"
 msgstr ""
 
@@ -29706,7 +29806,7 @@ msgstr ""
 #: includes/Display/DisplayModule.php:119
 #: includes/Invitations/Panel.php:217
 #: includes/Live/Lesson/LessonView.php:741
-#: includes/UI/Assets.php:1008
+#: includes/UI/Assets.php:1017
 msgid "That did not work. Try again."
 msgstr ""
 
@@ -29812,7 +29912,7 @@ msgstr ""
 #: includes/Blocks/LiveMarkup.php:127
 #: includes/Blocks/LiveMarkup.php:369
 #: includes/Live/Lesson/LessonView.php:688
-#: includes/UI/Assets.php:982
+#: includes/UI/Assets.php:991
 msgid "Live now"
 msgstr ""
 
@@ -29929,13 +30029,13 @@ msgstr ""
 
 #. translators: %s: time left, e.g. "2 days", "3 hours" or "12:05".
 #: includes/Blocks/LiveMarkup.php:365
-#: includes/UI/Assets.php:980
+#: includes/UI/Assets.php:989
 #, php-format
 msgid "Starts in %s"
 msgstr ""
 
 #: includes/Blocks/LiveMarkup.php:367
-#: includes/UI/Assets.php:981
+#: includes/UI/Assets.php:990
 msgid "Open: join now"
 msgstr ""
 
@@ -30087,7 +30187,7 @@ msgstr ""
 #: includes/Commerce/WooCommerce/GuestClaim.php:238
 #: includes/Elementor/AccountLinks.php:100
 #: includes/Elementor/AccountLinks.php:168
-#: includes/Elementor/AccountLinks.php:258
+#: includes/Elementor/AccountLinks.php:260
 #: includes/Live/MaterialQr/MaterialQrRoute.php:117
 #: includes/Registration/Front/Mails.php:69
 #: includes/Registration/Front/RegisterBlock.php:146
@@ -30110,9 +30210,9 @@ msgstr ""
 #: includes/UI/Pager.php:191
 #: includes/UI/Pager.php:215
 #: includes/UI/TreeTable.php:168
-#: lib/rooster-admin/includes/Ui.php:1680
-#: lib/rooster-admin/includes/Ui.php:1718
-#: lib/rooster-admin/includes/Ui.php:2605
+#: lib/rooster-admin/includes/Ui.php:1803
+#: lib/rooster-admin/includes/Ui.php:1841
+#: lib/rooster-admin/includes/Ui.php:2728
 msgid "Pages"
 msgstr ""
 
@@ -30138,7 +30238,7 @@ msgstr ""
 #: includes/H5P/Player.php:831
 #: includes/UI/DataTable.php:749
 #: lib/rooster-admin/includes/Chrome.php:1200
-#: lib/rooster-admin/includes/Ui.php:1551
+#: lib/rooster-admin/includes/Ui.php:1674
 msgid "Confirm"
 msgstr ""
 
@@ -30814,7 +30914,7 @@ msgid "Next question"
 msgstr ""
 
 #: includes/Blocks/QuizStep.php:366
-#: lib/rooster-admin/includes/Ui.php:3309
+#: lib/rooster-admin/includes/Ui.php:3432
 msgid "Finish"
 msgstr ""
 
@@ -30850,42 +30950,42 @@ msgid "There is nothing to show here yet."
 msgstr ""
 
 #: includes/Blocks/Render/Account.php:99
-#: includes/Blocks/Render/Account.php:330
+#: includes/Blocks/Render/Account.php:335
 #: includes/Elementor/ControlMap.php:312
 #: includes/Elementor/NavMenu.php:138
 #: includes/Elementor/RendererWidget.php:55
 msgid "Menu"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:131
-#: includes/Elementor/AccountLinks.php:266
+#: includes/Blocks/Render/Account.php:133
+#: includes/Elementor/AccountLinks.php:268
 msgid "Username or e-mail address"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:138
+#: includes/Blocks/Render/Account.php:142
 msgid "Log in to your account"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:140
-#: includes/Elementor/AccountLinks.php:271
+#: includes/Blocks/Render/Account.php:145
+#: includes/Elementor/AccountLinks.php:273
 #: includes/Import/Amelia/Claim.php:171
 #: includes/Registration/Front/Mails.php:70
 msgid "Lost your password?"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:142
+#: includes/Blocks/Render/Account.php:147
 #: includes/Blocks/Render/OrgMembers.php:1018
 #: includes/Elementor/AccountLinks.php:102
-#: includes/Elementor/AccountLinks.php:309
+#: includes/Elementor/AccountLinks.php:311
 #: includes/S1r/AdminPage.php:237
 msgid "Register"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:211
+#: includes/Blocks/Render/Account.php:216
 msgid "Site manager"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:221
+#: includes/Blocks/Render/Account.php:226
 #: includes/Blocks/Render/CourseOutline.php:571
 #: includes/Blocks/Render/OrgMembers.php:178
 #: includes/Blocks/Render/OrgMembers.php:596
@@ -30905,23 +31005,23 @@ msgid_plural "Instructors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Blocks/Render/Account.php:272
+#: includes/Blocks/Render/Account.php:277
 msgid "On: your instructor tools (dashboard, students, grading, analytics). Off: your own learning."
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:279
+#: includes/Blocks/Render/Account.php:284
 msgid "Switch to learner mode"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:279
+#: includes/Blocks/Render/Account.php:284
 msgid "Switch to instructor mode"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:363
+#: includes/Blocks/Render/Account.php:368
 msgid "Log out?"
 msgstr ""
 
-#: includes/Blocks/Render/Account.php:364
+#: includes/Blocks/Render/Account.php:369
 msgid "You will need your password to log in again."
 msgstr ""
 
@@ -31009,7 +31109,7 @@ msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:355
 #: includes/Content/PostTypes.php:56
-#: includes/UI/Assets.php:944
+#: includes/UI/Assets.php:953
 msgid "No courses found."
 msgstr ""
 
@@ -31032,12 +31132,12 @@ msgid "View course"
 msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:464
-#: includes/UI/Assets.php:951
+#: includes/UI/Assets.php:960
 msgid "Previous courses"
 msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:465
-#: includes/UI/Assets.php:952
+#: includes/UI/Assets.php:961
 msgid "Next courses"
 msgstr ""
 
@@ -31052,7 +31152,7 @@ msgstr ""
 #: includes/CourseBuilder/CoursePicker.php:204
 #: includes/Elementor/CourseSearch.php:72
 #: lib/rooster-admin/includes/Filters.php:192
-#: lib/rooster-admin/includes/Ui.php:1609
+#: lib/rooster-admin/includes/Ui.php:1732
 #: build/admin/course-builder-kind-h5p.js:1
 #: build/admin/persons-builder.js:13
 msgid "Search"
@@ -31103,7 +31203,7 @@ msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:637
 #: lib/rooster-admin/includes/Chrome.php:1210
-#: lib/rooster-admin/includes/Ui.php:2238
+#: lib/rooster-admin/includes/Ui.php:2361
 msgid "Sort by"
 msgstr ""
 
@@ -31390,8 +31490,8 @@ msgstr ""
 #: includes/UI/Pager.php:125
 #: includes/UI/Pager.php:204
 #: includes/UI/TreeTable.php:170
-#: lib/rooster-admin/includes/Ui.php:1704
-#: lib/rooster-admin/includes/Ui.php:2607
+#: lib/rooster-admin/includes/Ui.php:1827
+#: lib/rooster-admin/includes/Ui.php:2730
 msgid "Next page"
 msgstr ""
 
@@ -31975,7 +32075,7 @@ msgid "Tick the courses this organisation may use. Ticking a category ticks its 
 msgstr ""
 
 #: includes/Blocks/Render/OrgCatalogue.php:75
-#: lib/rooster-admin/includes/Ui.php:2243
+#: lib/rooster-admin/includes/Ui.php:2366
 msgid "Select all"
 msgstr ""
 
@@ -32347,10 +32447,10 @@ msgid "Optional: find learners by name or e-mail. When any is chosen, only they 
 msgstr ""
 
 #: includes/Blocks/Render/OrgEnroller.php:219
-#: includes/UI/Assets.php:1567
+#: includes/UI/Assets.php:1576
 #: includes/UI/TreeTable.php:493
 #: lib/rooster-admin/includes/Chrome.php:1223
-#: lib/rooster-admin/includes/Ui.php:1609
+#: lib/rooster-admin/includes/Ui.php:1732
 msgid "Search…"
 msgstr ""
 
@@ -34264,7 +34364,7 @@ msgstr ""
 
 #: includes/Commerce/WooCommerce/OversoldNotice.php:103
 #: lib/rooster-admin/includes/Chrome.php:1197
-#: lib/rooster-admin/includes/Ui.php:221
+#: lib/rooster-admin/includes/Ui.php:224
 #: build/admin/course-builder.js:3
 #: build/admin/org-builder.js:63
 #: build/admin/org-builder.js:94
@@ -38799,11 +38899,11 @@ msgstr ""
 msgid "Hey, %s"
 msgstr ""
 
-#: includes/Elementor/AccountLinks.php:255
+#: includes/Elementor/AccountLinks.php:257
 msgid "No account yet?"
 msgstr ""
 
-#: includes/Elementor/AccountLinks.php:270
+#: includes/Elementor/AccountLinks.php:272
 msgid "Remember me"
 msgstr ""
 
@@ -40767,8 +40867,8 @@ msgstr ""
 #: includes/UI/Pager.php:97
 #: includes/UI/Pager.php:201
 #: includes/UI/TreeTable.php:172
-#: lib/rooster-admin/includes/Ui.php:1700
-#: lib/rooster-admin/includes/Ui.php:2609
+#: lib/rooster-admin/includes/Ui.php:1823
+#: lib/rooster-admin/includes/Ui.php:2732
 #, php-format
 msgid "Page %s"
 msgstr ""
@@ -41566,8 +41666,8 @@ msgid "Audio Recorder"
 msgstr ""
 
 #: includes/H5P/Catalogue.php:189
-#: lib/rooster-admin/includes/Ui.php:2934
-#: lib/rooster-admin/includes/Ui.php:3119
+#: lib/rooster-admin/includes/Ui.php:3057
+#: lib/rooster-admin/includes/Ui.php:3242
 msgid "Chart"
 msgstr ""
 
@@ -44927,8 +45027,8 @@ msgstr ""
 #: includes/UI/Pager.php:125
 #: includes/UI/Pager.php:192
 #: includes/UI/TreeTable.php:169
-#: lib/rooster-admin/includes/Ui.php:1691
-#: lib/rooster-admin/includes/Ui.php:2606
+#: lib/rooster-admin/includes/Ui.php:1814
+#: lib/rooster-admin/includes/Ui.php:2729
 msgid "Previous page"
 msgstr ""
 
@@ -48660,27 +48760,35 @@ msgstr ""
 msgid "Unit path"
 msgstr ""
 
-#: includes/Orgs/Roles.php:97
+#: includes/Orgs/Roles.php:94
+msgid "Rooster LMS sets it from organisation memberships"
+msgstr ""
+
+#: includes/Orgs/Roles.php:95
+msgid "A role of Rooster LMS"
+msgstr ""
+
+#: includes/Orgs/Roles.php:121
 msgctxt "User role"
 msgid "Learner"
 msgstr ""
 
-#: includes/Orgs/Roles.php:98
+#: includes/Orgs/Roles.php:122
 msgctxt "User role"
 msgid "Organisation staff"
 msgstr ""
 
-#: includes/Orgs/Roles.php:99
+#: includes/Orgs/Roles.php:123
 msgctxt "User role"
 msgid "Rooster LMS editor"
 msgstr ""
 
-#: includes/Orgs/Roles.php:100
+#: includes/Orgs/Roles.php:124
 msgctxt "User role"
 msgid "Door helper"
 msgstr ""
 
-#: includes/Orgs/Roles.php:101
+#: includes/Orgs/Roles.php:125
 msgctxt "User role"
 msgid "Organisations administrator"
 msgstr ""
@@ -51214,22 +51322,6 @@ msgstr ""
 msgid "The nonce from GET /session."
 msgstr ""
 
-#: includes/Rest/FrontController.php:244
-msgid "Log in from this site."
-msgstr ""
-
-#: includes/Rest/FrontController.php:249
-msgid "The login form expired. Try again."
-msgstr ""
-
-#: includes/Rest/FrontController.php:258
-msgid "Enter your username or e-mail address and your password."
-msgstr ""
-
-#: includes/Rest/FrontController.php:269
-msgid "The username, e-mail address or password is not correct."
-msgstr ""
-
 #: includes/Rest/GradeScalesController.php:45
 msgid "Grade scale ID."
 msgstr ""
@@ -52699,7 +52791,7 @@ msgid "You have sent the most reports allowed in one day. Try again tomorrow."
 msgstr ""
 
 #: includes/Rest/QuizReportsController.php:220
-#: includes/UI/Assets.php:1074
+#: includes/UI/Assets.php:1083
 msgid "The message is too long."
 msgstr ""
 
@@ -54197,63 +54289,63 @@ msgid "This file is larger than %s."
 msgstr ""
 
 #. translators: %d: number of suggested courses.
-#: includes/UI/Assets.php:947
+#: includes/UI/Assets.php:956
 #, php-format
 msgid "%d courses suggested. Use the arrow keys to choose one."
 msgstr ""
 
-#: includes/UI/Assets.php:948
-#: includes/UI/Assets.php:1583
+#: includes/UI/Assets.php:957
+#: includes/UI/Assets.php:1592
 #: lib/rooster-admin/includes/Chrome.php:1239
 msgid "The search failed. Try again."
 msgstr ""
 
-#: includes/UI/Assets.php:949
+#: includes/UI/Assets.php:958
 msgid "Logging in…"
 msgstr ""
 
-#: includes/UI/Assets.php:950
+#: includes/UI/Assets.php:959
 msgid "The login failed. Try again."
 msgstr ""
 
 #. translators: %s: the meeting's time in the viewer's time zone, e.g. "17:00" or "Mon 17:00".
-#: includes/UI/Assets.php:985
+#: includes/UI/Assets.php:994
 #, php-format
 msgid "%s your time"
 msgstr ""
 
-#: includes/UI/Assets.php:1009
+#: includes/UI/Assets.php:1018
 #: build/admin/org-builder-confirm-impact.js:13
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/UI/Assets.php:1067
+#: includes/UI/Assets.php:1076
 msgid "What is wrong?"
 msgstr ""
 
-#: includes/UI/Assets.php:1068
+#: includes/UI/Assets.php:1077
 msgid "Message (optional)"
 msgstr ""
 
 #. translators: %d: characters left (of 1,000).
-#: includes/UI/Assets.php:1070
+#: includes/UI/Assets.php:1079
 #, php-format
 msgid "%d characters left"
 msgstr ""
 
-#: includes/UI/Assets.php:1071
+#: includes/UI/Assets.php:1080
 msgid "Send"
 msgstr ""
 
-#: includes/UI/Assets.php:1073
+#: includes/UI/Assets.php:1082
 msgid "Choose what is wrong."
 msgstr ""
 
-#: includes/UI/Assets.php:1075
+#: includes/UI/Assets.php:1084
 msgid "The report was not sent. Try again."
 msgstr ""
 
-#: includes/UI/Assets.php:1569
+#: includes/UI/Assets.php:1578
 #: includes/UI/DataTable.php:755
 #: includes/UI/DataTable.php:1311
 #: lib/rooster-admin/includes/Chrome.php:1225
@@ -54262,7 +54354,7 @@ msgstr ""
 
 #. translators: %d: minimum number of characters.
 #. translators: %d: a number of characters.
-#: includes/UI/Assets.php:1572
+#: includes/UI/Assets.php:1581
 #: lib/rooster-admin/includes/Chrome.php:1228
 #, php-format
 msgid "Type at least %d characters to search"
@@ -54270,7 +54362,7 @@ msgstr ""
 
 #. translators: %d: number of options not shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1574
+#: includes/UI/Assets.php:1583
 #: lib/rooster-admin/includes/Chrome.php:1230
 #, php-format
 msgid "%d more: type to narrow the list"
@@ -54278,7 +54370,7 @@ msgstr ""
 
 #. translators: %d: number of options shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1579
+#: includes/UI/Assets.php:1588
 #: lib/rooster-admin/includes/Chrome.php:1235
 #, php-format
 msgid "Select all shown (%d)"
@@ -54286,13 +54378,13 @@ msgstr ""
 
 #. translators: %d: number of selected options.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1581
+#: includes/UI/Assets.php:1590
 #: lib/rooster-admin/includes/Chrome.php:1237
 #, php-format
 msgid "%d selected"
 msgstr ""
 
-#: includes/UI/Assets.php:1582
+#: includes/UI/Assets.php:1591
 msgctxt "between the chosen options of a filter"
 msgid ", "
 msgstr ""
@@ -54307,7 +54399,7 @@ msgstr ""
 #: includes/UI/DataTable.php:1509
 #: includes/UI/TreeTable.php:514
 #: includes/UI/TreeTable.php:516
-#: lib/rooster-admin/includes/Ui.php:2611
+#: lib/rooster-admin/includes/Ui.php:2734
 #, php-format
 msgid "%s selected"
 msgid_plural "%s selected"
@@ -54385,12 +54477,12 @@ msgid "Dock on the right"
 msgstr ""
 
 #: includes/UI/Dock.php:182
-#: lib/rooster-admin/includes/Ui.php:1147
+#: lib/rooster-admin/includes/Ui.php:1151
 msgid "Dock at the start"
 msgstr ""
 
 #: includes/UI/Dock.php:183
-#: lib/rooster-admin/includes/Ui.php:1148
+#: lib/rooster-admin/includes/Ui.php:1152
 msgid "Dock at the end"
 msgstr ""
 
@@ -54517,7 +54609,7 @@ msgstr ""
 
 #: includes/UI/TreeTable.php:500
 #: lib/rooster-admin/includes/Chrome.php:1207
-#: lib/rooster-admin/includes/Ui.php:2263
+#: lib/rooster-admin/includes/Ui.php:2386
 #: build/admin/course-builder-settings-access.js:13
 #: build/admin/course-builder-settings-live.js:12
 #: build/admin/course-builder-settings-people.js:6
@@ -54533,9 +54625,11 @@ msgid "Nothing matches the search."
 msgstr ""
 
 #. translators: %s: row title.
+#. translators: %s: what the actions act on (a row's name: "Lesson 3").
 #. translators: %s: section or lesson title.
 #. translators: %s: unit name.
 #: includes/UI/TreeTable.php:504
+#: lib/rooster-admin/includes/Ui.php:1517
 #: build/admin/course-builder-curriculum.js:5
 #: build/admin/course-builder-curriculum.js:6
 #: build/admin/course-builder-curriculum.js:7
@@ -54712,86 +54806,240 @@ msgid "The e-shop Manager: catalogue, pricing, storefront, SEO, insights and pro
 msgstr ""
 
 #. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Board.php:987
+#: lib/rooster-admin/includes/Board.php:1272
 #, php-format
 msgid "Move the card \"%s\": drag it, use the arrow keys, or press Enter for the Move menu"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:988
-#: lib/rooster-admin/includes/Fields.php:427
+#: lib/rooster-admin/includes/Board.php:1273
+#: lib/rooster-admin/includes/Fields.php:465
 msgid "Drag to move, or click for the Move menu"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1003
-#: lib/rooster-admin/includes/Board.php:1031
+#: lib/rooster-admin/includes/Board.php:1288
+#: lib/rooster-admin/includes/Board.php:1316
 #: lib/rooster-admin/includes/HomePage.php:428
 msgid "Reset layout"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1011
+#: lib/rooster-admin/includes/Board.php:1296
 msgid "Every card back to where the page puts it; your pins are kept"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1027
+#: lib/rooster-admin/includes/Board.php:1312
 msgid "Reset this page's layout?"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1028
-msgid "Every card goes back to where the page puts it, in its own column and order. Your pinned items are kept."
+#: lib/rooster-admin/includes/Board.php:1313
+msgid "Every card goes back to where the page puts it, in its own column and order; the rows you added go and every row takes the page's own layout again. Your pinned items are kept."
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1029
+#: lib/rooster-admin/includes/Board.php:1314
 msgid "The cards you hid on this page come back too."
 msgstr ""
 
+#: lib/rooster-admin/includes/Board.php:1333
+#: lib/rooster-admin/includes/Board.php:1564
+msgid "Edit layout"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1342
+msgid "Choose the columns of each row, add rows, move cards between them"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1356
+msgid "One column"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1357
+msgid "Two equal columns"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1358
+msgid "Two columns, the second twice as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1359
+msgid "Two columns, the first twice as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1360
+msgid "Two columns, the second three times as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1361
+msgid "Two columns, the first three times as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1362
+msgid "Three equal columns"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1363
+msgid "Three columns, the middle one twice as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1364
+msgid "Three columns, the first twice as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1365
+msgid "Three columns, the last twice as wide"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1366
+msgid "Four equal columns"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1417
+#: build/admin/org-builder-invite.js:10
+msgid "Add a row"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1418
+msgid "A new row starts at the top: choose its layout, drag cards into its columns, move it where you like. Done keeps your layout; Reset layout brings back the page's own."
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1420
+msgid "Layout of this row"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1421
+msgid "Move this row up"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1422
+msgid "Move this row down"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1423
+msgid "Remove this row (its cards go to the row above)"
+msgstr ""
+
 #. translators: 1: the column, 2: the columns, 3: the card's place in its column, 4: the cards in it.
-#: lib/rooster-admin/includes/Board.php:1130
+#: lib/rooster-admin/includes/Board.php:1543
 #, php-format
 msgid "Moved to column %1$s of %2$s, position %3$s of %4$s"
 msgstr ""
 
 #. translators: 1: the card's place, 2: the cards.
-#: lib/rooster-admin/includes/Board.php:1132
+#: lib/rooster-admin/includes/Board.php:1545
 #, php-format
 msgid "Moved to position %1$s of %2$s"
 msgstr ""
 
 #. translators: 1: the band's place on the page, 2: the bands that move.
-#: lib/rooster-admin/includes/Board.php:1134
+#: lib/rooster-admin/includes/Board.php:1547
 #, php-format
 msgid "Moved to place %1$s of %2$s on the page"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1135
+#: lib/rooster-admin/includes/Board.php:1548
 msgid "Already there"
 msgstr ""
 
 #. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Board.php:1137
+#: lib/rooster-admin/includes/Board.php:1550
 #, php-format
 msgid "Move \"%s\""
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1140
+#: lib/rooster-admin/includes/Board.php:1553
 msgid "Move left"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1141
+#: lib/rooster-admin/includes/Board.php:1554
 msgid "Move right"
 msgstr ""
 
 #. translators: %s: a column's number.
-#: lib/rooster-admin/includes/Board.php:1143
+#: lib/rooster-admin/includes/Board.php:1556
 #, php-format
 msgid "Move to column %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1144
+#: lib/rooster-admin/includes/Board.php:1557
 msgid "Move to the top"
 msgstr ""
 
-#: lib/rooster-admin/includes/Board.php:1145
+#: lib/rooster-admin/includes/Board.php:1558
 msgid "Move to the top of the page"
+msgstr ""
+
+#. translators: 1: the row, 2: the rows, 3: the column, 4: the columns, 5: the card's place in its column, 6: the cards in it.
+#: lib/rooster-admin/includes/Board.php:1561
+#, php-format
+msgid "Moved to row %1$s of %2$s, column %3$s of %4$s, position %5$s of %6$s"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1562
+msgid "Move to the row above"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1563
+msgid "Move to the row below"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1566
+msgid "Editing the layout: each row has its layout and its tools; drag cards between rows. Done to finish."
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1567
+msgid "Layout saved."
+msgstr ""
+
+#. translators: 1: the row's place, 2: the rows.
+#: lib/rooster-admin/includes/Board.php:1569
+#, php-format
+msgid "Row %1$s of %2$s"
+msgstr ""
+
+#. translators: 1: the row's place, 2: the rows, 3: its layout's name.
+#: lib/rooster-admin/includes/Board.php:1571
+#, php-format
+msgid "Layout of row %1$s of %2$s: %3$s. Change it"
+msgstr ""
+
+#. translators: %s: the row's place.
+#: lib/rooster-admin/includes/Board.php:1573
+#, php-format
+msgid "Layouts for row %s"
+msgstr ""
+
+#. translators: 1: the row's place, 2: its layout's name.
+#: lib/rooster-admin/includes/Board.php:1575
+#, php-format
+msgid "Row %1$s: %2$s"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1576
+msgid "A row was added at the top. Choose its layout, then drag cards into it."
+msgstr ""
+
+#. translators: 1: the row's new place, 2: the rows.
+#: lib/rooster-admin/includes/Board.php:1578
+#, php-format
+msgid "The row moved to place %1$s of %2$s"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1579
+msgid "The row was removed; its cards went to the row above."
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1580
+msgid "The row was removed; its cards went to the row below."
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1581
+msgid "Drop a card here"
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1582
+msgid "This page has as many added rows as it can take."
+msgstr ""
+
+#: lib/rooster-admin/includes/Board.php:1583
+msgid "This row keeps one column: a card in it needs the page's width."
 msgstr ""
 
 #: lib/rooster-admin/includes/Chrome.php:123
@@ -55052,7 +55300,7 @@ msgstr ""
 
 #. translators: %s: the word to type.
 #: lib/rooster-admin/includes/Chrome.php:1202
-#: lib/rooster-admin/includes/Ui.php:1563
+#: lib/rooster-admin/includes/Ui.php:1686
 #, php-format
 msgid "Type %s to confirm"
 msgstr ""
@@ -55207,111 +55455,111 @@ msgstr ""
 
 #. translators: %s: the colour field's name.
 #: lib/rooster-admin/includes/Fields.php:70
-#: lib/rooster-admin/includes/Fields.php:133
+#: lib/rooster-admin/includes/Fields.php:171
 #, php-format
 msgid "%s, colour picker"
 msgstr ""
 
 #. translators: %s: the colour field's name.
 #: lib/rooster-admin/includes/Fields.php:70
-#: lib/rooster-admin/includes/Fields.php:133
+#: lib/rooster-admin/includes/Fields.php:171
 msgid "Colour picker"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:157
+#: lib/rooster-admin/includes/Fields.php:195
 msgid "Not a colour. Use a hex code (#1d2327, or #1d232780 with transparency), rgb(), rgba() or transparent."
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:330
+#: lib/rooster-admin/includes/Fields.php:368
 msgid "Chosen files"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:346
+#: lib/rooster-admin/includes/Fields.php:384
 msgid "Nothing chosen yet."
 msgstr ""
 
 #. translators: %s: a file's title.
 #. translators: %s: a row's label.
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Fields.php:349
-#: lib/rooster-admin/includes/Fields.php:401
-#: lib/rooster-admin/includes/Fields.php:466
-#: lib/rooster-admin/includes/Ui.php:2394
+#: lib/rooster-admin/includes/Fields.php:387
+#: lib/rooster-admin/includes/Fields.php:439
+#: lib/rooster-admin/includes/Fields.php:504
+#: lib/rooster-admin/includes/Ui.php:2517
 #, php-format
 msgid "Move \"%s\": drag it, use the arrow keys, or press Enter for the Move menu"
 msgstr ""
 
 #. translators: %s: a file's title.
-#: lib/rooster-admin/includes/Fields.php:353
+#: lib/rooster-admin/includes/Fields.php:391
 #, php-format
 msgid "Removed %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:354
+#: lib/rooster-admin/includes/Fields.php:392
 msgid "Move to the start"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:356
+#: lib/rooster-admin/includes/Fields.php:394
 msgid "Choose from the Media Library"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:356
+#: lib/rooster-admin/includes/Fields.php:394
 msgid "Choose a file"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:454
-#: lib/rooster-admin/includes/Ui.php:767
-#: lib/rooster-admin/includes/Ui.php:2240
+#: lib/rooster-admin/includes/Fields.php:492
+#: lib/rooster-admin/includes/Ui.php:770
+#: lib/rooster-admin/includes/Ui.php:2363
 msgid "Order"
 msgstr ""
 
 #. translators: %s: a row's label.
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Fields.php:482
-#: lib/rooster-admin/includes/Ui.php:1385
+#: lib/rooster-admin/includes/Fields.php:520
+#: lib/rooster-admin/includes/Ui.php:1389
 #, php-format
 msgid "Show %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:501
-#: lib/rooster-admin/includes/Fields.php:515
-#: lib/rooster-admin/includes/Ui.php:770
-#: lib/rooster-admin/includes/Ui.php:784
+#: lib/rooster-admin/includes/Fields.php:539
+#: lib/rooster-admin/includes/Fields.php:553
+#: lib/rooster-admin/includes/Ui.php:773
+#: lib/rooster-admin/includes/Ui.php:787
 msgid "Reset to default"
 msgstr ""
 
 #. translators: %s: the list's name.
-#: lib/rooster-admin/includes/Fields.php:512
-#: lib/rooster-admin/includes/Ui.php:781
+#: lib/rooster-admin/includes/Fields.php:550
+#: lib/rooster-admin/includes/Ui.php:784
 #, php-format
 msgid "Reset the order of \"%s\"?"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:513
-#: lib/rooster-admin/includes/Ui.php:782
+#: lib/rooster-admin/includes/Fields.php:551
+#: lib/rooster-admin/includes/Ui.php:785
 msgid "Every row goes back to its default place. What each row shows is kept."
 msgstr ""
 
 #. translators: %s: the owner's catalogue title, "Rooster One Pro › AI models".
-#: lib/rooster-admin/includes/Fields.php:561
+#: lib/rooster-admin/includes/Fields.php:599
 #, php-format
 msgid "Change in %s"
 msgstr ""
 
 #. translators: %s: the field's name, "API key".
-#: lib/rooster-admin/includes/Fields.php:613
+#: lib/rooster-admin/includes/Fields.php:651
 #, php-format
 msgid "Replace %s"
 msgstr ""
 
 #. translators: %s: the field's name, "API key".
-#: lib/rooster-admin/includes/Fields.php:613
-#: lib/rooster-admin/includes/Fields.php:616
+#: lib/rooster-admin/includes/Fields.php:651
+#: lib/rooster-admin/includes/Fields.php:654
 #: lib/rooster-admin/includes/States.php:713
 msgid "Replace"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:627
+#: lib/rooster-admin/includes/Fields.php:665
 msgid "Keep the saved one"
 msgstr ""
 
@@ -55337,7 +55585,7 @@ msgstr ""
 #. translators: %s: a range's start.
 #: lib/rooster-admin/includes/Filters.php:473
 #: lib/rooster-admin/includes/Filters.php:943
-#: lib/rooster-admin/includes/Ui.php:2624
+#: lib/rooster-admin/includes/Ui.php:2747
 #, php-format
 msgid "from %s"
 msgstr ""
@@ -55345,7 +55593,7 @@ msgstr ""
 #. translators: %s: a range's end.
 #: lib/rooster-admin/includes/Filters.php:475
 #: lib/rooster-admin/includes/Filters.php:943
-#: lib/rooster-admin/includes/Ui.php:2626
+#: lib/rooster-admin/includes/Ui.php:2749
 #, php-format
 msgid "to %s"
 msgstr ""
@@ -55504,12 +55752,12 @@ msgstr ""
 msgid "Reset the layout: every block back to its own place and width, as the product arranged them."
 msgstr ""
 
-#: lib/rooster-admin/includes/HomePage.php:460
+#: lib/rooster-admin/includes/HomePage.php:453
 msgid "Nothing here for the chosen roles. Choose \"Everything\" under \"For:\" in the menu bar."
 msgstr ""
 
 #. translators: %s: number of functions.
-#: lib/rooster-admin/includes/HomePage.php:487
+#: lib/rooster-admin/includes/HomePage.php:480
 #, php-format
 msgid "Everything else — %s function for other roles"
 msgid_plural "Everything else — %s functions for other roles"
@@ -55785,254 +56033,254 @@ msgstr ""
 msgid "The Rooster products on this site"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:238
+#: lib/rooster-admin/includes/Ui.php:241
 msgid "Sections of this page"
 msgstr ""
 
 #. translators: %s: the field with its row, "Title of Hair basics".
-#: lib/rooster-admin/includes/Ui.php:661
+#: lib/rooster-admin/includes/Ui.php:664
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:738
+#: lib/rooster-admin/includes/Ui.php:741
 msgid "The row is back where it was."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:739
+#: lib/rooster-admin/includes/Ui.php:742
 msgid "Clear the sort, the filters and the search to change the order."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:740
+#: lib/rooster-admin/includes/Ui.php:743
 msgid "Move to the bottom"
 msgstr ""
 
 #. translators: %s: the table's text size, "110 %".
-#: lib/rooster-admin/includes/Ui.php:1009
+#: lib/rooster-admin/includes/Ui.php:1013
 #: lib/rooster-admin/table-engine.php:206
 #, php-format
 msgid "Text size: %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1142
+#: lib/rooster-admin/includes/Ui.php:1146
 msgid "Move the panel: the arrow keys (Shift and an arrow key resizes it), or drag its head"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1143
+#: lib/rooster-admin/includes/Ui.php:1147
 msgid "Fold the panel to its head"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1144
+#: lib/rooster-admin/includes/Ui.php:1148
 msgid "Put the panel back in its place"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1145
+#: lib/rooster-admin/includes/Ui.php:1149
 msgid "Panel layout"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1149
+#: lib/rooster-admin/includes/Ui.php:1153
 #: build/admin/course-builder.js:1
 #: build/admin/org-builder.js:73
 msgid "Float over the page"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1155
+#: lib/rooster-admin/includes/Ui.php:1159
 msgid "Fold the panel away"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1338
+#: lib/rooster-admin/includes/Ui.php:1342
 #, php-format
 msgid "Move %s: drag its head, or use the arrow keys (Shift and an arrow key resizes it while it floats)"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1341
+#: lib/rooster-admin/includes/Ui.php:1345
 #, php-format
 msgid "Fold %s to its head"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1343
+#: lib/rooster-admin/includes/Ui.php:1347
 #, php-format
 msgid "Put %s back in its place"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1345
+#: lib/rooster-admin/includes/Ui.php:1349
 #, php-format
 msgid "Layout of %s"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1348
+#: lib/rooster-admin/includes/Ui.php:1352
 #, php-format
 msgid "Dock %s at the start"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1350
+#: lib/rooster-admin/includes/Ui.php:1354
 #, php-format
 msgid "Dock %s at the end"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1352
+#: lib/rooster-admin/includes/Ui.php:1356
 #, php-format
 msgid "Float %s over the page"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1357
+#: lib/rooster-admin/includes/Ui.php:1361
 #, php-format
 msgid "Fold %s away"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1399
+#: lib/rooster-admin/includes/Ui.php:1403
 #, php-format
 msgid "Dock %s"
 msgstr ""
 
 #. translators: 1: the window's name, 2: its place among the docked windows, 3: how many are docked.
-#: lib/rooster-admin/includes/Ui.php:1416
+#: lib/rooster-admin/includes/Ui.php:1420
 #, php-format
 msgid "%1$s: place %2$d of %3$d"
 msgstr ""
 
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1606
+#: lib/rooster-admin/includes/Ui.php:1729
 msgid "Nothing picked"
 msgstr ""
 
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1606
+#: lib/rooster-admin/includes/Ui.php:1729
 #, php-format
 msgid "%s item selected"
 msgstr ""
 
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1606
-#: lib/rooster-admin/includes/Ui.php:1612
+#: lib/rooster-admin/includes/Ui.php:1729
+#: lib/rooster-admin/includes/Ui.php:1735
 #, php-format
 msgid "%s items selected"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1635
+#: lib/rooster-admin/includes/Ui.php:1758
 msgid "Show the variations"
 msgstr ""
 
 #. translators: %s: how many variations.
-#: lib/rooster-admin/includes/Ui.php:1640
+#: lib/rooster-admin/includes/Ui.php:1763
 #, php-format
 msgid "%s variation"
 msgid_plural "%s variations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/rooster-admin/includes/Ui.php:2207
+#: lib/rooster-admin/includes/Ui.php:2330
 msgid "Rows a page"
 msgstr ""
 
 #. translators: the row of chips that shows the active filters.
-#: lib/rooster-admin/includes/Ui.php:2233
+#: lib/rooster-admin/includes/Ui.php:2356
 msgid "Active filters"
 msgstr ""
 
 #. translators: 1: the rows shown, 2: every row.
-#: lib/rooster-admin/includes/Ui.php:2296
+#: lib/rooster-admin/includes/Ui.php:2419
 #, php-format
 msgid "Showing the first %1$s of %2$s rows. Narrow the search or the filters to see the others."
 msgstr ""
 
 #. translators: %s: the rows shown.
-#: lib/rooster-admin/includes/Ui.php:2301
+#: lib/rooster-admin/includes/Ui.php:2424
 #, php-format
 msgid "Showing the first %s rows. Narrow the search or the filters to see the others."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2318
+#: lib/rooster-admin/includes/Ui.php:2441
 msgid "Try other words or fewer filters."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2335
+#: lib/rooster-admin/includes/Ui.php:2458
 msgid "load the rows"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2336
+#: lib/rooster-admin/includes/Ui.php:2459
 msgid "Try again in a moment."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2398
+#: lib/rooster-admin/includes/Ui.php:2521
 msgid "Select this row"
 msgstr ""
 
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Ui.php:2403
+#: lib/rooster-admin/includes/Ui.php:2526
 #, php-format
 msgid "Details of %s"
 msgstr ""
 
 #. translators: %s: the table's caption.
-#: lib/rooster-admin/includes/Ui.php:2605
+#: lib/rooster-admin/includes/Ui.php:2728
 #, php-format
 msgid "Pages of %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2612
+#: lib/rooster-admin/includes/Ui.php:2735
 msgid "Tick rows first"
 msgstr ""
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2614
+#: lib/rooster-admin/includes/Ui.php:2737
 #, php-format
 msgid "Select all %s"
 msgstr ""
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2616
+#: lib/rooster-admin/includes/Ui.php:2739
 #, php-format
 msgid "All %s selected"
 msgstr ""
 
 #. translators: %s: the image's description, or its row's name.
-#: lib/rooster-admin/includes/Ui.php:2686
+#: lib/rooster-admin/includes/Ui.php:2809
 #, php-format
 msgid "Preview %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2812
-#: lib/rooster-admin/includes/Ui.php:3323
+#: lib/rooster-admin/includes/Ui.php:2935
+#: lib/rooster-admin/includes/Ui.php:3446
 msgid "Steps"
 msgstr ""
 
 #. translators: 1: the rating, 2: the maximum.
-#: lib/rooster-admin/includes/Ui.php:2839
-#: lib/rooster-admin/includes/Ui.php:2847
+#: lib/rooster-admin/includes/Ui.php:2962
+#: lib/rooster-admin/includes/Ui.php:2970
 #, php-format
 msgid "%1$d out of %2$d"
 msgstr ""
 
 #. translators: %s: the stat's label.
-#: lib/rooster-admin/includes/Ui.php:2893
+#: lib/rooster-admin/includes/Ui.php:3016
 #, php-format
 msgid "Trend of %s"
 msgstr ""
 
 #. translators: %s: a share, "62 %".
-#: lib/rooster-admin/includes/Ui.php:3073
+#: lib/rooster-admin/includes/Ui.php:3196
 #, php-format
 msgid "%s of the step before"
 msgstr ""
 
 #. translators: %s: a share, "37 %".
-#: lib/rooster-admin/includes/Ui.php:3077
+#: lib/rooster-admin/includes/Ui.php:3200
 #, php-format
 msgid "%s of the first step"
 msgstr ""
 
 #. translators: 1: the step's number, 2: its label.
-#: lib/rooster-admin/includes/Ui.php:3328
+#: lib/rooster-admin/includes/Ui.php:3451
 #, php-format
 msgid "Step %1$d: %2$s"
 msgstr ""
@@ -61236,10 +61484,6 @@ msgstr ""
 
 #: build/admin/org-builder-invite.js:10
 msgid "More fields"
-msgstr ""
-
-#: build/admin/org-builder-invite.js:10
-msgid "Add a row"
 msgstr ""
 
 #: build/admin/org-builder-invite.js:10

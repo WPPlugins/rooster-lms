@@ -82,9 +82,27 @@
 	@apply pointer-events-none opacity-50;
 }
 
-/* A link button keeps its own ink on focus, not core's blue (a:focus, 0,1,1). */
+/* A link button keeps its own ink on focus, not core's blue (a:focus, 0,1,1): each variant's ink again, since a plain
+   `inherit` here outranked the variants (0.77.3: a clicked primary button kept the focus and took its card footer's
+   grey on the blue fill, Rooster One's "Save needs for this product", the owner, 4 Nov 2026). */
 .rooster-admin-button:focus {
-	color: inherit;
+	color: var(--ra-foreground);
+}
+
+.rooster-admin-button--primary:focus {
+	color: var(--ra-accent-on);
+}
+
+.rooster-admin-button--ghost:focus:not(:hover) {
+	color: var(--ra-secondary-foreground);
+}
+
+.rooster-admin-button--destructive:focus {
+	color: white;
+}
+
+.rooster-admin-button--mono:focus {
+	color: var(--ra-background);
 }
 
 .rooster-admin-button:focus-visible {
@@ -97,4 +115,22 @@
 	@apply border-accent;
 	color: var(--ra-accent);
 	background: color-mix(in srgb, var(--ra-accent) 8%, var(--ra-background));
+}
+
+/* A button whose action is done for its record (0.77.1, Rooster One's order documents: a packing slip printed, an
+   invoice issued): the success colours and the kit's check after the label, so its icon still names the action and a
+   script marks one done with the class alone. It stays a button: the action runs again. */
+.rooster-admin-button.is-done {
+	@apply border-success bg-success-soft text-success-foreground;
+}
+
+.rooster-admin-button.is-done:hover {
+	background: color-mix(in srgb, var(--ra-success) 14%, var(--ra-success-soft));
+	color: var(--ra-success-foreground);
+}
+
+.rooster-admin-button.is-done::after {
+	@apply size-4 shrink-0 bg-current;
+	content: "";
+	mask: var(--ra-check) center / 100% 100% no-repeat;
 }

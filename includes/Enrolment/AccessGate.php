@@ -216,6 +216,23 @@ final class AccessGate {
 		return null !== $unit && \RoosterLMS\Activities\Completion::content_controlled( $unit ) ? AccessDecision::deny( AccessReason::CONTENT_CONTROLLED ) : AccessDecision::allow();
 	}
 
+	public function can_complete_by_staff( int $user_id, int $item_id ): AccessDecision {
+		$item = Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ] ?? null;
+		if ( null === $item ) {
+			return AccessDecision::deny( AccessReason::ITEM_NOT_FOUND );
+		}
+		if ( $user_id <= 0 || ! $this->active_enrolment( $user_id, $item->course_id ) ) {
+			return AccessDecision::deny( AccessReason::NOT_ENROLLED );
+		}
+		if ( in_array( $item->id, Services::programme_gate()->hidden_items( $user_id, $item->course_id ), true ) ) {
+			return AccessDecision::deny( AccessReason::NOT_IN_PROGRAMME );
+		}
+		if ( in_array( $item->id, Services::grant_scope()->hidden_items( $user_id, $item->course_id ), true ) ) {
+			return AccessDecision::deny( AccessReason::NOT_IN_SCOPE );
+		}
+		return AccessDecision::allow();
+	}
+
 	public function open_items( int $user_id, Outline $outline ): array {
 		$out = array();
 		foreach ( $outline->items as $item ) {

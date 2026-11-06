@@ -24,6 +24,12 @@ button.rooster-admin-table__action {
 	@apply text-destructive-foreground;
 }
 
+/* A row's menu (0.79.0, Ui::row_menu()): its wrapper on the button's line, in a cell or a card's head; the first paint
+   needs this one rule only (the list is hidden until opened): the rest is row-menu.css's, loaded with its script. */
+.rooster-admin-rowmenu {
+	@apply relative inline-flex align-middle;
+}
+
 .rooster-admin-table__empty {
 	@apply px-4 py-8 text-center text-sm text-secondary-foreground;
 }

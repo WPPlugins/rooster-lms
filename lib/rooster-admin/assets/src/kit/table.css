@@ -464,7 +464,8 @@ button.rooster-admin-table__sort {
 	@apply me-1.5 inline-block align-[-2px] text-muted-foreground;
 }
 
-.rooster-admin-table__td.is-first {
+/* The row's name has room; a first column that declares its width (a grid's position field) keeps it (0.77.2). */
+.rooster-admin-table__td.is-first:not(.is-min, .is-w-xs, .is-w-sm, .is-w-md, .is-w-lg) {
 	@apply min-w-[12rem];
 }
 

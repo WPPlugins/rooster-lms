@@ -70,6 +70,7 @@ final class CourseLearnersPage {
 		foreach ( self::ACTIONS as $action => $method ) {
 			add_action( 'admin_post_' . $action, array( $this, $method ) );
 		}
+		LearnerActions::register();
 		add_filter( 'parent_file', array( self::class, 'parent_file' ) );
 		add_filter( 'submenu_file', array( self::class, 'submenu_file' ), 20 );
 	}
@@ -429,16 +430,17 @@ final class CourseLearnersPage {
 				)
 			);
 		}
+		$view = LearnerProgress::view( $course_id, $user_id );
 		return Card::open_html(
 			self::PAGE,
 			'learner',
 			array(
 				/* translators: %s: learner name. */
 				'title'   => sprintf( __( 'Progress of %s', 'rooster-lms' ), $name ),
-				'actions' => $actions,
+				'actions' => $actions . $view['menu'],
 				'pin'     => false,
 			)
-		) . LearnerProgress::html( $course_id, $user_id ) . Card::close_html();
+		) . $view['body'] . Card::close_html();
 	}
 
 	private static function add_dialog( int $course_id, bool $open ): string {
