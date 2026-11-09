@@ -1,11 +1,11 @@
 {
 	"file": "admin-chrome.bundle.min.css",
-	"hash": "d91d8e8a264d6e40",
+	"hash": "5d87f4250b2724e8",
 	"sources": [
 		{
-			"bytes": 7889,
+			"bytes": 7908,
 			"path": "assets/ui/tokens.css",
-			"sha256": "511def15b4e162c781405c5a95c0348a3a53ce047c25766c769804cce32ca62c"
+			"sha256": "b03491ff307d6210e997dc2dc35eb55f00c247bb916a360ed44d104f65370b45"
 		},
 		{
 			"bytes": 2388,
@@ -23,9 +23,9 @@
 			"sha256": "ddbfba7583acc83b3cd8a9489e9d55adbf17ff8d870c1cb0675bbc5d580b1324"
 		},
 		{
-			"bytes": 64536,
+			"bytes": 49484,
 			"path": "assets/admin/admin.css",
-			"sha256": "2c250dbdf784d8dff9760dfe92d7f9f6d18e9e7b826a15be6cb8d5d1999f0ba1"
+			"sha256": "af42bbcbaf4f508ba4c542d9341689dd2cb56a5c32f8d838113a55f58ceb533a"
 		}
 	],
 	"version": 1

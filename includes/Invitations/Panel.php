@@ -108,19 +108,50 @@ final class Panel {
 			'locale' => str_replace( '_', '-', determine_locale() ),
 			'i18n'   => $texts + self::strings(),
 		) + $target;
-		$rooster = ! $admin || 'rooster' === ( $target['buttons'] ?? '' );
-		$button  = $rooster ? \RoosterLMS\UI\Ui::button_class( 'secondary', array( 'size' => 'sm' ) ) : 'button';
-		$html   = '<details class="rooster-lms-invitations' . ( $admin ? '' : ' rooster-lms-live-lesson__form' ) . '" id="' . esc_attr( self::BOX . '-panel' ) . '" data-rl-invitations="' . esc_attr( (string) wp_json_encode( $config ) ) . '"' . ( $open ? ' open' : '' ) . '>';
-		$html  .= '<summary>' . esc_html__( 'Invitations and RSVP', 'rooster-lms' ) . '</summary>';
-		$html  .= '<p class="description rooster-lms-invitations__help">' . esc_html( $help ) . '</p>';
-		$html  .= '<div class="rooster-lms-invitations__list" data-rl-inv-list role="region" aria-live="polite"></div>';
+		$kit = \RoosterLMS\UI\Ui::kit_markup();
+		$config['buttons'] = 'rooster';
+		$data              = array(
+			'id'                  => self::BOX . '-panel',
+			'data-rl-invitations' => (string) wp_json_encode( $config ),
+		);
+		$body              = '<div class="rooster-lms-invitations__list" data-rl-inv-list role="region" aria-live="polite"></div>';
 		if ( $offer ) {
-			$html .= '<p><button type="button" class="' . esc_attr( $button ) . '" data-rl-inv-new>' . esc_html__( 'New invitation', 'rooster-lms' ) . '</button></p>';
+			$body .= '<p>' . \RoosterLMS\UI\Ui::button(
+				__( 'New invitation', 'rooster-lms' ),
+				'secondary',
+				array(
+					'type'            => 'button',
+					'size'            => 'sm',
+					'data-rl-inv-new' => '',
+				)
+			) . '</p>';
 		}
-		$html .= '<div class="rooster-lms-invitations__editor" data-rl-inv-editor hidden></div>';
-		$html .= '<div class="rooster-lms-invitations__report" data-rl-inv-report hidden></div>';
-		$html .= '<p class="rooster-lms-invitations__msg" data-rl-inv-msg role="status"></p>';
-		return $html . '</details>';
+		$body .= '<div class="rooster-lms-invitations__editor" data-rl-inv-editor hidden></div>';
+		$body .= '<div class="rooster-lms-invitations__report" data-rl-inv-report hidden></div>';
+		$body .= '<p class="rooster-lms-invitations__msg" data-rl-inv-msg role="status"></p>';
+		if ( $kit ) {
+			$attrs = '';
+			foreach ( $data as $name => $value ) {
+				$attrs .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+			}
+			return '<div class="rooster-lms-invitations"' . $attrs . '>'
+				. \RoosterLMS\UI\Ui::guidance( $help, array( 'question' => __( 'Who can be invited?', 'rooster-lms' ) ) ) . $body . '</div>';
+		}
+		$help = '<p class="description rooster-lms-invitations__help">' . esc_html( $help ) . '</p>';
+		if ( $admin ) {
+			return \RoosterLMS\UI\Fold::html(
+				__( 'Invitations and RSVP', 'rooster-lms' ),
+				$help . $body,
+				array(
+					'id'    => $data['id'],
+					'class' => 'rooster-lms-invitations rooster-lms-admin',
+					'open'  => $open,
+					'attrs' => array( 'data-rl-invitations' => $data['data-rl-invitations'] ),
+				)
+			);
+		}
+		return '<details class="rooster-lms-invitations rooster-lms-live-lesson__form" id="' . esc_attr( $data['id'] ) . '" data-rl-invitations="' . esc_attr( $data['data-rl-invitations'] ) . '"' . ( $open ? ' open' : '' ) . '>'
+			. '<summary>' . esc_html__( 'Invitations and RSVP', 'rooster-lms' ) . '</summary>' . $help . $body . '</details>';
 	}
 
 	private static function strings(): array {
@@ -186,6 +217,7 @@ final class Panel {
 			'noConsent'      => __( 'no consent', 'rooster-lms' ),
 			'unsubscribed'   => __( 'unsubscribed', 'rooster-lms' ),
 			'weeklyCap'      => __( 'had enough e-mails this week', 'rooster-lms' ),
+			'erased'         => __( 'not sent (data erased)', 'rooster-lms' ),
 			'invited'        => __( 'invited', 'rooster-lms' ),
 			'announcement'   => __( 'E-mail to earlier learners', 'rooster-lms' ),
 			'stateDraft'     => __( 'Draft', 'rooster-lms' ),

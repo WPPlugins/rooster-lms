@@ -204,7 +204,7 @@ final class ListingGuard {
 		}
 		$course_id = Services::courses()->resolve_post( (int) $post->ID );
 		$course    = $course_id > 0 ? Services::course_repo()->get( $course_id ) : null;
-		if ( null === $course || \RoosterLMS\Content\CourseVisibility::ORG_ONLY !== $course->visibility ) {
+		if ( null === $course || $course->is_archived() || \RoosterLMS\Content\CourseVisibility::ORG_ONLY !== $course->visibility ) {
 			return;
 		}
 		status_header( 403 );

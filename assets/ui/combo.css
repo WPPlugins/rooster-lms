@@ -21,7 +21,7 @@
 .js .rooster-lms-admin select:not([data-rl-ready]):not([data-rl-native]):not([data-rl-native] select):not(.rooster-lms-combo select) {
 	box-sizing: border-box;
 	width: 100%;
-	min-width: 12rem;
+	min-width: min(12rem, 100%); /* the combobox's own (combo-shell.css): never past its column */
 	max-width: 100%;
 	height: var(--rl-control-h);
 	min-height: var(--rl-control-h);

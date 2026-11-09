@@ -93,7 +93,7 @@
   --tw-outline-style: dashed;
   outline-style: dashed;
 }
-.rooster-admin-band__col > .rooster-admin-card, .rooster-admin-band__grid > .rooster-admin-card, .rooster-admin-band__full > .rooster-admin-card {
+.rooster-admin-band__col > .rooster-admin-card, .rooster-admin-band__grid > .rooster-admin-card, .rooster-admin-band__full > .rooster-admin-card, .rooster-admin-band__col > form > .rooster-admin-card, .rooster-admin-band__grid > form > .rooster-admin-card {
   margin: 0px;
 }
 @container ra-board (width < 45rem) {

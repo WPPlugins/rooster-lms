@@ -56,7 +56,7 @@ final class Uninstaller {
 	}
 
 	public static function transient_prefixes(): array {
-		return array( 'rooster_lms_live_form_', \RoosterLMS\Commerce\WooCommerce\ProductPanel::ERRORS, \RoosterLMS\Live\Lesson\LessonState::KEY, \RoosterLMS\Live\MaterialQr\SignInLink::TRANSIENT_PREFIX );
+		return array( 'rooster_lms_live_form_', \RoosterLMS\Commerce\WooCommerce\ProductPanel::ERRORS, \RoosterLMS\Live\Lesson\LessonState::KEY, \RoosterLMS\Live\MaterialQr\SignInLink::TRANSIENT_PREFIX, \RoosterLMS\Messages\ErasedQueue::MARK );
 	}
 
 	public static function option_prefixes(): array {
@@ -115,6 +115,7 @@ final class Uninstaller {
 			\RoosterLMS\Live\LiveModule::BACKFILL_OPTION,
 			\RoosterLMS\Live\EndedSweep::MARK_OPTION,
 			\RoosterLMS\Certificates\AttendanceCertificates::FLAG_OPTION,
+			\RoosterLMS\Enrolment\EnrolRequests::USED_OPTION,
 			\RoosterLMS\Account\RoosterAccount::OPTION,
 			\RoosterLMS\UI\PageCaches::OPTION,
 			\RoosterLMS\Account\Signup::OPTION,

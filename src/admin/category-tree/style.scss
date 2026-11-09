@@ -202,10 +202,10 @@
 	flex: 1 1 200px;
 }
 
-// The expanded tree's height from the first paint (CategoryTreePage: --rl-tree-rows = the active categories; a row is
-// 40 px high plus 8 px padding and its 2 px drop line). The script removes the variable once the rows are drawn, so
-// collapsing a branch shrinks the box again.
-.rooster-lms-category-tree {
+// The expanded tree's height from the first paint (CategoryTreePage: --rl-tree-rows = the active categories, a rule the
+// page adds to this stylesheet; a row is 40 px high plus 8 px padding and its 2 px drop line). Until the script marks
+// the root drawn (.is-drawn) once the rows are, so collapsing a branch shrinks the box again.
+.rooster-lms-category-tree:not(.is-drawn) {
 	min-height: calc(var(--rl-tree-rows, 0) * 50px);
 }
 

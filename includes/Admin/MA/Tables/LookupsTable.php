@@ -157,9 +157,9 @@ final class LookupsTable extends AdminTable {
 		$uses    = $this->uses[ $row->id ] ?? 0;
 		$actions = array();
 		if ( $row->is_active() ) {
-			$actions[] = Screen::call_button( __( 'Archive', 'rooster-lms' ), $path, 'PATCH', $extra + array( 'archived' => true ) );
+			$actions[] = Screen::call_button( __( 'Archive', 'rooster-lms' ), $path, 'PATCH', $extra + array( 'archived' => true ), '', '', true );
 		} else {
-			$actions[] = Screen::call_button( __( 'Restore', 'rooster-lms' ), $path, 'PATCH', $extra + array( 'archived' => false ) );
+			$actions[] = Screen::call_button( __( 'Restore', 'rooster-lms' ), $path, 'PATCH', $extra + array( 'archived' => false ), '', '', true );
 		}
 		if ( ! $row->builtin ) {
 			$actions[] = Screen::call_button(
@@ -171,12 +171,13 @@ final class LookupsTable extends AdminTable {
 					/* translators: %s: number of courses. */
 					? sprintf( _n( '%s course uses it, so it is archived instead of deleted. Continue?', '%s courses use it, so it is archived instead of deleted. Continue?', $uses, 'rooster-lms' ), number_format_i18n( $uses ) )
 					: __( 'Delete it? This cannot be undone.', 'rooster-lms' ),
-				'is-destructive'
+				'is-destructive',
+				true
 			);
 		}
 		$cells  = DataTable::check_cell( $row->id, '' !== $shown ? $shown : $row->slug );
 		$cells .= $this->archived() ? '' : Screen::order_cell( '' !== $shown ? $shown : $row->slug );
-		$cells .= '<td>' . $label . ( $row->builtin ? ' ' . Ui::badge( __( 'Built-in', 'rooster-lms' ), 'secondary' ) : '' ) . '<div class="row-actions rooster-lms-row-actions rooster-lms-ma-actions">' . implode( ' <span aria-hidden="true">|</span> ', $actions ) . '</div></td>';
+		$cells .= '<td>' . $label . ( $row->builtin ? ' ' . Ui::badge( __( 'Built-in', 'rooster-lms' ), 'secondary' ) : '' ) . Screen::actions_line( $actions ) . '</td>';
 		$cells .= EditLanguage::cell( $this->state, $row->id, LookupsPage::url( array( 'tab' => $this->badges() ? 'badges' : 'levels' ) ) );
 		$cells .= '<td><code>' . esc_html( $row->slug ) . '</code></td>';
 		if ( $this->badges() ) {

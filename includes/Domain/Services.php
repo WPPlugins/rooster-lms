@@ -661,6 +661,7 @@ final class Services {
 		\RoosterLMS\Persons\PersonCaps::forget();
 		\RoosterLMS\Persons\ApparentRoot::forget();
 		\RoosterLMS\Orgs\Levels::forget();
+		\RoosterLMS\Orgs\OrgSignatures::forget();
 		ProtectedAccounts::forget();
 		\RoosterLMS\Account\AccountViewer::reset();
 		\RoosterLMS\Account\Render\Announcements::reset();

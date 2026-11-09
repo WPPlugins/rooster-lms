@@ -71,7 +71,7 @@ final class SaleService {
 		$items = array_map( 'intval', Db::col( 'SELECT /* outside-tx */ order_item_id FROM %i WHERE state = %d AND access_until IS NOT NULL AND access_until <= %s ORDER BY access_until, id LIMIT %d', Db::table( 'sales' ), SaleState::GRANTED->value, Clock::now(), max( 1, $limit ) ) );
 		$n     = 0;
 		foreach ( $items as $item ) {
-			$sale = $this->finish( $item, SaleState::EXPIRED, Actor::job() );
+			$sale = Services::grants()->expiring( fn(): ?Sale => $this->finish( $item, SaleState::EXPIRED, Actor::job() ) );
 			$n   += null !== $sale && SaleState::EXPIRED === $sale->state ? 1 : 0;
 		}
 		return $n;

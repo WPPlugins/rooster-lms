@@ -180,6 +180,11 @@
 		color: var(--rl-warning-strong, #a16207);
 	}
 
+	// On the admin chrome a row's reason or warning is the library's (its own look): here only its line in the row.
+	&__why {
+		flex-basis: 100%;
+	}
+
 	&__status.is-error {
 		color: var(--rl-destructive, #dc2626);
 	}

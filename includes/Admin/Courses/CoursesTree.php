@@ -17,6 +17,7 @@ use RoosterLMS\Data\Db;
 use RoosterLMS\Data\SqlPart;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Format;
+use RoosterLMS\Import\Lms\TimeRules;
 use RoosterLMS\I18n\Language;
 use RoosterLMS\I18n\Names;
 use RoosterLMS\I18n\Providers;
@@ -35,7 +36,7 @@ final class CoursesTree {
 	public const SECTION  = 'section';
 	public const ITEM     = 'item';
 
-	public const VIEWS = array( 'all', 'published', 'draft', 'trash', 'uncategorised' );
+	public const VIEWS = array( 'all', 'published', 'draft', 'archived', 'trash', 'uncategorised' );
 
 	public const STATUSES = array( 'publish', 'draft', 'pending', 'private', 'future' );
 
@@ -198,7 +199,7 @@ final class CoursesTree {
 		}
 		$sql = SqlPart::of(
 			'SELECT c.id, c.state, c.home_post_id, c.created_by, c.updated_at, COALESCE(cs.learners, 0) AS learners, op.post_id, op.lang,
-				p.post_title, p.post_status, p.post_author, p.post_name, p.post_modified_gmt, p.post_date_gmt, pm.meta_value AS edit_last
+				p.post_title, p.post_status, p.post_author, p.post_name, p.post_modified_gmt, p.post_date_gmt, p.post_date, pm.meta_value AS edit_last
 			FROM %i c
 			JOIN %i op ON op.object_type = %d AND op.object_id = c.id
 			JOIN %i p ON p.ID = op.post_id
@@ -240,7 +241,7 @@ final class CoursesTree {
 				'author'   => (int) $row['post_author'],
 				'slug'     => (string) $row['post_name'],
 				'modified' => (string) $row['post_modified_gmt'],
-				'created'  => (string) $row['post_date_gmt'],
+				'created'  => TimeRules::from_utc( $row['post_date_gmt'] ) ?? TimeRules::from_local( $row['post_date'] ) ?? '',
 				'editor'   => (int) ( $row['edit_last'] ?? 0 ) > 0 ? (int) $row['edit_last'] : (int) $row['post_author'],
 			);
 			$out['courses'][ $id ]['posts'][] = $post;
@@ -304,6 +305,10 @@ final class CoursesTree {
 				++$out['trash'];
 				continue;
 			}
+			if ( ObjectState::ARCHIVED === $course['state'] ) {
+				++$out['archived'];
+				continue;
+			}
 			++$out['all'];
 			if ( ObjectState::ACTIVE === $course['state'] ) {
 				++$out['published'];
@@ -339,8 +344,9 @@ final class CoursesTree {
 				'published' => ObjectState::ACTIVE === $state,
 				'draft' => ObjectState::DRAFT === $state,
 				'trash' => ObjectState::TRASHED === $state,
-				'uncategorised' => ObjectState::TRASHED !== $state && empty( $data['filings'][ $id ] ),
-				default => ObjectState::TRASHED !== $state,
+				'archived' => ObjectState::ARCHIVED === $state,
+				'uncategorised' => ObjectState::TRASHED !== $state && ObjectState::ARCHIVED !== $state && empty( $data['filings'][ $id ] ),
+				default => ObjectState::TRASHED !== $state && ObjectState::ARCHIVED !== $state,
 			};
 			if ( ! $ok ) {
 				continue;
@@ -591,6 +597,9 @@ final class CoursesTree {
 				} . ' sm'
 			)
 			: '<span class="rooster-lms-badge rooster-lms-badge--sm rooster-lms-courses__status is-' . esc_attr( $post['status'] ) . '">' . esc_html( self::status_label( $post['status'] ) ) . '</span>';
+		if ( ObjectState::ARCHIVED === $course['state'] ) {
+			$status = \RoosterLMS\UI\Ui::badge( __( 'Archived', 'rooster-lms' ), 'secondary sm' );
+		}
 		if ( array() !== $also ) {
 			/* translators: %s: other category names, comma separated. */
 			$also_text = sprintf( __( 'Also in %s', 'rooster-lms' ), implode( ', ', $also ) );
@@ -601,7 +610,7 @@ final class CoursesTree {
 		$cells    = array(
 			'status'   => array(
 				'html' => $status,
-				'sort' => self::status_label( $post['status'] ),
+				'sort' => ObjectState::ARCHIVED === $course['state'] ? __( 'Archived', 'rooster-lms' ) : self::status_label( $post['status'] ),
 			),
 			'lessons'  => array(
 				'text' => Format::number( (int) $course['items'] ),
@@ -632,10 +641,11 @@ final class CoursesTree {
 			'href'    => $trash ? '' : ( $can ? EditorPreference::url( (int) $rights['user'], EditorPreference::block_url( (int) $post['id'] ), self::builder_url( $id ) ) : self::view_url( $post['id'] ) ),
 			'cells'   => $cells,
 			'movable' => $cat > 0 && $rights['categories'] && ! $trash,
+			'selectable' => $can && ! $trash,
 			'lazy'    => $course['children'] > 0 && ! $trash,
 			'count'   => $trash ? 0 : (int) $course['children'],
 			'edit'    => $can && ! $trash ? array( 'title' ) : false,
-			'actions' => self::course_actions( $id, $post, $can, $rights, $trash ),
+			'actions' => self::course_actions( $id, $post, $can, $rights, $trash, ObjectState::ARCHIVED === $course['state'] ),
 			'search'  => trim( $post['slug'] . ' ' . ( $data['authors'][ $course['author'] ] ?? '' ) . ' ' . implode( ' ', $also ) ),
 			'data'    => array(
 				'course'   => $id,
@@ -732,7 +742,7 @@ final class CoursesTree {
 		return trim( $html );
 	}
 
-	private static function course_actions( int $id, array $post, bool $can, array $rights, bool $trash ): array {
+	private static function course_actions( int $id, array $post, bool $can, array $rights, bool $trash, bool $archived = false ): array {
 		$post_id = (int) $post['id'];
 		if ( $trash ) {
 			return $can ? array(
@@ -804,6 +814,17 @@ final class CoursesTree {
 					'label' => __( 'Duplicate', 'rooster-lms' ),
 				);
 			}
+			$out[] = $archived
+				? array(
+					'id'    => 'unarchive',
+					'label' => __( 'Unarchive', 'rooster-lms' ),
+					'href'  => CoursesPage::status_url( $id, 'unarchive' ),
+				)
+				: array(
+					'id'    => 'archive',
+					'label' => __( 'Archive', 'rooster-lms' ),
+					'href'  => CoursesPage::status_url( $id, 'archive' ),
+				);
 			$out[] = array(
 				'id'     => 'trash',
 				'label'  => __( 'Move to the trash', 'rooster-lms' ),

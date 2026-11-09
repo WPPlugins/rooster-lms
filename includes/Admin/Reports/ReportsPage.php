@@ -115,7 +115,7 @@ final class ReportsPage {
 			self::STATUS_ACTION,
 			self::CAP,
 			static function ( int $id ): string {
-				$to = ReportStatus::from_slug( Request::key( 'to' ) );
+				$to = ReportStatus::from_slug( Request::posted_key( 'to' ) );
 				$to = ReportStatus::OPEN === $to ? ReportStatus::OPEN : ReportStatus::CLOSED;
 				Services::quiz_reports()->set_status( $id, $to, Actor::admin( get_current_user_id() ) );
 				return ReportStatus::OPEN === $to ? 'quiz_report_reopened' : 'quiz_report_closed';

@@ -43,6 +43,8 @@ use RoosterLMS\Persons\Vocabulary;
 use RoosterLMS\Plans\PlanKind;
 use RoosterLMS\Plans\PlanService;
 use RoosterLMS\Plans\PlanStatus;
+use RoosterLMS\Points\CoursePoints;
+use RoosterLMS\Points\PointsEvent;
 use RoosterLMS\Rest\PersonShapes;
 
 final class Sections {
@@ -169,7 +171,7 @@ final class Sections {
 		$audiences = array_values( array_filter( Services::audience_repo()->all(), static fn( $a ): bool => $a->is_active() || in_array( $a->id, $current, true ) ) );
 		$labels    = array() === $audiences ? array() : Services::audience_repo()->names( array_map( static fn( $a ): int => $a->id, $audiences ), Names::display_language() );
 		$revs      = Revs::of( Revs::setting_values( $course ) + Revs::pick( Revs::detail_values( $course, $lang ), array( 'launch', 'coming_soon', 'texts.coming_soon' ) ) );
-		$offered   = array( EnrolPolicy::GRANTED, EnrolPolicy::OPEN );
+		$offered   = array( EnrolPolicy::GRANTED, EnrolPolicy::OPEN, EnrolPolicy::APPROVAL );
 		return array(
 			'visibility'    => $course->visibility->slug(),
 			'enrol_policy'  => $course->enrol_policy->slug(),
@@ -276,8 +278,9 @@ final class Sections {
 				'label' => (string) $scale->name,
 			);
 		}
-		$type  = get_post_type_object( PostTypes::CERTIFICATE_TPL );
-		$texts = Services::course_details()->texts_in( $course->id, $lang );
+		$type   = get_post_type_object( PostTypes::CERTIFICATE_TPL );
+		$texts  = Services::course_details()->texts_in( $course->id, $lang );
+		$points = CoursePoints::of( $course->id );
 		return array(
 			'template'    => $current,
 			'choices'     => $choices,
@@ -290,9 +293,21 @@ final class Sections {
 				'templates' => current_user_can( 'edit_rooster_certificate_tpls' ) ? AdminModule::page_url( AdminModule::CERT_TEMPLATES_SLUG ) : '', // phpcs:ignore WordPress.WP.Capabilities.Unknown -- the certificate template type's primitive.
 				'new'       => null !== $type && current_user_can( (string) $type->cap->create_posts ) ? CertTemplatesTable::new_url( CertTemplateKind::COURSE ) : '', // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- the template type's own create capability.
 			),
+			'points'      => array(
+				'enabled'     => true === \RoosterLMS\Core\Settings::get( 'points_enabled' ),
+				'certificate' => $points[ PointsEvent::CERTIFICATE_ISSUED->value ],
+				'attendance'  => $points[ PointsEvent::ATTENDANCE_CERTIFICATE->value ],
+				'site'        => array(
+					'certificate' => CoursePoints::site( PointsEvent::CERTIFICATE_ISSUED ),
+					'attendance'  => CoursePoints::site( PointsEvent::ATTENDANCE_CERTIFICATE ),
+				),
+				'max'         => \RoosterLMS\Points\PointsService::MAX_POINTS,
+			),
 			'revs'        => array(
 				'certificate'            => Rev::of( $course->certificate_tpl_id ),
 				'texts.certificate_info' => Rev::of( (string) ( $texts['certificate_info'] ?? '' ) ),
+				'certificate_points'     => Rev::of( $points[ PointsEvent::CERTIFICATE_ISSUED->value ] ),
+				'attendance_points'      => Rev::of( $points[ PointsEvent::ATTENDANCE_CERTIFICATE->value ] ),
 			),
 		);
 	}

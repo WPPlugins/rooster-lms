@@ -131,9 +131,10 @@ final class BanksTable extends AdminTable {
 			$where     = array() !== $places ? ' <span class="rooster-lms-ma-muted" title="' . esc_attr( implode( '; ', array_map( array( \RoosterLMS\Admin\Questions\QuestionRows::class, 'place_path' ), $places ) ) ) . '">(' . \RoosterLMS\Admin\Questions\QuestionRows::place_links_html( $places[0] ) . ')</span>' : '';
 			$quizzes[] = ( '' !== $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) ) . $where;
 		}
-		if ( count( $list ) > self::QUIZZES_SHOWN ) {
+		$extra = count( $list ) - self::QUIZZES_SHOWN;
+		if ( $extra > 0 ) {
 			/* translators: %s: number of further quizzes. */
-			$quizzes[] = esc_html( sprintf( __( 'and %s more', 'rooster-lms' ), number_format_i18n( count( $list ) - self::QUIZZES_SHOWN ) ) );
+			$quizzes[] = esc_html( sprintf( _n( 'and %s other', 'and %s others', $extra, 'rooster-lms' ), number_format_i18n( $extra ) ) );
 		}
 		$state = match ( \RoosterLMS\Content\ObjectState::tryFrom( (int) $row['state'] ) ) {
 			\RoosterLMS\Content\ObjectState::ACTIVE => Ui::badge( __( 'Active', 'rooster-lms' ), 'success' ),

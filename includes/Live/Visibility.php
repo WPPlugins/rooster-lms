@@ -84,7 +84,7 @@ final class Visibility {
 		$orgs   = self::orgs_ok( $a, $user_id );
 		$staff  = SqlPart::of( '%i.course_id IN (SELECT cs.course_id FROM %i cs WHERE cs.user_id = %d)', $a, Db::table( 'course_staff' ), $user_id );
 		$enrol  = SqlPart::of(
-			'%i.course_id IN (SELECT e.course_id FROM %i e JOIN %i c ON c.id = e.course_id AND c.state = 1 WHERE e.user_id = %d AND e.status = %d AND ( e.access_until IS NULL OR e.access_until > %s ))',
+			'%i.course_id IN (SELECT e.course_id FROM %i e JOIN %i c ON c.id = e.course_id AND c.state IN (1, 2) WHERE e.user_id = %d AND e.status = %d AND ( e.access_until IS NULL OR e.access_until > %s ))',
 			$a,
 			Db::table( 'enrolments' ),
 			Db::table( 'courses' ),
@@ -95,14 +95,15 @@ final class Visibility {
 		$direct = SqlPart::of( '' );
 		if ( true === Settings::get( 'manager_course_access' ) ) {
 			$direct = SqlPart::of( ' OR ' )->add( SqlPart::of(
-				'%i.course_id IN (SELECT oc.course_id FROM %i oc JOIN %i mm ON mm.org_id = oc.org_id AND mm.user_id = %d AND mm.left_at IS NULL AND ( mm.roles & %d ) <> 0 JOIN %i og ON og.id = oc.org_id AND og.status = %d)',
+				'%i.course_id IN (SELECT oc.course_id FROM %i oc JOIN %i mm ON mm.org_id = oc.org_id AND mm.user_id = %d AND mm.left_at IS NULL AND ( mm.roles & %d ) <> 0 JOIN %i og ON og.id = oc.org_id AND og.status = %d JOIN %i oco ON oco.id = oc.course_id AND oco.state <> 2)',
 				$a,
 				Db::table( 'org_catalogue' ),
 				Db::table( 'org_members' ),
 				$user_id,
 				MemberRole::MANAGER->value,
 				Db::table( 'orgs' ),
-				OrgStatus::ACTIVE->value
+				OrgStatus::ACTIVE->value,
+				Db::table( 'courses' )
 			) );
 		}
 		$standalone = SqlPart::of( '%i.placement = %d', $a, Placement::STANDALONE->value );

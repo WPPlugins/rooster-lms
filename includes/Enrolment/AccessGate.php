@@ -188,6 +188,9 @@ final class AccessGate {
 				if ( $this->offering_closed( $user_id, $item->course_id ) ) {
 					return AccessDecision::deny( AccessReason::OFFERING_CLOSED );
 				}
+				if ( Services::course_repo()->get( $item->course_id )?->is_archived() ) {
+					return AccessDecision::deny( AccessReason::COURSE_ARCHIVED );
+				}
 				$unit = Services::unit_repo()->get_many( array( $item->unit_id ) )[ $item->unit_id ] ?? null;
 				if ( null !== $unit && \RoosterLMS\Activities\Completion::content_controlled( $unit ) ) {
 					return AccessDecision::deny( AccessReason::CONTENT_CONTROLLED );
@@ -199,7 +202,7 @@ final class AccessGate {
 
 	public function can_complete_earlier( int $user_id, int $item_id, ?string $done_at ): AccessDecision {
 		$decision = $this->can_complete_item( $user_id, $item_id );
-		if ( $decision->allowed || AccessReason::OFFERING_CLOSED !== $decision->reason ) {
+		if ( $decision->allowed || ! self::read_only_reason( $decision->reason ) ) {
 			return $decision;
 		}
 		$item = Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ] ?? null;
@@ -207,7 +210,9 @@ final class AccessGate {
 			return $decision;
 		}
 		if ( null !== $done_at ) {
-			$closed_at = $this->offering_of( $user_id, $item->course_id )['closed_at'] ?? null;
+			$closed_at = AccessReason::COURSE_ARCHIVED === $decision->reason
+				? Services::course_repo()->get( $item->course_id )?->archived_at
+				: ( $this->offering_of( $user_id, $item->course_id )['closed_at'] ?? null );
 			if ( null === $closed_at || strcmp( $done_at, (string) $closed_at ) > 0 ) {
 				return $decision;
 			}
@@ -321,6 +326,17 @@ final class AccessGate {
 			}
 		}
 		return false;
+	}
+
+	public static function read_only_reason( ?AccessReason $reason ): bool {
+		return AccessReason::OFFERING_CLOSED === $reason || AccessReason::COURSE_ARCHIVED === $reason;
+	}
+
+	public function read_only( int $user_id, int $course_id ): ?AccessReason {
+		if ( $this->offering_closed( $user_id, $course_id ) ) {
+			return AccessReason::OFFERING_CLOSED;
+		}
+		return $course_id > 0 && Services::course_repo()->get( $course_id )?->is_archived() ? AccessReason::COURSE_ARCHIVED : null;
 	}
 
 	public function offering_closed( int $user_id, int $course_id ): bool {
@@ -487,6 +503,9 @@ final class AccessGate {
 			return AccessDecision::deny( AccessReason::COURSE_NOT_FOUND );
 		}
 		if ( ! $course->is_active() ) {
+			if ( $course->is_archived() && $user_id > 0 && null !== ( Services::enrolment_repo()->for_user( $user_id, array( $course->id ) )[ $course->id ] ?? null ) ) {
+				return null;
+			}
 			return $this->staff( $user_id, $course->home_post_id )
 				? AccessDecision::allow( AccessReason::STAFF )
 				: AccessDecision::deny( AccessReason::COURSE_NOT_ACTIVE );

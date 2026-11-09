@@ -33,6 +33,7 @@ use RoosterLMS\Domain\ErrorCode;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\UI\Column;
 use RoosterLMS\UI\DataTable;
+use RoosterLMS\UI\Admin\Field;
 use RoosterLMS\Domain\Users;
 use RoosterLMS\I18n\Fold;
 use RoosterLMS\I18n\Format;
@@ -164,7 +165,7 @@ final class CurriculumMetaBox {
 			}
 		}
 
-		echo '<div class="rooster-lms-course-box">';
+		echo '<div class="rooster-lms-admin rooster-lms-course-box">';
 		if ( $editable ) {
 			wp_nonce_field( self::nonce_action( (int) $post->ID ), self::NONCE_FIELD, false );
 		}
@@ -360,6 +361,11 @@ final class CurriculumMetaBox {
 			'sequential_present' => ! empty( $raw['sequential_present'] ),
 			'sequential'         => ! empty( $raw['sequential'] ),
 			'certificate'        => isset( $raw['certificate_tpl'] ) && is_scalar( $raw['certificate_tpl'] ) && is_numeric( $raw['certificate_tpl'] ) ? max( -1, (int) $raw['certificate_tpl'] ) : null,
+			'points_present'     => ! empty( $raw['points_present'] ),
+			'points'             => array(
+				\RoosterLMS\Points\PointsEvent::CERTIFICATE_ISSUED->value     => self::points_input( $raw['certificate_points'] ?? '' ),
+				\RoosterLMS\Points\PointsEvent::ATTENDANCE_CERTIFICATE->value => self::points_input( $raw['attendance_points'] ?? '' ),
+			),
 			'prereqs_present'    => ! empty( $raw['prereqs_present'] ),
 			'prereqs'            => array(),
 			'prereq_add'         => $int( $raw['prereq_add'] ?? 0 ),
@@ -424,6 +430,9 @@ final class CurriculumMetaBox {
 		$curriculum = Services::curriculum();
 
 		$courses->update_settings( $course->id, $this->settings( $course, $in ), $actor );
+		if ( ! empty( $in['points_present'] ) ) {
+			\RoosterLMS\Points\CoursePoints::set( $course->id, $in['points'], $actor );
+		}
 
 		$sections = $this->sections( $course->id );
 		$items    = $this->items( $course->id );
@@ -623,6 +632,13 @@ final class CurriculumMetaBox {
 		);
 	}
 
+	private static function points_input( $value ): ?int {
+		if ( ! is_scalar( $value ) || '' === trim( (string) $value ) || ! is_numeric( $value ) ) {
+			return null;
+		}
+		return max( 0, min( \RoosterLMS\Points\PointsService::MAX_POINTS, (int) $value ) );
+	}
+
 	private static function offered( \UnitEnum $stored, ?\UnitEnum $submitted, array $offered ): \UnitEnum {
 		if ( null === $submitted || ! in_array( $stored, $offered, true ) || ! in_array( $submitted, $offered, true ) ) {
 			return $stored;
@@ -709,7 +725,7 @@ final class CurriculumMetaBox {
 		$policies   = array(
 			EnrolPolicy::GRANTED->value  => __( 'Assigned: an administrator or organisation manager assigns it', 'rooster-lms' ),
 			EnrolPolicy::OPEN->value     => __( 'Open: learners enrol themselves', 'rooster-lms' ),
-			EnrolPolicy::APPROVAL->value => __( 'On approval (not available yet)', 'rooster-lms' ),
+			EnrolPolicy::APPROVAL->value => __( 'On approval: learners ask to join, staff approve or reject', 'rooster-lms' ),
 			EnrolPolicy::PURCHASE->value => class_exists( 'WooCommerce' ) ? __( 'Purchase: learners buy it (Sell box below)', 'rooster-lms' ) : __( 'Purchase (needs WooCommerce)', 'rooster-lms' ),
 		);
 		$rules      = array(
@@ -732,38 +748,98 @@ final class CurriculumMetaBox {
 			echo '</dl>';
 			return;
 		}
-		echo '<table class="form-table" role="presentation"><tbody>';
-		$this->select_row( 'visibility', __( 'Visibility', 'rooster-lms' ), $visibility, $course->visibility, self::VISIBILITIES );
-		$this->select_row( 'enrol_policy', __( 'Enrolment', 'rooster-lms' ), $policies, $course->enrol_policy, self::POLICIES );
-		$this->select_row( 'completion_rule', __( 'Completion', 'rooster-lms' ), $rules, $course->completion_rule, self::RULES );
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-completion-percent">%1$s</label></th><td><input type="number" id="rooster-lms-completion-percent" name="%2$s[completion_percent]" min="1" max="100" step="1" class="small-text" value="%3$d" aria-describedby="rooster-lms-completion-percent-help" /> %% <p class="description" id="rooster-lms-completion-percent-help">%4$s</p></td></tr>',
-			esc_html__( 'Completion percentage', 'rooster-lms' ),
-			esc_attr( self::FIELD ),
-			(int) $course->completion_percent,
-			esc_html__( 'Used by the percentage rule.', 'rooster-lms' )
+		$rows   = $this->select_row( 'visibility', __( 'Visibility', 'rooster-lms' ), $visibility, $course->visibility, self::VISIBILITIES );
+		$rows  .= $this->select_row( 'enrol_policy', __( 'Enrolment', 'rooster-lms' ), $policies, $course->enrol_policy, self::POLICIES );
+		$rows  .= $this->select_row( 'completion_rule', __( 'Completion', 'rooster-lms' ), $rules, $course->completion_rule, self::RULES );
+		$rows  .= Field::row(
+			__( 'Completion percentage', 'rooster-lms' ),
+			sprintf(
+				'<input type="number" id="rooster-lms-completion-percent" name="%1$s[completion_percent]" min="1" max="100" step="1" class="small-text" value="%2$d" aria-describedby="rooster-lms-completion-percent-help" />',
+				esc_attr( self::FIELD ),
+				(int) $course->completion_percent
+			),
+			__( 'Used by the percentage rule.', 'rooster-lms' ),
+			array(
+				'for'  => 'rooster-lms-completion-percent',
+				'unit' => '%',
+			)
 		);
-		printf(
-			'<tr><th scope="row">%1$s</th><td><input type="hidden" name="%2$s[sequential_present]" value="1" /><label><input type="checkbox" id="rooster-lms-sequential" name="%2$s[sequential]" value="1"%3$s /> %4$s</label></td></tr>',
-			esc_html__( 'Sequential', 'rooster-lms' ),
-			esc_attr( self::FIELD ),
-			checked( $course->sequential, true, false ),
-			esc_html__( 'Each lesson or quiz opens only when the previous required one is completed', 'rooster-lms' )
+		$rows  .= Field::row(
+			__( 'Sequential', 'rooster-lms' ),
+			sprintf(
+				'<input type="hidden" name="%1$s[sequential_present]" value="1" /><label><input type="checkbox" id="rooster-lms-sequential" name="%1$s[sequential]" value="1"%2$s /> %3$s</label>',
+				esc_attr( self::FIELD ),
+				checked( $course->sequential, true, false ),
+				esc_html__( 'Each lesson or quiz opens only when the previous required one is completed', 'rooster-lms' )
+			),
+			'',
+			array(
+				'id'     => 'rooster-lms-sequential-row',
+				'layout' => 'check',
+			)
 		);
-		printf( '<tr><th scope="row"><label for="%3$s">%1$s</label></th><td><select id="%3$s" name="%2$s[certificate_tpl]" aria-describedby="rooster-lms-certificate-help">', esc_html__( 'Certificate', 'rooster-lms' ), esc_attr( self::FIELD ), esc_attr( self::CERTIFICATE_ID ) );
+		$select = sprintf( '<select id="%2$s" name="%1$s[certificate_tpl]" aria-describedby="rooster-lms-certificate-help">', esc_attr( self::FIELD ), esc_attr( self::CERTIFICATE_ID ) );
 		foreach ( $templates as $value => $label ) {
-			printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $value, selected( $template, (int) $value, false ), esc_html( $label ) );
+			$select .= sprintf( '<option value="%1$d"%2$s>%3$s</option>', (int) $value, selected( $template, (int) $value, false ), esc_html( $label ) );
 		}
-		echo '</select><p class="description" id="rooster-lms-certificate-help">' . esc_html__( 'Learners get a certificate with a verification code when they complete the course.', 'rooster-lms' );
+		$help = esc_html__( 'Learners get a certificate with a verification code when they complete the course.', 'rooster-lms' );
 		if ( current_user_can( 'edit_rooster_certificate_tpls' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- the certificate template type's primitive (Core\Capabilities::POST_CAPABILITY_TYPES).
-			echo ' <a href="' . esc_url( AdminModule::page_url( AdminModule::CERT_TEMPLATES_SLUG ) ) . '">' . esc_html__( 'Edit the templates', 'rooster-lms' ) . '</a>';
+			$help .= ' <a href="' . esc_url( AdminModule::page_url( AdminModule::CERT_TEMPLATES_SLUG ) ) . '">' . esc_html__( 'Edit the templates', 'rooster-lms' ) . '</a>';
 		}
 		$tpl_type = get_post_type_object( PostTypes::CERTIFICATE_TPL );
 		if ( null !== $tpl_type && current_user_can( (string) $tpl_type->cap->create_posts ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- the template type's own create capability.
-			echo ' · <a href="' . esc_url( Tables\CertTemplatesTable::new_url( \RoosterLMS\Certificates\CertTemplateKind::COURSE ) ) . '">' . esc_html__( 'New template', 'rooster-lms' ) . '</a>';
+			$help .= ' · <a href="' . esc_url( Tables\CertTemplatesTable::new_url( \RoosterLMS\Certificates\CertTemplateKind::COURSE ) ) . '">' . esc_html__( 'New template', 'rooster-lms' ) . '</a>';
 		}
-		echo '</p></td></tr>';
-		echo '</tbody></table>';
+		$rows .= Field::row(
+			__( 'Certificate', 'rooster-lms' ),
+			$select . '</select>',
+			$help,
+			array(
+				'for'       => self::CERTIFICATE_ID,
+				'help_html' => true,
+				'help_id'   => 'rooster-lms-certificate-help',
+			)
+		);
+		$rows .= self::points_rows( $course->id );
+		echo wp_kses( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
+	}
+
+	private static function points_rows( int $course_id ): string {
+		if ( true !== \RoosterLMS\Core\Settings::get( 'points_enabled' ) ) {
+			return '';
+		}
+		$own  = \RoosterLMS\Points\CoursePoints::of( $course_id );
+		$rows = sprintf( '<input type="hidden" name="%1$s[points_present]" value="1" />', esc_attr( self::FIELD ) );
+		$list = array(
+			'certificate_points' => array( \RoosterLMS\Points\PointsEvent::CERTIFICATE_ISSUED, __( 'Points for this course’s certificate', 'rooster-lms' ) ),
+			'attendance_points'  => array( \RoosterLMS\Points\PointsEvent::ATTENDANCE_CERTIFICATE, __( 'Points for each certificate of attendance', 'rooster-lms' ) ),
+		);
+		foreach ( $list as $name => $field ) {
+			list( $event, $label ) = $field;
+			$site                  = \RoosterLMS\Points\CoursePoints::site( $event );
+			$id                    = 'rooster-lms-' . str_replace( '_', '-', $name );
+			$help                  = null === $site
+				? __( 'The site’s rule for these certificates is off: they earn no points.', 'rooster-lms' )
+				/* translators: %s: number of points. */
+				: sprintf( _n( 'Leave it blank for the site’s value, %s point.', 'Leave it blank for the site’s value, %s points.', $site, 'rooster-lms' ), \RoosterLMS\I18n\Format::number( $site ) );
+			$rows                 .= Field::row(
+				$label,
+				sprintf(
+					'<input type="number" id="%1$s" name="%2$s[%3$s]" min="0" max="%4$d" step="1" class="small-text" value="%5$s" aria-describedby="%1$s-help" />',
+					esc_attr( $id ),
+					esc_attr( self::FIELD ),
+					esc_attr( $name ),
+					\RoosterLMS\Points\PointsService::MAX_POINTS,
+					esc_attr( null === $own[ $event->value ] ? '' : (string) $own[ $event->value ] )
+				),
+				$help,
+				array(
+					'for'     => $id,
+					'help_id' => $id . '-help',
+				)
+			);
+		}
+		return $rows;
 	}
 
 	private static function certificate_choices( ?int $current ): array {
@@ -928,14 +1004,13 @@ final class CurriculumMetaBox {
 		return null === $user ? sprintf( __( 'Unknown user #%d', 'rooster-lms' ), $user_id ) : $user->display_name . ' (' . $user->user_login . ')';
 	}
 
-	private function select_row( string $name, string $label, array $options, \BackedEnum $current, array $offered ): void {
+	private function select_row( string $name, string $label, array $options, \BackedEnum $current, array $offered ): string {
 		$locked = ! in_array( $current, $offered, true );
 		$id     = 'rooster-lms-' . str_replace( '_', '-', $name );
 		$values = array_map( static fn( \BackedEnum $option ): int => (int) $option->value, $offered );
-		printf( '<tr><th scope="row"><label for="%1$s">%2$s</label></th><td>', esc_attr( $id ), esc_html( $label ) );
-		printf( '<select id="%1$s" name="%2$s[%3$s]"%4$s>', esc_attr( $id ), esc_attr( self::FIELD ), esc_attr( $name ), disabled( $locked, true, false ) );
+		$select = sprintf( '<select id="%1$s" name="%2$s[%3$s]"%4$s%5$s>', esc_attr( $id ), esc_attr( self::FIELD ), esc_attr( $name ), disabled( $locked, true, false ), $locked ? ' aria-describedby="' . esc_attr( $id . '-help' ) . '"' : '' );
 		foreach ( $options as $value => $text ) {
-			printf(
+			$select .= sprintf(
 				'<option value="%1$d"%2$s%3$s>%4$s</option>',
 				(int) $value,
 				selected( (int) $current->value, (int) $value, false ),
@@ -943,11 +1018,7 @@ final class CurriculumMetaBox {
 				esc_html( $text )
 			);
 		}
-		echo '</select>';
-		if ( $locked ) {
-			echo '<p class="description">' . esc_html__( 'Set outside this screen; kept as it is.', 'rooster-lms' ) . '</p>';
-		}
-		echo '</td></tr>';
+		return Field::row( $label, $select . '</select>', $locked ? __( 'Set outside this screen; kept as it is.', 'rooster-lms' ) : '', array( 'for' => $id ) );
 	}
 
 	private static function section_titles( array $sections, string $lang ): array {
@@ -1192,7 +1263,7 @@ final class CurriculumMetaBox {
 		foreach ( $new as $post_type => $label ) {
 			$object = get_post_type_object( $post_type );
 			if ( $this->live_course > 0 && null !== $object && current_user_can( (string) $object->cap->create_posts ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- the post type's own create capability.
-				$links .= '<a class="button" href="' . esc_url( Connections\CourseConnections::new_unit_url( $post_type, $this->live_course ) ) . '">' . esc_html( $label ) . '</a> ';
+				$links .= \RoosterLMS\UI\Ui::button( $label, 'secondary', array( 'href' => Connections\CourseConnections::new_unit_url( $post_type, $this->live_course ) ) ) . ' ';
 			}
 		}
 		if ( '' !== $links ) {

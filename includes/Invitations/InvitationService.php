@@ -64,6 +64,12 @@ final class InvitationService {
 		Authorize::edit_post( $actor, $course->home_post_id );
 	}
 
+	private static function refuse_archived( int $course_id ): void {
+		if ( $course_id > 0 && true === Services::course_repo()->get( $course_id )?->is_archived() ) {
+			DomainError::raise( ErrorCode::COURSE_NOT_ACTIVE, array( 'reason' => \RoosterLMS\Enrolment\AccessReason::COURSE_ARCHIVED->value ) );
+		}
+	}
+
 	public static function may_manage( int $course_id, int $user_id, int $cohort_id = 0 ): bool {
 		if ( $course_id <= 0 && $cohort_id > 0 ) {
 			$cohort = Services::cohort_repo()->get( $cohort_id );
@@ -93,6 +99,7 @@ final class InvitationService {
 			}
 		} else {
 			self::authorize_course( $course_id, $actor );
+			self::refuse_archived( $course_id );
 			Target::of( $course_id, $unit_id );
 		}
 		if ( ! isset( $data['occurrence_id'] ) || (int) $data['occurrence_id'] <= 0 ) {
@@ -236,6 +243,7 @@ final class InvitationService {
 
 	public static function send( int $id, Actor $actor, string $scheduled_at = '' ): array {
 		$inv = self::editable( $id, $actor );
+		self::refuse_archived( $inv->course_id );
 		if ( '' !== $scheduled_at ) {
 			$at = self::utc( $scheduled_at );
 			if ( null === $at || true !== apply_filters( 'rooster_lms_invitation_can_schedule', false, $inv->id, (string) $at, $actor->user_id ) ) {

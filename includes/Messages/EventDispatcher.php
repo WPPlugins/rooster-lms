@@ -117,7 +117,7 @@ final class EventDispatcher {
 
 	private static function args( array $ctx ): array {
 		$extra = array();
-		foreach ( array( 'old_start', 'old_end', 'new_start', 'new_end', 'days', 'status', 'result', 'cohort_id', 'session_id', 'org_unit_id', 'application_id', 'flow_id', 'sale_id' ) as $key ) {
+		foreach ( array( 'old_start', 'old_end', 'new_start', 'new_end', 'days', 'status', 'result', 'cohort_id', 'session_id', 'org_unit_id', 'application_id', 'flow_id', 'sale_id', 'notice' ) as $key ) {
 			if ( isset( $ctx[ $key ] ) && is_scalar( $ctx[ $key ] ) ) {
 				$extra[ $key ] = $ctx[ $key ];
 			}

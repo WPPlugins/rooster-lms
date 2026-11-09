@@ -184,6 +184,12 @@
 	grid-template-areas: "label pin" "control control";
 }
 
+/* A wide row (Ui::field_row( { wide } ), 0.83.2) spans every column of the grid: a control whose choices read whole
+   sentences. */
+.rooster-admin-fields--grid .rooster-admin-field.is-wide {
+	@apply col-span-full;
+}
+
 .rooster-admin-fields--grid .rooster-admin-field__label {
 	@apply pt-0;
 }

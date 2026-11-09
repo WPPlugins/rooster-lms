@@ -502,7 +502,7 @@ final class QuizzesPage {
 	}
 
 	private static function panel_html( array $courses ): string {
-		$html = '<p class="rooster-lms-quizzes__hint">' . esc_html__( 'Drag a quiz onto a course to add it at the end of the course. Drag a course chip off its quiz, or press its ×, to remove it. From the keyboard: the quiz’s menu (⋯), “Add to course…”.', 'rooster-lms' ) . '</p>';
+		$html = Ui::guidance( __( 'Drag a quiz onto a course to add it at the end of the course. Drag a course chip off its quiz, or press its ×, to remove it. From the keyboard: the quiz’s menu (⋯), “Add to course…”.', 'rooster-lms' ), array( 'question' => __( 'How do I add a quiz to a course?', 'rooster-lms' ) ) );
 		if ( array() === $courses ) {
 			return $html . '<p class="rooster-lms-muted">' . esc_html__( 'There are no courses you can add quizzes to.', 'rooster-lms' ) . '</p>';
 		}

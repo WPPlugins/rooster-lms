@@ -61,8 +61,46 @@
 	@apply text-inherit;
 }
 
+/* A library button in core's notice markup, on any chrome screen (0.84.4, Rooster One's legal-duty notice, printed on
+   every screen): core underlines a link there in its blue and draws its own focus box (`div.notice a`, its hover and
+   focus, 0,2,2), above every button recipe (0,1,0 to 0,2,0), so the button keeps its own ink, no underline and its own
+   ring here by weight. `:link, :visited` holds while it is hovered or focused; a button's own ink is the variant's. */
+:is(div.notice, div.error, div.updated) a.rooster-admin-button:is(:link, :visited) {
+	@apply text-foreground no-underline;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button--primary:is(:link, :visited) {
+	@apply text-accent-on;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button--ghost:is(:link, :visited) {
+	@apply text-secondary-foreground;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button--ghost:hover {
+	@apply text-foreground;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button--destructive:is(:link, :visited) {
+	@apply text-white;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button--mono:is(:link, :visited) {
+	@apply text-background;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button:focus {
+	@apply rounded-(--ra-shape-button) shadow-none;
+}
+
+:is(div.notice, div.error, div.updated) a.rooster-admin-button:focus-visible {
+	@apply ra-ring;
+}
+
+/* A product's own paragraphs; the library's texts (a class of its own) keep their recipes (0.89.2: this rule's 1.5 had put the descriptions
+   back on 19.5 px lines). */
 .rooster-admin-adopt > p,
-.rooster-admin-adopt .rooster-admin-card__body > p {
+.rooster-admin-adopt .rooster-admin-card__body > p:not([class*="rooster-admin-"]) {
 	@apply text-sm leading-normal text-secondary-foreground;
 }
 

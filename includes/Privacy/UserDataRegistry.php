@@ -191,6 +191,22 @@ final class UserDataRegistry {
 				'course_id,cycle'
 			),
 			new UserTable(
+				'enrol_requests',
+				'user_id',
+				'enrolments',
+				__( 'Rooster LMS: enrolments', 'rooster-lms' ),
+				array(
+					'course_id'     => __( 'Course', 'rooster-lms' ),
+					'org_id'        => __( 'Organisation', 'rooster-lms' ),
+					'status'        => __( 'Status', 'rooster-lms' ),
+					'note'          => __( 'Note', 'rooster-lms' ),
+					'requested_at'  => __( 'Asked on', 'rooster-lms' ),
+					'decision_note' => __( 'Reply', 'rooster-lms' ),
+					'decided_at'    => __( 'Answered', 'rooster-lms' ),
+				),
+				'id'
+			),
+			new UserTable(
 				'enrolments',
 				'user_id',
 				'enrolments',

@@ -182,7 +182,7 @@ final class AttemptsController extends Controller {
 		}
 		$item_id  = self::int( $request, 'id' );
 		$decision = Services::gate()->can_complete_item( $user, $item_id );
-		if ( $decision->allowed || AccessReason::CONTENT_CONTROLLED === $decision->reason || AccessReason::OFFERING_CLOSED === $decision->reason ) {
+		if ( $decision->allowed || AccessReason::CONTENT_CONTROLLED === $decision->reason || \RoosterLMS\Enrolment\AccessGate::read_only_reason( $decision->reason ) ) {
 			return true;
 		}
 		if ( AccessReason::NOT_ENROLLED === $decision->reason && StaffAccess::would_enrol( $user, $item_id ) ) {

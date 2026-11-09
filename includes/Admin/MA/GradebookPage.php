@@ -93,14 +93,14 @@ final class GradebookPage {
 	public static function export_url( int $course ): string {
 		$args = array();
 		foreach ( array( 'org', 'cohort' ) as $key ) {
-			if ( Request::int( $key ) > 0 ) {
-				$args[ $key ] = Request::int( $key );
+			if ( array() !== Request::ints( $key ) ) {
+				$args[ $key ] = implode( ',', Request::ints( $key ) );
 			}
 		}
 		if ( '' !== Request::search() ) {
 			$args['s'] = Request::search();
 		}
-		return RowActions::url( self::EXPORT, $course, $args );
+		return \RoosterLMS\Admin\View::url( RowActions::url( self::EXPORT, $course, $args ) );
 	}
 
 	public function export(): void {
@@ -112,11 +112,11 @@ final class GradebookPage {
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="gradebook-' . $course . '.csv"' );
 		header( 'X-Content-Type-Options: nosniff' );
-		self::write( $course, Request::int( 'org' ), Request::int( 'cohort' ), Request::search(), fopen( 'php://output', 'wb' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- the download stream.
+		self::write( $course, Request::ints( 'org' ), Request::ints( 'cohort' ), Request::search(), fopen( 'php://output', 'wb' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- the download stream.
 		exit;
 	}
 
-	public static function write( int $course, int $org, int $cohort, string $search, $out ): void {
+	public static function write( int $course, array $orgs, array $cohorts, string $search, $out ): void {
 		$table  = ( new GradebookTable() )->with_context( array( 'course' => $course ) );
 		$items  = $table->items();
 		$titles = Screen::unit_titles( array_column( $items, 'unit' ) );
@@ -127,7 +127,7 @@ final class GradebookPage {
 		$head[] = __( 'Progress', 'rooster-lms' );
 		$head[] = __( 'Course score', 'rooster-lms' );
 		$csv    = new CsvWriter( $out, $head );
-		$where  = $table->where( $org, $cohort, $search );
+		$where  = $table->where( $orgs, $cohorts, $search );
 		$offset = 0;
 		do {
 			$learners = $table->learners( $where, 'name', 'asc', self::BATCH, $offset );

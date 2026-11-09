@@ -38,6 +38,7 @@ final class PlanHandlers {
 	public const RESTORE     = 'rooster_lms_plan_restore';
 	public const DELETE      = 'rooster_lms_plan_delete';
 	public const BULK        = 'rooster_lms_plans_bulk';
+	public const TEXTS       = 'rooster_lms_plan_texts';
 
 	public const ACTIONS = array(
 		self::CREATE      => 'create',
@@ -49,6 +50,7 @@ final class PlanHandlers {
 		self::RESTORE     => 'restore',
 		self::DELETE      => 'delete',
 		self::BULK        => 'bulk',
+		self::TEXTS       => 'texts',
 	);
 
 	public function create(): void {
@@ -74,6 +76,28 @@ final class PlanHandlers {
 			}
 		);
 		self::redirect( $id > 0 ? PlansPage::edit_url( $id ) : PlansPage::url( array( 'action' => 'new' ) ), $key );
+	}
+
+	public function texts(): void {
+		$id   = AdminPost::verify( self::TEXTS, PlanService::CAP );
+		$type = get_post_type_object( \RoosterLMS\Plans\PlansModule::POST_TYPE );
+		if ( null === $type || ! current_user_can( $type->cap->create_posts ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- the post type's own capability.
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => 403 ) );
+		}
+		$lang = Request::posted_text( 'lang', 20 );
+		$post = 0;
+		$key  = self::attempt(
+			static function () use ( $id, $lang, &$post ): string {
+				$post = Services::plans()->write_texts( $id, $lang, AdminPost::actor() );
+				return 'plan_saved';
+			}
+		);
+		$edit = $post > 0 ? get_edit_post_link( $post, 'raw' ) : '';
+		if ( is_string( $edit ) && '' !== $edit ) {
+			wp_safe_redirect( $edit );
+			exit;
+		}
+		self::redirect( PlansPage::edit_url( $id ), $key );
 	}
 
 	public function save(): void {
@@ -254,7 +278,7 @@ final class PlanHandlers {
 			'currency'           => Request::posted_text( 'currency', 3 ),
 			'access_template_id' => Request::posted_int( 'access_template_id' ),
 			'cta'                => Request::posted_key( 'cta' ),
-			'cta_url'            => Request::posted_text( 'cta_url', 500 ),
+			'cta_url'            => Request::posted_link( 'cta_url' ),
 			'badge'              => Request::posted_key( 'badge' ),
 			'courses'            => Request::posted_ints( 'courses' ),
 			'categories'         => Request::posted_ints( 'categories' ),

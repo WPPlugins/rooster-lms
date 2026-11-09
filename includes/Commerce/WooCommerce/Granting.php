@@ -160,6 +160,7 @@ final class Granting {
 			$recorded[ $sale->order_item_id ] = $sale;
 		}
 		$paid_at = Compat::utc( $order->get_date_paid() );
+		$placed  = Compat::utc( $order->get_date_created() );
 		$granted = array();
 		$failed  = array();
 		$over    = array();
@@ -176,7 +177,7 @@ final class Granting {
 			if ( self::line_fully_refunded( $order, $item_id ) ) {
 				continue;
 			}
-			$sale = self::attempt( static fn() => Services::sales()->record_paid( new SaleLine( $item_id, $order_id, $customer, $line['offer']->id, $line['qty'], $paid_at ), Actor::system() ) );
+			$sale = self::attempt( static fn() => Services::sales()->record_paid( new SaleLine( $item_id, $order_id, $customer, $line['offer']->id, $line['qty'], $paid_at, $placed ), Actor::system() ) );
 			if ( ! $sale instanceof Sale ) {
 				$failed[] = $name;
 				continue;

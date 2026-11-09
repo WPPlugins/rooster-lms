@@ -1,13 +1,40 @@
 /**
  * Settings › Certificate (lazy chunk course-builder-settings-access; W2 cb2): the certificate learners get when they
  * complete the course (none, the built-in one or a course template, with links to the templates), the text about
- * it on the course page, and the grade scale of its results.
+ * it on the course page, the grade scale of its results and, while points are on (L3), the course's own points for
+ * its certificate and for each certificate of attendance (blank = the site's points rule).
  */
-import { __ } from '@wordpress/i18n';
+import { __, _n, _x, sprintf } from '@wordpress/i18n';
+import { NumberInput } from '../../kit/fields';
 import { SelectField } from '../../kit/select-field';
 import { RichTextField } from '../../kit/rich-text';
 import { Loaded, Part } from './parts';
 import { coursePath, saveGroup, useSection, withRevs } from './store';
+
+/**
+ * The help of a course's points field: the site's value it falls back to, or that the site's rule is off.
+ *
+ * @param {?number} site The site's points, or null while its rule is off.
+ * @return {string} Help.
+ */
+export function pointsHelp( site ) {
+	if ( null === site || undefined === site ) {
+		return __(
+			'The site’s rule for these certificates is off: they earn no points.',
+			'rooster-lms'
+		);
+	}
+	return sprintf(
+		/* translators: %s: number of points. */
+		_n(
+			'Leave it blank for the site’s value, %s point.',
+			'Leave it blank for the site’s value, %s points.',
+			site,
+			'rooster-lms'
+		),
+		site.toLocaleString()
+	);
+}
 
 /**
  * The section.
@@ -19,6 +46,28 @@ import { coursePath, saveGroup, useSection, withRevs } from './store';
 export default function Certificate( { api } ) {
 	const state = useSection( api, 'certificate' );
 	const onRevs = ( revs ) => state.patch( ( s ) => withRevs( s, revs ) );
+	// L3: a course's own points (null = the site's rule; the route takes -1 for it).
+	const points = ( c, key, field, value, label ) =>
+		saveGroup( api, {
+			label,
+			path: coursePath( api, '/builder/settings' ),
+			data: { [ key ]: null === value ? -1 : value },
+			old: {
+				[ key ]: null === c.points[ field ] ? -1 : c.points[ field ],
+			},
+			group: key,
+			revs: c.revs,
+			set: ( x ) =>
+				state.patch( ( s ) => ( {
+					...s,
+					points: {
+						...s.points,
+						[ field ]: x[ key ] < 0 ? null : x[ key ],
+					},
+				} ) ),
+			onRevs,
+			reload: state.reload,
+		} );
 	return (
 		<Loaded state={ state }>
 			{ ( c ) => (
@@ -143,6 +192,67 @@ export default function Certificate( { api } ) {
 							} )
 						}
 					/>
+					{ c.points && c.points.enabled && (
+						<>
+							<Part
+								title={ _x(
+									'Points',
+									'gamification',
+									'rooster-lms'
+								) }
+							/>
+							<NumberInput
+								label={ __(
+									'Points for this course’s certificate',
+									'rooster-lms'
+								) }
+								name="certificate_points"
+								lang={ api.lang }
+								nullable
+								min={ 0 }
+								max={ c.points.max }
+								value={ c.points.certificate }
+								help={ pointsHelp( c.points.site.certificate ) }
+								onCommit={ ( v ) =>
+									points(
+										c,
+										'certificate_points',
+										'certificate',
+										v,
+										__(
+											'Change the certificate’s points',
+											'rooster-lms'
+										)
+									)
+								}
+							/>
+							<NumberInput
+								label={ __(
+									'Points for each certificate of attendance',
+									'rooster-lms'
+								) }
+								name="attendance_points"
+								lang={ api.lang }
+								nullable
+								min={ 0 }
+								max={ c.points.max }
+								value={ c.points.attendance }
+								help={ pointsHelp( c.points.site.attendance ) }
+								onCommit={ ( v ) =>
+									points(
+										c,
+										'attendance_points',
+										'attendance',
+										v,
+										__(
+											'Change the points of attendance',
+											'rooster-lms'
+										)
+									)
+								}
+							/>
+						</>
+					) }
 				</>
 			) }
 		</Loaded>

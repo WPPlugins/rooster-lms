@@ -323,55 +323,22 @@ export function regradeClassText( regrade, reason, from, to ) {
 }
 
 /**
- * Why a block would be skipped on save (ParseProblem codes).
+ * Why a block would be skipped on save. The sentence is the server's: each R59 problem carries
+ * ParseProblem::message(), the quiz box's own wording, so a code the editor never heard of (survey_only, bad_scale,
+ * no_content were missing here) still gets its reason, and the two never drift (C3's gap 1, 8 Nov 2026). The generic
+ * sentence is the fallback for an answer without it.
  *
- * @param {string} code Problem code.
+ * @param {{code: string, message?: string}|null} problem R59 problem.
  * @return {string} Text.
  */
-export function problemText( code ) {
-	switch ( code ) {
-		case 'missing_uuid':
-		case 'duplicate_uuid':
-		case 'bad_uuid':
-			return __(
-				'The question or one of its options has a missing or repeated ID.',
-				'rooster-lms'
-			);
-		case 'bad_type':
-			return __(
-				'The question has the wrong number of options for its type.',
-				'rooster-lms'
-			);
-		case 'no_correct':
-			return __( 'The question has no correct answer.', 'rooster-lms' );
-		case 'gap_count':
-			return __(
-				'The gaps in the text do not match the gap answers.',
-				'rooster-lms'
-			);
-		case 'no_image':
-			return __(
-				'The question needs an image to draw its areas on.',
-				'rooster-lms'
-			);
-		case 'bad_zone':
-			return __(
-				'An area of the image has no shape, or a shape outside the image.',
-				'rooster-lms'
-			);
-		case 'no_zones':
-			return __(
-				'The question has no areas on its image.',
-				'rooster-lms'
-			);
-		case 'no_words':
-			return __(
-				'The passage has no words, or is too long.',
-				'rooster-lms'
-			);
-		default:
-			return __( 'The question cannot be used.', 'rooster-lms' );
-	}
+export function problemText( problem ) {
+	const message =
+		problem && typeof problem.message === 'string'
+			? problem.message.trim()
+			: '';
+	return message !== ''
+		? message
+		: __( 'The question cannot be used.', 'rooster-lms' );
 }
 
 /**

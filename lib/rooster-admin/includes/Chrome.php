@@ -747,8 +747,6 @@ final class Chrome {
 				'theme'    => self::theme_labels(),
 				'tooShort' => __( 'Please add a short message first.', 'rooster-lms' ),
 				'sendFailed' => __( 'Could not send. Please try again.', 'rooster-lms' ),
-				/* translators: %s: item title. */
-				'pin'      => __( 'Pin "%s" to the menu bar', 'rooster-lms' ),
 				/* translators: %s: comma-separated persona names. */
 				'for'      => __( 'For: %s', 'rooster-lms' ),
 				'sep'      => _x( ', ', 'between persona names', 'rooster-lms' ),

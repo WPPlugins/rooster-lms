@@ -13,6 +13,7 @@ use RoosterLMS\Content\ObjectType;
 use RoosterLMS\CourseBuilder\Access;
 use RoosterLMS\Domain\DomainError;
 use RoosterLMS\Domain\Services;
+use RoosterLMS\Enrolment\EnrolRequests;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\I18n\Switcher;
 use RoosterLMS\Jobs\Run;
@@ -39,11 +40,15 @@ final class CourseLearnersPage {
 
 	public const VIEW_ARG = 'view';
 
+	public const REQUESTS_VIEW = 'requests';
+
 	public const ADD    = 'rooster_lms_course_learners_add';
 	public const REMOVE = 'rooster_lms_course_learners_remove';
 	public const BULK   = 'rooster_lms_course_learners_bulk';
 	public const IMPORT = 'rooster_lms_course_learners_import';
 	public const EXPORT = 'rooster_lms_course_learners_export';
+	public const PICK   = 'rooster_lms_course_learners_pick';
+	public const DECIDE = 'rooster_lms_course_learners_decide';
 
 	public const ACTIONS = array(
 		self::ADD    => 'add',
@@ -51,6 +56,8 @@ final class CourseLearnersPage {
 		self::BULK   => 'bulk',
 		self::IMPORT => 'import',
 		self::EXPORT => 'export',
+		self::PICK   => 'pick',
+		self::DECIDE => 'decide',
 	);
 
 	public const HANDLE = 'rooster-lms-course-learners';
@@ -132,14 +139,29 @@ final class CourseLearnersPage {
 			$args[ self::VIEW_ARG ] = 'former';
 		}
 		foreach ( array( 'status', 'org' ) as $key ) {
-			if ( '' !== Request::key( $key ) ) {
-				$args[ $key ] = Request::key( $key );
+			if ( array() !== self::chosen( $key ) ) {
+				$args[ $key ] = implode( ',', self::chosen( $key ) );
 			}
 		}
 		if ( '' !== Request::search() ) {
 			$args['s'] = Request::search();
 		}
-		return \RoosterLMS\Admin\RowActions::url( self::EXPORT, $course_id, $args );
+		return \RoosterLMS\Admin\View::url( \RoosterLMS\Admin\RowActions::url( self::EXPORT, $course_id, $args ) );
+	}
+
+	private static function chosen( string $key ): array {
+		$list = Request::keys( $key );
+		if ( array() !== $list ) {
+			return $list;
+		}
+		$out = array();
+		foreach ( explode( ',', Request::text( $key, 2000 ) ) as $one ) {
+			$one = sanitize_key( $one );
+			if ( '' !== $one && ! in_array( $one, $out, true ) ) {
+				$out[] = $one;
+			}
+		}
+		return $out;
 	}
 
 	public function render(): void {
@@ -267,7 +289,7 @@ final class CourseLearnersPage {
 			'pin'     => false,
 			'actions' => $actions,
 			'class'   => 'rooster-lms-course-learners',
-			'board'   => ! in_array( Request::key( 'panel' ), array( 'add', 'import' ), true ),
+			'board'   => ! in_array( Request::key( 'panel' ), array( 'add', 'import', 'decide' ), true ),
 		);
 		$key    = Request::notice();
 		$html   = '' !== $key ? Notices::html( $key, Request::notice_counts() ) . Notices::detail_html( $key ) : '';
@@ -377,33 +399,47 @@ final class CourseLearnersPage {
 			. Ui::stat( Format::number( $sum['not_started'] ), __( 'Not started', 'rooster-lms' ), 'not_started' )
 			. Ui::stat( Format::number( $sum['certificates'] ), __( 'Certificates', 'rooster-lms' ), 'certificates' )
 			. '</div>' . Card::close_html();
-		$former = 'former' === Request::key( self::VIEW_ARG );
-		$views  = new TableViews(
-			self::VIEW_ARG,
-			array(
-				'current' => array(
-					'label' => __( 'Learners', 'rooster-lms' ),
-					'count' => $sum['learners'],
-				),
-				'former'  => array(
-					'label' => __( 'Former learners', 'rooster-lms' ),
-					'count' => $sum['former'],
-				),
+
+		$view  = Request::key( self::VIEW_ARG );
+		$items = array(
+			'current' => array(
+				'label' => __( 'Learners', 'rooster-lms' ),
+				'count' => $sum['learners'],
 			),
-			$former ? 'former' : 'current',
-			self::url( $course_id ),
-			__( 'Learners shown', 'rooster-lms' )
+			'former'  => array(
+				'label' => __( 'Former learners', 'rooster-lms' ),
+				'count' => $sum['former'],
+			),
 		);
-		$table  = ( new CourseLearnersTable() )->with_context(
-			array(
-				'course' => $course_id,
-				'former' => $former ? 1 : 0,
-			)
-		)->with_views( $views );
-		$html  .= Card::open_html( self::PAGE, 'list', array( 'flush' => true ) ) . DataTable::render( $table ) . Card::close_html();
+		$used    = EnrolRequests::used();
+		$pending = $used ? EnrolRequests::pending_count( $course_id ) : 0;
+		$asks    = $pending > 0 || \RoosterLMS\Content\EnrolPolicy::APPROVAL === Services::course_repo()->get( $course_id )?->enrol_policy
+			|| ( $used && null !== \RoosterLMS\Data\Db::value( 'SELECT 1 FROM %i WHERE course_id = %d LIMIT 1', EnrolRequests::table(), $course_id ) );
+		if ( $asks ) {
+			$items[ self::REQUESTS_VIEW ] = array(
+				'label' => __( 'Requests', 'rooster-lms' ),
+				'count' => $pending,
+			);
+		}
+		$current = isset( $items[ $view ] ) ? $view : 'current';
+		$views   = new TableViews( self::VIEW_ARG, $items, $current, self::url( $course_id ), __( 'Learners shown', 'rooster-lms' ) );
+		if ( self::REQUESTS_VIEW === $current ) {
+			$table = ( new \RoosterLMS\Admin\Tables\EnrolRequestsTable() )->with_context( array( 'course' => $course_id ) )->with_views( $views );
+		} else {
+			$table = ( new CourseLearnersTable() )->with_context(
+				array(
+					'course' => $course_id,
+					'former' => 'former' === $current ? 1 : 0,
+				)
+			)->with_views( $views );
+		}
+		$html .= Card::open_html( self::PAGE, 'list', array( 'flush' => true ) ) . DataTable::render( $table ) . Card::close_html();
+		$panel = Request::key( 'panel' );
 		if ( $manage ) {
-			$panel = Request::key( 'panel' );
 			$html .= self::add_dialog( $course_id, 'add' === $panel ) . self::import_dialog( $course_id, 'import' === $panel );
+		}
+		if ( self::REQUESTS_VIEW === $current && 'decide' === $panel ) {
+			$html .= self::decide_dialog( $course_id, Request::key( 'op' ), Request::ints( 'ids' ) );
 		}
 		return $html;
 	}
@@ -455,8 +491,7 @@ final class CourseLearnersPage {
 		);
 		$select = '<select id="rooster-lms-cl-users" name="users[]" multiple class="rooster-lms-multiselect" aria-describedby="rooster-lms-cl-users-help"'
 			. ' data-placeholder="' . esc_attr__( 'Search users by name or e-mail…', 'rooster-lms' ) . '"'
-			. ' data-rl-search="' . esc_attr( $url ) . '" data-rl-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"'
-			. ' data-rl-search-items="" data-rl-search-value="id" data-rl-search-label="name" data-rl-search-meta="email"></select>';
+			. Ui::search_attr( $url, array( 'meta' => 'email' ) ) . '></select>';
 		/* translators: %s: the most learners one request may add. */
 		$help = sprintf( __( 'Each person gets the course at site level, as Bulk enrol gives it; people already enrolled are left as they are. Up to %s at a time.', 'rooster-lms' ), Format::number( Learners::MAX_ADD ) );
 		$kit  = Ui::kit_field(
@@ -493,6 +528,68 @@ final class CourseLearnersPage {
 		$body = null !== $kit ? Ui::kit_fields( $kit ) : Upload::field_html( 'file', $upload + array( 'label' => __( 'List of learners', 'rooster-lms' ) ) )
 			. '<p class="rooster-lms-field__help">' . esc_html( $help ) . '</p>';
 		return self::dialog( 'rooster-lms-cl-import', __( 'Import learners', 'rooster-lms' ), AdminPost::fields( self::IMPORT, $course_id ), $body, __( 'Import and enrol', 'rooster-lms' ), $open, true );
+	}
+
+	public static function decide_url( int $course_id, string $op, array $ids ): string {
+		return self::url(
+			$course_id,
+			array(
+				self::VIEW_ARG => self::REQUESTS_VIEW,
+				'panel'        => 'decide',
+				'op'           => \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT === $op ? \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT : \RoosterLMS\Admin\Tables\EnrolRequestsTable::APPROVE,
+				'ids'          => implode( ',', array_map( 'intval', $ids ) ),
+			)
+		);
+	}
+
+	private static function decidable( int $course_id, array $ids ): array {
+		$user = get_current_user_id();
+		return array_filter(
+			EnrolRequests::get_many( array_slice( $ids, 0, EnrolRequests::MAX ) ),
+			static fn( array $row ): bool => (int) $row['course_id'] === $course_id && \RoosterLMS\Enrolment\RequestStatus::PENDING->value === (int) $row['status'] && EnrolRequests::can_decide( $user, $row )
+		);
+	}
+
+	private static function decide_dialog( int $course_id, string $op, array $ids ): string {
+		$rows = self::decidable( $course_id, $ids );
+		if ( array() === $rows ) {
+			return Ui::notice( __( 'None of the chosen requests is waiting any more, or you may not decide them.', 'rooster-lms' ), 'warning' );
+		}
+		$approve = \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT !== $op;
+		$n       = count( $rows );
+		$title   = $approve
+			/* translators: %s: number of requests. */
+			? sprintf( _n( 'Approve %s request', 'Approve %s requests', $n, 'rooster-lms' ), Format::number( $n ) )
+			/* translators: %s: number of requests. */
+			: sprintf( _n( 'Reject %s request', 'Reject %s requests', $n, 'rooster-lms' ), Format::number( $n ) );
+		cache_users( array_map( static fn( array $r ): int => (int) $r['user_id'], $rows ) );
+		$list = '';
+		foreach ( $rows as $row ) {
+			$user = get_userdata( (int) $row['user_id'] );
+			/* translators: %d: user ID. */
+			$name  = $user instanceof \WP_User ? (string) $user->display_name : sprintf( __( 'Deleted user #%d', 'rooster-lms' ), (int) $row['user_id'] );
+			$list .= '<li><strong>' . esc_html( $name ) . '</strong>' . ( '' !== (string) $row['note'] ? ': ' . esc_html( wp_html_excerpt( (string) $row['note'], 200, '…' ) ) : '' ) . '</li>';
+		}
+		$help  = $approve
+			? __( 'Each learner is enrolled in the course and gets an e-mail with your note.', 'rooster-lms' )
+			: __( 'Each learner gets an e-mail saying the request could not be accepted, with your note; they may ask again.', 'rooster-lms' );
+		$field = '<textarea id="rooster-lms-cl-decision-note" name="note" rows="3" maxlength="' . esc_attr( (string) EnrolRequests::NOTE_MAX ) . '" class="' . esc_attr( Ui::input_class() ) . '" aria-describedby="rooster-lms-cl-decision-note-help"></textarea>';
+		$kit   = Ui::kit_field(
+			__( 'Note to the learners (optional)', 'rooster-lms' ),
+			$field,
+			array(
+				'for'  => 'rooster-lms-cl-decision-note',
+				'help' => $help,
+			)
+		);
+		$full  = $approve ? implode( '', array_map( static fn( string $text ): string => Ui::notice( $text, 'warning' ), EnrolRequests::capacity_warnings( $rows ) ) ) : '';
+		$body  = $full . '<ul class="rooster-lms-course-learners__decide-list">' . $list . '</ul>'
+			. ( null !== $kit ? Ui::kit_fields( $kit ) : '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-cl-decision-note">' . esc_html__( 'Note to the learners (optional)', 'rooster-lms' ) . '</label>' . $field . '</p><p class="rooster-lms-field__help" id="rooster-lms-cl-decision-note-help">' . esc_html( $help ) . '</p>' );
+		$extra = array(
+			'op'  => $approve ? \RoosterLMS\Admin\Tables\EnrolRequestsTable::APPROVE : \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT,
+			'ids' => implode( ',', array_keys( $rows ) ),
+		);
+		return self::dialog( 'rooster-lms-cl-decide', $title, AdminPost::fields( self::DECIDE, $course_id, $extra ), $body, $title, true );
 	}
 
 	private static function dialog( string $id, string $title, string $fields, string $body, string $submit, bool $open, bool $multipart = false ): string {
@@ -577,6 +674,32 @@ final class CourseLearnersPage {
 		AdminPost::redirect( AdminPost::back( self::url( $course ) ), 'cs_learners_removed', array( $done, 0, $failed ) );
 	}
 
+	public function pick(): void {
+		$read   = Bulk::read( self::PICK, 'read', EnrolRequests::MAX );
+		$course = self::require_course( Request::posted_int( 'course' ) );
+		if ( ! self::can_view( $course, get_current_user_id() ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => 403 ) );
+		}
+		$op = \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT === $read['op'] ? \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT : \RoosterLMS\Admin\Tables\EnrolRequestsTable::APPROVE;
+		wp_safe_redirect( \RoosterLMS\Admin\View::sign( self::decide_url( $course, $op, $read['ids'] ) ) );
+		exit;
+	}
+
+	public function decide(): void {
+		$course = self::require_course( AdminPost::verify( self::DECIDE, 'read' ) );
+		$op     = Request::posted_key( 'op' );
+		$ids    = Request::posted_id_list( 'ids' );
+		$rows   = self::decidable( $course, $ids );
+		$to     = \RoosterLMS\Admin\Tables\EnrolRequestsTable::REJECT === $op ? \RoosterLMS\Enrolment\RequestStatus::REJECTED : \RoosterLMS\Enrolment\RequestStatus::APPROVED;
+		$note   = Request::posted_textarea( 'note', EnrolRequests::NOTE_MAX );
+		$counts = array() === $rows ? array( 0, count( $ids ), 0 ) : EnrolRequests::decide( array_keys( $rows ), $to, get_current_user_id(), $note );
+		if ( array() !== $rows ) {
+			$counts[1] += count( $ids ) - count( $rows );
+		}
+		$key = \RoosterLMS\Enrolment\RequestStatus::REJECTED === $to ? 'cl_requests_rejected' : 'cl_requests_approved';
+		AdminPost::redirect( self::url( $course, array( self::VIEW_ARG => self::REQUESTS_VIEW ) ), $key, $counts );
+	}
+
 	public function import(): void {
 		$course = self::require_course( AdminPost::verify( self::IMPORT, AdminModule::ORGS_CAP ) );
 		$back   = self::url( $course );
@@ -612,11 +735,11 @@ final class CourseLearnersPage {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => 403 ) );
 		}
 		$format = ExportFormat::tryFrom( Request::key( 'format' ) ) ?? ExportFormat::XLSX;
-		Services::report_export()->stream_rows( 'course_learners', self::export_rows( $course, 'former' === Request::key( self::VIEW_ARG ), Request::key( 'status' ), Request::key( 'org' ), Request::search() ), $format );
+		Services::report_export()->stream_rows( 'course_learners', self::export_rows( $course, 'former' === Request::key( self::VIEW_ARG ), self::chosen( 'status' ), self::chosen( 'org' ), Request::search() ), $format );
 		exit;
 	}
 
-	public static function export_rows( int $course_id, bool $former, string $status, string $org, string $search ): \Generator {
+	public static function export_rows( int $course_id, bool $former, array $status, array $org, string $search ): \Generator {
 		$table   = ( new CourseLearnersTable() )->with_context(
 			array(
 				'course' => $course_id,
@@ -627,8 +750,7 @@ final class CourseLearnersPage {
 			array(
 				'status' => $status,
 				'org'    => $org,
-			),
-			'strlen'
+			)
 		);
 		$page    = 1;
 		$total   = null;

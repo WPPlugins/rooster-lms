@@ -238,6 +238,10 @@ final class LessonsPage {
 					'label' => __( 'Drafts', 'rooster-lms' ),
 					'count' => $counts['draft'],
 				),
+				'archived'  => array(
+					'label' => __( 'Archived', 'rooster-lms' ),
+					'count' => $counts['archived'],
+				),
 				'trash'     => array(
 					'label' => __( 'Trash', 'rooster-lms' ),
 					'count' => $counts['trash'],
@@ -505,13 +509,17 @@ final class LessonsPage {
 			LessonsFilter::TYPE     => $filter->type,
 			LessonsFilter::ORPHANS  => $filter->orphans ? '1' : '',
 		) : array();
-		$bulk   = $trash
-			? Ui::button( __( 'Restore', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'restore' ) )
-			: Ui::button( __( 'Add to a course…', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'add' ) )
+		$bulk   = match ( true ) {
+			$trash => Ui::button( __( 'Restore', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'restore' ) ),
+			'archived' === $filter->view => Ui::button( __( 'Unarchive', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'unarchive' ) )
+				. Ui::button( __( 'Trash', 'rooster-lms' ), 'destructive', array( 'size' => 'sm', 'data-rl-bulk' => 'trash' ) ),
+			default => Ui::button( __( 'Add to a course…', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'add' ) )
 				. Ui::button( __( 'Remove from a course…', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'remove' ) )
 				. Ui::button( __( 'Publish', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'publish' ) )
 				. Ui::button( __( 'Back to draft', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'draft' ) )
-				. Ui::button( __( 'Trash', 'rooster-lms' ), 'destructive', array( 'size' => 'sm', 'data-rl-bulk' => 'trash' ) );
+				. Ui::button( __( 'Archive', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-bulk' => 'archive' ) )
+				. Ui::button( __( 'Trash', 'rooster-lms' ), 'destructive', array( 'size' => 'sm', 'data-rl-bulk' => 'trash' ) ),
+		};
 		return TreeTable::render(
 			array(
 				'id'         => 'rooster-lms-lessons-tree',
@@ -677,13 +685,14 @@ final class LessonsPage {
 				. '<button type="button" class="rooster-admin-dialog__x" data-ra-dialog-close aria-label="' . esc_attr__( 'Close', 'rooster-lms' ) . '">' . \Rooster\Admin\Icons::ui( 'close', 16 ) . '</button></div>'
 				. '<div class="rooster-admin-dialog__body">' . $body . '</div><div class="rooster-admin-dialog__footer">' . $footer . '</div></form></dialog>';
 		};
-		$row    = static fn( string $id, string $label, string $control, array $attrs = array(), bool $group = false ): string => \Rooster\Admin\Ui::field_row(
+		$row    = static fn( string $id, string $label, string $control, array $attrs = array(), bool $group = false, string $help = '' ): string => \Rooster\Admin\Ui::field_row(
 			array(
 				'id'      => $id,
 				'label'   => $label,
 				'control' => $control,
 				'attrs'   => $attrs,
 				'group'   => $group,
+				'help'    => $help,
 			)
 		);
 		$fields = static fn( string $rows ): string => '<div class="rooster-admin-fields rooster-admin-fields--stacked">' . $rows . '</div>';
@@ -703,17 +712,19 @@ final class LessonsPage {
 					)
 				)
 				. str_replace(
-					'<label for="rooster-lms-lessons-pick-course">',
-					'<label for="rooster-lms-lessons-pick-course" data-rl-pick-label>',
+					array( '<label for="rooster-lms-lessons-pick-course">', '<p class="rooster-admin-field__help" id="rooster-lms-lessons-pick-course-help">' ),
+					array( '<label for="rooster-lms-lessons-pick-course" data-rl-pick-label>', '<p class="rooster-admin-field__help" id="rooster-lms-lessons-pick-course-help" data-rl-pick-note>' ),
 					$row(
 						'rooster-lms-lessons-pick-course',
 						__( 'Course', 'rooster-lms' ),
 						'<select class="rooster-admin-select" id="rooster-lms-lessons-pick-course" data-rl-pick-course>' . $options . '</select>',
-						array( 'data-rl-pick-course-row' => true )
+						array( 'data-rl-pick-course-row' => true ),
+						false,
+						__( 'The lesson goes at the end of the course’s last section. Reorder it in the Designer.', 'rooster-lms' )
 					)
 				)
 			)
-			. '<p class="description" data-rl-pick-note>' . esc_html__( 'The lesson goes at the end of the course’s last section. Reorder it in the Designer.', 'rooster-lms' ) . '</p>' . $error,
+			. $error,
 			$cancel . Ui::button(
 				__( 'Continue', 'rooster-lms' ),
 				'primary',
@@ -768,14 +779,14 @@ final class LessonsPage {
 					__( 'Title', 'rooster-lms' ),
 					'<input type="text" class="rooster-admin-input" id="rooster-lms-lessons-material-title-field" maxlength="190" data-rl-material-title autofocus />'
 				)
-				. $row( 'rooster-lms-lessons-material-file', __( 'File', 'rooster-lms' ), Upload::field_html( 'file', array( 'id' => 'rooster-lms-lessons-material-file' ) ) )
+				. $row( 'rooster-lms-lessons-material-file', __( 'File', 'rooster-lms' ), Upload::field_html( 'file', array( 'id' => 'rooster-lms-lessons-material-file' ) ), array(), false, __( 'Learners who may open the lesson see its materials; the files stay protected.', 'rooster-lms' ) )
 				. $row(
 					'rooster-lms-lessons-material-url',
 					__( 'Or a link', 'rooster-lms' ),
 					'<input type="url" class="rooster-admin-input" id="rooster-lms-lessons-material-url" maxlength="2000" placeholder="https://" data-rl-material-url />'
 				)
 			)
-			. '<p class="description">' . esc_html__( 'Learners who may open the lesson see its materials; the files stay protected.', 'rooster-lms' ) . '</p>' . $error,
+			. $error,
 			$cancel . Ui::button(
 				__( 'Add the material', 'rooster-lms' ),
 				'primary',
@@ -801,7 +812,7 @@ final class LessonsPage {
 		$html .= $dialog(
 			'rooster-lms-lessons-media',
 			__( 'The lesson’s video, audio or PDF', 'rooster-lms' ),
-			$fields( $row( 'rooster-lms-lessons-media-kind', __( 'Kind', 'rooster-lms' ), '<div class="rooster-admin-checks is-inline">' . $kinds . '</div>', array(), true ) )
+			$fields( $row( 'rooster-lms-lessons-media-kind', __( 'Kind', 'rooster-lms' ), '<div class="rooster-admin-checks is-inline">' . $kinds . '</div>', array(), true, __( 'Only files you may use and of the chosen kind are accepted. More settings (poster, captions, how much to watch) are in the lesson editor.', 'rooster-lms' ) ) )
 			. ( current_user_can( 'upload_files' ) ? '<p>' . Ui::button( __( 'Choose from the media library…', 'rooster-lms' ), 'outline', array( 'data-rl-media-library' => '1' ) ) . ' <span class="rooster-lms-muted" data-rl-media-chosen></span></p>' : '' )
 			. $fields(
 				$row(
@@ -810,7 +821,7 @@ final class LessonsPage {
 					'<input type="url" class="rooster-admin-input" id="rooster-lms-lessons-media-url" maxlength="2000" placeholder="https://" data-rl-media-url />'
 				)
 			)
-			. '<p class="description">' . esc_html__( 'Only files you may use and of the chosen kind are accepted. More settings (poster, captions, how much to watch) are in the lesson editor.', 'rooster-lms' ) . '</p>' . $error,
+			. $error,
 			$cancel . Ui::button(
 				__( 'Save', 'rooster-lms' ),
 				'primary',

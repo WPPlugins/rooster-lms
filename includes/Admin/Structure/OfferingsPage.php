@@ -242,7 +242,7 @@ final class OfferingsPage {
 					'name' => 'submit',
 				)
 			) . '</p></form>';
-		echo wp_kses( $html, Kses::admin() );
+		\RoosterLMS\Admin\OrgsPage::footer_form( $html, 'rooster-lms-offering-edit-form' );
 		Card::close();
 		Page::close();
 	}

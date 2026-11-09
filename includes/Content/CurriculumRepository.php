@@ -95,7 +95,7 @@ final class CurriculumRepository {
 			}
 			$rows = Db::rows(
 
-					'SELECT i.* FROM %i i JOIN %i c ON c.id = i.course_id AND c.state = 1
+					'SELECT i.* FROM %i i JOIN %i c ON c.id = i.course_id AND c.state IN (1, 2)
 					WHERE i.unit_id IN (' . implode( ',', array_fill( 0, count( $miss ), '%d' ) ) . ') AND i.state = 1
 					ORDER BY i.unit_id, i.course_id',
 					array_merge( array( Db::table( 'items' ), Db::table( 'courses' ) ), $miss )

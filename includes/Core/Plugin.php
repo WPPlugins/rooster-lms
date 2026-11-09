@@ -115,6 +115,7 @@ final class Plugin {
 		( new \RoosterLMS\S1r\Module() )->register();
 		( new \RoosterLMS\S1f\Module() )->register();
 		( new \RoosterLMS\Messages\MessagesModule() )->register();
+		( new \RoosterLMS\Enrolment\RequestsModule() )->register();
 		( new \RoosterLMS\S1n2\Module() )->register();
 		( new \RoosterLMS\Events\EventsModule() )->register();
 		( new \RoosterLMS\HC1b\Module() )->register();

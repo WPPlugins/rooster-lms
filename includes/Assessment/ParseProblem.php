@@ -6,6 +6,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class ParseProblem {
 
+	public const CODES = array( 'missing_uuid', 'duplicate_uuid', 'bad_uuid', 'bad_type', 'no_correct', 'gap_count', 'survey_only', 'bad_scale', 'no_content', 'no_image', 'bad_zone', 'no_zones', 'no_words' );
+
 	public function __construct( public readonly string $code, public readonly int $index ) {}
 
 	public function message(): string {

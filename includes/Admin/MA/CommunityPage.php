@@ -325,7 +325,8 @@ final class CommunityPage {
 
 	public static function reply_button( array $row ): string {
 		$reply = (string) ( $row['reply'] ?? '' );
-		return '<button type="button" class="button-link rooster-lms-ma-reply-open" data-rl-ma-open="' . esc_attr( self::REPLY_DIALOG ) . '" data-rl-ma-save="' . esc_attr( 'reviews/' . (int) $row['id'] ) . '" data-rl-ma-method="PATCH" data-rl-ma-values="' . esc_attr( (string) wp_json_encode( array( 'reply' => $reply ) ) ) . '">'
+		$class = Ui::kit_markup() ? 'rooster-admin-table__action' : 'button-link';
+		return '<button type="button" class="' . esc_attr( $class ) . ' rooster-lms-ma-reply-open" data-rl-ma-open="' . esc_attr( self::REPLY_DIALOG ) . '" data-rl-ma-save="' . esc_attr( 'reviews/' . (int) $row['id'] ) . '" data-rl-ma-method="PATCH" data-rl-ma-values="' . esc_attr( (string) wp_json_encode( array( 'reply' => $reply ) ) ) . '">'
 			. esc_html( '' === $reply ? __( 'Reply', 'rooster-lms' ) : __( 'Edit the reply', 'rooster-lms' ) ) . '</button>';
 	}
 

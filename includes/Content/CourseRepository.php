@@ -52,6 +52,23 @@ final class CourseRepository {
 		}
 	}
 
+	public function reportable_ids( int $limit = 500 ): array {
+		return array_map(
+			'intval',
+			Db::col( 'SELECT id FROM %i WHERE state IN (%d, %d) ORDER BY id DESC LIMIT %d', Db::table( 'courses' ), ObjectState::ACTIVE->value, ObjectState::ARCHIVED->value, max( 1, $limit ) )
+		);
+	}
+
+	public function archived_ids( array $ids ): array {
+		$out = array();
+		foreach ( $this->get_many( $ids ) as $course ) {
+			if ( $course->is_archived() ) {
+				$out[ $course->id ] = true;
+			}
+		}
+		return $out;
+	}
+
 	public function active_ids( int $limit = 500 ): array {
 		return array_map(
 			'intval',

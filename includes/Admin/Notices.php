@@ -29,7 +29,7 @@ final class Notices {
 
 	private const DETAIL_ITEMS_SHOWN = 20;
 
-	private const BULK_KEYS = array( 'bulk_archived', 'bulk_restored', 'bulk_deleted', 'bulk_trashed', 'w2_bulk_updated', 'cs_learners_removed', 'cs_course_marked', 'cs_course_marked_completed' );
+	private const BULK_KEYS = array( 'bulk_archived', 'bulk_restored', 'bulk_deleted', 'bulk_trashed', 'w2_bulk_updated', 'cs_learners_removed', 'cs_course_marked', 'cs_course_marked_completed', 'cl_requests_approved', 'cl_requests_rejected' );
 
 	private const KEYS = array(
 		'org_saved'                     => 'success',
@@ -67,6 +67,7 @@ final class Notices {
 		'template_deleted'              => 'success',
 		'rules_saved'                   => 'success',
 		'branding_saved'                => 'success',
+		'signatures_saved'              => 'success',
 		'location_added'                => 'success',
 		'location_saved'                => 'success',
 		'location_archived'             => 'success',
@@ -234,6 +235,13 @@ final class Notices {
 		'object_restored'               => 'success',
 		'object_deleted'                => 'success',
 		'object_trashed'                => 'success',
+		'course_archived'               => 'success',
+		'course_unarchived'             => 'success',
+		'courses_archived'              => 'success',
+		'courses_unarchived'            => 'success',
+		'lesson_archived'               => 'success',
+		'lesson_unarchived'             => 'success',
+		'course_archive_trashed'        => 'error',
 		'assignment_copied'             => 'success',
 		'h5p_content_copied'            => 'success',
 		'h5p_package_imported'          => 'success',
@@ -310,6 +318,8 @@ final class Notices {
 		'cs_item_unchanged'             => 'info',
 		'cs_course_marked'              => 'success',
 		'cs_course_marked_completed'    => 'success',
+		'cl_requests_approved'          => 'success',
+		'cl_requests_rejected'          => 'success',
 		'qx_import_bad_file'            => 'error',
 		'qx_import_empty'               => 'error',
 		'qx_import_expired'             => 'warning',
@@ -416,6 +426,7 @@ final class Notices {
 			'template_saved' => __( 'Access template saved.', 'rooster-lms' ),
 			'template_deleted' => __( 'Access template deleted.', 'rooster-lms' ),
 			'branding_saved' => __( 'Branding saved.', 'rooster-lms' ),
+			'signatures_saved' => __( 'Signatures saved.', 'rooster-lms' ),
 			'location_added' => __( 'Location added.', 'rooster-lms' ),
 			'location_saved' => __( 'Locations saved.', 'rooster-lms' ),
 			'registration_saved' => __( 'Registration fields saved.', 'rooster-lms' ),
@@ -501,6 +512,11 @@ final class Notices {
 			'object_restored' => __( 'Restored.', 'rooster-lms' ),
 			'object_deleted' => __( 'Deleted.', 'rooster-lms' ),
 			'object_trashed' => __( 'Moved to the Trash.', 'rooster-lms' ),
+			'course_archived' => __( 'Course archived: it has left the catalogue, search and the shop and takes no new learners. Its learners keep it, read only, with their progress, certificates and grades.', 'rooster-lms' ),
+			'course_unarchived' => __( 'Course unarchived: it is back in the catalogue and open to learners as before.', 'rooster-lms' ),
+			'lesson_archived' => __( 'Lesson archived: it has left every course it was in and no longer counts towards progress. Learners keep their records of it.', 'rooster-lms' ),
+			'lesson_unarchived' => __( 'Lesson unarchived: it is back in its courses and counts again.', 'rooster-lms' ),
+			'course_archive_trashed' => __( 'It is in the trash and cannot be archived: restore it first.', 'rooster-lms' ),
 			'assignment_copied' => __( 'Copied as a draft assignment with the same settings. It is in no course yet.', 'rooster-lms' ),
 			'h5p_content_copied' => __( 'Copied. The copy is used nowhere yet.', 'rooster-lms' ),
 			'h5p_package_imported' => __( 'The package was imported as a new content (its content types installed when missing).', 'rooster-lms' ),
@@ -643,6 +659,12 @@ final class Notices {
 				$removed = sprintf( _n( '%s rule removed', '%s rules removed', $n[1], 'rooster-lms' ), $num( 1 ) );
 				/* translators: 1: rules added, 2: rules removed (each with its number). */
 				return sprintf( __( 'Access template saved: %1$s, %2$s.', 'rooster-lms' ), $added, $removed );
+			case 'courses_archived':
+				/* translators: %s: number of courses. */
+				return sprintf( _n( '%s course archived: it has left the catalogue and takes no new learners; its learners keep it, read only.', '%s courses archived: they have left the catalogue and take no new learners; their learners keep them, read only.', $n[0], 'rooster-lms' ), $num( 0 ) );
+			case 'courses_unarchived':
+				/* translators: %s: number of courses. */
+				return sprintf( _n( '%s course unarchived: it is back in the catalogue and open to learners as before.', '%s courses unarchived: they are back in the catalogue and open to learners as before.', $n[0], 'rooster-lms' ), $num( 0 ) );
 			case 'location_archived':
 				/* translators: %s: number of members. */
 				return sprintf( _n( 'Location archived. It was cleared from %s member.', 'Location archived. It was cleared from %s members.', $n[0], 'rooster-lms' ), $num( 0 ) );
@@ -687,11 +709,11 @@ final class Notices {
 				return sprintf( __( '%1$s %2$s', 'rooster-lms' ), $versions, $reworded );
 			case 'notifications_sent':
 				/* translators: %s: number of e-mails. */
-				$sent = sprintf( _n( '%s sent', '%s sent', $n[0], 'rooster-lms' ), $num( 0 ) );
+				$sent = sprintf( _n( '%s e-mail sent', '%s e-mails sent', $n[0], 'rooster-lms' ), $num( 0 ) );
 				/* translators: %s: number of e-mails. */
-				$skipped = sprintf( _n( '%s skipped', '%s skipped', $n[1], 'rooster-lms' ), $num( 1 ) );
+				$skipped = sprintf( _n( '%s e-mail skipped', '%s e-mails skipped', $n[1], 'rooster-lms' ), $num( 1 ) );
 				/* translators: %s: number of e-mails. */
-				$failed = sprintf( _n( '%s failed', '%s failed', $n[2], 'rooster-lms' ), $num( 2 ) );
+				$failed = sprintf( _n( '%s e-mail failed', '%s e-mails failed', $n[2], 'rooster-lms' ), $num( 2 ) );
 				/* translators: 1: e-mails sent, 2: e-mails skipped, 3: e-mails failed (each with its number). */
 				return sprintf( __( 'Due notifications processed: %1$s, %2$s, %3$s.', 'rooster-lms' ), $sent, $skipped, $failed );
 			case 'policy_saved':
@@ -711,7 +733,7 @@ final class Notices {
 				return sprintf( _n( 'Results released: %s attempt. Its learner sees the result now.', 'Results released: %s attempts. Their learners see the results now.', $n[0], 'rooster-lms' ), $num( 0 ) );
 			case 'unit_archived':
 				/* translators: %s: number of members moved to the nearest level above that takes members. */
-				return sprintf( _n( 'Unit archived. Members moved: %s.', 'Unit archived. Members moved: %s.', $n[0], 'rooster-lms' ), $num( 0 ) );
+				return sprintf( _n( 'Unit archived. %s member moved.', 'Unit archived. %s members moved.', $n[0], 'rooster-lms' ), $num( 0 ) );
 			case 'offering_has_learners':
 				if ( $n[0] <= 0 ) {
 					return __( 'Learners are still active in this offering: close it, or withdraw them first.', 'rooster-lms' );
@@ -771,19 +793,35 @@ final class Notices {
 				/* translators: %s: number of people. */
 				$out .= $n[1] > 0 ? ' ' . sprintf( _n( '%s was a learner already.', '%s were learners already.', $n[1], 'rooster-lms' ), $num( 1 ) ) : '';
 				/* translators: %s: number of people. */
-				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s could not be added.', '%s could not be added.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
+				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s person could not be added.', '%s people could not be added.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
 			case 'cs_course_marked':
 			case 'cs_course_marked_completed':
 				/* translators: %s: number of lessons. */
 				$out  = sprintf( _n( '%s lesson marked as completed.', '%s lessons marked as completed.', $n[0], 'rooster-lms' ), $num( 0 ) );
 				$out .= 'cs_course_marked_completed' === $key ? ' ' . __( 'The course is completed.', 'rooster-lms' ) : '';
 				/* translators: %s: number of lessons. */
-				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s could not be marked.', '%s could not be marked.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
+				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s lesson could not be marked.', '%s lessons could not be marked.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
 			case 'cs_learners_removed':
 				/* translators: %s: number of learners. */
 				$out = sprintf( _n( '%s learner removed from the course. Their progress and certificates are kept.', '%s learners removed from the course. Their progress and certificates are kept.', $n[0], 'rooster-lms' ), $num( 0 ) );
 				/* translators: %s: number of learners. */
-				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s could not be removed.', '%s could not be removed.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
+				return $out . ( $n[2] > 0 ? ' ' . sprintf( _n( '%s learner could not be removed.', '%s learners could not be removed.', $n[2], 'rooster-lms' ), $num( 2 ) ) : '' );
+			case 'cl_requests_approved':
+			case 'cl_requests_rejected':
+				$out = 'cl_requests_approved' === $key
+					/* translators: %s: number of requests. */
+					? sprintf( _n( '%s request approved: the learner is enrolled and told by e-mail.', '%s requests approved: the learners are enrolled and told by e-mail.', $n[0], 'rooster-lms' ), $num( 0 ) )
+					/* translators: %s: number of requests. */
+					: sprintf( _n( '%s request rejected: the learner is told by e-mail.', '%s requests rejected: the learners are told by e-mail.', $n[0], 'rooster-lms' ), $num( 0 ) );
+				if ( $n[1] > 0 ) {
+					/* translators: %s: number of requests. */
+					$out .= ' ' . sprintf( _n( '%s was no longer waiting, or is not yours to decide.', '%s were no longer waiting, or are not yours to decide.', $n[1], 'rooster-lms' ), $num( 1 ) );
+				}
+				if ( $n[2] > 0 ) {
+					/* translators: %s: number of requests. */
+					$out .= ' ' . sprintf( _n( '%s could not be enrolled and is still waiting.', '%s could not be enrolled and are still waiting.', $n[2], 'rooster-lms' ), $num( 2 ) );
+				}
+				return $out;
 			case 'cs_import_started':
 				/* translators: %s: number of learners. */
 				$out = sprintf( _n( 'The enrolment of %s learner of the list has started; its progress shows below.', 'The enrolment of %s learners of the list has started; its progress shows below.', $n[0], 'rooster-lms' ), $num( 0 ) );
@@ -793,7 +831,7 @@ final class Notices {
 				/* translators: %s: number of questions. */
 				$changed = sprintf( _n( '%s question changed', '%s questions changed', $n[0], 'rooster-lms' ), $num( 0 ) );
 				/* translators: %s: number of questions. */
-				$added = sprintf( _n( '%s added', '%s added', $n[1], 'rooster-lms' ), $num( 1 ) );
+				$added = sprintf( _n( '%s question added', '%s questions added', $n[1], 'rooster-lms' ), $num( 1 ) );
 				/* translators: %s: number of quizzes or banks. */
 				$where = sprintf( _n( 'in %s quiz or bank', 'in %s quizzes or banks', $n[2], 'rooster-lms' ), $num( 2 ) );
 				/* translators: 1: questions changed, 2: questions added, 3: in how many quizzes. */
@@ -946,7 +984,7 @@ final class Notices {
 			$more = count( $detail['items'] ) - self::DETAIL_ITEMS_SHOWN;
 			if ( $more > 0 ) {
 				/* translators: %s: number of further items. */
-				$html .= '<li>' . esc_html( sprintf( _n( 'and %s more', 'and %s more', $more, 'rooster-lms' ), number_format_i18n( $more ) ) ) . '</li>';
+				$html .= '<li>' . esc_html( sprintf( _n( 'and %s other', 'and %s others', $more, 'rooster-lms' ), number_format_i18n( $more ) ) ) . '</li>';
 			}
 			$html .= '</ul>';
 		}

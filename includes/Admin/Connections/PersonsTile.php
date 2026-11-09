@@ -59,7 +59,7 @@ final class PersonsTile {
 			$html .= '</ul>';
 			if ( count( $ids ) > self::NAMES ) {
 				/* translators: %s: number of further persons. */
-				$html .= '<p class="rooster-lms-connections__more"><a href="#' . esc_attr( self::PART_ID ) . '">' . esc_html( sprintf( _n( 'and %s more', 'and %s more', count( $ids ) - self::NAMES, 'rooster-lms' ), number_format_i18n( count( $ids ) - self::NAMES ) ) ) . '</a></p>';
+				$html .= '<p class="rooster-lms-connections__more"><a href="#' . esc_attr( self::PART_ID ) . '">' . esc_html( sprintf( _n( 'and %s other', 'and %s others', count( $ids ) - self::NAMES, 'rooster-lms' ), number_format_i18n( count( $ids ) - self::NAMES ) ) ) . '</a></p>';
 			}
 		}
 		$line = self::instructors_line( $course_id, $lang );
@@ -68,7 +68,14 @@ final class PersonsTile {
 		}
 		$html .= '</div>';
 		if ( $editable ) {
-			$html .= '<div class="rooster-lms-card__footer rooster-lms-connections__actions"><a class="button button-small" href="#' . esc_attr( self::PART_ID ) . '">' . esc_html__( 'Manage', 'rooster-lms' ) . '</a></div>';
+			$html .= '<div class="rooster-lms-card__footer rooster-lms-connections__actions">' . \RoosterLMS\UI\Ui::button(
+				__( 'Manage', 'rooster-lms' ),
+				'secondary',
+				array(
+					'href' => '#' . self::PART_ID,
+					'size' => 'sm',
+				)
+			) . '</div>';
 		}
 		return $html . '</li>';
 	}

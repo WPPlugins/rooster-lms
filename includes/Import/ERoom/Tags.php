@@ -50,11 +50,10 @@ final class Tags {
 	}
 
 	public static function import_finished( $run_id, $source, $status ): void {
-		unset( $run_id );
 		if ( ! in_array( $source, self::SOURCES, true ) ) {
 			return;
 		}
-		if ( 'done' === $status ) {
+		if ( 'done' === $status || ( 'failed' === $status && true === Services::runs()->get( (int) $run_id )?->ended_with_errors() ) ) {
 			if ( ! self::imported() ) {
 				update_option( self::OPTION, 1, true );
 			}
@@ -64,7 +63,7 @@ final class Tags {
 			return;
 		}
 		foreach ( self::SOURCES as $id ) {
-			if ( null !== Services::imports()->completed( $id ) ) {
+			if ( null !== Services::imports()->finished( $id ) ) {
 				return;
 			}
 		}

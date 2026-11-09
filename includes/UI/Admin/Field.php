@@ -33,16 +33,18 @@ final class Field {
 				'required'  => ! empty( $opts['required'] ),
 				'group'     => '' === $for || 'check' === $layout,
 				'class'     => 'inline' !== $layout ? 'is-' . $layout : '',
+				'reason'    => is_string( $opts['reason'] ?? null ) ? $opts['reason'] : '',
 			);
 			if ( '' !== $row_id ) {
 				$field['attrs'] = array( 'id' => $row_id );
 			}
-			$html = \Rooster\Admin\Ui::field_row( $field );
-			$named = $field['id'] . '-help';
-			if ( array() !== $paragraphs && '' !== $help_id && $help_id !== $named ) {
-				$html = str_replace( '<p class="rooster-admin-field__help" id="' . esc_attr( $named ) . '">', '<p class="rooster-admin-field__help" id="' . esc_attr( $help_id ) . '">', $html );
+			if ( array() !== $paragraphs && '' !== $help_id && $help_id !== $field['id'] . '-help' ) {
+				$field['help_id'] = $help_id;
 			}
-			return $html;
+			if ( in_array( $opts['role'] ?? '', array( 'essential', 'reference' ), true ) && class_exists( '\\Rooster\\Admin\\Guidance' ) ) {
+				$field['attrs'] = ( $field['attrs'] ?? array() ) + \Rooster\Admin\Guidance::role( (string) $opts['role'] );
+			}
+			return \Rooster\Admin\Ui::field_row( $field );
 		}
 		$classes = 'rooster-lms-fieldrow' . ( 'inline' !== $layout ? ' rooster-lms-fieldrow--' . $layout : '' );
 		$req     = ! empty( $opts['required'] ) ? '<span class="rooster-lms-fieldrow__req" aria-hidden="true">*</span>' : '';
@@ -57,6 +59,9 @@ final class Field {
 		$control = 'grid' === $layout ? '<div class="rooster-lms-field__grid">' . $control_html . '</div>' : $control_html;
 		if ( is_string( $opts['unit'] ?? null ) && '' !== $opts['unit'] ) {
 			$control .= '<span class="rooster-lms-field__unit">' . esc_html( $opts['unit'] ) . '</span>';
+		}
+		if ( is_string( $opts['reason'] ?? null ) && '' !== $opts['reason'] ) {
+			$control .= '<p class="rooster-lms-field__help"' . ( '' !== $for ? ' id="' . esc_attr( $for . '-reason' ) . '"' : '' ) . '>' . esc_html( $opts['reason'] ) . '</p>';
 		}
 		$first = true;
 		foreach ( is_array( $help ) ? $help : array( $help ) as $paragraph ) {

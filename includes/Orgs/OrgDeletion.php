@@ -768,6 +768,18 @@ final class OrgDeletion {
 			$plain( 'live_session_orgs', 'DELETE FROM %i WHERE org_id = %d', array( $t( 'live_session_orgs' ), $org_id ) ),
 			$plain( 'notifications', 'DELETE FROM %i WHERE org_id = %d', array( $t( 'notifications' ), $org_id ) ),
 			array( \RoosterLMS\Orgs\Registration\FieldValues::TABLE, static fn(): int => \RoosterLMS\Orgs\Registration\FieldValues::delete_org_chunk( $org_id, $limit ) ),
+			array(
+				'org_signatures',
+				static function () use ( $t, $org_id ): int {
+					if ( ! OrgSignatures::ready() ) {
+						return 0;
+					}
+					$rows = Db::query( 'DELETE FROM %i WHERE org_id = %d', $t( 'org_signatures' ), $org_id );
+					OrgSignatures::forget( $org_id );
+					return $rows;
+				},
+			),
+			$plain( 'enrol_requests', 'DELETE FROM %i WHERE org_id = %d', array( $t( 'enrol_requests' ), $org_id ) ),
 			$plain( 'org_unit_settings', 'DELETE FROM %i WHERE org_id = %d', array( $t( 'org_unit_settings' ), $org_id ) ),
 			$plain( 'structure_ops', 'DELETE FROM %i WHERE org_id = %d', array( $t( 'structure_ops' ), $org_id ) ),
 			$plain( 'org_unit_paths', SqlPart::of( 'DELETE FROM %i WHERE descendant_id IN ( ', $t( 'org_unit_paths' ) )->add( $units )->add( ' )' ) ),

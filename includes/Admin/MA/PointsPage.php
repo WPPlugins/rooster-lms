@@ -97,7 +97,7 @@ final class PointsPage {
 			$rule  = $rules[ $event->value ];
 			$id    = 'rooster-lms-points-' . $event->slug();
 			$body .= '<tr data-event="' . esc_attr( $event->slug() ) . '"><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $event->label() ) . '</label></th>'
-				. '<td><input type="number" class="small-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( 'points[' . $event->slug() . ']' ) . '" value="' . esc_attr( (string) $rule['points'] ) . '" min="' . esc_attr( (string) -PointsService::MAX_POINTS ) . '" max="' . esc_attr( (string) PointsService::MAX_POINTS ) . '" step="1" /></td>'
+				. '<td><input type="number" class="' . esc_attr( \RoosterLMS\UI\Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( 'points[' . $event->slug() . ']' ) . '" value="' . esc_attr( (string) $rule['points'] ) . '" min="' . esc_attr( (string) -PointsService::MAX_POINTS ) . '" max="' . esc_attr( (string) PointsService::MAX_POINTS ) . '" step="1" /></td>'
 				. '<td>' . ( \RoosterLMS\UI\Ui::kit_toggle( 'state[' . $event->slug() . ']', 1 === $rule['state'], array( 'id' => $id . '-state', 'label' => __( 'On', 'rooster-lms' ) ) )
 					?? '<input type="hidden" name="' . esc_attr( 'state[' . $event->slug() . ']' ) . '" value="0" /><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" name="' . esc_attr( 'state[' . $event->slug() . ']' ) . '" value="1"' . checked( 1 === $rule['state'], true, false ) . ' /> <span class="rooster-lms-toggle__label">' . esc_html__( 'On', 'rooster-lms' ) . '</span></label>' ) . '</td></tr>';
 		}
@@ -151,14 +151,14 @@ final class PointsPage {
 		echo wp_kses( self::form_open( self::ADJUST ), Kses::admin() );
 		$users = '<select id="rooster-lms-points-user" name="user_id" class="rooster-lms-multiselect" required'
 			. ' data-placeholder="' . esc_attr__( 'Search learners…', 'rooster-lms' ) . '"'
-			. ' data-rl-search="' . esc_attr( add_query_arg( array( 'search' => '{q}', 'per_page' => 20, 'context' => 'edit', '_fields' => 'id,name' ), rest_url( 'wp/v2/users' ) ) ) . '" data-rl-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"'
-			. ' data-rl-search-items="" data-rl-search-value="id" data-rl-search-label="name"><option value="">' . esc_html__( 'Choose a learner', 'rooster-lms' ) . '</option></select>';
+			. \RoosterLMS\UI\Ui::search_attr( add_query_arg( array( 'search' => '{q}', 'per_page' => 20, 'context' => 'edit', '_fields' => 'id,name' ), rest_url( 'wp/v2/users' ) ) )
+			. '><option value="">' . esc_html__( 'Choose a learner', 'rooster-lms' ) . '</option></select>';
 		Card::rows(
 			array(
 				Field::row( __( 'Learner', 'rooster-lms' ), $users, '', array( 'for' => 'rooster-lms-points-user' ) ),
 				Field::row(
 					_x( 'Points', 'gamification', 'rooster-lms' ),
-					'<input type="number" id="rooster-lms-points-adjust" name="points" class="small-text" required step="1" min="' . esc_attr( (string) -PointsService::MAX_POINTS ) . '" max="' . esc_attr( (string) PointsService::MAX_POINTS ) . '" aria-describedby="rooster-lms-points-adjust-help" />',
+					'<input type="number" id="rooster-lms-points-adjust" name="points" class="' . esc_attr( \RoosterLMS\UI\Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" required step="1" min="' . esc_attr( (string) -PointsService::MAX_POINTS ) . '" max="' . esc_attr( (string) PointsService::MAX_POINTS ) . '" aria-describedby="rooster-lms-points-adjust-help" />',
 					__( 'Use a minus sign to take points away, e.g. -20.', 'rooster-lms' ),
 					array( 'for' => 'rooster-lms-points-adjust' )
 				),
@@ -170,7 +170,7 @@ final class PointsPage {
 		Card::close();
 
 		$top = Services::points_repo()->top( self::TOP );
-		Card::open( self::PAGE, 'top' );
+		Card::open( self::PAGE, 'top', array( 'flush' => array() !== $top ) );
 		if ( array() === $top ) {
 			Card::empty_state( __( 'No points earned yet', 'rooster-lms' ), __( 'The learners with the most points appear here.', 'rooster-lms' ) );
 		} else {
@@ -221,7 +221,7 @@ final class PointsPage {
 				Field::row( _x( 'Points', 'gamification', 'rooster-lms' ), $toggle( 'points_enabled', __( 'Learners earn points for the events of the distribution', 'rooster-lms' ) ), '', array( 'layout' => 'check' ) ),
 				Field::row(
 					__( 'Name of the points', 'rooster-lms' ),
-					'<input type="text" class="regular-text" id="rooster-lms-points-label" name="points_label" maxlength="60" value="' . esc_attr( (string) Settings::get( 'points_label' ) ) . '" placeholder="' . esc_attr_x( 'points', 'gamification', 'rooster-lms' ) . '" aria-describedby="rooster-lms-points-label-help" dir="auto" />',
+					'<input type="text" class="' . esc_attr( \RoosterLMS\UI\Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" id="rooster-lms-points-label" name="points_label" maxlength="60" value="' . esc_attr( (string) Settings::get( 'points_label' ) ) . '" placeholder="' . esc_attr_x( 'points', 'gamification', 'rooster-lms' ) . '" aria-describedby="rooster-lms-points-label-help" dir="auto" />',
 					__( 'What learners see, e.g. "stars" or "XP". Empty: "points".', 'rooster-lms' ),
 					array( 'for' => 'rooster-lms-points-label' )
 				),

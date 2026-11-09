@@ -1,7 +1,6 @@
 /* ── Settings screens ────────────────────────────────────────────────── */
-.rooster-admin-settings {
-	@apply max-w-[1180px];
-}
+/* Full width, as every other chrome screen (0.81.1, the owner on Rooster LRS's settings: "not full width!"): the board
+   arranges the cards in its columns, and each control keeps its own width (settings-controls.css). */
 
 /* The page title. Two classes, so core's `.wrap h1` (0,1,1: 23px, weight 400, 9px top padding) never wins over it: the
    uniformity trace (26 Oct 2026) measured the kit's title at core's 23px/400 on every Zero, LRS and demo screen. */
@@ -23,4 +22,12 @@
 /* The head's links (add a new one, how it works): buttons at the far end. */
 .rooster-admin-pagehead__actions {
 	@apply ms-auto flex flex-wrap items-center gap-2;
+}
+
+/* Its Edit layout and Reset layout, printed before their board and hidden until board.js decides, show from the first
+   paint where the board says they will (0.86.2: Board::html()'s data-ra-shows; data-ra-pending until the script takes
+   them over). On a phone they took a line of the head when the script showed them, and the page moved 26 px. */
+:where(.js:has([data-ra-board][data-ra-shows~="edit"])) [data-ra-board-edit][data-ra-pending][hidden],
+:where(.js:has([data-ra-board][data-ra-shows~="reset"])) [data-ra-board-reset][data-ra-pending][hidden] {
+	@apply inline-flex;
 }

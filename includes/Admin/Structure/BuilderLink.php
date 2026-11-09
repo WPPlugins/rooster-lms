@@ -37,11 +37,4 @@ final class BuilderLink {
 		}
 		return Access::OK === Access::check( $org_id, $user );
 	}
-
-	public static function title_action( int $org_id, int $unit_id = 0 ): string {
-		if ( ! self::available( $org_id ) ) {
-			return '';
-		}
-		return ' <a href="' . esc_url( self::url( $org_id, $unit_id ) ) . '" class="page-title-action rooster-lms-open-builder">' . esc_html__( 'Open in the builder', 'rooster-lms' ) . '</a>';
-	}
 }

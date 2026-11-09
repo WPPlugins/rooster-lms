@@ -10,6 +10,7 @@ use RoosterLMS\Jobs\RunControl;
 use RoosterLMS\Jobs\RunStatus;
 use RoosterLMS\UI\Column;
 use RoosterLMS\UI\DataTable;
+use RoosterLMS\UI\Ui;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -46,6 +47,24 @@ final class RunView {
 		};
 	}
 
+	public static function label( Run $run ): string {
+		return $run->ended_with_errors() ? __( 'Finished with errors', 'rooster-lms' ) : self::status_label( $run->status );
+	}
+
+	public static function errors_notice( Run $run ): string {
+		if ( ! $run->ended_with_errors() ) {
+			return '';
+		}
+		return Ui::notice(
+			sprintf(
+				/* translators: %s: number of items. */
+				_n( 'The run went to the end, but %s item could not be done. What it did stays done.', 'The run went to the end, but %s items could not be done. What it did stays done.', $run->errors(), 'rooster-lms' ),
+				Format::number( $run->errors() )
+			),
+			'warning'
+		);
+	}
+
 	public static function html( Run $run, string $slug, array $back = array() ): string {
 		$final = $run->status->is_final();
 		$html  = sprintf(
@@ -60,7 +79,7 @@ final class RunView {
 		$rows  = array(
 			__( 'Run', 'rooster-lms' )      => '#' . $run->id,
 			__( 'Kind', 'rooster-lms' )     => $run->kind,
-			__( 'Status', 'rooster-lms' )   => self::status_label( $run->status ),
+			__( 'Status', 'rooster-lms' )   => self::label( $run ),
 			__( 'Started', 'rooster-lms' )  => null === $run->started_at ? '—' : Format::datetime( $run->started_at ),
 			__( 'Finished', 'rooster-lms' ) => null === $run->finished_at ? '—' : Format::datetime( $run->finished_at ),
 		);
@@ -69,8 +88,9 @@ final class RunView {
 			$body .= '<tr><th scope="row">' . esc_html( $label ) . '</th><td' . ( __( 'Status', 'rooster-lms' ) === $label ? ' data-rooster-lms-run-status' : '' ) . '>' . esc_html( $value ) . '</td></tr>';
 		}
 		$html .= DataTable::bare( self::heads(), $body, 'rooster-lms-run-table' );
+		$html .= self::errors_notice( $run );
 
-		$totals = self::flatten( $run->totals );
+		$totals = self::flatten( array_diff_key( $run->totals, array( Run::ERRORS => true ) ) );
 		if ( array() !== $totals ) {
 			$body   = '';
 			$import = str_starts_with( $run->handler_kind(), 'import' );

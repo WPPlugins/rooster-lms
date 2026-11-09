@@ -172,7 +172,7 @@ final class PersonsPage {
 				$body .= str_starts_with( (string) $value, 'org:' ) ? '' : self::option( (string) $value, $text, $owner );
 			}
 			$body .= '</select></td>';
-			$body .= '<td><input type="text" class="regular-text" name="' . esc_attr( $field . '[name]' ) . '" value="' . esc_attr( (string) ( $choice['name'] ?? '' ) ) . '" aria-label="' . esc_attr__( 'Organisation name', 'rooster-lms' ) . '" placeholder="' . esc_attr( html_entity_decode( (string) $row['name'], ENT_QUOTES, 'UTF-8' ) ) . '" /></td>';
+			$body .= '<td><input type="text" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" name="' . esc_attr( $field . '[name]' ) . '" value="' . esc_attr( (string) ( $choice['name'] ?? '' ) ) . '" aria-label="' . esc_attr__( 'Organisation name', 'rooster-lms' ) . '" placeholder="' . esc_attr( html_entity_decode( (string) $row['name'], ENT_QUOTES, 'UTF-8' ) ) . '" /></td>';
 			$type  = (string) ( $choice['type'] ?? 'auto' );
 			$body .= '<td><select name="' . esc_attr( $field . '[type]' ) . '" aria-label="' . esc_attr__( 'Committee type', 'rooster-lms' ) . '">'
 				. self::option( 'auto', __( 'The type of the same name (else a new type)', 'rooster-lms' ), $type )
@@ -216,14 +216,14 @@ final class PersonsPage {
 					array(
 					Field::row(
 						__( 'Field (post meta key) holding the headline (position, affiliation)', 'rooster-lms' ),
-						'<input type="text" id="rooster-lms-persons-import-headline" name="headline_key" list="rl-persons-keys" value="' . esc_attr( (string) $choices['headline_key'] ) . '" />',
-						'',
+						'<input type="text" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" id="rooster-lms-persons-import-headline" name="headline_key" list="rl-persons-keys" value="' . esc_attr( (string) $choices['headline_key'] ) . '" />',
+						__( 'Each person\'s headline comes from this field of their post (person_title by default); the list suggests the keys the posts already use.', 'rooster-lms' ),
 						array( 'for' => 'rooster-lms-persons-import-headline' )
 					),
 					Field::row(
 						__( 'Field holding a contact e-mail address (private; for privacy requests and account suggestions)', 'rooster-lms' ),
-						'<input type="text" id="rooster-lms-persons-import-email" name="email_key" list="rl-persons-keys" value="' . esc_attr( (string) $choices['email_key'] ) . '" />' . $list,
-						'',
+						'<input type="text" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" id="rooster-lms-persons-import-email" name="email_key" list="rl-persons-keys" value="' . esc_attr( (string) $choices['email_key'] ) . '" />' . $list,
+						__( 'Leave it empty when the posts hold no e-mail address.', 'rooster-lms' ),
 						array( 'for' => 'rooster-lms-persons-import-email' )
 					),
 					Field::row(
@@ -246,11 +246,11 @@ final class PersonsPage {
 					),
 					Field::row(
 						__( 'The persons are', 'rooster-lms' ),
-						'<select id="rooster-lms-persons-import-state" name="state">'
+						'<select id="rooster-lms-persons-import-state" name="state" class="' . esc_attr( Ui::select_class() ) . '">'
 							. self::option( 'source', __( 'published when their post is published, else drafts', 'rooster-lms' ), (string) $choices['state'] )
 							. self::option( 'draft', __( 'drafts, for review', 'rooster-lms' ), (string) $choices['state'] )
 							. '</select>',
-						'',
+						__( 'A draft person stays off the site until someone publishes it.', 'rooster-lms' ),
 						array( 'for' => 'rooster-lms-persons-import-state' )
 					),
 					)

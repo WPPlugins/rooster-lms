@@ -42,18 +42,6 @@
 	@apply m-0 flex items-center gap-2 text-md font-semibold text-foreground;
 }
 
-/* THE pin button, attached into a card's heading by roosterAdmin.pins.attach() (D), sits at the end of the row. */
-.rooster-admin.rooster-admin-adopt .aieo-dmm-section > h2 > .rooster-admin-pinbtn,
-.rooster-admin.rooster-admin-adopt .aieo-dmm-section > h3 > .rooster-admin-pinbtn,
-.rooster-admin.rooster-admin-adopt .aieo-dmm-card h3 > .rooster-admin-pinbtn {
-	@apply ms-auto;
-}
-
-/* The pin host beside a card's title keeps its place; the button in it becomes THE pin button (pins.attach()). */
-.rooster-admin.rooster-admin-adopt .aieo-cardpin-host {
-	@apply flex items-center gap-2;
-}
-
 /* ── Buttons (0.29.0, UI-PLAN Phase 3, D3). `aieo-c-btn` (AIEO_Controls::btn(), AIEO_Variants, the tables, the wizard)
    and the legacy `aieo-button` (the settings, chat and subscription pages) take the chrome's button recipe on a
    chrome screen; the variants map onto the kit's, and the amber Set Up fills become the product's primary. The

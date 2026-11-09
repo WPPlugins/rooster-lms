@@ -114,6 +114,7 @@ final class Presenter {
 		}
 		$out['enrolment'] = null === $row->enrolment_status ? null : array( 'status' => $row->enrolment_status->slug() );
 		$out['progress']  = null === $row->enrolment_status || null === $progress ? null : self::progress( $progress, $scope );
+		$out['archived']  = $row->archived;
 		return $out;
 	}
 

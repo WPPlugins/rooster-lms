@@ -54,8 +54,13 @@
 	@apply ra-card-body grow;
 }
 
+/* 20 px lines, not 1.5 (19.5 px) (0.89.2): Compact folds the descriptions, and a fold that moves what is below them by
+   a fraction of a device pixel redraws it at a new phase, where the text snaps to whole pixels and an icon does not (the
+   owner at 150 %: a card's icon jumped against its title at each press of the explanation's button). 20 px is a whole
+   number of device pixels at 100, 125, 150, 175 and 200 %, and so is the 12 px margin. */
 .rooster-admin-card__desc {
-	@apply mt-0 mb-3 text-sm leading-normal text-secondary-foreground;
+	@apply mt-0 mb-3 text-sm text-secondary-foreground;
+	line-height: 20px;
 }
 
 /* One rhythm between the blocks of a card body (UI-Final-Review FR14; Metronic note F5): 16 px, 12 under a fold, no

@@ -50,6 +50,13 @@
 		@apply relative block border-0 px-0 py-1 ps-[38%];
 	}
 
+	/* A cell keeps its column's name inside it when its value is empty (0.84.9, Rooster One's form answers: an entry
+	   with no campaign drew "Campaign" over the next line's "Viewed before"): the name is absolute, so the cell holds
+	   its height. */
+	:where(.rooster-admin-table.is-cards) .rooster-admin-table__td[data-ra-label] {
+		@apply box-border min-h-6;
+	}
+
 	:where(.rooster-admin-table.is-cards) .rooster-admin-table__td[data-ra-label]::before {
 		@apply absolute start-0 top-1 w-[36%] truncate text-xs font-semibold tracking-[0.04em] text-secondary-foreground uppercase;
 		content: attr(data-ra-label);

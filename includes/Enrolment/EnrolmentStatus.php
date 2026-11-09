@@ -25,7 +25,7 @@ enum EnrolmentStatus: int {
 		return match ( $this ) {
 			self::ACTIVE => __( 'Active', 'rooster-lms' ),
 			self::EXPIRED => __( 'Expired', 'rooster-lms' ),
-			self::ENDED => __( 'Ended', 'rooster-lms' ),
+			self::ENDED => _x( 'Ended', 'enrolment status', 'rooster-lms' ),
 			self::PENDING => __( 'Pending', 'rooster-lms' ),
 		};
 	}

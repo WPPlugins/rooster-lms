@@ -481,6 +481,7 @@ final class CataloguePanel {
 		$kind = match ( \RoosterLMS\Content\EnrolPolicy::tryFrom( $row->enrol_policy ) ) {
 			\RoosterLMS\Content\EnrolPolicy::OPEN => array( 'free', __( 'Free', 'rooster-lms' ) ),
 			\RoosterLMS\Content\EnrolPolicy::GRANTED => array( 'members', __( 'Members only', 'rooster-lms' ) ),
+			\RoosterLMS\Content\EnrolPolicy::APPROVAL => array( 'approval', __( 'On request', 'rooster-lms' ) ),
 			default => null,
 		};
 		if ( null === $kind ) {

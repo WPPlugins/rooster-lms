@@ -239,13 +239,17 @@ final class ContentsPage {
 				'required' => true,
 			)
 		);
-		echo '<p class="description">' . esc_html(
-			sprintf(
-				/* translators: %s: language code. */
-				__( 'The package\'s content types are installed when missing; the content is stored in the language shown now (%s). An exported package of another site imports this way too.', 'rooster-lms' ),
-				Names::display_language()
-			)
-		) . '</p>';
+		echo wp_kses(
+			Ui::guidance(
+				sprintf(
+					/* translators: %s: language code. */
+					__( 'The package\'s content types are installed when missing; the content is stored in the language shown now (%s). An exported package of another site imports this way too.', 'rooster-lms' ),
+					Names::display_language()
+				),
+				array( 'question' => __( 'What happens on import?', 'rooster-lms' ) )
+			),
+			Kses::admin()
+		);
 		echo '</form>';
 		Card::footer();
 		echo wp_kses(

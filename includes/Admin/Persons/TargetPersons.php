@@ -36,7 +36,7 @@ final class TargetPersons {
 		$lang  = Names::display_language();
 		$links = $id > 0 ? Services::person_repo()->links_to( $type, array( $id ), null ) : array();
 		$html  = '<div class="rooster-lms-persons-part" data-rl-persons-part="' . esc_attr( $type->slug() ) . '" data-target="' . esc_attr( (string) $id ) . '">';
-		$html .= '<p class="description">' . esc_html( '' !== $note ? $note : __( 'The persons shown with this item, in this order, each with an optional role or label and term. Their profiles are edited under Rooster LMS → Persons.', 'rooster-lms' ) ) . '</p>';
+		$html .= Ui::guidance( '' !== $note ? $note : __( 'The persons shown with this item, in this order, each with an optional role or label and term. Their profiles are edited under Rooster LMS → Persons.', 'rooster-lms' ), array( 'question' => __( 'Who is shown here?', 'rooster-lms' ) ) );
 		if ( ! self::can_edit( $type, $id ) ) {
 			return $html . self::read_only( $links, $lang ) . '</div>';
 		}
@@ -116,7 +116,7 @@ final class TargetPersons {
 		$html .= '<p class="rooster-lms-muted" data-rl-empty' . ( '' === $rows ? '' : ' hidden' ) . '>' . esc_html( $committee ? __( 'No members yet.', 'rooster-lms' ) : __( 'No persons yet.', 'rooster-lms' ) ) . '</p>';
 		if ( $former > 0 ) {
 			/* translators: %s: number of former members. */
-			$html .= '<p>' . Ui::button( sprintf( _n( 'Show former (%s)', 'Show former (%s)', $former, 'rooster-lms' ), number_format_i18n( $former ) ), 'ghost', array( 'size' => 'sm', 'data-rl-show-former' => '', 'aria-expanded' => 'true' ) ) . '</p>';
+			$html .= '<p>' . Ui::button( sprintf( _n( 'Show %s former member', 'Show %s former members', $former, 'rooster-lms' ), number_format_i18n( $former ) ), 'ghost', array( 'size' => 'sm', 'data-rl-show-former' => '', 'aria-expanded' => 'true' ) ) . '</p>';
 		}
 		$html .= self::add_row( $field, $roles, $lang, $committee );
 		return $html . '</div>';
@@ -155,28 +155,26 @@ final class TargetPersons {
 		$options = Lookup::person_options( $lang );
 		$add     = $field . '_add';
 		$id      = 'rl-add-' . sanitize_html_class( $field );
-		$html    = '<fieldset class="rooster-lms-add-person" data-rl-add-person="' . esc_attr( $field ) . '"><legend>' . esc_html( $committee ? __( 'Add member', 'rooster-lms' ) : __( 'Add person', 'rooster-lms' ) ) . '</legend>';
+		$html    = '<fieldset class="rooster-lms-fieldset rooster-lms-add-person" data-rl-add-person="' . esc_attr( $field ) . '"><legend>' . esc_html( $committee ? __( 'Add member', 'rooster-lms' ) : __( 'Add person', 'rooster-lms' ) ) . '</legend>';
 		if ( array() === $options ) {
 			return $html . '<p class="rooster-lms-muted">' . esc_html__( 'There are no persons you can add yet.', 'rooster-lms' ) . ' <a href="' . esc_url( PersonsPage::edit_url( 0 ) ) . '">' . esc_html__( 'Add person', 'rooster-lms' ) . '</a></p></fieldset>';
 		}
 		$attrs = array( 'data-rl-add-field' => 'person_id' );
 		if ( count( $options ) >= Lookup::OPTIONS_MAX ) {
-			$attrs += array(
-				'data-rl-search'       => rest_url( 'rooster-lms/v1/persons?per_page=20&search={q}' ),
-				'data-rl-nonce'        => wp_create_nonce( 'wp_rest' ),
-				'data-rl-search-items' => 'persons',
-				'data-rl-search-value' => 'id',
-				'data-rl-search-label' => 'display_name',
+			$attrs += Ui::search_attrs(
+				rest_url( 'rooster-lms/v1/persons?per_page=20&search={q}' ),
+				array(
+					'items' => 'persons',
+					'label' => 'display_name',
+				)
 			);
 		}
 		$html .= Fields::field( _x( 'Person', 'persons', 'rooster-lms' ), $id . '-person', Fields::select( $add . '[person_id]', $id . '-person', array( '' => __( 'Choose…', 'rooster-lms' ) ) + $options, '', $attrs ) );
 		$html .= Fields::field( _x( 'Role', 'person role', 'rooster-lms' ), $id . '-role', Fields::select( $add . '[role_id]', $id . '-role', array( 0 => __( 'No role', 'rooster-lms' ) ) + $roles, 0, array( 'data-rl-add-field' => 'role_id' ) ) );
-		$html .= Fields::field( __( 'Label', 'rooster-lms' ), $id . '-label', '<input type="text" id="' . esc_attr( $id . '-label' ) . '" name="' . esc_attr( $add . '[label]' ) . '" maxlength="190" class="regular-text" dir="auto" data-rl-add-field="label" />' );
-		$html .= Ui::kit_markup()
-			? Fields::field( __( 'From', 'rooster-lms' ), $id . '-from', '<input type="date" class="rooster-admin-input" id="' . esc_attr( $id . '-from' ) . '" name="' . esc_attr( $add . '[starts_on]' ) . '" data-rl-add-field="starts_on" />' )
-				. Fields::field( __( 'Until', 'rooster-lms' ), $id . '-until', '<input type="date" class="rooster-admin-input" id="' . esc_attr( $id . '-until' ) . '" name="' . esc_attr( $add . '[ends_on]' ) . '" data-rl-add-field="ends_on" />' )
-			: '<p class="rooster-lms-field"><label for="' . esc_attr( $id . '-from' ) . '">' . esc_html__( 'From', 'rooster-lms' ) . '</label><input type="date" id="' . esc_attr( $id . '-from' ) . '" name="' . esc_attr( $add . '[starts_on]' ) . '" data-rl-add-field="starts_on" /> '
-			. '<label for="' . esc_attr( $id . '-until' ) . '">' . esc_html__( 'Until', 'rooster-lms' ) . '</label><input type="date" id="' . esc_attr( $id . '-until' ) . '" name="' . esc_attr( $add . '[ends_on]' ) . '" data-rl-add-field="ends_on" /></p>';
+		$input = esc_attr( Ui::input_class() );
+		$html .= Fields::field( __( 'Label', 'rooster-lms' ), $id . '-label', '<input type="text" id="' . esc_attr( $id . '-label' ) . '" name="' . esc_attr( $add . '[label]' ) . '" maxlength="190" class="' . $input . '" dir="auto" data-rl-add-field="label" />' );
+		$html .= Fields::field( __( 'From', 'rooster-lms' ), $id . '-from', '<input type="date" class="' . $input . '" id="' . esc_attr( $id . '-from' ) . '" name="' . esc_attr( $add . '[starts_on]' ) . '" data-rl-add-field="starts_on" />' )
+			. Fields::field( __( 'Until', 'rooster-lms' ), $id . '-until', '<input type="date" class="' . $input . '" id="' . esc_attr( $id . '-until' ) . '" name="' . esc_attr( $add . '[ends_on]' ) . '" data-rl-add-field="ends_on" />' );
 		$html .= '<p class="description" data-rl-add-note>' . esc_html__( 'Added at the end when you save.', 'rooster-lms' ) . '</p>';
 		return $html . '</fieldset>';
 	}

@@ -129,7 +129,7 @@ final class LiveSessionsTable extends AdminTable {
 
 	private function course_choices(): array {
 		if ( null === $this->course_choices ) {
-			$this->course_choices = Services::posts()->titles( ObjectType::COURSE, Services::course_repo()->active_ids( CurriculumMetaBox::COURSE_LIMIT ), Switcher::current() );
+			$this->course_choices = Services::posts()->titles( ObjectType::COURSE, Services::course_repo()->reportable_ids( CurriculumMetaBox::COURSE_LIMIT ), Switcher::current() );
 		}
 		return $this->course_choices;
 	}

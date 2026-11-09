@@ -81,9 +81,10 @@ final class CourseLearnersTable extends AdminTable {
 					'not_started' => ProgressStatus::NOT_STARTED->label(),
 					'in_progress' => ProgressStatus::IN_PROGRESS->label(),
 					'completed'   => ProgressStatus::COMPLETED->label(),
-				)
+				),
+				Filter::MULTI
 			),
-			new Filter( 'org', __( 'Organisation', 'rooster-lms' ), array( '' => __( 'Every organisation', 'rooster-lms' ) ) + $this->org_options() ),
+			new Filter( 'org', __( 'Organisation', 'rooster-lms' ), array( '' => __( 'All organisations', 'rooster-lms' ) ) + $this->org_options(), Filter::MULTI ),
 		);
 	}
 
@@ -210,13 +211,20 @@ final class CourseLearnersTable extends AdminTable {
 		} else {
 			$sql = SqlPart::of( ' AND e.status = %d', EnrolmentStatus::ACTIVE->value )->add( self::counted_sql() );
 		}
-		$status = ProgressStatus::from_slug( (string) $q->filter( 'status' ) );
-		if ( null !== $status ) {
-			$sql = $sql->add( SqlPart::of( ' AND COALESCE(p.status, 0) = %d', $status->value ) );
+		$statuses = array();
+		foreach ( $q->values( 'status' ) as $slug ) {
+			$status = ProgressStatus::from_slug( $slug );
+			if ( null !== $status ) {
+				$statuses[ $status->value ] = $status->value;
+			}
 		}
-		$org = (string) $q->filter( 'org' );
-		if ( '' !== $org && is_numeric( $org ) ) {
-			$sql = $sql->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i g WHERE g.user_id = e.user_id AND g.course_id = e.course_id AND g.org_id = %d', Db::table( 'grants' ), (int) $org )->add( ( $this->former() ? '' : ' AND g.revoked_at IS NULL' ) . ' )' ) );
+		if ( array() !== $statuses ) {
+			$sql = $sql->add( SqlPart::of( ' AND COALESCE(p.status, 0) IN (' )->add( SqlPart::in_list( $statuses ) )->add( ')' ) );
+		}
+		$ids  = $q->ints( 'org' );
+		$none = in_array( '0', $q->values( 'org' ), true );
+		if ( array() !== $ids || $none ) {
+			$sql = $sql->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i g WHERE g.user_id = e.user_id AND g.course_id = e.course_id', Db::table( 'grants' ) )->add( SqlPart::or_none( 'g.org_id', array() !== $ids ? SqlPart::and_in( 'g.org_id', $ids ) : null, $none ) )->add( ( $this->former() ? '' : ' AND g.revoked_at IS NULL' ) . ' )' ) );
 		}
 		if ( '' !== $q->search ) {
 			$sql = $sql->add( SqlPart::of( ' AND ( pe.name_key LIKE %s OR u.user_email LIKE %s )', '% ' . $wpdb->esc_like( Fold::fold( $q->search ) ) . '%', '%' . $wpdb->esc_like( $q->search ) . '%' ) );

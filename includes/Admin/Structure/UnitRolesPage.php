@@ -311,7 +311,7 @@ final class UnitRolesPage {
 		}
 		Card::close();
 		Card::open( self::PAGE, 'roles', array( 'pin' => false ) );
-		echo wp_kses( self::edit_form( $org, $ra ), Kses::admin() );
+		\RoosterLMS\Admin\OrgsPage::footer_form( self::edit_form( $org, $ra ), 'rooster-lms-role-edit-form' );
 		Card::close();
 		Card::open( self::PAGE, 'revoke', array( 'pin' => false ) );
 		echo wp_kses( ScreenCards::buttons_html( array_slice( $actions, 1, 1 ) ), Kses::admin() );

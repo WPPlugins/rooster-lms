@@ -544,6 +544,7 @@ final class FeedbackReport {
 			array(
 				'min' => $meta['min'] ?? 1,
 				'max' => $meta['max'] ?? 5,
+				'nps' => ! empty( $meta['nps'] ),
 			)
 		);
 		return array(

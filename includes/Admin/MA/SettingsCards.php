@@ -50,28 +50,41 @@ final class SettingsCards {
 		);
 		$page = AdminModule::SETTINGS_SLUG;
 		add_settings_section( self::MEDIA, __( 'Media', 'rooster-lms' ), '__return_false', $page );
-		add_settings_field( 'rooster_lms_media_sources', __( 'Media sources', 'rooster-lms' ), array( $this, 'sources_field' ), $page, self::MEDIA );
+		add_settings_field( 'rooster_lms_media_sources', __( 'Media sources', 'rooster-lms' ), array( $this, 'sources_field' ), $page, self::MEDIA, array( 'key' => 'sources', 'help' => array( self::class, 'help' ) ) );
 		add_settings_field( 'rooster_lms_media_strict', __( 'Strict mode', 'rooster-lms' ), array( $this, 'media_flag' ), $page, self::MEDIA, array( 'key' => 'strict', 'label_for' => 'rooster-lms-media-strict' ) );
 		add_settings_field( 'rooster_lms_media_block_manual', __( 'Completion', 'rooster-lms' ), array( $this, 'media_flag' ), $page, self::MEDIA, array( 'key' => 'block_manual', 'label_for' => 'rooster-lms-media-block_manual' ) );
 
 		add_settings_section( self::LESSON_BUTTONS, __( 'Lesson buttons', 'rooster-lms' ), '__return_false', $page );
 		add_settings_field( 'rooster_lms_lesson_complete', __( '"Mark as complete"', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'complete', 'label_for' => 'rooster-lms-lesson-complete' ) );
 		add_settings_field( 'rooster_lms_lesson_nav', __( 'Previous and Next', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'nav', 'label_for' => 'rooster-lms-lesson-nav' ) );
-		add_settings_field( 'rooster_lms_lesson_next_completes', __( 'Next', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'next_completes', 'label_for' => 'rooster-lms-lesson-next-completes' ) );
+		add_settings_field( 'rooster_lms_lesson_next_completes', __( 'Next', 'rooster-lms' ), array( $this, 'lesson_flag' ), $page, self::LESSON_BUTTONS, array( 'key' => 'next_completes', 'label_for' => 'rooster-lms-lesson-next-completes', 'help' => array( self::class, 'help' ) ) );
 
 		add_settings_section( self::COMMUNITY, __( 'Course community', 'rooster-lms' ), '__return_false', $page );
 		add_settings_field( 'rooster_lms_qa_enabled', __( 'Questions and answers', 'rooster-lms' ), array( $this, 'community_flag' ), $page, self::COMMUNITY, array( 'key' => 'qa_enabled', 'label_for' => 'rooster-lms-community-qa_enabled' ) );
-		add_settings_field( 'rooster_lms_qa_mode', __( 'Q&A moderation', 'rooster-lms' ), array( $this, 'community_select' ), $page, self::COMMUNITY, array( 'key' => 'qa_mode', 'label_for' => 'rooster-lms-community-qa_mode' ) );
+		add_settings_field( 'rooster_lms_qa_mode', __( 'Q&A moderation', 'rooster-lms' ), array( $this, 'community_select' ), $page, self::COMMUNITY, array( 'key' => 'qa_mode', 'label_for' => 'rooster-lms-community-qa_mode', 'help' => array( self::class, 'help' ) ) );
 		add_settings_field( 'rooster_lms_qa_private', __( 'Private questions', 'rooster-lms' ), array( $this, 'community_flag' ), $page, self::COMMUNITY, array( 'key' => 'qa_private', 'label_for' => 'rooster-lms-community-qa_private' ) );
-		add_settings_field( 'rooster_lms_qa_place', __( 'Q&A place', 'rooster-lms' ), array( $this, 'community_select' ), $page, self::COMMUNITY, array( 'key' => 'qa_place', 'label_for' => 'rooster-lms-community-qa_place' ) );
+		add_settings_field( 'rooster_lms_qa_place', __( 'Q&A place', 'rooster-lms' ), array( $this, 'community_select' ), $page, self::COMMUNITY, array( 'key' => 'qa_place', 'label_for' => 'rooster-lms-community-qa_place', 'help' => array( self::class, 'help' ) ) );
 		add_settings_field( 'rooster_lms_qa_rate_limit', __( 'Posts an hour', 'rooster-lms' ), array( $this, 'community_number' ), $page, self::COMMUNITY, array( 'key' => 'qa_rate_limit', 'label_for' => 'rooster-lms-community-qa_rate_limit' ) );
 		add_settings_field( 'rooster_lms_reviews_enabled', __( 'Reviews', 'rooster-lms' ), array( $this, 'community_flag' ), $page, self::COMMUNITY, array( 'key' => 'reviews_enabled', 'label_for' => 'rooster-lms-community-reviews_enabled' ) );
 		add_settings_field( 'rooster_lms_reviews_eligibility', __( 'Who may review', 'rooster-lms' ), array( $this, 'community_select' ), $page, self::COMMUNITY, array( 'key' => 'reviews_eligibility', 'label_for' => 'rooster-lms-community-reviews_eligibility' ) );
-		add_settings_field( 'rooster_lms_reviews_min_percent', __( 'Progress needed', 'rooster-lms' ), array( $this, 'community_number' ), $page, self::COMMUNITY, array( 'key' => 'reviews_min_percent', 'label_for' => 'rooster-lms-community-reviews_min_percent' ) );
+		add_settings_field( 'rooster_lms_reviews_min_percent', __( 'Progress needed', 'rooster-lms' ), array( $this, 'community_number' ), $page, self::COMMUNITY, array( 'key' => 'reviews_min_percent', 'label_for' => 'rooster-lms-community-reviews_min_percent', 'help' => array( self::class, 'help' ) ) );
 		add_settings_field( 'rooster_lms_reviews_approval', __( 'Approval', 'rooster-lms' ), array( $this, 'community_flag' ), $page, self::COMMUNITY, array( 'key' => 'reviews_approval', 'label_for' => 'rooster-lms-community-reviews_approval' ) );
 		add_settings_field( 'rooster_lms_waitlist_guests', __( 'Waitlists', 'rooster-lms' ), array( $this, 'community_flag' ), $page, self::COMMUNITY, array( 'key' => 'waitlist_guests', 'label_for' => 'rooster-lms-community-waitlist_guests' ) );
-		add_settings_field( 'rooster_lms_course_jsonld', __( 'Structured data', 'rooster-lms' ), array( $this, 'jsonld_field' ), $page, self::COMMUNITY );
+		add_settings_field( 'rooster_lms_course_jsonld', __( 'Structured data', 'rooster-lms' ), array( $this, 'jsonld_field' ), $page, self::COMMUNITY, array( 'key' => 'course_jsonld', 'help' => array( self::class, 'help' ) ) );
 		self::place( $page );
+	}
+
+	public static function help( array $args ): array {
+		$help = match ( $args['key'] ?? '' ) {
+			'sources' => __( 'The sources staff may choose for new lesson and intro media. Media added before keeps its source.', 'rooster-lms' ),
+			'next_completes' => __( 'Each organisation may choose otherwise for its learners, on its Settings tab. A quiz is never completed by Next: it completes through its attempts.', 'rooster-lms' ),
+			'qa_mode' => __( 'The default of every course; a course can choose its own. Staff posts never wait.', 'rooster-lms' ),
+			'qa_place' => __( 'A lesson that places the Q&A block itself keeps it where it is.', 'rooster-lms' ),
+			'reviews_min_percent' => __( 'Used while "Who may review" is "Learners past the progress below".', 'rooster-lms' ),
+			'course_jsonld' => __( 'Add FAQPage / AggregateRating structured data to public course pages, so search engines can show the questions and the stars. Off by default.', 'rooster-lms' ),
+			default => '',
+		};
+		return '' !== $help ? array( 'help' => $help ) : array();
 	}
 
 	private static function place( string $page ): void {
@@ -139,7 +152,7 @@ final class SettingsCards {
 				esc_html( $label )
 			);
 		}
-		echo '<p class="description">' . esc_html__( 'The sources staff may choose for new lesson and intro media. Media added before keeps its source.', 'rooster-lms' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	}
 
 	public function media_flag( $args ): void {
@@ -165,9 +178,6 @@ final class SettingsCards {
 			return;
 		}
 		self::toggle( LessonButtons::OPTION, $key, 'rooster-lms-lesson-' . str_replace( '_', '-', $key ), true === LessonButtons::site()[ $key ], $labels[ $key ] );
-		if ( 'next_completes' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Each organisation may choose otherwise for its learners, on its Settings tab. A quiz is never completed by Next: it completes through its attempts.', 'rooster-lms' ) . '</p>';
-		}
 	}
 
 	public function community_flag( $args ): void {
@@ -190,7 +200,7 @@ final class SettingsCards {
 		self::toggle( Settings::OPTION, 'course_jsonld_faq', 'rooster-lms-course_jsonld_faq', true === Settings::get( 'course_jsonld_faq' ), __( 'Add FAQPage structured data (the course\'s FAQs) to public course pages', 'rooster-lms' ) );
 		echo '<br />';
 		self::toggle( Settings::OPTION, 'course_jsonld_rating', 'rooster-lms-course_jsonld_rating', true === Settings::get( 'course_jsonld_rating' ), __( 'Add AggregateRating structured data (the approved reviews) to public course pages', 'rooster-lms' ) );
-		echo '<p class="description">' . esc_html__( 'Add FAQPage / AggregateRating structured data to public course pages, so search engines can show the questions and the stars. Off by default.', 'rooster-lms' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	}
 
 	public function community_select( $args ): void {
@@ -219,17 +229,11 @@ final class SettingsCards {
 			return;
 		}
 		$value = (string) CommunitySettings::get( $key );
-		printf( '<select id="%1$s" name="%2$s">', esc_attr( 'rooster-lms-community-' . $key ), esc_attr( CommunitySettings::OPTION . '[' . $key . ']' ) );
+		printf( '<select id="%1$s" name="%2$s" class="%3$s">', esc_attr( 'rooster-lms-community-' . $key ), esc_attr( CommunitySettings::OPTION . '[' . $key . ']' ), esc_attr( \RoosterLMS\UI\Ui::select_class() ) );
 		foreach ( $options as $option => $label ) {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( (string) $option ), selected( (string) $option, $value, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		if ( 'qa_mode' === $key ) {
-			echo '<p class="description">' . esc_html__( 'The default of every course; a course can choose its own. Staff posts never wait.', 'rooster-lms' ) . '</p>';
-		}
-		if ( 'qa_place' === $key ) {
-			echo '<p class="description">' . esc_html__( 'A lesson that places the Q&A block itself keeps it where it is.', 'rooster-lms' ) . '</p>';
-		}
 	}
 
 	public function community_number( $args ): void {
@@ -239,7 +243,7 @@ final class SettingsCards {
 		}
 		$max = 'qa_rate_limit' === $key ? 1000 : 100;
 		printf(
-			'<input type="number" class="small-text" id="%1$s" name="%2$s" value="%3$s" min="%4$d" max="%5$d" step="1" /> %6$s',
+			'<input type="number" class="' . esc_attr( \RoosterLMS\UI\Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" id="%1$s" name="%2$s" value="%3$s" min="%4$d" max="%5$d" step="1" /> %6$s',
 			esc_attr( 'rooster-lms-community-' . $key ),
 			esc_attr( CommunitySettings::OPTION . '[' . $key . ']' ),
 			esc_attr( (string) (int) CommunitySettings::get( $key ) ),

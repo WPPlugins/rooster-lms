@@ -2,6 +2,7 @@
 
 namespace RoosterLMS\Admin\Tables;
 
+use RoosterLMS\Blocks\PortalData;
 use RoosterLMS\Blocks\Render\OrgProgress;
 use RoosterLMS\Admin\AdminModule;
 use RoosterLMS\Admin\AdminPost;
@@ -10,6 +11,8 @@ use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\I18n\Switcher;
 use RoosterLMS\Orgs\OrgScope;
+use RoosterLMS\Orgs\StaffStatus;
+use RoosterLMS\Orgs\UnitLabels;
 use RoosterLMS\Progress\ProgressStatus;
 use RoosterLMS\Reports\ReportPage as ReportResult;
 use RoosterLMS\Reports\ReportQuery;
@@ -26,7 +29,13 @@ final class OrgProgressTable extends AdminTable {
 
 	public const ID = 'admin.org-progress';
 
+	public const LEARNERS = 200;
+
 	private ?array $courses = null;
+
+	private ?array $members = null;
+
+	private bool $needs_course = false;
 
 	private ?ReportResult $result = null;
 
@@ -73,6 +82,32 @@ final class OrgProgressTable extends AdminTable {
 		return $this->courses;
 	}
 
+	private function members(): array {
+		if ( null === $this->members ) {
+			$org   = $this->ctx( 'org' );
+			$scope = OrgScope::for_user( get_current_user_id() );
+			$lang  = Switcher::current();
+			$roles = array();
+			$units = array();
+			if ( $org > 0 ) {
+				foreach ( Services::job_role_repo()->for_org( $org ) as $role ) {
+					$roles[ $role->id ] = $role->name;
+				}
+				$name_lang = PortalData::name_lang( $lang );
+				if ( '' !== $name_lang && array() !== $roles ) {
+					$roles = Services::job_role_repo()->names( array_keys( $roles ), $name_lang ) + $roles;
+				}
+				$units = UnitLabels::options( $org, UnitLabels::units( $org, $scope->unit_scope( $org, OrgScope::REPORT_MASK ) ), $lang );
+			}
+			$this->members = array(
+				'learners'  => $org > 0 ? PortalData::learner_names( $org, self::LEARNERS, $scope ) : array(),
+				'job_roles' => $roles,
+				'units'     => $units,
+			);
+		}
+		return $this->members;
+	}
+
 	public function filters(): array {
 		$courses = array( '' => __( 'All courses', 'rooster-lms' ) );
 		foreach ( $this->courses() as $id => $entry ) {
@@ -82,17 +117,45 @@ final class OrgProgressTable extends AdminTable {
 		foreach ( ProgressStatus::cases() as $status ) {
 			$statuses[ $status->slug() ] = $status->label();
 		}
+		$statuses[ OrgProgress::NOT_ASSIGNED ] = __( 'Not assigned', 'rooster-lms' );
 		$statuses[ OrgProgress::FORMER ] = __( 'Former learners', 'rooster-lms' );
-		return array(
-			new Filter( 'course', __( 'Course', 'rooster-lms' ), $courses ),
-			new Filter( 'status', __( 'Status', 'rooster-lms' ), $statuses ),
+
+		$out     = array(
+			new Filter( 'course', __( 'Course', 'rooster-lms' ), $courses, Filter::MULTI ),
+			new Filter( 'status', __( 'Status', 'rooster-lms' ), $statuses, Filter::MULTI ),
 		);
+		$members = $this->members();
+		if ( null !== $members['learners'] && array() !== $members['learners'] ) {
+			$out[] = new Filter( 'learner', __( 'Learner', 'rooster-lms' ), self::options( __( 'All learners', 'rooster-lms' ), $members['learners'] ), Filter::MULTI );
+		}
+		if ( array() !== $members['job_roles'] ) {
+			$out[] = new Filter( 'job_role', __( 'Job role', 'rooster-lms' ), self::options( __( 'Any job role', 'rooster-lms' ), $members['job_roles'] ), Filter::MULTI );
+		}
+		if ( array() !== $members['units'] ) {
+			$org   = $this->ctx( 'org' );
+			$label = UnitLabels::depth_count( $org ) > 1 ? __( 'Unit', 'rooster-lms' ) : UnitLabels::depth_label( $org, 1 );
+			$out[] = new Filter( 'unit', $label, self::options( UnitLabels::units_phrase( $org, 'any' ), $members['units'] ), Filter::MULTI );
+		}
+		$staff = array( '' => __( 'Any staff status', 'rooster-lms' ) );
+		foreach ( StaffStatus::ALL as $slug ) {
+			$staff[ $slug ] = StaffStatus::label( $slug );
+		}
+		$out[] = new Filter( 'staff_status', __( 'Staff status', 'rooster-lms' ), $staff, Filter::MULTI );
+		return $out;
+	}
+
+	private static function options( string $any, array $names ): array {
+		$out = array( '' => $any );
+		foreach ( $names as $id => $name ) {
+			$out[ (string) $id ] = $name;
+		}
+		return $out;
 	}
 
 	public function local_filters(): array {
 		return array(
 			'course' => array(),
-			'status' => array( OrgProgress::FORMER ),
+			'status' => array( OrgProgress::NOT_ASSIGNED, OrgProgress::FORMER ),
 		);
 	}
 
@@ -102,7 +165,7 @@ final class OrgProgressTable extends AdminTable {
 		}
 		return array(
 			'course' => array( (string) $row->course_id ),
-			'status' => array( $row->former ? OrgProgress::FORMER : $row->status->slug() ),
+			'status' => array( $row->former ? OrgProgress::FORMER : ( $row->assigned ? $row->status->slug() : OrgProgress::NOT_ASSIGNED ) ),
 		);
 	}
 
@@ -158,6 +221,9 @@ final class OrgProgressTable extends AdminTable {
 	}
 
 	public function empty_text( bool $filtered ): string {
+		if ( $this->needs_course ) {
+			return __( 'Choose a course to see the learners it is not assigned to.', 'rooster-lms' );
+		}
 		return __( 'No assignments match these filters.', 'rooster-lms' );
 	}
 
@@ -167,7 +233,14 @@ final class OrgProgressTable extends AdminTable {
 
 	public function exports(): array {
 		$target = 'orgs/' . $this->ctx( 'org' ) . '/exports';
-		$map    = array( 'course' => 'course_id' );
+		$map    = array(
+			'course'       => 'course_ids',
+			'status'       => 'statuses',
+			'learner'      => 'user_ids',
+			'job_role'     => 'job_role_ids',
+			'unit'         => 'unit_ids',
+			'staff_status' => 'staff_statuses',
+		);
 		return array(
 			new ExportLink( 'xlsx', __( 'Export to Excel', 'rooster-lms' ), ExportLink::REST_TOKEN, $target, $map ),
 			new ExportLink( 'csv', __( 'Export to CSV', 'rooster-lms' ), ExportLink::REST_TOKEN, $target, $map ),
@@ -184,18 +257,33 @@ final class OrgProgressTable extends AdminTable {
 	}
 
 	public function page( TableQuery $q ): TablePage {
-		$former       = OrgProgress::FORMER === (string) $q->filter( 'status' );
-		$status       = $former ? null : ProgressStatus::from_slug( (string) $q->filter( 'status' ) );
+		$asked              = $q->values( 'status' );
+		$courses            = $q->ints( 'course' );
+		$unassigned         = in_array( OrgProgress::NOT_ASSIGNED, $asked, true );
+		$not_assigned       = $unassigned && array() !== $courses;
+		$this->needs_course = $unassigned && array() === $courses;
+		$former             = ! $unassigned && in_array( OrgProgress::FORMER, $asked, true );
+		$statuses           = array();
+		foreach ( $unassigned || $former ? array() : ProgressStatus::cases() as $case ) {
+			if ( in_array( $case->slug(), $asked, true ) ) {
+				$statuses[] = $case;
+			}
+		}
 		$query        = new ReportQuery(
 			$this->ctx( 'org' ),
-			(int) $q->filter( 'course' ),
-			$status,
-			$q->search,
-			'' !== $q->orderby ? $q->orderby : 'name',
-			$q->order,
-			$q->page,
-			$q->per_page,
-			Switcher::current(),
+			search: $q->search,
+			orderby: '' !== $q->orderby ? $q->orderby : 'name',
+			order: $q->order,
+			page: $q->page,
+			per_page: $q->per_page,
+			lang: Switcher::current(),
+			not_assigned: $not_assigned,
+			course_ids: $courses,
+			statuses: $statuses,
+			user_ids: $q->ints( 'learner' ),
+			job_role_ids: $q->ints( 'job_role' ),
+			staff_statuses: array_values( array_intersect( StaffStatus::ALL, $q->values( 'staff_status' ) ) ),
+			unit_ids: $q->ints( 'unit' ),
 			former: $former
 		);
 		$this->result = Services::org_report()->page( OrgScope::for_user( get_current_user_id() ), $query );
@@ -206,6 +294,9 @@ final class OrgProgressTable extends AdminTable {
 			$this->ranks[ $pair[0] . ':' . $pair[1] ] = $i + 1;
 		}
 		$this->by_grant = OrgScope::for_user( get_current_user_id() )->multi_org( $this->ctx( 'org' ) );
+		if ( $this->needs_course ) {
+			return new TablePage( array(), 0 );
+		}
 		return new TablePage( $this->result->rows, $this->result->total );
 	}
 
@@ -218,13 +309,13 @@ final class OrgProgressTable extends AdminTable {
 			'<tr data-user="%1$d" data-course="%2$d" data-status="%3$s" data-percent="%4$d"><td>%5$s</td><td>%6$s</td><td>%7$s</td><td>%8$s</td><td>%9$s</td><td>%10$s</td><td>%11$s</td></tr>',
 			(int) $row->user_id,
 			(int) $row->course_id,
-			esc_attr( $row->former ? 'former' : $row->status->slug() ),
+			esc_attr( $row->former ? 'former' : ( $row->assigned ? $row->status->slug() : OrgProgress::NOT_ASSIGNED ) ),
 			(int) $row->percent,
-			self::learner( $row, $cycles ),
+			self::learner( $row, $row->assigned ? $cycles : 0 ),
 			'' === $row->course_url ? esc_html( $row->course_title ) : '<a href="' . esc_url( $row->course_url ) . '">' . esc_html( $row->course_title ) . '</a>',
-			'<span class="rooster-lms-progress-status rooster-lms-progress-' . esc_attr( $row->status->slug() ) . '">' . esc_html( $row->status->label() ) . '</span>'
-				. ( $row->former ? ' ' . \RoosterLMS\UI\Ui::badge( __( 'Former learner', 'rooster-lms' ), 'secondary' ) : '' ),
-			self::percent( $row ),
+			$row->assigned ? '<span class="rooster-lms-progress-status rooster-lms-progress-' . esc_attr( $row->status->slug() ) . '">' . esc_html( $row->status->label() ) . '</span>'
+				. ( $row->former ? ' ' . \RoosterLMS\UI\Ui::badge( __( 'Former learner', 'rooster-lms' ), 'secondary' ) : '' ) : \RoosterLMS\UI\Ui::badge( __( 'Not assigned', 'rooster-lms' ), 'warning' ),
+			$row->assigned ? self::percent( $row ) : self::date( null ),
 			self::date( $row->enrolled_at ),
 			self::date( $row->completed_at ),
 			self::date( $row->last_activity_at )

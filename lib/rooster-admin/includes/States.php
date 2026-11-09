@@ -101,6 +101,18 @@ final class States {
 		);
 	}
 
+	public static function outcome( string $text = '', string $tone = '', array $opts = array() ): string {
+		$attrs = array(
+			'class'     => 'rooster-admin-outcome',
+			'id'        => '' !== (string) ( $opts['id'] ?? '' ) ? (string) $opts['id'] : null,
+			'role'      => 'status',
+			'aria-live' => 'polite',
+			'data-tone' => in_array( $tone, array( 'success', 'warning', 'destructive' ), true ) ? $tone : null,
+		);
+		$attrs = Ui::merge_attrs( $attrs, $opts['attrs'] ?? null );
+		return '<span' . Ui::attrs( $attrs ) . '>' . esc_html( $text ) . '</span>';
+	}
+
 	public static function status( string $key, array $opts = array() ): string {
 		if ( ! isset( self::STATUSES[ $key ] ) ) {
 			return '';
@@ -128,7 +140,8 @@ final class States {
 			'class'          => trim( 'rooster-admin-result ' . (string) ( $opts['class'] ?? '' ) ),
 			'id'             => '' !== (string) ( $opts['id'] ?? '' ) ? (string) $opts['id'] : null,
 			'data-ra-result' => '',
-		) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		);
+		$attrs   = Ui::merge_attrs( $attrs, $opts['attrs'] ?? null );
 		$actions = (string) ( $opts['actions'] ?? '' );
 		return '<div' . Ui::attrs( $attrs ) . '><p class="rooster-admin-result__text" role="status">' . self::result_words( $count, (string) ( $opts['after'] ?? '' ), (array) ( $opts['facts'] ?? array() ) ) . '</p>'
 			. ( '' !== $actions ? '<div class="rooster-admin-result__actions">' . $actions . '</div>' : '' ) . '</div>';
@@ -210,7 +223,8 @@ final class States {
 		) + ( 'loading' === $kind ? array(
 			'role'      => 'status',
 			'aria-busy' => 'true',
-		) : array() ) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		) : array() );
+		$attrs = Ui::merge_attrs( $attrs, $opts['attrs'] ?? null );
 		return '<div' . Ui::attrs( $attrs ) . '>' . Ui::empty_state(
 			$title,
 			$text,
@@ -303,8 +317,8 @@ final class States {
 			'method'         => 'get' === strtolower( (string) ( $opts['method'] ?? 'post' ) ) ? 'get' : 'post',
 			'action'         => (string) ( $opts['action'] ?? $url ),
 			'data-ra-submit' => $url,
-		) + ( is_array( $opts['data'] ?? null ) && array() !== $opts['data'] ? array( 'data-ra-save-data' => (string) wp_json_encode( $opts['data'] ) ) : array() )
-			+ ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		) + ( is_array( $opts['data'] ?? null ) && array() !== $opts['data'] ? array( 'data-ra-save-data' => (string) wp_json_encode( $opts['data'] ) ) : array() );
+		$attrs = Ui::merge_attrs( $attrs, $opts['attrs'] ?? null );
 		if ( '' === $attrs['action'] ) {
 			unset( $attrs['action'] );
 		} else {
@@ -436,7 +450,9 @@ final class States {
 	public static function depends_attrs( string $master, bool $on, array $opts = array() ): array {
 		self::enqueue();
 		$attrs = array( 'data-ra-master' => $master );
-		if ( isset( $opts['value'] ) ) {
+		if ( is_array( $opts['value'] ?? null ) ) {
+			$attrs['data-ra-master-values'] = (string) wp_json_encode( array_values( array_map( 'strval', $opts['value'] ) ) );
+		} elseif ( isset( $opts['value'] ) ) {
 			$attrs['data-ra-master-value'] = (string) $opts['value'];
 		}
 		if ( ! $on ) {
@@ -467,9 +483,10 @@ final class States {
 			$dialog['confirm_word'] = (string) ( $opts['word'] ?? __( 'DELETE', 'rooster-lms' ) );
 		}
 		$field = is_array( $opts['field'] ?? null ) ? self::confirm_field( $id, $opts['field'] ) : '';
-		unset( $opts['word'], $opts['dialog_attrs'], $opts['field'] );
+		$say   = ! empty( $opts['say'] ) ? '<p data-ra-confirm-say hidden></p>' : '';
+		unset( $opts['word'], $opts['dialog_attrs'], $opts['field'], $opts['say'] );
 		self::enqueue();
-		return Ui::dialog( $id, $title, $body . $field, $dialog + $opts );
+		return Ui::dialog( $id, $title, $body . $say . $field, $dialog + $opts );
 	}
 
 	private static function confirm_field( string $dialog, array $field ): string {
@@ -513,7 +530,7 @@ final class States {
 			'data-ra-confirm' => $dialog,
 			'aria-haspopup'   => 'dialog',
 		);
-		foreach ( array( 'value', 'min', 'max' ) as $key ) {
+		foreach ( array( 'value', 'min', 'max', 'say' ) as $key ) {
 			if ( isset( $opts[ $key ] ) && is_scalar( $opts[ $key ] ) && '' !== (string) $opts[ $key ] ) {
 				$attrs[ 'data-ra-confirm-' . $key ] = (string) $opts[ $key ];
 			}

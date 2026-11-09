@@ -214,7 +214,14 @@ final class TreeTable {
 		if ( false === strpos( $html, self::BLOCK . '__grip"' ) ) {
 			$html = str_replace( '<table class="' . self::BLOCK . '__table"', '<table class="' . self::BLOCK . '__table is-static"', $html );
 		}
-		$html .= '<p class="' . self::BLOCK . '__empty" data-rl-tree-empty' . ( array() === $rows ? '' : ' hidden' ) . '>' . esc_html( array() === $rows ? $l10n['empty'] : $l10n['noMatch'] ) . '</p>';
+		$words = array() === $rows ? $l10n['empty'] : $l10n['noMatch'];
+		$shown = array() === $rows ? '' : ' hidden';
+		if ( Ui::kit_markup() ) {
+			$parts = preg_split( '/(?<=[.!?])\s/u', $words, 2 );
+			$html .= '<div class="' . self::BLOCK . '__empty" data-rl-tree-empty' . $shown . '>' . Ui::empty_state( (string) ( $parts[0] ?? $words ), (string) ( $parts[1] ?? '' ) ) . '</div>';
+		} else {
+			$html .= '<p class="' . self::BLOCK . '__empty" data-rl-tree-empty' . $shown . '>' . esc_html( $words ) . '</p>';
+		}
 		$html .= '</div>';
 		if ( null !== $paging ) {
 			$html .= '<div class="' . self::BLOCK . '__pages" data-rl-tree-pager>' . Pager::with_summary( $paging['paged'], (int) $pages['size'], $paging['on_page'], $paging['matched'], $pages['url'] ?? static fn( int $n ): string => (string) add_query_arg( 'paged', $n > 1 ? $n : false ) ) . '</div>';
@@ -366,9 +373,9 @@ final class TreeTable {
 			'select'            => __( 'Select %s', 'rooster-lms' ),
 			'selectAll'         => __( 'Select all rows shown', 'rooster-lms' ),
 			/* translators: %s: number of selected rows. */
-			'selectedOne'       => _n( '%s selected', '%s selected', 1, 'rooster-lms' ),
+			'selectedOne'       => _n( '%s row selected', '%s rows selected', 1, 'rooster-lms' ),
 			/* translators: %s: number of selected rows. */
-			'selectedMany'      => _n( '%s selected', '%s selected', 2, 'rooster-lms' ),
+			'selectedMany'      => _n( '%s row selected', '%s rows selected', 2, 'rooster-lms' ),
 			'clear'             => __( 'Clear selection', 'rooster-lms' ),
 			'rename'            => __( 'Rename', 'rooster-lms' ),
 			'moveUp'            => __( 'Move up', 'rooster-lms' ),

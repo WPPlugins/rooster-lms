@@ -34,6 +34,28 @@ html body {
 		display: block;
 	}
 
+	// The fallback the app replaces (OrgStructure::outline(): shown until it mounts, and without scripts): the units
+	// as the tree they are, nested lists, each level 1.25rem in (L4b, 7 Nov 2026: in place of an inline style on every
+	// item). This sheet is in the head wherever the fallback shows: the admin's Structure tab, the portal's.
+	.rl-org-builder__fallback,
+	.rl-org-builder__fallback ul {
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	// [role="list"]: the kit's list reset (padding 0 on a role="list" list under .rooster-lms) weighs a class and an
+	// attribute; the indent weighs one more.
+	.rl-org-builder__fallback ul[role="list"] {
+		padding-inline-start: 1.25rem;
+	}
+
+	// wp-admin gives every li a 6px bottom margin (core's common.css); a parent's lands after its children's list, so
+	// that list keeps the same gap above it: the flat list's spacing, item for item (the portal's items have none).
+	&.wp-admin .rl-org-builder__fallback ul[role="list"] {
+		margin-block-start: 6px;
+	}
+
 	.rl-ob {
 		--rl-ob-row-h: 44px;
 		--rl-ob-indent: 20px;

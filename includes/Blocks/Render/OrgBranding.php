@@ -10,7 +10,9 @@ use RoosterLMS\I18n\Providers;
 use RoosterLMS\I18n\Strings;
 use RoosterLMS\I18n\Switcher;
 use RoosterLMS\I18n\TextObject;
+use RoosterLMS\Orgs\ApparentRoot;
 use RoosterLMS\Orgs\OrgBranding as Branding;
+use RoosterLMS\Orgs\OrgSignatures;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -61,6 +63,9 @@ final class OrgBranding {
 			. '<div class="rooster-lms-org-branding__actions"><button type="submit" class="rooster-lms-button wp-element-button" data-wp-bind--disabled="context.busy">' . esc_html__( 'Save branding', 'rooster-lms' ) . '</button> '
 			. OrgView::button( 'actions.previewBranding', __( 'Preview a welcome e-mail', 'rooster-lms' ), '', false )
 			. '</div></form>';
+		if ( ! ( ApparentRoot::unit_in( $org->id ) > 0 && ApparentRoot::hides() ) ) {
+			$html .= self::signatures( $org, $lang, $stored );
+		}
 		$html .= self::preview_dialog();
 		return OrgView::wrap(
 			'org-branding',
@@ -92,6 +97,39 @@ final class OrgBranding {
 			. '<button type="submit" class="rooster-lms-button rooster-lms-button--secondary" data-wp-bind--disabled="context.busy">' . esc_html__( 'Upload logo', 'rooster-lms' ) . '</button>'
 			. ( $own > 0 ? ' <button type="button" class="rooster-lms-button rooster-lms-button--destructive" data-lang="' . esc_attr( $lang ) . '" data-wp-on--click="actions.removeLogo" data-wp-bind--disabled="context.busy">' . esc_html__( 'Remove logo', 'rooster-lms' ) . '</button>' : '' )
 			. '</form></div>';
+	}
+
+	private static function signatures( \RoosterLMS\Orgs\Org $org, string $lang, bool $stored ): string {
+		$form = wp_unique_id( 'rooster-lms-org-signatures-' );
+		$attr = ' lang="' . esc_attr( $lang ) . '" dir="auto"';
+		$rows = OrgSignatures::stored( $org->id );
+		$html = '<section class="rooster-lms-org-branding__signatures" aria-labelledby="' . esc_attr( $form ) . '-title">'
+			. '<h4 id="' . esc_attr( $form ) . '-title">' . esc_html__( 'Certificate signatures', 'rooster-lms' ) . '</h4>'
+			. '<p class="rooster-lms-field__help">' . esc_html__( 'Printed on certificates whose template places the organisation\'s signature. Use a PNG or WebP with a transparent background, about 600 pixels wide or more.', 'rooster-lms' ) . '</p>';
+		foreach ( OrgSignatures::SLOTS as $slot ) {
+			$image = $rows[ $slot ]['image'] > 0 && wp_attachment_is_image( $rows[ $slot ]['image'] ) ? $rows[ $slot ]['image'] : 0;
+			$texts = Branding::signature_texts( $org, $slot, $stored ? '' : $lang );
+			$title = $form . '-' . $slot;
+			$shown = $image > 0 ? (string) wp_get_attachment_image( $image, 'medium', false, array( 'alt' => '' ) ) : '';
+			$html .= '<div class="rooster-lms-org-branding__logo rooster-lms-org-branding__signature" role="group" aria-labelledby="' . esc_attr( $title ) . '">'
+				/* translators: %d: 1 or 2. */
+				. '<div class="rooster-lms-org-branding__current"><strong id="' . esc_attr( $title ) . '">' . esc_html( sprintf( __( 'Signature %d', 'rooster-lms' ), $slot ) ) . '</strong>'
+				. ( '' !== $shown ? $shown : '<span class="rooster-lms-org-branding__inherited">' . esc_html__( 'No signature image yet.', 'rooster-lms' ) . '</span>' ) . '</div>'
+				. '<form method="post" enctype="multipart/form-data" class="rooster-lms-org-branding__upload" data-slot="' . esc_attr( (string) $slot ) . '" data-wp-on--submit="actions.uploadSignature">'
+				. '<label class="rooster-lms-field"><span class="rooster-lms-field__label">' . esc_html__( 'Signature image (PNG or WebP, at most 2 MB)', 'rooster-lms' ) . '</span> <input class="rooster-lms-input" type="file" name="file" accept="image/png,image/webp,image/jpeg"></label> '
+				. '<button type="submit" class="rooster-lms-button rooster-lms-button--secondary" data-wp-bind--disabled="context.busy">' . esc_html__( 'Upload image', 'rooster-lms' ) . '</button>'
+				. ( $image > 0 ? ' <button type="button" class="rooster-lms-button rooster-lms-button--destructive" data-slot="' . esc_attr( (string) $slot ) . '" data-wp-on--click="actions.removeSignatureImage" data-wp-bind--disabled="context.busy">' . esc_html__( 'Remove image', 'rooster-lms' ) . '</button>' : '' )
+				. '</form>'
+				. '<div class="rooster-lms-org-branding__signature-fields">'
+				. '<label class="rooster-lms-field"><span class="rooster-lms-field__label">' . esc_html__( 'Name', 'rooster-lms' ) . '</span> <input class="rooster-lms-input" type="text" form="' . esc_attr( $form ) . '" name="' . esc_attr( OrgSignatures::field( $slot, 'name' ) ) . '" maxlength="' . (int) OrgSignatures::MAX_LENGTH . '"' . $attr . ' value="' . esc_attr( $texts['name'] ) . '"></label> '
+				. '<label class="rooster-lms-field"><span class="rooster-lms-field__label">' . esc_html( _x( 'Role', 'the title of a certificate\'s signatory', 'rooster-lms' ) ) . '</span> <input class="rooster-lms-input" type="text" form="' . esc_attr( $form ) . '" name="' . esc_attr( OrgSignatures::field( $slot, 'role' ) ) . '" maxlength="' . (int) OrgSignatures::MAX_LENGTH . '"' . $attr . ' value="' . esc_attr( $texts['role'] ) . '"></label>'
+				. '</div></div>';
+		}
+		return $html . '<form method="post" id="' . esc_attr( $form ) . '" class="rooster-lms-org-branding__signature-texts" data-wp-on--submit="actions.saveSignatures">'
+			. '<input type="hidden" name="brand_lang" value="' . esc_attr( $lang ) . '">'
+			. ( $stored ? '' : '<p class="rooster-lms-field__help">' . esc_html__( 'The names and roles are saved in this language; each image is one for every language.', 'rooster-lms' ) . '</p>' )
+			. '<div class="rooster-lms-org-branding__actions"><button type="submit" class="rooster-lms-button wp-element-button" data-wp-bind--disabled="context.busy">' . esc_html__( 'Save names and roles', 'rooster-lms' ) . '</button></div>'
+			. '</form></section>';
 	}
 
 	private static function translation_note( array $languages, string $lang ): string {

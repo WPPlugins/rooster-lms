@@ -91,7 +91,7 @@ final class OrgAssessments {
 	}
 
 	private function render_placements( Org $org, \DateTimeZone $tz, array $rows, array $course ): void {
-		Card::open( OrgsPage::PAGE, 'placements' );
+		Card::open( OrgsPage::PAGE, 'placements', array( 'flush' => array() !== $rows ) );
 		if ( array() === $rows ) {
 			Card::empty_state( __( 'No quizzes in this organisation\'s catalogue.', 'rooster-lms' ) );
 			Card::close();
@@ -425,7 +425,6 @@ final class OrgAssessments {
 		if ( null !== $c ) {
 			$html  = self::form_with_id( AdminPost::form( 'rooster_lms_cohort_save', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-cohort-edit' ), $form_id ) . $field;
 			$html .= \RoosterLMS\UI\Ui::kit_fields( self::cohort_fields( $c, $tz ) );
-			$html .= '<p class="description">' . esc_html__( 'Changing the dates moves the release of this cohort\'s results that are not published yet.', 'rooster-lms' ) . '</p>';
 			if ( '' !== $form_id ) {
 				return $html . '</form>';
 			}
@@ -517,6 +516,7 @@ final class OrgAssessments {
 			'<input type="datetime-local" id="rooster-lms-cohort-ends" name="ends_at" value="' . esc_attr( null === $c ? '' : PolicyForm::to_local( $c->ends_at, $tz ) ) . '" required aria-describedby="rooster-lms-cohort-ends-help" />',
 			/* translators: %s: time zone name. */
 			sprintf( __( 'Results kept until the end of an exam window are published at this time. Time zone: %s.', 'rooster-lms' ), $tz->getName() )
+			. ( null !== $c ? ' ' . __( 'Changing the dates moves the release of this cohort\'s results that are not published yet.', 'rooster-lms' ) : '' )
 		);
 	}
 
@@ -758,7 +758,7 @@ final class OrgAssessments {
 	}
 
 	public function archive_cohort(): void {
-		if ( Request::has( Request::ID_FIELD ) ) {
+		if ( Request::is_link() ) {
 			RowHandlers::row(
 				'rooster_lms_cohort_archive',
 				AdminModule::ORGS_CAP,

@@ -145,14 +145,23 @@ final class OrgStructure {
 
 	public static function outline( array $payload ): string {
 		$items = '';
+		$level = 0;
 		foreach ( is_array( $payload['units'] ?? null ) ? $payload['units'] : array() as $unit ) {
 			if ( ! is_array( $unit ) || (int) ( $unit['depth'] ?? 0 ) <= 0 ) {
 				continue;
 			}
-			$items .= '<li class="rl-org-builder__fallback-item" style="' . esc_attr( 'padding-inline-start:' . ( 1.25 * max( 0, (int) $unit['depth'] - 1 ) ) . 'rem' ) . '" dir="auto">' . esc_html( (string) ( $unit['name'] ?? '' ) ) . '</li>';
+			$depth = 0 === $level ? 1 : min( (int) $unit['depth'], $level + 1 );
+			if ( $level > 0 ) {
+				$items .= $depth > $level ? '<ul role="list">' : '</li>' . str_repeat( '</ul></li>', $level - $depth );
+			}
+			$items .= '<li class="rl-org-builder__fallback-item" dir="auto">' . esc_html( (string) ( $unit['name'] ?? '' ) );
+			$level  = $depth;
+		}
+		if ( $level > 0 ) {
+			$items .= '</li>' . str_repeat( '</ul></li>', $level - 1 );
 		}
 		$loading = '<p class="rl-org-builder__loading" role="status">' . esc_html__( 'Loading the structure…', 'rooster-lms' ) . '</p>';
-		return $loading . ( '' === $items ? '' : '<ul class="rl-org-builder__fallback" role="list" style="list-style-type:none;margin:0;padding:0">' . $items . '</ul>' );
+		return $loading . ( '' === $items ? '' : '<ul class="rl-org-builder__fallback" role="list">' . $items . '</ul>' );
 	}
 
 	private static function links( OrgContext $ctx ): array {

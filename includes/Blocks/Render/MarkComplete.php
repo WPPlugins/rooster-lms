@@ -50,7 +50,7 @@ final class MarkComplete {
 		$unit     = Services::unit_repo()->get_many( array( $item->unit_id ) )[ $item->unit_id ] ?? null;
 		$quiz     = null !== $unit && UnitType::QUIZ === $unit->type;
 		$decision = $quiz ? null : $gate->can_complete_item( $user_id, $item_id );
-		$closed   = null !== $decision && ! $decision->allowed && AccessReason::OFFERING_CLOSED === $decision->reason;
+		$closed   = null !== $decision && ! $decision->allowed && \RoosterLMS\Enrolment\AccessGate::read_only_reason( $decision->reason );
 		$can      = null !== $decision && $decision->allowed;
 		Learner::outline( $course_id );
 		$done        = $can && ProgressStatus::COMPLETED === ( Learner::item_statuses( $user_id, $course_id )[ $item_id ] ?? ProgressStatus::NOT_STARTED );
@@ -108,7 +108,7 @@ final class MarkComplete {
 				)
 			);
 		}
-		$centre = $middle ? self::middle( $attributes['label'], $item_id, $closed, $why, $interactive ) : '';
+		$centre = $middle ? self::middle( $attributes['label'], $item_id, $closed, $why, $interactive, AccessReason::COURSE_ARCHIVED === $decision?->reason ) : '';
 		$bar    = null === $steps
 			? $centre
 			: '<nav class="rooster-lms-lesson-nav" aria-label="' . esc_attr__( 'Lesson navigation', 'rooster-lms' ) . '">'
@@ -121,9 +121,9 @@ final class MarkComplete {
 			. '</div>';
 	}
 
-	private static function middle( string $label, int $item_id, bool $closed, string $why, bool $interactive ): string {
+	private static function middle( string $label, int $item_id, bool $closed, string $why, bool $interactive, bool $archived = false ): string {
 		if ( $closed ) {
-			return Markup::notice( __( 'This run of the course has ended: it is read only now.', 'rooster-lms' ) );
+			return Markup::notice( $archived ? __( 'This course is archived: it is read only now.', 'rooster-lms' ) : __( 'This run of the course has ended: it is read only now.', 'rooster-lms' ) );
 		}
 		$label = '' !== trim( $label ) ? $label : __( 'Mark as complete', 'rooster-lms' );
 		if ( '' !== $why ) {

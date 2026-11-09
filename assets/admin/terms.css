@@ -106,65 +106,82 @@
 	line-height: 1.5;
 }
 
-.rooster-lms-terms .form-field input[type="text"],
-.rooster-lms-terms .form-field input[type="number"],
-.rooster-lms-terms .form-field input[type="url"],
-.rooster-lms-terms .form-field select,
-.rooster-lms-terms .form-field textarea,
-.rooster-lms-terms .form-table input[type="text"],
-.rooster-lms-terms .form-table input[type="number"],
-.rooster-lms-terms .form-table input[type="url"],
-.rooster-lms-terms .form-table select,
-.rooster-lms-terms .form-table textarea,
-.rooster-lms-terms .search-box input[type="search"],
-.rooster-lms-terms .tablenav select {
+/*
+ * WordPress's own fields on these screens (Name, Slug, Parent, Description, the search box, the bulk actions, WPML's
+ * language) and ours printed without the kit's class, in the admin library's control recipe and on its tokens: the box
+ * of the library's .rooster-admin-input and native select (32 px, its control radius, its control border, 10 px
+ * inside), so they match the kit's fields printed beside them. The kit's own controls (rooster-admin-input, -select,
+ * -textarea) are the library's rule's alone (library 0.85.5 reaches them here through .rooster-admin-has-chrome); this
+ * file no longer out-weighs it (the cleanup, 7 Nov 2026: one look for inputs, selects and dates; the old border,
+ * --rl-input's #e4e4e7, was under 3:1 for a control's edge).
+ */
+.rooster-lms-terms :where(#addtag, #edittag, .search-box, .tablenav) input:is([type="text"], [type="number"], [type="url"], [type="email"], [type="search"], [type="date"]):not(.rooster-admin-input) {
 	box-sizing: border-box;
-	min-height: var(--rl-control-h, 40px);
-	padding: 0 12px;
-	border: 1px solid var(--rl-input, #d4d4d8);
-	border-radius: var(--rl-radius-md, 8px);
-	background-color: var(--rl-background, #fff); /* the colour only: a select keeps WordPress's arrow */
+	min-height: calc(var(--ra-spacing, 4px) * 8);
+	margin: 0;
+	padding: var(--ra-spacing, 4px) calc(var(--ra-spacing, 4px) * 2.5);
+	border: 1px solid var(--ra-control-border, #85858e);
+	border-radius: var(--ra-shape-control, 6px);
+	background-color: var(--ra-background, #fff);
 	box-shadow: none;
-	color: var(--rl-foreground, #18181b);
-	font-size: var(--rl-text-sm, 14px);
+	color: var(--ra-foreground, #09090b);
+	font-size: var(--ra-text-sm, 13px);
+	line-height: 1.4;
 }
 
-.rooster-lms-terms .form-field select,
-.rooster-lms-terms .form-table select,
-.rooster-lms-terms .tablenav select {
-	padding-inline-end: 32px;
+.rooster-lms-terms :where(#addtag, #edittag, .tablenav) select:not([multiple], [size], .rooster-admin-select) {
+	box-sizing: border-box;
+	height: calc(var(--ra-spacing, 4px) * 8);
+	min-height: calc(var(--ra-spacing, 4px) * 8);
+	margin: 0;
+	padding-block: 0;
+	padding-inline: calc(var(--ra-spacing, 4px) * 2.5) calc(var(--ra-spacing, 4px) * 8);
+	border: 1px solid var(--ra-control-border, #85858e);
+	border-radius: var(--ra-shape-control, 6px);
+	background: var(--ra-background, #fff) var(--ra-chevron) no-repeat right 0.625rem center / 1rem;
+	box-shadow: none;
+	color: var(--ra-foreground, #09090b);
+	font-size: var(--ra-text-sm, 13px);
+	line-height: 30px;
+	cursor: pointer;
+	appearance: none;
 }
 
-.rooster-lms-terms .form-field input[type="text"],
-.rooster-lms-terms .form-field select,
-.rooster-lms-terms .form-field textarea,
-.rooster-lms-terms .form-table input[type="text"],
-.rooster-lms-terms .form-table select,
-.rooster-lms-terms .form-table textarea {
-	width: 100%;
-	max-width: none;
+.rooster-lms-terms :where(#addtag, #edittag) :where(:dir(rtl)) select:not([multiple], [size], .rooster-admin-select) {
+	background-position: left 0.625rem center;
 }
 
-.rooster-lms-terms .form-field textarea,
-.rooster-lms-terms .form-table textarea {
+.rooster-lms-terms :where(#addtag, #edittag) textarea:not(.rooster-admin-textarea, .wp-editor-area) {
+	box-sizing: border-box;
 	min-height: 120px;
-	padding: 10px 12px;
+	margin: 0;
+	padding: calc(var(--ra-spacing, 4px) * 2) calc(var(--ra-spacing, 4px) * 2.5);
+	border: 1px solid var(--ra-control-border, #85858e);
+	border-radius: var(--ra-shape-control, 6px);
+	background-color: var(--ra-background, #fff);
+	box-shadow: none;
+	color: var(--ra-foreground, #09090b);
+	font-size: var(--ra-text-sm, 13px);
 	line-height: 1.5;
 }
 
-.rooster-lms-terms .form-field :is(input, select, textarea):focus,
-.rooster-lms-terms .form-table :is(input, select, textarea):focus,
-.rooster-lms-terms .search-box input[type="search"]:focus {
-	border-color: var(--rl-ring, #2563eb);
-	outline: none;
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--rl-ring, #2563eb) 20%, transparent);
+/* As wide as the library's fields: the column, at most 40rem (a date keeps its own width). */
+.rooster-lms-terms :where(.form-field, .form-table) :is(input:is([type="text"], [type="number"], [type="url"], [type="email"]):not(.rooster-admin-input), select:not(.rooster-admin-select), textarea:not(.rooster-admin-textarea, .wp-editor-area)) {
+	width: 100%;
+	max-width: 40rem;
 }
 
-/* The editor of a description (a plugin's visual editor): rounded like the fields. */
+.rooster-lms-terms :where(#addtag, #edittag, .search-box, .tablenav) :is(input:is([type="text"], [type="number"], [type="url"], [type="email"], [type="search"], [type="date"]):not(.rooster-admin-input), select:not(.rooster-admin-select), textarea:not(.rooster-admin-textarea, .wp-editor-area)):focus {
+	border-color: var(--ra-accent, #2563eb);
+	outline: none;
+	box-shadow: var(--ra-shadow-focus, 0 0 0 1px #2563eb);
+}
+
+/* The editor of a description (a plugin's visual editor): the fields' box. */
 .rooster-lms-terms .wp-editor-container {
 	overflow: hidden;
-	border: 1px solid var(--rl-input, #d4d4d8);
-	border-radius: var(--rl-radius-md, 8px);
+	border: 1px solid var(--ra-control-border, #85858e);
+	border-radius: var(--ra-shape-control, 6px);
 }
 
 .rooster-lms-terms .wp-editor-container textarea.wp-editor-area {
@@ -218,6 +235,7 @@
 
 .rooster-lms-terms .edit-tag-actions {
 	display: flex;
+	clear: both; /* below WPML's Language box, which its holder floats in the form: beside it the row ran off a phone's screen */
 	gap: var(--rl-space-3, 12px);
 	align-items: center;
 	margin-top: var(--rl-space-4, 16px);

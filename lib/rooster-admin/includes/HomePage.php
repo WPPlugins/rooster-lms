@@ -48,16 +48,11 @@ final class HomePage {
 
 	public static function menu_id( array $product ): string {
 		$parent = (string) $product['home']['parent'];
-		if ( '' === $parent ) {
-			return 'toplevel_page_' . $product['home']['slug'];
-		}
 		if ( 1 === preg_match( '/^edit\.php\?post_type=([a-z0-9_-]+)$/', $parent, $m ) ) {
 			return 'menu-posts-' . $m[1];
 		}
-		if ( str_ends_with( $parent, '.php' ) || str_contains( $parent, '?' ) ) {
-			return '';
-		}
-		return 'toplevel_page_' . $parent;
+		$page = '' === $parent ? (string) $product['home']['slug'] : $parent;
+		return 1 === preg_match( '/^[a-z0-9_-]+$/i', $page ) ? 'toplevel_page_' . $page : '';
 	}
 
 	public static function custom_menu_order( $custom ): bool {
@@ -93,6 +88,9 @@ final class HomePage {
 	}
 
 	public static function enqueue_menu_css(): void {
+		if ( ! Library::rooster_page() ) {
+			return;
+		}
 		$css = self::menu_css();
 		if ( '' === $css ) {
 			return;
@@ -107,15 +105,15 @@ final class HomePage {
 		if ( null === $registry ) {
 			return '';
 		}
-		$css = '#adminmenu .rooster-admin-menuword{white-space:nowrap}#adminmenu li.menu-top > a .rooster-admin-menuword{font-weight:600}'
-			. '#adminmenu .rooster-admin-mw-rooster{color:#8fe03a;background-image:' . self::ROOSTER_DARK . ';-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}'
-			. 'body.admin-color-light #adminmenu .rooster-admin-mw-rooster{color:#3a680c;background-image:' . self::ROOSTER_LIGHT . '}'
-			. '#adminmenu .rooster-admin-mw-4{color:#ffde00}body.admin-color-light #adminmenu .rooster-admin-mw-4{color:#7a6a00}';
+		$css = '.rooster-admin-menuword{white-space:nowrap}li.menu-top > a .rooster-admin-menuword{font-weight:600}'
+			. '.rooster-admin-mw-rooster{color:#8fe03a;background-image:' . self::ROOSTER_DARK . ';-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}'
+			. 'body.admin-color-light .rooster-admin-mw-rooster{color:#3a680c;background-image:' . self::ROOSTER_LIGHT . '}'
+			. '.rooster-admin-mw-4{color:#ffde00}body.admin-color-light .rooster-admin-mw-4{color:#7a6a00}';
 		foreach ( $registry->products() as $product ) {
 			if ( 1 !== preg_match( '/^#[0-9a-f]{6}$/i', (string) $product['colour'] ) ) {
 				continue;
 			}
-			$mark  = '#adminmenu .rooster-admin-menuword.is-' . sanitize_html_class( (string) $product['slug'] ) . ' .rooster-admin-mw-4';
+			$mark  = '.rooster-admin-menuword.is-' . sanitize_html_class( (string) $product['slug'] ) . ' .rooster-admin-mw-4';
 			$dark  = Colour::lift( $product['colour'] );
 			$light = Colour::ink( $product['colour'] );
 			$css  .= $mark . '{color:' . $dark . ';background-image:linear-gradient(90deg,' . Colour::mix( $dark, '#ffde00', 0.4 ) . ',' . $dark . ' 55%,' . Colour::tint( $dark, 0.4 ) . ');-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}'

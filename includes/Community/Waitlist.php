@@ -354,7 +354,7 @@ final class Waitlist {
 					/* translators: %d: hours. */
 					. $p( sprintf( _n( 'The link works for %d hour.', 'The link works for %d hours.', $hours, 'rooster-lms' ), $hours ) )
 					. $p( __( 'If you did not ask for this, ignore this message: nothing is kept and you will not get e-mails from us.', 'rooster-lms' ), 'margin:16px 0 0;font-size:12px;color:#646970;' );
-				Services::notifier()->deliver( $email, $subject, $body, 0, $lang );
+				Services::notifier()->deliver( $email, $subject, Services::branded_renderer()->render( 0, $lang, $subject, $body ), 0, $lang );
 			}
 		);
 	}

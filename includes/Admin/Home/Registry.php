@@ -333,7 +333,7 @@ final class Registry {
 	public static function page_url( array $entry ): string {
 		$slug = str_replace( '&amp;', '&', (string) $entry['slug'] );
 		if ( 1 === preg_match( '/^[a-z0-9_-]+\.php(\?|$)/i', $slug ) ) {
-			$url = add_query_arg( (array) $entry['args'], admin_url( $slug ) );
+			$url = array() !== (array) $entry['args'] ? \RoosterLMS\Admin\View::url( add_query_arg( (array) $entry['args'], admin_url( $slug ) ) ) : admin_url( $slug );
 		} elseif ( self::LTI === $entry['plugin'] && ! self::lti_under_us() ) {
 			$url = \RoosterLMS\Admin\View::link( add_query_arg( array_merge( array( 'page' => $slug ), (array) $entry['args'] ), admin_url( 'admin.php' ) ) );
 		} else {

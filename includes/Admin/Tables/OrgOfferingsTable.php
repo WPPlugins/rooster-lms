@@ -110,8 +110,10 @@ final class OrgOfferingsTable extends AdminTable {
 		}
 		$rows = Db::rows(
 
-				'( SELECT 0 AS k, course_id, 0 AS cohort_id, 0 AS unit_id, 0 AS state, 0 AS n, added_at FROM %i WHERE org_id = %d ) UNION ALL ( SELECT 1 AS k, course_id, cohort_id, unit_id, state, COUNT(*) AS n, NULL AS added_at FROM %i WHERE org_id = %d GROUP BY course_id, cohort_id, unit_id, state ) ORDER BY k, added_at, course_id',
+				'( SELECT 0 AS k, oc.course_id, 0 AS cohort_id, 0 AS unit_id, 0 AS state, 0 AS n, oc.added_at FROM %i oc JOIN %i c ON c.id = oc.course_id AND c.state <> %d WHERE oc.org_id = %d ) UNION ALL ( SELECT 1 AS k, course_id, cohort_id, unit_id, state, COUNT(*) AS n, NULL AS added_at FROM %i WHERE org_id = %d GROUP BY course_id, cohort_id, unit_id, state ) ORDER BY k, added_at, course_id',
 				Db::table( 'org_catalogue' ),
+				Db::table( 'courses' ),
+				\RoosterLMS\Content\ObjectState::ARCHIVED->value,
 				$org,
 				Db::table( 'offerings' ),
 				$org

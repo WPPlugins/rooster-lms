@@ -79,8 +79,7 @@ final class InstructorsBox {
 		$html .= '<input type="hidden" name="' . esc_attr( $base . '[user]' ) . '" value="' . esc_attr( (string) $user_id ) . '" data-rl-user>';
 		if ( $editable ) {
 			$html .= '<span class="rooster-lms-instructors__tools">'
-				. '<label class="screen-reader-text" for="rl-staff-role-' . esc_attr( (string) max( 0, $i ) ) . '">' . esc_html__( 'Role', 'rooster-lms' ) . '</label>'
-				. '<select name="' . esc_attr( $base . '[role]' ) . '" data-rl-native data-rl-role>' . $options . '</select>'
+				. '<select name="' . esc_attr( $base . '[role]' ) . '" aria-label="' . esc_attr__( 'Role', 'rooster-lms' ) . '" data-rl-native data-rl-role>' . $options . '</select>'
 				. '<button type="button" class="button-link" data-rl-move="-1" aria-label="' . esc_attr__( 'Move up', 'rooster-lms' ) . '"><span class="dashicons dashicons-arrow-up-alt2" aria-hidden="true"></span></button>'
 				. '<button type="button" class="button-link" data-rl-move="1" aria-label="' . esc_attr__( 'Move down', 'rooster-lms' ) . '"><span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span></button>'
 				. '<button type="button" class="button-link button-link-delete" data-rl-remove aria-label="' . esc_attr__( 'Remove', 'rooster-lms' ) . '"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>'

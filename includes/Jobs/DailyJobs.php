@@ -21,6 +21,7 @@ final class DailyJobs {
 		self::$registered = true;
 		add_action( self::HOOK, array( self::class, 'run' ) );
 		add_action( \RoosterLMS\Ledger\UnitStats::FILL_HOOK, array( \RoosterLMS\Ledger\UnitStats::class, 'run_fill' ) );
+		add_action( \RoosterLMS\Enrolment\GrantService::EXPIRE_HOOK, array( self::class, 'expire_slice' ) );
 	}
 
 	public static function install(): void {
@@ -44,12 +45,17 @@ final class DailyJobs {
 		}
 	}
 
+	public static function expire_slice( $after = 0 ): void {
+		Services::grants()->expire_due( max( 0, (int) $after ) );
+	}
+
 	public static function run(): array {
 		$out   = array();
 		$steps = array(
 			'plans'               => static fn() => Services::plan_lifecycle()->run(),
 			'sales'               => static fn() => Services::sales()->expire_due(),
 			'sales_ended'         => static fn() => Services::sales()->settle_pending(),
+			'enrolments_expired'  => static fn() => Services::grants()->expire_due(),
 			'registration'        => static fn() => Services::registration_pending()->cleanup(),
 			'invitation_outcomes' => static fn() => \RoosterLMS\Invitations\Outcomes::daily(),
 			'structure_ops'       => static fn() => \RoosterLMS\Orgs\Builder\Store::prune(),

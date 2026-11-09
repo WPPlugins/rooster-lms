@@ -213,12 +213,18 @@ final class ReviewsTable extends AdminTable {
 		}
 		$user  = (int) ( $row['user_id'] ?? 0 );
 		$cells = DataTable::check_cell( $id, '' !== (string) $row['title'] ? (string) $row['title'] : '#' . $id )
-			. '<td>' . $review . RowActions::html( CommunityPage::review_actions( $row ) ) . CommunityPage::reply_button( $row ) . '</td>'
+			. '<td>' . $review . self::actions_with_reply( $row ) . '</td>'
 			. '<td>' . esc_html( $user > 0 ? ( $this->labels['names'][ $user ] ?? '' ) : __( 'Deleted account', 'rooster-lms' ) ) . '</td>'
 			. '<td>' . esc_html( $this->labels['courses'][ (int) $row['course_id'] ] ?? '#' . (int) $row['course_id'] ) . '</td>'
 			. '<td>' . esc_html( number_format_i18n( (int) $row['rating'] ) ) . '</td>'
 			. '<td>' . self::state_badge( $state ) . '</td>'
 			. '<td>' . esc_html( Screen::when( (string) $row['created_at'] ) ) . '</td>';
 		return '<tr data-review="' . esc_attr( (string) $id ) . '" data-state="' . esc_attr( $state->slug() ) . '">' . $cells . '</tr>';
+	}
+
+	private static function actions_with_reply( array $row ): string {
+		$line  = RowActions::html( CommunityPage::review_actions( $row ) );
+		$reply = CommunityPage::reply_button( $row );
+		return Ui::kit_markup() && str_ends_with( $line, '</div>' ) ? substr( $line, 0, -strlen( '</div>' ) ) . $reply . '</div>' : $line . $reply;
 	}
 }

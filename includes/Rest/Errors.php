@@ -29,6 +29,9 @@ final class Errors {
 		if ( ErrorCode::FORBIDDEN === $e->error && 'shared_person' === ( $e->data['reason'] ?? null ) ) {
 			$message = \RoosterLMS\Orgs\AccommodationService::shared_person_message();
 		}
+		if ( ErrorCode::COURSE_NOT_ACTIVE === $e->error && \RoosterLMS\Enrolment\AccessReason::COURSE_ARCHIVED->value === ( $e->data['reason'] ?? null ) ) {
+			$message = __( 'This course is archived: it takes no new invitations or learners. Unarchive it first.', 'rooster-lms' );
+		}
 		if ( ErrorCode::INVALID === $e->error && 'required' === ( $e->data['reason'] ?? null ) ) {
 			$message = \RoosterLMS\Assessment\Requirement::message( (array) ( $e->data['questions'] ?? array() ) );
 		}

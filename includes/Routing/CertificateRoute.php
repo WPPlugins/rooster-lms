@@ -132,13 +132,13 @@ final class CertificateRoute {
 			}
 			$design = $renderer->design( $certificate, $lang );
 			$page   = array(
-				'mode'   => 'print',
-				'title'  => $title,
-				'lang'   => $lang,
-				'body'   => $renderer->render( $certificate, $lang ),
-				'back'   => '',
-				'sheet'  => $design->sheet_style(),
-				'logo'   => $renderer->design_logo( $certificate, $lang, $design ),
+				'mode'     => 'print',
+				'title'    => $title,
+				'lang'     => $lang,
+				'body'     => $renderer->render( $certificate, $lang ),
+				'back'     => '',
+				'design'   => $design,
+				'elements' => $renderer->design_elements( $certificate, $lang, $design ),
 			);
 		} else {
 			$page = array(

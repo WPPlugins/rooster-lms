@@ -234,9 +234,22 @@ final class ProviderAdmin {
 		if ( '' === $text ) {
 			return;
 		}
-		echo '<div class="notice notice-info is-dismissible rooster-lms-live-pro-note"><p>' . wp_kses( $text, Kses::admin() ) . '</p></div>';
+		$text = wp_kses( $text, Kses::admin() );
+		echo wp_kses(
+			Ui::kit_markup() && class_exists( '\Rooster\Admin\Ui' )
+				? \Rooster\Admin\Ui::notice(
+					$text,
+					'info',
+					array(
+						'dismissible' => true,
+						'attrs'       => array( 'class' => 'rooster-lms-live-pro-note' ),
+					)
+				)
+				: '<div class="notice notice-info is-dismissible rooster-lms-live-pro-note"><p>' . $text . '</p></div>',
+			Kses::admin()
+		);
 		wp_print_inline_script_tag(
-			"( function () { var k = 'roosterLmsLiveProNote', n = document.querySelector( '.rooster-lms-live-pro-note' ); if ( ! n ) { return; } try { if ( window.localStorage.getItem( k ) ) { n.remove(); return; } } catch ( e ) { return; } n.addEventListener( 'click', function ( ev ) { if ( ev.target.closest( '.notice-dismiss' ) ) { try { window.localStorage.setItem( k, '1' ); } catch ( e ) {} } } ); } )();"
+			"( function () { var k = 'roosterLmsLiveProNote', n = document.querySelector( '.rooster-lms-live-pro-note' ); if ( ! n ) { return; } try { if ( window.localStorage.getItem( k ) ) { n.remove(); return; } } catch ( e ) { return; } n.addEventListener( 'click', function ( ev ) { if ( ev.target.closest( '[data-ra-dismiss], .notice-dismiss' ) ) { try { window.localStorage.setItem( k, '1' ); } catch ( e ) {} } } ); } )();"
 		);
 	}
 

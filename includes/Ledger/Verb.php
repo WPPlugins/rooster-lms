@@ -103,4 +103,7 @@ enum Verb: int {
 	case H5P_CONTENT_UPDATED  = 89;
 	case H5P_CONTENT_DELETED  = 90;
 	case H5P_CONTENT_UPGRADED = 91;
+
+	case ENROL_REQUESTED       = 92;
+	case ENROL_REQUEST_DECIDED = 93;
 }

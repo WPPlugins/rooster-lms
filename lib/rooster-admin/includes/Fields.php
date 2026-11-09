@@ -35,7 +35,7 @@ final class Fields {
 			array(
 				'id'           => $id,
 				'code'         => true,
-				'class'        => 'rooster-admin-colour__hex',
+				'class'        => trim( 'rooster-admin-colour__hex ' . (string) ( $opts['class'] ?? '' ) ),
 				'maxlength'    => 7,
 				'pattern'      => '#?([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})',
 				'placeholder'  => (string) ( $opts['placeholder'] ?? '' ),
@@ -74,7 +74,8 @@ final class Fields {
 			'aria-describedby' => ! empty( $opts['help'] ) ? $id . '-help' : null,
 			'disabled'         => ! empty( $opts['disabled'] ),
 			'data-ra-range'    => '',
-		) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		);
+		$slider = Ui::merge_attrs( $slider, $opts['attrs'] ?? null );
 		return '<span class="rooster-admin-range"><input' . Ui::attrs( $slider ) . ' /><output class="rooster-admin-range__value"' . ( '' !== $id ? ' for="' . esc_attr( $id ) . '"' : '' ) . ' data-ra-range-unit="' . esc_attr( $unit ) . '">' . esc_html( $num( $now ) . $unit ) . '</output></span>';
 	}
 
@@ -108,7 +109,7 @@ final class Fields {
 			array(
 				'id'           => $id,
 				'code'         => true,
-				'class'        => 'rooster-admin-colour__hex',
+				'class'        => trim( 'rooster-admin-colour__hex ' . (string) ( $opts['class'] ?? '' ) ),
 				'placeholder'  => (string) ( $opts['placeholder'] ?? '' ),
 				'required'     => ! empty( $opts['required'] ),
 				'disabled'     => ! empty( $opts['disabled'] ),
@@ -170,7 +171,8 @@ final class Fields {
 			'aria-labelledby'   => '' !== (string) ( $opts['labelledby'] ?? '' ) ? (string) $opts['labelledby'] : null,
 			'aria-disabled'     => ! empty( $opts['disabled'] ) ? 'true' : null,
 			'data-ra-segmented' => $radios ? 'radios' : '',
-		) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		);
+		$attrs = Ui::merge_attrs( $attrs, $opts['attrs'] ?? null );
 		$html  = '<span' . Ui::attrs( $attrs ) . '>';
 		foreach ( $options as $key => $label ) {
 			$radio = array(
@@ -208,7 +210,7 @@ final class Fields {
 				$control = self::name_first( $control, $name );
 			}
 			$html .= ( $n > 0 && '' !== $joiner ? '<span class="rooster-admin-compound__join" aria-hidden="true">' . esc_html( $joiner ) . '</span>' : '' )
-				. '<span class="rooster-admin-compound__part' . ( '' === $sub ? ' is-bare' : '' ) . '">' . $label . $control . '</span>';
+				. '<span' . Ui::attrs( Ui::merge_attrs( array( 'class' => 'rooster-admin-compound__part' . ( '' === $sub ? ' is-bare' : '' ) ), $part['attrs'] ?? null ) ) . '>' . $label . $control . '</span>';
 			++$n;
 		}
 		return $html . '</span>';

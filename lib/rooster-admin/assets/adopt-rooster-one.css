@@ -97,14 +97,6 @@
   font-weight: var(--font-weight-semibold, 600);
   color: var(--ra-foreground);
 }
-.rooster-admin.rooster-admin-adopt .aieo-dmm-section > h2 > .rooster-admin-pinbtn, .rooster-admin.rooster-admin-adopt .aieo-dmm-section > h3 > .rooster-admin-pinbtn, .rooster-admin.rooster-admin-adopt .aieo-dmm-card h3 > .rooster-admin-pinbtn {
-  margin-inline-start: auto;
-}
-.rooster-admin.rooster-admin-adopt .aieo-cardpin-host {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--ra-spacing) * 2);
-}
 .rooster-admin.rooster-admin-adopt .aieo-c-btn, .rooster-admin.rooster-admin-adopt .aieo-button.aieo-button {
   box-sizing: border-box;
   display: inline-flex;

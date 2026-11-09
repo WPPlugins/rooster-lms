@@ -46,6 +46,7 @@ final class AccessMatrix {
 			}
 		}
 		$titles  = Services::posts()->titles( ObjectType::COURSE, $course_ids, $lang );
+		$retired = Services::course_repo()->archived_ids( $course_ids );
 		$lessons = array() === $units ? array() : Services::posts()->titles( ObjectType::UNIT, array_values( array_unique( $units ) ), $lang );
 		$cats    = $cats ?? PortalData::matrix_categories( $course_ids, $lang );
 		$rank    = array_flip( array_keys( $cats['categories'] ) );
@@ -61,7 +62,7 @@ final class AccessMatrix {
 			}
 			$rows[] = array(
 				'id'      => $course_id,
-				'title'   => (string) ( $titles[ $course_id ]['title'] ?? '' ),
+				'title'   => (string) ( $titles[ $course_id ]['title'] ?? '' ) . ( isset( $retired[ $course_id ] ) ? ' ' . __( '(archived)', 'rooster-lms' ) : '' ),
 				'top'     => $path['top'] > 0 ? (string) ( $cats['categories'][ $path['top'] ]['name'] ?? '' ) : '',
 				'sub'     => $path['sub'] > 0 ? (string) ( $cats['categories'][ $path['sub'] ]['name'] ?? '' ) : '',
 				'lessons' => $list,
@@ -178,10 +179,12 @@ final class AccessMatrix {
 		$html .= self::footer( $id, $n, $size, $sizes );
 		$html .= '</div>';
 		$html .= '<noscript><p class="rooster-lms-notice rooster-lms-notice--warning">' . esc_html__( 'The access matrix needs JavaScript to save changes.', 'rooster-lms' ) . '</p></noscript>';
-		$html .= '<div class="rooster-lms-matrix__savebar" data-rl-matrix-savebar hidden>'
-			. '<span class="rooster-lms-matrix__dirty" data-rl-matrix-dirty>' . esc_html__( 'No unsaved changes', 'rooster-lms' ) . '</span>'
-			. '<span class="rooster-lms-matrix__actions"><button type="button" class="rooster-lms-button rooster-lms-button--outline" data-rl-matrix-discard>' . esc_html__( 'Discard', 'rooster-lms' ) . '</button>'
-			. $args['save'] . '</span></div>';
+		if ( false !== ( $args['bar'] ?? true ) ) {
+			$html .= '<div class="rooster-lms-matrix__savebar" data-rl-matrix-savebar hidden>'
+				. '<span class="rooster-lms-matrix__dirty" data-rl-matrix-dirty>' . esc_html__( 'No unsaved changes', 'rooster-lms' ) . '</span>'
+				. '<span class="rooster-lms-matrix__actions"><button type="button" class="rooster-lms-button rooster-lms-button--outline" data-rl-matrix-discard>' . esc_html__( 'Discard', 'rooster-lms' ) . '</button>'
+				. $args['save'] . '</span></div>';
+		}
 		$html .= '<p class="screen-reader-text" data-rl-matrix-live role="status" aria-live="polite"></p>';
 		$html .= '<div class="rooster-lms-matrix__toast" data-rl-matrix-toast role="status" aria-live="polite" hidden></div>';
 		return $html . '</div>';

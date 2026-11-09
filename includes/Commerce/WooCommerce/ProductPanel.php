@@ -180,6 +180,9 @@ final class ProductPanel {
 			$state  = esc_html( OfferState::ACTIVE === $offer->state ? __( 'On sale', 'rooster-lms' ) : __( 'Paused', 'rooster-lms' ) );
 			$remove = '<span class="description">' . esc_html__( 'Read only', 'rooster-lms' ) . '</span>';
 		}
+		if ( $offer->is_course_based() && true === \RoosterLMS\Domain\Services::course_repo()->get( $offer->target_id )?->is_archived() ) {
+			$state .= ' <span class="description">' . esc_html__( 'Not on sale: the course is archived', 'rooster-lms' ) . '</span>';
+		}
 		return '<tr data-offer="' . esc_attr( (string) $offer->id ) . '"><td>' . $gives . '</td><td>' . esc_html( $for ) . '</td><td>' . esc_html( $days ) . '</td><td>' . $state . '</td><td>' . $remove . '</td></tr>';
 	}
 

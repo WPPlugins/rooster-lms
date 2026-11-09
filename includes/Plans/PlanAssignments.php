@@ -364,7 +364,7 @@ final class PlanAssignments {
 				return true;
 			}
 		);
-		return $lapsed ? $this->suspend_access( $assignment_id ) : 0;
+		return $lapsed ? (int) Services::grants()->expiring( fn(): int => $this->suspend_access( $assignment_id ) ) : 0;
 	}
 
 	public function suspend_access( int $assignment_id ): int {
@@ -418,7 +418,7 @@ final class PlanAssignments {
 		foreach ( $users as $user_id => $by_source ) {
 			foreach ( $by_source as $bit => $courses ) {
 				try {
-					$results = Services::grants()->grant_many( $a->org_id, $user_id, $courses, GrantSource::from( $bit ), Actor::job() );
+					$results = Services::grants()->grant_many( $a->org_id, $user_id, $courses, GrantSource::from( $bit ), Actor::job(), null, true );
 					foreach ( $results as $result ) {
 						$restored += $result->changed() ? 1 : 0;
 					}

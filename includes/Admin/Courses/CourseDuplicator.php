@@ -81,6 +81,7 @@ final class CourseDuplicator {
 			new CourseSettings( $course->visibility, $course->enrol_policy, $course->completion_rule, $course->completion_percent, $course->sequential, $course->certificate_tpl_id ),
 			$actor
 		);
+		\RoosterLMS\Points\CoursePoints::copy( $course_id, $new_id );
 		$filing = Services::category_repo()->filings( ObjectType::COURSE, array( $course_id ) )[ $course_id ] ?? array();
 		if ( array() !== $filing ) {
 			Services::categories()->set_filing( ObjectType::COURSE, $new_id, array_map( 'intval', $filing ), $actor );

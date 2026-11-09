@@ -348,11 +348,11 @@ final class VersionsPage {
 		$awarded    = $n( 'awarded' );
 		if ( $regradable > 0 ) {
 			/* translators: %s: number of answers. */
-			$parts[] = sprintf( _n( '%s can be regraded', '%s can be regraded', $regradable, 'rooster-lms' ), number_format_i18n( $regradable ) );
+			$parts[] = sprintf( _n( '%s answer can be regraded', '%s answers can be regraded', $regradable, 'rooster-lms' ), number_format_i18n( $regradable ) );
 		}
 		if ( $partly > 0 ) {
 			/* translators: %s: number of answers. */
-			$parts[] = sprintf( _n( '%s can partly be regraded', '%s can partly be regraded', $partly, 'rooster-lms' ), number_format_i18n( $partly ) );
+			$parts[] = sprintf( _n( '%s answer can partly be regraded', '%s answers can partly be regraded', $partly, 'rooster-lms' ), number_format_i18n( $partly ) );
 		}
 		if ( $kept > 0 ) {
 			/* translators: %s: number of answers. */
@@ -360,7 +360,7 @@ final class VersionsPage {
 		}
 		if ( $awarded > 0 ) {
 			/* translators: %s: number of answers. */
-			$parts[] = sprintf( _n( '%s given full points', '%s given full points', $awarded, 'rooster-lms' ), number_format_i18n( $awarded ) );
+			$parts[] = sprintf( _n( '%s answer given full points', '%s answers given full points', $awarded, 'rooster-lms' ), number_format_i18n( $awarded ) );
 		}
 		return array() === $parts ? '—' : implode( '; ', $parts );
 	}

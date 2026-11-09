@@ -47,11 +47,19 @@ final class Catalogue {
 	}
 
 	public static function pills( CatalogueRow $row, array $labels, bool $badges ): string {
-		if ( ! $badges ) {
+		$html = $row->archived
+			? View::badge(
+				array(
+					'label' => __( 'Archived', 'rooster-lms' ),
+					'slug'  => 'archived',
+					'color' => '',
+				)
+			)
+			: '';
+		if ( ! $badges && '' === $html ) {
 			return '';
 		}
-		$html = '';
-		if ( null !== $row->badge ) {
+		if ( $badges && null !== $row->badge ) {
 			$html .= View::badge(
 				array(
 					'label' => $labels[ $row->badge['slug'] ] ?? $row->badge['slug'],
@@ -60,7 +68,7 @@ final class Catalogue {
 				)
 			);
 		}
-		if ( $row->is_featured ) {
+		if ( $badges && $row->is_featured ) {
 			$html .= View::featured();
 		}
 		if ( '' === $html ) {

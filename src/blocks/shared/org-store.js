@@ -1197,6 +1197,80 @@ const { actions } = store( NAMESPACE, {
 				after: 'reload',
 			} );
 		} ),
+		// C3b (the certificate designer): a certificate signature's image, uploaded as the logo is. The slot is on its
+		// form; the image is one for every language, so no language travels.
+		uploadSignature: withSyncEvent( function* ( event ) {
+			event.preventDefault();
+			const ctx = getContext();
+			if ( ctx.busy ) {
+				return;
+			}
+			const form = event.target;
+			const input = form.elements.namedItem( 'file' );
+			if ( ! input || ! input.files || ! input.files.length ) {
+				ctx.error = ctx.messages.noFile;
+				return;
+			}
+			const body = new FormData();
+			body.append( 'file', input.files[ 0 ] );
+			yield* send( ctx, {
+				method: 'POST',
+				path: `orgs/${ ctx.orgId }/signatures/${
+					Number( form.dataset.slot ) || 1
+				}/image`,
+				body,
+				after: 'reload',
+			} );
+		} ),
+		// C3b: Remove image on a signature (its name and role stay; the file stays in the media library).
+		*removeSignatureImage() {
+			const ctx = getContext();
+			if ( ctx.busy ) {
+				return;
+			}
+			const { ref } = getElement();
+			const slot = String( Number( ref && ref.dataset.slot ) || 1 );
+			yield* send( ctx, {
+				method: 'PATCH',
+				path: `orgs/${ ctx.orgId }/signatures`,
+				body: { signatures: { [ slot ]: { image: 0 } } },
+				after: 'reload',
+			} );
+		},
+		// C3b: the signatures' names and roles (their inputs belong to this form by their form attribute), in the
+		// form's language; the page stays and says so.
+		saveSignatures: withSyncEvent( function* ( event ) {
+			event.preventDefault();
+			const ctx = getContext();
+			if ( ctx.busy ) {
+				return;
+			}
+			const form = event.target;
+			const signatures = {};
+			for ( const slot of [ '1', '2' ] ) {
+				signatures[ slot ] = {
+					name: field( form, `signature_${ slot }_name` ).trim(),
+					role: field( form, `signature_${ slot }_role` ).trim(),
+				};
+			}
+			const body = { signatures };
+			const lang = field( form, 'brand_lang' );
+			if ( lang ) {
+				body.brand_lang = lang;
+			}
+			yield* send( ctx, {
+				method: 'PATCH',
+				path: `orgs/${ ctx.orgId }/signatures`,
+				body,
+			} );
+			if ( ! ctx.error && ! ctx.confirm.open ) {
+				ctx.notice = ctx.messages.saved;
+			}
+			// FB6: the busy state disabled the button that had the focus; it gets it back (a confirmation takes it).
+			if ( ! ctx.confirm.open ) {
+				yield* focusSoon( form, 'button[type="submit"]' );
+			}
+		} ),
 		saveBranding: withSyncEvent( function* ( event ) {
 			event.preventDefault();
 			const ctx = getContext();
@@ -1242,6 +1316,10 @@ const { actions } = store( NAMESPACE, {
 			} );
 			if ( ! ctx.error && ! ctx.confirm.open ) {
 				ctx.notice = ctx.messages.saved;
+			}
+			// FB6: the busy state disabled the button that had the focus; it gets it back (a confirmation takes it).
+			if ( ! ctx.confirm.open ) {
+				yield* focusSoon( form, 'button[type="submit"]' );
 			}
 		} ),
 		*previewBranding() {

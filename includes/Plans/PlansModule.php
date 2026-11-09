@@ -24,6 +24,15 @@ final class PlansModule {
 		add_action( 'wpml_after_save_post', array( self::class, 'on_translation_saved' ), 20, 1 );
 		add_action( 'pll_save_post', array( self::class, 'on_translation_saved' ), 20, 1 );
 		add_action( 'deleted_post', array( self::class, 'on_deleted' ), 10, 2 );
+		add_action( 'load-post-new.php', array( self::class, 'redirect_new' ) );
+	}
+
+	public static function redirect_new(): void {
+		if ( self::POST_TYPE !== \RoosterLMS\Admin\Request::post_type() || ! current_user_can( PlanService::CAP ) || \RoosterLMS\Admin\Request::translating() ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Rooster site capability (Core\Capabilities::SITE).
+			return;
+		}
+		wp_safe_redirect( \RoosterLMS\Admin\View::sign( \RoosterLMS\Admin\Plans\PlansPage::url( array( 'action' => 'new' ) ) ) );
+		exit;
 	}
 
 	public static function register_post_type(): void {

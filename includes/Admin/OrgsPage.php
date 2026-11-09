@@ -349,65 +349,77 @@ final class OrgsPage {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-org-details" id="rooster-lms-org-details-form">';
 		echo wp_kses( OrgHandlers::hidden_fields( 'rooster_lms_org_save', $org_id, 'details' ), Kses::admin() );
 		$shared = false;
-		echo '<table class="form-table" role="presentation"><tbody>';
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-org-name">%1$s</label></th><td><input type="text" id="rooster-lms-org-name" name="name" class="regular-text" maxlength="190"%3$s value="%2$s" /></td></tr>',
-			esc_html__( 'Name', 'rooster-lms' ),
-			esc_attr( null === $org ? '' : NameFields::value( TextObject::ORG, $org->id, $org->name ) ),
-			null === $org || NameFields::edits_stored() ? ' required' : ''
-		);
-		echo wp_kses( self::kind_row( $org ), Kses::admin() );
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-org-slug">%1$s</label></th><td><input type="text" id="rooster-lms-org-slug" name="slug" class="regular-text" maxlength="100" value="%2$s" aria-describedby="rooster-lms-org-slug-help"%4$s /> %5$s<p class="description" id="rooster-lms-org-slug-help">%3$s</p></td></tr>',
-			esc_html__( 'Slug', 'rooster-lms' ),
-			esc_attr( null === $org ? '' : $org->slug ),
-			esc_html__( 'Lowercase letters, numbers and hyphens. Leave empty to build it from the name.', 'rooster-lms' ),
-			$shared ? ' disabled' : '',
-			$shared ? wp_kses( NameFields::shared_note(), Kses::admin() ) : ''
-		);
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-org-external-id">%1$s</label></th><td><input type="text" id="rooster-lms-org-external-id" name="external_id" class="regular-text code" maxlength="64" pattern="[A-Za-z0-9._:\-]{1,64}" spellcheck="false" autocomplete="off" value="%2$s" aria-describedby="rooster-lms-org-external-id-help"%4$s /> %5$s<p class="description" id="rooster-lms-org-external-id-help">%3$s</p></td></tr>',
-			esc_html__( 'Business ID', 'rooster-lms' ),
-			esc_attr( null === $org ? '' : $org->external_id ),
-			esc_html__( 'The ID other systems (billing, AI agents) use for this organisation. Up to 64 letters, numbers and . _ : - characters; unique. Leave empty for none.', 'rooster-lms' ),
-			$shared ? ' disabled' : '',
-			$shared ? wp_kses( NameFields::shared_note(), Kses::admin() ) : ''
+		$note   = $shared ? ' ' . NameFields::shared_note() : '';
+		$rows = array(
+			Field::row(
+				__( 'Name', 'rooster-lms' ),
+				'<input type="text" id="rooster-lms-org-name" name="name" class="regular-text" maxlength="190"' . ( null === $org || NameFields::edits_stored() ? ' required' : '' ) . ' value="' . esc_attr( null === $org ? '' : NameFields::value( TextObject::ORG, $org->id, $org->name ) ) . '" />',
+				'',
+				array( 'for' => 'rooster-lms-org-name' )
+			),
+			self::kind_row( $org ),
+			Field::row(
+				__( 'Slug', 'rooster-lms' ),
+				'<input type="text" id="rooster-lms-org-slug" name="slug" class="regular-text" maxlength="100" value="' . esc_attr( null === $org ? '' : $org->slug ) . '"' . ( $shared ? ' disabled' : '' ) . ' />' . $note,
+				__( 'Lowercase letters, numbers and hyphens. Leave empty to build it from the name.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-org-slug' )
+			),
+			Field::row(
+				__( 'Business ID', 'rooster-lms' ),
+				'<input type="text" id="rooster-lms-org-external-id" name="external_id" class="regular-text code" maxlength="64" pattern="[A-Za-z0-9._:\-]{1,64}" spellcheck="false" autocomplete="off" value="' . esc_attr( null === $org ? '' : $org->external_id ) . '"' . ( $shared ? ' disabled' : '' ) . ' />' . $note,
+				__( 'The ID other systems (billing, AI agents) use for this organisation. Up to 64 letters, numbers and . _ : - characters; unique. Leave empty for none.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-org-external-id' )
+			),
 		);
 		$partly = null !== $org && OrgStatus::ARCHIVED === $org->status ? \RoosterLMS\Orgs\OrgDeletion::partly_deleted( $org->id ) : null;
-		echo '<tr><th scope="row"><label for="rooster-lms-org-status">' . esc_html__( 'Status', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-org-status" name="status" aria-describedby="rooster-lms-org-status-help"' . ( $shared ? ' disabled' : '' );
+		$select = '<select id="rooster-lms-org-status" name="status"' . ( $shared ? ' disabled' : '' );
 		if ( null !== $partly ) {
 			\RoosterLMS\UI\Assets::enqueue_row_actions();
-			echo ' data-rooster-lms-confirm-change="' . esc_attr( \RoosterLMS\Orgs\OrgDeletion::restore_question( NameFields::value( TextObject::ORG, $org->id, $org->name ), $partly ) ) . '" data-rooster-lms-confirm-flag="rooster-lms-org-partial-restore"';
+			$select .= ' data-rooster-lms-confirm-change="' . esc_attr( \RoosterLMS\Orgs\OrgDeletion::restore_question( NameFields::value( TextObject::ORG, $org->id, $org->name ), $partly ) ) . '" data-rooster-lms-confirm-flag="rooster-lms-org-partial-restore"';
 		}
-		echo '>';
+		$select .= '>';
 		foreach ( OrgStatus::cases() as $case ) {
 			if ( OrgStatus::DELETED === $case || ( OrgStatus::PENDING === $case && OrgStatus::PENDING !== $status ) ) {
 				continue;
 			}
-			printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $case->value, selected( $case === $status, true, false ), esc_html( self::status_label( $case ) ) );
+			$select .= sprintf( '<option value="%1$d"%2$s>%3$s</option>', (int) $case->value, selected( $case === $status, true, false ), esc_html( self::status_label( $case ) ) );
 		}
-		echo '</select> ' . ( $shared ? wp_kses( NameFields::shared_note(), Kses::admin() ) : '' );
-		echo '<p class="description" id="rooster-lms-org-status-help">' . esc_html__( 'Suspended and archived organisations keep their learners\' access and progress, but no members, courses or assignments can be added, and their managers lose access to its reports.', 'rooster-lms' ) . '</p>';
+		$select .= '</select>' . $note;
 		if ( null !== $partly ) {
 			$list = \RoosterLMS\Orgs\OrgDeletion::removed_text( $partly );
 			$text = '' === $list
 				? __( 'An earlier attempt to delete it failed; it may already have ended memberships or removed some of the organisation\'s data.', 'rooster-lms' )
 				/* translators: %s: what was removed, e.g. "12 memberships ended and 2 cohorts". */
 				: sprintf( __( 'An earlier attempt to delete it had already removed at least %s before it failed.', 'rooster-lms' ), $list );
-			echo '<input type="hidden" id="rooster-lms-org-partial-restore" name="confirm_partial_restore" value="0" />';
-			echo '<div class="notice notice-warning inline rooster-lms-org-partly-deleted"><p>' . esc_html( $text . ' ' . __( 'Changing its status brings the organisation back without them; you are asked to confirm.', 'rooster-lms' ) ) . '</p></div>';
+			$select .= '<input type="hidden" id="rooster-lms-org-partial-restore" name="confirm_partial_restore" value="0" />'
+				. Ui::notice(
+					$text . ' ' . __( 'Changing its status brings the organisation back without them; you are asked to confirm.', 'rooster-lms' ),
+					'warning',
+					array(
+						'attrs' => array( 'id' => 'rooster-lms-org-partly-deleted' ),
+						'class' => 'rooster-lms-org-partly-deleted',
+					)
+				);
 		}
-		echo '</td></tr>';
+		$rows[] = Field::row(
+			__( 'Status', 'rooster-lms' ),
+			$select,
+			__( 'Suspended and archived organisations keep their learners\' access and progress, but no members, courses or assignments can be added, and their managers lose access to its reports.', 'rooster-lms' ),
+			array( 'for' => 'rooster-lms-org-status' )
+		);
 		if ( null === $org ) {
-			echo '<tr><th scope="row"><label for="rooster-lms-org-structure-template">' . esc_html__( 'Structure template', 'rooster-lms' ) . '</label></th><td>';
-			echo '<select id="rooster-lms-org-structure-template" name="structure_template" aria-describedby="rooster-lms-org-structure-template-help">';
+			$select = '<select id="rooster-lms-org-structure-template" name="structure_template">';
 			foreach ( Levels::templates() as $key => $template ) {
-				printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( \RoosterLMS\Orgs\Templates::default_key(), $key, false ), esc_html( \RoosterLMS\Orgs\TemplateMapping::option_label( (string) $key, $template, \RoosterLMS\I18n\Names::display_language() ) ) );
+				$select .= sprintf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( \RoosterLMS\Orgs\Templates::default_key(), $key, false ), esc_html( \RoosterLMS\Orgs\TemplateMapping::option_label( (string) $key, $template, \RoosterLMS\I18n\Names::display_language() ) ) );
 			}
-			echo '</select><p class="description" id="rooster-lms-org-structure-template-help">' . esc_html__( 'The levels of its structure. They can be changed later on the Structure tab.', 'rooster-lms' ) . '</p></td></tr>';
+			$rows[] = Field::row(
+				__( 'Structure template', 'rooster-lms' ),
+				$select . '</select>',
+				__( 'The levels of its structure. They can be changed later on the Structure tab.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-org-structure-template' )
+			);
 		}
-		echo '</tbody></table>';
+		Card::rows( $rows );
 		echo '</form>';
 		self::footer_submit( null === $org ? __( 'Create organisation', 'rooster-lms' ) : __( 'Save organisation', 'rooster-lms' ), 'rooster-lms-org-details-form' );
 	}
@@ -418,10 +430,13 @@ final class OrgsPage {
 		foreach ( OrgKind::suggestions() as $label ) {
 			$options .= '<option value="' . esc_attr( $label ) . '"></option>';
 		}
-		return '<tr><th scope="row"><label for="rooster-lms-org-kind">' . esc_html__( 'Type', 'rooster-lms' ) . '</label></th><td>'
-			. '<input type="text" id="rooster-lms-org-kind" name="kind" class="regular-text" maxlength="' . esc_attr( (string) OrgKind::MAX ) . '" list="rooster-lms-org-kinds" autocomplete="off" value="' . esc_attr( $value ) . '" aria-describedby="rooster-lms-org-kind-help" />'
-			. '<datalist id="rooster-lms-org-kinds">' . $options . '</datalist>'
-			. '<p class="description" id="rooster-lms-org-kind-help">' . esc_html__( 'What kind of organisation this is, in your own words, for example NGO, Patient association or Academy. Shown in the list of organisations and in its portal; leave it empty for none.', 'rooster-lms' ) . '</p></td></tr>';
+		return Field::row(
+			__( 'Type', 'rooster-lms' ),
+			'<input type="text" id="rooster-lms-org-kind" name="kind" class="regular-text" maxlength="' . esc_attr( (string) OrgKind::MAX ) . '" list="rooster-lms-org-kinds" autocomplete="off" value="' . esc_attr( $value ) . '" />'
+				. '<datalist id="rooster-lms-org-kinds">' . $options . '</datalist>',
+			__( 'What kind of organisation this is, in your own words, for example NGO, Patient association or Academy. Shown in the list of organisations and in its portal; leave it empty for none.', 'rooster-lms' ),
+			array( 'for' => 'rooster-lms-org-kind' )
+		);
 	}
 
 	private function members_tab( Org $org ): void {
@@ -459,7 +474,7 @@ final class OrgsPage {
 		self::footer_submit( __( 'Add member', 'rooster-lms' ), 'rooster-lms-add-member-form' );
 		Card::close();
 
-		Card::open( self::PAGE, 'members' );
+		Card::open( self::PAGE, 'members', array( 'flush' => true ) );
 		$table = new OrgMembersTable( $org->id );
 		DataTable::display( $table );
 		Card::close();
@@ -485,7 +500,7 @@ final class OrgsPage {
 		$addable   = array_values( array_filter( $active, static fn( int $id ): bool => ! isset( $in[ $id ] ) ) );
 		$titles    = Services::posts()->titles( ObjectType::COURSE, array_merge( $catalogue, $addable ), Switcher::current() );
 
-		Card::open( self::PAGE, 'catalogue' );
+		Card::open( self::PAGE, 'catalogue', array( 'flush' => array() !== $catalogue ) );
 		if ( array() === $catalogue ) {
 			if ( array() === $addable ) {
 				$hint = __( 'Publish a course first, then add it here.', 'rooster-lms' );
@@ -496,7 +511,11 @@ final class OrgsPage {
 			}
 			Card::empty_state( __( 'The catalogue is empty.', 'rooster-lms' ), $hint );
 		} else {
-			$rows = array();
+			$rows     = array();
+			$archived = Services::course_repo()->archived_ids( $catalogue );
+			if ( array() !== $archived ) {
+				echo wp_kses( Ui::guidance( __( 'Archived courses stay in the catalogue but are not offered: nobody new is enrolled, and the members already enrolled keep them, read only. They are offered again when unarchived.', 'rooster-lms' ) ), Kses::admin() );
+			}
 			foreach ( $catalogue as $course_id ) {
 				$entry = $titles[ $course_id ] ?? array(
 					'title'   => '',
@@ -505,6 +524,9 @@ final class OrgsPage {
 				$title = esc_html( $entry['title'] );
 				if ( $entry['post_id'] > 0 && current_user_can( 'edit_post', $entry['post_id'] ) ) {
 					$title = '<a href="' . esc_url( (string) get_edit_post_link( $entry['post_id'] ) ) . '">' . $title . '</a>';
+				}
+				if ( isset( $archived[ $course_id ] ) ) {
+					$title .= ' ' . Ui::badge( __( 'Archived', 'rooster-lms' ), 'secondary sm' );
 				}
 				$html   = '<tr data-course="' . esc_attr( (string) $course_id ) . '"><td>' . $title . '</td><td>';
 				$html  .= RowActions::html(

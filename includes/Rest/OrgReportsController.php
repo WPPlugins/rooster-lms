@@ -13,6 +13,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class OrgReportsController extends Controller {
 
+	public const STATUS_VIEWS = array( 'all', 'not_started', 'in_progress', 'completed', 'not_assigned', 'former' );
+
 	public function register_routes(): void {
 		$this->route(
 			'/orgs/(?P<org>\d+)/reports/progress',
@@ -24,7 +26,7 @@ final class OrgReportsController extends Controller {
 					'args'                => array(
 						'org'          => Args::id( __( 'Organisation ID.', 'rooster-lms' ) ),
 						'course_id'    => Args::optional_id( __( 'Only this course (0 = all).', 'rooster-lms' ) ),
-						'status'       => Args::choice( Args::STATUS_FILTER, 'all', __( 'Progress status filter.', 'rooster-lms' ) ),
+						'status'       => Args::choice( self::STATUS_VIEWS, 'all', __( 'Progress status filter.', 'rooster-lms' ) ),
 						'search'       => Args::search(),
 						'orderby'      => Args::choice( Args::REPORT_ORDERBY, 'name', __( 'Sort key.', 'rooster-lms' ) ),
 						'order'        => Args::choice( array( 'asc', 'desc' ), 'asc', __( 'Sort direction.', 'rooster-lms' ) ),
@@ -44,12 +46,19 @@ final class OrgReportsController extends Controller {
 	}
 
 	public static function query( \WP_REST_Request $request, string $lang ): ReportQuery {
-		$user     = $request->get_param( 'user_id' );
-		$none     = $request->get_param( 'not_assigned' );
-		$statuses = array();
-		foreach ( self::list_param( $request, 'statuses' ) as $slug ) {
-			$status = is_string( $slug ) ? ProgressStatus::from_slug( $slug ) : null;
-			if ( null !== $status ) {
+		$user = $request->get_param( 'user_id' );
+		$none = $request->get_param( 'not_assigned' );
+		$asked = array_values( array_filter( self::list_param( $request, 'statuses' ), 'is_string' ) );
+		$one   = self::str( $request, 'status' );
+		if ( '' !== $one && 'all' !== $one ) {
+			$asked[] = $one;
+		}
+		$unassigned = true === $none || 1 === $none || '1' === $none || 'true' === $none || in_array( 'not_assigned', $asked, true );
+		$former     = ! $unassigned && in_array( 'former', $asked, true );
+		$statuses   = array();
+		foreach ( $unassigned || $former ? array() : $asked as $slug ) {
+			$status = ProgressStatus::from_slug( $slug );
+			if ( null !== $status && ! in_array( $status, $statuses, true ) ) {
 				$statuses[] = $status;
 			}
 		}
@@ -57,7 +66,7 @@ final class OrgReportsController extends Controller {
 		return new ReportQuery(
 			self::int( $request, 'org' ),
 			self::int( $request, 'course_id' ),
-			ProgressStatus::from_slug( self::str( $request, 'status' ) ),
+			null,
 			self::str( $request, 'search' ),
 			self::str( $request, 'orderby' ),
 			self::str( $request, 'order' ),
@@ -68,7 +77,7 @@ final class OrgReportsController extends Controller {
 			self::int( $request, 'location_id' ),
 			self::str( $request, 'staff_status' ),
 			is_scalar( $user ) ? absint( $user ) : 0,
-			true === $none || 1 === $none || '1' === $none || 'true' === $none,
+			$unassigned,
 			null,
 			null,
 			MemberListQuery::ids( self::list_param( $request, 'course_ids' ) ),
@@ -77,7 +86,8 @@ final class OrgReportsController extends Controller {
 			MemberListQuery::ids( self::list_param( $request, 'job_role_ids' ) ),
 			MemberListQuery::ids( self::list_param( $request, 'location_ids' ) ),
 			$staff,
-			self::id_set( $request, 'unit_ids' )
+			self::id_set( $request, 'unit_ids' ),
+			$former
 		);
 	}
 
@@ -94,6 +104,9 @@ final class OrgReportsController extends Controller {
 
 	private static function list_param( \WP_REST_Request $request, string $name ): array {
 		$value = $request->get_param( $name );
+		if ( is_scalar( $value ) && '' !== (string) $value ) {
+			$value = array( $value );
+		}
 		return is_array( $value ) ? array_slice( array_values( array_filter( $value, 'is_scalar' ) ), 0, \RoosterLMS\UI\TableQuery::MULTI_MAX ) : array();
 	}
 

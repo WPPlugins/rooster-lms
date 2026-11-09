@@ -208,7 +208,7 @@ final class GroupPage {
 
 		$header = array(
 			'aside' => NameFields::language_bar( $url ),
-			'desc'  => '',
+			'desc'  => __( 'A committee groups persons under one name, with its members in order, shown on its owner\'s pages through the Committees block.', 'rooster-lms' ),
 		);
 		if ( null === $group ) {
 			$header['entry'] = 'new_person_group';
@@ -256,12 +256,13 @@ final class GroupPage {
 				'toolbar2' => '',
 			),
 		);
+		echo '<label for="rooster_lms_group_html" class="screen-reader-text">' . esc_html__( 'Description', 'rooster-lms' ) . '</label>';
 		if ( self::$detached ) {
 			FormTie::editor( self::FORM, $html, 'rooster_lms_group_html', $settings );
 		} else {
 			wp_editor( $html, 'rooster_lms_group_html', $settings );
 		}
-		echo '<p class="description">' . esc_html_x( 'Optional, shown above the members when the block asks for it.', 'persons', 'rooster-lms' ) . '</p>';
+		echo wp_kses( Ui::guidance( _x( 'Optional, shown above the members when the block asks for it.', 'persons', 'rooster-lms' ), array( 'question' => __( 'Where is it shown?', 'rooster-lms' ) ) ), Kses::admin() );
 		echo wp_kses( Card::close_html(), Kses::admin() );
 
 		echo wp_kses( self::in_form( self::members_section( $group, $links, $lang ) ), Kses::admin() );
@@ -332,7 +333,7 @@ final class GroupPage {
 				$html .= Fields::field( $spec[0], 'rl-group-owner-' . $slug, Fields::select( 'owner_id_' . $slug, 'rl-group-owner-' . $slug, array( '' => __( 'Choose…', 'rooster-lms' ) ) + $spec[1], $slug === $type ? $owner : '' ), '', array( 'data-rl-owner-picker' => $slug ) );
 			}
 		}
-		$html .= '<p class="description">' . esc_html_x( 'Blocks on the owner\'s pages can list its committees. Deleting a unit, course or category moves its committees to the site, archived.', 'persons', 'rooster-lms' ) . '</p></div>' . Card::close_html();
+		$html .= Ui::guidance( _x( 'Blocks on the owner\'s pages can list its committees. Deleting a unit, course or category moves its committees to the site, archived.', 'persons', 'rooster-lms' ), array( 'question' => __( 'What happens to its committees?', 'rooster-lms' ) ) ) . '</div>' . Card::close_html();
 
 		$page  = null === $group ? 0 : (int) $group->page_id;
 		$pages = array( 0 => __( 'No page', 'rooster-lms' ) );
@@ -354,7 +355,7 @@ final class GroupPage {
 		if ( '' !== $url ) {
 			$html .= '<p><a href="' . esc_url( $url ) . '">' . esc_html__( 'View on its page', 'rooster-lms' ) . '</a></p>';
 		}
-		$html .= '<p class="description">' . esc_html_x( 'A committee has no address of its own: its members\' pages link to this page, at the committee\'s anchor. Put the Committees block or [rooster_lms_person_groups] on it.', 'persons', 'rooster-lms' ) . '</p>';
+		$html .= Ui::guidance( _x( 'A committee has no address of its own: its members\' pages link to this page, at the committee\'s anchor. Put the Committees block or [rooster_lms_person_groups] on it.', 'persons', 'rooster-lms' ), array( 'question' => __( 'Where is a committee shown?', 'rooster-lms' ) ) );
 		return $html . Card::close_html();
 	}
 

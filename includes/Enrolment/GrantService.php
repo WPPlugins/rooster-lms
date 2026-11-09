@@ -32,14 +32,132 @@ defined( 'ABSPATH' ) || exit;
 
 final class GrantService {
 
-	public function grant( int $org_id, int $user_id, int $course_id, GrantSource $source, Actor $actor ): GrantResult {
+	private static bool $expiring = false;
+
+	public const EXPIRE_BATCH = 200;
+
+	public const EXPIRE_BUDGET = 20.0;
+
+	public const EXPIRE_HOOK = 'rooster_lms_enrolments_expire';
+
+	public function expiring( callable $work ): mixed {
+		$was            = self::$expiring;
+		self::$expiring = true;
+		try {
+			return $work();
+		} finally {
+			self::$expiring = $was;
+		}
+	}
+
+	public function expire_due( int $after = 0, ?float $budget = null ): int {
+		$deadline = microtime( true ) + ( $budget ?? \RoosterLMS\Ledger\UnitStats::budget( self::EXPIRE_BUDGET ) );
+		$n        = 0;
+		$left     = false;
+		do {
+			$rows = Db::rows( 'SELECT /* outside-tx */ id, user_id, course_id FROM %i WHERE status = %d AND access_until IS NOT NULL AND access_until <= %s AND id > %d ORDER BY id LIMIT %d', Db::table( 'enrolments' ), EnrolmentStatus::ACTIVE->value, \RoosterLMS\Core\Clock::now(), $after, self::EXPIRE_BATCH );
+			foreach ( $rows as $row ) {
+				$after = (int) $row['id'];
+				try {
+					$n += (int) $this->expiring( fn(): bool => $this->expire_one( (int) $row['user_id'], (int) $row['course_id'] ) );
+				} catch ( \Throwable $e ) {
+					unset( $e );
+					Services::reset();
+				}
+				if ( microtime( true ) >= $deadline ) {
+					$left = true;
+					break 2;
+				}
+			}
+			$left = count( $rows ) === self::EXPIRE_BATCH;
+		} while ( $left && microtime( true ) < $deadline );
+		if ( $left && function_exists( 'as_enqueue_async_action' ) ) {
+			as_enqueue_async_action( self::EXPIRE_HOOK, array( $after ), \RoosterLMS\Jobs\Runs::GROUP, true );
+		}
+		return $n;
+	}
+
+	private static function clear_import_end( int $user_id, array $course_ids, GrantSource|int $source, Actor $actor, string $now ): void {
+		$bit = $source instanceof GrantSource ? $source->value : $source;
+		if ( GrantSource::IMPORT->value === $bit || $actor->is_import() || array() === $course_ids ) {
+			return;
+		}
+		Db::query( 'UPDATE %i SET access_until = NULL, updated_at = %s WHERE user_id = %d AND access_until IS NOT NULL AND course_id IN (' . implode( ',', array_fill( 0, count( $course_ids ), '%d' ) ) . ')', array_merge( array( Db::table( 'enrolments' ), $now, $user_id ), array_map( 'intval', $course_ids ) ) );
+	}
+
+	private static function rooster_sold_grants( int $user_id ): array {
+		$out = array();
+		foreach ( Db::col( 'SELECT s.grant_ids FROM %i s WHERE s.user_id = %d AND s.state = %d AND NOT EXISTS ( SELECT 1 FROM %i m WHERE m.object_type = %d AND m.object_id = s.id ) LOCK IN SHARE MODE', Db::table( 'sales' ), $user_id, \RoosterLMS\Commerce\SaleState::GRANTED->value, Db::table( 'import_map' ), \RoosterLMS\Import\ImportObject::SALE->value ) as $json ) {
+			$ids = json_decode( (string) $json, true );
+			foreach ( is_array( $ids ) ? $ids : array() as $id ) {
+				$out[ (int) $id ] = true;
+			}
+		}
+		return $out;
+	}
+
+	private function expire_one( int $user_id, int $course_id ): bool {
+		$actor = Actor::job();
+		return (bool) Transaction::run(
+			function () use ( $user_id, $course_id, $actor ): bool {
+				Services::people()->lock( $user_id );
+				$row = Db::row( 'SELECT * FROM %i WHERE user_id = %d AND course_id = %d FOR UPDATE', Db::table( 'enrolments' ), $user_id, $course_id );
+				if ( null === $row ) {
+					return false;
+				}
+				$enrolment = Enrolment::from_row( $row );
+				$now       = Transaction::now();
+				if ( EnrolmentStatus::ACTIVE !== $enrolment->status || null === $enrolment->access_until || $enrolment->access_until > $now ) {
+					return false;
+				}
+				$grants  = Db::rows( 'SELECT id, org_id, sources FROM %i WHERE user_id = %d AND course_id = %d AND revoked_at IS NULL ORDER BY org_id FOR UPDATE', Db::table( 'grants' ), $user_id, $course_id );
+				$sold    = self::rooster_sold_grants( $user_id );
+				$targets = array();
+				foreach ( $grants as $g ) {
+					$sources = (int) $g['sources'];
+					if ( 0 === ( $sources & GrantSource::IMPORT->value ) ) {
+						continue;
+					}
+					foreach ( array( GrantSource::IMPORT, GrantSource::PURCHASE, GrantSource::SUBSCRIPTION ) as $bit ) {
+						if ( 0 !== ( $sources & $bit->value ) && ( GrantSource::IMPORT === $bit || ! isset( $sold[ (int) $g['id'] ] ) ) ) {
+							$targets[] = array( $course_id, (int) $g['org_id'], $bit );
+						}
+					}
+				}
+				if ( array() !== $targets ) {
+					$this->revoke_set( $user_id, $targets, $actor );
+				}
+				$status = (int) Db::value( 'SELECT status FROM %i WHERE id = %d FOR UPDATE', Db::table( 'enrolments' ), $enrolment->id );
+				if ( EnrolmentStatus::ACTIVE->value === $status && array() !== Db::col( 'SELECT id FROM %i WHERE user_id = %d AND course_id = %d AND revoked_at IS NULL LOCK IN SHARE MODE', Db::table( 'grants' ), $user_id, $course_id ) ) {
+					Db::query( 'UPDATE %i SET access_until = NULL, updated_at = %s WHERE id = %d', Db::table( 'enrolments' ), $now, $enrolment->id );
+					$this->forget( $user_id );
+					return false;
+				}
+				if ( EnrolmentStatus::ACTIVE->value === $status ) {
+					Db::query( 'UPDATE %i SET status = %d, ended_at = %s, updated_at = %s WHERE id = %d', Db::table( 'enrolments' ), EnrolmentStatus::EXPIRED->value, $now, $now, $enrolment->id );
+					( new EventWriter() )->record( new Event( Verb::EXPIRED, $actor, $user_id, $course_id, 0, 0, $enrolment->cycle, null, $enrolment->id ) );
+					$this->forget( $user_id );
+					$enrolment_id = $enrolment->id;
+					Transaction::after_commit(
+						static function () use ( $enrolment_id, $user_id, $course_id ): void {
+							do_action( 'rooster_lms_enrolment_ended', $enrolment_id, $user_id, $course_id );
+						}
+					);
+					return true;
+				}
+				return EnrolmentStatus::EXPIRED->value === $status;
+			}
+		);
+	}
+
+	public function grant( int $org_id, int $user_id, int $course_id, GrantSource $source, Actor $actor, bool $archived = false ): GrantResult {
 		if ( $org_id < 0 || $course_id <= 0 || null === Users::get( $user_id ) ) {
 			DomainError::raise( ErrorCode::NOT_FOUND );
 		}
 		self::check_learner_actor( $org_id, $user_id, $source, $actor );
 		self::check_staff_source( $org_id, $source, $actor );
 		return Transaction::run(
-			function () use ( $org_id, $user_id, $course_id, $source, $actor ): GrantResult {
+			function () use ( $org_id, $user_id, $course_id, $source, $actor, $archived ): GrantResult {
 			$hooks = array();
 				$now   = Transaction::now();
 				$repin = false;
@@ -69,7 +187,7 @@ final class GrantService {
 				if ( null === $course ) {
 					DomainError::raise( ErrorCode::NOT_FOUND );
 				}
-				if ( ObjectState::ACTIVE->value !== (int) $course['state'] ) {
+				if ( ObjectState::ACTIVE->value !== (int) $course['state'] && ! ( $archived && ObjectState::ARCHIVED->value === (int) $course['state'] ) ) {
 					DomainError::raise( ErrorCode::COURSE_NOT_ACTIVE );
 				}
 				if ( GrantSource::SELF === $source && ( CourseVisibility::ORG_ONLY->value === (int) $course['visibility'] || EnrolPolicy::OPEN->value !== (int) $course['enrol_policy'] ) ) {
@@ -81,6 +199,7 @@ final class GrantService {
 				ProtectedAccounts::assert_manageable( $user_id, $actor );
 
 				$set    = Db::rows( 'SELECT id, org_id, sources, revoked_at FROM %i WHERE user_id = %d AND course_id = %d ORDER BY id FOR UPDATE', Db::table( 'grants' ), $user_id, $course_id );
+				self::clear_import_end( $user_id, array( $course_id ), $source, $actor, $now );
 				$target = null;
 				foreach ( $set as $row ) {
 					if ( (int) $row['org_id'] === $org_id ) {
@@ -137,8 +256,9 @@ final class GrantService {
 					} else {
 						$enrolment = Enrolment::from_row( $row );
 						if ( EnrolmentStatus::ACTIVE !== $enrolment->status ) {
-							Db::query( 'UPDATE %i SET status = %d, ended_at = NULL, updated_at = %s WHERE id = %d', Db::table( 'enrolments' ), EnrolmentStatus::ACTIVE->value, $now, $enrolment->id );
-							$enrolment         = new Enrolment( $enrolment->id, $user_id, $course_id, EnrolmentStatus::ACTIVE, $enrolment->cycle, $enrolment->enrolled_at, $enrolment->access_until, null );
+							$until = null !== $enrolment->access_until && $enrolment->access_until > $now ? $enrolment->access_until : null;
+							Db::query( 'UPDATE %i SET status = %d, ended_at = NULL, access_until = IF(access_until <= %s, NULL, access_until), updated_at = %s WHERE id = %d', Db::table( 'enrolments' ), EnrolmentStatus::ACTIVE->value, $now, $now, $enrolment->id );
+							$enrolment         = new Enrolment( $enrolment->id, $user_id, $course_id, EnrolmentStatus::ACTIVE, $enrolment->cycle, $enrolment->enrolled_at, $until, null );
 							$enrolment_changed = true;
 						}
 					}
@@ -238,7 +358,7 @@ final class GrantService {
 		);
 	}
 
-	public function grant_many( int $org_id, int $user_id, array $course_ids, GrantSource $source, Actor $actor, ?GrantTerms $terms = null ): array {
+	public function grant_many( int $org_id, int $user_id, array $course_ids, GrantSource $source, Actor $actor, ?GrantTerms $terms = null, bool $archived = false ): array {
 		$course_ids = CourseRepository::ids( $course_ids );
 		sort( $course_ids );
 		if ( $org_id < 0 || null === Users::get( $user_id ) ) {
@@ -278,7 +398,8 @@ final class GrantService {
 				$ok = array();
 				foreach ( Db::rows( 'SELECT id, state, visibility, enrol_policy, available_from, coming_soon_flags FROM %i WHERE id IN (' . implode( ',', array_fill( 0, count( $course_ids ), '%d' ) ) . ') ORDER BY id LOCK IN SHARE MODE', array_merge( array( Db::table( 'courses' ) ), $course_ids ) ) as $course ) {
 					$id = (int) $course['id'];
-					if ( ObjectState::ACTIVE->value !== (int) $course['state'] || ( $org_id > 0 && ! isset( $catalogue[ $id ] ) ) ) {
+					$live = ObjectState::ACTIVE->value === (int) $course['state'] || ( $archived && ObjectState::ARCHIVED->value === (int) $course['state'] );
+					if ( ! $live || ( $org_id > 0 && ! isset( $catalogue[ $id ] ) ) ) {
 						continue;
 					}
 					if ( GrantSource::SELF === $source && ( CourseVisibility::ORG_ONLY->value === (int) $course['visibility'] || EnrolPolicy::OPEN->value !== (int) $course['enrol_policy'] ) ) {
@@ -504,6 +625,7 @@ final class GrantService {
 			}
 			$before[ (int) $row['course_id'] ] = ( $before[ (int) $row['course_id'] ] ?? 0 ) | self::active_mask( array( $row ) );
 		}
+		self::clear_import_end( $user_id, $course_ids, $bit, $actor, $now );
 		if ( null !== $cohort ) {
 			$state = Db::value( 'SELECT state FROM %i WHERE id = %d LOCK IN SHARE MODE', Db::table( 'cohorts' ), $cohort->id );
 			if ( null === $state ) {
@@ -671,11 +793,11 @@ final class GrantService {
 			}
 		}
 		if ( array() !== $revive ) {
-			Db::query( 'UPDATE %i SET status = %d, ended_at = NULL, updated_at = %s WHERE id IN (' . implode( ',', array_fill( 0, count( $revive ), '%d' ) ) . ')', array_merge( array( Db::table( 'enrolments' ), EnrolmentStatus::ACTIVE->value, $now ), $revive ) );
+			Db::query( 'UPDATE %i SET status = %d, ended_at = NULL, access_until = IF(access_until <= %s, NULL, access_until), updated_at = %s WHERE id IN (' . implode( ',', array_fill( 0, count( $revive ), '%d' ) ) . ')', array_merge( array( Db::table( 'enrolments' ), EnrolmentStatus::ACTIVE->value, $now, $now ), $revive ) );
 			foreach ( $courses as $course_id ) {
 				$e = $enrolments[ $course_id ] ?? null;
 				if ( null !== $e && in_array( $e->id, $revive, true ) ) {
-					$enrolments[ $course_id ] = new Enrolment( $e->id, $user_id, $course_id, EnrolmentStatus::ACTIVE, $e->cycle, $e->enrolled_at, $e->access_until, null );
+					$enrolments[ $course_id ] = new Enrolment( $e->id, $user_id, $course_id, EnrolmentStatus::ACTIVE, $e->cycle, $e->enrolled_at, null !== $e->access_until && $e->access_until > $now ? $e->access_until : null, null );
 				}
 			}
 		}
@@ -862,12 +984,13 @@ final class GrantService {
 				}
 				$others = array_filter( $sets[ $course_id ], static fn( array $row ): bool => null === $row['revoked_at'] );
 				if ( array() === $others && null !== $enrolment && EnrolmentStatus::ACTIVE === $enrolment->status ) {
-					Db::query( 'UPDATE %i SET status = %d, ended_at = %s, updated_at = %s WHERE id = %d', Db::table( 'enrolments' ), EnrolmentStatus::ENDED->value, $now, $now, $enrolment->id );
-					$events[] = new Event( Verb::ENDED, $actor, $user_id, $course_id, 0, $list[0][1], $enrolment->cycle, null, $enrolment->id );
+					$end = self::$expiring ? EnrolmentStatus::EXPIRED : EnrolmentStatus::ENDED;
+					Db::query( 'UPDATE %i SET status = %d, ended_at = %s, updated_at = %s WHERE id = %d', Db::table( 'enrolments' ), $end->value, $now, $now, $enrolment->id );
+					$events[] = new Event( self::$expiring ? Verb::EXPIRED : Verb::ENDED, $actor, $user_id, $course_id, 0, $list[0][1], $enrolment->cycle, null, $enrolment->id );
 					if ( GrantSource::counts( $before[ $course_id ] ?? 0 ) ) {
 						$batch->course( $course_id, -1, 1 === $status ? -1 : 0, 2 === $status ? -1 : 0 );
 					}
-					$enrolment = new Enrolment( $enrolment->id, $user_id, $course_id, EnrolmentStatus::ENDED, $enrolment->cycle, $enrolment->enrolled_at, $enrolment->access_until, $now );
+					$enrolment = new Enrolment( $enrolment->id, $user_id, $course_id, $end, $enrolment->cycle, $enrolment->enrolled_at, $enrolment->access_until, $now );
 					$ended[]   = array( $enrolment->id, $course_id );
 				}
 				foreach ( $list as $entry ) {

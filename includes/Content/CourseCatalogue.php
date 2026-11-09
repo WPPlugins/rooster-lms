@@ -80,7 +80,8 @@ final class CourseCatalogue {
 		if ( $user_id > 0 ) {
 			$join = $join->add( SqlPart::of( ' LEFT JOIN %i wl ON wl.user_id = %d AND wl.course_id = c.id', Db::table( 'wishlists' ), $user_id ) );
 		}
-		$base   = self::from( $lang, $default, $join );
+		$held   = ( $q->enrolled_only || $q->saved_only ) && $user_id > 0 ? $visibility->enrolled_sql( $viewer, SqlPart::of( '%i', 'c' ) ) : null;
+		$base   = self::from( $lang, $default, $join, $held );
 		$listed = SqlPart::of( ' AND ' )->add( $visibility->course_sql( $viewer, 'c', false ) );
 		$search = self::words( $q->search );
 		$now    = Transaction::now();
@@ -112,11 +113,11 @@ final class CourseCatalogue {
 			'rating' => SqlPart::of( 'ORDER BY COALESCE(cs.rating_avg, 0) DESC, COALESCE(cs.rating_count, 0) DESC, c.id DESC' ),
 			default => SqlPart::of( 'ORDER BY c.id DESC' ),
 		};
-		$select = SqlPart::of( 'SELECT c.id, c.prereq_count, ' )->add( $post )->add( ' AS post_id' . ( $with_stats ? ', cs.learners' : '' ) . ', c.level_id, c.is_featured, c.badge_from, c.badge_until, cs.rating_avg, cs.rating_count, cb.id AS badge_id, cb.slug AS badge_slug, cb.label AS badge_label, cb.color AS badge_color, cb.icon AS badge_icon' . ', c.duration_label, ' )->add( $soon )->add( ' AS soon, ' )->add( self::lessons_sql() )->add( ' AS lessons, ' )->add( self::category_name_sql( $lang, $default ) )->add( ' AS cat_name' . ', c.enrol_policy, ' )->add( self::offer_sql() )->add( ' AS offer_product' . ( $user_id > 0 ? ', wl.course_id AS saved' : '' ) . ' ' );
+		$select = SqlPart::of( 'SELECT c.id, c.state AS rl_state, c.prereq_count, ' )->add( $post )->add( ' AS post_id' . ( $with_stats ? ', cs.learners' : '' ) . ', c.level_id, c.is_featured, c.badge_from, c.badge_until, cs.rating_avg, cs.rating_count, cb.id AS badge_id, cb.slug AS badge_slug, cb.label AS badge_label, cb.color AS badge_color, cb.icon AS badge_icon' . ', c.duration_label, ' )->add( $soon )->add( ' AS soon, ' )->add( self::lessons_sql() )->add( ' AS lessons, ' )->add( self::category_name_sql( $lang, $default ) )->add( ' AS cat_name' . ', c.enrol_policy, ' )->add( self::offer_sql() )->add( ' AS offer_product' . ( $user_id > 0 ? ', wl.course_id AS saved' : '' ) . ' ' );
 		$rows_from = $from;
 		if ( $user_id > 0 ) {
 			$select = $select->add( ', me.course_id AS e_course, me.status AS e_status, mp.status AS p_status, mp.percent AS p_percent ' );
-			$rows_from = self::from( $lang, $default, $join->add( SqlPart::of( ' LEFT JOIN %i me ON me.user_id = %d AND me.course_id = c.id LEFT JOIN %i mp ON mp.user_id = me.user_id AND mp.course_id = me.course_id AND mp.cycle = me.cycle', Db::table( 'enrolments' ), $user_id, Db::table( 'progress' ) ) ) )->add( $where )->add( $f_cat )->add( $f_avail )->add( $f_level )->add( $f_groups );
+			$rows_from = self::from( $lang, $default, $join->add( SqlPart::of( ' LEFT JOIN %i me ON me.user_id = %d AND me.course_id = c.id LEFT JOIN %i mp ON mp.user_id = me.user_id AND mp.course_id = me.course_id AND mp.cycle = me.cycle', Db::table( 'enrolments' ), $user_id, Db::table( 'progress' ) ) ), $held )->add( $where )->add( $f_cat )->add( $f_avail )->add( $f_level )->add( $f_groups );
 		}
 		$rows = Db::rows( $select->add( $rows_from )->add( ' ' )->add( $order_by )->add( SqlPart::of( ' LIMIT %d OFFSET %d', $per_page, ( $page - 1 ) * $per_page ) ) );
 		$count  = count( $rows );
@@ -241,7 +242,8 @@ final class CourseCatalogue {
 				1 === (int) ( $row['soon'] ?? 0 ),
 				(int) ( $row['enrol_policy'] ?? 0 ),
 				(int) ( $row['offer_product'] ?? 0 ),
-				$post instanceof \WP_Post ? (int) $post->post_author : 0
+				$post instanceof \WP_Post ? (int) $post->post_author : 0,
+				ObjectState::ARCHIVED->value === (int) ( $row['rl_state'] ?? 0 )
 			);
 		}
 		return new CataloguePage( $out, $total, (int) ceil( $total / $per_page ), $facets, $category, $order, $levels, $availability, $groups );
@@ -444,24 +446,26 @@ final class CourseCatalogue {
 		);
 	}
 
-	private static function from( string $lang, string $fallback, SqlPart|string $join = '' ): SqlPart {
+	private static function from( string $lang, string $fallback, SqlPart|string $join = '', ?SqlPart $held = null ): SqlPart {
 		global $wpdb;
-		$head = SqlPart::of( 'FROM %i c', Db::table( 'courses' ) )->add( $join );
+		$head  = SqlPart::of( 'FROM %i c', Db::table( 'courses' ) )->add( $join );
+		$state = null === $held
+			? SqlPart::of( 'c.state = %d', ObjectState::ACTIVE->value )
+			: SqlPart::of( '( c.state = %d OR ( c.state = %d AND ', ObjectState::ACTIVE->value, ObjectState::ARCHIVED->value )->add( $held )->add( ' ) )' );
 		if ( $lang === $fallback ) {
 			return $head->add( SqlPart::of(
 				'
 				LEFT JOIN %i opl ON opl.object_type = 1 AND opl.object_id = c.id AND opl.lang = %s
 				LEFT JOIN %i pl ON pl.ID = opl.post_id AND pl.post_status = %s
 				LEFT JOIN %i ph ON ph.ID = c.home_post_id AND ph.post_status = %s
-				WHERE c.state = %d',
+				WHERE ',
 				Db::table( 'object_posts' ),
 				$lang,
 				$wpdb->posts,
 				'publish',
 				$wpdb->posts,
-				'publish',
-				ObjectState::ACTIVE->value
-			) )->add( ' AND COALESCE(pl.ID, ph.ID, ' )->add( self::any_post_sql( 'ID' ) )->add( ') IS NOT NULL' );
+				'publish'
+			) )->add( $state )->add( ' AND COALESCE(pl.ID, ph.ID, ' )->add( self::any_post_sql( 'ID' ) )->add( ') IS NOT NULL' );
 		}
 		return $head->add( SqlPart::of(
 			'
@@ -470,7 +474,7 @@ final class CourseCatalogue {
 			LEFT JOIN %i opd ON opd.object_type = 1 AND opd.object_id = c.id AND opd.lang = %s
 			LEFT JOIN %i pd ON pd.ID = opd.post_id AND pd.post_status = %s
 			LEFT JOIN %i ph ON ph.ID = c.home_post_id AND ph.post_status = %s
-			WHERE c.state = %d',
+			WHERE ',
 			Db::table( 'object_posts' ),
 			$lang,
 			$wpdb->posts,
@@ -480,9 +484,8 @@ final class CourseCatalogue {
 			$wpdb->posts,
 			'publish',
 			$wpdb->posts,
-			'publish',
-			ObjectState::ACTIVE->value
-		) )->add( ' AND COALESCE(pl.ID, pd.ID, ph.ID, ' )->add( self::any_post_sql( 'ID' ) )->add( ') IS NOT NULL' );
+			'publish'
+		) )->add( $state )->add( ' AND COALESCE(pl.ID, pd.ID, ph.ID, ' )->add( self::any_post_sql( 'ID' ) )->add( ') IS NOT NULL' );
 	}
 
 	private function public_count( string $lang, SqlPart $from ): int {

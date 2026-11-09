@@ -14,6 +14,7 @@ use RoosterLMS\UI\Column;
 use RoosterLMS\UI\Filter;
 use RoosterLMS\UI\TablePage;
 use RoosterLMS\UI\TableQuery;
+use RoosterLMS\UI\Ui;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -53,7 +54,7 @@ final class GradingTable extends AdminTable {
 	private function courses(): array {
 		if ( null === $this->courses ) {
 			$scope         = GradingPage::scope( get_current_user_id() );
-			$ids           = $scope->site ? Services::course_repo()->active_ids( CurriculumMetaBox::COURSE_LIMIT ) : $scope->course_ids;
+			$ids           = $scope->site ? Services::course_repo()->reportable_ids( CurriculumMetaBox::COURSE_LIMIT ) : $scope->course_ids;
 			$this->courses = array() === $ids ? array() : Services::posts()->titles( ObjectType::COURSE, $ids, Switcher::current() );
 		}
 		return $this->courses;
@@ -64,13 +65,13 @@ final class GradingTable extends AdminTable {
 		foreach ( $this->courses() as $id => $entry ) {
 			$options[ (string) $id ] = $entry['title'];
 		}
-		$filters = array( new Filter( 'course', __( 'Course', 'rooster-lms' ), $options ) );
+		$filters = array( new Filter( 'course', __( 'Course', 'rooster-lms' ), $options, Filter::MULTI ) );
 		if ( GradingPage::scope( get_current_user_id() )->site ) {
 			$orgs = array( '' => __( 'All organisations', 'rooster-lms' ) );
 			foreach ( Services::org_repo()->names_page( 0, self::ORG_LIMIT, \RoosterLMS\I18n\Names::display_language() ) as $id => $name ) {
 				$orgs[ (string) $id ] = $name;
 			}
-			$filters[] = new Filter( 'org', __( 'Organisation', 'rooster-lms' ), $orgs );
+			$filters[] = new Filter( 'org', __( 'Organisation', 'rooster-lms' ), $orgs, Filter::MULTI );
 		}
 		return $filters;
 	}
@@ -109,8 +110,8 @@ final class GradingTable extends AdminTable {
 
 	public function page( TableQuery $q ): TablePage {
 		$scope  = GradingPage::scope( get_current_user_id() );
-		$org    = (int) $q->filter( 'org' );
-		$course = (int) $q->filter( 'course' );
+		$org    = $q->ints( 'org' );
+		$course = $q->ints( 'course' );
 		$rows   = Services::grading_queue()->page( $scope, $org, $course, '', $q->per_page, $q->offset() )['rows'];
 		$total  = $q->known_total ?? ( 1 === $q->page && count( $rows ) < $q->per_page ? count( $rows ) : Services::grading_queue()->count( $scope, $org, $course ) );
 		if ( array() !== $rows ) {
@@ -127,16 +128,25 @@ final class GradingTable extends AdminTable {
 		if ( ! $row instanceof GradingRow ) {
 			return '';
 		}
+		$name  = (string) ( $this->labels['names'][ $row->user_id ] ?? '' );
+		$label = __( 'Grade', 'rooster-lms' );
+		$grade = Ui::button(
+			$label,
+			'secondary',
+			array(
+				'href' => AdminModule::page_url( AdminModule::GRADING_SLUG, array( 'attempt' => $row->attempt_id ) ),
+				'size' => 'sm',
+			) + ( '' !== $name ? array( 'aria-label' => $label . ' ' . $name ) : array() )
+		);
 		return sprintf(
-			'<tr data-attempt="%1$d"><td>%2$s</td><td>%3$s</td><td>%4$s</td><td>%5$s</td><td>%6$s</td><td><a class="button" href="%7$s">%8$s</a></td></tr>',
+			'<tr data-attempt="%1$d"><td>%2$s</td><td>%3$s</td><td>%4$s</td><td>%5$s</td><td>%6$s</td><td>%7$s</td></tr>',
 			(int) $row->attempt_id,
-			esc_html( $this->labels['names'][ $row->user_id ] ?? '' ),
+			esc_html( $name ),
 			esc_html( $this->labels['courses'][ $row->course_id ]['title'] ?? '' ),
 			esc_html( $this->labels['quizzes'][ $row->unit_id ]['title'] ?? '' ),
 			esc_html( QuizScreens::when( $row->submitted_at ) ),
 			esc_html( number_format_i18n( $row->pending ) ),
-			esc_url( AdminModule::page_url( AdminModule::GRADING_SLUG, array( 'attempt' => $row->attempt_id ) ) ),
-			esc_html__( 'Grade', 'rooster-lms' )
+			$grade
 		);
 	}
 }

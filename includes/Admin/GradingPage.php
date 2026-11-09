@@ -124,10 +124,11 @@ final class GradingPage {
 					Field::row(
 						__( 'Points', 'rooster-lms' ),
 						sprintf(
-							'<input type="number" id="rooster-lms-points-%1$d" name="points_%1$d" value="%2$s" min="0" max="%3$s" step="0.01" class="small-text" required />',
+							'<input type="number" id="rooster-lms-points-%1$d" name="points_%1$d" value="%2$s" min="0" max="%3$s" step="0.01" class="%4$s" required />',
 							(int) $qid,
 							esc_attr( null === $essay['points'] ? '' : (string) $essay['points'] ),
-							esc_attr( (string) $essay['max'] )
+							esc_attr( (string) $essay['max'] ),
+							esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) )
 						),
 						'',
 						array(
@@ -138,10 +139,11 @@ final class GradingPage {
 					Field::row(
 						__( 'Feedback to the learner (optional)', 'rooster-lms' ),
 						sprintf(
-							'<textarea id="rooster-lms-feedback-%1$d" name="feedback_%1$d" rows="4" class="large-text" maxlength="%2$d">%3$s</textarea>',
+							'<textarea id="rooster-lms-feedback-%1$d" name="feedback_%1$d" rows="4" class="%4$s" maxlength="%2$d">%3$s</textarea>',
 							(int) $qid,
 							(int) AttemptService::FEEDBACK_MAX,
-							esc_textarea( (string) $essay['feedback'] )
+							esc_textarea( (string) $essay['feedback'] ),
+							esc_attr( Ui::textarea_class( 'large-text' ) )
 						),
 						'',
 						array(

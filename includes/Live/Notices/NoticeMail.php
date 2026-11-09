@@ -50,8 +50,7 @@ final class NoticeMail {
 					LiveNotices::CANCELLED => __( 'Live lessons cancelled', 'rooster-lms' ),
 					default => __( 'Recordings available', 'rooster-lms' ),
 				};
-				/* translators: %s: the recipient's first name. */
-				$html = '<h2 style="' . $font . 'margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( sprintf( __( 'Hello %s,', 'rooster-lms' ), $first ) ) . '</h2>';
+				$html = '<h2 style="' . $font . 'margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( \RoosterLMS\I18n\Greeting::hello( $first ) ) . '</h2>';
 				foreach ( $parts as $n => $part ) {
 					$html .= ( $n > 0 ? '<hr style="border:0;border-top:1px solid #dcdcde;margin:16px 0;" />' : '' ) . self::part( $key, $user, $part[0], $part[1], $part[2], $lang )['html'];
 				}
@@ -148,8 +147,7 @@ final class NoticeMail {
 				$part  = self::part( $key, $user, $s, $o, $payload, $lang );
 				$font  = 'font-family:Arial,Helvetica,sans-serif;';
 				$first = '' !== (string) $user->first_name ? (string) $user->first_name : (string) $user->display_name;
-				/* translators: %s: the recipient's first name. */
-				$html = '<h2 style="' . $font . 'margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( sprintf( __( 'Hello %s,', 'rooster-lms' ), $first ) ) . '</h2>' . $part['html'] . self::footer();
+				$html  = '<h2 style="' . $font . 'margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( \RoosterLMS\I18n\Greeting::hello( $first ) ) . '</h2>' . $part['html'] . self::footer();
 				return array(
 					'subject' => $part['subject'],
 					'html'    => Services::branded_renderer()->render( 0, $lang, $part['subject'], $html ),

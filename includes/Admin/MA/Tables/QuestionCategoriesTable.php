@@ -108,8 +108,8 @@ final class QuestionCategoriesTable extends AdminTable {
 		$path    = 'question-categories/' . $id;
 		$used    = $this->counts[ $id ] ?? 0;
 		$actions = array(
-			1 === (int) $row['state'] ? Screen::call_button( __( 'Archive', 'rooster-lms' ), $path, 'PATCH', array( 'archived' => true ) ) : Screen::call_button( __( 'Restore', 'rooster-lms' ), $path, 'PATCH', array( 'archived' => false ) ),
-			Screen::call_button( __( 'Delete', 'rooster-lms' ), $path, 'DELETE', array(), __( 'Delete this category? A category that questions still use is refused: archive it instead.', 'rooster-lms' ), 'is-destructive' ),
+			1 === (int) $row['state'] ? Screen::call_button( __( 'Archive', 'rooster-lms' ), $path, 'PATCH', array( 'archived' => true ), '', '', true ) : Screen::call_button( __( 'Restore', 'rooster-lms' ), $path, 'PATCH', array( 'archived' => false ), '', '', true ),
+			Screen::call_button( __( 'Delete', 'rooster-lms' ), $path, 'DELETE', array(), __( 'Delete this category? A category that questions still use is refused: archive it instead.', 'rooster-lms' ), 'is-destructive', true ),
 		);
 		$name    = Screen::inline(
 			$path,
@@ -122,7 +122,7 @@ final class QuestionCategoriesTable extends AdminTable {
 			)
 		);
 		return '<tr data-category="' . esc_attr( (string) $id ) . '">' . DataTable::check_cell( $id, (string) $row['name'] )
-			. '<td>' . str_replace( ' />', ' required />', $name ) . '<div class="row-actions rooster-lms-row-actions rooster-lms-ma-actions">' . implode( ' <span aria-hidden="true">|</span> ', $actions ) . '</div></td>'
+			. '<td>' . str_replace( ' />', ' required />', $name ) . Screen::actions_line( $actions ) . '</td>'
 			. '<td><code>' . esc_html( (string) $row['slug'] ) . '</code></td>'
 			. '<td>' . esc_html( number_format_i18n( $used ) ) . '</td></tr>';
 	}

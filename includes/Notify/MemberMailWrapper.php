@@ -28,14 +28,24 @@ final class MemberMailWrapper {
 	public static function own( callable $send ) {
 		if ( 0 === self::$own++ ) {
 			add_filter( 'wp_mail', array( self::class, 'own_mail' ), 20 );
+			add_filter( 'wp_mail_from_name', array( self::class, 'from_name' ), PHP_INT_MAX );
 		}
 		try {
 			return $send();
 		} finally {
 			if ( 0 === --self::$own ) {
 				remove_filter( 'wp_mail', array( self::class, 'own_mail' ), 20 );
+				remove_filter( 'wp_mail_from_name', array( self::class, 'from_name' ), PHP_INT_MAX );
 			}
 		}
+	}
+
+	public static function from_name( $name ) {
+		if ( 'WordPress' !== $name ) {
+			return $name;
+		}
+		$site = trim( wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) );
+		return '' !== $site ? $site : $name;
 	}
 
 	public static function own_mail( $atts ) {

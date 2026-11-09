@@ -114,11 +114,11 @@ final class CertificatesPage {
 				$links .= ' · <a href="' . esc_url( (string) get_edit_post_link( $page->ID, 'raw' ) ) . '">' . esc_html__( 'Edit the page', 'rooster-lms' ) . '</a>';
 			}
 			/* translators: %s: the title of the verification page. */
-			$html .= '<p>' . esc_html( sprintf( __( 'Certificates link to the page «%s», where anyone can check a certificate by its code.', 'rooster-lms' ), get_the_title( $page ) ) ) . ' ' . $links . '</p>';
+			$html .= Ui::notice( '', '', array( 'html' => esc_html( sprintf( __( 'Certificates link to the page «%s», where anyone can check a certificate by its code.', 'rooster-lms' ), get_the_title( $page ) ) ) . ' ' . $links ) );
 		} else {
-			$html .= '<p>' . esc_html__( 'There is no verification page yet: certificate codes open the plugin\'s own verification address. A page of your site looks better and can carry your own text.', 'rooster-lms' ) . '</p>';
+			$action = '';
 			if ( self::may_create_verify_page() ) {
-				$html .= '<p>' . Ui::button(
+				$action = '<p>' . Ui::button(
 					__( 'Create the verification page', 'rooster-lms' ),
 					'primary',
 					array(
@@ -127,6 +127,7 @@ final class CertificatesPage {
 					)
 				) . ' <span class="description">' . esc_html__( 'Publishes a page with the verification form and chooses it in the settings.', 'rooster-lms' ) . '</span></p>';
 			}
+			$html .= Ui::notice( __( 'There is no verification page yet: certificate codes open the plugin\'s own verification address. A page of your site looks better and can carry your own text.', 'rooster-lms' ), 'info', array( 'detail' => $action ) );
 		}
 		$settings = '<a href="' . esc_url( AdminModule::page_url( AdminModule::SETTINGS_SLUG ) ) . '">' . esc_html__( 'Settings → Certificates', 'rooster-lms' ) . '</a>';
 		$h3       = Ui::kit_markup() ? '<h3 class="rooster-admin-card__subtitle">' : '<h3>';
@@ -137,9 +138,9 @@ final class CertificatesPage {
 			/* translators: %s: link to Settings → Certificates. */
 			. '<li>' . sprintf( esc_html__( 'Choose that page as the verification page in %s, so every certificate links to it.', 'rooster-lms' ), $settings ) . '</li></ol>'
 			. $h3 . esc_html__( 'How learners let others check their certificate', 'rooster-lms' ) . '</h3>'
-			. '<p>' . esc_html__( 'Every certificate shows its code and its verification address (the template\'s {{certificate_code}} and {{verify_url}}). A learner gives the code or the address to whoever needs proof, for example an employer; that person opens the verification page and types the code. No account is needed to verify.', 'rooster-lms' ) . '</p>'
+			. Ui::guidance( __( 'Every certificate shows its code and its verification address (the template\'s {{certificate_code}} and {{verify_url}}). A learner gives the code or the address to whoever needs proof, for example an employer; that person opens the verification page and types the code. No account is needed to verify.', 'rooster-lms' ), array( 'question' => __( 'How does it work?', 'rooster-lms' ) ) )
 			/* translators: %s: link to Settings → Certificates. */
-			. '<p class="description">' . sprintf( esc_html__( 'The details a verification shows (name, course, dates) are chosen in %s.', 'rooster-lms' ), $settings ) . '</p>';
+			. Ui::guidance( '', array( 'question' => __( 'Where are the details chosen?', 'rooster-lms' ), 'html' => sprintf( esc_html__( 'The details a verification shows (name, course, dates) are chosen in %s.', 'rooster-lms' ), $settings ) ) );
 		return $html;
 	}
 

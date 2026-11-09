@@ -203,7 +203,7 @@ final class LessonRows {
 				'cells'   => array(
 					'courses'   => array( 'html' => self::chips_html( $unit, (string) $lesson['title'], $placements, $editable ) ),
 					'type'      => $label,
-					'status'    => array( 'html' => self::status_html( (string) $lesson['status'] ) ),
+					'status'    => array( 'html' => \RoosterLMS\Content\ObjectState::ARCHIVED->value === (int) ( $lesson['state'] ?? 0 ) ? Ui::badge( __( 'Archived', 'rooster-lms' ), 'secondary sm' ) : self::status_html( (string) $lesson['status'] ) ),
 					'languages' => array( 'html' => self::languages_html( $lesson, $editable ) ),
 					'learners'  => array( 'html' => self::learners_html( $learners, $done ) ),
 					'created'   => Format::date( (string) ( $lesson['created'] ?? '' ) ),
@@ -425,7 +425,7 @@ final class LessonRows {
 		/* translators: %s: number of learners. */
 		$text = sprintf( _n( '%s learner', '%s learners', $learners, 'rooster-lms' ), Format::number( $learners ) );
 		/* translators: %s: number of learners who completed the lesson. */
-		$text .= ' · ' . sprintf( _n( '%s completed', '%s completed', $done, 'rooster-lms' ), Format::number( $done ) );
+		$text .= ' · ' . sprintf( _n( '%s has completed it', '%s have completed it', $done, 'rooster-lms' ), Format::number( $done ) );
 		return esc_html( $text );
 	}
 
@@ -543,6 +543,15 @@ final class LessonRows {
 				'label' => __( 'Duplicate', 'rooster-lms' ),
 			);
 		}
+		$out[] = \RoosterLMS\Content\ObjectState::ARCHIVED->value === (int) ( $lesson['state'] ?? 0 )
+			? array(
+				'id'    => 'unarchive',
+				'label' => __( 'Unarchive', 'rooster-lms' ),
+			)
+			: array(
+				'id'    => 'archive',
+				'label' => __( 'Archive', 'rooster-lms' ),
+			);
 		if ( self::can( 'delete_post', (int) $lesson['home'] ) ) {
 			$out[] = array(
 				'id'     => 'trash',

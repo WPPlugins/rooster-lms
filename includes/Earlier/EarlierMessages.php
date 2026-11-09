@@ -132,7 +132,7 @@ final class EarlierMessages {
 			$when  = self::when( $target );
 		}
 		return array(
-			'{first_name}' => '' !== (string) $user->first_name ? (string) $user->first_name : (string) $user->display_name,
+			'{first_name}' => \RoosterLMS\I18n\Greeting::name( '' !== (string) $user->first_name ? (string) $user->first_name : (string) $user->display_name, $lang ),
 			'{title}'      => $title,
 			'{course}'     => $course,
 			'{when}'       => '' !== $when ? $when : __( 'Date to be announced', 'rooster-lms' ),
@@ -141,7 +141,8 @@ final class EarlierMessages {
 	}
 
 	public static function fill( string $text, array $values ): string {
-		return strtr( $text, $values );
+		$out = strtr( $text, $values );
+		return '' === ( $values['{first_name}'] ?? 'x' ) ? (string) preg_replace( '/[ \t]+([,!.])/u', '$1', $out ) : $out;
 	}
 
 	public static function when( Target $target ): string {

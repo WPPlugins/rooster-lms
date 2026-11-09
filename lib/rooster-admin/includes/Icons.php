@@ -454,8 +454,7 @@ final class Icons {
 
 	public static function print_sprite(): void {
 		if ( array() !== self::$used ) {
-			self::$used['pin'] = true;
-			self::$used['sun'] = true;
+			self::$used['sun']      = true;
 			self::$used['moon']     = true;
 			self::$used['sun-moon'] = true;
 			self::$used['check']    = true;

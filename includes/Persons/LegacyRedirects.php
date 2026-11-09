@@ -31,17 +31,16 @@ final class LegacyRedirects {
 	}
 
 	public static function import_finished( $run_id, $source, $status ): void {
-		unset( $run_id );
 		if ( \RoosterLMS\Import\Posts\PersonsSource::ID !== $source ) {
 			return;
 		}
-		if ( 'done' === $status ) {
+		if ( 'done' === $status || ( 'failed' === $status && true === Services::runs()->get( (int) $run_id )?->ended_with_errors() ) ) {
 			if ( ! self::imported() ) {
 				update_option( self::IMPORTED_OPTION, 1, true );
 			}
 			return;
 		}
-		if ( 'undone' === $status && null === Services::imports()->completed( \RoosterLMS\Import\Posts\PersonsSource::ID ) ) {
+		if ( 'undone' === $status && null === Services::imports()->finished( \RoosterLMS\Import\Posts\PersonsSource::ID ) ) {
 			delete_option( self::IMPORTED_OPTION );
 		}
 	}

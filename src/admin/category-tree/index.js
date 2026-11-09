@@ -24,7 +24,7 @@ domReady( () => {
 			showCourseOrder={ '1' === root.dataset.courseOrder }
 			showObjects={ '1' === root.dataset.objectsPanel }
 			focusCategory={ Number( root.dataset.focus || 0 ) }
-			onDrawn={ () => root.style.removeProperty( '--rl-tree-rows' ) }
+			onDrawn={ () => root.classList.add( 'is-drawn' ) }
 		/>
 	);
 } );

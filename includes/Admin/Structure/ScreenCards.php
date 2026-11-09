@@ -135,14 +135,15 @@ final class ScreenCards {
 	}
 
 	public static function not_found( string $page, string $title, string $text, string $back, string $url, string $card = 'not_found' ): void {
-		Page::open(
+		Page::open( $page, array( 'pin' => false ) );
+		Card::open(
 			$page,
+			$card,
 			array(
-				'record' => $title,
-				'pin'    => false,
+				'pin'   => false,
+				'title' => $title,
 			)
 		);
-		Card::open( $page, $card, array( 'pin' => false ) );
 		Card::empty_state(
 			$text,
 			'',

@@ -173,6 +173,8 @@ final class OrgTabs {
 		);
 		self::preview_frame( $html, __( 'Preview of the branded e-mail', 'rooster-lms' ) );
 		Card::close();
+
+		OrgSignaturesCard::render( $org );
 	}
 
 	public static function preview_frame( string $html, string $title ): void {
@@ -784,26 +786,42 @@ final class OrgTabs {
 		$html  = self::open( 'rooster_lms_role_assign', $org, 'structure', 'rooster-lms-role-assign' );
 		$html .= '' !== $back ? AdminPost::back_field( $back ) : '';
 		$html .= '<input type="hidden" name="unit" value="' . esc_attr( (string) $unit_id ) . '" />';
-		$html .= sprintf(
-			'<p><label for="rooster-lms-role-identifier">%1$s</label><br /><input type="text" id="rooster-lms-role-identifier" name="identifier" class="regular-text" maxlength="100" required autocomplete="off" aria-describedby="rooster-lms-role-identifier-help" /></p><p class="description" id="rooster-lms-role-identifier-help">%2$s</p>',
-			esc_html__( 'User ID or e-mail address', 'rooster-lms' ),
-			esc_html__( 'A member of this organisation. The roles cover this unit and every unit below it.', 'rooster-lms' )
-		);
-		$html .= '<fieldset><legend>' . esc_html__( 'Roles', 'rooster-lms' ) . '</legend>';
+		$roles = '';
 		foreach ( array( MemberRole::MANAGER, MemberRole::INSTRUCTOR, MemberRole::REPORTER ) as $role ) {
-			$html .= sprintf(
-				'<label class="rooster-lms-role"><input type="checkbox" name="roles[]" value="%1$s"%2$s /> %3$s</label> ',
-				esc_attr( $role->slug() ),
-				checked( MemberRole::MANAGER === $role, true, false ),
-				esc_html( \RoosterLMS\Orgs\ManagerTitles::role_label( $role, $org, $unit_id ) )
+			$roles .= Ui::check(
+				'<input type="checkbox" name="roles[]" value="' . esc_attr( $role->slug() ) . '"' . checked( MemberRole::MANAGER === $role, true, false ) . ' />',
+				esc_html( \RoosterLMS\Orgs\ManagerTitles::role_label( $role, $org, $unit_id ) ),
+				array( 'class' => 'rooster-lms-role' )
 			);
 		}
-		$html .= '</fieldset>';
-		$html .= sprintf(
-			'<p><label for="rooster-lms-role-starts">%1$s</label><br /><input type="date" id="rooster-lms-role-starts" name="starts_on" aria-describedby="rooster-lms-role-days-help" /></p><p><label for="rooster-lms-role-ends">%2$s</label><br /><input type="date" id="rooster-lms-role-ends" name="ends_on" aria-describedby="rooster-lms-role-days-help" /></p><p class="description" id="rooster-lms-role-days-help">%3$s</p>',
-			esc_html__( 'From', 'rooster-lms' ),
-			esc_html__( 'Until', 'rooster-lms' ),
-			esc_html__( 'Days of the organisation\'s calendar; leave them empty for no limit.', 'rooster-lms' )
+		$html .= Card::rows_html(
+			array(
+				\RoosterLMS\UI\Admin\Field::row(
+					__( 'User ID or e-mail address', 'rooster-lms' ),
+					'<input type="text" id="rooster-lms-role-identifier" name="identifier" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" maxlength="100" required autocomplete="off" />',
+					__( 'A member of this organisation. The roles cover this unit and every unit below it.', 'rooster-lms' ),
+					array( 'for' => 'rooster-lms-role-identifier' )
+				),
+				\RoosterLMS\UI\Admin\Field::row(
+					__( 'Roles', 'rooster-lms' ),
+					$roles,
+					'',
+					array(
+						'id'     => 'rooster-lms-role-assign-roles',
+						'layout' => 'grid',
+					)
+				),
+				\RoosterLMS\UI\Admin\Field::row( __( 'From', 'rooster-lms' ), '<input type="date" id="rooster-lms-role-starts" name="starts_on" aria-describedby="rooster-lms-role-days-help" />', '', array( 'for' => 'rooster-lms-role-starts' ) ),
+				\RoosterLMS\UI\Admin\Field::row(
+					__( 'Until', 'rooster-lms' ),
+					'<input type="date" id="rooster-lms-role-ends" name="ends_on" aria-describedby="rooster-lms-role-days-help" />',
+					__( 'Days of the organisation\'s calendar; leave them empty for no limit.', 'rooster-lms' ),
+					array(
+						'for'     => 'rooster-lms-role-ends',
+						'help_id' => 'rooster-lms-role-days-help',
+					)
+				),
+			)
 		);
 		$html .= '<p class="submit">' . Ui::button(
 			__( 'Give roles', 'rooster-lms' ),
@@ -823,22 +841,27 @@ final class OrgTabs {
 			if ( array() === $options ) {
 				return self::no_pool_choice( $org );
 			}
-			$choose = '<p><label for="rooster-lms-unit-pool-unit">' . esc_html__( 'Unit', 'rooster-lms' ) . '</label><br /><select id="rooster-lms-unit-pool-unit" name="unit" required>';
+			$choose = '<select id="rooster-lms-unit-pool-unit" name="unit" class="' . esc_attr( Ui::select_class() ) . '" required>';
 			foreach ( $options as $value => $label ) {
 				$choose .= '<option value="' . esc_attr( (string) $value ) . '">' . esc_html( $label ) . '</option>';
 			}
-			$choose .= '</select></p>';
+			$choose .= '</select>';
 		}
 		$limit = null === $unit || null === $unit->seat_limit ? '' : (string) $unit->seat_limit;
 		$html  = self::open( 'rooster_lms_unit_pool', $org, 'structure', 'rooster-lms-unit-pool', $form_id );
 		$html .= '' !== $back ? AdminPost::back_field( $back ) : '';
-		$html .= null === $unit ? $choose : '<input type="hidden" name="unit" value="' . esc_attr( (string) $unit->id ) . '" />';
-		$html .= sprintf(
-			'<p><label for="rooster-lms-unit-pool-limit">%1$s</label><br /><input type="number" min="0" step="1" id="rooster-lms-unit-pool-limit" name="seat_limit" value="%2$s" class="small-text" aria-describedby="rooster-lms-unit-pool-help" /></p><p class="description" id="rooster-lms-unit-pool-help">%3$s</p>',
-			esc_html__( 'Seats', 'rooster-lms' ),
-			esc_attr( $limit ),
-			esc_html__( 'The most current learners in this unit and the units below it; they count against the organisation\'s own limit too. Leave empty for no pool of its own.', 'rooster-lms' )
+		$html .= null === $unit ? '' : '<input type="hidden" name="unit" value="' . esc_attr( (string) $unit->id ) . '" />';
+		$rows = null === $unit ? array( \RoosterLMS\UI\Admin\Field::row( __( 'Unit', 'rooster-lms' ), $choose, '', array( 'for' => 'rooster-lms-unit-pool-unit' ) ) ) : array();
+		$rows[] = \RoosterLMS\UI\Admin\Field::row(
+			__( 'Seats', 'rooster-lms' ),
+			'<input type="number" min="0" step="1" id="rooster-lms-unit-pool-limit" name="seat_limit" value="' . esc_attr( $limit ) . '" class="' . esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" />',
+			__( 'The most current learners in this unit and the units below it; they count against the organisation\'s own limit too. Leave empty for no pool of its own.', 'rooster-lms' ),
+			array(
+				'for'     => 'rooster-lms-unit-pool-limit',
+				'help_id' => 'rooster-lms-unit-pool-help',
+			)
 		);
+		$html .= Card::rows_html( $rows );
 		if ( '' !== $form_id ) {
 			return $html . '</form>';
 		}

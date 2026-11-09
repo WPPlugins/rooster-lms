@@ -12,6 +12,10 @@ defined( 'ABSPATH' ) || exit;
 
 final class Renderer {
 
+	private const RETIRED_GREETINGS = array(
+		'<p>Γεια {{ recipient.first_name | fallback: "σας" }},</p>',
+	);
+
 	private static array $defaults = array();
 
 	public static function reset(): void {
@@ -26,12 +30,29 @@ final class Renderer {
 		if ( null === $t ) {
 			return true;
 		}
-		$default = self::default_text( $t->msg_key, $t->side, Names::default_language() );
-		return self::same( $default['subject'], $t->subject ) && self::same( $default['body'], $t->body );
+		$lang    = Names::default_language();
+		$default = self::default_text( $t->msg_key, $t->side, $lang );
+		if ( ! self::same( $default['subject'], $t->subject ) ) {
+			return false;
+		}
+		if ( self::same( $default['body'], $t->body ) ) {
+			return true;
+		}
+		$greeting = Switcher::with( $lang, static fn(): string => Catalog::greeting() );
+		foreach ( self::RETIRED_GREETINGS as $old ) {
+			if ( $old !== $greeting && str_contains( $t->body, $old ) && self::same( $default['body'], str_replace( $old, $greeting, $t->body ) ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static function same( string $a, string $b ): bool {
-		return preg_replace( '/\s+/u', ' ', trim( $a ) ) === preg_replace( '/\s+/u', ' ', trim( $b ) );
+		return self::normal( $a ) === self::normal( $b );
+	}
+
+	public static function normal( string $text ): string {
+		return (string) preg_replace( '/\s+/u', ' ', trim( $text ) );
 	}
 
 	public static function default_text( string $key, Side $side, string $lang ): array {

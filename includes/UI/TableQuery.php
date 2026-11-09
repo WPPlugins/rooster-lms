@@ -134,8 +134,10 @@ final class TableQuery {
 				$values = array();
 				foreach ( is_array( $value ) ? $value : array( $value ) as $one ) {
 					$one = is_scalar( $one ) ? (string) $one : '';
-					if ( $filter->allows( $one ) && ! in_array( $one, $values, true ) && count( $values ) < self::MULTI_MAX ) {
-						$values[] = $one;
+					foreach ( ! $filter->allows( $one ) && str_contains( $one, ',' ) ? explode( ',', $one ) : array( $one ) as $part ) {
+						if ( $filter->allows( $part ) && ! in_array( $part, $values, true ) && count( $values ) < self::MULTI_MAX ) {
+							$values[] = $part;
+						}
 					}
 				}
 				if ( array() !== $values ) {

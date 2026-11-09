@@ -777,11 +777,12 @@ final class QuestionRows {
 		foreach ( array_slice( $places, 0, 3 ) as $p ) {
 			$parts[] = '<span title="' . esc_attr( self::place_path( $p ) ) . '">' . self::place_links_html( $p ) . '</span>';
 		}
-		$more = count( $places ) > 3 ? ' ' . esc_html(
+		$extra = count( $places ) - 3;
+		$more  = $extra > 0 ? ' ' . esc_html(
 			sprintf(
 				/* translators: %s: number of further courses. */
-				__( 'and %s more', 'rooster-lms' ),
-				Format::number( count( $places ) - 3 )
+				_n( 'and %s other', 'and %s others', $extra, 'rooster-lms' ),
+				Format::number( $extra )
 			)
 		) : '';
 		/* translators: %s: where the quiz sits, e.g. "Housekeeping › Assessment" (links). */

@@ -20,3 +20,10 @@
 	@apply border-accent shadow-(--ra-shadow-focus);
 	outline: 0;
 }
+
+/* A colour field the chrome's script makes core's picker (chrome.js, wpColorPicker) is a 32 px button, as tall as the
+   field it replaces, without core's 6 px under it (0.86.1, admin only: the rows below moved 6 px when the script ran; the picker's
+   panel keeps its own 6 px above it). */
+.rooster-admin-has-chrome .wp-picker-container .wp-color-result.button {
+	@apply mb-0;
+}

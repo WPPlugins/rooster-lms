@@ -33,6 +33,23 @@ final class Ui {
 		return $out;
 	}
 
+	public static function merge_attrs( array $own, $more ): array {
+		$more = is_array( $more ) ? $more : array();
+		$add  = trim( (string) ( $more['class'] ?? '' ) );
+		unset( $more['class'] );
+		if ( '' !== $add ) {
+			$own['class'] = trim( (string) ( $own['class'] ?? '' ) . ' ' . $add );
+		}
+		return $own + $more;
+	}
+
+	private static function split_class( $attrs ): array {
+		$attrs = is_array( $attrs ) ? $attrs : array();
+		$class = trim( (string) ( $attrs['class'] ?? '' ) );
+		unset( $attrs['class'] );
+		return array( '' !== $class ? ' ' . esc_attr( $class ) : '', $attrs );
+	}
+
 	public static function button( string $label, array $opts = array() ): string {
 		$reason = (string) ( $opts['reason'] ?? '' );
 		if ( '' !== $reason ) {
@@ -55,7 +72,7 @@ final class Ui {
 		$icon    ='' !== (string) ( $opts['icon'] ?? '' ) ? Icons::svg( (string) $opts['icon'], ! empty( $opts['icon_only'] ) ? 16 : 15 ) : '';
 		$text    = ! empty( $opts['icon_only'] ) ? '<span class="screen-reader-text">' . esc_html( $label ) . '</span>' : esc_html( $label );
 		$attrs   = is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array();
-		$attrs   = array( 'class' => $class ) + $attrs;
+		$attrs   = self::merge_attrs( array( 'class' => $class ), $attrs );
 		$external = ! empty( $opts['external'] ) && '' !== (string) ( $opts['href'] ?? '' );
 		$new_tab  = __( '(opens in a new tab)', 'rooster-lms' );
 		if ( ! empty( $opts['icon_only'] ) ) {
@@ -77,7 +94,7 @@ final class Ui {
 			}
 			return '<a' . self::attrs( $attrs ) . '>' . $icon . $text . ( $external ? Icons::ui( 'external', 13 ) . ( empty( $opts['icon_only'] ) ? '<span class="screen-reader-text"> ' . esc_html( $new_tab ) . '</span>' : '' ) : '' ) . '</a>';
 		}
-		$attrs += array( 'type' => 'submit' === ( $opts['type'] ?? '' ) ? 'submit' : 'button' );
+		$attrs += array( 'type' => in_array( $opts['type'] ?? '', array( 'submit', 'reset' ), true ) ? (string) $opts['type'] : 'button' );
 		if ( ! empty( $opts['disabled'] ) ) {
 			$attrs += array( 'disabled' => true );
 		}
@@ -90,7 +107,7 @@ final class Ui {
 		$class = ( ! empty( $opts['chip'] ) ? 'rooster-admin-chip' : 'rooster-admin-badge' ) . ' is-' . self::tone( $tone )
 			. ( ! empty( $opts['solid'] ) ? ' is-solid' : '' ) . ( ! empty( $opts['sm'] ) ? ' is-sm' : '' ) . ( ! empty( $opts['lg'] ) ? ' is-lg' : '' ) . ( $long ? ' is-clipped' : '' )
 			. ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' );
-		$attrs = array( 'class' => $class ) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() );
+		$attrs = self::merge_attrs( array( 'class' => $class ), $opts['attrs'] ?? null );
 		if ( $long ) {
 			$attrs += array(
 				'data-ra-tip' => (string) ( $opts['tip'] ?? $label ),
@@ -140,7 +157,8 @@ final class Ui {
 		$icon  = (string) ( $opts['icon'] ?? $icons[ $tone ] );
 		$role  = 'destructive' === $tone || 'warning' === $tone ? 'alert' : 'status';
 		$class = 'rooster-admin-notice is-' . $tone . ( ! empty( $opts['inline'] ) ? ' is-inline' : '' );
-		$out   = '<div class="' . esc_attr( $class ) . '" role="' . $role . '"' . ( '' !== (string) ( $opts['id'] ?? '' ) ? ' id="' . esc_attr( (string) $opts['id'] ) . '"' : '' ) . self::attrs( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() ) . '>'
+		$split = self::split_class( $opts['attrs'] ?? null );
+		$out   = '<div class="' . esc_attr( $class ) . $split[0] . '" role="' . $role . '"' . ( '' !== (string) ( $opts['id'] ?? '' ) ? ' id="' . esc_attr( (string) $opts['id'] ) . '"' : '' ) . self::attrs( $split[1] ) . '>'
 			. ( '' !== $icon ? Icons::svg( $icon, 18, 'rooster-admin-notice__icon' ) : '' ) . '<div class="rooster-admin-notice__body">'
 			. ( '' !== (string) ( $opts['title'] ?? '' ) ? '<p class="rooster-admin-notice__title">' . esc_html( (string) $opts['title'] ) . '</p>' : '' )
 			. '<p class="rooster-admin-notice__text">' . $html . '</p>'
@@ -153,7 +171,8 @@ final class Ui {
 	}
 
 	public static function tabs( array $tabs, string $active, array $opts = array() ): string {
-		$html = '<nav class="rooster-admin-tabs' . ( ! empty( $opts['sub'] ) ? ' rooster-admin-tabs--sub' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" aria-label="' . esc_attr( (string) ( $opts['label'] ?? __( 'Sections of this page', 'rooster-lms' ) ) ) . '"' . self::attrs( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() ) . '><ul class="rooster-admin-tabs__list">';
+		$split = self::split_class( $opts['attrs'] ?? null );
+		$html  = '<nav class="rooster-admin-tabs' . ( ! empty( $opts['sub'] ) ? ' rooster-admin-tabs--sub' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . $split[0] . '" aria-label="' . esc_attr( (string) ( $opts['label'] ?? __( 'Sections of this page', 'rooster-lms' ) ) ) . '"' . self::attrs( $split[1] ) . '><ul class="rooster-admin-tabs__list">';
 		foreach ( $tabs as $tab ) {
 			if ( ! is_array( $tab ) || '' === (string) ( $tab['label'] ?? '' ) ) {
 				continue;
@@ -196,7 +215,7 @@ final class Ui {
 		} elseif ( array() !== $tied && '' !== $id ) {
 			$control = self::describe( $control, $id, $tied );
 		}
-		$html = '<div class="rooster-admin-field' . ( '' !== $error ? ' is-invalid' : '' ) . ( '' !== (string) ( $field['class'] ?? '' ) ? ' ' . esc_attr( (string) $field['class'] ) : '' ) . '"' . ( $group && '' !== $id ? ' role="group" aria-labelledby="' . esc_attr( $id ) . '-label"' : '' ) . self::attrs( $attrs ) . '>'
+		$html = '<div class="rooster-admin-field' . ( '' !== $error ? ' is-invalid' : '' ) . ( ! empty( $field['wide'] ) ? ' is-wide' : '' ) . ( '' !== (string) ( $field['class'] ?? '' ) ? ' ' . esc_attr( (string) $field['class'] ) : '' ) . '"' . ( $group && '' !== $id ? ' role="group" aria-labelledby="' . esc_attr( $id ) . '-label"' : '' ) . self::attrs( $attrs ) . '>'
 			. '<div class="rooster-admin-field__label">' . ( $group || '' === $id ? '<span' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '-label"' : '' ) . '>' : '<label for="' . esc_attr( $id ) . '">' )
 			. esc_html( $label ) . ( ! empty( $field['required'] ) ? ' <span class="rooster-admin-field__required" aria-hidden="true">*</span>' : '' )
 			. ( $group || '' === $id ? '</span>' : '</label>' ) . '</div>'
@@ -268,11 +287,14 @@ final class Ui {
 
 	public static function input( string $name, string $value = '', array $opts = array() ): string {
 		$type  = in_array( $opts['type'] ?? '', array( 'text', 'email', 'url', 'number', 'search', 'password', 'date', 'time', 'tel', 'datetime-local', 'month' ), true ) ? (string) $opts['type'] : 'text';
-		$attrs = array(
-			'type'  => $type,
-			'class' => 'rooster-admin-input' . self::width( 'input', $opts ) . ( ! empty( $opts['code'] ) ? ' is-code' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ),
-			'value' => $value,
-		) + self::control_attrs( $name, $opts );
+		$attrs = self::merge_attrs(
+			array(
+				'type'  => $type,
+				'class' => 'rooster-admin-input' . self::width( 'input', $opts ) . ( ! empty( $opts['code'] ) ? ' is-code' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ),
+				'value' => $value,
+			),
+			self::control_attrs( $name, $opts )
+		);
 		$input = '<input' . self::attrs( $attrs ) . ' />';
 		if ( '' !== (string) ( $opts['icon'] ?? '' ) ) {
 			$input = '<span class="rooster-admin-inputwrap">' . Icons::svg( (string) $opts['icon'], 15, 'rooster-admin-inputwrap__icon' ) . $input . '</span>';
@@ -295,7 +317,7 @@ final class Ui {
 	public static function select( string $name, array $options, string $value = '', array $opts = array() ): string {
 		$counts = is_array( $opts['counts'] ?? null ) ? $opts['counts'] : array();
 		unset( $opts['counts'] );
-		$attrs = array( 'class' => 'rooster-admin-select' . self::width( 'select', $opts ) ) + self::control_attrs( $name, $opts );
+		$attrs = self::merge_attrs( array( 'class' => 'rooster-admin-select' . self::width( 'select', $opts ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ) ), self::control_attrs( $name, $opts ) );
 		$html  = '<select' . self::attrs( $attrs ) . '>';
 		foreach ( $options as $key => $label ) {
 			if ( is_array( $label ) ) {
@@ -328,7 +350,7 @@ final class Ui {
 	}
 
 	public static function textarea( string $name, string $value = '', array $opts = array() ): string {
-		$attrs = array( 'class' => 'rooster-admin-textarea' . ( ! empty( $opts['code'] ) ? ' is-code' : '' ) ) + self::control_attrs( $name, array( 'rows' => (int) ( $opts['rows'] ?? 4 ) ) + $opts );
+		$attrs = self::merge_attrs( array( 'class' => 'rooster-admin-textarea' . ( ! empty( $opts['code'] ) ? ' is-code' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ) ), self::control_attrs( $name, array( 'rows' => (int) ( $opts['rows'] ?? 4 ) ) + $opts ) );
 		return '<textarea' . self::attrs( $attrs ) . '>' . esc_textarea( $value ) . '</textarea>';
 	}
 
@@ -359,12 +381,15 @@ final class Ui {
 	}
 
 	public static function toggle( string $name, bool $on, array $opts = array() ): string {
-		$attrs = array(
-			'type'  => 'checkbox',
-			'role'  => 'switch',
-			'class' => 'rooster-admin-switch__input',
-			'value' => (string) ( $opts['value'] ?? '1' ),
-		) + self::control_attrs( $name, $opts );
+		$attrs = self::merge_attrs(
+			array(
+				'type'  => 'checkbox',
+				'role'  => 'switch',
+				'class' => 'rooster-admin-switch__input',
+				'value' => (string) ( $opts['value'] ?? '1' ),
+			),
+			self::control_attrs( $name, $opts )
+		);
 		if ( '' === $name ) {
 			unset( $attrs['name'] );
 		}
@@ -1086,10 +1111,13 @@ final class Ui {
 		unset( $opts['counts'] );
 		$multiple = ! empty( $opts['multiple'] );
 		$values   = array_map( 'strval', is_array( $value ) ? $value : array( $value ) );
-		$attrs    = array(
-			'class'         => 'rooster-admin-select' . self::width( 'select', $opts ),
-			'data-ra-combo' => '',
-		) + self::control_attrs( $name, array( 'id' => (string) ( $opts['id'] ?? rtrim( $name, '[]' ) ) ) + $opts );
+		$attrs    = self::merge_attrs(
+			array(
+				'class'         => 'rooster-admin-select' . self::width( 'select', $opts ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ),
+				'data-ra-combo' => '',
+			),
+			self::control_attrs( $name, array( 'id' => (string) ( $opts['id'] ?? rtrim( $name, '[]' ) ) ) + $opts )
+		);
 		if ( $multiple ) {
 			$attrs['multiple'] = true;
 			if ( '' !== $name ) {
@@ -1875,8 +1903,10 @@ final class Ui {
 				'next'     => __( 'Next page', 'rooster-lms' ),
 				/* translators: %s: a page number. */
 				'page'     => __( 'Page %s', 'rooster-lms' ),
-				/* translators: %s: the number of rows ticked. */
-				'selected' => __( '%s selected', 'rooster-lms' ),
+				/* translators: %s: the number of rows ticked (one). */
+				'chosen'   => _n( '%s item selected', '%s items selected', 1, 'rooster-lms' ),
+				/* translators: %s: the number of rows ticked (none or several). */
+				'selected' => _n( '%s item selected', '%s items selected', 2, 'rooster-lms' ),
 				'tick'     => __( 'Tick rows first', 'rooster-lms' ),
 				/* translators: %s: how many rows match the search and the filters. */
 				'all'      => __( 'Select all %s', 'rooster-lms' ),
@@ -2067,7 +2097,7 @@ final class Ui {
 		$direction = in_array( $opts['direction'] ?? '', array( 'up', 'down', 'flat' ), true ) ? (string) $opts['direction'] : '';
 		$tone      = self::tone( (string) ( $opts['tone'] ?? ( 'up' === $direction ? 'success' : ( 'down' === $direction ? 'destructive' : 'mono' ) ) ) );
 		$tip       = (string) ( $opts['tip'] ?? '' );
-		$html      = '<div' . self::attrs( array( 'class' => 'rooster-admin-stat' ) + ( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() ) ) . '>'
+		$html      = '<div' . self::attrs( self::merge_attrs( array( 'class' => 'rooster-admin-stat' ), $opts['attrs'] ?? null ) ) . '>'
 			. '<div class="rooster-admin-stat__head">' . ( '' !== (string) ( $opts['icon'] ?? '' ) ? Icons::svg( (string) $opts['icon'], 16, 'rooster-admin-stat__icon' ) : '' ) . '<span class="rooster-admin-stat__label">' . esc_html( $label ) . '</span>'
 			. ( '' !== $tip ? Guidance::tip( $tip, $label ) : '' ) . '</div>'
 			. '<div class="rooster-admin-stat__row"><span class="rooster-admin-stat__value">' . esc_html( $value ) . '</span>';
@@ -2280,7 +2310,7 @@ final class Ui {
 			$attrs['id'] = (string) $opts['id'];
 		}
 		$attrs['data-ra-chart'] = (string) wp_json_encode( $data );
-		$attrs                 += is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array();
+		$attrs                  = self::merge_attrs( $attrs, $opts['attrs'] ?? null );
 		$summary                = (string) ( $opts['summary'] ?? '' );
 		return '<figure' . self::attrs( $attrs ) . '><div class="rooster-admin-chart__stage" role="img" aria-label="' . esc_attr( $label ) . '"></div>'
 			. ( '' !== $summary ? '<figcaption class="rooster-admin-chart__summary">' . esc_html( $summary ) . '</figcaption>' : '' ) . '</figure>';
@@ -2299,8 +2329,18 @@ final class Ui {
 		return is_scalar( $value ) ? $value : null;
 	}
 
+	private static function anchored_pin( string $dom ): string {
+		if ( '' === $dom || ! class_exists( Library::class, false ) ) {
+			return '';
+		}
+		$registry = Library::registry();
+		$entry    = null !== $registry && '' !== $registry->current_product() ? $registry->anchored( $dom ) : null;
+		return null !== $entry ? Chrome::pin_button( $entry ) : '';
+	}
+
 	public static function card_open( string $title, array $opts = array() ): string {
 		$dom   = (string) ( $opts['id'] ?? '' );
+		$pin   = isset( $opts['pin'] ) ? (string) $opts['pin'] : self::anchored_pin( $dom );
 		$entry = (string) ( $opts['entry'] ?? '' );
 		$class = 'rooster-admin-card' . ( '' !== (string) ( $opts['section'] ?? '' ) ? ' ' . (string) $opts['section'] : '' ) . ( ! empty( $opts['flush'] ) ? ' is-flush' : '' ) . ( isset( $opts['class'] ) && '' !== (string) $opts['class'] ? ' ' . esc_attr( (string) $opts['class'] ) : '' );
 		$icon  = (string) ( $opts['icon'] ?? '' );
@@ -2308,8 +2348,9 @@ final class Ui {
 		$tools = isset( $opts['tools'] ) && '' !== (string) $opts['tools'] ? '<div class="rooster-admin-card__tools">' . (string) $opts['tools'] . '</div>' : '';
 		$h     = 3 === (int) ( $opts['level'] ?? 2 ) ? 'h3' : 'h2';
 		$body  = 'rooster-admin-card__body' . ( ! empty( $opts['hosted'] ) ? ' is-hosted' : '' ) . ( isset( $opts['body_class'] ) && '' !== (string) $opts['body_class'] ? ' ' . (string) $opts['body_class'] : '' );
-		return '<section class="' . esc_attr( $class ) . '"' . ( '' !== $dom ? ' id="' . esc_attr( $dom ) . '" aria-labelledby="' . esc_attr( $dom ) . '-title"' : '' ) . ( '' !== $entry ? ' data-ra-card="' . esc_attr( $entry ) . '"' : '' ) . self::attrs( is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array() ) . '>'
-			. '<header class="rooster-admin-card__head">' . ( '' !== $icon ? Icons::svg( $icon, 18, 'rooster-admin-card__icon' ) : '' ) . '<' . $h . ' class="rooster-admin-card__title"' . ( '' !== $dom ? ' id="' . esc_attr( $dom ) . '-title"' : '' ) . '>' . esc_html( $title ) . '</' . $h . '>' . $meta . $tools . (string) ( $opts['dismiss'] ?? '' ) . (string) ( $opts['pin'] ?? '' ) . '</header>'
+		$split = self::split_class( $opts['attrs'] ?? null );
+		return '<section class="' . esc_attr( $class ) . $split[0] . '"' . ( '' !== $dom ? ' id="' . esc_attr( $dom ) . '" aria-labelledby="' . esc_attr( $dom ) . '-title"' : '' ) . ( '' !== $entry ? ' data-ra-card="' . esc_attr( $entry ) . '"' : '' ) . self::attrs( $split[1] ) . '>'
+			. '<header class="rooster-admin-card__head">' . ( '' !== $icon ? Icons::svg( $icon, 18, 'rooster-admin-card__icon' ) : '' ) . '<' . $h . ' class="rooster-admin-card__title"' . ( '' !== $dom ? ' id="' . esc_attr( $dom ) . '-title"' : '' ) . '>' . esc_html( $title ) . '</' . $h . '>' . $meta . $tools . (string) ( $opts['dismiss'] ?? '' ) . $pin . '</header>'
 			. '<div class="' . esc_attr( $body ) . '">' . ( isset( $opts['description'] ) && '' !== (string) $opts['description'] ? '<p class="rooster-admin-card__desc' . ( ! empty( $opts['essential'] ) ? ' is-essential' : '' ) . '">' . esc_html( (string) $opts['description'] ) . '</p>' : '' );
 	}
 
@@ -2320,16 +2361,45 @@ final class Ui {
 			. ( '' !== (string) ( $opts['description'] ?? '' ) ? '<p class="rooster-admin-card__desc">' . esc_html( (string) $opts['description'] ) . '</p>' : '' );
 	}
 
-	public static function card_footer(): string {
-		return '</div><div class="rooster-admin-card__footer">';
+	public static function card_footer( array $opts = array() ): string {
+		if ( empty( $opts['sticky'] ) ) {
+			return '</div><div class="rooster-admin-card__footer">';
+		}
+		$text = (string) ( $opts['text'] ?? __( 'Unsaved changes', 'rooster-lms' ) );
+		return '</div><div class="rooster-admin-card__footer is-sticky" data-ra-dirty-footer hidden><span class="rooster-admin-card__dirty" role="status" data-ra-dirty-text>' . esc_html( $text ) . '</span>';
 	}
 
 	public static function card_close(): string {
 		return '</div></section>';
 	}
 
+	public static function fold( string $title, string $body, array $opts = array() ): string {
+		$attrs = array(
+			'class' => trim( 'rooster-admin-fold ' . (string) ( $opts['class'] ?? '' ) ),
+			'id'    => '' !== (string) ( $opts['id'] ?? '' ) ? (string) $opts['id'] : null,
+			'open'  => ! empty( $opts['open'] ),
+		);
+		$icon  = (string) ( $opts['icon'] ?? '' );
+		return '<details' . self::attrs( self::merge_attrs( $attrs, $opts['attrs'] ?? null ) ) . '><summary class="rooster-admin-fold__summary">'
+			. ( '' !== $icon ? Icons::svg( $icon, 16 ) : '' ) . '<span>' . esc_html( $title ) . '</span>' . (string) ( $opts['meta'] ?? '' )
+			. Icons::svg( 'chevron-right', 16, 'rooster-admin-icon rooster-admin-icon--chevron' ) . '</summary>' . $body . '</details>';
+	}
+
+	public static function quote( string $text, array $opts = array() ): string {
+		$body = '' !== (string) ( $opts['html'] ?? '' ) ? (string) $opts['html'] : implode( '', array_map( static fn( string $p ): string => '<p>' . nl2br( esc_html( trim( $p ) ) ) . '</p>', array_filter( (array) preg_split( '/\R\s*\R/', trim( $text ) ), static fn( $p ): bool => '' !== trim( (string) $p ) ) ) );
+		$cite = (string) ( $opts['cite'] ?? '' );
+		$attrs = self::merge_attrs(
+			array(
+				'class' => 'rooster-admin-quote',
+				'id'    => '' !== (string) ( $opts['id'] ?? '' ) ? (string) $opts['id'] : null,
+			),
+			$opts['attrs'] ?? null
+		);
+		return '<blockquote' . self::attrs( $attrs ) . '>' . $body . ( '' !== $cite ? '<footer class="rooster-admin-quote__cite">' . esc_html( $cite ) . '</footer>' : '' ) . '</blockquote>';
+	}
+
 	public static function card( string $title, string $body, array $opts = array() ): string {
-		$footer = isset( $opts['footer'] ) && '' !== (string) $opts['footer'] ? self::card_footer() . (string) $opts['footer'] : '';
+		$footer = isset( $opts['footer'] ) && '' !== (string) $opts['footer'] ? self::card_footer( is_array( $opts['footer_opts'] ?? null ) ? $opts['footer_opts'] : array() ) . (string) $opts['footer'] : '';
 		return self::card_open( $title, $opts ) . $body . $footer . self::card_close();
 	}
 
@@ -2342,7 +2412,7 @@ final class Ui {
 			$attrs['id'] = (string) $opts['id'];
 		}
 		$attrs['data-rooster-ui'] = $ui;
-		$attrs                   += is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array();
+		$attrs                    = self::merge_attrs( $attrs, $opts['attrs'] ?? null );
 		return '<' . $tag . self::attrs( $attrs ) . '>' . $body . '</' . $tag . '>';
 	}
 

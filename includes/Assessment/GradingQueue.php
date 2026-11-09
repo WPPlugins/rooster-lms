@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class GradingQueue {
 
-	public function page( GradingScope $scope, int $org_id = 0, int $course_id = 0, string $after = '', int $limit = 50, int $offset = 0 ): array {
+	public function page( GradingScope $scope, int|array $org_id = 0, int|array $course_id = 0, string $after = '', int $limit = 50, int $offset = 0 ): array {
 		$limit = max( 1, min( 50, $limit ) );
 		$empty = array(
 			'rows' => array(),
@@ -50,7 +50,7 @@ final class GradingQueue {
 		);
 	}
 
-	public function count( GradingScope $scope, int $org_id = 0, int $course_id = 0 ): int {
+	public function count( GradingScope $scope, int|array $org_id = 0, int|array $course_id = 0 ): int {
 		$parts = self::parts( $scope, $org_id, $course_id );
 		if ( null === $parts ) {
 			return 0;
@@ -60,24 +60,33 @@ final class GradingQueue {
 		return (int) Db::value( SqlPart::of( 'SELECT COUNT(*) FROM %i a', Db::table( 'attempts' ) )->add( $join->add( ' WHERE ' )->add( $where ) ) );
 	}
 
-	private static function parts( GradingScope $scope, int $org_id, int $course_id ): ?array {
+	private static function parts( GradingScope $scope, int|array $org_id, int|array $course_id ): ?array {
 		if ( $scope->is_empty() ) {
 			return null;
 		}
-		if ( $org_id > 0 && ! $scope->covers( $org_id ) ) {
+		$orgs    = self::ids( $org_id );
+		$courses = self::ids( $course_id );
+		if ( array() !== $orgs ) {
+			$orgs = array_values( array_filter( $orgs, array( $scope, 'covers' ) ) );
+			if ( array() === $orgs ) {
+				return null;
+			}
+		}
+		if ( array() !== $courses && ! $scope->site && array() === $orgs && array() === array_intersect( $courses, $scope->course_ids ) && array() === $scope->org_ids && array() === $scope->units ) {
 			return null;
 		}
-		if ( $course_id > 0 && ! $scope->site && $org_id <= 0 && ! in_array( $course_id, $scope->course_ids, true ) && array() === $scope->org_ids && array() === $scope->units ) {
-			return null;
-		}
-		return self::filter( $scope, $org_id, $course_id );
+		return self::filter( $scope, $orgs, $courses );
+	}
+
+	private static function ids( int|array $ids ): array {
+		return array_values( array_unique( array_filter( array_map( 'intval', (array) $ids ), static fn( int $id ): bool => $id > 0 ) ) );
 	}
 
 	public function pending_count( GradingScope $scope, int $viewer_id = 0 ): int {
 		if ( $scope->is_empty() ) {
 			return 0;
 		}
-		$filter = self::filter( $scope, 0, 0 );
+		$filter = self::filter( $scope, array(), array() );
 		if ( null === $filter ) {
 			return 0;
 		}
@@ -94,7 +103,7 @@ final class GradingQueue {
 			'quizzes'     => 0,
 			'assignments' => 0,
 		);
-		$filter = $scope->is_empty() ? null : self::filter( $scope, 0, 0 );
+		$filter = $scope->is_empty() ? null : self::filter( $scope, array(), array() );
 		if ( null === $filter ) {
 			return $out;
 		}
@@ -126,23 +135,32 @@ final class GradingQueue {
 		);
 	}
 
-	private static function filter( GradingScope $scope, int $org_id, int $course_id ): ?array {
+	private static function filter( GradingScope $scope, array $org_ids, array $course_ids ): ?array {
 		global $wpdb;
 		$where = SqlPart::of( 'a.status = %d', AttemptStatus::NEEDS_REVIEW->value );
 		$join = SqlPart::of( '' );
 		$multi = $scope->site ? array() : Services::grade_access()->multi_org_of( $scope );
-		if ( $course_id > 0 ) {
-			$where = $where->add( SqlPart::of( ' AND a.course_id = %d', $course_id ) );
+		if ( 1 === count( $course_ids ) ) {
+			$where = $where->add( SqlPart::of( ' AND a.course_id = %d', $course_ids[0] ) );
+		} elseif ( array() !== $course_ids ) {
+			$where = $where->add( SqlPart::of( ' AND a.course_id IN (' )->add( SqlPart::in_list( $course_ids ) )->add( ')' ) );
 		}
-		if ( $org_id > 0 ) {
+		if ( 1 === count( $org_ids ) ) {
+			$org_id = $org_ids[0];
 			$join   = SqlPart::of( ' JOIN %i m ON m.org_id = %d AND m.user_id = a.user_id AND m.left_at IS NULL JOIN %i g ON g.org_id = m.org_id AND g.user_id = a.user_id AND g.course_id = a.course_id AND g.revoked_at IS NULL', Db::table( 'org_members' ), $org_id, Db::table( 'grants' ) );
-			$where = $where->add( $scope->member_where( $org_id, 'm.location_id' ) );
-			$where = $where->add( SteeredAttempts::for_org( 'a', $org_id, in_array( $org_id, $multi, true ) ) );
+			$where  = $where->add( $scope->member_where( $org_id, 'm.location_id' ) );
+			$where  = $where->add( SteeredAttempts::for_org( 'a', $org_id, in_array( $org_id, $multi, true ) ) );
+		} elseif ( array() !== $org_ids ) {
+			$each = array();
+			foreach ( $org_ids as $org_id ) {
+				$each[] = SqlPart::of( '( m.org_id = %d', $org_id )->add( $scope->member_where( $org_id, 'm.location_id' ) )->add( SteeredAttempts::for_org( 'a', $org_id, in_array( $org_id, $multi, true ) ) )->add( ' )' );
+			}
+			$where = $where->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i m JOIN %i g ON g.org_id = m.org_id AND g.user_id = m.user_id AND g.course_id = a.course_id AND g.revoked_at IS NULL WHERE m.user_id = a.user_id AND m.left_at IS NULL AND ( ', Db::table( 'org_members' ), Db::table( 'grants' ) ) )->add( SqlPart::join( ' OR ', $each ) )->add( ' ) )' );
 		} elseif ( ! $scope->site ) {
 			$parts   = array();
 			$courses = CourseRepository::ids( $scope->course_ids );
-			if ( $course_id > 0 ) {
-				$courses = in_array( $course_id, $courses, true ) ? array( $course_id ) : array();
+			if ( array() !== $course_ids ) {
+				$courses = array_values( array_intersect( $courses, $course_ids ) );
 			}
 			if ( array() !== $courses ) {
 				$parts[] = SqlPart::of( 'a.course_id IN (' . implode( ',', array_fill( 0, count( $courses ), '%d' ) ) . ')', $courses );

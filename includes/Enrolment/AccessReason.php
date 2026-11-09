@@ -37,6 +37,8 @@ enum AccessReason: string {
 
 	case NOT_LAUNCHED = 'not_launched';
 
+	case COURSE_ARCHIVED = 'course_archived';
+
 	public function is_staff(): bool {
 		return self::STAFF === $this || self::MANAGER === $this;
 	}
@@ -45,7 +47,7 @@ enum AccessReason: string {
 		return match ( $this ) {
 			self::NOT_ENROLLED, self::ENROLMENT_ENDED, self::ENROLMENT_EXPIRED, self::NOT_LOGGED_IN => \RoosterLMS\Domain\ErrorCode::NOT_ENROLLED,
 			self::LOCKED_SEQUENCE, self::LOCKED_DATE, self::LOCKED_PREREQUISITE, self::NOT_LAUNCHED => \RoosterLMS\Domain\ErrorCode::LOCKED,
-			self::CONTENT_CONTROLLED, self::NOT_IN_PROGRAMME, self::NOT_IN_SCOPE, self::OFFERING_CLOSED => \RoosterLMS\Domain\ErrorCode::FORBIDDEN,
+			self::CONTENT_CONTROLLED, self::NOT_IN_PROGRAMME, self::NOT_IN_SCOPE, self::OFFERING_CLOSED, self::COURSE_ARCHIVED => \RoosterLMS\Domain\ErrorCode::FORBIDDEN,
 			default => \RoosterLMS\Domain\ErrorCode::NOT_FOUND,
 		};
 	}

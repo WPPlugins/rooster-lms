@@ -116,28 +116,58 @@ final class TemplatesPage {
 			$labels = self::names( $masters );
 			$state  = array() === $masters ? array() : EditLanguage::state( TextObject::TEMPLATE, array_combine( array_map( static fn( AccessTemplate $t ): int => $t->id, $masters ), array_map( static fn( AccessTemplate $t ): string => $t->name, $masters ) ) );
 			foreach ( $masters as $master ) {
-				$grid   = AdminModule::page_url( AdminModule::TEMPLATES_SLUG, array( 'template' => $master->id ) );
-				$label  = $labels[ $master->id ] ?? $master->name;
-				$form   = 'rooster-lms-tpl-rename-form-' . $master->id;
-				$forms .= '<form id="' . esc_attr( $form ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . AdminPost::fields( 'rooster_lms_template_rename', $master->id ) . NameFields::hidden() . '</form>';
-				$html   = '<tr data-template="' . esc_attr( (string) $master->id ) . '">' . DataTable::check_cell( $master->id, JobRolesPage::select_label( $label ) )
+				$grid  = AdminModule::page_url( AdminModule::TEMPLATES_SLUG, array( 'template' => $master->id ) );
+				$label = $labels[ $master->id ] ?? $master->name;
+				$form  = 'rooster-lms-tpl-rename-form-' . $master->id;
+				$html  = '<tr data-template="' . esc_attr( (string) $master->id ) . '">' . DataTable::check_cell( $master->id, JobRolesPage::select_label( $label ) )
 					. '<td><a href="' . esc_url( EditLanguage::link( $grid ) ) . '">' . esc_html( $label ) . '</a>' . RowActions::html( self::row_actions( $master, $label ) ) . '</td>' . EditLanguage::cell( $state, $master->id, $grid );
-				$html  .= '<td>' . esc_html( Format::date( $master->updated_at ) ) . '</td><td>';
-				$html  .= sprintf(
-					'<label class="screen-reader-text" for="rooster-lms-tpl-name-%1$d">%2$s</label><input type="text" id="rooster-lms-tpl-name-%1$d" name="name" maxlength="190" form="%5$s"%4$s value="%3$s" /> ',
+				$html .= '<td>' . esc_html( Format::date( $master->updated_at ) ) . '</td><td>';
+				$input = sprintf(
+					'<input type="text" id="rooster-lms-tpl-name-%1$d" name="name" maxlength="190" form="%4$s" class="%5$s"%3$s value="%2$s" />',
 					(int) $master->id,
-					esc_html__( 'Name', 'rooster-lms' ),
 					esc_attr( NameFields::value( TextObject::TEMPLATE, $master->id, $master->name ) ),
 					NameFields::edits_stored() ? ' required' : '',
-					esc_attr( $form )
-				) . Ui::button(
-					__( 'Rename', 'rooster-lms' ),
-					'secondary',
-					array(
-						'type' => 'submit',
-						'form' => $form,
-					)
+					esc_attr( $form ),
+					esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) )
 				);
+				if ( Ui::kit_markup() && class_exists( '\\Rooster\\Admin\\Ui' ) ) {
+					$dialog = $form . '-dialog';
+					$forms .= \Rooster\Admin\Ui::dialog(
+						$dialog,
+						/* translators: %s: the master template's name. */
+						sprintf( __( 'Rename %s', 'rooster-lms' ), $label ),
+						AdminPost::fields( 'rooster_lms_template_rename', $master->id ) . NameFields::hidden()
+							. Card::rows_html( array( Field::row( __( 'Name', 'rooster-lms' ), str_replace( ' form="' . esc_attr( $form ) . '"', '', $input ), '', array( 'for' => 'rooster-lms-tpl-name-' . $master->id ) ) ) ),
+						array(
+							'confirm' => __( 'Rename', 'rooster-lms' ),
+							'form'    => array(
+								'action' => admin_url( 'admin-post.php' ),
+								'method' => 'post',
+							),
+						)
+					);
+					$html .= \Rooster\Admin\Ui::button(
+						__( 'Rename', 'rooster-lms' ),
+						array(
+							'variant' => 'outline',
+							'size'    => 'sm',
+							'attrs'   => array(
+								'data-ra-dialog' => $dialog,
+								'aria-haspopup'  => 'dialog',
+							),
+						)
+					);
+				} else {
+					$forms .= '<form id="' . esc_attr( $form ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . AdminPost::fields( 'rooster_lms_template_rename', $master->id ) . NameFields::hidden() . '</form>';
+					$html  .= '<label class="screen-reader-text" for="rooster-lms-tpl-name-' . (int) $master->id . '">' . esc_html__( 'Name', 'rooster-lms' ) . '</label>' . $input . ' ' . Ui::button(
+						__( 'Rename', 'rooster-lms' ),
+						'secondary',
+						array(
+							'type' => 'submit',
+							'form' => $form,
+						)
+					);
+				}
 				$rows[] = StaticTable::row_of(
 					$html . '</td></tr>',
 					array(
@@ -428,18 +458,36 @@ final class TemplatesPage {
 				'host' => true,
 			)
 		);
-		echo wp_kses( AdminPost::form( 'rooster_lms_template_rules', $template->id, $fields, 'rooster-lms-grid-form' ), Kses::admin() );
+		$sticky = Ui::kit_markup();
+		$form   = 'rooster-lms-grid-form-' . $template->id;
+		$save   = Ui::button( __( 'Save changes', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) + ( $sticky ? array( 'form' => $form ) : array() ) );
+		echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $form ) . '" ', AdminPost::form( 'rooster_lms_template_rules', $template->id, $fields, 'rooster-lms-grid-form' ) ), Kses::admin() );
 		echo wp_kses(
 			AccessMatrix::render(
 				$data,
 				array(
 					'post' => true,
-					'save' => Ui::button( __( 'Save changes', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ),
+					'save' => $save,
+					'bar'  => ! $sticky,
 				)
 			),
 			Kses::admin()
 		);
 		echo '</form>';
+		if ( $sticky ) {
+			Card::footer( array( 'sticky' => true ) );
+			echo wp_kses(
+				Ui::button(
+					__( 'Discard', 'rooster-lms' ),
+					'outline',
+					array(
+						'type'                   => 'button',
+						'data-rl-matrix-discard' => '1',
+					)
+				) . $save,
+				Kses::admin()
+			);
+		}
 		Card::close();
 		Page::close();
 	}

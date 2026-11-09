@@ -18,9 +18,10 @@ final class Placeholders {
 			'recipient'    => array(
 				'label'  => __( 'Recipient', 'rooster-lms' ),
 				'fields' => array(
-					'first_name' => __( 'First name', 'rooster-lms' ),
-					'last_name'  => __( 'Last name', 'rooster-lms' ),
-					'name'       => __( 'Full name', 'rooster-lms' ),
+					'first_name'    => __( 'First name', 'rooster-lms' ),
+					'greeting_name' => __( 'First name as a greeting uses it (in Greek, the vocative)', 'rooster-lms' ),
+					'last_name'     => __( 'Last name', 'rooster-lms' ),
+					'name'          => __( 'Full name', 'rooster-lms' ),
 				),
 			),
 			'learner'      => array(
@@ -168,6 +169,7 @@ final class Placeholders {
 		$home  = home_url( '/' );
 		return array(
 			'recipient.first_name'              => __( 'Maria', 'rooster-lms' ),
+			'recipient.greeting_name'           => \RoosterLMS\I18n\Greeting::name( __( 'Maria', 'rooster-lms' ) ),
 			'recipient.last_name'               => __( 'Papadopoulou', 'rooster-lms' ),
 			'recipient.name'                    => __( 'Maria Papadopoulou', 'rooster-lms' ),
 			'learner.first_name'                => __( 'Maria', 'rooster-lms' ),
@@ -198,7 +200,7 @@ final class Placeholders {
 			'learner.manager_title'             => __( 'Department head', 'rooster-lms' ),
 			'plan.name'                         => __( 'Team plan', 'rooster-lms' ),
 			'plan.ends_on'                      => (string) wp_date( (string) get_option( 'date_format', 'j F Y' ), $start + 6 * DAY_IN_SECONDS, $zone ),
-			'plan.status'                       => __( 'grace', 'rooster-lms' ),
+			'plan.status'                       => \RoosterLMS\S1b\OrgPlan::status_label( \RoosterLMS\Plans\AssignmentStatus::GRACE ),
 			'plan.days'                         => '7',
 			'order.number'                      => '1234',
 			'order.total'                       => '€90.00',

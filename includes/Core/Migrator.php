@@ -29,6 +29,8 @@ final class Migrator {
 
 	private const AQ_CHUNK = 500;
 
+	public const INVITEES_CHUNK = 2000;
+
 	public const RULES_OPTION = 'rooster_lms_rewrite_rules';
 
 	public const REWRITE_RULES = 5;
@@ -73,16 +75,12 @@ final class Migrator {
 		}
 		try {
 			$from = self::installed_version();
-			foreach ( self::before_install() as $version => $step ) {
-				if ( $version > $from && $version <= Schema::VERSION ) {
-					$step();
-				}
+			foreach ( self::due( self::before_install(), $from ) as $step ) {
+				$step();
 			}
 			Schema::install();
-			foreach ( self::steps() as $version => $step ) {
-				if ( $version > $from && $version <= Schema::VERSION ) {
-					$step();
-				}
+			foreach ( self::due( self::steps(), $from ) as $step ) {
+				$step();
 			}
 			if ( array() !== Schema::missing_tables() ) {
 				return false;
@@ -336,6 +334,19 @@ final class Migrator {
 					}
 				}
 			},
+			45 => static function (): void {},
+			46 => static function (): void {
+				self::step_46();
+			},
+			47 => static function (): void {},
+			48 => static function (): void {},
+			49 => static function (): void {
+				self::expired_enrolments();
+				foreach ( array( \RoosterLMS\Points\PointsEvent::CERTIFICATE_ISSUED, \RoosterLMS\Points\PointsEvent::ATTENDANCE_CERTIFICATE ) as $event ) {
+					Db::query( 'INSERT IGNORE INTO %i (event, points, state, updated_at) VALUES (%d, 0, 1, %s)', Schema::table( 'points_rules' ), $event->value, gmdate( 'Y-m-d H:i:s' ) );
+				}
+				Services::points_repo()->forget();
+			},
 			14 => static function (): void {
 			},
 		);
@@ -566,6 +577,31 @@ final class Migrator {
 		}
 	}
 
+	private static function due( array $steps, int $from ): array {
+		$steps = array_filter( $steps, static fn( int $version ): bool => $version > $from && $version <= Schema::VERSION, ARRAY_FILTER_USE_KEY );
+		ksort( $steps, SORT_NUMERIC );
+		return $steps;
+	}
+
+	public static function pending_steps( int $from ): array {
+		return array_keys( self::due( self::steps(), $from ) );
+	}
+
+	private static function step_46(): void {
+		$table = Schema::table( 'invitees' );
+		$after = 0;
+		do {
+			$ids = Db::col( 'SELECT id FROM %i WHERE id > %d ORDER BY id LIMIT %d', $table, $after, self::INVITEES_CHUNK );
+			if ( array() === $ids ) {
+				return;
+			}
+			$last = (int) end( $ids );
+			$full = count( $ids ) === self::INVITEES_CHUNK;
+			Db::query( "UPDATE %i SET state = %d WHERE id > %d AND id <= %d AND user_id = 0 AND email = '' AND state IN (%d, %d) AND email_hash = SHA2( CONCAT( %s, id ), 256 )", $table, \RoosterLMS\Invitations\InviteeState::ERASED->value, $after, $last, \RoosterLMS\Invitations\InviteeState::QUEUED->value, \RoosterLMS\Invitations\InviteeState::FAILED->value, 'erased:' );
+			$after = $last;
+		} while ( $full );
+	}
+
 	private static function before_install(): array {
 		return array(
 			43 => static function (): void {
@@ -759,6 +795,28 @@ final class Migrator {
 	public const REGF_COUNTS_OPTION = 'rooster_lms_regf_step32';
 
 	private const REGF_CHUNK = 500;
+
+	private const EXPIRED_CHUNK = 5000;
+
+	public static function expired_enrolments(): void {
+		$max = (int) Db::value( 'SELECT COALESCE(MAX(id), 0) FROM %i', Schema::table( 'enrolments' ) );
+		for ( $after = 0; $after < $max; $after += self::EXPIRED_CHUNK ) {
+			Db::query(
+				'UPDATE %i e SET e.status = %d WHERE e.id > %d AND e.id <= %d AND e.status = %d AND e.ended_at IS NOT NULL AND ('
+				. ' EXISTS ( SELECT 1 FROM %i g WHERE g.user_id = e.user_id AND g.course_id = e.course_id AND g.revoked_at = e.ended_at AND g.expires_at IS NOT NULL AND g.expires_at <= g.revoked_at )'
+				. ' OR EXISTS ( SELECT 1 FROM %i s JOIN %i a ON a.id = s.assignment_id AND a.status = %d WHERE s.user_id = e.user_id AND s.course_id = e.course_id AND s.suspended_at = e.ended_at ) )',
+				Schema::table( 'enrolments' ),
+				\RoosterLMS\Enrolment\EnrolmentStatus::EXPIRED->value,
+				$after,
+				$after + self::EXPIRED_CHUNK,
+				\RoosterLMS\Enrolment\EnrolmentStatus::ENDED->value,
+				Schema::table( 'grants' ),
+				Schema::table( 'plan_suspensions' ),
+				Schema::table( 'plan_assignments' ),
+				\RoosterLMS\Plans\AssignmentStatus::LAPSED->value
+			);
+		}
+	}
 
 	private static function step_32(): void {
 		global $wpdb;

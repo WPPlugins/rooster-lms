@@ -66,7 +66,7 @@ final class Editor {
 		$version    = (string) ( $asset['version'] ?? ROOSTER_LMS_VERSION );
 		if ( ! wp_script_is( self::SCRIPT, 'registered' ) ) {
 			wp_register_script( self::SCRIPT, plugins_url( 'build/h5p/editor.js', ROOSTER_LMS_FILE ), array_values( array_unique( array_merge( (array) ( $asset['dependencies'] ?? array() ), array( 'jquery' ), Player::JQUERY_UI ) ) ), $version, true );
-			wp_register_style( self::STYLE, plugins_url( 'assets/css/h5p-editor.css', ROOSTER_LMS_FILE ), array(), \RoosterLMS\UI\Assets::ver( 'css/h5p-editor.css' ) );
+			wp_register_style( self::STYLE, plugins_url( 'assets/css/h5p-editor.css', ROOSTER_LMS_FILE ), array(), \RoosterLMS\UI\Assets::ver( '../css/h5p-editor.css' ) );
 		}
 		wp_enqueue_script( self::SCRIPT );
 		wp_enqueue_style( self::STYLE );

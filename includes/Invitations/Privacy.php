@@ -224,7 +224,14 @@ final class Privacy {
 			$where[] = SqlPart::of( 'user_id = %d', $user_id );
 		}
 		\RoosterLMS\Attendance\GuestCheckins::delete_where( SqlPart::of( '( i.' )->add( SqlPart::join( ' OR i.', $where ) )->add( ' )' ) );
-		$sql = SqlPart::of( "UPDATE %i SET user_id = 0, email = '', first_name = '', last_name = '', lang = '', token_hash = NULL, token_seed = NULL, token_expires_at = NULL, email_hash = SHA2( CONCAT( %s, id ), 256 ) WHERE ", Db::table( 'invitees' ), 'erased:' )->add( '( ' )->add( SqlPart::join( ' OR ', $where ) )->add( ' )' );
+		$sql = SqlPart::of(
+			"UPDATE %i SET user_id = 0, email = '', first_name = '', last_name = '', lang = '', token_hash = NULL, token_seed = NULL, token_expires_at = NULL, email_hash = SHA2( CONCAT( %s, id ), 256 ), state = CASE WHEN state IN (%d, %d) THEN %d ELSE state END WHERE ",
+			Db::table( 'invitees' ),
+			'erased:',
+			InviteeState::QUEUED->value,
+			InviteeState::FAILED->value,
+			InviteeState::ERASED->value
+		)->add( '( ' )->add( SqlPart::join( ' OR ', $where ) )->add( ' )' );
 		return max( 0, Db::query( $sql ) );
 	}
 }

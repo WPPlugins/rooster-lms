@@ -51,6 +51,19 @@ final class SqlPart {
 		return new self( ' AND ' . $ident . $marks, ...array_merge( $parts, $ids ) );
 	}
 
+	public static function or_none( string $column, ?self $ids, bool $none ): self {
+		$parts = explode( '.', $column, 2 );
+		$ident = 2 === count( $parts ) ? '%i.%i' : '%i';
+		$empty = new self( '( ' . $ident . ' IS NULL OR ' . $ident . ' = 0 )', ...array_merge( $parts, $parts ) );
+		if ( null === $ids ) {
+			return $none ? ( new self( ' AND ' ) )->add( $empty ) : new self();
+		}
+		if ( ! $none || $ids->is_empty() ) {
+			return $ids;
+		}
+		return ( new self( ' AND ( ' ) )->add( $empty )->add( ' OR ( ' )->add( $ids->strip_prefix( ' AND ' ) )->add( ' ) )' );
+	}
+
 	public static function in_list( array $values, string $mark = '%d' ): self {
 		$values = array_values( $values );
 		$mark   = '%s' === $mark ? '%s' : '%d';

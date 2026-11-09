@@ -558,8 +558,7 @@ final class OrgWizardPage {
 		);
 		$html = '<select id="rooster-lms-ow-managers" name="managers[]" multiple class="rooster-lms-multiselect" aria-describedby="rooster-lms-ow-managers-help"'
 			. ' data-placeholder="' . esc_attr__( 'Search users…', 'rooster-lms' ) . '"'
-			. ' data-rl-search="' . esc_attr( $url ) . '" data-rl-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"'
-			. ' data-rl-search-items="" data-rl-search-value="id" data-rl-search-label="name" data-rl-search-meta="email">';
+			. \RoosterLMS\UI\Ui::search_attr( $url, array( 'meta' => 'email' ) ) . '>';
 		if ( array() !== $user_ids ) {
 			$users = get_users(
 				array(
@@ -774,9 +773,11 @@ final class OrgWizardPage {
 				$status = $case;
 			}
 		}
+		$wizard = $shown->id === $result_id ? $shown : Services::runs()->get( $result_id );
+		$errors = null !== $wizard && $wizard->ended_with_errors() ? $wizard->errors() : 0;
 		if ( ! empty( $result['undone'] ) ) {
 			echo wp_kses( Ui::notice( __( 'This run was undone.', 'rooster-lms' ), 'info' ), Kses::admin() );
-		} elseif ( RunStatus::DONE === $status ) {
+		} elseif ( RunStatus::DONE === $status || $errors > 0 ) {
 			$new      = (int) ( $totals['orgs_new'] ?? 0 );
 			$existing = (int) ( $totals['orgs_existing'] ?? 0 );
 			$text     = sprintf(
@@ -787,7 +788,14 @@ final class OrgWizardPage {
 				Format::number( (int) ( $totals['memberships'] ?? 0 ) ),
 				Format::number( (int) ( $totals['courses'] ?? 0 ) )
 			);
-			echo wp_kses( Ui::notice( $text, 'success' ), Kses::admin() );
+			if ( $errors > 0 ) {
+				$text .= ' ' . sprintf(
+					/* translators: %s: number of steps. */
+					_n( '%s step could not be done: the findings below say which.', '%s steps could not be done: the findings below say which.', $errors, 'rooster-lms' ),
+					Format::number( $errors )
+				);
+			}
+			echo wp_kses( Ui::notice( $text, $errors > 0 ? 'warning' : 'success' ), Kses::admin() );
 		} else {
 			/* translators: %s: the run's status, e.g. "Cancelled". */
 			echo wp_kses( Ui::notice( sprintf( __( 'The run ended: %s. What it did so far stays done.', 'rooster-lms' ), RunView::status_label( $status ) ), 'warning' ), Kses::admin() );

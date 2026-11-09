@@ -555,7 +555,7 @@ final class PlansPage {
 				__( 'Write the texts', 'rooster-lms' ),
 				'outline',
 				array(
-					'href' => admin_url( 'post-new.php?post_type=' . PlansModule::POST_TYPE ),
+					'href' => \RoosterLMS\Admin\RowActions::url( PlanHandlers::TEXTS, $plan->id, array( 'lang' => $lang ) ),
 					'size' => 'sm',
 				)
 			);
@@ -594,9 +594,10 @@ final class PlansPage {
 		$set     = Services::plan_repo()->courses( $plan->id );
 		$ids     = Services::course_repo()->active_ids( self::COURSE_LIMIT );
 		$ids     = array_values( array_unique( array_merge( $ids, $set['courses'] ) ) );
-		$courses = array();
+		$courses  = array();
+		$archived = Services::course_repo()->archived_ids( $set['courses'] );
 		foreach ( Services::posts()->titles( ObjectType::COURSE, $ids, $lang ) as $id => $entry ) {
-			$courses[ (int) $id ] = (string) $entry['title'];
+			$courses[ (int) $id ] = (string) $entry['title'] . ( isset( $archived[ (int) $id ] ) ? ' ' . __( '(archived)', 'rooster-lms' ) : '' );
 		}
 		$courses = \RoosterLMS\I18n\Fold::sort_titles( $courses );
 		$control = '<select id="rooster-lms-plan-courses" name="courses[]" multiple size="8" class="rooster-lms-multiselect" data-placeholder="' . esc_attr__( 'Search courses…', 'rooster-lms' ) . '" aria-describedby="rooster-lms-plan-courses-help">';
@@ -730,7 +731,7 @@ final class PlansPage {
 				array(
 					Field::row(
 						__( 'Person', 'rooster-lms' ),
-						'<select id="rooster-lms-plan-user" name="user" required data-placeholder="' . esc_attr( $placeholder ) . '" data-rl-search="' . esc_attr( str_replace( '%7Bq%7D', '{q}', $url ) ) . '" data-rl-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '" data-rl-search-items="" data-rl-search-value="id" data-rl-search-label="name" data-rl-search-meta="email"><option value="">' . esc_html( $placeholder ) . '</option></select>',
+						'<select id="rooster-lms-plan-user" name="user" required data-placeholder="' . esc_attr( $placeholder ) . '"' . \RoosterLMS\UI\Ui::search_attr( $url, array( 'meta' => 'email' ) ) . '><option value="">' . esc_html( $placeholder ) . '</option></select>',
 						'',
 						array( 'for' => 'rooster-lms-plan-user' )
 					),

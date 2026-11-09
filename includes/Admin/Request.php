@@ -55,6 +55,10 @@ final class Request {
 		return isset( $_GET[ $key ] );
 	}
 
+	public static function translating(): bool {
+		return isset( $_GET['trid'] ) || isset( $_GET['from_post'] ) || isset( $_GET['new_lang'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a multilingual plugin's presence-only, read-only argument (see the docblock).
+	}
+
 	public static function int( string $key ): int {
 		$raw = self::raw( $key );
 		return null === $raw ? 0 : absint( $raw );
@@ -152,7 +156,11 @@ final class Request {
 
 	public static function check_referer( string $action, string $field = '_wpnonce' ): void {
 		check_admin_referer( $action, $field );
-		self::$verified = array( empty( $_POST ) ? 'get' : 'form', $field, $action );
+		self::$verified = array( self::is_link() ? 'get' : 'form', $field, $action );
+	}
+
+	public static function is_link(): bool {
+		return empty( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- presence only, no value: a read-only argument (see the docblock).
 	}
 
 	public static function check_referer_any( array $actions, string $field = '_wpnonce' ): string {
@@ -290,6 +298,11 @@ final class Request {
 
 	public static function posted_url( string $key ): string {
 		return (string) preg_replace( '/(?:%20)+$/', '', (string) self::field( $key, 'url' ) );
+	}
+
+	public static function posted_link( string $key, int $max = 500 ): string {
+		$url = self::posted_url( $key );
+		return '' !== $url ? $url : self::posted_text( $key, $max );
 	}
 
 	public static function posted_slug( string $key, int $max = 100 ): string {

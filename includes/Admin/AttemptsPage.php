@@ -155,15 +155,11 @@ final class AttemptsPage {
 		Card::close();
 	}
 
-	public static function page( int $unit_id, int $before, int $limit, ?AttemptStatus $status = null, int $offset = 0, int $user_id = 0 ): array {
+	public static function page( int $unit_id, int $before, int $limit, array $statuses = array(), int $offset = 0, array $user_ids = array() ): array {
 		global $wpdb;
-		$sql = SqlPart::of( 'SELECT * FROM %i WHERE unit_id = %d', Db::table( 'attempts' ), $unit_id );
-		if ( null !== $status ) {
-			$sql = $sql->add( SqlPart::of( ' AND status = %d', $status->value ) );
-		}
-		if ( $user_id > 0 ) {
-			$sql = $sql->add( SqlPart::of( ' AND user_id = %d', $user_id ) );
-		}
+		$sql = SqlPart::of( 'SELECT * FROM %i WHERE unit_id = %d', Db::table( 'attempts' ), $unit_id )
+			->add( SqlPart::and_in( 'status', array_map( static fn( AttemptStatus $s ): int => $s->value, $statuses ) ) )
+			->add( SqlPart::and_in( 'user_id', array_values( array_filter( array_map( 'intval', $user_ids ), static fn( int $id ): bool => $id > 0 ) ) ) );
 		if ( $before > 0 ) {
 			$sql = $sql->add( SqlPart::of( ' AND id < %d', $before ) );
 		}

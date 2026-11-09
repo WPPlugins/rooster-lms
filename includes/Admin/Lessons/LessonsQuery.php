@@ -16,6 +16,7 @@ use RoosterLMS\Data\SqlName;
 use RoosterLMS\Data\SqlPart;
 use RoosterLMS\I18n\Language;
 use RoosterLMS\I18n\Providers;
+use RoosterLMS\Import\Lms\TimeRules;
 use RoosterLMS\Progress\ProgressStatus;
 
 defined( 'ABSPATH' ) || exit;
@@ -41,6 +42,7 @@ final class LessonsQuery {
 		'all'       => array( 'publish', 'draft', 'pending', 'future', 'private' ),
 		'published' => array( 'publish', 'private' ),
 		'draft'     => array( 'draft', 'pending', 'future' ),
+		'archived'  => array( 'publish', 'draft', 'pending', 'future', 'private' ),
 		'trash'     => array( 'trash' ),
 	);
 
@@ -98,7 +100,7 @@ final class LessonsQuery {
 		$offset   = max( 0, $f->page - 1 ) * $per_page;
 		$rows     = Db::rows(
 
-				'SELECT u.id, u.unit_type, u.lesson_kind, u.home_post_id, u.state, p.post_title, p.post_status, p.post_author, p.post_date_gmt, p.post_modified_gmt, '
+				'SELECT u.id, u.unit_type, u.lesson_kind, u.home_post_id, u.state, p.post_title, p.post_status, p.post_author, p.post_date_gmt, p.post_date, p.post_modified_gmt, '
 				. '(SELECT pm.meta_value FROM %i pm WHERE pm.post_id = p.ID AND pm.meta_key = %s LIMIT 1) AS rl_edit_last, '
 				. '(SELECT GROUP_CONCAT(co.category_id ORDER BY c.tree_rank, c.id) FROM %i co JOIN %i c ON c.id = co.category_id AND c.state = 1 WHERE co.object_type = %d AND co.object_id = u.id) AS rl_cats, '
 				. '(SELECT MIN(c2.tree_rank) FROM %i co2 JOIN %i c2 ON c2.id = co2.category_id AND c2.state = 1 WHERE co2.object_type = %d AND co2.object_id = u.id) AS rl_rank, '
@@ -129,7 +131,7 @@ final class LessonsQuery {
 				'title'    => (string) $row['post_title'],
 				'status'   => (string) $row['post_status'],
 				'author'   => (int) $row['post_author'],
-				'created'  => (string) $row['post_date_gmt'],
+				'created'  => TimeRules::from_utc( $row['post_date_gmt'] ) ?? TimeRules::from_local( $row['post_date'] ) ?? '',
 				'modified' => (string) $row['post_modified_gmt'],
 				'editor'   => (int) ( $row['rl_edit_last'] ?? 0 ) > 0 ? (int) $row['rl_edit_last'] : (int) $row['post_author'],
 				'cats'     => null === $row['rl_cats'] || '' === (string) $row['rl_cats'] ? array() : array_map( 'intval', explode( ',', (string) $row['rl_cats'] ) ),
@@ -283,7 +285,7 @@ final class LessonsQuery {
 		global $wpdb;
 		$dir = 'desc' === $f->order ? 'DESC' : 'ASC';
 		return match ( $f->orderby ) {
-			'created' => 'p.post_date_gmt ' . $dir,
+			'created' => 'p.post_date ' . $dir,
 			'updated' => 'p.post_modified_gmt ' . $dir,
 			'editor' => '(SELECT eu.display_name FROM ' . esc_sql( $wpdb->users ) . ' eu WHERE eu.ID = COALESCE(rl_edit_last, p.post_author)) ' . $dir,
 			default => 'p.post_title ' . ( 'title' === $f->orderby ? $dir : 'ASC' ),
@@ -295,6 +297,10 @@ final class LessonsQuery {
 		$statuses = self::VIEWS[ $f->view ] ?? self::VIEWS['all'];
 		$sql      = array( 'p.post_type = %s', 'u.unit_type <> %d', 'p.post_status IN (' . implode( ',', array_fill( 0, count( $statuses ), '%s' ) ) . ')' );
 		$args     = array_merge( array( PostTypes::LESSON, UnitType::QUIZ->value ), $statuses );
+		if ( 'trash' !== $f->view ) {
+			$sql[]  = 'archived' === $f->view ? 'u.state = %d' : 'u.state <> %d';
+			$args[] = ObjectState::ARCHIVED->value;
+		}
 		if ( '' !== $f->type && isset( self::TYPES[ $f->type ] ) ) {
 			$pair   = self::TYPES[ $f->type ];
 			$sql[]  = 'u.unit_type = %d';
@@ -514,9 +520,10 @@ final class LessonsQuery {
 		global $wpdb;
 		$out                        = array_fill_keys( array_keys( self::VIEWS ), 0 );
 		list( $scope, $scope_args ) = self::scope_sql( $this->lesson_scope, 'u.home_post_id' );
-		foreach ( Db::rows( 'SELECT p.post_status, COUNT(*) AS n FROM %i u JOIN %i p ON p.ID = u.home_post_id WHERE p.post_type = %s AND u.unit_type <> %d' . $scope . ' GROUP BY p.post_status', array_merge( array( Db::table( 'units' ), $wpdb->posts, PostTypes::LESSON, UnitType::QUIZ->value ), $scope_args ) ) as $row ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the scope is constant SQL with placeholders (scope_sql()); every value is a replacement (one merged array).
+		foreach ( Db::rows( 'SELECT p.post_status, IF( u.state = %d, 1, 0 ) AS rl_archived, COUNT(*) AS n FROM %i u JOIN %i p ON p.ID = u.home_post_id WHERE p.post_type = %s AND u.unit_type <> %d' . $scope . ' GROUP BY p.post_status, rl_archived', array_merge( array( ObjectState::ARCHIVED->value, Db::table( 'units' ), $wpdb->posts, PostTypes::LESSON, UnitType::QUIZ->value ), $scope_args ) ) as $row ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- the scope is constant SQL with placeholders (scope_sql()); every value is a replacement (one merged array).
+			$archived = 1 === (int) $row['rl_archived'] && 'trash' !== (string) $row['post_status'];
 			foreach ( self::VIEWS as $view => $statuses ) {
-				if ( in_array( (string) $row['post_status'], $statuses, true ) ) {
+				if ( in_array( (string) $row['post_status'], $statuses, true ) && ( 'trash' === $view || ( 'archived' === $view ) === $archived ) ) {
 					$out[ $view ] += (int) $row['n'];
 				}
 			}

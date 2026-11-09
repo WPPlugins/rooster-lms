@@ -113,8 +113,8 @@ final class GradebookTable extends AdminTable {
 			$cohorts[ (string) (int) $row['id'] ] = (string) $row['name'];
 		}
 		return array(
-			new Filter( 'org', __( 'Organisation', 'rooster-lms' ), $orgs ),
-			new Filter( 'cohort', __( 'Cohort', 'rooster-lms' ), $cohorts ),
+			new Filter( 'org', __( 'Organisation', 'rooster-lms' ), $orgs, Filter::MULTI ),
+			new Filter( 'cohort', __( 'Cohort', 'rooster-lms' ), $cohorts, Filter::MULTI ),
 		);
 	}
 
@@ -157,14 +157,16 @@ final class GradebookTable extends AdminTable {
 		return self::user_can( $user_id, GradebookPage::CAP );
 	}
 
-	public function where( int $org, int $cohort, string $search ): SqlPart {
+	public function where( array $orgs, array $cohorts, string $search ): SqlPart {
 		global $wpdb;
-		$where = SqlPart::of( 'e.course_id = %d AND e.status <> %d', $this->course(), EnrolmentStatus::PENDING->value );
-		if ( $org > 0 ) {
-			$where = $where->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i m WHERE m.org_id = %d AND m.user_id = e.user_id AND m.left_at IS NULL )', Db::table( 'org_members' ), $org ) );
+		$orgs    = array_values( array_filter( array_map( 'intval', $orgs ), static fn( int $id ): bool => $id > 0 ) );
+		$cohorts = array_values( array_filter( array_map( 'intval', $cohorts ), static fn( int $id ): bool => $id > 0 ) );
+		$where   = SqlPart::of( 'e.course_id = %d AND e.status <> %d', $this->course(), EnrolmentStatus::PENDING->value );
+		if ( array() !== $orgs ) {
+			$where = $where->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i m WHERE m.user_id = e.user_id AND m.left_at IS NULL', Db::table( 'org_members' ) ) )->add( SqlPart::and_in( 'm.org_id', $orgs ) )->add( ' )' );
 		}
-		if ( $cohort > 0 ) {
-			$where = $where->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i cm WHERE cm.cohort_id = %d AND cm.user_id = e.user_id AND cm.left_at IS NULL )', Db::table( 'cohort_members' ), $cohort ) );
+		if ( array() !== $cohorts ) {
+			$where = $where->add( SqlPart::of( ' AND EXISTS ( SELECT 1 FROM %i cm WHERE cm.user_id = e.user_id AND cm.left_at IS NULL', Db::table( 'cohort_members' ) ) )->add( SqlPart::and_in( 'cm.cohort_id', $cohorts ) )->add( ' )' );
 		}
 		if ( '' !== $search ) {
 			$where = $where->add( SqlPart::of( ' AND u.display_name LIKE %s', '%' . $wpdb->esc_like( $search ) . '%' ) );
@@ -191,7 +193,7 @@ final class GradebookTable extends AdminTable {
 		if ( $this->course() <= 0 ) {
 			return new TablePage( array(), 0 );
 		}
-		$where = $this->where( (int) $q->filter( 'org' ), (int) $q->filter( 'cohort' ), $q->search );
+		$where = $this->where( $q->ints( 'org' ), $q->ints( 'cohort' ), $q->search );
 		$rows  = $this->learners( $where, $q->orderby, $q->order, $q->per_page, $q->offset() );
 		$total = $this->counted( $q, count( $rows ), static fn(): int => (int) Db::value( SqlPart::of( 'SELECT COUNT(*) FROM %i e JOIN %i u ON u.ID = e.user_id WHERE ', Db::table( 'enrolments' ), $wpdb->users )->add( $where ) ) );
 		$this->grid = $this->grid_of( $rows, array_keys( $this->shown_items() ) );

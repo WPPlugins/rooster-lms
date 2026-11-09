@@ -214,10 +214,10 @@ export default function SearchMaterials( {
 					>
 						{ picked.size
 							? sprintf(
-									/* translators: 1: number of lessons, 2: section title. */
+									/* translators: 1: number of lessons, quizzes and assignments, 2: section title. */
 									_n(
-										'Add %1$d to %2$s',
-										'Add %1$d to %2$s',
+										'Add %1$d item to %2$s',
+										'Add %1$d items to %2$s',
 										picked.size,
 										'rooster-lms'
 									),

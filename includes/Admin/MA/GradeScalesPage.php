@@ -141,7 +141,7 @@ final class GradeScalesPage {
 			array(
 				Field::row(
 					__( 'Name', 'rooster-lms' ),
-					'<input type="text" class="regular-text" id="rooster-lms-scale-name" name="name" required maxlength="' . esc_attr( (string) GradeScales::NAME_MAX ) . '" value="' . esc_attr( null === $scale ? '' : $scale->name ) . '" dir="auto" />',
+					'<input type="text" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" id="rooster-lms-scale-name" name="name" required maxlength="' . esc_attr( (string) GradeScales::NAME_MAX ) . '" value="' . esc_attr( null === $scale ? '' : $scale->name ) . '" dir="auto" />',
 					'',
 					array(
 						'for'      => 'rooster-lms-scale-name',
@@ -184,8 +184,15 @@ final class GradeScalesPage {
 				'rooster-lms-ma-bands',
 				array( 'cards' => true )
 			) . '</div>'
-			. '<p><button type="button" class="button" data-rl-ma-add-band="rooster-lms-ma-bands">' . esc_html__( 'Add band', 'rooster-lms' ) . '</button></p>'
-			. '<p class="rooster-lms-ma-preview"><label for="rooster-lms-ma-preview">' . esc_html__( 'Try a score', 'rooster-lms' ) . '</label> <input type="number" id="rooster-lms-ma-preview" class="small-text" min="0" max="100" step="0.01" value="75" data-rl-ma-preview="1" aria-controls="rooster-lms-ma-preview-out" /> <span aria-hidden="true">% →</span> <span class="rooster-lms-ma-preview__out" id="rooster-lms-ma-preview-out" role="status" aria-live="polite">' . esc_html( null === $scale ? 'C' : (string) ( $scale->band_of( 75.0 )['label'] ?? '' ) ) . '</span></p>',
+			. '<p>' . Ui::button(
+				__( 'Add band', 'rooster-lms' ),
+				'secondary',
+				array(
+					'type'                => 'button',
+					'data-rl-ma-add-band' => 'rooster-lms-ma-bands',
+				)
+			) . '</p>'
+			. '<p class="rooster-lms-ma-preview"><label for="rooster-lms-ma-preview">' . esc_html__( 'Try a score', 'rooster-lms' ) . '</label> <input type="number" id="rooster-lms-ma-preview" class="' . esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" min="0" max="100" step="0.01" value="75" data-rl-ma-preview="1" aria-controls="rooster-lms-ma-preview-out" /> <span aria-hidden="true">% →</span> <span class="rooster-lms-ma-preview__out" id="rooster-lms-ma-preview-out" role="status" aria-live="polite">' . esc_html( null === $scale ? 'C' : (string) ( $scale->band_of( 75.0 )['label'] ?? '' ) ) . '</span></p>',
 			Kses::admin()
 		);
 		Card::footer();
@@ -201,7 +208,7 @@ final class GradeScalesPage {
 			. '<td><input type="number" min="0" max="100" step="0.01" name="bands[' . esc_attr( $i ) . '][min_percent]" value="' . esc_attr( $min ) . '" data-rl-ma-min="1" aria-label="' . esc_attr__( 'From (percent)', 'rooster-lms' ) . '" /></td>'
 			. '<td><input type="text" maxlength="' . esc_attr( (string) GradeScales::LABEL_MAX ) . '" name="bands[' . esc_attr( $i ) . '][label]" value="' . esc_attr( $label ) . '" data-rl-ma-label="1" aria-label="' . esc_attr__( 'Label', 'rooster-lms' ) . '" dir="auto" /></td>'
 			. '<td><input type="number" min="0" max="9999" step="0.01" name="bands[' . esc_attr( $i ) . '][points]" value="' . esc_attr( $points ) . '" aria-label="' . esc_attr__( 'Points (optional)', 'rooster-lms' ) . '" /></td>'
-			. '<td><button type="button" class="button-link is-destructive" data-rl-ma-remove-band="1">' . esc_html__( 'Remove', 'rooster-lms' ) . '</button></td></tr>';
+			. '<td><button type="button" class="' . esc_attr( ( Ui::kit_markup() ? 'rooster-admin-table__action' : 'button-link' ) . ' is-destructive' ) . '" data-rl-ma-remove-band="1">' . esc_html__( 'Remove', 'rooster-lms' ) . '</button></td></tr>';
 	}
 
 	private static function posted_bands(): array {

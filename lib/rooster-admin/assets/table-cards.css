@@ -63,6 +63,10 @@
     padding-block: var(--ra-spacing);
     padding-inline-start: 38%;
   }
+  :where(.rooster-admin-table.is-cards) .rooster-admin-table__td[data-ra-label] {
+    box-sizing: border-box;
+    min-height: calc(var(--ra-spacing) * 6);
+  }
   :where(.rooster-admin-table.is-cards) .rooster-admin-table__td[data-ra-label]::before {
     position: absolute;
     inset-inline-start: calc(var(--ra-spacing) * 0);

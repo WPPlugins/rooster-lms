@@ -5,6 +5,8 @@ namespace RoosterLMS\Invitations;
 use RoosterLMS\Data\Db;
 use RoosterLMS\Domain\Actor;
 use RoosterLMS\Domain\DomainError;
+use RoosterLMS\I18n\Names;
+use RoosterLMS\I18n\Switcher;
 use RoosterLMS\Messages\Context;
 use RoosterLMS\Messages\Renderer;
 use RoosterLMS\Messages\Side;
@@ -99,7 +101,6 @@ final class MessagesBridge {
 	}
 
 	public static function text( $text, $invitation_id, $template_id, $lang ) {
-		unset( $invitation_id );
 		$t = self::template( (int) $template_id );
 		if ( null === $t ) {
 			return $text;
@@ -108,12 +109,30 @@ final class MessagesBridge {
 		if ( '' === trim( $texts['subject'] ) || '' === trim( $texts['body'] ) ) {
 			return $text;
 		}
+		$inv = (int) $invitation_id > 0 ? InvitationRepository::get( (int) $invitation_id ) : null;
+		if ( null !== $inv && ! $inv->asks() && Renderer::is_default_text( $t ) ) {
+			$texts['body'] = self::without_ask( $texts['body'], (string) $lang );
+		}
 		return array(
 			'subject'     => $texts['subject'],
 			'body'        => $texts['body'],
 			'format'      => $texts['format'],
 			'template_id' => $t->id,
 		);
+	}
+
+	private static function without_ask( string $body, string $lang ): string {
+		$pair = Switcher::with(
+			'' !== $lang ? $lang : Names::default_language(),
+			static fn(): array => array( InvitationTexts::template_defaults()['body'], InvitationTexts::template_defaults( false )['body'] )
+		);
+		$from = Renderer::normal( $pair[0] );
+		if ( '' === $from || Renderer::normal( $pair[1] ) === $from ) {
+			return $body;
+		}
+		$pattern = '/' . implode( '\s+', array_map( static fn( string $part ): string => preg_quote( $part, '/' ), explode( ' ', $from ) ) ) . '/u';
+		$out     = preg_replace_callback( $pattern, static fn(): string => $pair[1], $body, 1 );
+		return is_string( $out ) ? $out : $body;
 	}
 
 	public static function invite( $done, $occurrence_id, $email, $context = array() ) {

@@ -172,9 +172,10 @@ final class CourseFront {
 			return '';
 		}
 		$titles = Services::posts()->titles( ObjectType::COURSE, $all, Switcher::current() );
-		$link   = static function ( int $id ) use ( $titles ): string {
+		$live = Services::course_repo()->get_many( $all );
+		$link = static function ( int $id ) use ( $titles, $live ): string {
 			$post = (int) ( $titles[ $id ]['post_id'] ?? 0 );
-			if ( $post <= 0 || 'publish' !== get_post_status( $post ) ) {
+			if ( $post <= 0 || 'publish' !== get_post_status( $post ) || ! isset( $live[ $id ] ) || ! $live[ $id ]->is_active() ) {
 				return '';
 			}
 			return '<a href="' . esc_url( Services::posts()->permalink( $post ) ) . '">' . esc_html( (string) $titles[ $id ]['title'] ) . '</a>';

@@ -383,11 +383,22 @@
 		const summary = $( '[data-rl-matrix-summary]' );
 		const pager = $( '[data-rl-matrix-pager]' );
 		const perPage = $( '[data-rl-matrix-per-page]' );
-		const dirty = $( '[data-rl-matrix-dirty]' );
-		const bar = $( '[data-rl-matrix-savebar]' );
 		const live = $( '[data-rl-matrix-live]' );
 		const toast = $( '[data-rl-matrix-toast]' );
 		const form = el.closest( 'form' );
+		// Without a save bar of its own (AccessMatrix's bar => false), the bar is the card's sticky footer (the admin
+		// library's long-form footer: [data-ra-dirty-footer], its words [data-ra-dirty-text]), its Discard handled here.
+		const host =
+			! $( '[data-rl-matrix-savebar]' ) && form
+				? form.closest( '.rooster-admin-card' )
+				: null;
+		const foot = host
+			? host.querySelector( ':scope > [data-ra-dirty-footer]' )
+			: null;
+		const dirty =
+			$( '[data-rl-matrix-dirty]' ) ||
+			( foot ? foot.querySelector( '[data-ra-dirty-text]' ) : null );
+		const bar = $( '[data-rl-matrix-savebar]' ) || foot;
 		const num = ( n ) => Number( n ).toLocaleString( lang );
 		const roles = Array.from(
 			el.querySelectorAll( 'thead th[data-role]' )
@@ -922,6 +933,19 @@
 
 		el.addEventListener( 'change', onChange );
 		el.addEventListener( 'click', onClick );
+		if ( foot ) {
+			foot.addEventListener( 'click', ( event ) => {
+				const target = event.target.closest
+					? event.target.closest( '[data-rl-matrix-discard]' )
+					: null;
+				if ( target ) {
+					model.reset();
+					syncBoxes();
+					syncDirty();
+					showToast( l10n.discarded );
+				}
+			} );
+		}
 		if ( search ) {
 			search.addEventListener( 'input', () => filter( search.value ) );
 			search.addEventListener( 'keydown', ( event ) => {

@@ -77,7 +77,7 @@ final class ImportRunsTable extends AdminTable {
 			esc_url( AdminModule::page_url( AdminModule::IMPORT_SLUG, array( 'run' => $row->id ) ) ),
 			(int) $row->id,
 			esc_html( $row->kind ),
-			esc_html( RunView::status_label( $row->status ) ),
+			esc_html( RunView::label( $row ) ),
 			esc_html( null === $row->started_at ? '—' : Format::date( $row->started_at, $format ) ),
 			esc_html( null === $row->finished_at ? '—' : Format::date( $row->finished_at, $format ) )
 		);

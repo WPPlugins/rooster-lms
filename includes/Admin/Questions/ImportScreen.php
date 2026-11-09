@@ -38,24 +38,34 @@ final class ImportScreen {
 
 	public static function card( ?array $plan ): void {
 		Card::open( BanksPage::PAGE, 'all_import' );
-		echo wp_kses( null !== $plan ? self::preview_html( $plan ) : self::form_html(), Kses::admin() );
+		list( $body, $actions ) = null !== $plan ? self::preview_html( $plan ) : self::form_html();
+		echo wp_kses( $body, Kses::admin() );
 		Card::footer();
+		echo wp_kses( $actions, Kses::admin() );
 		Card::note( __( 'Export with "Excel: a sheet per quiz", change the file, then import it here. Nothing changes before you confirm the preview. A spelling or wording change is made in place; a change of the right answers, the points or the number of answers makes a new version of the question (still one question: past attempts keep the version they answered). A row without a Question ID becomes a new question. Nothing is deleted. Single and multiple choice, true/false and short answer questions change here; the other types in the question editor.', 'rooster-lms' ) );
 		Card::close();
 	}
 
-	private static function form_html(): string {
-		$html = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" enctype="multipart/form-data" class="rooster-lms-question-import">'
+	private static function form_html(): array {
+		$html    = '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" enctype="multipart/form-data" class="rooster-lms-question-import" id="rooster-lms-question-import-form">'
 			. AdminPost::fields( self::IMPORT )
 			. Ui::row_field(
 				__( 'The changed file (.xlsx)', 'rooster-lms' ),
 				'rooster-lms-question-import-file',
 				'<input type="file" id="rooster-lms-question-import-file" name="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required />'
 			)
-			. '<p>' . Ui::button( __( 'Preview the import', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) . '</p></form>';
-		$last = QuestionImport::last();
+			. '</form>';
+		$actions = Ui::button(
+			__( 'Preview the import', 'rooster-lms' ),
+			'primary',
+			array(
+				'type' => 'submit',
+				'form' => 'rooster-lms-question-import-form',
+			)
+		);
+		$last    = QuestionImport::last();
 		if ( null === $last ) {
-			return $html;
+			return array( $html, $actions );
 		}
 		$who     = get_userdata( $last['user'] );
 		$quizzes = (int) $last['quizzes'];
@@ -63,12 +73,19 @@ final class ImportScreen {
 		$where = sprintf( _n( 'in %s quiz or bank', 'in %s quizzes or banks', $quizzes, 'rooster-lms' ), Format::number( $quizzes ) );
 		/* translators: 1: date and time, 2: a person's name, 3: questions changed, 4: questions added, 5: in how many quizzes. */
 		$what  = sprintf( __( 'The last import, on %1$s by %2$s: %3$s changed and %4$s added %5$s.', 'rooster-lms' ), Format::datetime( gmdate( 'Y-m-d H:i:s', $last['time'] ) ), $who instanceof \WP_User ? $who->display_name : '#' . $last['user'], Format::number( $last['changed'] ), Format::number( $last['added'] ), $where );
-		$html .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-question-import__undo">' . AdminPost::fields( self::UNDO )
-			. '<p>' . esc_html( $what ) . '</p>' . self::outcome_html( $last['outcome'] ) . '<p>'
+		$html .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-question-import__undo" id="rooster-lms-question-import-undo-form">' . AdminPost::fields( self::UNDO )
+			. self::said( $what ) . self::outcome_html( $last['outcome'] ) . '</form>';
+
+		$actions .= Ui::button(
 			/* translators: 1: questions changed, 2: questions added. */
-			. Ui::button( sprintf( __( 'Undo it: %1$s back as they were, %2$s removed', 'rooster-lms' ), Format::number( $last['changed'] ), Format::number( $last['added'] ) ), 'secondary', array( 'type' => 'submit' ) )
-			. '</p></form>';
-		return $html;
+			sprintf( __( 'Undo it: %1$s back as they were, %2$s removed', 'rooster-lms' ), Format::number( $last['changed'] ), Format::number( $last['added'] ) ),
+			'secondary',
+			array(
+				'type' => 'submit',
+				'form' => 'rooster-lms-question-import-undo-form',
+			)
+		);
+		return array( $html, $actions );
 	}
 
 	private static function outcome_html( array $o ): string {
@@ -91,12 +108,12 @@ final class ImportScreen {
 		}
 		$html = '';
 		foreach ( $lines as $line ) {
-			$html .= '<p>' . esc_html( $line ) . '</p>';
+			$html .= self::said( $line );
 		}
 		return $html;
 	}
 
-	private static function preview_html( array $plan ): string {
+	private static function preview_html( array $plan ): array {
 		$units   = (array) $plan['units'];
 		$changed = (int) array_sum( array_map( static fn( array $u ): int => count( $u['changed'] ), $units ) );
 		$added   = (int) array_sum( array_map( static fn( array $u ): int => count( $u['added'] ), $units ) );
@@ -115,15 +132,15 @@ final class ImportScreen {
 		}
 		if ( $past > 0 ) {
 			/* translators: %s: number of past attempts. */
-			$html .= '<p>' . esc_html( sprintf( _n( 'Applying re-aligns %s past attempt to the new right answers and points: its score, its result and the learner\'s points follow.', 'Applying re-aligns %s past attempts to the new right answers and points: their scores, their results and the learners\' points follow.', $past, 'rooster-lms' ), Format::number( $past ) ) ) . '</p>';
+			$html .= self::said( sprintf( _n( 'Applying re-aligns %s past attempt to the new right answers and points: its score, its result and the learner\'s points follow.', 'Applying re-aligns %s past attempts to the new right answers and points: their scores, their results and the learners\' points follow.', $past, 'rooster-lms' ), Format::number( $past ) ) );
 		}
 		if ( $warns > 0 ) {
 			/* translators: %s: number of warnings. */
-			$html .= '<p class="rooster-lms-question-import__warnings"><strong>' . esc_html( sprintf( _n( '%s warning: an answer past attempts chose is removed. Read it below before applying.', '%s warnings: answers past attempts chose are removed. Read them below before applying.', $warns, 'rooster-lms' ), Format::number( $warns ) ) ) . '</strong></p>';
+			$html .= Ui::notice( sprintf( _n( '%s warning: an answer past attempts chose is removed. Read it below before applying.', '%s warnings: answers past attempts chose are removed. Read them below before applying.', $warns, 'rooster-lms' ), Format::number( $warns ) ), 'warning' );
 		}
 		if ( (int) ( $plan['ignored'] ?? 0 ) > 0 ) {
 			/* translators: %s: number of rows. */
-			$html .= '<p>' . esc_html( sprintf( _n( '%s row of an H5P content is left as it is: its text comes from the content.', '%s rows of H5P contents are left as they are: their texts come from the contents.', (int) $plan['ignored'], 'rooster-lms' ), Format::number( (int) $plan['ignored'] ) ) ) . '</p>';
+			$html .= self::said( sprintf( _n( '%s row of an H5P content is left as it is: its text comes from the content.', '%s rows of H5P contents are left as they are: their texts come from the contents.', (int) $plan['ignored'], 'rooster-lms' ), Format::number( (int) $plan['ignored'] ) ) );
 		}
 		$html .= '<table class="widefat striped rooster-lms-question-import__table" data-ra-legacy-table="an import preview\'s summary: a line of four counts per quiz, nothing to sort or filter"><thead><tr><th scope="col">' . esc_html__( 'Quiz or bank', 'rooster-lms' ) . '</th><th scope="col">' . esc_html__( 'Changed', 'rooster-lms' ) . '</th><th scope="col">' . esc_html__( 'New', 'rooster-lms' ) . '</th><th scope="col">' . esc_html__( 'Unchanged', 'rooster-lms' ) . '</th><th scope="col">' . esc_html__( 'Refused', 'rooster-lms' ) . '</th></tr></thead><tbody>';
 		foreach ( $units as $u ) {
@@ -168,14 +185,29 @@ final class ImportScreen {
 			}
 			$html .= '<h3>' . esc_html__( 'Rows of no quiz', 'rooster-lms' ) . '</h3><ul class="rooster-lms-question-import__rows">' . $items . '</ul>';
 		}
-		$html .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-question-import__apply">' . AdminPost::fields( self::APPLY, 0, array( 'token' => (string) $plan['token'] ) ) . '<p>';
+		$html   .= '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-question-import__apply" id="rooster-lms-question-import-apply-form">' . AdminPost::fields( self::APPLY, 0, array( 'plan' => (string) $plan['token'] ) ) . '</form>';
+		$actions = '';
 		if ( $changed + $added > 0 ) {
-			/* translators: 1: questions changed, 2: questions added. */
-			$html .= Ui::button( sprintf( __( 'Apply: %1$s changed, %2$s new', 'rooster-lms' ), Format::number( $changed ), Format::number( $added ) ), 'primary', array( 'type' => 'submit' ) ) . ' ';
+			$actions = Ui::button(
+				/* translators: 1: questions changed, 2: questions added. */
+				sprintf( __( 'Apply: %1$s changed, %2$s new', 'rooster-lms' ), Format::number( $changed ), Format::number( $added ) ),
+				'primary',
+				array(
+					'type' => 'submit',
+					'form' => 'rooster-lms-question-import-apply-form',
+				)
+			);
 		} else {
-			$html .= '<span>' . esc_html__( 'Nothing to apply: the file changes no question this import may change.', 'rooster-lms' ) . '</span> ';
+			$html .= self::said( __( 'Nothing to apply: the file changes no question this import may change.', 'rooster-lms' ) );
 		}
-		return $html . Ui::button( __( 'Cancel', 'rooster-lms' ), 'ghost', array( 'href' => BanksPage::url( array( 'tab' => AllQuestions::TAB ) ) ) ) . '</p></form>';
+		return array( $html, $actions . Ui::button( __( 'Cancel', 'rooster-lms' ), 'ghost', array( 'href' => BanksPage::url( array( 'tab' => AllQuestions::TAB ) ) ) ) );
+	}
+
+	private static function said( string $text ): string {
+		if ( Ui::kit_markup() && class_exists( '\Rooster\Admin\Guidance' ) ) {
+			return \Rooster\Admin\Guidance::text( $text, 'essential' );
+		}
+		return '<p>' . esc_html( $text ) . '</p>';
 	}
 
 	private static function item( array $row, string $what, string $state, array $warnings = array() ): string {
@@ -226,7 +258,7 @@ final class ImportScreen {
 	public function apply(): void {
 		AdminPost::verify( self::APPLY, BanksPage::CAP );
 		$back = BanksPage::url( array( 'tab' => AllQuestions::TAB ) );
-		$key  = self::PLAN . get_current_user_id() . '_' . Request::posted_key( 'token' );
+		$key  = self::PLAN . get_current_user_id() . '_' . Request::posted_key( 'plan' );
 		$plan = get_transient( $key );
 		if ( ! is_array( $plan ) ) {
 			AdminPost::redirect( $back, 'qx_import_expired' );

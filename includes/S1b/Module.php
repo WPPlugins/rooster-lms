@@ -176,10 +176,11 @@ final class Module {
 			__( 'Plan settings', 'rooster-lms' ),
 			static function ( $post ): void {
 				$plan_id = $post instanceof \WP_Post ? \RoosterLMS\Domain\Services::plan_repo()->id_for_post( (int) $post->ID ) : 0;
-				echo '<p>' . esc_html__( 'Seats, term, price, call to action and badge are set on the plan\'s screen; this post holds its texts (title, short line as the excerpt, features as the content, one per line).', 'rooster-lms' ) . '</p>';
+				echo '<div class="rooster-lms rooster-lms-plan-settings"><p>' . esc_html__( 'Seats, term, price, call to action and badge are set on the plan\'s screen; this post holds its texts (title, short line as the excerpt, features as the content, one per line).', 'rooster-lms' ) . '</p>';
 				if ( $plan_id > 0 && current_user_can( PlanService::CAP ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Rooster site capability (Core\Capabilities::SITE).
-					echo '<p><a class="button" href="' . esc_url( PlansPage::edit_url( $plan_id ) ) . '">' . esc_html__( 'Open the plan\'s settings', 'rooster-lms' ) . '</a></p>';
+					echo '<p>' . wp_kses( \RoosterLMS\UI\Ui::button( __( 'Open the plan\'s settings', 'rooster-lms' ), 'secondary', array( 'href' => PlansPage::edit_url( $plan_id ) ) ), \RoosterLMS\UI\Kses::admin() ) . '</p>';
 				}
+				echo '</div>';
 			},
 			PlansModule::POST_TYPE,
 			'side',

@@ -255,9 +255,11 @@ final class LivePage {
 			array(
 				'aside'   => 'sessions' === $tab ? NameFields::language_bar( AdminModule::page_url( AdminModule::LIVE_SLUG, 'upcoming' === $view ? array() : array( 'view' => $view ) ), 'list' ) : '',
 				'actions' => 'invitations' === $tab ? Invitations\InvitationsTab::new_button() : self::add_button(),
+				'board'   => false,
 			)
 		);
 		do_action( 'rooster_lms_live_admin_notices', $tab );
+		Page::board_at_first_card( self::PAGE );
 		Tabs::strip( self::PAGE, $tabs, $tab, array( 'label' => __( 'Live sessions sections', 'rooster-lms' ) ) );
 		if ( 'settings' === $tab ) {
 			$this->render_settings();
@@ -365,33 +367,22 @@ final class LivePage {
 
 	private function render_session_cards( $session, array $values ): void {
 		Card::open( self::PAGE, 'details', array( 'pin' => false ) );
-		echo '<table class="form-table" role="presentation"><tbody>';
-		$this->render_title_rows( $session, $values );
-		$this->render_placement_rows( $session, $values );
-		echo '</tbody></table>';
+		Card::rows( array_merge( $this->title_rows( $session, $values ), $this->placement_rows( $session, $values ) ) );
 		Card::close();
 		Card::open( self::PAGE, 'schedule', array( 'pin' => false ) );
-		echo '<table class="form-table" role="presentation"><tbody>';
-		$this->render_time_rows( $values );
-		echo '</tbody></table>';
+		Card::rows( $this->time_rows( $values ) );
 		Card::close();
 		Card::open( self::PAGE, 'repeats', array( 'pin' => false ) );
-		echo '<table class="form-table" role="presentation"><tbody>';
-		$this->render_recurrence_rows( $values );
-		echo '</tbody></table>';
+		Card::rows( $this->recurrence_rows( $values ) );
 		Card::close();
 		Card::open( self::PAGE, 'access', array( 'pin' => false ) );
-		echo '<table class="form-table" role="presentation"><tbody>';
-		$this->render_access_rows( $session, $values );
-		echo '</tbody></table>';
+		Card::rows( $this->access_rows( $values ) );
 		Card::close();
 		Card::open( self::PAGE, 'certificate', array( 'pin' => false ) );
 		$this->render_certificate_card( $session, $values );
 		Card::close();
 		Card::open( self::PAGE, 'provider', array( 'pin' => false ) );
-		echo '<table class="form-table" role="presentation"><tbody>';
-		$this->render_provider_row( $session, $values );
-		echo '</tbody></table>';
+		Card::rows( array( $this->provider_row( $session, $values ) ) );
 		$this->render_provider_panels( $session, $values );
 		Card::footer();
 		echo wp_kses( Ui::button( null === $session ? __( 'Create session', 'rooster-lms' ) : __( 'Save session', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
@@ -460,12 +451,7 @@ final class LivePage {
 		$session = $session_id > 0 ? Services::live_session_repo()->get( $session_id ) : null;
 		$back    = AdminModule::page_url( AdminModule::LIVE_SLUG );
 		if ( $session_id > 0 && ( null === $session || SessionState::TRASHED === $session->state || ! Services::live_visibility()->can_edit( $session, get_current_user_id() ) ) ) {
-			self::open_page(
-				array(
-					'record' => __( 'Live session not found', 'rooster-lms' ),
-					'pin'    => false,
-				)
-			);
+			self::open_page( array( 'pin' => false ) );
 			Card::open( self::PAGE, 'not_found', array( 'pin' => false ) );
 			Card::empty_state(
 				__( 'Live session not found.', 'rooster-lms' ),
@@ -758,7 +744,7 @@ final class LivePage {
 		return __( 'Move the selected live sessions to the trash? Their meetings are removed; a lesson session\'s lesson goes to the bin.', 'rooster-lms' );
 	}
 
-	private function render_title_rows( ?Session $session, array $values ): void {
+	private function title_rows( ?Session $session, array $values ): array {
 		$lesson  = null !== $session && Placement::LESSON === $session->placement;
 		$default = Names::default_language();
 		$own = ! $lesson && ! NameFields::edits_stored();
@@ -767,29 +753,29 @@ final class LivePage {
 		} else {
 			$value = (string) $values['title'];
 		}
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-title">%1$s</label></th><td><input type="text" id="rooster-lms-live-title" name="%4$s" class="regular-text" maxlength="190"%6$s value="%2$s" lang="%5$s" dir="auto" />%3$s</td></tr>',
-			esc_html__( 'Title', 'rooster-lms' ),
-			esc_attr( $value ),
-			$lesson ? '<p class="description">' . esc_html__( 'The title of its lesson: translate it with the lesson.', 'rooster-lms' ) . '</p>' : '',
-			esc_attr( $lesson ? 'live[title]' : ( $own ? 'live[title_translation]' : 'live[titles][' . $default . ']' ) ),
-			esc_attr( $own ? NameFields::language() : $default ),
-			$own && null !== $session ? '' : ' required'
+		return array(
+			Field::row(
+				__( 'Title', 'rooster-lms' ),
+				'<input type="text" id="rooster-lms-live-title" name="' . esc_attr( $lesson ? 'live[title]' : ( $own ? 'live[title_translation]' : 'live[titles][' . $default . ']' ) ) . '" class="regular-text" maxlength="190"' . ( $own && null !== $session ? '' : ' required' ) . ' value="' . esc_attr( $value ) . '" lang="' . esc_attr( $own ? NameFields::language() : $default ) . '" dir="auto" />',
+				$lesson ? __( 'The title of its lesson: translate it with the lesson.', 'rooster-lms' ) : '',
+				array( 'for' => 'rooster-lms-live-title' )
+			),
 		);
 	}
 
-	private function render_placement_rows( ?Session $session, array $values ): void {
+	private function placement_rows( ?Session $session, array $values ): array {
 		$links = null === $session ? '' : self::placement_links_html( $session );
 		if ( null !== $session && Placement::LESSON === $session->placement ) {
 			$course = Services::posts()->titles( ObjectType::COURSE, array( $session->course_id ), Switcher::current() )[ $session->course_id ]['title'] ?? '';
-			printf(
-				'<tr><th scope="row">%1$s</th><td>%2$s<input type="hidden" name="live[placement]" value="lesson" />%3$s</td></tr>',
-				esc_html__( 'Placement', 'rooster-lms' ),
-				/* translators: %s: course title. */
-				esc_html( sprintf( __( 'A lesson of its own in "%s"', 'rooster-lms' ), $course ) ),
-				wp_kses( $links, Kses::admin() )
+			return array(
+				Field::row(
+					__( 'Placement', 'rooster-lms' ),
+					/* translators: %s: course title. */
+					esc_html( sprintf( __( 'A lesson of its own in "%s"', 'rooster-lms' ), $course ) ) . '<input type="hidden" name="live[placement]" value="lesson" />' . $links,
+					'',
+					array( 'id' => 'rooster-lms-live-placement-row' )
+				),
 			);
-			return;
 		}
 		$user       = get_current_user_id();
 		$only       = Request::int( 'course' );
@@ -805,58 +791,75 @@ final class LivePage {
 				$offered['lesson'] = __( 'A lesson of its own in a course', 'rooster-lms' );
 			}
 		}
-		echo '<tr><th scope="row"><label for="rooster-lms-live-placement">' . esc_html__( 'Placement', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-live-placement" name="live[placement]" data-rl-live-placement data-rl-native>';
+		$select = '<select id="rooster-lms-live-placement" name="live[placement]" data-rl-live-placement data-rl-native>';
 		foreach ( $offered as $key => $label ) {
-			echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['placement'], false ) . '>' . esc_html( $label ) . '</option>';
+			$select .= '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['placement'], false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Course sessions are for the learners who can open the course\'s lessons; standalone ones for every logged-in user, or the organisations chosen below.', 'rooster-lms' ) . '</p>';
-		echo wp_kses( $links, Kses::admin() ) . '</td></tr>';
+		$rows = array(
+			Field::row(
+				__( 'Placement', 'rooster-lms' ),
+				$select . '</select>' . $links,
+				__( 'Course sessions are for the learners who can open the course\'s lessons; standalone ones for every logged-in user, or the organisations chosen below.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-placement' )
+			),
+		);
 		if ( array() === $courses ) {
-			return;
+			return $rows;
 		}
 		$current = isset( $offered[ (string) $values['placement'] ] ) ? (string) $values['placement'] : (string) array_key_first( $offered );
 		$lessons = self::lessons_of( array_keys( $courses ) );
-		echo '<tr data-rl-live-for="activity"' . esc_attr( self::hidden_unless( 'activity', $current ) ) . '><th scope="row"><label for="rooster-lms-live-target">' . esc_html__( 'Lesson', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-live-target" name="live[target]" data-placeholder="' . esc_attr__( 'Search lessons…', 'rooster-lms' ) . '">';
-		echo '<option value="">' . esc_html__( 'Choose a lesson…', 'rooster-lms' ) . '</option>';
+		$select  = '<select id="rooster-lms-live-target" name="live[target]" data-placeholder="' . esc_attr__( 'Search lessons…', 'rooster-lms' ) . '">'
+			. '<option value="">' . esc_html__( 'Choose a lesson…', 'rooster-lms' ) . '</option>';
 		foreach ( $courses as $course_id => $course_title ) {
 			if ( empty( $lessons[ $course_id ] ) ) {
 				continue;
 			}
-			echo '<optgroup label="' . esc_attr( $course_title ) . '">';
+			$select .= '<optgroup label="' . esc_attr( $course_title ) . '">';
 			foreach ( $lessons[ $course_id ] as $unit_id => $lesson_title ) {
-				$value = $course_id . ':' . $unit_id;
-				echo '<option value="' . esc_attr( $value ) . '"' . selected( $value, (string) $values['target'], false ) . '>' . esc_html( $lesson_title ) . '</option>';
+				$value   = $course_id . ':' . $unit_id;
+				$select .= '<option value="' . esc_attr( $value ) . '"' . selected( $value, (string) $values['target'], false ) . '>' . esc_html( $lesson_title ) . '</option>';
 			}
-			echo '</optgroup>';
+			$select .= '</optgroup>';
 		}
-		echo '</select></td></tr>';
+		$rows[] = self::toggled( Field::row( __( 'Lesson', 'rooster-lms' ), $select . '</select>', '', array( 'for' => 'rooster-lms-live-target' ) ), 'data-rl-live-for', 'activity', $current );
 		if ( null !== $session ) {
-			return;
+			return $rows;
 		}
 		$sections = Services::curriculum_repo()->sections_of_courses( array_keys( $courses ) );
-		echo '<tr data-rl-live-for="lesson"' . esc_attr( self::hidden_unless( 'lesson', $current ) ) . '><th scope="row"><label for="rooster-lms-live-course">' . esc_html__( 'Course', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-live-course" name="live[course_id]">';
+		$select   = '<select id="rooster-lms-live-course" name="live[course_id]">';
 		foreach ( $courses as $course_id => $course_title ) {
-			echo '<option value="' . esc_attr( (string) $course_id ) . '"' . selected( $course_id, (int) $values['course_id'], false ) . '>' . esc_html( $course_title ) . '</option>';
+			$select .= '<option value="' . esc_attr( (string) $course_id ) . '"' . selected( $course_id, (int) $values['course_id'], false ) . '>' . esc_html( $course_title ) . '</option>';
 		}
-		echo '</select> <label for="rooster-lms-live-section">' . esc_html__( 'Section', 'rooster-lms' ) . '</label> ';
-		echo '<select id="rooster-lms-live-section" name="live[section]" data-rooster-lms-sections-for="rooster-lms-live-course">';
-		echo '<option value="last"' . selected( 'last', (string) $values['section'], false ) . '>' . esc_html__( 'The course\'s last section', 'rooster-lms' ) . '</option>';
-		echo '<option value="0"' . selected( '0', (string) $values['section'], false ) . '>' . esc_html__( 'No section', 'rooster-lms' ) . '</option>';
+		$rows[] = self::toggled( Field::row( __( 'Course', 'rooster-lms' ), $select . '</select>', '', array( 'for' => 'rooster-lms-live-course' ) ), 'data-rl-live-for', 'lesson', $current );
+		$select = '<select id="rooster-lms-live-section" name="live[section]" data-rooster-lms-sections-for="rooster-lms-live-course">'
+			. '<option value="last"' . selected( 'last', (string) $values['section'], false ) . '>' . esc_html__( 'The course\'s last section', 'rooster-lms' ) . '</option>'
+			. '<option value="0"' . selected( '0', (string) $values['section'], false ) . '>' . esc_html__( 'No section', 'rooster-lms' ) . '</option>';
 		foreach ( $courses as $course_id => $course_title ) {
 			if ( empty( $sections[ $course_id ] ) ) {
 				continue;
 			}
-			echo '<optgroup label="' . esc_attr( $course_title ) . '" data-course="' . esc_attr( (string) $course_id ) . '">';
+			$select .= '<optgroup label="' . esc_attr( $course_title ) . '" data-course="' . esc_attr( (string) $course_id ) . '">';
 			foreach ( $sections[ $course_id ] as $section ) {
-				echo '<option value="' . esc_attr( (string) $section->id ) . '"' . selected( (string) $section->id, (string) $values['section'], false ) . '>' . esc_html( $section->title ) . '</option>';
+				$select .= '<option value="' . esc_attr( (string) $section->id ) . '"' . selected( (string) $section->id, (string) $values['section'], false ) . '>' . esc_html( $section->title ) . '</option>';
 			}
-			echo '</optgroup>';
+			$select .= '</optgroup>';
 		}
-		echo '</select><p class="description">' . esc_html__( 'Added at the end of the section, as an optional lesson (it does not count towards completion). Reorder it in the course\'s curriculum.', 'rooster-lms' ) . '</p></td></tr>';
+		$rows[] = self::toggled(
+			Field::row(
+				__( 'Section', 'rooster-lms' ),
+				$select . '</select>',
+				__( 'Added at the end of the section, as an optional lesson (it does not count towards completion). Reorder it in the course\'s curriculum.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-section' )
+			),
+			'data-rl-live-for',
+			'lesson',
+			$current
+		);
+		return $rows;
+	}
+
+	private static function toggled( string $row, string $hook, string $words, string $value ): string {
+		return (string) preg_replace( '/^<div\b/', '<div ' . $hook . '="' . esc_attr( $words ) . '"' . self::hidden_unless( $words, $value ), $row, 1 );
 	}
 
 	public static function placement_links_html( Session $session ): string {
@@ -900,25 +903,29 @@ final class LivePage {
 		return 'publish' === get_post_status( $post_id ) ? (string) get_permalink( $post_id ) : '';
 	}
 
-	private function render_time_rows( array $values ): void {
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-date">%1$s</label></th><td><input type="date" id="rooster-lms-live-date" name="live[date]" value="%2$s" /> <label for="rooster-lms-live-time" class="screen-reader-text">%3$s</label><input type="time" id="rooster-lms-live-time" name="live[time]" value="%4$s" /><p class="description">%5$s</p></td></tr>',
-			esc_html__( 'Date and time', 'rooster-lms' ),
-			esc_attr( (string) $values['date'] ),
-			esc_html__( 'Time', 'rooster-lms' ),
-			esc_attr( (string) $values['time'] ),
-			esc_html__( 'In the meeting\'s time zone below. Leave the date empty for a session without a date yet.', 'rooster-lms' )
-		);
-		echo '<tr><th scope="row"><label for="rooster-lms-live-zone">' . esc_html__( 'Time zone', 'rooster-lms' ) . '</label></th><td>';
-		self::zone_select( 'rooster-lms-live-zone', 'live[timezone]', (string) $values['timezone'] );
-		echo '<p class="description">' . esc_html__( 'The meeting keeps this zone\'s wall time, also across daylight saving changes.', 'rooster-lms' ) . '</p>';
-		self::offset_warning();
-		echo '</td></tr>';
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-duration">%1$s</label></th><td><input type="number" id="rooster-lms-live-duration" name="live[duration]" min="1" max="1440" step="1" class="small-text" value="%2$d" /> %3$s</td></tr>',
-			esc_html__( 'Duration', 'rooster-lms' ),
-			(int) $values['duration'],
-			esc_html__( 'minutes', 'rooster-lms' )
+	private function time_rows( array $values ): array {
+		return array(
+			Field::row(
+				__( 'Date and time', 'rooster-lms' ),
+				'<input type="date" id="rooster-lms-live-date" name="live[date]" value="' . esc_attr( (string) $values['date'] ) . '" /> <label for="rooster-lms-live-time" class="screen-reader-text">' . esc_html__( 'Time', 'rooster-lms' ) . '</label><input type="time" id="rooster-lms-live-time" name="live[time]" value="' . esc_attr( (string) $values['time'] ) . '" aria-describedby="rooster-lms-live-date-help" />',
+				__( 'In the meeting\'s time zone below. Leave the date empty for a session without a date yet.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-date' )
+			),
+			Field::row(
+				__( 'Time zone', 'rooster-lms' ),
+				self::zone_select_html( 'rooster-lms-live-zone', 'live[timezone]', (string) $values['timezone'] ) . self::offset_warning_html(),
+				__( 'The meeting keeps this zone\'s wall time, also across daylight saving changes.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-zone' )
+			),
+			Field::row(
+				__( 'Duration', 'rooster-lms' ),
+				'<input type="number" id="rooster-lms-live-duration" name="live[duration]" min="1" max="1440" step="1" class="small-text" value="' . esc_attr( (string) (int) $values['duration'] ) . '" />',
+				'',
+				array(
+					'for'  => 'rooster-lms-live-duration',
+					'unit' => __( 'minutes', 'rooster-lms' ),
+				)
+			),
 		);
 	}
 
@@ -926,25 +933,32 @@ final class LivePage {
 		return in_array( $value, explode( ' ', $words ), true ) ? '' : ' hidden';
 	}
 
-	private function render_recurrence_rows( array $values ): void {
+	private function recurrence_rows( array $values ): array {
 		$freqs = array(
 			'none'    => __( 'Does not repeat', 'rooster-lms' ),
 			'daily'   => __( 'Daily', 'rooster-lms' ),
 			'weekly'  => __( 'Weekly', 'rooster-lms' ),
 			'monthly' => __( 'Monthly', 'rooster-lms' ),
 		);
-		$freq = isset( $freqs[ (string) $values['freq'] ] ) ? (string) $values['freq'] : 'none';
-		echo '<tr><th scope="row"><label for="rooster-lms-live-freq">' . esc_html__( 'Repeats', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-live-freq" name="live[freq]" data-rl-live-freq data-rl-native>';
+		$freq   = isset( $freqs[ (string) $values['freq'] ] ) ? (string) $values['freq'] : 'none';
+		$select = '<select id="rooster-lms-live-freq" name="live[freq]" data-rl-live-freq data-rl-native>';
 		foreach ( $freqs as $key => $label ) {
-			echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['freq'], false ) . '>' . esc_html( $label ) . '</option>';
+			$select .= '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['freq'], false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select> <span data-rl-live-repeat="daily weekly monthly"' . esc_attr( self::hidden_unless( 'daily weekly monthly', $freq ) ) . '><label for="rooster-lms-live-interval">' . esc_html__( 'every', 'rooster-lms' ) . '</label> ';
-		printf( '<input type="number" id="rooster-lms-live-interval" name="live[interval]" min="1" max="90" step="1" class="small-text" value="%d" />', (int) $values['interval'] );
-		echo ' <span data-rl-live-repeat="daily"' . esc_attr( self::hidden_unless( 'daily', $freq ) ) . '>' . esc_html__( 'day(s)', 'rooster-lms' ) . '</span><span data-rl-live-repeat="weekly"' . esc_attr( self::hidden_unless( 'weekly', $freq ) ) . '>' . esc_html__( 'week(s)', 'rooster-lms' ) . '</span><span data-rl-live-repeat="monthly"' . esc_attr( self::hidden_unless( 'monthly', $freq ) ) . '>' . esc_html__( 'month(s)', 'rooster-lms' ) . '</span></span>';
-		echo '<p class="description">' . esc_html__( 'Up to every 90 days, 12 weeks or 3 months (the limits Zoom shares).', 'rooster-lms' ) . '</p></td></tr>';
+		$select .= '</select> <span data-rl-live-repeat="daily weekly monthly"' . esc_attr( self::hidden_unless( 'daily weekly monthly', $freq ) ) . '><label for="rooster-lms-live-interval">' . esc_html__( 'every', 'rooster-lms' ) . '</label> '
+			. '<input type="number" id="rooster-lms-live-interval" name="live[interval]" min="1" max="90" step="1" class="small-text" value="' . esc_attr( (string) (int) $values['interval'] ) . '" aria-describedby="rooster-lms-live-freq-help" />'
+			. ' <span data-rl-live-repeat="daily"' . esc_attr( self::hidden_unless( 'daily', $freq ) ) . '>' . esc_html__( 'day(s)', 'rooster-lms' ) . '</span><span data-rl-live-repeat="weekly"' . esc_attr( self::hidden_unless( 'weekly', $freq ) ) . '>' . esc_html__( 'week(s)', 'rooster-lms' ) . '</span><span data-rl-live-repeat="monthly"' . esc_attr( self::hidden_unless( 'monthly', $freq ) ) . '>' . esc_html__( 'month(s)', 'rooster-lms' ) . '</span></span>';
 
-		echo '<tr data-rl-live-repeat="weekly"' . esc_attr( self::hidden_unless( 'weekly', $freq ) ) . '><th scope="row">' . esc_html__( 'On', 'rooster-lms' ) . '</th><td><fieldset class="rooster-lms-live-weekdays"><legend class="screen-reader-text">' . esc_html__( 'Weekdays', 'rooster-lms' ) . '</legend>';
+		$rows = array(
+			Field::row(
+				__( 'Repeats', 'rooster-lms' ),
+				$select,
+				__( 'Up to every 90 days, 12 weeks or 3 months (the limits Zoom shares).', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-freq' )
+			),
+		);
+
+		$days = '';
 		global $wp_locale;
 		$order = array(
 			'MO' => 1,
@@ -959,103 +973,146 @@ final class LivePage {
 			$name  = Recurrence::weekday( $code );
 			$short = $wp_locale instanceof \WP_Locale ? $wp_locale->get_weekday_abbrev( $wp_locale->get_weekday( $index ) ) : $code;
 			$sw  = \RoosterLMS\UI\Ui::kit_toggle( 'live[weekdays][]', in_array( $code, (array) $values['weekdays'], true ), array( 'id' => 'rooster-lms-live-weekday-' . $code, 'value' => $code, 'hidden' => false, 'label' => $short, 'aria-label' => $name, 'tip' => $name ) );
-			$kit = null !== $sw ? $sw . ' ' : null;
-			if ( null !== $kit ) {
-				echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
-			} else {
-				printf(
-					'<label class="rooster-lms-toggle" data-rl-tip="%1$s"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" name="live[weekdays][]" value="%2$s"%3$s aria-label="%1$s" /> <span class="rooster-lms-toggle__label" aria-hidden="true">%4$s</span></label> ',
-					esc_attr( $name ),
-					esc_attr( $code ),
-					checked( in_array( $code, (array) $values['weekdays'], true ), true, false ),
-					esc_html( $short )
-				);
-			}
+			$days .= null !== $sw ? $sw . ' ' : sprintf(
+				'<label class="rooster-lms-toggle" data-rl-tip="%1$s"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" name="live[weekdays][]" value="%2$s"%3$s aria-label="%1$s" /> <span class="rooster-lms-toggle__label" aria-hidden="true">%4$s</span></label> ',
+				esc_attr( $name ),
+				esc_attr( $code ),
+				checked( in_array( $code, (array) $values['weekdays'], true ), true, false ),
+				esc_html( $short )
+			);
 		}
-		echo '<p class="description">' . esc_html__( 'None chosen: the start date\'s weekday.', 'rooster-lms' ) . '</p></fieldset></td></tr>';
+		$rows[] = self::toggled(
+			Field::row(
+				__( 'On', 'rooster-lms' ),
+				'<span class="rooster-lms-live-weekdays">' . $days . '</span>',
+				__( 'None chosen: the start date\'s weekday.', 'rooster-lms' ),
+				array( 'id' => 'rooster-lms-live-weekdays-row' )
+			),
+			'data-rl-live-repeat',
+			'weekly',
+			$freq
+		);
 
-		echo '<tr data-rl-live-repeat="monthly"' . esc_attr( self::hidden_unless( 'monthly', $freq ) ) . '><th scope="row">' . esc_html__( 'On', 'rooster-lms' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Monthly on', 'rooster-lms' ) . '</legend>';
-		printf(
+		$monthly = sprintf(
 			'<label><input type="radio" name="live[monthly]" value="day"%1$s /> %2$s</label> <input type="number" name="live[month_day]" min="1" max="31" step="1" class="small-text" value="%3$s" aria-label="%4$s" /><br />',
 			checked( 'nth' !== $values['monthly'], true, false ),
 			esc_html__( 'day', 'rooster-lms' ),
 			esc_attr( (string) $values['month_day'] ),
 			esc_attr__( 'Day of the month', 'rooster-lms' )
-		);
-		printf( '<label><input type="radio" name="live[monthly]" value="nth"%1$s /> %2$s</label> ', checked( 'nth' === $values['monthly'], true, false ), esc_html__( 'the', 'rooster-lms' ) );
-		echo '<select name="live[month_week]" aria-label="' . esc_attr__( 'Which week', 'rooster-lms' ) . '" data-rl-native>';
+		) . sprintf( '<label><input type="radio" name="live[monthly]" value="nth"%1$s /> %2$s</label> ', checked( 'nth' === $values['monthly'], true, false ), esc_html__( 'the', 'rooster-lms' ) )
+			. '<select name="live[month_week]" aria-label="' . esc_attr__( 'Which week', 'rooster-lms' ) . '" data-rl-native>';
 		foreach ( array( 1, 2, 3, 4, -1 ) as $n ) {
-			echo '<option value="' . esc_attr( (string) $n ) . '"' . selected( $n, (int) $values['month_week'], false ) . '>' . esc_html( Recurrence::nth( $n ) ) . '</option>';
+			$monthly .= '<option value="' . esc_attr( (string) $n ) . '"' . selected( $n, (int) $values['month_week'], false ) . '>' . esc_html( Recurrence::nth( $n ) ) . '</option>';
 		}
-		echo '</select> <select name="live[month_weekday]" aria-label="' . esc_attr__( 'Weekday', 'rooster-lms' ) . '" data-rl-native>';
+		$monthly .= '</select> <select name="live[month_weekday]" aria-label="' . esc_attr__( 'Weekday', 'rooster-lms' ) . '" data-rl-native>';
 		foreach ( Rrule::WEEKDAYS as $code ) {
-			echo '<option value="' . esc_attr( $code ) . '"' . selected( $code, (string) $values['month_weekday'], false ) . '>' . esc_html( Recurrence::weekday( $code ) ) . '</option>';
+			$monthly .= '<option value="' . esc_attr( $code ) . '"' . selected( $code, (string) $values['month_weekday'], false ) . '>' . esc_html( Recurrence::weekday( $code ) ) . '</option>';
 		}
-		echo '</select><p class="description">' . esc_html__( 'Months without that day are skipped.', 'rooster-lms' ) . '</p></fieldset></td></tr>';
+		$rows[] = self::toggled(
+			Field::row(
+				__( 'On', 'rooster-lms' ),
+				$monthly . '</select>',
+				__( 'Months without that day are skipped.', 'rooster-lms' ),
+				array( 'id' => 'rooster-lms-live-monthly-row' )
+			),
+			'data-rl-live-repeat',
+			'monthly',
+			$freq
+		);
 
-		echo '<tr data-rl-live-repeat="daily weekly monthly"' . esc_attr( self::hidden_unless( 'daily weekly monthly', $freq ) ) . '><th scope="row"><label for="rooster-lms-live-end">' . esc_html__( 'Ends', 'rooster-lms' ) . '</label></th><td>';
-		$ends = array(
+		$ends   = array(
 			'never' => __( 'Never (kept 18 months ahead)', 'rooster-lms' ),
 			'count' => __( 'After a number of times', 'rooster-lms' ),
 			'until' => __( 'On a date', 'rooster-lms' ),
 		);
-		echo '<select id="rooster-lms-live-end" name="live[end]" data-rl-live-end data-rl-native>';
+		$select = '<select id="rooster-lms-live-end" name="live[end]" data-rl-live-end data-rl-native>';
 		foreach ( $ends as $key => $label ) {
-			echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['end'], false ) . '>' . esc_html( $label ) . '</option>';
+			$select .= '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['end'], false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select> ';
-		$end = isset( $ends[ (string) $values['end'] ] ) ? (string) $values['end'] : 'never';
-		printf( '<input type="number" name="live[count]" min="1" max="500" step="1" class="small-text" value="%1$d" aria-label="%2$s" data-rl-live-end-for="count"%3$s /> ', (int) $values['count'], esc_attr__( 'Number of times', 'rooster-lms' ), esc_attr( self::hidden_unless( 'count', $end ) ) );
-		printf( '<input type="date" name="live[until]" value="%1$s" aria-label="%2$s" data-rl-live-end-for="until"%3$s />', esc_attr( (string) $values['until'] ), esc_attr__( 'Last date', 'rooster-lms' ), esc_attr( self::hidden_unless( 'until', $end ) ) );
-		echo '<p class="description">' . esc_html__( 'Zoom repeats a meeting at most 60 times: with Zoom or eRoom, a series that never ends ends after 60 meetings.', 'rooster-lms' ) . '</p>';
-		echo '</td></tr>';
+		$end     = isset( $ends[ (string) $values['end'] ] ) ? (string) $values['end'] : 'never';
+		$select .= '</select> '
+			. sprintf( '<input type="number" name="live[count]" min="1" max="500" step="1" class="small-text" value="%1$d" aria-label="%2$s" data-rl-live-end-for="count"%3$s /> ', (int) $values['count'], esc_attr__( 'Number of times', 'rooster-lms' ), esc_attr( self::hidden_unless( 'count', $end ) ) )
+			. sprintf( '<input type="date" name="live[until]" value="%1$s" aria-label="%2$s" data-rl-live-end-for="until"%3$s />', esc_attr( (string) $values['until'] ), esc_attr__( 'Last date', 'rooster-lms' ), esc_attr( self::hidden_unless( 'until', $end ) ) );
+		$rows[]  = self::toggled(
+			Field::row(
+				__( 'Ends', 'rooster-lms' ),
+				$select,
+				__( 'Zoom repeats a meeting at most 60 times: with Zoom or eRoom, a series that never ends ends after 60 meetings.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-end' )
+			),
+			'data-rl-live-repeat',
+			'daily weekly monthly',
+			$freq
+		);
+		return $rows;
 	}
 
-	private function render_access_rows( ?Session $session, array $values ): void {
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-join-before-edit">%1$s</label></th><td><input type="number" id="rooster-lms-live-join-before-edit" name="live[join_before]" min="0" max="1440" step="1" class="small-text" value="%2$d" /> %3$s</td></tr>',
-			esc_html__( 'Join opens', 'rooster-lms' ),
-			(int) $values['join_before'],
-			esc_html__( 'minutes before each start', 'rooster-lms' )
-		);
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-password">%1$s</label></th><td><input type="text" id="rooster-lms-live-password" name="live[password]" class="regular-text" maxlength="64" autocomplete="off" value="%2$s" /><p class="description">%3$s</p></td></tr>',
-			esc_html__( 'Passcode', 'rooster-lms' ),
-			esc_attr( (string) $values['password'] ),
-			esc_html__( 'Optional. Shown to participants who can join.', 'rooster-lms' )
+	private function access_rows( array $values ): array {
+		$rows = array(
+			Field::row(
+				__( 'Join opens', 'rooster-lms' ),
+				'<input type="number" id="rooster-lms-live-join-before-edit" name="live[join_before]" min="0" max="1440" step="1" class="small-text" value="' . esc_attr( (string) (int) $values['join_before'] ) . '" />',
+				'',
+				array(
+					'for'  => 'rooster-lms-live-join-before-edit',
+					'unit' => __( 'minutes before each start', 'rooster-lms' ),
+				)
+			),
+			Field::row(
+				__( 'Passcode', 'rooster-lms' ),
+				'<input type="text" id="rooster-lms-live-password" name="live[password]" class="regular-text" maxlength="64" autocomplete="off" value="' . esc_attr( (string) $values['password'] ) . '" />',
+				__( 'Optional. Shown to participants who can join.', 'rooster-lms' ),
+				array( 'for' => 'rooster-lms-live-password' )
+			),
 		);
 		if ( ! Services::live_visibility()->can_edit_standalone( get_current_user_id() ) ) {
-			return;
+			return $rows;
 		}
-		echo '<tr><th scope="row"><label for="rooster-lms-live-orgs">' . esc_html__( 'Organisations', 'rooster-lms' ) . '</label></th><td>';
-		echo '<input type="hidden" name="live[orgs_field]" value="1" />';
-		echo '<select id="rooster-lms-live-orgs" name="live[org_ids][]" multiple class="rooster-lms-multiselect" data-placeholder="' . esc_attr__( 'Search organisations…', 'rooster-lms' ) . '">';
+		$select = '<input type="hidden" name="live[orgs_field]" value="1" />'
+			. '<select id="rooster-lms-live-orgs" name="live[org_ids][]" multiple class="rooster-lms-multiselect" data-placeholder="' . esc_attr__( 'Search organisations…', 'rooster-lms' ) . '">';
 		$chosen = array_map( 'intval', (array) $values['org_ids'] );
 		foreach ( Services::org_repo()->names_page( 0, self::ORG_LIMIT, \RoosterLMS\I18n\Names::display_language() ) as $id => $name ) {
-			echo '<option value="' . esc_attr( (string) $id ) . '"' . selected( in_array( (int) $id, $chosen, true ), true, false ) . '>' . esc_html( $name ) . '</option>';
+			$select .= '<option value="' . esc_attr( (string) $id ) . '"' . selected( in_array( (int) $id, $chosen, true ), true, false ) . '>' . esc_html( $name ) . '</option>';
 		}
-		echo '</select><p class="description">' . esc_html__( 'None: everyone the placement allows. Chosen: only the current members of these organisations (course sessions: those of them who can open the course).', 'rooster-lms' ) . '</p></td></tr>';
-		unset( $session );
+		$rows[] = Field::row(
+			__( 'Organisations', 'rooster-lms' ),
+			$select . '</select>',
+			__( 'None: everyone the placement allows. Chosen: only the current members of these organisations (course sessions: those of them who can open the course).', 'rooster-lms' ),
+			array( 'for' => 'rooster-lms-live-orgs' )
+		);
+		return $rows;
 	}
 
-	private function render_provider_row( ?Session $session, array $values ): void {
-		echo '<tr><th scope="row"><label for="rooster-lms-live-provider">' . esc_html__( 'How people join', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-live-provider" name="live[provider]" data-rl-live-provider-select data-rl-native>';
+	private function provider_row( ?Session $session, array $values ): string {
+		$select = '<select id="rooster-lms-live-provider" name="live[provider]" data-rl-live-provider-select data-rl-native>';
 		foreach ( self::offered_providers( $session ) as $key => $label ) {
-			echo '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['provider'], false ) . '>' . esc_html( $label ) . '</option>';
+			$select .= '<option value="' . esc_attr( $key ) . '"' . selected( $key, (string) $values['provider'], false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select>';
 		$pro = \RoosterLMS\Live\Providers\ProviderAdmin::pro_html();
-		if ( '' !== $pro ) {
-			echo '<p class="description rooster-lms-live-pro-hint">' . wp_kses( $pro, Kses::admin() ) . '</p>';
-		}
-		echo '</td></tr>';
+		return Field::row(
+			__( 'How people join', 'rooster-lms' ),
+			$select . '</select>',
+			'' !== $pro ? '<span class="rooster-lms-live-pro-hint">' . wp_kses( $pro, Kses::admin() ) . '</span>' : '',
+			array(
+				'for'       => 'rooster-lms-live-provider',
+				'help_html' => true,
+			)
+		);
 	}
 
 	private function render_provider_panels( ?Session $session, array $values ): void {
 		self::register_link_fields();
 		foreach ( array_keys( self::offered_providers( $session ) ) as $slug ) {
-			echo '<div class="rooster-lms-live-provider-panel" data-rl-live-provider="' . esc_attr( $slug ) . '"' . ( $slug === $values['provider'] ? '' : ' hidden' ) . '>';
+			$on    = $slug === $values['provider'];
+			$attrs = array(
+				'class'                 => 'rooster-lms-live-provider-panel',
+				'data-rl-live-provider' => $slug,
+			);
+
+			$attrs += Ui::kit_markup() && class_exists( '\Rooster\Admin\States' )
+				? \Rooster\Admin\States::depends_attrs( 'rooster-lms-live-provider', $on, array( 'value' => $slug ) )
+				: array( 'hidden' => ! $on );
+			echo wp_kses( '<div' . Ui::attrs( $attrs ) . '>', Kses::admin() );
 			do_action( 'rooster_lms_live_provider_fields', $session, $slug );
 			echo '</div>';
 		}
@@ -1076,20 +1133,25 @@ final class LivePage {
 		if ( isset( self::$kept_input['join_url'] ) ) {
 			$join = self::$kept_input['join_url'];
 		}
-		echo '<table class="form-table" role="presentation"><tbody>';
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-join-url">%1$s</label></th><td><input type="url" id="rooster-lms-live-join-url" name="provider_input[join_url]" class="large-text code" maxlength="2000" placeholder="https://" value="%2$s" /><p class="description">%3$s</p></td></tr>',
-			esc_html__( 'Meeting link', 'rooster-lms' ),
-			esc_attr( $join ),
-			esc_html__( 'Paste the meeting\'s link (Google Meet, Microsoft Teams, Zoom, Webex …). Participants reach it through the Join button, only while the session is open.', 'rooster-lms' )
+		echo wp_kses(
+			Card::rows_html(
+				array(
+					Field::row(
+						__( 'Meeting link', 'rooster-lms' ),
+						'<input type="url" id="rooster-lms-live-join-url" name="provider_input[join_url]" class="large-text code" maxlength="2000" placeholder="https://" value="' . esc_attr( $join ) . '" />',
+						__( 'Paste the meeting\'s link (Google Meet, Microsoft Teams, Zoom, Webex …). Participants reach it through the Join button, only while the session is open.', 'rooster-lms' ),
+						array( 'for' => 'rooster-lms-live-join-url' )
+					),
+					Field::row(
+						__( 'Host link', 'rooster-lms' ),
+						'<input type="url" id="rooster-lms-live-host-url" name="provider_input[host_url]" class="large-text code" maxlength="2000" placeholder="https://" value="' . esc_attr( $host ) . '" autocomplete="off" />',
+						__( 'Optional. Stored encrypted; shown only to the people who can edit this session.', 'rooster-lms' ),
+						array( 'for' => 'rooster-lms-live-host-url' )
+					),
+				)
+			),
+			Kses::admin()
 		);
-		printf(
-			'<tr><th scope="row"><label for="rooster-lms-live-host-url">%1$s</label></th><td><input type="url" id="rooster-lms-live-host-url" name="provider_input[host_url]" class="large-text code" maxlength="2000" placeholder="https://" value="%2$s" autocomplete="off" /><p class="description">%3$s</p></td></tr>',
-			esc_html__( 'Host link', 'rooster-lms' ),
-			esc_attr( $host ),
-			esc_html__( 'Optional. Stored encrypted; shown only to the people who can edit this session.', 'rooster-lms' )
-		);
-		echo '</tbody></table>';
 	}
 
 	public static function offered_providers( ?Session $session ): array {
@@ -1394,40 +1456,48 @@ final class LivePage {
 			/* translators: %d: template post ID. */
 			$choices[ $current ] = sprintf( __( 'Template #%d (not available)', 'rooster-lms' ), (int) $current );
 		}
-		echo '<table class="form-table" role="presentation"><tbody>';
-		echo '<tr><th scope="row"><label for="rooster-lms-live-cert-tpl">' . esc_html__( 'Certificate', 'rooster-lms' ) . '</label></th><td>';
-		echo '<select id="rooster-lms-live-cert-tpl" name="live[certificate_tpl]" data-rl-native>';
+		$select = '<select id="rooster-lms-live-cert-tpl" name="live[certificate_tpl]" data-rl-native>';
 		foreach ( $choices as $value => $label ) {
-			echo '<option value="' . esc_attr( (string) $value ) . '"' . selected( (string) $value, $current, false ) . '>' . esc_html( $label ) . '</option>';
+			$select .= '<option value="' . esc_attr( (string) $value ) . '"' . selected( (string) $value, $current, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		echo '</select><p class="description">' . esc_html__( 'Learners marked Present or Late receive it once the date has ended. Attendance templates are made under Certificate templates → Live events.', 'rooster-lms' );
+		$help = esc_html__( 'Learners marked Present or Late receive it once the date has ended. Attendance templates are made under Certificate templates → Live events.', 'rooster-lms' );
 		if ( current_user_can( 'edit_rooster_certificate_tpls' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- the certificate template type's primitive (Core\Capabilities::POST_CAPABILITY_TYPES).
-			echo ' <a href="' . esc_url( CertificateTemplatesPage::url( CertTemplateKind::ATTENDANCE ) ) . '">' . esc_html__( 'Edit the templates', 'rooster-lms' ) . '</a>';
+			$help .= ' <a href="' . esc_url( CertificateTemplatesPage::url( CertTemplateKind::ATTENDANCE ) ) . '">' . esc_html__( 'Edit the templates', 'rooster-lms' ) . '</a>';
 		}
 		$tpl_type = get_post_type_object( PostTypes::CERTIFICATE_TPL );
 		if ( null !== $tpl_type && current_user_can( (string) $tpl_type->cap->create_posts ) ) { // phpcs:ignore WordPress.WP.Capabilities.Undetermined -- the template type's own create capability.
-			echo ' · <a href="' . esc_url( \RoosterLMS\Admin\Tables\CertTemplatesTable::new_url( CertTemplateKind::ATTENDANCE ) ) . '">' . esc_html__( 'New template', 'rooster-lms' ) . '</a>';
+			$help .= ' · <a href="' . esc_url( \RoosterLMS\Admin\Tables\CertTemplatesTable::new_url( CertTemplateKind::ATTENDANCE ) ) . '">' . esc_html__( 'New template', 'rooster-lms' ) . '</a>';
 		}
-		echo '</p></td></tr>';
-		$rule = (string) $values['certificate_rule'];
-		echo '<tr><th scope="row">' . esc_html__( 'Earned by', 'rooster-lms' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Earned by', 'rooster-lms' ) . '</legend>';
+		$rows = array(
+			Field::row(
+				__( 'Certificate', 'rooster-lms' ),
+				$select . '</select>',
+				$help,
+				array(
+					'for'       => 'rooster-lms-live-cert-tpl',
+					'help_html' => true,
+				)
+			),
+		);
+		$rule   = (string) $values['certificate_rule'];
+		$checks = '';
 		foreach ( CertificateRule::cases() as $case ) {
-			$id = 'rooster-lms-live-cert-rule-' . $case->slug();
-			echo '<p>' . wp_kses( Ui::check( '<input type="radio" id="' . esc_attr( $id ) . '" name="live[certificate_rule]" value="' . esc_attr( $case->slug() ) . '"' . checked( $case->slug(), $rule, false ) . ' />', esc_html( $case->label() ) ), Kses::admin() );
+			$id      = 'rooster-lms-live-cert-rule-' . $case->slug();
+			$checks .= '<p>' . Ui::check( '<input type="radio" id="' . esc_attr( $id ) . '" name="live[certificate_rule]" value="' . esc_attr( $case->slug() ) . '"' . checked( $case->slug(), $rule, false ) . ' />', esc_html( $case->label() ) );
 			if ( CertificateRule::SERIES === $case ) {
-				printf(
+				$checks .= sprintf(
 					' <label for="rooster-lms-live-cert-pct" class="screen-reader-text">%1$s</label><input type="number" id="rooster-lms-live-cert-pct" name="live[certificate_min_pct]" min="1" max="100" step="1" class="small-text" value="%2$d" /> %3$s',
 					esc_html__( 'Share of the dates', 'rooster-lms' ),
 					(int) $values['certificate_min_pct'],
 					esc_html__( '% of its dates (a series with an end: a number of times or an end date, or a single date)', 'rooster-lms' )
 				);
 			}
-			echo '</p>';
+			$checks .= '</p>';
 		}
-		echo '</fieldset></td></tr>';
+		$rows[] = Field::row( __( 'Earned by', 'rooster-lms' ), $checks, '', array( 'id' => 'rooster-lms-live-cert-rule-row' ) );
 		if ( null !== $session && $session->has_certificate() && $session->is_active() ) {
-			echo '<tr><th scope="row">' . esc_html__( 'Issue now', 'rooster-lms' ) . '</th><td>';
-			echo wp_kses(
+			$rows[] = Field::row(
+				__( 'Issue now', 'rooster-lms' ),
 				Ui::button(
 					__( 'Issue certificates of attendance', 'rooster-lms' ),
 					'outline',
@@ -1437,11 +1507,11 @@ final class LivePage {
 						'class' => 'rooster-lms-live-issue-certs',
 					)
 				),
-				Kses::admin()
+				__( 'Issues what the ended dates (or the ended series) earned and nobody holds yet; nothing is issued twice and nothing is taken back.', 'rooster-lms' ),
+				array( 'id' => 'rooster-lms-live-issue-row' )
 			);
-			echo '<p class="description">' . esc_html__( 'Issues what the ended dates (or the ended series) earned and nobody holds yet; nothing is issued twice and nothing is taken back.', 'rooster-lms' ) . '</p></td></tr>';
 		}
-		echo '</tbody></table>';
+		Card::rows( $rows );
 	}
 
 	public static function issue_certificates_url( int $occurrence_id, int $session_id ): string {
@@ -1515,14 +1585,12 @@ final class LivePage {
 		$title    = Services::live_session_repo()->title( $session, Switcher::current() );
 		$dates    = $this->occurrence_count( $id );
 		$uses     = Services::live_sessions()->uses( $id );
-		$question = '<p>' . esc_html(
-			sprintf(
-				/* translators: 1: session title in quotes, 2: number of dates. */
-				_n( 'Delete %1$s permanently, with its %2$s date and its organisation links? This cannot be undone.', 'Delete %1$s permanently, with its %2$s dates and its organisation links? This cannot be undone.', $dates, 'rooster-lms' ),
-				\RoosterLMS\Domain\Uses::quote( $title ),
-				number_format_i18n( $dates )
-			)
-		) . '</p>';
+		$question = sprintf(
+			/* translators: 1: session title in quotes, 2: number of dates. */
+			_n( 'Delete %1$s permanently, with its %2$s date and its organisation links? This cannot be undone.', 'Delete %1$s permanently, with its %2$s dates and its organisation links? This cannot be undone.', $dates, 'rooster-lms' ),
+			\RoosterLMS\Domain\Uses::quote( $title ),
+			number_format_i18n( $dates )
+		);
 		if ( array() !== $uses ) {
 			Card::open(
 				self::PAGE,
@@ -1532,13 +1600,14 @@ final class LivePage {
 					'pin'   => false,
 				)
 			);
-			echo wp_kses( $question . Notices::message_html( 'error', \RoosterLMS\Domain\Uses::message( $title, $uses ) ), Kses::admin() );
+			echo wp_kses( Notices::message_html( 'error', \RoosterLMS\Domain\Uses::message( $title, $uses ) ), Kses::admin() );
 			Card::footer();
 			Card::note( __( 'A session that was held stays in the trash; restore it to use it again.', 'rooster-lms' ) );
 			echo wp_kses( $back, Kses::admin() );
 			Card::close();
 			return;
 		}
+		$ask = Ui::confirm( $question, __( 'Delete permanently', 'rooster-lms' ), true );
 		echo wp_kses( AdminPost::form( self::DELETE, $id ), Kses::admin() );
 		Card::open(
 			self::PAGE,
@@ -1548,15 +1617,16 @@ final class LivePage {
 				'pin'   => false,
 			)
 		);
-		echo wp_kses( $question, Kses::admin() );
+		echo wp_kses( Ui::notice( $question, 'warning' ), Kses::admin() );
 		Card::footer();
 		echo wp_kses(
-			Ui::button( __( 'Delete permanently', 'rooster-lms' ), 'destructive', array( 'type' => 'submit' ) ) . ' '
+			Ui::button( __( 'Delete permanently', 'rooster-lms' ), 'destructive', array( 'type' => 'submit' ) + $ask['attrs'] ) . ' '
 			. Ui::button( __( 'Cancel', 'rooster-lms' ), 'outline', array( 'href' => $trash ) ),
 			Kses::admin()
 		);
 		Card::close();
 		echo '</form>';
+		echo wp_kses( $ask['dialog'], Kses::admin() );
 	}
 
 	private function occurrence_count( int $id ): int {

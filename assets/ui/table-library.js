@@ -23,17 +23,18 @@
 		}
 	}
 
-	// The view in the address: every argument but the page's own and the paging, a list's values as a list.
+	// The view in the address: every argument but the page's own and the paging, a list's values as a list, in any of
+	// its forms: key=a,b (what the library writes), key[]=a, and key[0]=a (a key[]= address rewritten after load).
 	function view( map ) {
 		const data = {};
 		const skip = [ 'page', 'paged', 'per_page' ];
 		new root.URL( root.location.href ).searchParams.forEach( ( value, name ) => {
-			const key = name.replace( /\[\]$/, '' );
+			const key = name.replace( /\[\d*\]$/, '' );
 			if ( skip.indexOf( key ) > -1 || '' === value ) {
 				return;
 			}
 			const out = 's' === key ? 'search' : map[ key ] || key;
-			if ( /\[\]$/.test( name ) || value.indexOf( ',' ) > -1 ) {
+			if ( /\[\d*\]$/.test( name ) || value.indexOf( ',' ) > -1 ) {
 				data[ out ] = ( data[ out ] || [] ).concat( value.split( ',' ) );
 			} else {
 				data[ out ] = value;

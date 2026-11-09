@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.80.3';
+	public const VERSION = '0.89.3';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
@@ -37,8 +37,17 @@ final class Library {
 		add_action( 'admin_footer', array( Icons::class, 'print_sprite' ), 99 );
 		add_filter( 'admin_body_class', array( self::class, 'body_class' ) );
 		add_action( 'admin_bar_menu', array( Toolbar::class, 'add' ), 41 );
+		add_action( 'admin_enqueue_scripts', array( Toolbar::class, 'style' ) );
+		foreach ( array( 'activated_plugin', 'deactivated_plugin', 'switch_theme' ) as $hook ) {
+			add_action( $hook, array( Toolbar::class, 'forget' ) );
+		}
 		add_filter( 'admin_body_class', array( Guidance::class, 'body_class' ) );
 		add_action( 'admin_enqueue_scripts', array( Guidance::class, 'enqueue' ), 21 );
+		foreach ( array( 'admin_notices', 'network_admin_notices', 'user_admin_notices' ) as $hook ) {
+			add_action( $hook, array( Notices::class, 'hold' ), PHP_INT_MIN );
+		}
+		add_action( 'all_admin_notices', array( Notices::class, 'hold' ), PHP_INT_MAX );
+		add_action( 'in_admin_footer', array( Notices::class, 'finish' ), PHP_INT_MIN );
 	}
 
 	public static function rest( string $dir, string $url = '' ): void {
@@ -76,7 +85,7 @@ final class Library {
 	private static function registry_boot( string $dir, string $url ): void {
 		self::$dir = rtrim( str_replace( '\\', '/', $dir ), '/' );
 		self::$url = '' !== $url ? rtrim( $url, '/' ) : self::url_of( self::$dir );
-		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Personas', 'Registry', 'Chrome', 'HomePage', 'SettingsScreen', 'Toolbar', 'Rest', 'Feedback', 'Welcome', 'Ui', 'Board', 'Fields', 'States', 'Guidance', 'Filters', 'Export' ) as $class ) {
+		foreach ( array( 'Colour', 'Markup', 'Icons', 'Prefs', 'Request', 'Personas', 'Registry', 'Chrome', 'HomePage', 'SettingsScreen', 'Toolbar', 'Rest', 'Feedback', 'Welcome', 'Ui', 'Board', 'Fields', 'States', 'Guidance', 'Filters', 'Export', 'Notices' ) as $class ) {
 			require_once self::$dir . '/includes/' . $class . '.php';
 		}
 		require_once self::$dir . '/includes/helpers.php';
@@ -163,13 +172,27 @@ final class Library {
 			return;
 		}
 		$theme = Prefs::theme( get_current_user_id() );
-		if ( 'dark' === $theme ) {
-			echo '<meta name="color-scheme" content="dark" /><style id="rooster-admin-early-scheme">html { background: #09090b; }</style>' . "
-";
-		} elseif ( 'auto' === $theme ) {
-			echo '<meta name="color-scheme" content="light dark" /><style id="rooster-admin-early-scheme">@media (prefers-color-scheme: dark) { html { background: #09090b; } }</style>' . "
-";
+		if ( 'dark' === $theme || 'auto' === $theme ) {
+			printf( '<meta name="color-scheme" content="%s" />' . "\n", esc_attr( 'dark' === $theme ? 'dark' : 'light dark' ) );
 		}
+	}
+
+	public static function scheme_css( string $theme ): string {
+		if ( 'dark' === $theme ) {
+			return 'html{background:#09090b}';
+		}
+		return 'auto' === $theme ? '@media (prefers-color-scheme: dark){html{background:#09090b}}' : '';
+	}
+
+	public static function rooster_page(): bool {
+		if ( null === self::$registry ) {
+			return false;
+		}
+		if ( '' !== self::$registry->current_product() ) {
+			return true;
+		}
+		$page = isset( $GLOBALS['plugin_page'] ) && is_string( $GLOBALS['plugin_page'] ) ? $GLOBALS['plugin_page'] : '';
+		return '' !== $page && in_array( $page, Request::pages( self::$registry ), true );
 	}
 
 	public static function suffix(): string {
@@ -182,22 +205,29 @@ final class Library {
 			return;
 		}
 		self::register_assets();
-		wp_enqueue_script(
-			self::VIEW_HANDLE,
-			self::asset( 'assets/view' . self::suffix() . '.js' ),
-			array(),
-			self::VERSION,
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-		wp_add_inline_script( self::VIEW_HANDLE, 'var roosterAdminView = ' . wp_json_encode( Request::view_data( $registry ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		$view = Request::view_data( $registry );
+		if ( (bool) apply_filters( 'rooster_admin_view_script', self::rooster_page(), function_exists( 'get_current_screen' ) ? get_current_screen() : null ) ) {
+			wp_enqueue_script(
+				self::VIEW_HANDLE,
+				self::asset( 'assets/view' . self::suffix() . '.js' ),
+				array(),
+				self::VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+			wp_add_inline_script( self::VIEW_HANDLE, 'var roosterAdminView = ' . wp_json_encode( $view, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		}
 		if ( '' === $registry->current_product() ) {
 			return;
 		}
 		wp_enqueue_style( self::HANDLE, self::asset( 'assets/chrome' . self::suffix() . '.css' ), array(), self::VERSION );
 		wp_add_inline_style( self::HANDLE, wp_strip_all_tags( Colour::css( $registry ) ) );
+		$canvas = self::scheme_css( Prefs::theme( get_current_user_id() ) );
+		if ( '' !== $canvas ) {
+			wp_add_inline_style( self::HANDLE, $canvas );
+		}
 		$slug = $registry->current_product();
 		$file = 'assets/adopt-' . $slug . self::suffix() . '.css';
 		if ( is_file( self::$dir . '/' . $file ) ) {

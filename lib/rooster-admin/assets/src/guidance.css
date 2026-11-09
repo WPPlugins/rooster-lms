@@ -48,9 +48,11 @@
 	@apply -my-1;
 }
 
-/* The text roles (Guidance::text()): one block of the card body's rhythm, in the description's ink. */
+/* The text roles (Guidance::text()): one block of the card body's rhythm, in the description's ink and on its 20 px
+   lines (0.89.2: what Compact folds moves the page by whole device pixels; see .rooster-admin-card__desc). */
 .rooster-admin-guidance {
-	@apply m-0 text-sm leading-normal text-secondary-foreground;
+	@apply m-0 text-sm text-secondary-foreground;
+	line-height: 20px;
 }
 
 .rooster-admin-guidance > .rooster-admin-tipbtn.is-why {
@@ -73,7 +75,7 @@
 :where(.js.rooster-admin-guidance-compact .rooster-admin-field:not([data-ra-role="essential"]))
 	> .rooster-admin-field__help:not(
 		.is-essential,
-		:has(a:not(.rooster-admin-learnmore), button:not(.rooster-admin-foldbtn), input, select, textarea)
+		:has(a:not(.rooster-admin-learnmore), button, input, select, textarea)
 	),
 :where(.js.rooster-admin-guidance-compact) .rooster-admin-card__desc:not(.is-essential),
 :where(.js.rooster-admin-guidance-compact) .rooster-admin-guidance:not(.is-essential) > .rooster-admin-guidance__text,
@@ -109,17 +111,27 @@
 	@apply hidden;
 }
 
-/* Guided's way back (0.68.22, guidance.js): at the start of each text Compact folds, the brand bar's switch again, its
-   icon and its tip; a 24 px target on the text's first line that adds nothing to its height. Gone in Compact. */
-.rooster-admin-foldbtn {
-	@apply -my-1 -ms-1 me-0.5 inline-flex size-6 cursor-pointer items-center justify-center rounded-sm border-0 bg-transparent p-0 align-middle text-secondary-foreground hover:bg-muted hover:text-foreground;
-}
+/* No way back inside the texts (0.89.3, the owner, 9 Nov 2026: "the text is pushed as if with a tab to the right ...
+   Please remove the identation", "you add an additional icon in the text. This is too much", "the description to start
+   in line with the start of the input box"): since 0.89.0 the explanation's button beside a title or a label stays in
+   Guided and folds the texts again, and the level is the whole application's, so the 0.68.22 button at each text's start
+   and the 22 px first-line room 0.86.1 kept for it are gone. A text starts where its block starts: a field's help under
+   its control's edge. */
 
-:where(.rooster-admin-guidance-compact) .rooster-admin-foldbtn {
+/* The explanation's button (the script's, beside a title or a label) stays in Guided, where it folds the texts again
+   (0.89.0); Compact's copies of a "Learn more" link and a "Why?" with no title near are gone in Guided, where the text
+   stands in their place. */
+:where(body:not(.rooster-admin-guidance-compact)) :is(.rooster-admin-learnmore.is-compact, .rooster-admin-tipbtn.is-compact.is-why) {
 	@apply hidden;
 }
 
-/* Compact's own icons and links (the script's) are gone again in Guided. */
-:where(body:not(.rooster-admin-guidance-compact)) :is(.rooster-admin-tipbtn, .rooster-admin-learnmore).is-compact {
-	@apply hidden;
+/* The explanations' own icon, the comment cloud, in the accent of the menu section the screen belongs to (0.89.0, the
+   owner: "Use the accent colour of the current main category"): the button beside a title or a label. A toggle, so a
+   pointer, not the help cursor; open, it keeps the muted ground of a pressed tip. */
+.rooster-admin-tipbtn.is-compact {
+	@apply text-(--ra-accent) hover:text-(--ra-accent);
+}
+
+.rooster-admin-tipbtn.is-compact:not(.is-why) {
+	@apply cursor-pointer;
 }

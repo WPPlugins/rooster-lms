@@ -18,6 +18,7 @@ use RoosterLMS\Domain\DomainError;
 use RoosterLMS\Domain\ErrorCode;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Orgs\Org;
+use RoosterLMS\UI\Ui;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -247,30 +248,26 @@ final class PolicyForm {
 			if ( array() === $members ) {
 				continue;
 			}
-			$html .= '<fieldset class="rooster-lms-policy-group" data-group="' . esc_attr( $group ) . '"><legend>' . esc_html( $groups[ $group ] ) . '</legend>';
-			$html .= '<table class="form-table rooster-lms-policy-fields" role="presentation"><tbody>';
+			$rows = '';
 			foreach ( $members as $field ) {
-				$fid       = $id . '-' . str_replace( '_', '-', $field );
-				$inherited = self::inherited_text( $field, $base, $tz, $quiz_base );
-				$html     .= '<tr data-field="' . esc_attr( $field ) . '"><th scope="row"><label for="' . esc_attr( $fid ) . '">' . esc_html( $labels[ $field ] ?? $field ) . '</label></th><td>';
+				$fid   = $id . '-' . str_replace( '_', '-', $field );
+				$label = $labels[ $field ] ?? $field;
+				$attrs = array( 'data-field' => $field );
 				if ( in_array( $field, $locked, true ) ) {
-					$html .= '<span class="rooster-lms-policy-locked" data-locked="1"><span class="dashicons dashicons-lock" aria-hidden="true"></span> '
-						/* translators: %s: the value the site set. */
-						. esc_html( sprintf( __( 'Locked by the site: %s', 'rooster-lms' ), self::value_text( $field, $base['values']->{$field}, $tz ) ) ) . '</span>';
-					$html .= '</td></tr>';
+					$rows .= self::row( $label, '', self::locked_html( self::value_text( $field, $base['values']->{$field}, $tz ) ), '', $attrs, $fid );
 					continue;
 				}
-				$html .= self::control( $name, $fid, $field, $own, $inherited, $tz );
+				list( $control, $help ) = self::control( $name, $fid, $field, $own, self::inherited_text( $field, $base, $tz, $quiz_base ), $tz );
 				if ( null !== $locks && in_array( $field, PolicyValues::ORG_FIELDS, true ) ) {
-					$on    = 0 !== ( $locks & PolicyValues::lock_bit( $field ) );
-					$html .= ' <label class="rooster-lms-check rooster-lms-policy-lock"><input type="checkbox" name="' . esc_attr( $name . '[lock][]' ) . '" value="' . esc_attr( $field ) . '"' . checked( $on, true, false ) . ' /> ' . esc_html__( 'Lock for organisations', 'rooster-lms' ) . '</label>';
+					$on       = 0 !== ( $locks & PolicyValues::lock_bit( $field ) );
+					$control .= self::lock_html( $name, $field, $on );
 				}
 				if ( 'allow_back' === $field && ! empty( $base['adaptive'] ) ) {
-					$html .= self::adaptive_note();
+					$help .= ( '' !== $help ? ' ' : '' ) . '<span class="rooster-lms-policy-note" data-note="adaptive">' . esc_html( self::adaptive_text() ) . '</span>';
 				}
-				$html .= '</td></tr>';
+				$rows .= self::row( $label, $fid, $control, $help, $attrs );
 			}
-			$html .= '</tbody></table></fieldset>';
+			$html .= self::group( $groups[ $group ], self::group_descriptions()[ $group ] ?? '', $rows, $group, $id . '-group-' . $group );
 		}
 		if ( null !== $level ) {
 			$html .= self::extras_html( $name, $id, $level, $own, $base, null !== $locks, $quiz_base );
@@ -279,7 +276,85 @@ final class PolicyForm {
 	}
 
 	public static function adaptive_note(): string {
-		return '<p class="description rooster-lms-policy-note" data-note="adaptive">' . esc_html__( 'Learners cannot go back in this quiz: it chooses its questions as the learner answers (a question bank draw set to choose as the learner answers), so going back stays off whatever is set here.', 'rooster-lms' ) . '</p>';
+		return '<p class="description rooster-lms-policy-note" data-note="adaptive">' . esc_html( self::adaptive_text() ) . '</p>';
+	}
+
+	private static function adaptive_text(): string {
+		return __( 'Learners cannot go back in this quiz: it chooses its questions as the learner answers (a question bank draw set to choose as the learner answers), so going back stays off whatever is set here.', 'rooster-lms' );
+	}
+
+	private static function row( string $label, string $fid, string $control, string $help, array $attrs, string $gid = '' ): string {
+		$kit = Ui::kit_field(
+			$label,
+			$control,
+			array(
+				'for'       => $fid,
+				'id'        => $gid,
+				'help_html' => $help,
+				'attrs'     => $attrs,
+			)
+		);
+		if ( null !== $kit ) {
+			return $kit;
+		}
+		if ( '' !== $help && '' !== $fid && class_exists( '\Rooster\Admin\Ui' ) ) {
+			$control = \Rooster\Admin\Ui::describe( $control, $fid, array( $fid . '-help' ) );
+		}
+		$row        = '<div class="rooster-lms-fieldrow"';
+		$label_html = '<label for="' . esc_attr( $fid ) . '">' . esc_html( $label ) . '</label>';
+		if ( '' === $fid ) {
+			$row       .= ' role="group" aria-labelledby="' . esc_attr( $gid . '-label' ) . '"';
+			$label_html = '<span id="' . esc_attr( $gid . '-label' ) . '">' . esc_html( $label ) . '</span>';
+		}
+		foreach ( $attrs as $key => $value ) {
+			$row .= ' ' . $key . '="' . esc_attr( $value ) . '"';
+		}
+		return $row . '><div class="rooster-lms-fieldrow__label">' . $label_html . '</div>'
+			. '<div class="rooster-lms-fieldrow__control">' . $control . ( '' !== $help ? '<p class="rooster-lms-field__help" id="' . esc_attr( $fid . '-help' ) . '">' . $help . '</p>' : '' ) . '</div></div>';
+	}
+
+	private static function group( string $legend, string $description, string $rows, string $group, string $dom_id ): string {
+		if ( Ui::kit_markup() && function_exists( 'rooster_admin_card' ) ) {
+			return rooster_admin_card(
+				'',
+				$legend,
+				Ui::kit_fields( $rows ),
+				array(
+					'dom_id'      => $dom_id,
+					'level'       => 3,
+					'class'       => 'is-sub rooster-lms-policy-group',
+					'pin'         => false,
+					'description' => $description,
+					'attrs'       => array( 'data-group' => $group ),
+				)
+			);
+		}
+		return '<fieldset class="rooster-lms-policy-group" data-group="' . esc_attr( $group ) . '"><legend>' . esc_html( $legend ) . '</legend>'
+			. ( '' !== $description ? '<p class="description">' . esc_html( $description ) . '</p>' : '' ) . $rows . '</fieldset>';
+	}
+
+	private static function group_descriptions(): array {
+		return array(
+			'window'  => __( 'When learners may take the quiz: any time, between two dates, or within some days after a start.', 'rooster-lms' ),
+			'results' => __( 'When learners see their results and answers, and what happens to their progress while results wait.', 'rooster-lms' ),
+			'timing'  => __( 'Whether the quiz is timed, the time per question, extra time for everyone, and whether learners may go back.', 'rooster-lms' ),
+			'retakes' => __( 'How many attempts learners have, and whether they may take the quiz again once they pass.', 'rooster-lms' ),
+		);
+	}
+
+	private static function locked_html( string $value ): string {
+		$icon = Ui::kit_markup() && class_exists( '\Rooster\Admin\Icons' ) ? \Rooster\Admin\Icons::svg( 'lock', 14 ) : '<span class="dashicons dashicons-lock" aria-hidden="true"></span>';
+		/* translators: %s: the value the site set. */
+		return '<span class="rooster-lms-policy-locked" data-locked="1">' . $icon . ' ' . esc_html( sprintf( __( 'Locked by the site: %s', 'rooster-lms' ), $value ) ) . '</span>';
+	}
+
+	private static function lock_html( string $name, string $field, bool $on ): string {
+		return ' <label class="rooster-lms-check rooster-lms-policy-lock"><input type="checkbox" name="' . esc_attr( $name . '[lock][]' ) . '" value="' . esc_attr( $field ) . '"' . checked( $on, true, false ) . ' /> ' . esc_html__( 'Lock for organisations', 'rooster-lms' ) . '</label>';
+	}
+
+	private static function select_attr(): string {
+		$class = Ui::select_class( '' );
+		return '' !== $class ? ' class="' . esc_attr( $class ) . '"' : '';
 	}
 
 	public static function extras_html( string $name, string $id, PolicyLevel $level, PolicyValues $own, array $base, bool $lockable, bool $quiz_base = true ): string {
@@ -294,16 +369,16 @@ final class PolicyForm {
 		$locked = $lockable ? array() : (array) ( $base['locks'] ?? array() );
 		$html   = '';
 		foreach ( $groups as $legend => $keys ) {
-			$html .= '<fieldset class="rooster-lms-policy-group" data-group="extra"><legend>' . esc_html( (string) $legend ) . '</legend>';
-			$html .= '<table class="form-table rooster-lms-policy-fields" role="presentation"><tbody>';
+			$rows = '';
 			foreach ( $keys as $key ) {
 				$field = $fields[ $key ];
 				$fid   = $id . '-x-' . str_replace( '_', '-', $key );
-				$html .= '<tr data-field="' . esc_attr( $key ) . '" data-extra="1"><th scope="row"><label for="' . esc_attr( $fid ) . '">' . esc_html( $field['label'] ) . '</label></th><td>';
+				$attrs = array(
+					'data-field' => $key,
+					'data-extra' => '1',
+				);
 				if ( in_array( $key, $locked, true ) ) {
-					$html .= '<span class="rooster-lms-policy-locked" data-locked="1"><span class="dashicons dashicons-lock" aria-hidden="true"></span> '
-						/* translators: %s: the value the site set. */
-						. esc_html( sprintf( __( 'Locked by the site: %s', 'rooster-lms' ), self::extra_text( $field, $base['values']->extra( $key ) ) ) ) . '</span></td></tr>';
+					$rows .= self::row( $field['label'], '', self::locked_html( self::extra_text( $field, $base['values']->extra( $key ) ) ), '', $attrs, $fid );
 					continue;
 				}
 				$source    = $base['sources'][ $key ] ?? PolicyLevel::BUILT_IN;
@@ -315,16 +390,13 @@ final class PolicyForm {
 						$source instanceof PolicyLevel ? $source->label() : ''
 					)
 					: __( 'Inherit: each quiz keeps its own setting', 'rooster-lms' );
-				$html .= self::extra_control( $name . '[' . $key . ']', $fid, $field, $own->extra( $key ), $inherited );
+				list( $control, $help ) = self::extra_control( $name . '[' . $key . ']', $fid, $field, $own->extra( $key ), $inherited );
 				if ( $lockable && in_array( $key, $org, true ) ) {
-					$html .= ' <label class="rooster-lms-check rooster-lms-policy-lock"><input type="checkbox" name="' . esc_attr( $name . '[lock][]' ) . '" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $own->extra_locks, true ), true, false ) . ' /> ' . esc_html__( 'Lock for organisations', 'rooster-lms' ) . '</label>';
+					$control .= self::lock_html( $name, $key, in_array( $key, $own->extra_locks, true ) );
 				}
-				if ( '' !== $field['help'] ) {
-					$html .= '<p class="description" id="' . esc_attr( $fid ) . '-help">' . esc_html( $field['help'] ) . '</p>';
-				}
-				$html .= '</td></tr>';
+				$rows .= self::row( $field['label'], $fid, $control, $help, $attrs );
 			}
-			$html .= '</tbody></table></fieldset>';
+			$html .= self::group( (string) $legend, __( 'More rules from an add-on: each inherits the value set above it unless you change it here.', 'rooster-lms' ), $rows, 'extra', $id . '-group-x-' . sanitize_title( (string) $legend ) );
 		}
 		return $html;
 	}
@@ -333,28 +405,30 @@ final class PolicyForm {
 		return array_values( array_unique( array_merge( PolicyValues::extras_at( PolicyLevel::ORG_ALL ), PolicyValues::extras_at( PolicyLevel::ORG ), PolicyValues::extras_at( PolicyLevel::COHORT_ALL ), PolicyValues::extras_at( PolicyLevel::COHORT ) ) ) );
 	}
 
-	private static function extra_control( string $fname, string $fid, array $field, $value, string $inherited ): string {
-		$help = '' !== $field['help'] ? ' aria-describedby="' . esc_attr( $fid ) . '-help"' : '';
+	private static function extra_control( string $fname, string $fid, array $field, $value, string $inherited ): array {
+		$help = '' !== $field['help'] ? esc_html( $field['help'] ) : '';
 		if ( 'int' === $field['type'] || 'float' === $field['type'] ) {
-			return sprintf(
-				'<input type="number" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s step="%6$s" class="small-text"%7$s /> <span class="description">%8$s</span>',
-				esc_attr( $fid ),
-				esc_attr( $fname ),
-				esc_attr( null === $value ? '' : (string) $value ),
-				null === $field['min'] ? '' : ' min="' . esc_attr( (string) $field['min'] ) . '"',
-				null === $field['max'] ? '' : ' max="' . esc_attr( (string) $field['max'] ) . '"',
-				'int' === $field['type'] ? '1' : 'any',
-				$help,
-				esc_html( $inherited . ' ' . __( 'Empty: inherit.', 'rooster-lms' ) )
+			return array(
+				sprintf(
+					'<input type="number" id="%1$s" name="%2$s" value="%3$s"%4$s%5$s step="%6$s" class="%7$s" />',
+					esc_attr( $fid ),
+					esc_attr( $fname ),
+					esc_attr( null === $value ? '' : (string) $value ),
+					null === $field['min'] ? '' : ' min="' . esc_attr( (string) $field['min'] ) . '"',
+					null === $field['max'] ? '' : ' max="' . esc_attr( (string) $field['max'] ) . '"',
+					'int' === $field['type'] ? '1' : 'any',
+					esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) )
+				),
+				esc_html( $inherited . ' ' . __( 'Empty: inherit.', 'rooster-lms' ) ) . ( '' !== $help ? ' ' . $help : '' ),
 			);
 		}
 		if ( 'set' === $field['type'] ) {
 			$chosen = is_array( $value ) ? $value : array();
-			$html   = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname . '[mode]' ) . '"' . $help . '><option value=""' . selected( null === $value, true, false ) . '>' . esc_html( $inherited ) . '</option><option value="set"' . selected( null !== $value, true, false ) . '>' . esc_html__( 'Only the ones ticked:', 'rooster-lms' ) . '</option></select>';
+			$html   = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname . '[mode]' ) . '"' . self::select_attr() . '><option value=""' . selected( null === $value, true, false ) . '>' . esc_html( $inherited ) . '</option><option value="set"' . selected( null !== $value, true, false ) . '>' . esc_html__( 'Only the ones ticked:', 'rooster-lms' ) . '</option></select>';
 			foreach ( $field['values'] as $option ) {
 				$html .= ' <label class="rooster-lms-check"><input type="checkbox" name="' . esc_attr( $fname . '[values][]' ) . '" value="' . esc_attr( $option ) . '"' . checked( in_array( $option, $chosen, true ), true, false ) . ' /> ' . esc_html( $field['labels'][ $option ] ?? $option ) . '</label>';
 			}
-			return $html;
+			return array( $html, $help );
 		}
 		$options = array();
 		if ( 'bool' === $field['type'] ) {
@@ -368,11 +442,11 @@ final class PolicyForm {
 			}
 		}
 		$current = null === $value ? '' : ( is_bool( $value ) ? ( $value ? '1' : '0' ) : (string) $value );
-		$html    = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname ) . '"' . $help . '><option value=""' . selected( '', $current, false ) . '>' . esc_html( $inherited ) . '</option>';
+		$html    = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname ) . '"' . self::select_attr() . '><option value=""' . selected( '', $current, false ) . '>' . esc_html( $inherited ) . '</option>';
 		foreach ( $options as $option => $label ) {
 			$html .= '<option value="' . esc_attr( (string) $option ) . '"' . selected( (string) $option, $current, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		return $html . '</select>';
+		return array( $html . '</select>', $help );
 	}
 
 	public static function extra_text( array $field, $value ): string {
@@ -404,7 +478,7 @@ final class PolicyForm {
 		);
 	}
 
-	private static function control( string $name, string $fid, string $field, PolicyValues $own, string $inherited, \DateTimeZone $tz ): string {
+	private static function control( string $name, string $fid, string $field, PolicyValues $own, string $inherited, \DateTimeZone $tz ): array {
 		$value = $own->{$field};
 		$fname = $name . '[' . $field . ']';
 		switch ( $field ) {
@@ -413,32 +487,34 @@ final class PolicyForm {
 				$min  = 'question_time_sec' === $field ? PolicyValues::QUESTION_TIME_MIN : 0;
 				$max  = 'question_time_sec' === $field ? PolicyValues::QUESTION_TIME_MAX : 65535;
 				$help = 'question_time_sec' === $field ? __( 'Seconds. Empty: inherit.', 'rooster-lms' ) : __( 'Empty: inherit. 0: unlimited.', 'rooster-lms' );
-				return sprintf(
-					'<input type="number" id="%1$s" name="%2$s" value="%3$s" min="%4$d" max="%5$d" step="1" class="small-text" placeholder="" aria-describedby="%1$s-help" /> <span class="description" id="%1$s-help">%6$s %7$s</span>',
-					esc_attr( $fid ),
-					esc_attr( $fname ),
-					esc_attr( null === $value ? '' : (string) (int) $value ),
-					(int) $min,
-					(int) $max,
-					esc_html( $inherited ),
-					esc_html( $help )
+				return array(
+					sprintf(
+						'<input type="number" id="%1$s" name="%2$s" value="%3$s" min="%4$d" max="%5$d" step="1" class="%6$s" />',
+						esc_attr( $fid ),
+						esc_attr( $fname ),
+						esc_attr( null === $value ? '' : (string) (int) $value ),
+						(int) $min,
+						(int) $max,
+						esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) )
+					),
+					esc_html( $inherited . ' ' . $help ),
 				);
 			case 'window':
-				return self::window_control( $fname, $fid, $value instanceof AssessmentWindow ? $value : null, $inherited, $tz );
+				return array( self::window_control( $fname, $fid, $value instanceof AssessmentWindow ? $value : null, $inherited, $tz ), '' );
 		}
 		$options = self::options( $field );
 		$current = self::option_value( $field, $value );
-		$html    = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname ) . '"><option value=""' . selected( '', $current, false ) . '>' . esc_html( $inherited ) . '</option>';
+		$html    = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname ) . '"' . self::select_attr() . '><option value=""' . selected( '', $current, false ) . '>' . esc_html( $inherited ) . '</option>';
 		foreach ( $options as $option => $label ) {
 			$html .= '<option value="' . esc_attr( (string) $option ) . '"' . selected( (string) $option, $current, false ) . '>' . esc_html( $label ) . '</option>';
 		}
-		$html .= '</select>';
+		$help = '';
 		if ( 'sealed_progress' === $field ) {
-			$html .= '<p class="description">' . esc_html__( 'Applies while results wait for the end of the exam window. "Continue only if passed" reveals pass or fail (never the score) through the next lesson opening, and retakes then let learners probe it: allow one attempt.', 'rooster-lms' ) . '</p>';
+			$help = esc_html__( 'Applies while results wait for the end of the exam window. "Continue only if passed" reveals pass or fail (never the score) through the next lesson opening, and retakes then let learners probe it: allow one attempt.', 'rooster-lms' );
 		} elseif ( 'disclosure' === $field ) {
-			$html .= '<p class="description">' . esc_html__( 'After the exam window: answers are marked at once and staff see them; learners see their results when the window closes for the whole class (the cohort\'s end or the window\'s close).', 'rooster-lms' ) . '</p>';
+			$help = esc_html__( 'After the exam window: answers are marked at once and staff see them; learners see their results when the window closes for the whole class (the cohort\'s end or the window\'s close).', 'rooster-lms' );
 		}
-		return $html;
+		return array( $html . '</select>', $help );
 	}
 
 	public static function options( string $field ): array {
@@ -503,7 +579,7 @@ final class PolicyForm {
 			WindowKind::DATES->slug()    => __( 'Between two dates', 'rooster-lms' ),
 			WindowKind::RELATIVE->slug() => __( 'A number of days after…', 'rooster-lms' ),
 		);
-		$html  = '<div class="rooster-lms-window" data-rl-window="1"><select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname . '[kind]' ) . '">';
+		$html  = '<div class="rooster-lms-window" data-rl-window="1"><select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname . '[kind]' ) . '"' . self::select_attr() . '>';
 		foreach ( $kinds as $value => $label ) {
 			$html .= '<option value="' . esc_attr( $value ) . '"' . selected( $value, $kind, false ) . '>' . esc_html( $label ) . '</option>';
 		}
@@ -524,7 +600,7 @@ final class PolicyForm {
 		);
 		$html  .= '</span><span class="rooster-lms-window__relative" data-rl-kind="relative"' . $hide( WindowKind::RELATIVE ) . '>';
 		$html  .= sprintf(
-			' <label for="%1$s-open-days">%2$s</label> <input type="number" id="%1$s-open-days" name="%3$s[open_days]" value="%4$s" min="0" max="%5$d" step="1" class="small-text" /> <label for="%1$s-close-days">%6$s</label> <input type="number" id="%1$s-close-days" name="%3$s[close_days]" value="%7$s" min="1" max="%5$d" step="1" class="small-text" /> <label for="%1$s-anchor">%8$s</label> <select id="%1$s-anchor" name="%3$s[anchor]">',
+			' <label for="%1$s-open-days">%2$s</label> <input type="number" id="%1$s-open-days" name="%3$s[open_days]" value="%4$s" min="0" max="%5$d" step="1" class="%9$s" /> <label for="%1$s-close-days">%6$s</label> <input type="number" id="%1$s-close-days" name="%3$s[close_days]" value="%7$s" min="1" max="%5$d" step="1" class="%9$s" /> <label for="%1$s-anchor">%8$s</label> <select id="%1$s-anchor" name="%3$s[anchor]"%10$s>',
 			esc_attr( $fid ),
 			esc_html__( 'From day', 'rooster-lms' ),
 			esc_attr( $fname ),
@@ -532,7 +608,9 @@ final class PolicyForm {
 			(int) AssessmentWindow::MAX_DAYS,
 			esc_html__( 'to day', 'rooster-lms' ),
 			esc_attr( null !== $w && WindowKind::RELATIVE === $w->kind ? (string) (int) $w->close_days : '' ),
-			esc_html__( 'after', 'rooster-lms' )
+			esc_html__( 'after', 'rooster-lms' ),
+			esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) ),
+			self::select_attr()
 		);
 		$anchor = null !== $w && null !== $w->anchor ? $w->anchor->slug() : WindowAnchor::CHAPTER_AVAILABLE->slug();
 		foreach ( self::anchor_labels() as $value => $label ) {

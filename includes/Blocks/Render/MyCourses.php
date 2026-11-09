@@ -121,9 +121,35 @@ final class MyCourses {
 			$html .= '<ul class="rooster-lms-my-courses__list">' . $rows . '</ul>' . Markup::pager( $page, $result->pages );
 		}
 		if ( 1 === $page && ( 'all' === $tab || $tab === $attributes['defaultTab'] ) ) {
-			$html .= self::past( Services::my_courses()->past( $user_id, Switcher::current() ) );
+			$html .= self::requested( $user_id ) . self::past( Services::my_courses()->past( $user_id, Switcher::current() ) );
 		}
 		return '<div ' . Markup::wrapper( 'my-courses', $block, array( 'data-tab' => $tab ) ) . '>' . $html . '</div>';
+	}
+
+	private static function requested( int $user_id ): string {
+		$pending = \RoosterLMS\Enrolment\EnrolRequests::used() ? \RoosterLMS\Enrolment\EnrolRequests::pending_of( $user_id ) : array();
+		if ( array() === $pending ) {
+			return '';
+		}
+		$lang   = Switcher::current();
+		$titles = Services::posts()->titles( \RoosterLMS\Content\ObjectType::COURSE, array_keys( $pending ), $lang );
+		$items  = '';
+		foreach ( $pending as $course_id => $row ) {
+			$name  = trim( wp_strip_all_tags( (string) ( $titles[ $course_id ]['title'] ?? '' ) ) );
+			$url   = \RoosterLMS\Routing\Urls::course_url( (int) $course_id, $lang );
+			$title = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $name ) . '</a>' : '<span>' . esc_html( $name ) . '</span>';
+			/* translators: %s: a date. */
+			$meta   = '<span class="rooster-lms-my-courses__status">' . esc_html( \RoosterLMS\Enrolment\RequestStatus::PENDING->label() ) . '</span> <span class="rooster-lms-my-courses__date">' . esc_html( sprintf( __( 'Asked on %s', 'rooster-lms' ), Format::date( (string) $row['requested_at'] ) ) ) . '</span>';
+			$items .= '<li class="rooster-lms-my-courses__item is-requested" data-course="' . esc_attr( (string) $course_id ) . '" data-status="requested">'
+				. '<h3 class="rooster-lms-my-courses__title">' . $title . '</h3>'
+				. '<p class="rooster-lms-my-courses__meta">' . $meta . '</p></li>';
+		}
+		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
+		return '<details class="rooster-lms-my-courses__past rooster-lms-acc" data-group="requested" data-count="' . esc_attr( (string) count( $pending ) ) . '" open><summary>'
+			/* translators: %s: number of courses. */
+			. esc_html( sprintf( __( 'Waiting for approval (%s)', 'rooster-lms' ), Format::number( count( $pending ) ) ) )
+			. '</summary><p class="rooster-lms-my-courses__past-note">' . esc_html__( 'Courses you asked to join: you get the answer by e-mail, and the course opens here once your request is approved.', 'rooster-lms' ) . '</p>'
+			. '<ul class="rooster-lms-my-courses__list">' . $items . '</ul></details>';
 	}
 
 	private static function past( array $rows ): string {

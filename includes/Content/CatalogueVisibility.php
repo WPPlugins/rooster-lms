@@ -147,6 +147,8 @@ final class CatalogueVisibility {
 			$own = in_array( PostTypes::COURSE, $viewer->own_types, true ) ? SqlPart::of( ' OR ' )->add( $p )->add( SqlPart::of( '.post_author = %d', $viewer->user_id ) ) : SqlPart::of( '' );
 			if ( $viewer->guest_hidden && ! $singular ) {
 				$parts[] = SqlPart::of( '( ' )->add( $p )->add( SqlPart::of( '.post_type <> %s', PostTypes::COURSE ) )->add( $own )->add( ' )' );
+			} elseif ( $singular && ! $viewer->is_guest() ) {
+				$parts[] = SqlPart::of( '( ' )->add( $p )->add( SqlPart::of( '.post_type <> %s', PostTypes::COURSE ) )->add( $own )->add( SqlPart::of( ' OR EXISTS ( SELECT 1 FROM %i rlop JOIN %i rlc ON rlc.id = rlop.object_id WHERE rlop.post_id = ', Db::table( 'object_posts' ), Db::table( 'courses' ) ) )->add( $p )->add( SqlPart::of( '.ID AND rlop.object_type = %d AND ( ( rlc.state = %d AND ', ObjectType::COURSE->value, ObjectState::ACTIVE->value ) )->add( $this->course_sql( $viewer, 'rlc', $singular ) )->add( SqlPart::of( ' ) OR ( rlc.state = %d AND rlc.id IN ( SELECT rlea.course_id FROM %i rlea WHERE rlea.user_id = %d ) ) ) ) )', ObjectState::ARCHIVED->value, Db::table( 'enrolments' ), $viewer->user_id ) );
 			} else {
 				$parts[] = SqlPart::of( '( ' )->add( $p )->add( SqlPart::of( '.post_type <> %s', PostTypes::COURSE ) )->add( $own )->add( SqlPart::of( ' OR EXISTS ( SELECT 1 FROM %i rlop JOIN %i rlc ON rlc.id = rlop.object_id AND rlc.state = %d WHERE rlop.post_id = ', Db::table( 'object_posts' ), Db::table( 'courses' ), ObjectState::ACTIVE->value ) )->add( $p )->add( SqlPart::of( '.ID AND rlop.object_type = %d AND ', ObjectType::COURSE->value ) )->add( $this->course_sql( $viewer, 'rlc', $singular ) )->add( ' ) )' );
 			}
@@ -214,6 +216,9 @@ final class CatalogueVisibility {
 		}
 		$course_id = Services::course_repo()->id_for_post( $post_id );
 		$course    = $course_id > 0 ? Services::course_repo()->get( $course_id ) : null;
+		if ( null !== $course && $course->is_archived() ) {
+			return ! $viewer->is_guest() && null !== ( Services::enrolment_repo()->for_user( $viewer->user_id, array( $course->id ) )[ $course->id ] ?? null );
+		}
 		if ( null === $course || ! $course->is_active() ) {
 			return false;
 		}

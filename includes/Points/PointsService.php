@@ -19,11 +19,11 @@ final class PointsService {
 
 	public const MAX_POINTS = 100000;
 
-	public function award( int $user_id, PointsEvent $event, PointsObject $type, int $object_id ): int {
+	public function award( int $user_id, PointsEvent $event, PointsObject $type, int $object_id, ?int $points = null ): int {
 		if ( $user_id <= 0 || ! Settings::get( 'points_enabled' ) ) {
 			return 0;
 		}
-		$points = Services::points_repo()->points_for( $event );
+		$points ??= Services::points_repo()->points_for( $event );
 		if ( 0 === $points ) {
 			return 0;
 		}

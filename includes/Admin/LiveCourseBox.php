@@ -56,12 +56,10 @@ final class LiveCourseBox {
 			'course'      => $course_id,
 			'return_post' => $post,
 		);
-		printf(
-			'<p class="rooster-lms-live-course__add"><a class="button" href="%1$s">%2$s</a> <a class="button" href="%3$s">%4$s</a></p>',
-			esc_url( LivePage::new_url( array( 'placement' => 'lesson' ) + $presets ) ),
-			esc_html__( 'Add live session', 'rooster-lms' ),
-			esc_url( LivePage::new_url( array( 'placement' => 'activity' ) + $presets ) ),
-			esc_html__( 'Add live activity', 'rooster-lms' )
+		echo wp_kses(
+			'<p class="rooster-lms-live-course__add">' . \RoosterLMS\UI\Ui::button( __( 'Add live session', 'rooster-lms' ), 'secondary', array( 'href' => LivePage::new_url( array( 'placement' => 'lesson' ) + $presets ) ) )
+				. ' ' . \RoosterLMS\UI\Ui::button( __( 'Add live activity', 'rooster-lms' ), 'secondary', array( 'href' => LivePage::new_url( array( 'placement' => 'activity' ) + $presets ) ) ) . '</p>',
+			Kses::admin()
 		);
 		echo '<p class="description">' . esc_html__( 'A live session can be a lesson of its own (optional: it does not count towards completion) or an activity shown on one of the lessons.', 'rooster-lms' ) . '</p>';
 		echo '</div>';
@@ -96,24 +94,33 @@ final class LiveCourseBox {
 				continue;
 			}
 			$edit  = add_query_arg( 'return_post', $post, LivePage::edit_url( $s->id ) );
-			$html .= '<a class="button button-small" href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'rooster-lms' ) . '</a> ';
+			$html .= \RoosterLMS\UI\Ui::button(
+				__( 'Edit', 'rooster-lms' ),
+				'secondary',
+				array(
+					'href' => $edit,
+					'size' => 'sm',
+				)
+			) . ' ';
 			$form  = array(
 				'action'          => LivePage::TRASH,
 				Request::ID_FIELD => $s->id,
 				'return_post'     => $post,
 				'_wpnonce'        => wp_create_nonce( AdminPost::nonce_action( LivePage::TRASH ) ),
 			);
-			$html .= sprintf(
-				'<button type="button" class="button button-small button-link-delete rooster-lms-live-remove" data-rl-live-form="%1$s" data-rl-live-confirm="%2$s">%3$s</button>',
-				esc_attr( (string) wp_json_encode( $form ) ),
-				esc_attr(
-					Placement::LESSON === $s->placement
+			$html .= \RoosterLMS\UI\Ui::button(
+				__( 'Remove', 'rooster-lms' ),
+				'dim',
+				array(
+					'size'                 => 'sm',
+					'class'                => 'rooster-lms-button--destructive rooster-lms-live-remove',
+					'data-rl-live-form'    => (string) wp_json_encode( $form ),
+					'data-rl-live-confirm' => Placement::LESSON === $s->placement
 						/* translators: %s: session title. */
 						? sprintf( __( 'Remove "%s"? The live session goes to the trash and its lesson leaves the course.', 'rooster-lms' ), $title )
 						/* translators: %s: session title. */
-						: sprintf( __( 'Remove "%s"? The live session goes to the trash.', 'rooster-lms' ), $title )
-				),
-				esc_html__( 'Remove', 'rooster-lms' )
+						: sprintf( __( 'Remove "%s"? The live session goes to the trash.', 'rooster-lms' ), $title ),
+				)
 			);
 			$html .= '</td></tr>';
 		}

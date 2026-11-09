@@ -54,7 +54,7 @@ final class Strings {
 	);
 
 	public const PLUGIN_FIELDS = array(
-		2  => array( 'name', 'display_name', 'sender_name', 'email_footer', 'level_0_singular', 'level_0_plural', 'level_1_singular', 'level_1_plural', 'level_2_singular', 'level_2_plural', 'level_3_singular', 'level_3_plural', 'level_4_singular', 'level_4_plural', 'level_5_singular', 'level_5_plural', 'level_6_singular', 'level_6_plural', 'unit_word_singular', 'unit_word_plural', 'cohort_word_singular', 'cohort_word_plural', 'top_word_singular', 'top_word_plural', 'manager_word_singular', 'manager_word_plural', 'kind' ),
+		2  => array( 'name', 'display_name', 'sender_name', 'email_footer', 'level_0_singular', 'level_0_plural', 'level_1_singular', 'level_1_plural', 'level_2_singular', 'level_2_plural', 'level_3_singular', 'level_3_plural', 'level_4_singular', 'level_4_plural', 'level_5_singular', 'level_5_plural', 'level_6_singular', 'level_6_plural', 'unit_word_singular', 'unit_word_plural', 'cohort_word_singular', 'cohort_word_plural', 'top_word_singular', 'top_word_plural', 'manager_word_singular', 'manager_word_plural', 'kind', 'signature_1_name', 'signature_1_role', 'signature_2_name', 'signature_2_role' ),
 		3  => array( 'name', 'address' ),
 		8  => array( 'name', 'address' ),
 		11 => array( 'title', 'body' ),
@@ -561,9 +561,10 @@ final class Strings {
 			);
 		}
 		$out[ TextObject::ORG->value ] = array();
+		$signatures = \RoosterLMS\Orgs\OrgSignatures::all_default_texts();
 		foreach ( Db::rows( 'SELECT * FROM %i WHERE status <> %d', Db::table( 'orgs' ), \RoosterLMS\Orgs\OrgStatus::DELETED->value ) as $row ) {
 			$org                                       = \RoosterLMS\Orgs\Org::from_row( $row );
-			$out[ TextObject::ORG->value ][ $org->id ] = array( 'name' => $org->name ) + \RoosterLMS\Orgs\OrgBranding::default_texts( $org ) + $org->settings->level_texts() + $org->settings->type_texts() + $org->settings->reg_texts() + $org->settings->kind_texts();
+			$out[ TextObject::ORG->value ][ $org->id ] = array( 'name' => $org->name ) + \RoosterLMS\Orgs\OrgBranding::default_texts( $org ) + $org->settings->level_texts() + $org->settings->type_texts() + $org->settings->reg_texts() + $org->settings->kind_texts() + ( $signatures[ $org->id ] ?? array() );
 		}
 		$out[ TextObject::LIVE_SESSION->value ] = array();
 		foreach ( Db::rows( 'SELECT object_id, value FROM %i WHERE object_type = %d AND field = %s AND lang = %s', Db::table( 'translations' ), TextObject::LIVE_SESSION->value, 'title', Names::default_language() ) as $row ) {

@@ -136,6 +136,8 @@ final class SettingsController extends Controller {
 						'reviews_mode'        => $int( __( 'Reviews mode (0 = the site default).', 'rooster-lms' ), 0, CourseModes::REVIEWS_MAX ),
 						'qa_private'          => $int( __( 'Private questions: 0 the site default, 1 off, 2 on.', 'rooster-lms' ), 0, CourseModes::PRIVATE_MAX ),
 						'meeting_links'       => $int( __( 'Meeting links in the text of the course: 0 the site default, 1 shown, 2 hidden once its live sessions have ended, 3 hidden.', 'rooster-lms' ), 0, \RoosterLMS\Live\MeetingLinks::MAX ),
+						'certificate_points'  => $int( __( 'Points for the course certificate (-1 = the site’s points rule).', 'rooster-lms' ), -1, \RoosterLMS\Points\PointsService::MAX_POINTS ),
+						'attendance_points'   => $int( __( 'Points for each certificate of attendance (-1 = the site’s points rule).', 'rooster-lms' ), -1, \RoosterLMS\Points\PointsService::MAX_POINTS ),
 						'rev'                 => RevGuard::rev_arg(),
 						'lang'                => Args::lang(),
 					),
@@ -397,7 +399,7 @@ final class SettingsController extends Controller {
 			$policy     = $course->enrol_policy;
 			if ( self::sent( $request, 'enrol_policy' ) ) {
 				$policy = EnrolPolicy::from_slug( self::str( $request, 'enrol_policy' ) );
-				if ( null === $policy || ( ! in_array( $policy, array( EnrolPolicy::GRANTED, EnrolPolicy::OPEN ), true ) && $policy !== $course->enrol_policy ) ) {
+				if ( null === $policy || ( ! in_array( $policy, array( EnrolPolicy::GRANTED, EnrolPolicy::OPEN, EnrolPolicy::APPROVAL ), true ) && $policy !== $course->enrol_policy ) ) {
 					DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'enrol_policy' ) );
 				}
 			}
@@ -458,6 +460,16 @@ final class SettingsController extends Controller {
 		}
 		if ( self::sent( $request, 'meeting_links' ) ) {
 			CourseModes::set_meeting_links( $course->id, self::int( $request, 'meeting_links' ), $actor );
+		}
+		$points = array();
+		foreach ( \RoosterLMS\Points\CoursePoints::COLUMNS as $event => $param ) {
+			if ( self::sent( $request, $param ) ) {
+				$value            = self::int( $request, $param );
+				$points[ $event ] = $value < 0 ? null : $value;
+			}
+		}
+		if ( array() !== $points ) {
+			\RoosterLMS\Points\CoursePoints::set( $course->id, $points, $actor );
 		}
 	}
 

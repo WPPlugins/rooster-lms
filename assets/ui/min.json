@@ -31,14 +31,14 @@
 			"twin_sha256": "cb51e2048d5044cfb67fec3eb0a34eb0f32763342f700e176e678ac488e61f48"
 		},
 		"assets/ui/combo-shell.css": {
-			"sha256": "21eb1b1400d164c483689716b26eac31316c9061d976bc0edb954c5617c73892",
+			"sha256": "c8deb3e3f94542de95a05630a33188c054cc743bfa2c21a73f59dbd5b74820af",
 			"twin": "assets/ui/combo-shell.min.css",
-			"twin_sha256": "5606852bb532cf0e78f672239190cc10cdb709127ced05ca4e5132aac462ac2c"
+			"twin_sha256": "71b6f94bd499dc3d2aff5be0bad9362be806651a2227f45abf6fcb411425261d"
 		},
 		"assets/ui/combo.css": {
-			"sha256": "46da5f559c9369e3acec327e4cebc369b105e18e985de12640e60af89cf92b25",
+			"sha256": "318d646c8725512c7a42a8bc57c67bf6b10ac44020ea69cfae0a79d75a50cc10",
 			"twin": "assets/ui/combo.min.css",
-			"twin_sha256": "f3dde8e1f14f00396eb09cfbb809baa54fb05ab7530111d51ce58555b03da62d"
+			"twin_sha256": "2af61ed3d88f9201a6bb69f635fb97b636e690cb734a51a1b0362fc8250cb296"
 		},
 		"assets/ui/course-page.css": {
 			"sha256": "412766fe7f6cf559cc7f3f61cecf0a5f4c1d4ec9fa83574a809d59850fb56e1a",
@@ -111,9 +111,9 @@
 			"twin_sha256": "ee03c275e3a03467d2bd23e4a93eb92dd93f2f8abd78ef43e80d6f9cc7edfc3b"
 		},
 		"assets/ui/invitations.js": {
-			"sha256": "f56cffa6eca190b71d5b8f2c774f00724164eb94bb6e19a2b77469120bbcda46",
+			"sha256": "673671a773696030a609f2b77373c1c6ec22831c61b9cfb52d8a4dfcbfd3d2c7",
 			"twin": "assets/ui/invitations.min.js",
-			"twin_sha256": "c3d41de36cecbaf6abac6f95f0fb9e3b2683c042819b3faf5956bd565305a4da"
+			"twin_sha256": "abf42025ecc536a5288327e57b896a5e734d559363965259ad7858fb96cca60c"
 		},
 		"assets/ui/kinds.css": {
 			"sha256": "811fb17de7e4732decb73d0a46727ee62b76ea3ceff71ca3d56bd8b6ad193f5e",
@@ -226,9 +226,9 @@
 			"twin_sha256": "bc08475a504b6a13821b922aaa629b2007218b18b6f8eaca17ce1f956115bdc8"
 		},
 		"assets/ui/matrix.js": {
-			"sha256": "a41b2a9f97cc3bd5bf73ca842421b371db1871cba80ff217bf8393d33419ea8e",
+			"sha256": "22504d95906a8744f00acbd03ce8658581a2e5f1abbed92b32f221c39754e5cf",
 			"twin": "assets/ui/matrix.min.js",
-			"twin_sha256": "b9d60141e42136efb10946ccbf4afacb8172398937ec67e775528d769e05eb82"
+			"twin_sha256": "681f545e26fa23e505d2a66922a41e675d2133f9e66e0570159491dffed6a51f"
 		},
 		"assets/ui/pager.css": {
 			"sha256": "792f57dea542558158ffffbb28c540f207a46bc252f3b169efbe56baffb7ad6d",
@@ -316,9 +316,9 @@
 			"twin_sha256": "ecef22b12c8bfc0be2fe1f0c78868d9396249685b9ee5bcebde10f19a93aebca"
 		},
 		"assets/ui/table-library.js": {
-			"sha256": "f26389630f0c369bff819274e78dd1d399f54a70a2f3abffbbf5c77f8b49bfd5",
+			"sha256": "d48fe1dc0133e50863be854f995cd1508f76d4838036426e68798946b1b85fb5",
 			"twin": "assets/ui/table-library.min.js",
-			"twin_sha256": "8fe4d75cb19f7b87b484d9f744e022d0dcbe3bac472c98bf6f4b90277321db0e"
+			"twin_sha256": "d4187266b03a1fc7a7e7a2f383a6438523103c402703463bd686a0ce609c90db"
 		},
 		"assets/ui/table-live.js": {
 			"sha256": "6256a60f1106099fa130a9b3e0d040573721bb07c1b6ae608af1c36b872058ce",
@@ -356,9 +356,9 @@
 			"twin_sha256": "4efbcc8e7ca54a710966ee49115f51fd633b2ba320ad30f69f3fdd9705c6c58c"
 		},
 		"assets/ui/tokens.css": {
-			"sha256": "511def15b4e162c781405c5a95c0348a3a53ce047c25766c769804cce32ca62c",
+			"sha256": "b03491ff307d6210e997dc2dc35eb55f00c247bb916a360ed44d104f65370b45",
 			"twin": "assets/ui/tokens.min.css",
-			"twin_sha256": "4f62837525e5b44ad748f85fb93d4543df236d642a3ae81231695fc80572ec8e"
+			"twin_sha256": "dfcc3a383a310531d07523a0feca6f628f26391ec01b08064eca169def37a99b"
 		},
 		"assets/ui/tree-table.css": {
 			"sha256": "3fdca583e84a2504fdb008ecc164701ae28c638154f96b2091a74b561beab048",
@@ -366,9 +366,9 @@
 			"twin_sha256": "d3bb8074dc92c6c0fb5e0bd888c903ea42bde4997e36d6f81e695b40ffe3307e"
 		},
 		"assets/ui/tree-table.js": {
-			"sha256": "7042cff9de50254c059813895fb142174c3a7f799aa0ea4c849d68b9c4db0dd3",
+			"sha256": "5731be229127eebe9045bc546cdd27aab16863f39638537500780d5caaec306c",
 			"twin": "assets/ui/tree-table.min.js",
-			"twin_sha256": "0f4a4722280211ad9f5e7386a6a2be571d32fcb4bbe46523e8b8f2d13d694702"
+			"twin_sha256": "1c67b13bf77de9895bdc2c72062379d63a64ac4aac148aaff35aa987c82cfb32"
 		}
 	},
 	"version": 1

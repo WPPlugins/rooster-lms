@@ -50,13 +50,15 @@ final class TemplateEngine {
 			}
 			return 'html' === $mode ? esc_html( $fallback ) : $fallback;
 		}
+		$before = (string) ( $params['before'] ?? '' );
+		$before = 'html' === $mode ? esc_html( $before ) : $before;
 		if ( $is_html( $name ) ) {
-			return 'text' === $mode ? trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $value ) ) ) : $value;
+			return $before . ( 'text' === $mode ? trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $value ) ) ) : $value );
 		}
 		if ( 'text' === $mode ) {
-			return $value;
+			return $before . $value;
 		}
-		return Placeholders::is_url( $name ) ? esc_url( $value ) : esc_html( $value );
+		return $before . ( Placeholders::is_url( $name ) ? esc_url( $value ) : esc_html( $value ) );
 	}
 
 	public static function params( string $s ): array {

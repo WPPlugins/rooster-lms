@@ -18,6 +18,7 @@ final class Card {
 	}
 
 	public static function open_html( string $page, string $card, array $opts = array() ): string {
+		Page::first_card();
 		$id  = Registry::card_id( $page, $card );
 		$row = Registry::get( $id );
 		if ( null === $row ) {
@@ -101,18 +102,18 @@ final class Card {
 		return '<div class="' . ( self::kit() ? 'rooster-admin-fields' : 'rooster-lms-fields' ) . '">' . $html . '</div>';
 	}
 
-	public static function footer(): void {
-		echo wp_kses( self::footer_html(), Kses::admin() );
+	public static function footer( array $opts = array() ): void {
+		echo wp_kses( self::footer_html( $opts ), Kses::admin() );
 	}
 
-	public static function footer_html(): string {
+	public static function footer_html( array $opts = array() ): string {
 		$last = count( self::$stack ) - 1;
 		if ( $last < 0 || 'body' !== self::$stack[ $last ] ) {
 			_doing_it_wrong( self::class . '::footer', esc_html__( 'Card::footer() needs an open card body.', 'rooster-lms' ), '1.0.0' );
 			return '';
 		}
 		self::$stack[ $last ] = 'footer';
-		return self::kit() ? rooster_admin_card_footer_html() : '</div><div class="rooster-lms-card__footer">';
+		return self::kit() ? rooster_admin_card_footer_html( $opts ) : '</div><div class="rooster-lms-card__footer">';
 	}
 
 	public static function note( string $text ): void {

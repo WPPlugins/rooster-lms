@@ -28,7 +28,11 @@ final class EditorSettings {
 			array( self::class, 'field' ),
 			$page,
 			self::SECTION,
-			array( 'label_for' => self::FIELD_ID )
+			array(
+				'label_for' => self::FIELD_ID,
+				'key'       => self::KEY,
+				'help'      => array( self::class, 'help' ),
+			)
 		);
 		add_settings_field(
 			'rooster_lms_' . self::FOLD,
@@ -36,9 +40,21 @@ final class EditorSettings {
 			array( self::class, 'fold_field' ),
 			$page,
 			self::SECTION,
-			array( 'label_for' => self::FOLD_ID )
+			array(
+				'label_for' => self::FOLD_ID,
+				'key'       => self::FOLD,
+				'help'      => array( self::class, 'help' ),
+			)
 		);
 		self::place( $page );
+	}
+
+	public static function help( array $args ): array {
+		return match ( $args['key'] ?? '' ) {
+			self::KEY => array( 'help' => __( 'The title and "Edit" in the lists of courses, lessons and quizzes, the admin bar\'s edit link and the row actions open this editor; the other one stays one click away beside it. Each person can choose otherwise with the "Designer" switch in the menu bar.', 'rooster-lms' ) ),
+			self::FOLD => array( 'help' => __( 'More room for the curriculum and the editor. On every other screen the menu stays as each person keeps it.', 'rooster-lms' ) ),
+			default => array(),
+		};
 	}
 
 	public static function choices(): array {
@@ -50,14 +66,13 @@ final class EditorSettings {
 
 	public static function field(): void {
 		$value = EditorPreference::site();
-		printf( '<select id="%1$s" name="%2$s[%3$s]" class="%4$s" aria-describedby="%1$s-help">', esc_attr( self::FIELD_ID ), esc_attr( Settings::OPTION ), esc_attr( self::KEY ), esc_attr( \RoosterLMS\UI\Ui::select_class() ) );
+		printf( '<select id="%1$s" name="%2$s[%3$s]" class="%4$s">', esc_attr( self::FIELD_ID ), esc_attr( Settings::OPTION ), esc_attr( self::KEY ), esc_attr( \RoosterLMS\UI\Ui::select_class() ) );
 		foreach ( self::choices() as $option => $label ) {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		echo '<p class="description" id="' . esc_attr( self::FIELD_ID ) . '-help">' . esc_html__( 'The title and "Edit" in the lists of courses, lessons and quizzes, the admin bar\'s edit link and the row actions open this editor; the other one stays one click away beside it. Each person can choose otherwise with the "Designer" switch in the menu bar.', 'rooster-lms' ) . '</p>';
 		if ( ! EditorSwitch::available() ) {
-			echo '<p class="description rooster-lms-warning">' . esc_html__( 'The Designer is not built on this site, so everything opens in the block editor for now.', 'rooster-lms' ) . '</p>';
+			echo wp_kses( \RoosterLMS\Admin\Notices::message_html( 'warning', __( 'The Designer is not built on this site, so everything opens in the block editor for now.', 'rooster-lms' ) ), \RoosterLMS\UI\Kses::admin() );
 		}
 	}
 
@@ -75,7 +90,6 @@ final class EditorSettings {
 				esc_html__( 'Fold the admin menu to its icons while the Designer is open', 'rooster-lms' )
 			);
 		}
-		echo '<p class="description" id="' . esc_attr( self::FOLD_ID ) . '-help">' . esc_html__( 'More room for the curriculum and the editor. On every other screen the menu stays as each person keeps it.', 'rooster-lms' ) . '</p>';
 	}
 
 	private static function place( string $page ): void {

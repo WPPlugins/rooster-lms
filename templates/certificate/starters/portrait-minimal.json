@@ -1,0 +1,12 @@
+{
+	"v": 2,
+	"paper": "a4",
+	"orientation": "portrait",
+	"bg": { "color": "#ffffff", "image": 0, "fit": "cover", "art": "midnight" },
+	"veil": { "tone": "white", "strength": 0 },
+	"elements": [
+		{ "id": "logo", "source": "org_logo", "anchor": "tl", "x": 13, "y": 8, "w": 24 },
+		{ "id": "sig1", "source": "org_signature_1", "anchor": "tl", "x": 13, "y": 76, "w": 46 },
+		{ "id": "sig2", "source": "org_signature_2", "anchor": "tl", "x": 50, "y": 76, "w": 46 }
+	]
+}

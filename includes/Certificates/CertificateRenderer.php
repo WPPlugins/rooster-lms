@@ -24,6 +24,7 @@ use RoosterLMS\Persons\LinkState;
 use RoosterLMS\Persons\Person;
 use RoosterLMS\Persons\PersonLink;
 use RoosterLMS\Persons\PersonTarget;
+use RoosterLMS\UI\Output;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -89,18 +90,146 @@ final class CertificateRenderer {
 		return $post > 0 ? Services::cert_templates()->design_of( $post ) : new CertificateDesign();
 	}
 
-	public function design_logo( Certificate $c, string $lang, CertificateDesign $design ): string {
-		$org_logo = 0;
-		$alt      = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
-		if ( 'org' === $design->logo && $c->org_id > 0 ) {
-			$org   = Services::org_repo()->get( $c->org_id );
-			$brand = null === $org ? null : OrgBranding::of( $org, $lang, $c->user_id );
-			if ( null !== $brand ) {
-				$org_logo = (int) $brand->logo_id;
-				$alt      = $brand->name;
+	public function design_elements( Certificate $c, string $lang, CertificateDesign $design ): string {
+		$org  = null;
+		$html = '';
+		foreach ( $design->elements as $e ) {
+			if ( null === $org && $c->org_id > 0 && str_starts_with( (string) $e['source'], 'org_' ) ) {
+				$org = Services::org_repo()->get( $c->org_id );
+			}
+			$shown = self::element_source( $e, $org, $c->user_id, $lang );
+			if ( null !== $shown ) {
+				$html .= self::element_html( $e, $shown );
 			}
 		}
-		return $design->logo_html( $org_logo, $alt );
+		return $html;
+	}
+
+	public function preview_html( string $body, CertificateDesign $design, string $lang ): string {
+		$lang = Language::normalize( '' !== $lang ? $lang : Switcher::current() );
+		return (string) Switcher::with(
+			$lang,
+			function () use ( $body, $design, $lang ): string {
+				$map = array();
+				foreach ( self::sample_values() as $name => $value ) {
+					$map[ '{{' . $name . '}}' ] = $value;
+				}
+				$elements = '';
+				foreach ( $design->elements as $e ) {
+					$shown     = str_starts_with( (string) $e['source'], 'org_' ) ? null : self::element_source( $e, null, 0, $lang );
+					$elements .= null !== $shown ? self::element_html( $e, $shown ) : self::element_placeholder( $e );
+				}
+				$page = array(
+					'mode'     => 'preview',
+					'title'    => __( 'Certificate preview', 'rooster-lms' ),
+					'lang'     => $lang,
+					'body'     => wp_kses_post( strtr( self::fit_layout( do_blocks( $body ) ), $map ) ),
+					'back'     => '',
+					'design'   => $design,
+					'elements' => $elements,
+				);
+				return Output::capture(
+					static function () use ( $page ): void {
+						\RoosterLMS\Routing\CertificateRoute::output( $page );
+					}
+				);
+			}
+		);
+	}
+
+	private static function sample_values(): array {
+		$now   = gmdate( 'Y-m-d H:i:s' );
+		$plain = array(
+			'learner_name'     => _x( 'Alex Morgan', 'a sample learner on a certificate preview', 'rooster-lms' ),
+			'course_title'     => _x( 'Sample course', 'a sample course on a certificate preview', 'rooster-lms' ),
+			'completed_on'     => Format::date( $now ),
+			'expires_on'       => Format::date( gmdate( 'Y-m-d H:i:s', time() + YEAR_IN_SECONDS ) ),
+			'certificate_code' => 'RLM-SAMP-LE00',
+			'verify_url'       => home_url( '/' ),
+			'org_name'         => _x( 'Sample organisation', 'a sample organisation on a certificate preview', 'rooster-lms' ),
+			'site_name'        => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
+			'score'            => Format::percent( 92 ),
+			'certificate_kind' => __( 'Certificate', 'rooster-lms' ),
+			'attended_text'    => '',
+			'event_title'      => _x( 'Sample live event', 'a sample event on a certificate preview', 'rooster-lms' ),
+			'event_date'       => Format::date( $now ),
+			'event_time'       => '10:00',
+			'event_duration'   => self::duration_text( 120 ),
+			'attended_count'   => '1',
+			'venue'            => _x( 'Main hall', 'a sample venue on a certificate preview', 'rooster-lms' ),
+			'instructor'       => _x( 'Sam Lee', 'a sample instructor on a certificate preview', 'rooster-lms' ),
+		);
+		$out   = array();
+		foreach ( $plain as $name => $value ) {
+			$out[ $name ] = 'verify_url' === $name ? esc_url( $value ) : esc_html( $value );
+		}
+		$out['org_logo'] = '';
+		return $out;
+	}
+
+	private static function element_source( array $e, ?\RoosterLMS\Orgs\Org $org, int $user_id, string $lang ): ?array {
+		$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
+		$id   = 0;
+		$alt  = '';
+		$name = '';
+		$role = '';
+		switch ( $e['source'] ) {
+			case 'image':
+				$id   = (int) $e['image'];
+				$name = (string) $e['caption']['name'];
+				$role = (string) $e['caption']['role'];
+				$alt  = '' !== $name ? $name : (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+				break;
+			case 'site_logo':
+				$id  = (int) get_theme_mod( 'custom_logo' );
+				$alt = $site;
+				break;
+			case 'org_logo':
+				$brand = null === $org ? null : OrgBranding::of( $org, $lang, $user_id );
+				$id    = null === $brand ? 0 : (int) $brand->logo_id;
+				$alt   = null === $brand ? '' : $brand->name;
+				break;
+			case 'org_signature_1':
+			case 'org_signature_2':
+				$sig  = null !== $org ? OrgBranding::signature( $org, 'org_signature_2' === $e['source'] ? 2 : 1, $lang ) : null;
+				$id   = null !== $sig ? $sig['image'] : 0;
+				$name = null !== $sig ? $sig['name'] : '';
+				$role = null !== $sig ? $sig['role'] : '';
+				$alt  = $name;
+				break;
+		}
+		$src = ImageRules::print_url( $id );
+		if ( '' === $src ) {
+			return null;
+		}
+		return array(
+			'src'  => $src,
+			'alt'  => $alt,
+			'name' => $name,
+			'role' => $role,
+		);
+	}
+
+	private static function element_html( array $e, array $shown ): string {
+		$attrs = ' id="' . esc_attr( 'rooster-lms-cert-el-' . $e['id'] ) . '" data-rl-cert-element="' . esc_attr( (string) $e['id'] ) . '"';
+		$class = 'rooster-lms-cert-el is-anchor-' . $e['anchor'] . ' is-' . str_replace( '_', '-', (string) $e['source'] );
+		if ( '' === $shown['name'] && '' === $shown['role'] ) {
+			return '<img class="' . esc_attr( $class ) . '"' . $attrs . ' src="' . esc_url( $shown['src'] ) . '" alt="' . esc_attr( $shown['alt'] ) . '" />';
+		}
+		return '<figure class="' . esc_attr( $class . ' is-figure' ) . '"' . $attrs . '><img class="rooster-lms-cert-el__img" src="' . esc_url( $shown['src'] ) . '" alt="' . esc_attr( $shown['alt'] ) . '" />'
+			. '<figcaption>' . ( '' !== $shown['name'] ? '<span class="rooster-lms-cert-el__name">' . esc_html( $shown['name'] ) . '</span>' : '' )
+			. ( '' !== $shown['role'] ? '<span class="rooster-lms-cert-el__role">' . esc_html( $shown['role'] ) . '</span>' : '' ) . '</figcaption></figure>';
+	}
+
+	private static function element_placeholder( array $e ): string {
+		$label = array(
+			'image'           => __( 'An image of this template', 'rooster-lms' ),
+			'org_logo'        => __( 'The organisation\'s logo', 'rooster-lms' ),
+			'org_signature_1' => __( 'The organisation\'s signature 1', 'rooster-lms' ),
+			'org_signature_2' => __( 'The organisation\'s signature 2', 'rooster-lms' ),
+			'site_logo'       => __( 'The site\'s logo', 'rooster-lms' ),
+		)[ (string) $e['source'] ] ?? '';
+		return '<div class="' . esc_attr( 'rooster-lms-cert-el is-placeholder is-anchor-' . $e['anchor'] . ' is-' . str_replace( '_', '-', (string) $e['source'] ) ) . '" id="' . esc_attr( 'rooster-lms-cert-el-' . $e['id'] ) . '" data-rl-cert-element="' . esc_attr( (string) $e['id'] ) . '"><span>' . esc_html( $label ) . '</span></div>';
 	}
 
 	public static function fit_layout( string $html ): string {

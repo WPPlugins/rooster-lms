@@ -176,7 +176,7 @@ final class PersonsPage {
 		$name = (string) ( Lookup::target_names( $type, array( (int) ( $node['id'] ?? 0 ) ), Names::display_language() )[ (int) ( $node['id'] ?? 0 ) ] ?? '' );
 		/* translators: %s: name of the organisation or unit the site shows as its top. */
 		$text = sprintf( __( 'This site shows “%s” as its top. Free texts (headlines, committee names and descriptions, labels) are shown as written: do not name organisations above it.', 'rooster-lms' ), $name );
-		return '<div class="notice notice-info inline rooster-lms-notice"><p>' . esc_html( $text ) . '</p></div>';
+		return Ui::notice( $text, 'info' );
 	}
 
 	public static function can_add_person(): bool {
@@ -359,15 +359,7 @@ final class PersonsPage {
 				'size' => 'sm',
 			)
 		);
-		self::open_page(
-			'persons',
-			array(
-				'record'  => $title,
-				'desc'    => '',
-				'actions' => $back,
-			),
-			false
-		);
+		self::open_page( 'persons', array( 'actions' => $back ), false );
 		if ( array() === $persons ) {
 			Card::open( self::PAGE, $card, array( 'pin' => false ) );
 			Card::empty_state( __( 'None of the selected persons can be changed by you.', 'rooster-lms' ), '', $back );
@@ -379,36 +371,45 @@ final class PersonsPage {
 		$action = self::BULK_COMMITTEE === $op ? self::ADD_TO_COMMITTEE : self::ADD_TAG;
 		echo wp_kses( AdminPost::form( $action, 0, array( 'ids' => implode( ',', array_keys( $persons ) ) ) ), Kses::admin() );
 		Card::open( self::PAGE, $card, array( 'pin' => false ) );
-		Card::desc( __( 'Persons:', 'rooster-lms' ) . ' ' . implode( ', ', $names ) );
-		echo '<table class="form-table" role="presentation"><tbody>';
+		echo wp_kses(
+			class_exists( '\Rooster\Admin\Ui' ) ? \Rooster\Admin\Ui::facts(
+				array(
+					array(
+						'label' => __( 'Persons', 'rooster-lms' ),
+						'value' => implode( ', ', $names ),
+					),
+				)
+			) : Card::desc_html( __( 'Persons:', 'rooster-lms' ) . ' ' . implode( ', ', $names ) ),
+			Kses::admin()
+		);
+		$rows = array();
 		if ( self::BULK_COMMITTEE === $op ) {
-			echo '<tr><th scope="row"><label for="rl-bulk-committee">' . esc_html_x( 'Committee', 'persons', 'rooster-lms' ) . '</label></th><td><select id="rl-bulk-committee" name="committee" required><option value="">' . esc_html__( 'Choose…', 'rooster-lms' ) . '</option>';
+			$select = '<select id="rl-bulk-committee" name="committee" required><option value="">' . esc_html__( 'Choose…', 'rooster-lms' ) . '</option>';
 			foreach ( Lookup::committee_options( $lang ) as $owner => $groups ) {
-				echo '<optgroup label="' . esc_attr( $owner ) . '">';
+				$select .= '<optgroup label="' . esc_attr( $owner ) . '">';
 				foreach ( $groups as $gid => $gname ) {
-					echo '<option value="' . esc_attr( (string) $gid ) . '">' . esc_html( $gname ) . '</option>';
+					$select .= '<option value="' . esc_attr( (string) $gid ) . '">' . esc_html( $gname ) . '</option>';
 				}
-				echo '</optgroup>';
+				$select .= '</optgroup>';
 			}
-			echo '</select></td></tr>';
-			echo '<tr><th scope="row"><label for="rl-bulk-role">' . esc_html_x( 'Role', 'person role', 'rooster-lms' ) . '</label></th><td><select id="rl-bulk-role" name="role"><option value="0">' . esc_html__( 'No role', 'rooster-lms' ) . '</option>';
+			$rows[] = \RoosterLMS\UI\Admin\Field::row( _x( 'Committee', 'persons', 'rooster-lms' ), $select . '</select>', '', array( 'for' => 'rl-bulk-committee' ) );
+			$select = '<select id="rl-bulk-role" name="role"><option value="0">' . esc_html__( 'No role', 'rooster-lms' ) . '</option>';
 			foreach ( Lookup::vocab_options( Vocabulary::ROLE, $lang ) as $rid => $rname ) {
-				echo '<option value="' . esc_attr( (string) $rid ) . '">' . esc_html( $rname ) . '</option>';
+				$select .= '<option value="' . esc_attr( (string) $rid ) . '">' . esc_html( $rname ) . '</option>';
 			}
-			echo '</select></td></tr>';
-			echo '<tr><th scope="row"><label for="rl-bulk-from">' . esc_html__( 'From', 'rooster-lms' ) . '</label></th><td><input type="date" id="rl-bulk-from" name="starts_on" /><p class="description">' . esc_html__( 'Optional: when the membership starts.', 'rooster-lms' ) . '</p></td></tr>';
+			$rows[] = \RoosterLMS\UI\Admin\Field::row( _x( 'Role', 'person role', 'rooster-lms' ), $select . '</select>', '', array( 'for' => 'rl-bulk-role' ) );
+			$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'From', 'rooster-lms' ), '<input type="date" id="rl-bulk-from" name="starts_on" />', __( 'Optional: when the membership starts.', 'rooster-lms' ), array( 'for' => 'rl-bulk-from' ) );
 		} else {
-			echo '<tr><th scope="row"><label for="rl-bulk-tag">' . esc_html__( 'Speciality', 'rooster-lms' ) . '</label></th><td><select id="rl-bulk-tag" name="tag"><option value="0">' . esc_html__( 'Choose…', 'rooster-lms' ) . '</option>';
+			$select = '<select id="rl-bulk-tag" name="tag"><option value="0">' . esc_html__( 'Choose…', 'rooster-lms' ) . '</option>';
 			foreach ( Lookup::vocab_options( Vocabulary::TAG, $lang ) as $tid => $tname ) {
-				echo '<option value="' . esc_attr( (string) $tid ) . '">' . esc_html( $tname ) . '</option>';
+				$select .= '<option value="' . esc_attr( (string) $tid ) . '">' . esc_html( $tname ) . '</option>';
 			}
-			echo '</select>';
+			$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'Speciality', 'rooster-lms' ), $select . '</select>', '', array( 'for' => 'rl-bulk-tag' ) );
 			if ( current_user_can( PersonCaps::SITE_CAP ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Rooster site capability (Core\Capabilities::SITE).
-				echo '<p><label for="rl-bulk-new-tag">' . esc_html__( 'Or a new speciality:', 'rooster-lms' ) . '</label> <input type="text" id="rl-bulk-new-tag" name="new_tag" maxlength="190" class="regular-text" /></p>';
+				$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'New speciality', 'rooster-lms' ), '<input type="text" id="rl-bulk-new-tag" name="new_tag" maxlength="190" class="regular-text" />', __( 'Typed here, it is created and added instead of the speciality chosen above.', 'rooster-lms' ), array( 'for' => 'rl-bulk-new-tag' ) );
 			}
-			echo '</td></tr>';
 		}
-		echo '</tbody></table>';
+		Card::rows( $rows );
 		Card::footer();
 		echo wp_kses(
 			Ui::button(

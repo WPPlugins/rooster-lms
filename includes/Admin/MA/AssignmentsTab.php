@@ -157,7 +157,21 @@ final class AssignmentsTab {
 		/* translators: 1: course title, 2: date and time the try was handed in. */
 		Card::desc( sprintf( __( 'Course: %1$s. Handed in: %2$s.', 'rooster-lms' ), $course, Screen::when( null === $try['submitted_at'] ? null : (string) $try['submitted_at'] ) ) );
 		$body = (string) $try['body'];
-		echo '' === trim( $body ) ? wp_kses( Ui::empty_state( __( 'No written answer', 'rooster-lms' ), __( 'The learner handed in files only.', 'rooster-lms' ) ), Kses::admin() ) : '<div class="rooster-lms-ma-answer">' . wp_kses_post( $body ) . '</div>';
+		if ( '' === trim( $body ) ) {
+			echo wp_kses( Ui::empty_state( __( 'No written answer', 'rooster-lms' ), __( 'The learner handed in files only.', 'rooster-lms' ) ), Kses::admin() );
+		} elseif ( Ui::kit_markup() && method_exists( '\Rooster\Admin\Ui', 'quote' ) ) {
+			$quote = \Rooster\Admin\Ui::quote(
+				'',
+				array(
+					'html'  => wp_kses_post( $body ),
+					'cite'  => trim( $name . ', ' . Screen::when( null === $try['submitted_at'] ? null : (string) $try['submitted_at'] ), ', ' ),
+					'attrs' => array( 'class' => 'rooster-lms-ma-answer' ),
+				)
+			);
+			echo wp_kses( $quote, Kses::admin() );
+		} else {
+			echo '<div class="rooster-lms-ma-answer">' . wp_kses_post( $body ) . '</div>';
+		}
 		$files = self::files_html( $id, (array) $try['files'] );
 		if ( '' !== $files ) {
 			echo '<h3>' . esc_html__( 'Files', 'rooster-lms' ) . '</h3>' . wp_kses( $files, Kses::admin() );
@@ -184,13 +198,13 @@ final class AssignmentsTab {
 				Field::row( __( 'Result', 'rooster-lms' ), $choice, '', array( 'layout' => 'wide' ) ),
 				Field::row(
 					__( 'Score (percent)', 'rooster-lms' ),
-					'<input type="number" id="rooster-lms-ma-score" name="score" min="0" max="100" step="0.01" class="small-text" value="' . esc_attr( null === $try['score'] ? '' : (string) $try['score'] ) . '" />',
+					'<input type="number" id="rooster-lms-ma-score" name="score" min="0" max="100" step="0.01" class="' . esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" value="' . esc_attr( null === $try['score'] ? '' : (string) $try['score'] ) . '" />',
 					__( 'Optional, unless the result follows the score.', 'rooster-lms' ),
 					array( 'for' => 'rooster-lms-ma-score' )
 				),
 				Field::row(
 					__( 'Feedback to the learner', 'rooster-lms' ),
-					'<textarea id="rooster-lms-ma-feedback" name="feedback" rows="5" class="large-text" maxlength="' . esc_attr( (string) AssignmentService::FEEDBACK_MAX ) . '">' . esc_textarea( (string) $try['feedback'] ) . '</textarea>',
+					'<textarea id="rooster-lms-ma-feedback" name="feedback" rows="5" class="' . esc_attr( Ui::textarea_class( 'large-text' ) ) . '" maxlength="' . esc_attr( (string) AssignmentService::FEEDBACK_MAX ) . '">' . esc_textarea( (string) $try['feedback'] ) . '</textarea>',
 					'',
 					array(
 						'for'    => 'rooster-lms-ma-feedback',

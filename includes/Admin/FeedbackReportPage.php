@@ -100,7 +100,7 @@ final class FeedbackReportPage {
 			echo '<option value="' . esc_attr( (string) $id ) . '"' . selected( $q->org_id, $id, false ) . '>' . esc_html( $name ) . '</option>';
 		}
 		echo '</select>' . wp_kses( Ui::filter_end(), Kses::admin() );
-		$courses = array_slice( Services::course_repo()->active_ids(), 0, 500 );
+		$courses = array_slice( Services::course_repo()->reportable_ids(), 0, 500 );
 		$titles  = Services::posts()->titles( ObjectType::COURSE, $courses, $lang );
 		echo wp_kses( Ui::filter_start( __( 'Course', 'rooster-lms' ), 'rooster-lms-feedback-course' ), Kses::admin() ) . '<select id="rooster-lms-feedback-course" name="course"><option value="0">' . esc_html__( 'Every course', 'rooster-lms' ) . '</option>';
 		foreach ( $courses as $id ) {

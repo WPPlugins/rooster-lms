@@ -75,7 +75,8 @@ final class InvitationMail {
 					/* translators: %s: the invitation's subject. */
 					$subject = sprintf( __( 'Reminder: %s', 'rooster-lms' ), $subject );
 					/* translators: shown at the top of a reminder to answer an invitation. */
-					$html = '<p style="' . $font . 'margin:0 0 12px;font-size:15px;color:#1d2327;"><strong>' . esc_html__( 'We have not had your answer yet. Please let us know whether you will attend.', 'rooster-lms' ) . '</strong></p>' . $html;
+					$note = '<p style="' . $font . 'margin:0 0 12px;font-size:15px;color:#1d2327;"><strong>' . esc_html__( 'We have not had your answer yet. Please let us know whether you will attend.', 'rooster-lms' ) . '</strong></p>';
+					$html = 1 === preg_match( '#^(?:<div\b[^>]*>)?<p\b[^>]*>[^<]{1,120},</p>#u', $html, $hello ) ? $hello[0] . $note . substr( $html, strlen( $hello[0] ) ) : $note . $html;
 				}
 				$html = Services::branded_renderer()->render( 0, $lang, $subject, $html );
 				if ( $log > 0 && Tracking::on() ) {

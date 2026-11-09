@@ -250,6 +250,14 @@ span.rooster-admin-reason {
 	@apply inline-flex h-8 items-center text-sm text-secondary-foreground;
 }
 
+/* A part that depends on a control (its attrs, 0.84.7) hides with the joiner before it, or the one after it when it
+   comes first: a joiner shows between two parts that show. */
+.rooster-admin-compound__part[hidden],
+.rooster-admin-compound__join:has(+ .rooster-admin-compound__part[hidden]),
+.rooster-admin-compound__part[hidden]:first-child + .rooster-admin-compound__join {
+	@apply hidden;
+}
+
 /* ── The media picker: thumbnails that sort (by their grip) and remove, Choose under them. ───────────────────── */
 .rooster-admin-media {
 	@apply flex flex-col items-start gap-2;

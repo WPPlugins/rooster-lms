@@ -518,12 +518,15 @@ final class InvitationsTable extends AdminTable {
 	}
 
 	private static function sent_html( Invitation $inv, array $counts ): string {
+		$erased = (int) ( $counts['erased'] ?? 0 );
+		/* translators: %s: number of people. */
+		$note = $erased > 0 ? '<br /><span class="description">' . esc_html( sprintf( _n( '%s person did not get it (data erased)', '%s people did not get it (data erased)', $erased, 'rooster-lms' ), number_format_i18n( $erased ) ) ) . '</span>' : '';
 		if ( '' === $inv->sent_at ) {
-			return '<span class="rooster-lms-muted">' . esc_html__( 'Not sent', 'rooster-lms' ) . '</span>';
+			return '<span class="rooster-lms-muted">' . esc_html__( 'Not sent', 'rooster-lms' ) . '</span>' . $note;
 		}
 		return esc_html( \RoosterLMS\Admin\PolicyForm::local_text( $inv->sent_at ) ) . '<br /><span class="description">'
 			/* translators: 1: people who have the current version, 2: people invited. */
-			. esc_html( sprintf( __( '%1$s of %2$s have it', 'rooster-lms' ), number_format_i18n( (int) ( $counts['sent_current'] ?? 0 ) ), number_format_i18n( (int) ( $counts['total'] ?? 0 ) ) ) ) . '</span>';
+			. esc_html( sprintf( __( '%1$s of %2$s have it', 'rooster-lms' ), number_format_i18n( (int) ( $counts['sent_current'] ?? 0 ) ), number_format_i18n( (int) ( $counts['total'] ?? 0 ) ) ) ) . '</span>' . $note;
 	}
 
 	private static function outcome_text( Invitation $inv, array $counts ): string {

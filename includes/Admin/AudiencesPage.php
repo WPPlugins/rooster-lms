@@ -191,9 +191,9 @@ final class AudiencesPage {
 			'<form id="' . esc_attr( self::ADD_FORM_ID ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . AdminPost::fields( 'rooster_lms_audience_add' ) . NameFields::hidden()
 			. Card::rows_html(
 				array(
-					Field::row( __( 'Name', 'rooster-lms' ), '<input type="text" id="rooster-lms-audience-name" name="name" class="regular-text" maxlength="190" required' . ( $focus ? ' autofocus' : '' ) . ' />', '', array( 'for' => 'rooster-lms-audience-name' ) ),
-					Field::row( __( 'Slug', 'rooster-lms' ), '<input type="text" id="rooster-lms-audience-slug" name="slug" class="regular-text" maxlength="100" />', '', array( 'for' => 'rooster-lms-audience-slug' ) ),
-					$this->role_checklist( array() ),
+					Field::row( __( 'Name', 'rooster-lms' ), '<input type="text" id="rooster-lms-audience-name" name="name" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" maxlength="190" required' . ( $focus ? ' autofocus' : '' ) . ' />', '', array( 'for' => 'rooster-lms-audience-name' ) ),
+					Field::row( __( 'Slug', 'rooster-lms' ), '<input type="text" id="rooster-lms-audience-slug" name="slug" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" maxlength="100" />', __( 'Left empty, it is made from the name. No two audiences share one; an import finds an audience by it.', 'rooster-lms' ), array( 'for' => 'rooster-lms-audience-slug' ) ),
+					$this->role_checklist( array(), __( 'Learners with one of these job roles get the courses addressed to the audience, in each catalogue.', 'rooster-lms' ) ),
 				)
 			)
 			. '<p class="submit">' . Ui::button( __( 'Add audience', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ) . '</p></form>',
@@ -225,7 +225,7 @@ final class AudiencesPage {
 			AdminPost::form( 'rooster_lms_audience_save', $audience->id ) . NameFields::hidden()
 			. Card::rows_html(
 				array(
-					Field::row( __( 'Name', 'rooster-lms' ), '<input type="text" id="rooster-lms-audience-name" name="name" class="regular-text" maxlength="190"' . ( NameFields::edits_stored() ? ' required' : '' ) . ' value="' . esc_attr( $name ) . '" />', '', array( 'for' => 'rooster-lms-audience-name' ) ),
+					Field::row( __( 'Name', 'rooster-lms' ), '<input type="text" id="rooster-lms-audience-name" name="name" class="' . esc_attr( Ui::input_class( 'regular-text', array( 'medium' => true ) ) ) . '" maxlength="190"' . ( NameFields::edits_stored() ? ' required' : '' ) . ' value="' . esc_attr( $name ) . '" />', '', array( 'for' => 'rooster-lms-audience-name' ) ),
 					$this->role_checklist( $audience->job_role_ids, __( 'Learners of a job role you remove lose the audience\'s courses, unless another audience or their organisation\'s access template gives them the course too.', 'rooster-lms' ) ),
 				)
 			)
@@ -396,12 +396,13 @@ final class AudiencesPage {
 		$rows = Db::rows(
 			SqlPart::of(
 				"SELECT p.*, c.id AS rl_course, c.state AS rl_state FROM %i p
-				JOIN %i c ON c.home_post_id = p.ID AND c.state <> %d
+				JOIN %i c ON c.home_post_id = p.ID AND c.state NOT IN (%d, %d)
 				WHERE p.post_type = %s AND p.post_status IN ('publish', 'draft', 'pending', 'future', 'private')
 				AND NOT EXISTS (SELECT 1 FROM %i ca WHERE ca.course_id = c.id AND ca.audience_id = %d)",
 				$wpdb->posts,
 				Db::table( 'courses' ),
 				ObjectState::TRASHED->value,
+				ObjectState::ARCHIVED->value,
 				PostTypes::COURSE,
 				Db::table( 'course_audiences' ),
 				$audience_id

@@ -9,6 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class Run {
 
+	public const ERRORS = 'errors';
+
 	public function __construct(
 		public readonly int $id,
 		public readonly string $kind,
@@ -60,6 +62,14 @@ final class Run {
 		}
 		$source = EventSource::tryFrom( (int) ( $this->options['_actor_source'] ?? EventSource::JOB->value ) ) ?? EventSource::JOB;
 		return new Actor( $this->actor_id, $source );
+	}
+
+	public function ended_with_errors(): bool {
+		return RunStatus::FAILED === $this->status && $this->errors() > 0;
+	}
+
+	public function errors(): int {
+		return max( 0, (int) ( $this->totals[ self::ERRORS ] ?? 0 ) );
 	}
 
 	public function to_array(): array {

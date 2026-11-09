@@ -24,29 +24,31 @@ final class QuizImpact {
 		}
 		Authorize::edit_post( $actor, $post_id );
 		$out     = array(
-			'status'    => 'unmapped',
+			'status'    => 'new',
 			'questions' => array(),
 			'problems'  => array(),
 		);
 		$unit_id = Services::unit_repo()->id_for_post( $post_id );
 		$unit    = $unit_id > 0 ? ( Services::unit_repo()->get_many( array( $unit_id ) )[ $unit_id ] ?? null ) : null;
 		if ( null === $unit ) {
+			if ( self::joins_translation( $post_id ) ) {
+				$out['status'] = 'translation';
+				return $out;
+			}
+			$out['problems'] = self::problems( Services::question_parser()->parse( $post_content, false )['problems'] );
 			return $out;
 		}
 		if ( (int) $unit->home_post_id !== $post_id ) {
 			$out['status'] = 'translation';
 			return $out;
 		}
-		$out['status'] = 'home';
-		$survey        = QuizMode::SURVEY->value === $unit->quiz_mode;
-		$parsed        = Services::question_parser()->parse( $post_content, $survey );
-		$taken         = array();
+		$out['status']   = 'home';
+		$survey          = QuizMode::SURVEY->value === $unit->quiz_mode;
+		$parsed          = Services::question_parser()->parse( $post_content, $survey );
+		$out['problems'] = self::problems( $parsed['problems'] );
+		$taken           = array();
 		foreach ( $parsed['problems'] as $problem ) {
 			$taken[ $problem->index ] = true;
-			$out['problems'][]        = array(
-				'code'  => $problem->code,
-				'index' => $problem->index,
-			);
 		}
 		$indexes = array();
 		for ( $i = 0, $n = count( $parsed['blocks'] ) + count( $parsed['problems'] ); $i < $n; $i++ ) {
@@ -146,6 +148,26 @@ final class QuizImpact {
 
 	private function has_translations( int $unit_id, int $home ): bool {
 		return null !== Db::value( "SELECT 1 FROM %i WHERE object_type = %d AND object_id = %d AND lang <> '' AND post_id <> %d LIMIT 1", Db::table( 'object_posts' ), \RoosterLMS\Content\ObjectType::UNIT->value, $unit_id, $home );
+	}
+
+	private static function problems( array $problems ): array {
+		return array_map(
+			static fn( ParseProblem $p ): array => array(
+				'code'    => $p->code,
+				'index'   => $p->index,
+				'message' => $p->message(),
+			),
+			$problems
+		);
+	}
+
+	private static function joins_translation( int $post_id ): bool {
+		foreach ( \RoosterLMS\I18n\Providers::current()->post_translations( $post_id ) as $sibling ) {
+			if ( (int) $sibling !== $post_id && Services::unit_repo()->id_for_post( (int) $sibling ) > 0 ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private function classify( array &$questions, array $classes ): void {

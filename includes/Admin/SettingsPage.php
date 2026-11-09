@@ -39,7 +39,7 @@ final class SettingsPage {
 
 	public const SECTIONS = array(
 		'rooster_lms_catalogue'     => array( 'catalogue_filters' ),
-		'rooster_lms_notifications' => array( 'offers_soft_optin' ),
+		'rooster_lms_notifications' => array( 'offers_soft_optin', 'mail_postal_address' ),
 		'rooster_lms_branding'      => array( 'brand_member_mail' ),
 		'rooster_lms_account'       => array( 'account_page_id', 'learner_menu_hidden' ),
 		'rooster_lms_portal'        => array( 'portal_page_id', 'keep_managers_out_admin', 'portal_tabs_hidden' ),
@@ -106,6 +106,8 @@ final class SettingsPage {
 
 	private static bool $purge_notice = false;
 
+	private static array $no_pages = array();
+
 	public function register(): void {
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
 		add_action( 'admin_post_' . self::CREATE_ACCOUNT_PAGE, array( $this, 'create_account_page' ) );
@@ -149,6 +151,7 @@ final class SettingsPage {
 				array(
 					'key'       => $key,
 					'label_for' => self::field_id( $key ),
+					'help'      => array( self::class, 'help' ),
 				)
 			);
 		}
@@ -176,6 +179,7 @@ final class SettingsPage {
 			'ui_shell_max'               => __( 'Page width', 'rooster-lms' ),
 			'ui_shell_pad'               => __( 'Side padding', 'rooster-lms' ),
 			'brand_member_mail'          => __( 'Other plugins\' e-mails', 'rooster-lms' ),
+			'mail_postal_address'        => __( 'Postal address for e-mails', 'rooster-lms' ),
 			'portal_page_id'             => __( 'Portal page', 'rooster-lms' ),
 			'account_page_id'            => __( 'My account page', 'rooster-lms' ),
 			'learner_menu_hidden'        => __( 'Learner menu', 'rooster-lms' ),
@@ -227,6 +231,7 @@ final class SettingsPage {
 					'ui_shell_max', 'ui_shell_pad' => 'appearance_number_field',
 					'quiet_notices' => 'notices_field',
 					'plan_grace_days' => 'grace_field',
+					'mail_postal_address' => 'postal_address_field',
 					'course_file_types', 'library_open_types', 'assignment_file_types' => 'file_types_field',
 					default => 'flag_field',
 				};
@@ -239,6 +244,7 @@ final class SettingsPage {
 					array(
 						'key'       => $key,
 						'label_for' => in_array( $key, array( 'manageable_roles_extra', 'certificate_verify_fields', 'portal_tabs_hidden', 'learner_menu_hidden', 'catalogue_filters' ), true ) ? '' : self::field_id( $key ),
+						'help'      => array( self::class, 'help' ),
 					)
 				);
 			}
@@ -252,8 +258,6 @@ final class SettingsPage {
 		return match ( $section ) {
 			'rooster_lms_notifications' => __( 'Each e-mail now has its own switch, text, translations and timing in the notification centre. Members only get e-mails while their staff status is active.', 'rooster-lms' ),
 			'rooster_lms_catalogue' => __( 'The filters beside the results of the course catalogue (a Course grid block with its filters at the side). Drag a filter to change its place; a filter switched off is not offered. A filter only shows while the results have values for it: Format and Date while a course has live sessions, Location while one has a venue.', 'rooster-lms' ),
-			'rooster_lms_account' => __( 'The page that holds the account block ([rooster_lms_account]): dashboard, courses, certificates, settings and, for instructors and managers, their tools. Every Rooster "My account" link opens it, never the WordPress profile screen; without one, those links open the login page.', 'rooster-lms' ),
-			'rooster_lms_portal' => __( 'The page that holds the organisation portal ([rooster_lms_org_portal]). Organisation managers, instructors and reporters who open wp-admin are sent there. The portal tabs switched off here are off for every organisation; an organisation\'s own Settings tab in wp-admin can show or hide a tab for that organisation. Switching a tab off changes what the portal offers, never anyone\'s rights.', 'rooster-lms' ),
 			'rooster_lms_access' => __( 'Who may open and use courses without being enrolled, to check them. Their first lesson records a staff enrolment: no e-mail, no learner count, nothing in any organisation\'s reports.', 'rooster-lms' ),
 			'rooster_lms_certificates' => __( 'Every certificate has a code anyone can check. Choose which details the check shows: the code proves the certificate, so show only what the holder would share.', 'rooster-lms' ),
 			'rooster_lms_appearance' => __( 'How Rooster LMS pages and blocks look on the site. wp-admin always uses the light Rooster look; an organisation\'s own colour still brands its portal.', 'rooster-lms' ),
@@ -262,6 +266,92 @@ final class SettingsPage {
 			ARModule::SECTION => ARModule::note(),
 			default => '',
 		};
+	}
+
+	public static function help( array $args ): array {
+		$key = is_string( $args['key'] ?? null ) ? $args['key'] : '';
+		if ( in_array( $key, self::BASES, true ) ) {
+			return array(
+				'help' => self::base_help_html( $key ),
+				'html' => true,
+			);
+		}
+		if ( ( in_array( $key, self::APPEARANCE_SELECTS, true ) || in_array( $key, array( 'h5p_corners', 'h5p_buttons' ), true ) ) && \RoosterLMS\UI\Theme::designs() ) {
+			return array( 'reason' => __( 'Managed by the theme (Appearance → Rooster Zero → Design).', 'rooster-lms' ) );
+		}
+		$essential = array(
+			'delete_data_on_uninstall' => __( 'Warning: deleting the plugin then removes every organisation, enrolment, progress record and category setting. This cannot be undone.', 'rooster-lms' ),
+			'offers_soft_optin'        => __( 'Off by default: the box starts unticked. Turn this on only after your legal adviser confirms the soft opt-in for existing customers (for Greece: law 3471/2006 art. 11(3); ePrivacy Directive art. 13(2)). A box left ticked counts for this site\'s own e-mails about related lessons only, never for an external newsletter list, and every such e-mail has a one-click unsubscribe.', 'rooster-lms' ),
+			'gravatar'                 => __( 'Off by default: Rooster LMS shows a person\'s own photo (their person record) or their initials, and never asks Gravatar, a service of another company that every visit would call, slowing the page and telling it who looked at what.', 'rooster-lms' ),
+		);
+		if ( isset( $essential[ $key ] ) ) {
+			return array(
+				'help' => $essential[ $key ],
+				'role' => 'essential',
+			);
+		}
+		$help = match ( $key ) {
+			'private_catalogue' => __( 'Course lists, search, feeds and sitemaps show visitors no courses; links to public and link-only courses still open.', 'rooster-lms' ),
+			'org_catalogue_listing' => __( 'Off: organisation-only courses are listed only to the learners they are assigned to. Members of the organisation can open them either way.', 'rooster-lms' ),
+			'learner_own_courses' => __( 'Course grids, category counts, search and feeds show a logged-in learner only the courses they are enrolled in (and, with organisation catalogues, their catalogue). Visitors who are not logged in still see every public course; administrators, course editors and the managers and instructors of organisations see the full list. Course pages open as before.', 'rooster-lms' ),
+			'search_all_languages' => __( 'Off: a search finds courses by their text in the language of the page (and the default language). On: also by their translations\' text; the results still show in the language of the page.', 'rooster-lms' ),
+			'translation_create' => __( 'The "+ EN" chips of the Courses, Lessons and Quizzes pages and the Designer\'s language chip. A copy takes the title, text, excerpt, featured image and tags, joins the same course or lesson (its settings, curriculum and categories) and is linked as the translation. Used while a translation plugin is active.', 'rooster-lms' ),
+			InterfaceLanguage::KEY => __( 'The language of the Rooster LMS screens in wp-admin and of the names in their lists and pickers. With the admin bar\'s language, WordPress\'s own texts follow it too, and "All languages" there keeps each user\'s own language. Each person can choose otherwise with the language switch in the menu bar.', 'rooster-lms' ),
+			'quiet_notices' => __( 'Notices a plugin shows inside its own pages are not affected. Switch back to "Show them" when you need to see one.', 'rooster-lms' ),
+			'account_page_id' => array(
+				__( 'The page that holds the account block ([rooster_lms_account]): dashboard, courses, certificates, settings and, for instructors and managers, their tools. Every Rooster "My account" link opens it, never the WordPress profile screen; without one, those links open the login page.', 'rooster-lms' ),
+				__( '"Create account page" adds a page called "My account" with the account block and chooses it here.', 'rooster-lms' ),
+			),
+			'learner_menu_hidden' => __( 'The entries of the learning area: the account page\'s menu and the header\'s account dropdown. An entry switched off here is left out for every learner and its address opens the dashboard instead; nothing else changes. The Dashboard and Log out always stay, and entries added later are on. The instructor area is not affected.', 'rooster-lms' ),
+			'portal_page_id' => __( 'The page that holds the organisation portal ([rooster_lms_org_portal]). With "Keep managers out of wp-admin" on, organisation managers, instructors and reporters who open wp-admin are sent there.', 'rooster-lms' ),
+			'keep_managers_out_admin' => __( 'Accounts with site-level rights (administrators, editors) always keep wp-admin.', 'rooster-lms' ),
+			'portal_tabs_hidden' => __( 'A tab switched off here is off in every organisation\'s portal; wp-admin → Organisations → an organisation → Settings can show or hide a tab for that organisation. Rights do not change: REST and wp-admin keep working for whoever holds them. Tabs added later are on.', 'rooster-lms' ),
+			'learner_role' => __( 'Accounts with any other role keep their roles. Turn this off when other plugins rely on the roles your learners already have.', 'rooster-lms' ),
+			'manageable_roles_extra' => __( 'Managers can always manage subscribers and learners. Tick other roles whose accounts they may add, remove and assign courses to (for example roles a previous LMS gave learners). Roles that can edit content or users are never offered.', 'rooster-lms' ),
+			'staff_course_access', 'manager_course_access' => __( 'Off: no new staff enrolments and no opening past locks. Staff enrolments recorded earlier stay; their courses then follow the learners\' rules.', 'rooster-lms' ),
+			'plan_grace_days' => __( 'When a plan ends without a renewal, its organisation or learner keeps access for these days while managers see a banner; then the plan\'s access is suspended (history and certificates stay) until a renewal restores it. 0 suspends at once.', 'rooster-lms' ),
+			'brand_member_mail' => __( 'E-mails that WordPress, WooCommerce and other plugins send to a member of an organisation take that organisation\'s e-mail design and sender name. Rooster LMS\'s own e-mails always do.', 'rooster-lms' ),
+			'mail_postal_address' => __( 'Printed with the site\'s name at the bottom of the e-mails that are not an organisation\'s (invitations, "Tell earlier learners", account e-mails), as a commercial message must name its sender and where to reach them. Empty: WooCommerce\'s store address, when WooCommerce is active. An organisation\'s own e-mail footer replaces both.', 'rooster-lms' ),
+			'course_file_types' => __( 'The only file types course files, lesson materials, lesson and intro media, posters and captions may use; every other type is blocked. Separate them with commas, e.g. pdf, docx, jpg, mp4.', 'rooster-lms' ),
+			'library_open_types' => __( 'Types anyone who may upload can take from the shared media library (images, video and audio by default). Other files, such as documents, only their uploader or someone who may edit them can use.', 'rooster-lms' ),
+			'assignment_file_types' => __( 'The file types learners may upload as an assignment answer.', 'rooster-lms' ),
+			'certificate_default_tpl' => __( 'Printed for courses without a template of their own (the course\'s certificate box). A course\'s own template wins.', 'rooster-lms' ),
+			'attendance_default_tpl' => __( 'Printed for live sessions without a template of their own. A session\'s own template wins.', 'rooster-lms' ),
+			'certificate_verify_fields' => __( 'The status (valid, expired or revoked) and the code are always shown; e-mail addresses never are.', 'rooster-lms' ),
+			'certificate_verify_page_id' => __( 'The page that holds the "Verify a certificate" block. Certificates link to it with their code; without one they link to their own address.', 'rooster-lms' ),
+			'person_name_order' => __( 'Used where a block or a list sorts persons by name, in each visitor\'s language.', 'rooster-lms' ),
+			'person_links_new_tab' => __( 'Off by default: a link that opens a new tab without warning is harder to use with a screen reader.', 'rooster-lms' ),
+			'person_redirects' => __( 'After an import of persons from posts, each old post and committee archive answers with a permanent redirect to the person\'s page or the committee\'s page.', 'rooster-lms' ),
+			'ui_primary' => __( 'Buttons, links and highlights of Rooster LMS pages. Text on it turns dark or light to stay readable.', 'rooster-lms' ),
+			'ui_buttons' => __( 'The theme\'s buttons keep the theme\'s colours and shape inside Rooster LMS blocks.', 'rooster-lms' ),
+			'ui_shell_max' => __( 'The width of Rooster LMS pages in classic themes. 0 = as wide as the theme\'s header.', 'rooster-lms' ),
+			'ui_shell_pad' => __( 'The space left and right of Rooster LMS pages in classic themes.', 'rooster-lms' ),
+			'h5p_look' => __( 'The Rooster look uses the colours set above; under a theme that manages the design they are the theme\'s.', 'rooster-lms' ),
+			default => '',
+		};
+		$out = array() !== $help && '' !== $help ? array( 'help' => $help ) : array();
+		if ( isset( self::$no_pages[ $key ] ) ) {
+			$out['reason'] = __( 'There are no pages yet.', 'rooster-lms' );
+		}
+		return $out;
+	}
+
+	private static function base_help_html( string $key ): string {
+		$value   = Settings::base( $key );
+		$example = match ( $key ) {
+			'course_base' => home_url( '/' . $value . '/' ),
+			'certificate_base' => home_url( '/' . $value . '/ABCD-EFGH-JKMN-PQRS/' ),
+			'person_base' => home_url( '/' . $value . '/' . _x( 'maria-papadopoulou', 'example person slug in a URL', 'rooster-lms' ) . '/' ),
+			default => home_url( '/' . $value . '/' . _x( 'example', 'example category slug in a URL', 'rooster-lms' ) . '/' ),
+		};
+		$help = match ( $key ) {
+			'course_base' => __( 'The course archive and every course page are under this address, for example:', 'rooster-lms' ),
+			'category_base' => __( 'Course category pages are under this address, for example:', 'rooster-lms' ),
+			'certificate_base' => __( 'Each certificate is printed and checked under this address with its code, for example:', 'rooster-lms' ),
+			'person_base' => __( 'Each person\'s page is under this address, for example:', 'rooster-lms' ),
+			default => __( 'Lesson category pages are under this address, for example:', 'rooster-lms' ),
+		};
+		return esc_html( $help ) . ' <code>' . esc_html( $example ) . '</code>';
 	}
 
 	private static function card_actions( string $section ): string {
@@ -281,33 +371,26 @@ final class SettingsPage {
 	public function grace_field( $args ): void {
 		unset( $args );
 		printf(
-			'<input type="number" id="%1$s" name="%2$s[plan_grace_days]" value="%3$d" min="0" max="90" step="1" class="small-text" /> %4$s',
+			'<input type="number" id="%1$s" name="%2$s[plan_grace_days]" value="%3$d" min="0" max="90" step="1" class="' . esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" /> %4$s',
 			esc_attr( self::field_id( 'plan_grace_days' ) ),
 			esc_attr( Settings::OPTION ),
 			(int) Settings::get( 'plan_grace_days' ),
 			esc_html__( 'days', 'rooster-lms' )
 		);
-		echo '<p class="description">' . esc_html__( 'When a plan ends without a renewal, its organisation or learner keeps access for these days while managers see a banner; then the plan\'s access is suspended (history and certificates stay) until a renewal restores it. 0 suspends at once.', 'rooster-lms' ) . '</p>';
 	}
 
 	public function file_types_field( $args ): void {
-		$key   = is_array( $args ) && is_string( $args['key'] ?? null ) ? $args['key'] : '';
-		$descs = array(
-			'course_file_types'     => __( 'The only file types course files, lesson materials, lesson and intro media, posters and captions may use; every other type is blocked. Separate them with commas, e.g. pdf, docx, jpg, mp4.', 'rooster-lms' ),
-			'library_open_types'    => __( 'Types anyone who may upload can take from the shared media library (images, video and audio by default). Other files, such as documents, only their uploader or someone who may edit them can use.', 'rooster-lms' ),
-			'assignment_file_types' => __( 'The file types learners may upload as an assignment answer.', 'rooster-lms' ),
-		);
-		if ( ! isset( $descs[ $key ] ) ) {
+		$key = is_array( $args ) && is_string( $args['key'] ?? null ) ? $args['key'] : '';
+		if ( ! in_array( $key, array( 'course_file_types', 'library_open_types', 'assignment_file_types' ), true ) ) {
 			return;
 		}
 		printf(
-			'<input type="text" id="%1$s" name="%2$s[%3$s]" value="%4$s" class="large-text code" spellcheck="false" autocomplete="off" />',
+			'<input type="text" id="%1$s" name="%2$s[%3$s]" value="%4$s" class="' . esc_attr( Ui::input_class( 'large-text code', array( 'code' => true ) ) ) . '" spellcheck="false" autocomplete="off" />',
 			esc_attr( self::field_id( $key ) ),
 			esc_attr( Settings::OPTION ),
 			esc_attr( $key ),
 			esc_attr( implode( ', ', (array) Settings::get( $key ) ) )
 		);
-		echo '<p class="description">' . esc_html( $descs[ $key ] ) . '</p>';
 	}
 
 	public static function appearance_choices(): array {
@@ -338,8 +421,7 @@ final class SettingsPage {
 		$current = 'ui_primary' === $key && str_starts_with( $value, '#' ) ? 'custom' : $value;
 		if ( \RoosterLMS\UI\Theme::designs() ) {
 			printf( '<input type="hidden" name="%1$s[%2$s]" value="%3$s" />', esc_attr( Settings::OPTION ), esc_attr( $key ), esc_attr( $value ) );
-			printf( '<select id="%1$s" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '" disabled aria-describedby="%1$s-managed"><option>%2$s</option></select>', esc_attr( self::field_id( $key ) ), esc_html( (string) ( self::appearance_choices()[ $key ][ $current ] ?? $value ) ) );
-			printf( '<p class="description" id="%1$s-managed">%2$s</p>', esc_attr( self::field_id( $key ) ), esc_html__( 'Managed by the theme (Appearance → Rooster Zero → Design).', 'rooster-lms' ) );
+			printf( '<select id="%1$s" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '" disabled><option>%2$s</option></select>', esc_attr( self::field_id( $key ) ), esc_html( (string) ( self::appearance_choices()[ $key ][ $current ] ?? $value ) ) );
 			return;
 		}
 		printf( '<select id="%1$s" name="%2$s[%3$s]" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '">', esc_attr( self::field_id( $key ) ), esc_attr( Settings::OPTION ), esc_attr( $key ) );
@@ -355,9 +437,6 @@ final class SettingsPage {
 				esc_attr( Settings::OPTION ),
 				esc_attr( str_starts_with( $value, '#' ) ? $value : '#2a69b8' )
 			);
-			echo '<p class="description">' . esc_html__( 'Buttons, links and highlights of Rooster LMS pages. Text on it turns dark or light to stay readable.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'ui_buttons' === $key ) {
-			echo '<p class="description">' . esc_html__( 'The theme\'s buttons keep the theme\'s colours and shape inside Rooster LMS blocks.', 'rooster-lms' ) . '</p>';
 		}
 	}
 
@@ -396,8 +475,7 @@ final class SettingsPage {
 		$value = (string) Settings::get( $key );
 		if ( in_array( $key, array( 'h5p_corners', 'h5p_buttons' ), true ) && \RoosterLMS\UI\Theme::designs() ) {
 			printf( '<input type="hidden" name="%1$s[%2$s]" value="%3$s" />', esc_attr( Settings::OPTION ), esc_attr( $key ), esc_attr( $value ) );
-			printf( '<select id="%1$s" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '" disabled aria-describedby="%1$s-managed"><option>%2$s</option></select>', esc_attr( self::field_id( $key ) ), esc_html( (string) ( $choices[ $key ][ $value ] ?? $value ) ) );
-			printf( '<p class="description" id="%1$s-managed">%2$s</p>', esc_attr( self::field_id( $key ) ), esc_html__( 'Managed by the theme (Appearance → Rooster Zero → Design).', 'rooster-lms' ) );
+			printf( '<select id="%1$s" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '" disabled><option>%2$s</option></select>', esc_attr( self::field_id( $key ) ), esc_html( (string) ( $choices[ $key ][ $value ] ?? $value ) ) );
 			return;
 		}
 		printf( '<select id="%1$s" name="%2$s[%3$s]" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '">', esc_attr( self::field_id( $key ) ), esc_attr( Settings::OPTION ), esc_attr( $key ) );
@@ -405,9 +483,6 @@ final class SettingsPage {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		if ( 'h5p_look' === $key ) {
-			echo '<p class="description">' . esc_html__( 'The Rooster look uses the colours set above; under a theme that manages the design they are the theme\'s.', 'rooster-lms' ) . '</p>';
-		}
 	}
 
 	public function person_order_field( $args ): void {
@@ -421,7 +496,7 @@ final class SettingsPage {
 		foreach ( $choices as $option => $label ) {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $current, $option, false ), esc_html( $label ) );
 		}
-		echo '</select><p class="description">' . esc_html__( 'Used where a block or a list sorts persons by name, in each visitor\'s language.', 'rooster-lms' ) . '</p>';
+		echo '</select>';
 	}
 
 	public function translation_field( $args ): void {
@@ -437,7 +512,6 @@ final class SettingsPage {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'The "+ EN" chips of the Courses, Lessons and Quizzes pages and the Designer\'s language chip. A copy takes the title, text, excerpt, featured image and tags, joins the same course or lesson (its settings, curriculum and categories) and is linked as the translation. Used while a translation plugin is active.', 'rooster-lms' ) . '</p>';
 	}
 
 	public function ui_language_field( $args ): void {
@@ -450,12 +524,11 @@ final class SettingsPage {
 		);
 		$value   = InterfaceLanguage::site();
 		$id      = self::field_id( InterfaceLanguage::KEY );
-		printf( '<select id="%1$s" name="%2$s[%3$s]" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '" aria-describedby="%1$s-help">', esc_attr( $id ), esc_attr( Settings::OPTION ), esc_attr( InterfaceLanguage::KEY ) );
+		printf( '<select id="%1$s" name="%2$s[%3$s]" class="' . esc_attr( \RoosterLMS\UI\Ui::select_class() ) . '">', esc_attr( $id ), esc_attr( Settings::OPTION ), esc_attr( InterfaceLanguage::KEY ) );
 		foreach ( $choices as $option => $label ) {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		echo '<p class="description" id="' . esc_attr( $id ) . '-help">' . esc_html__( 'The language of the Rooster LMS screens in wp-admin and of the names in their lists and pickers. With the admin bar\'s language, WordPress\'s own texts follow it too, and "All languages" there keeps each user\'s own language. Each person can choose otherwise with the language switch in the menu bar.', 'rooster-lms' ) . '</p>';
 	}
 
 	public function notices_field( $args ): void {
@@ -471,7 +544,6 @@ final class SettingsPage {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $label ) );
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Notices a plugin shows inside its own pages are not affected. Switch back to "Show them" when you need to see one.', 'rooster-lms' ) . '</p>';
 	}
 
 	public function appearance_number_field( $args ): void {
@@ -480,18 +552,13 @@ final class SettingsPage {
 			return;
 		}
 		printf(
-			'<input type="number" id="%1$s" name="%2$s[%3$s]" value="%4$d" min="0" max="%5$d" step="1" class="small-text" /> px',
+			'<input type="number" id="%1$s" name="%2$s[%3$s]" value="%4$d" min="0" max="%5$d" step="1" class="' . esc_attr( Ui::input_class( 'small-text', array( 'short' => true ) ) ) . '" /> px',
 			esc_attr( self::field_id( $key ) ),
 			esc_attr( Settings::OPTION ),
 			esc_attr( $key ),
 			(int) Settings::get( $key ),
 			'ui_shell_max' === $key ? 3840 : 200
 		);
-		echo '<p class="description">' . esc_html(
-			'ui_shell_max' === $key
-				? __( 'The width of Rooster LMS pages in classic themes. 0 = as wide as the theme\'s header.', 'rooster-lms' )
-				: __( 'The space left and right of Rooster LMS pages in classic themes.', 'rooster-lms' )
-		) . '</p>';
 	}
 
 	public function portal_field( $args ): void {
@@ -500,6 +567,7 @@ final class SettingsPage {
 			array(
 				'name'              => esc_attr( Settings::OPTION . '[portal_page_id]' ),
 				'id'                => esc_attr( self::field_id( 'portal_page_id' ) ),
+				'class'             => esc_attr( Ui::select_class() ),
 				'selected'          => (int) Settings::get( 'portal_page_id' ),
 				'show_option_none'  => esc_html__( '— None —', 'rooster-lms' ),
 				'option_none_value' => '0',
@@ -507,7 +575,13 @@ final class SettingsPage {
 				'echo'              => 0,
 			)
 		);
-		echo wp_kses( '' !== $html ? $html : '<input type="hidden" name="' . esc_attr( Settings::OPTION ) . '[portal_page_id]" value="0" /><p>' . esc_html__( 'There are no pages yet.', 'rooster-lms' ) . '</p>', Kses::admin() );
+		echo wp_kses( '' !== $html ? $html : self::no_pages_html( 'portal_page_id', __( '— None —', 'rooster-lms' ) ), Kses::admin() );
+	}
+
+	private static function no_pages_html( string $key, string $none ): string {
+		self::$no_pages[ $key ] = true;
+		return '<input type="hidden" name="' . esc_attr( Settings::OPTION . '[' . $key . ']' ) . '" value="0" />'
+			. '<select id="' . esc_attr( self::field_id( $key ) ) . '" class="' . esc_attr( Ui::select_class() ) . '" disabled><option>' . esc_html( $none ) . '</option></select>';
 	}
 
 	public function account_field( $args ): void {
@@ -517,6 +591,7 @@ final class SettingsPage {
 			array(
 				'name'              => esc_attr( Settings::OPTION . '[account_page_id]' ),
 				'id'                => esc_attr( self::field_id( 'account_page_id' ) ),
+				'class'             => esc_attr( Ui::select_class() ),
 				'selected'          => (int) $current,
 				'show_option_none'  => esc_html__( '— None —', 'rooster-lms' ),
 				'option_none_value' => '0',
@@ -524,7 +599,7 @@ final class SettingsPage {
 				'echo'              => 0,
 			)
 		);
-		echo wp_kses( '' !== $html ? $html : '<input type="hidden" name="' . esc_attr( Settings::OPTION ) . '[account_page_id]" value="0" />', Kses::admin() );
+		echo wp_kses( '' !== $html ? $html : self::no_pages_html( 'account_page_id', __( '— None —', 'rooster-lms' ) ), Kses::admin() );
 		if ( $current <= 0 ) {
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::CREATE_ACCOUNT_PAGE ), self::CREATE_ACCOUNT_PAGE );
 			echo ' ' . wp_kses(
@@ -544,7 +619,6 @@ final class SettingsPage {
 				echo ' <a href="' . esc_url( $link ) . '">' . esc_html__( 'View the page', 'rooster-lms' ) . '</a>';
 			}
 		}
-		echo '<p class="description">' . esc_html__( '"Create account page" adds a page called "My account" with the account block and chooses it here.', 'rooster-lms' ) . '</p>';
 	}
 
 	public function create_account_page(): void {
@@ -601,7 +675,7 @@ final class SettingsPage {
 		if ( 0 === $offered ) {
 			echo '<p>' . esc_html__( 'No other role qualifies.', 'rooster-lms' ) . '</p>';
 		}
-		echo '<p class="description">' . esc_html__( 'Managers can always manage subscribers and learners. Tick other roles whose accounts they may add, remove and assign courses to (for example roles a previous LMS gave learners). Roles that can edit content or users are never offered.', 'rooster-lms' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	}
 
 	public function portal_tabs_field( $args ): void {
@@ -636,7 +710,7 @@ final class SettingsPage {
 		if ( $grid ) {
 			echo '</div>';
 		}
-		echo '<p class="description">' . esc_html__( 'A tab switched off here is off in every organisation\'s portal; wp-admin → Organisations → an organisation → Settings can show or hide a tab for that organisation. Rights do not change: REST and wp-admin keep working for whoever holds them. Tabs added later are on.', 'rooster-lms' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	}
 
 	public function learner_menu_field( $args ): void {
@@ -667,7 +741,7 @@ final class SettingsPage {
 		if ( $grid ) {
 			echo '</div>';
 		}
-		echo '<p class="description">' . esc_html__( 'The entries of the learning area: the account page\'s menu and the header\'s account dropdown. An entry switched off here is left out for every learner and its address opens the dashboard instead; nothing else changes. The Dashboard and Log out always stay, and entries added later are on. The instructor area is not affected.', 'rooster-lms' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	}
 
 	public function catalogue_filters_field( $args ): void {
@@ -723,7 +797,7 @@ final class SettingsPage {
 			$items .= Ui::check( '<input type="checkbox" name="' . esc_attr( Settings::OPTION ) . '[certificate_verify_fields][]" value="' . esc_attr( $field ) . '"' . checked( in_array( $field, $chosen, true ), true, false ) . ' />', esc_html( $labels[ $field ] ?? $field ), array( 'class' => 'rooster-lms-role' ) ) . ' ';
 		}
 		echo wp_kses( Ui::checks( $items, array( 'inline' => true ) ), Kses::admin() );
-		echo '<p class="description">' . esc_html__( 'The status (valid, expired or revoked) and the code are always shown; e-mail addresses never are.', 'rooster-lms' ) . '</p></fieldset>';
+		echo '</fieldset>';
 	}
 
 	public static function verify_field_labels(): array {
@@ -741,16 +815,11 @@ final class SettingsPage {
 		$key     = is_array( $args ) ? (string) ( $args['key'] ?? '' ) : '';
 		$kind    = 'attendance_default_tpl' === $key ? \RoosterLMS\Certificates\CertTemplateKind::ATTENDANCE : \RoosterLMS\Certificates\CertTemplateKind::COURSE;
 		$current = (int) Settings::get( $key );
-		$html    = '<select name="' . esc_attr( Settings::OPTION . '[' . $key . ']' ) . '" id="' . esc_attr( self::field_id( $key ) ) . '"><option value="0">' . esc_html__( '— Built-in —', 'rooster-lms' ) . '</option>';
+		$html    = '<select name="' . esc_attr( Settings::OPTION . '[' . $key . ']' ) . '" id="' . esc_attr( self::field_id( $key ) ) . '" class="' . esc_attr( Ui::select_class() ) . '"><option value="0">' . esc_html__( '— Built-in —', 'rooster-lms' ) . '</option>';
 		foreach ( \RoosterLMS\Domain\Services::cert_templates()->choices( $kind ) as $post_id => $title ) {
 			$html .= '<option value="' . (int) $post_id . '"' . selected( $current, (int) $post_id, false ) . '>' . esc_html( '' !== $title ? $title : '#' . $post_id ) . '</option>';
 		}
 		echo wp_kses( $html . '</select>', Kses::admin() );
-		echo '<p class="description">' . esc_html(
-			\RoosterLMS\Certificates\CertTemplateKind::ATTENDANCE === $kind
-				? __( 'Printed for live sessions without a template of their own. A session\'s own template wins.', 'rooster-lms' )
-				: __( 'Printed for courses without a template of their own (the course\'s certificate box). A course\'s own template wins.', 'rooster-lms' )
-		) . '</p>';
 	}
 
 	public function verify_page_field( $args ): void {
@@ -759,6 +828,7 @@ final class SettingsPage {
 			array(
 				'name'              => esc_attr( Settings::OPTION . '[certificate_verify_page_id]' ),
 				'id'                => esc_attr( self::field_id( 'certificate_verify_page_id' ) ),
+				'class'             => esc_attr( Ui::select_class() ),
 				'selected'          => (int) Settings::get( 'certificate_verify_page_id' ),
 				'show_option_none'  => esc_html__( '— The certificate address —', 'rooster-lms' ),
 				'option_none_value' => '0',
@@ -766,8 +836,7 @@ final class SettingsPage {
 				'echo'              => 0,
 			)
 		);
-		echo wp_kses( '' !== $html ? $html : '<input type="hidden" name="' . esc_attr( Settings::OPTION ) . '[certificate_verify_page_id]" value="0" /><p>' . esc_html__( 'There are no pages yet.', 'rooster-lms' ) . '</p>', Kses::admin() );
-		echo '<p class="description">' . esc_html__( 'The page that holds the "Verify a certificate" block. Certificates link to it with their code; without one they link to their own address.', 'rooster-lms' ) . '</p>';
+		echo wp_kses( '' !== $html ? $html : self::no_pages_html( 'certificate_verify_page_id', __( '— The certificate address —', 'rooster-lms' ) ), Kses::admin() );
 	}
 
 	public function capability( $capability ): string {
@@ -821,7 +890,18 @@ final class SettingsPage {
 			$args    = is_array( $field['args'] ?? null ) ? $field['args'] : array();
 			$for     = is_string( $args['label_for'] ?? null ) ? $args['label_for'] : '';
 			$control = \RoosterLMS\UI\Output::capture( static fn() => call_user_func( $field['callback'], $args ) );
-			$rows[]  = Field::row( (string) ( $field['title'] ?? '' ), $control, '', '' !== $for ? array( 'for' => $for ) : array( 'id' => 'rooster-lms-setting-' . sanitize_html_class( (string) ( $field['id'] ?? '' ) ) . '-row' ) );
+			$help    = is_callable( $args['help'] ?? null ) ? (array) call_user_func( $args['help'], $args ) : array();
+			$opts    = '' !== $for ? array( 'for' => $for ) : array( 'id' => 'rooster-lms-setting-' . sanitize_html_class( (string) ( $field['id'] ?? '' ) ) . '-row' );
+			$rows[]  = Field::row(
+				(string) ( $field['title'] ?? '' ),
+				$control,
+				is_array( $help['help'] ?? null ) ? array_map( 'strval', $help['help'] ) : (string) ( $help['help'] ?? '' ),
+				$opts + array(
+					'help_html' => ! empty( $help['html'] ),
+					'role'      => (string) ( $help['role'] ?? '' ),
+					'reason'    => (string) ( $help['reason'] ?? '' ),
+				)
+			);
 		}
 		Card::rows( $rows );
 	}
@@ -928,30 +1008,26 @@ final class SettingsPage {
 		if ( '' === $key ) {
 			return;
 		}
-		$value   = Settings::base( $key );
-		$example = match ( $key ) {
-			'course_base' => home_url( '/' . $value . '/' ),
-			'certificate_base' => home_url( '/' . $value . '/ABCD-EFGH-JKMN-PQRS/' ),
-			'person_base' => home_url( '/' . $value . '/' . _x( 'maria-papadopoulou', 'example person slug in a URL', 'rooster-lms' ) . '/' ),
-			'category_base' => home_url( '/' . $value . '/' . _x( 'example', 'example category slug in a URL', 'rooster-lms' ) . '/' ),
-			default => home_url( '/' . $value . '/' . _x( 'example', 'example category slug in a URL', 'rooster-lms' ) . '/' ),
-		};
-		$help = match ( $key ) {
-			'course_base' => __( 'The course archive and every course page are under this address, for example:', 'rooster-lms' ),
-			'category_base' => __( 'Course category pages are under this address, for example:', 'rooster-lms' ),
-			'certificate_base' => __( 'Each certificate is printed and checked under this address with its code, for example:', 'rooster-lms' ),
-			'person_base' => __( 'Each person\'s page is under this address, for example:', 'rooster-lms' ),
-			default => __( 'Lesson category pages are under this address, for example:', 'rooster-lms' ),
-		};
 		printf(
-			'<input type="text" id="%1$s" name="%2$s[%3$s]" value="%4$s" maxlength="%5$d" class="regular-text code" required aria-describedby="%1$s-help" dir="auto" /><p class="description" id="%1$s-help">%6$s <code>%7$s</code></p>',
+			'<input type="text" id="%1$s" name="%2$s[%3$s]" value="%4$s" maxlength="%5$d" class="' . esc_attr( Ui::input_class( 'regular-text code', array( 'medium' => true, 'code' => true ) ) ) . '" required dir="auto" />',
 			esc_attr( self::field_id( $key ) ),
 			esc_attr( Settings::OPTION ),
 			esc_attr( $key ),
-			esc_attr( $value ),
-			(int) self::BASE_MAX,
-			esc_html( $help ),
-			esc_html( $example )
+			esc_attr( Settings::base( $key ) ),
+			(int) self::BASE_MAX
+		);
+	}
+
+	public function postal_address_field( $args ): void {
+		unset( $args );
+		printf(
+			'<textarea id="%1$s" name="%2$s[mail_postal_address]" rows="3" maxlength="%3$d" class="%4$s" dir="auto" placeholder="%5$s">%6$s</textarea>',
+			esc_attr( self::field_id( 'mail_postal_address' ) ),
+			esc_attr( Settings::OPTION ),
+			(int) Settings::POSTAL_MAX,
+			esc_attr( Ui::textarea_class( 'large-text' ) ),
+			esc_attr( \RoosterLMS\Notify\BrandedRenderer::store_address() ),
+			esc_textarea( (string) Settings::get( 'mail_postal_address' ) )
 		);
 	}
 
@@ -989,31 +1065,6 @@ final class SettingsPage {
 				checked( true === Settings::get( $key ), true, false ),
 				esc_html( $labels[ $key ] )
 			);
-		}
-		if ( 'offers_soft_optin' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Off by default: the box starts unticked. Turn this on only after your legal adviser confirms the soft opt-in for existing customers (for Greece: law 3471/2006 art. 11(3); ePrivacy Directive art. 13(2)). A box left ticked counts for this site\'s own e-mails about related lessons only, never for an external newsletter list, and every such e-mail has a one-click unsubscribe.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'private_catalogue' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Course lists, search, feeds and sitemaps show visitors no courses; links to public and link-only courses still open.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'org_catalogue_listing' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Off: organisation-only courses are listed only to the learners they are assigned to. Members of the organisation can open them either way.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'learner_own_courses' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Course grids, category counts, search and feeds show a logged-in learner only the courses they are enrolled in (and, with organisation catalogues, their catalogue). Visitors who are not logged in still see every public course; administrators, course editors and the managers and instructors of organisations see the full list. Course pages open as before.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'delete_data_on_uninstall' === $key ) {
-			echo '<p class="description rooster-lms-warning">' . esc_html__( 'Warning: deleting the plugin then removes every organisation, enrolment, progress record and category setting. This cannot be undone.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'keep_managers_out_admin' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Accounts with site-level rights (administrators, editors) always keep wp-admin.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'staff_course_access' === $key || 'manager_course_access' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Off: no new staff enrolments and no opening past locks. Staff enrolments recorded earlier stay; their courses then follow the learners\' rules.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'search_all_languages' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Off: a search finds courses by their text in the language of the page (and the default language). On: also by their translations\' text; the results still show in the language of the page.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'person_links_new_tab' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Off by default: a link that opens a new tab without warning is harder to use with a screen reader.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'gravatar' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Off by default: Rooster LMS shows a person\'s own photo (their person record) or their initials, and never asks Gravatar, a service of another company that every visit would call, slowing the page and telling it who looked at what.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'person_redirects' === $key ) {
-			echo '<p class="description">' . esc_html__( 'After an import of persons from posts, each old post and committee archive answers with a permanent redirect to the person\'s page or the committee\'s page.', 'rooster-lms' ) . '</p>';
-		} elseif ( 'learner_role' === $key ) {
-			echo '<p class="description">' . esc_html__( 'Accounts with any other role keep their roles. Turn this off when other plugins rely on the roles your learners already have.', 'rooster-lms' ) . '</p>';
 		}
 	}
 

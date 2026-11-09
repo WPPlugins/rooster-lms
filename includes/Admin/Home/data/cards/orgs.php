@@ -24,8 +24,8 @@ return array(
 		),
 		'branding'     => array(
 			'title'    => __( 'Branding', 'rooster-lms' ),
-			'desc'     => __( 'Brand the e-mails to the organisation\'s members with its logo, colour, sender name and footer', 'rooster-lms' ),
-			'keywords' => 'branding logo colour color sender name footer e-mail email εταιρική ταυτότητα λογότυπο χρώμα υποσέλιδο',
+			'desc'     => __( 'Brand the organisation\'s e-mails with its logo, colour, sender name and footer, and set its certificates\' signatures', 'rooster-lms' ),
+			'keywords' => 'branding logo colour color sender name footer e-mail email signatures certificates εταιρική ταυτότητα λογότυπο χρώμα υποσέλιδο υπογραφές πιστοποιητικά',
 			'record'   => 'org',
 		),
 		'structure'    => array(
@@ -246,6 +246,12 @@ return array(
 			'title'    => __( 'E-mail preview', 'rooster-lms' ),
 			'desc'     => __( 'See how a Rooster LMS e-mail to this organisation\'s members looks with its branding', 'rooster-lms' ),
 			'keywords' => 'preview example e-mail προεπισκόπηση',
+		),
+		'signatures'         => array(
+			'tab'      => 'branding',
+			'title'    => __( 'Certificate signatures', 'rooster-lms' ),
+			'desc'     => __( 'Two signatures at most, each an image, name and role, printed where a certificate template places the organisation\'s signature', 'rooster-lms' ),
+			'keywords' => 'signature signatures certificate director name role υπογραφή υπογραφές πιστοποιητικό',
 		),
 		'builder'            => array(
 			'tab'      => 'structure',

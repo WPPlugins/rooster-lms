@@ -127,10 +127,11 @@ final class InvitationRepository {
 	private static function counts_select( SqlPart $version ): SqlPart {
 		global $wpdb;
 		return SqlPart::of( 'COUNT(*) AS total, SUM(x.state = %d) AS sent, SUM(x.state = %d AND x.sent_version >= ', InviteeState::SENT->value, InviteeState::SENT->value )->add( $version )->add( SqlPart::of(
-				') AS sent_current, SUM(x.state = %d) AS queued, SUM(x.state = %d) AS failed, SUM(x.state = %d) AS suppressed, SUM(x.answer = %d) AS yes, SUM(x.answer = %d) AS no, SUM(x.answer = %d) AS maybe, SUM(x.outcome > 0) AS attended, SUM(x.answer = %d AND x.outcome > 0) AS converted, SUM(x.sent_version > 0) AS f_invited, SUM(x.sent_version > 0 AND x.answer = %d) AS f_yes, SUM(x.sent_version > 0 AND x.answer = %d) AS f_no, SUM(x.sent_version > 0 AND x.answer = %d) AS f_maybe, SUM(x.sent_version > 0 AND x.outcome > 0) AS f_attended, SUM(x.sent_version > 0 AND x.answer = %d AND x.outcome > 0) AS f_converted',
+				') AS sent_current, SUM(x.state = %d) AS queued, SUM(x.state = %d) AS failed, SUM(x.state = %d) AS suppressed, SUM(x.state = %d) AS erased, SUM(x.answer = %d) AS yes, SUM(x.answer = %d) AS no, SUM(x.answer = %d) AS maybe, SUM(x.outcome > 0) AS attended, SUM(x.answer = %d AND x.outcome > 0) AS converted, SUM(x.sent_version > 0) AS f_invited, SUM(x.sent_version > 0 AND x.answer = %d) AS f_yes, SUM(x.sent_version > 0 AND x.answer = %d) AS f_no, SUM(x.sent_version > 0 AND x.answer = %d) AS f_maybe, SUM(x.sent_version > 0 AND x.outcome > 0) AS f_attended, SUM(x.sent_version > 0 AND x.answer = %d AND x.outcome > 0) AS f_converted',
 				InviteeState::QUEUED->value,
 				InviteeState::FAILED->value,
 				InviteeState::SUPPRESSED->value,
+				InviteeState::ERASED->value,
 				RsvpAnswer::YES->value,
 				RsvpAnswer::NO->value,
 				RsvpAnswer::MAYBE->value,
@@ -154,6 +155,7 @@ final class InvitationRepository {
 			'queued'       => (int) ( $row['queued'] ?? 0 ),
 			'failed'       => (int) ( $row['failed'] ?? 0 ),
 			'suppressed'   => (int) ( $row['suppressed'] ?? 0 ),
+			'erased'       => (int) ( $row['erased'] ?? 0 ),
 			'answers'      => array(
 				'yes'   => $yes,
 				'no'    => $no,

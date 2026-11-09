@@ -200,7 +200,7 @@ final class ImportPage {
 	}
 
 	public static function percent( Run $run ): int {
-		if ( RunStatus::DONE === $run->status || RunStatus::UNDONE === $run->status ) {
+		if ( RunStatus::DONE === $run->status || RunStatus::UNDONE === $run->status || $run->ended_with_errors() ) {
 			return 100;
 		}
 		$source = Services::imports()->sources()[ $run->subject() ] ?? null;
@@ -229,6 +229,36 @@ final class ImportPage {
 			. '<p class="rooster-lms-progress__label">' . esc_html( sprintf( __( '%d%%', 'rooster-lms' ), $percent ) ) . '</p>';
 	}
 
+	private static function sub_card( string $title, string $body, array $opts = array() ): string {
+		$state = sanitize_html_class( (string) ( $opts['state'] ?? '' ) );
+		$attrs = is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array();
+		$desc  = (string) ( $opts['description'] ?? '' );
+		if ( Ui::kit_markup() && class_exists( '\\Rooster\\Admin\\Ui' ) ) {
+			return \Rooster\Admin\Ui::card(
+				$title,
+				$body,
+				array(
+					'id'          => '' !== (string) ( $opts['id'] ?? '' ) ? (string) $opts['id'] : wp_unique_id( 'rooster-lms-import-card-' ),
+					'level'       => 3,
+					'class'       => 'is-sub rooster-lms-import-source' . ( '' !== $state ? ' is-' . $state : '' ),
+					'attrs'       => $attrs,
+					'meta'        => (string) ( $opts['meta'] ?? '' ),
+					'description' => $desc,
+					'footer'      => (string) ( $opts['footer'] ?? '' ),
+				)
+			);
+		}
+		return '<div class="rooster-lms-import__card' . ( '' !== $state ? ' is-' . $state : '' ) . '"' . Ui::attrs( $attrs ) . '><div class="rooster-lms-import__head"><h3 class="rooster-lms-import__title">' . esc_html( $title ) . '</h3>' . (string) ( $opts['meta'] ?? '' ) . '</div><div class="rooster-lms-import__body">'
+			. ( '' !== $desc ? '<p class="rooster-lms-import__what">' . esc_html( $desc ) . '</p>' : '' ) . $body . (string) ( $opts['footer'] ?? '' ) . '</div></div>';
+	}
+
+	private static function fold( string $title, string $body, string $classes ): string {
+		if ( Ui::kit_markup() && class_exists( '\\Rooster\\Admin\\Ui' ) ) {
+			return \Rooster\Admin\Ui::fold( $title, $body, array( 'class' => $classes ) );
+		}
+		return '<details class="' . esc_attr( $classes ) . '"><summary>' . esc_html( $title ) . '</summary>' . $body . '</details>';
+	}
+
 	public static function done_sentence( Run $run ): string {
 		$parts = self::migrated_summary( $run->totals );
 		return array() === $parts
@@ -247,59 +277,90 @@ final class ImportPage {
 			default => __( 'Running in the background. You can leave this page; it updates itself.', 'rooster-lms' ),
 		};
 		$parts = $undo ? array() : self::migrated_summary( $run->totals );
-		$html  = sprintf(
-			'<div class="rooster-lms-import__card is-running" data-rooster-lms-run="%1$d" data-url="%2$s" data-nonce="%3$s" data-status="%4$s" data-totals="%5$s" data-final="0">',
-			(int) $run->id,
-			esc_url( rest_url( 'rooster-lms/v1/runs/' . $run->id ) ),
-			esc_attr( wp_create_nonce( 'wp_rest' ) ),
-			esc_attr( $run->status->slug() ),
-			esc_attr( (string) wp_json_encode( $run->totals ) )
-		);
-		$html .= '<div class="rooster-lms-import__head"><h3 class="rooster-lms-import__title">' . esc_html( $title ) . '</h3></div><div class="rooster-lms-import__body">';
-		$html .= self::bar( self::percent( $run ), $title );
-		$html .= '<p>' . esc_html( $state ) . '</p>';
+		$more  = '';
 		if ( array() !== $parts ) {
 			/* translators: %s: a list of counts. */
-			$html .= '<p>' . esc_html( sprintf( __( 'So far: %s.', 'rooster-lms' ), wp_sprintf( '%l', $parts ) ) ) . '</p>';
+			$more = '<p>' . esc_html( sprintf( __( 'So far: %s.', 'rooster-lms' ), wp_sprintf( '%l', $parts ) ) ) . '</p>';
 		}
-		$html .= '<p><a href="' . esc_url( AdminModule::page_url( AdminModule::IMPORT_SLUG, array( 'run' => $run->id ) ) ) . '">' . esc_html__( 'Details, pause or cancel', 'rooster-lms' ) . '</a></p>';
-		return $html . '</div></div>';
+		return self::sub_card(
+			$title,
+			self::bar( self::percent( $run ), $title ) . Ui::notice( $state, 'info', '' !== $more ? array( 'detail' => $more ) : array() ),
+			array(
+				'id'     => 'rooster-lms-import-run-' . $run->id,
+				'state'  => 'running',
+				'attrs'  => array(
+					'data-rooster-lms-run' => (string) $run->id,
+					'data-url'             => esc_url_raw( rest_url( 'rooster-lms/v1/runs/' . $run->id ) ),
+					'data-nonce'           => wp_create_nonce( 'wp_rest' ),
+					'data-status'          => $run->status->slug(),
+					'data-totals'          => (string) wp_json_encode( $run->totals ),
+					'data-final'           => '0',
+				),
+				'footer' => Ui::button(
+					__( 'Details, pause or cancel', 'rooster-lms' ),
+					'outline',
+					array(
+						'href' => AdminModule::page_url( AdminModule::IMPORT_SLUG, array( 'run' => $run->id ) ),
+						'size' => 'sm',
+					)
+				),
+			)
+		);
 	}
 
 	private static function done_card( Source $source, Run $run ): string {
 		$when = null === $run->finished_at ? '' : Format::datetime( $run->finished_at );
 		/* translators: %s: source name, e.g. MasterStudy. */
 		$title = sprintf( __( 'Migration from %s completed', 'rooster-lms' ), self::short_name( $source ) );
-		$html  = '<div class="rooster-lms-import__card is-done"><div class="rooster-lms-import__head"><h3 class="rooster-lms-import__title">' . esc_html( $title ) . '</h3>'
-			. Ui::badge( __( 'Done', 'rooster-lms' ), 'success' ) . '</div><div class="rooster-lms-import__body">';
-		$html .= self::bar( 100, $title );
-		$html .= '<p class="rooster-lms-import__done"><strong>' . esc_html( self::done_sentence( $run ) ) . '</strong></p>';
-		$html .= OrgWizardLinks::after_import_html( $run->totals );
 		/* translators: 1: date and time, 2: run number. */
-		$html .= '<p class="description">' . esc_html( '' === $when ? __( 'There is nothing more to do here: the migration runs once.', 'rooster-lms' ) : sprintf( __( 'Finished on %1$s (run #%2$d). There is nothing more to do here: the migration runs once.', 'rooster-lms' ), $when, $run->id ) ) . '</p>';
-		$html .= '<p>' . Ui::button( __( 'See the report', 'rooster-lms' ), 'outline', array( 'href' => AdminModule::page_url( AdminModule::IMPORT_SLUG, array( 'run' => $run->id ) ) ) ) . '</p>';
-		return $html . '</div></div>';
+		$after = '' === $when ? __( 'There is nothing more to do here: the migration runs once.', 'rooster-lms' ) : sprintf( __( 'Finished on %1$s (run #%2$d). There is nothing more to do here: the migration runs once.', 'rooster-lms' ), $when, $run->id );
+		return self::sub_card(
+			$title,
+			self::bar( 100, $title ) . Ui::notice( self::done_sentence( $run ), 'success', array( 'detail' => '<p>' . esc_html( $after ) . '</p>' ) )
+				. OrgWizardLinks::after_import_html( $run->totals ),
+			array(
+				'id'     => 'rooster-lms-import-done-' . $run->id,
+				'state'  => 'done',
+				'meta'   => Ui::badge( __( 'Done', 'rooster-lms' ), 'success' ),
+				'footer' => Ui::button( __( 'See the report', 'rooster-lms' ), 'outline', array( 'href' => AdminModule::page_url( AdminModule::IMPORT_SLUG, array( 'run' => $run->id ) ) ) ),
+			)
+		);
 	}
 
 	private static function migrate_card( string $id, Source $source, ?Run $last ): string {
 		$name = self::short_name( $source );
 		/* translators: %s: source name, e.g. MasterStudy. */
 		$label = sprintf( __( 'Migrate everything from %s', 'rooster-lms' ), $name );
-		$html  = '<div class="rooster-lms-import__card is-ready"><div class="rooster-lms-import__head"><h3 class="rooster-lms-import__title">' . esc_html( $label ) . '</h3></div><div class="rooster-lms-import__body">';
 		try {
 			$preview = Services::imports()->preview( $id, array(), AdminPost::actor() );
 		} catch ( DomainError $e ) {
-			return $html . Notices::html( $e->error->value ) . '</div></div>';
+			return self::sub_card(
+				$label,
+				Notices::html( $e->error->value ),
+				array(
+					'id'    => 'rooster-lms-import-source-' . sanitize_html_class( $id ),
+					'state' => 'ready',
+				)
+			);
 		}
 		$parts = self::preview_summary( $preview );
-		$html .= '<p class="rooster-lms-import__what">' . esc_html(
-			array() === $parts
-				/* translators: %s: source name, e.g. MasterStudy. */
-				? sprintf( __( 'Everything %s holds comes over: courses, lessons, quizzes, organisations, members, enrolments, progress and certificates.', 'rooster-lms' ), $name )
-				/* translators: 1: source name, 2: a list of counts, e.g. "184 courses, 1,234 lessons and 3 organisations". */
-				: sprintf( __( 'What comes over from %1$s: %2$s, with their settings and history.', 'rooster-lms' ), $name, wp_sprintf( '%l', $parts ) )
-		) . '</p>';
-		if ( null !== $last && RunStatus::DONE !== $last->status ) {
+		$what = array() === $parts
+			/* translators: %s: source name, e.g. MasterStudy. */
+			? sprintf( __( 'Everything %s holds comes over: courses, lessons, quizzes, organisations, members, enrolments, progress and certificates.', 'rooster-lms' ), $name )
+			/* translators: 1: source name, 2: a list of counts, e.g. "184 courses, 1,234 lessons and 3 organisations". */
+			: sprintf( __( 'What comes over from %1$s: %2$s, with their settings and history.', 'rooster-lms' ), $name, wp_sprintf( '%l', $parts ) );
+		$html = '';
+		if ( null !== $last && $last->ended_with_errors() ) {
+			$html .= Ui::notice(
+				sprintf(
+					/* translators: 1: number of items, 2: run number. */
+					_n( 'The last migration went to the end, but %1$s item could not be brought over: the report of run #%2$d says which. Migrating again tries it again; what came over is kept.', 'The last migration went to the end, but %1$s items could not be brought over: the report of run #%2$d says which. Migrating again tries them again; what came over is kept.', $last->errors(), 'rooster-lms' ),
+					Format::number( $last->errors() ),
+					$last->id
+				),
+				'warning'
+			);
+		} elseif ( null !== $last && RunStatus::DONE !== $last->status ) {
 			/* translators: %s: the run's status, e.g. "Failed". */
 			$html .= Ui::notice( sprintf( __( 'The last migration stopped before the end (%s). Migrating again continues it: what came over is kept and only what changed is brought over again.', 'rooster-lms' ), RunView::status_label( $last->status ) ), 'warning' );
 		}
@@ -319,14 +380,19 @@ final class ImportPage {
 			}
 			$html .= Ui::notice( __( 'The migration cannot start yet:', 'rooster-lms' ), 'destructive', array( 'detail' => '<ul>' . $items . '</ul>' ) );
 		}
-		$html .= AdminPost::form(
-			'rooster_lms_import_start',
-			0,
-			array(
-				'source' => $id,
-				'from'   => 'home',
-			),
-			'rooster-lms-import__form'
+		$form  = 'rooster-lms-import-start-' . sanitize_html_class( $id );
+		$html .= str_replace(
+			'<form ',
+			'<form id="' . esc_attr( $form ) . '" ',
+			AdminPost::form(
+				'rooster_lms_import_start',
+				0,
+				array(
+					'source' => $id,
+					'from'   => 'home',
+				),
+				'rooster-lms-import__form'
+			)
 		);
 		if ( $active ) {
 			$html .= Ui::notice(
@@ -337,8 +403,9 @@ final class ImportPage {
 				array( 'detail' => '<p>' . Ui::check( '<input type="checkbox" name="allow_active_source" value="1" />', esc_html( sprintf( __( 'Migrate while %s is still active', 'rooster-lms' ), $name ) ) ) . '</p>' )
 			);
 		}
-		$html .= '<details class="rooster-lms-import__options"><summary>' . esc_html__( 'Options', 'rooster-lms' ) . '</summary>'
-			. '<p><input type="hidden" name="prerequisites_shown" value="1" /><label><input type="checkbox" name="apply_prerequisites" value="1" checked="checked" /> ' . esc_html__( 'Apply the course prerequisites of the source (the detailed preview shows how many learners they lock)', 'rooster-lms' ) . '</label></p>'
+		$html .= self::fold(
+			__( 'Options', 'rooster-lms' ),
+			'<p><input type="hidden" name="prerequisites_shown" value="1" />' . Ui::check( '<input type="checkbox" name="apply_prerequisites" value="1" checked="checked" />', esc_html__( 'Apply the course prerequisites of the source (the detailed preview shows how many learners they lock)', 'rooster-lms' ) ) . '</p>'
 			. ( self::creates_orgs( $preview ) ? self::structure_field( 'rooster-lms-import-structure-' . $id ) : '' )
 			. ( self::has_email_templates( $preview ) ? '<p>' . self::emails_check() . '</p>' : '' )
 			. '<p><a href="' . esc_url(
@@ -349,20 +416,30 @@ final class ImportPage {
 						'preview' => 1,
 					)
 				)
-			) . '">' . esc_html__( 'See the detailed preview, step by step', 'rooster-lms' ) . '</a></p></details>';
+			) . '">' . esc_html__( 'See the detailed preview, step by step', 'rooster-lms' ) . '</a></p>',
+			'rooster-lms-import__options'
+		) . '</form>';
 		/* translators: %s: source name, e.g. MasterStudy. */
-		$confirm = sprintf( __( 'Migrate everything from %s now? It runs in the background and you can leave the page. Make sure you have a database backup.', 'rooster-lms' ), $name );
-		$html   .= '<p>' . Ui::button(
+		$confirm = Ui::confirm( sprintf( __( 'Migrate everything from %s now? It runs in the background and you can leave the page. Make sure you have a database backup.', 'rooster-lms' ), $name ), $label, false );
+		return self::sub_card(
 			$label,
-			'primary',
+			$html,
 			array(
-				'type'                     => 'submit',
-				'size'                     => 'lg',
-				'data-rooster-lms-confirm' => $confirm,
-				'disabled'                 => array() !== $blocked,
+				'id'          => 'rooster-lms-import-source-' . sanitize_html_class( $id ),
+				'state'       => 'ready',
+				'description' => $what,
+				'footer'      => Ui::button(
+					$label,
+					'primary',
+					array(
+						'type'     => 'submit',
+						'form'     => $form,
+						'size'     => 'lg',
+						'disabled' => array() !== $blocked,
+					) + $confirm['attrs']
+				) . $confirm['dialog'],
 			)
-		) . '</p></form>';
-		return $html . '</div></div>';
+		);
 	}
 
 	private static function creates_orgs( ImportPreview $preview ): bool {
@@ -374,8 +451,8 @@ final class ImportPage {
 		return false;
 	}
 
-	private static function structure_select( string $id, string $help_id ): string {
-		$html = '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( OrgStructure::OPTION ) . '" aria-describedby="' . esc_attr( $help_id ) . '">'
+	private static function structure_select( string $id ): string {
+		$html = '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( OrgStructure::OPTION ) . '" class="' . esc_attr( Ui::select_class() ) . '">'
 			. '<option value="' . esc_attr( OrgStructure::AUTO ) . '" selected="selected">' . esc_html__( 'Automatic: the organisation only, or organisation and locations when it has locations in the source', 'rooster-lms' ) . '</option>';
 		foreach ( \RoosterLMS\Orgs\Levels::templates() as $key => $template ) {
 			$html .= '<option value="' . esc_attr( (string) $key ) . '">' . esc_html( \RoosterLMS\Orgs\TemplateMapping::option_label( (string) $key, $template, \RoosterLMS\I18n\Names::display_language() ) ) . '</option>';
@@ -388,9 +465,16 @@ final class ImportPage {
 	}
 
 	private static function structure_field( string $id ): string {
-		return '<p><label for="' . esc_attr( $id ) . '">' . esc_html__( 'Structure of the imported organisations', 'rooster-lms' ) . '</label> '
-			. self::structure_select( $id, $id . '-help' )
-			. '<br /><span class="description" id="' . esc_attr( $id . '-help' ) . '">' . esc_html( self::structure_help() ) . '</span></p>';
+		return Card::rows_html(
+			array(
+				Field::row(
+					__( 'Structure of the imported organisations', 'rooster-lms' ),
+					self::structure_select( $id ),
+					self::structure_help(),
+					array( 'for' => $id )
+				),
+			)
+		);
 	}
 
 	private static function has_email_templates( ImportPreview $preview ): bool {
@@ -422,58 +506,65 @@ final class ImportPage {
 
 	private function render_advanced( array $sources, array $completed, array $detections ): void {
 		Card::open( self::PAGE, 'advanced' );
-		echo '<details class="rooster-lms-import__section"><summary>' . esc_html__( 'Show the advanced tools', 'rooster-lms' ) . '</summary>';
+		$html = '';
 		foreach ( $completed as $id => $run ) {
 			$name = isset( $sources[ $id ] ) ? self::short_name( $sources[ $id ] ) : (string) $id;
-			echo '<h3>' . esc_html__( 'Run the migration again', 'rooster-lms' ) . '</h3>';
-			/* translators: %s: source name, e.g. MasterStudy. */
-			echo wp_kses( Ui::notice( sprintf( __( 'Only for the rare case that the %s data changed after the migration (for example while both ran side by side). Running it again brings over what changed in the source since then; what did not change is skipped. Back up the database first.', 'rooster-lms' ), $name ), 'warning' ), Kses::admin() );
-			$form = AdminPost::form(
-				'rooster_lms_import_start',
-				0,
-				array(
-					'source' => (string) $id,
-					'from'   => 'home',
-				),
-				'rooster-lms-import-again'
-			);
-			echo wp_kses( $form, Kses::admin() );
-			printf(
-				'<p><label><input type="checkbox" name="allow_active_source" value="1" /> %1$s</label></p><p><input type="hidden" name="prerequisites_shown" value="1" /><label><input type="checkbox" name="apply_prerequisites" value="1" checked="checked" /> %2$s</label></p>',
-				esc_html__( 'Import even though the source plugins are still active (not recommended: deactivate them first)', 'rooster-lms' ),
-				esc_html__( 'Apply the course prerequisites of the source (the preview shows how many learners they lock)', 'rooster-lms' )
-			);
-			echo wp_kses( self::structure_field( 'rooster-lms-import-again-structure-' . $id ), Kses::admin() );
-			/* translators: %d: run number of the completed migration. */
-			$confirm = sprintf( __( 'Run the migration again? It completed already (run #%d). Make sure you have a database backup.', 'rooster-lms' ), $run->id );
-			echo '<p>' . wp_kses(
-				Ui::button(
-					__( 'Run the migration again', 'rooster-lms' ),
-					'secondary',
-					array(
-						'type'                     => 'submit',
-						'data-rooster-lms-confirm' => $confirm,
+			$form = 'rooster-lms-import-again-' . sanitize_html_class( (string) $id );
+			$body = Ui::notice(
+				/* translators: %s: source name, e.g. MasterStudy. */
+				sprintf( __( 'Only for the rare case that the %s data changed after the migration (for example while both ran side by side). Running it again brings over what changed in the source since then; what did not change is skipped. Back up the database first.', 'rooster-lms' ), $name ),
+				'warning'
+			)
+				. str_replace(
+					'<form ',
+					'<form id="' . esc_attr( $form ) . '" ',
+					AdminPost::form(
+						'rooster_lms_import_start',
+						0,
+						array(
+							'source' => (string) $id,
+							'from'   => 'home',
+						),
+						'rooster-lms-import-again'
 					)
-				),
-				Kses::admin()
-			) . '</p>';
-			echo '</form>';
+				)
+				. '<p>' . Ui::check( '<input type="checkbox" name="allow_active_source" value="1" />', esc_html__( 'Import even though the source plugins are still active (not recommended: deactivate them first)', 'rooster-lms' ) ) . '</p>'
+				. '<p><input type="hidden" name="prerequisites_shown" value="1" />' . Ui::check( '<input type="checkbox" name="apply_prerequisites" value="1" checked="checked" />', esc_html__( 'Apply the course prerequisites of the source (the preview shows how many learners they lock)', 'rooster-lms' ) ) . '</p>'
+				. self::structure_field( 'rooster-lms-import-again-structure-' . $id )
+				. '</form>';
+			/* translators: %d: run number of the completed migration. */
+			$confirm = Ui::confirm( sprintf( __( 'Run the migration again? It completed already (run #%d). Make sure you have a database backup.', 'rooster-lms' ), $run->id ), __( 'Run the migration again', 'rooster-lms' ), false );
+			$html   .= self::sub_card(
+				__( 'Run the migration again', 'rooster-lms' ),
+				$body,
+				array(
+					'id'     => 'rooster-lms-import-again-card-' . sanitize_html_class( (string) $id ),
+					'footer' => Ui::button(
+						__( 'Run the migration again', 'rooster-lms' ),
+						'secondary',
+						array(
+							'type' => 'submit',
+							'form' => $form,
+						) + $confirm['attrs']
+					) . $confirm['dialog'],
+				)
+			);
 		}
-		echo '<h3>' . esc_html__( 'Sources', 'rooster-lms' ) . '</h3>';
-		echo '<p class="description">' . esc_html( self::sources_text() ) . '</p>';
-		echo wp_kses( self::sources_html( $sources, $detections ), Kses::admin() );
+		$html .= '<h3>' . esc_html__( 'Sources', 'rooster-lms' ) . '</h3>'
+			. Ui::guidance( self::sources_text(), array( 'question' => __( 'What is this list for?', 'rooster-lms' ) ) )
+			. self::sources_html( $sources, $detections );
 		$report = ElementorReport::html();
 		if ( '' !== $report ) {
-			echo '<h3>' . esc_html__( 'Elementor pages', 'rooster-lms' ) . '</h3>';
-			echo wp_kses( $report, Kses::admin() );
+			$html .= '<h3>' . esc_html__( 'Elementor pages', 'rooster-lms' ) . '</h3>' . $report;
 		}
-		echo '</details>';
+		echo wp_kses( self::fold( __( 'Show the advanced tools', 'rooster-lms' ), $html, 'rooster-lms-import__section' ), Kses::admin() );
 		Card::close();
 	}
 
 	private function render_history( array $sources, array $states ): void {
 		Card::open( self::PAGE, 'history' );
-		echo '<details class="rooster-lms-import__section"><summary>' . esc_html__( 'Show the runs and the undo', 'rooster-lms' ) . '</summary>';
+		list( $open, $close ) = explode( "\x00", self::fold( __( 'Show the runs and the undo', 'rooster-lms' ), "\x00", 'rooster-lms-import__section' ), 2 );
+		echo wp_kses( $open, Kses::admin() );
 		$this->render_runs();
 		foreach ( array_keys( $sources ) as $id ) {
 			$run = $states[ (string) $id ]['undoable'] ?? null;
@@ -481,7 +572,7 @@ final class ImportPage {
 				$this->render_undo( $run, true );
 			}
 		}
-		echo '</details>';
+		echo wp_kses( $close, Kses::admin() );
 		Card::close();
 	}
 
@@ -612,7 +703,7 @@ final class ImportPage {
 				? array(
 					Field::row(
 						__( 'Structure of the imported organisations', 'rooster-lms' ),
-						self::structure_select( 'rooster-lms-import-structure', 'rooster-lms-import-structure-help' ),
+						self::structure_select( 'rooster-lms-import-structure' ),
 						self::structure_help(),
 						array( 'for' => 'rooster-lms-import-structure' )
 					),
@@ -679,7 +770,7 @@ final class ImportPage {
 			return '';
 		}
 		$html  = '<h3>' . esc_html__( 'SCORM packages: missing files and original ZIPs', 'rooster-lms' ) . '</h3>';
-		$html .= '<p class="description">' . esc_html__( 'Files the course data of the package refers to but its source lacks. A complete source shows 0; restore missing files before the cut-over (re-running the import later imports a changed source as a new package version).', 'rooster-lms' ) . '</p>';
+		$html .= Ui::guidance( __( 'Files the course data of the package refers to but its source lacks. A complete source shows 0; restore missing files before the cut-over (re-running the import later imports a changed source as a new package version).', 'rooster-lms' ), array( 'question' => __( 'What are the missing files?', 'rooster-lms' ) ) );
 		$body  = '';
 		foreach ( $count->details as $row ) {
 			$source = 'zip' === ( $row['source'] ?? '' ) ? __( 'original ZIP', 'rooster-lms' ) : __( 'folder', 'rooster-lms' );
@@ -704,7 +795,7 @@ final class ImportPage {
 			return '';
 		}
 		return '<h3>' . esc_html__( 'Elementor pages: MasterStudy widgets', 'rooster-lms' ) . '</h3>'
-			. '<p class="description">' . esc_html__( 'The MasterStudy widgets of Elementor pages, templates and headers/footers, and what the import makes of them. Dropped widgets leave an invisible note in the page; the import keeps the original page data and undo puts it back.', 'rooster-lms' ) . '</p>'
+			. Ui::guidance( __( 'The MasterStudy widgets of Elementor pages, templates and headers/footers, and what the import makes of them. Dropped widgets leave an invisible note in the page; the import keeps the original page data and undo puts it back.', 'rooster-lms' ), array( 'question' => __( 'What happens to these widgets?', 'rooster-lms' ) ) )
 			. ElementorReport::html( $count->details );
 	}
 
@@ -727,7 +818,7 @@ final class ImportPage {
 		if ( 'import' === $run->handler_kind() ) {
 			echo '<div class="rooster-lms-import__summary">';
 			echo wp_kses( self::bar( self::percent( $run ), __( 'Migration progress', 'rooster-lms' ) ), Kses::admin() );
-			if ( RunStatus::DONE === $run->status ) {
+			if ( RunStatus::DONE === $run->status || $run->ended_with_errors() ) {
 				echo '<p class="rooster-lms-import__done"><strong>' . esc_html( self::done_sentence( $run ) ) . '</strong></p>';
 				echo wp_kses( OrgWizardLinks::after_import_html( $run->totals ), Kses::admin() );
 			}
@@ -777,9 +868,9 @@ final class ImportPage {
 	}
 
 	private function render_undo( Run $run, bool $newest = false ): void {
-		$text   = __( 'Undo removes what the import created and puts back what it changed (posts, categories, translations, settings). Only the newest import of a source can be undone. Back up the database first.', 'rooster-lms' );
-		$typed  = 'rooster-lms-undo-typed-' . $run->id;
-		$rows   = Card::rows_html(
+		$text  = __( 'Undo removes what the import created and puts back what it changed (posts, categories, translations, settings). Only the newest import of a source can be undone. Back up the database first.', 'rooster-lms' );
+		$typed = 'rooster-lms-undo-typed-' . $run->id;
+		$rows  = Card::rows_html(
 			array(
 				Field::row(
 					/* translators: %d: run number. */
@@ -802,22 +893,42 @@ final class ImportPage {
 				),
 			)
 		);
-		$button = Ui::button( __( 'Undo the import', 'rooster-lms' ), 'destructive', array( 'type' => 'submit' ) );
+
+		$form = 'rooster-lms-import-undo-' . $run->id;
+		$open = str_replace( '<form ', '<form id="' . esc_attr( $form ) . '" ', AdminPost::form( 'rooster_lms_import_undo', $run->id, array(), 'rooster-lms-import-undo' ) );
+
+		/* translators: %d: run number. */
+		$confirm = Ui::confirm( sprintf( __( 'Undo the import run #%d?', 'rooster-lms' ), $run->id ) . ' ' . $text, __( 'Undo the import', 'rooster-lms' ), true );
+		$button  = Ui::button(
+			__( 'Undo the import', 'rooster-lms' ),
+			'destructive',
+			array(
+				'type' => 'submit',
+				'form' => $form,
+			) + $confirm['attrs']
+		) . $confirm['dialog'];
 		if ( $newest ) {
-			/* translators: %d: run number. */
-			echo '<h3>' . esc_html( sprintf( __( 'Undo the newest migration (run #%d)', 'rooster-lms' ), $run->id ) ) . '</h3>';
-			echo '<p class="description">' . esc_html( $text ) . '</p>';
-			echo wp_kses( AdminPost::form( 'rooster_lms_import_undo', $run->id, array(), 'rooster-lms-import-undo' ) . $rows . '<p>' . $button . '</p></form>', Kses::admin() );
+			echo wp_kses(
+				self::sub_card(
+					/* translators: %d: run number. */
+					sprintf( __( 'Undo the newest migration (run #%d)', 'rooster-lms' ), $run->id ),
+					$open . $rows . '</form>',
+					array(
+						'id'          => 'rooster-lms-import-undo-card-' . $run->id,
+						'description' => $text,
+						'footer'      => $button,
+					)
+				),
+				Kses::admin()
+			);
 			return;
 		}
-		echo wp_kses( AdminPost::form( 'rooster_lms_import_undo', $run->id, array(), 'rooster-lms-import-undo' ), Kses::admin() );
 		Card::open( self::PAGE, 'undo' );
-		echo wp_kses( $rows, Kses::admin() );
+		echo wp_kses( $open . $rows . '</form>', Kses::admin() );
 		Card::footer();
 		echo wp_kses( $button, Kses::admin() );
 		Card::note( $text );
 		Card::close();
-		echo '</form>';
 	}
 
 	public function start(): void {

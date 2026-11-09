@@ -27,6 +27,8 @@ final class PlanService {
 
 	public const FIELDS = array( 'kind', 'status', 'seat_limit', 'period', 'period_count', 'display_price_minor', 'currency', 'access_template_id', 'cta', 'cta_url', 'flow_id', 'badge', 'sort', 'settings' );
 
+	private static int $adopting = 0;
+
 	public function create( array $data, string $title, Actor $actor ): Plan {
 		self::authorize( $actor );
 		$v       = self::clean( $data, null );
@@ -183,6 +185,63 @@ final class PlanService {
 		return true === $changed;
 	}
 
+	public function write_texts( int $id, string $lang, Actor $actor ): int {
+		self::authorize( $actor );
+		$plan = Services::plan_repo()->get( $id );
+		if ( null === $plan ) {
+			DomainError::raise( ErrorCode::NOT_FOUND, array( 'reason' => 'plan' ) );
+		}
+		$lang = Language::normalize( $lang );
+		$lang = '' !== $lang ? $lang : Language::site_language();
+		$have = (int) Db::value( 'SELECT post_id FROM %i WHERE object_type = %d AND object_id = %d AND lang = %s /* outside-tx */', Db::table( 'object_posts' ), ObjectType::PLAN->value, $id, $lang );
+		if ( $have > 0 ) {
+			return $have;
+		}
+		$title          = \RoosterLMS\S1b\OrgPlan::titles( array( $id ), $lang )[ $id ] ?? '';
+		self::$adopting = $id;
+		try {
+			$post_id = wp_insert_post(
+				array(
+					'post_type'   => PlansModule::POST_TYPE,
+					'post_title'  => sanitize_text_field( '' !== trim( $title ) ? $title : '#' . $id ),
+					'post_status' => 'draft',
+					'post_author' => max( 0, $actor->user_id ),
+				),
+				true
+			);
+			if ( ! is_wp_error( $post_id ) && (int) $post_id > 0 ) {
+				Providers::current()->set_post_language( (int) $post_id, $lang, $plan->home_post_id );
+			}
+		} finally {
+			self::$adopting = 0;
+		}
+		if ( is_wp_error( $post_id ) || (int) $post_id <= 0 ) {
+			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'post' ) );
+		}
+		$post_id = (int) $post_id;
+		$kept    = (int) Transaction::run(
+			static function () use ( $id, $post_id, $lang ): int {
+				$taken = (int) Db::value( 'SELECT post_id FROM %i WHERE object_type = %d AND object_id = %d AND lang = %s AND post_id <> %d FOR UPDATE', Db::table( 'object_posts' ), ObjectType::PLAN->value, $id, $lang, $post_id );
+				if ( $taken > 0 ) {
+					return $taken;
+				}
+				$row = Db::row( 'SELECT object_type, object_id FROM %i WHERE post_id = %d FOR UPDATE', Db::table( 'object_posts' ), $post_id );
+				if ( null === $row ) {
+					Db::query( 'INSERT INTO %i (post_id, object_type, object_id, lang) VALUES (%d, %d, %d, %s)', Db::table( 'object_posts' ), $post_id, ObjectType::PLAN->value, $id, $lang );
+				} else {
+					Db::query( 'UPDATE %i SET object_type = %d, object_id = %d, lang = %s WHERE post_id = %d', Db::table( 'object_posts' ), ObjectType::PLAN->value, $id, $lang, $post_id );
+				}
+				Db::query( 'UPDATE %i SET home_post_id = %d WHERE id = %d AND ( home_post_id IS NULL OR home_post_id = 0 )', Db::table( 'plans' ), $post_id, $id );
+				return $post_id;
+			}
+		);
+		if ( $kept !== $post_id ) {
+			wp_delete_post( $post_id, true );
+		}
+		Services::plan_repo()->forget();
+		return $kept;
+	}
+
 	public function ensure_plan_for_post( int $post_id ): int {
 		$post = get_post( $post_id );
 		if ( ! $post instanceof \WP_Post || PlansModule::POST_TYPE !== $post->post_type || 'auto-draft' === $post->post_status || wp_is_post_revision( $post ) ) {
@@ -197,8 +256,9 @@ final class PlanService {
 			$lang = Language::site_language();
 		}
 		$siblings = array_values( array_diff( array_map( 'intval', $provider->post_translations( $post_id ) ), array( $post_id ) ) );
+		$adopt    = self::$adopting;
 		$id       = (int) Transaction::run(
-			static function () use ( $post, $post_id, $lang, $siblings ): int {
+			static function () use ( $post, $post_id, $lang, $siblings, $adopt ): int {
 			$row = Db::row( 'SELECT object_type, object_id, lang FROM %i WHERE post_id = %d FOR UPDATE', Db::table( 'object_posts' ), $post_id );
 				if ( null !== $row ) {
 					if ( ObjectType::PLAN->value !== (int) $row['object_type'] ) {
@@ -211,6 +271,12 @@ final class PlanService {
 				}
 				if ( 'trash' === $post->post_status ) {
 					return 0;
+				}
+				if ( $adopt > 0 ) {
+					if ( null === Db::value( 'SELECT post_id FROM %i WHERE object_type = %d AND object_id = %d AND lang = %s FOR UPDATE', Db::table( 'object_posts' ), ObjectType::PLAN->value, $adopt, $lang ) ) {
+						Db::query( 'INSERT INTO %i (post_id, object_type, object_id, lang) VALUES (%d, %d, %d, %s)', Db::table( 'object_posts' ), $post_id, ObjectType::PLAN->value, $adopt, $lang );
+					}
+					return $adopt;
 				}
 				$siblings = CourseRepository::ids( $siblings );
 				if ( array() !== $siblings ) {

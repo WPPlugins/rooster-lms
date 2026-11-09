@@ -21,7 +21,8 @@ final class Awards {
 		add_action( 'rooster_lms_attempt_graded', array( self::class, 'attempt_graded' ), 20, 5 );
 		add_action( 'rooster_lms_regrade_applied', array( self::class, 'regrade_applied' ), 20, 3 );
 		add_action( 'rooster_lms_course_completed', array( self::class, 'course_completed' ), 20, 2 );
-		add_action( 'rooster_lms_certificate_issued', array( self::class, 'certificate_issued' ), 20, 2 );
+		add_action( 'rooster_lms_certificate_issued', array( self::class, 'certificate_issued' ), 20, 3 );
+		add_action( 'rooster_lms_attendance_certificate_issued', array( self::class, 'attendance_certificate_issued' ), 20, 2 );
 		add_action( 'rooster_lms_cohort_membership_changed', array( self::class, 'cohort_changed' ), 20, 3 );
 	}
 
@@ -99,10 +100,18 @@ final class Awards {
 		}
 	}
 
-	public static function certificate_issued( $certificate_id, $user_id ): void {
+	public static function certificate_issued( $certificate_id, $user_id, $course_id = 0 ): void {
 		if ( self::on() ) {
-			Services::points()->award( (int) $user_id, PointsEvent::CERTIFICATE_ISSUED, PointsObject::CERTIFICATE, (int) $certificate_id );
+			Services::points()->award( (int) $user_id, PointsEvent::CERTIFICATE_ISSUED, PointsObject::CERTIFICATE, (int) $certificate_id, CoursePoints::points( (int) $course_id, PointsEvent::CERTIFICATE_ISSUED ) );
 		}
+	}
+
+	public static function attendance_certificate_issued( $certificate_id, $user_id ): void {
+		if ( ! self::on() || null === CoursePoints::site( PointsEvent::ATTENDANCE_CERTIFICATE ) ) {
+			return;
+		}
+		$course = (int) Db::value( 'SELECT course_id FROM %i WHERE id = %d', Db::table( 'certificates' ), (int) $certificate_id );
+		Services::points()->award( (int) $user_id, PointsEvent::ATTENDANCE_CERTIFICATE, PointsObject::CERTIFICATE, (int) $certificate_id, CoursePoints::points( $course, PointsEvent::ATTENDANCE_CERTIFICATE ) );
 	}
 
 	public static function cohort_changed( $cohort_id, $user_ids, $joined ): void {

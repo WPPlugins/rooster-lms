@@ -66,8 +66,8 @@ final class AttemptsTable extends TableDefinition implements TableSource {
 			$options[ $status->slug() ] = $status->label();
 		}
 		return array(
-			new Filter( 'status', __( 'Status', 'rooster-lms' ), $options ),
-			new Filter( 'learner', __( 'Learner', 'rooster-lms' ), array( '' => __( 'Any learner', 'rooster-lms' ) ) + $this->learners() ),
+			new Filter( 'status', __( 'Status', 'rooster-lms' ), $options, Filter::MULTI ),
+			new Filter( 'learner', __( 'Learner', 'rooster-lms' ), array( '' => __( 'All learners', 'rooster-lms' ) ) + $this->learners(), Filter::MULTI ),
 		);
 	}
 
@@ -145,17 +145,16 @@ final class AttemptsTable extends TableDefinition implements TableSource {
 	}
 
 	public function page( TableQuery $q ): TablePage {
-		$unit   = $this->quiz();
-		$slug   = (string) $q->filter( 'status' );
-		$status = null;
+		$unit     = $this->quiz();
+		$statuses = array();
 		foreach ( AttemptStatus::cases() as $case ) {
-			if ( $case->slug() === $slug ) {
-				$status = $case;
+			if ( in_array( $case->slug(), $q->values( 'status' ), true ) ) {
+				$statuses[] = $case;
 			}
 		}
-		$learner = max( 0, (int) $q->filter( 'learner' ) );
-		$rows    = AttemptsPage::page( $unit, 0, $q->per_page, $status, $q->offset(), $learner );
-		$total   = $q->known_total ?? ( 1 === $q->page && count( $rows ) < $q->per_page ? count( $rows ) : self::count( $unit, $status, $learner ) );
+		$learners = $q->ints( 'learner' );
+		$rows     = AttemptsPage::page( $unit, 0, $q->per_page, $statuses, $q->offset(), $learners );
+		$total    = $q->known_total ?? ( 1 === $q->page && count( $rows ) < $q->per_page ? count( $rows ) : self::count( $unit, $statuses, $learners ) );
 		if ( array() === $rows ) {
 			return new TablePage( array(), $total );
 		}
@@ -177,15 +176,11 @@ final class AttemptsTable extends TableDefinition implements TableSource {
 		return new TablePage( $out, $total );
 	}
 
-	private static function count( int $unit_id, ?AttemptStatus $status, int $user_id = 0 ): int {
+	private static function count( int $unit_id, array $statuses, array $user_ids = array() ): int {
 		global $wpdb;
-		$sql = SqlPart::of( 'SELECT COUNT(*) FROM %i WHERE unit_id = %d', Db::table( 'attempts' ), $unit_id );
-		if ( null !== $status ) {
-			$sql = $sql->add( SqlPart::of( ' AND status = %d', $status->value ) );
-		}
-		if ( $user_id > 0 ) {
-			$sql = $sql->add( SqlPart::of( ' AND user_id = %d', $user_id ) );
-		}
+		$sql = SqlPart::of( 'SELECT COUNT(*) FROM %i WHERE unit_id = %d', Db::table( 'attempts' ), $unit_id )
+			->add( SqlPart::and_in( 'status', array_map( static fn( AttemptStatus $s ): int => $s->value, $statuses ) ) )
+			->add( SqlPart::and_in( 'user_id', $user_ids ) );
 		return (int) Db::value( $sql );
 	}
 

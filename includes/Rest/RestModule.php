@@ -37,6 +37,7 @@ final class RestModule {
 		GradingController::class,
 		RegradesController::class,
 		CertificatesController::class,
+		CertificatePreviewController::class,
 		CyclesController::class,
 		QuizEditController::class,
 		ReevaluationsController::class,

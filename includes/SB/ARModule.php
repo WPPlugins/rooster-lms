@@ -45,9 +45,23 @@ final class ARModule {
 				array( self::class, $field[1] ),
 				AdminModule::SETTINGS_SLUG,
 				self::SECTION,
-				array( 'label_for' => 'apparent_root_logo' === $key ? '' : 'rooster-lms-' . str_replace( '_', '-', $key ) )
+				array(
+					'key'       => $key,
+					'label_for' => 'apparent_root_logo' === $key ? '' : 'rooster-lms-' . str_replace( '_', '-', $key ),
+					'help'      => array( self::class, 'help' ),
+				)
 			);
 		}
+	}
+
+	public static function help( array $args ): array {
+		$help = match ( $args['key'] ?? '' ) {
+			'apparent_root' => __( 'An organisation, or a unit of one. Archived or deleted ones count as none.', 'rooster-lms' ),
+			'apparent_root_logo' => __( 'The logo of the portal\'s header and of e-mails. Without one, the organisation\'s logo is used.', 'rooster-lms' ),
+			'apparent_root_color' => __( 'A hex colour such as #1d4ed8. Leave empty for the organisation\'s.', 'rooster-lms' ),
+			default => '',
+		};
+		return '' !== $help ? array( 'help' => $help ) : array();
 	}
 
 	public static function note(): string {
@@ -66,7 +80,6 @@ final class ARModule {
 			echo '<option value="' . esc_attr( $current ) . '" selected>' . esc_html( $current ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'An organisation, or a unit of one. Archived or deleted ones count as none.', 'rooster-lms' ) . '</p>';
 	}
 
 	public static function logo_field(): void {
@@ -75,20 +88,18 @@ final class ARModule {
 		echo '<div class="rooster-lms-logo-preview" data-rooster-lms-logo-preview="rooster-lms-apparent-root-logo" data-none="' . esc_attr__( 'No logo', 'rooster-lms' ) . '">'
 			. ( '' !== $preview ? wp_kses_post( $preview ) : '<span class="rooster-lms-logo-none">' . esc_html__( 'No logo', 'rooster-lms' ) . '</span>' ) . '</div>';
 		printf(
-			'<input type="hidden" id="rooster-lms-apparent-root-logo" name="%1$s[apparent_root_logo]" value="%2$s" /><p class="rooster-lms-logo-actions">%3$s</p><p class="description">%4$s</p>',
+			'<input type="hidden" id="rooster-lms-apparent-root-logo" name="%1$s[apparent_root_logo]" value="%2$s" /><p class="rooster-lms-logo-actions">%3$s</p>',
 			esc_attr( Settings::OPTION ),
 			esc_attr( $logo > 0 ? (string) $logo : '' ),
-			wp_kses( \RoosterLMS\UI\Ui::media_buttons( 'rooster-lms-apparent-root-logo', $logo > 0 ), \RoosterLMS\UI\Kses::admin() ),
-			esc_html__( 'The logo of the portal\'s header and of e-mails. Without one, the organisation\'s logo is used.', 'rooster-lms' )
+			wp_kses( \RoosterLMS\UI\Ui::media_buttons( 'rooster-lms-apparent-root-logo', $logo > 0 ), \RoosterLMS\UI\Kses::admin() )
 		);
 	}
 
 	public static function color_field(): void {
 		printf(
-			'<input type="text" id="rooster-lms-apparent-root-color" name="%1$s[apparent_root_color]" value="%2$s" class="code" maxlength="7" pattern="#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?" /><p class="description">%3$s</p>',
+			'<input type="text" id="rooster-lms-apparent-root-color" name="%1$s[apparent_root_color]" value="%2$s" class="' . esc_attr( \RoosterLMS\UI\Ui::input_class( 'code', array( 'short' => true, 'code' => true ) ) ) . '" maxlength="7" pattern="#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?" />',
 			esc_attr( Settings::OPTION ),
-			esc_attr( (string) Settings::get( 'apparent_root_color' ) ),
-			esc_html__( 'A hex colour such as #1d4ed8. Leave empty for the organisation\'s.', 'rooster-lms' )
+			esc_attr( (string) Settings::get( 'apparent_root_color' ) )
 		);
 	}
 

@@ -51,14 +51,14 @@ final class Tracking {
 			return $html;
 		}
 		$out   = preg_replace_callback(
-			'/<a\b([^>]*?)href=(["\'])(.*?)\2/i',
+			'/<a\b([^>]*?)href=(["\'])(.*?)\2([^>]*)>/i',
 			static function ( array $m ) use ( $id ): string {
 				$url = html_entity_decode( $m[3], ENT_QUOTES );
 				$low = strtolower( trim( $url ) );
-				if ( '' === $low || '#' === $low[0] || str_contains( $m[1], 'data-rl-notrack' ) || str_contains( $url, '{{' ) || str_contains( $low, self::ARG . '=' ) || ( ! str_starts_with( $low, 'http://' ) && ! str_starts_with( $low, 'https://' ) ) ) {
+				if ( '' === $low || '#' === $low[0] || str_contains( $m[1] . $m[4], 'data-rl-notrack' ) || str_contains( $url, '{{' ) || str_contains( $low, self::ARG . '=' ) || ( ! str_starts_with( $low, 'http://' ) && ! str_starts_with( $low, 'https://' ) ) ) {
 					return $m[0];
 				}
-				return '<a' . $m[1] . 'href=' . $m[2] . esc_url( self::click_url( $id, $url ) ) . $m[2];
+				return '<a' . $m[1] . 'href=' . $m[2] . esc_url( self::click_url( $id, $url ) ) . $m[2] . $m[4] . '>';
 			},
 			$html
 		);

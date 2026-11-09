@@ -14,6 +14,17 @@
 	contain: inline-size;
 }
 
+/* A multiple select the script will upgrade takes its combobox's closed box from the first paint (0.85.6, the owner's
+   "jump in the dropdowns": the browser's list box, four rows tall, collapsed to one line when select.js ran). A list
+   box with size, one that stays native (data-ra-native) and one already upgraded keep their own. */
+.rooster-admin select[multiple]:not([size], [data-ra-native], [data-ra-native] *, .rooster-admin-combo__native) {
+	@apply ra-control inline-block h-8 w-full max-w-[min(40rem,100%)] min-w-48 overflow-hidden align-middle;
+
+	&:where(:is(.rooster-admin-table__toolbar, .rooster-admin-table__td, .rooster-admin-row) *) {
+		@apply w-auto min-w-40;
+	}
+}
+
 .rooster-admin-table__toolbar .rooster-admin-combo,
 .rooster-admin-table__td .rooster-admin-combo,
 .rooster-admin-row .rooster-admin-combo {

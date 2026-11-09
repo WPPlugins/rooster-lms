@@ -60,6 +60,7 @@ final class InviteesTable extends TableDefinition implements TableSource {
 					'sent'       => InviteeState::SENT->label(),
 					'failed'     => InviteeState::FAILED->label(),
 					'suppressed' => InviteeState::SUPPRESSED->label(),
+					'erased'     => InviteeState::ERASED->label(),
 				)
 			),
 			new Filter(
@@ -89,13 +90,7 @@ final class InviteesTable extends TableDefinition implements TableSource {
 			return array();
 		}
 		$answer  = RsvpAnswer::tryFrom( (int) $row['answer'] );
-		$state   = match ( InviteeState::tryFrom( (int) $row['state'] ) ) {
-			InviteeState::QUEUED => 'queued',
-			InviteeState::SENT => 'sent',
-			InviteeState::FAILED => 'failed',
-			InviteeState::SUPPRESSED => 'suppressed',
-			default => '',
-		};
+		$state   = InviteeState::tryFrom( (int) $row['state'] )?->slug() ?? '';
 		$outcome = InviteeOutcome::tryFrom( (int) ( $row['outcome'] ?? 0 ) );
 		return array(
 			'answer'  => null === $answer ? array() : array( RsvpAnswer::NONE === $answer ? 'none' : $answer->slug() ),
@@ -170,13 +165,7 @@ final class InviteesTable extends TableDefinition implements TableSource {
 		if ( null !== $value ) {
 			$from = $from->add( SqlPart::of( ' AND i.answer = %d', $value->value ) );
 		}
-		$state = match ( (string) $q->filter( 'state' ) ) {
-			'queued' => InviteeState::QUEUED,
-			'sent' => InviteeState::SENT,
-			'failed' => InviteeState::FAILED,
-			'suppressed' => InviteeState::SUPPRESSED,
-			default => null,
-		};
+		$state = InviteeState::from_slug( (string) $q->filter( 'state' ) );
 		if ( null !== $state ) {
 			$from = $from->add( SqlPart::of( ' AND i.state = %d', $state->value ) );
 		}

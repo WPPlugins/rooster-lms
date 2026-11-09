@@ -249,6 +249,9 @@ final class Notifier {
 		if ( $key->is_report() ) {
 			return \RoosterLMS\Messages\QuizReportNotice::deliverable( $key, $recipient, $payload );
 		}
+		if ( $key->is_request() ) {
+			return \RoosterLMS\Messages\EnrolRequestNotice::deliverable( $key, $recipient, $payload );
+		}
 		if ( $key->is_staff() ) {
 			$taught                = array_values( array_intersect( (array) ( $payload['course_ids'] ?? array() ), Services::course_staff()->course_ids_of( $recipient ) ) );
 			$payload['course_ids'] = $taught;
@@ -333,6 +336,9 @@ final class Notifier {
 		if ( $key->is_report() ) {
 			return \RoosterLMS\Messages\QuizReportNotice::message( $key, $user, $lang, $payload );
 		}
+		if ( $key->is_request() ) {
+			return \RoosterLMS\Messages\EnrolRequestNotice::message( $key, $user, $lang, $payload );
+		}
 		if ( $key->is_staff() ) {
 			return null === $template ? null : \RoosterLMS\Messages\NotifierBridge::staff_digest( $template, $key, $user, $lang, $payload );
 		}
@@ -346,8 +352,7 @@ final class Notifier {
 				$company  = null === $org ? '' : \RoosterLMS\Orgs\OrgBranding::of( $org, $lang, (int) $user->ID )->name;
 				$first    = '' !== (string) $user->first_name ? (string) $user->first_name : (string) $user->display_name;
 				$font     = 'font-family:Arial,Helvetica,sans-serif;';
-				/* translators: %s: the recipient's first name. */
-				$h = '<h2 style="' . $font . 'margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( sprintf( __( 'Hello %s,', 'rooster-lms' ), $first ) ) . '</h2>';
+				$h = '<h2 style="' . $font . 'margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( \RoosterLMS\I18n\Greeting::hello( $first ) ) . '</h2>';
 				switch ( $key ) {
 					case NotificationKey::WELCOME:
 						$list = $syllabus->for_member( $org_id, (int) $user->ID, $lang );
@@ -613,6 +618,11 @@ final class Notifier {
 			sort( $ids );
 			$out['report_ids'] = array_slice( $ids, 0, \RoosterLMS\Messages\QuizReportNotice::MAX );
 		}
+		if ( isset( $payload['request_ids'] ) ) {
+			$ids = CourseRepository::ids( (array) $payload['request_ids'] );
+			sort( $ids );
+			$out['request_ids'] = array_slice( $ids, 0, \RoosterLMS\Messages\EnrolRequestNotice::MAX );
+		}
 		if ( isset( $payload['announcement_ids'] ) ) {
 			$ids = CourseRepository::ids( (array) $payload['announcement_ids'] );
 			sort( $ids );
@@ -657,6 +667,9 @@ final class Notifier {
 		}
 		if ( $key->is_report() ) {
 			return \RoosterLMS\Messages\QuizReportNotice::merge( $old, self::clean( $change ) );
+		}
+		if ( $key->is_request() ) {
+			return \RoosterLMS\Messages\EnrolRequestNotice::merge( $old, self::clean( $change ) );
 		}
 		if ( NotificationKey::PLAN_EXPIRING === $key || NotificationKey::PLAN_STATUS === $key ) {
 			return array_merge( $old, self::clean( $change ) );

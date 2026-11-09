@@ -28,7 +28,7 @@ class ExportsController extends Controller {
 						'kind'      => Args::choice( array( 'progress', self::MEMBERS ), 'progress', __( 'What to export: the progress report, or the members as a staff sheet that imports back.', 'rooster-lms' ) ),
 						'format'    => Args::choice( array_map( static fn( ExportFormat $f ): string => $f->value, ExportFormat::cases() ), ExportFormat::XLSX->value, __( 'File format.', 'rooster-lms' ) ),
 						'course_id' => Args::optional_id( __( 'Only this course (0 = all).', 'rooster-lms' ) ),
-						'status'    => Args::choice( Args::STATUS_FILTER, 'all', __( 'Progress status filter.', 'rooster-lms' ) ),
+						'status'    => Args::choice( OrgReportsController::STATUS_VIEWS, 'all', __( 'Progress status filter.', 'rooster-lms' ) ),
 						'search'    => Args::search(),
 						'orderby'   => Args::choice( Args::REPORT_ORDERBY, 'name', __( 'Sort key.', 'rooster-lms' ) ),
 						'order'     => Args::choice( array( 'asc', 'desc' ), 'asc', __( 'Sort direction.', 'rooster-lms' ) ),
@@ -93,7 +93,7 @@ class ExportsController extends Controller {
 	public function create( \WP_REST_Request $request ) {
 		return $this->run(
 			$request,
-			static function ( string $lang ) use ( $request ): \WP_REST_Response {
+			static function ( string $lang ) use ( $request ): \WP_REST_Response|\WP_Error {
 				$format = ExportFormat::from( self::str( $request, 'format' ) );
 				if ( self::MEMBERS === self::str( $request, 'kind' ) ) {
 					$token = ExportToken::issue_report(
@@ -106,7 +106,11 @@ class ExportsController extends Controller {
 						$format
 					);
 				} else {
-					$token = ExportToken::issue( self::user(), OrgReportsController::query( $request, $lang ), $format );
+					$query = OrgReportsController::query( $request, $lang );
+					if ( $query->not_assigned && array() === $query->course_list() ) {
+						return new \WP_Error( 'rest_invalid_param', __( 'Choose a course to see the learners it is not assigned to.', 'rooster-lms' ), array( 'status' => 400 ) );
+					}
+					$token = ExportToken::issue( self::user(), $query, $format );
 				}
 				return new \WP_REST_Response(
 					array(

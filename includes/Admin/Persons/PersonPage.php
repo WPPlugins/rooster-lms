@@ -91,7 +91,7 @@ final class PersonPage {
 		) : Lookup::person_parts( array( $person->id => $person ), $lang )[ $person->id ];
 		$header = array(
 			'aside' => NameFields::language_bar( $url ),
-			'desc'  => '',
+			'desc'  => __( 'A person\'s profile as the site shows it: name and photo, links, specialities, files and the committees, courses and units they belong to.', 'rooster-lms' ),
 		);
 		if ( null === $person ) {
 			$header['entry'] = 'new_person';
@@ -234,7 +234,7 @@ final class PersonPage {
 		$note    = null !== $person && null !== $person->user_id && 0 === $photo
 			? __( 'No photo: the linked account\'s avatar is shown instead.', 'rooster-lms' )
 			: __( 'A square photo works best: the blocks crop it to a circle or a rounded square.', 'rooster-lms' );
-		$html   .= '<p class="description">' . esc_html( $note ) . '</p></div>';
+		$html   .= ( null !== $person && null !== $person->user_id && 0 === $photo ? '<p class="rooster-lms-muted">' . esc_html( $note ) . '</p>' : Ui::guidance( $note, array( 'question' => __( 'Which photo works best?', 'rooster-lms' ) ) ) ) . '</div>';
 		return $html . Card::close_html();
 	}
 
@@ -323,6 +323,7 @@ final class PersonPage {
 		if ( self::$detached ) {
 			add_filter( 'the_editor', $tie );
 		}
+		echo '<label for="' . esc_attr( self::CV_EDITOR ) . '" class="screen-reader-text">' . esc_html__( 'CV', 'rooster-lms' ) . '</label>';
 		wp_editor(
 			$cv,
 			self::CV_EDITOR,
@@ -368,7 +369,7 @@ final class PersonPage {
 			'rooster-lms-repeater__table'
 		);
 		$html .= '<p>' . Ui::button( __( 'Add link', 'rooster-lms' ), 'secondary', array( 'data-rl-add' => '' ) ) . '</p></div>';
-		$html .= '<p class="description">' . esc_html__( 'Web addresses only (https://…). They are shown as icons with their names, in this order.', 'rooster-lms' ) . '</p>';
+		$html .= Ui::guidance( __( 'Web addresses only (https://…). They are shown as icons with their names, in this order.', 'rooster-lms' ), array( 'question' => __( 'Which addresses can I add?', 'rooster-lms' ) ) );
 		return $html . Card::close_html();
 	}
 
@@ -410,7 +411,7 @@ final class PersonPage {
 		if ( $site ) {
 			$html .= Fields::field( __( 'New specialities', 'rooster-lms' ), 'rl-person-new-tags', '<input type="text" id="rl-person-new-tags" name="new_tags" maxlength="500" class="regular-text" dir="auto" data-rl-new-tags />' );
 		}
-		$html .= '<p class="description" id="rl-person-tags-help">' . esc_html( $site ? __( 'Type a new speciality (several separated by commas) to create it. The site\'s list of specialities is on the Specialities tab.', 'rooster-lms' ) : __( 'The site\'s list of specialities is kept by the administrators.', 'rooster-lms' ) ) . '</p>';
+		$html .= Ui::guidance( $site ? __( 'Type a new speciality (several separated by commas) to create it. The site\'s list of specialities is on the Specialities tab.', 'rooster-lms' ) : __( 'The site\'s list of specialities is kept by the administrators.', 'rooster-lms' ), array( 'id' => 'rl-person-tags-help', 'question' => __( 'How do I add a speciality?', 'rooster-lms' ) ) );
 		return $html . Card::close_html();
 	}
 
@@ -435,7 +436,7 @@ final class PersonPage {
 			'rooster-lms-repeater__table'
 		);
 		$html .= '<p>' . Ui::button( __( 'Add file', 'rooster-lms' ), 'secondary', array( 'data-rl-add' => '' ) ) . '</p></div>';
-		$html .= '<p class="description">' . esc_html__( 'Files in the media library are public by their address: anyone with the link can open them.', 'rooster-lms' ) . '</p>';
+		$html .= Ui::notice( __( 'Files in the media library are public by their address: anyone with the link can open them.', 'rooster-lms' ), 'warning' );
 		return $html . Card::close_html();
 	}
 
@@ -475,7 +476,7 @@ final class PersonPage {
 		$today = wp_date( 'Y-m-d' );
 		$html  = self::open( 'person_memberships' );
 		$html .= '<input type="hidden" name="links_present" value="1" /><input type="hidden" name="links_expect" value="' . esc_attr( LinkService::hash( $links ) ) . '" />';
-		$html .= '<p class="description">' . esc_html__( 'Committees, organisations, units, courses, lessons and categories this person is shown with. The order on each is set there (the committee\'s members, the course\'s Persons tile).', 'rooster-lms' ) . '</p>';
+		$html .= Ui::guidance( __( 'Committees, organisations, units, courses, lessons and categories this person is shown with. The order on each is set there (the committee\'s members, the course\'s Persons tile).', 'rooster-lms' ), array( 'question' => __( 'Where is each order set?', 'rooster-lms' ) ) );
 		$html .= '<div class="rooster-lms-links-table" data-rl-links>';
 		$rows = '';
 		foreach ( array_values( $links ) as $i => $link ) {
@@ -548,7 +549,7 @@ final class PersonPage {
 			? Fields::field( __( 'From', 'rooster-lms' ), 'rl-add-link-from', '<input type="date" class="rooster-admin-input" id="rl-add-link-from" name="person_links_add[starts_on]" />' )
 				. Fields::field( __( 'Until', 'rooster-lms' ), 'rl-add-link-until', '<input type="date" class="rooster-admin-input" id="rl-add-link-until" name="person_links_add[ends_on]" />' )
 			: '<p class="rooster-lms-field"><label for="rl-add-link-from">' . esc_html__( 'From', 'rooster-lms' ) . '</label><input type="date" id="rl-add-link-from" name="person_links_add[starts_on]" /> <label for="rl-add-link-until">' . esc_html__( 'Until', 'rooster-lms' ) . '</label><input type="date" id="rl-add-link-until" name="person_links_add[ends_on]" /></p>';
-		$html .= '<p class="description">' . esc_html__( 'Saved with the person. Former memberships stay listed with their dates.', 'rooster-lms' ) . '</p>';
+		$html .= Ui::guidance( __( 'Saved with the person. Former memberships stay listed with their dates.', 'rooster-lms' ), array( 'question' => __( 'When is it saved?', 'rooster-lms' ) ) );
 		return $html . '</fieldset>';
 	}
 
@@ -603,13 +604,7 @@ final class PersonPage {
 					'rl-person-user',
 					$options,
 					$user,
-					array(
-						'data-rl-search'       => rest_url( 'wp/v2/users?context=edit&per_page=20&_fields=id,name&search={q}' ),
-						'data-rl-nonce'        => wp_create_nonce( 'wp_rest' ),
-						'data-rl-search-items' => '',
-						'data-rl-search-value' => 'id',
-						'data-rl-search-label' => 'name',
-					)
+					\RoosterLMS\UI\Ui::search_attrs( rest_url( 'wp/v2/users?context=edit&per_page=20&_fields=id,name&search={q}' ) )
 				)
 			);
 		} elseif ( $user > 0 ) {
@@ -618,7 +613,7 @@ final class PersonPage {
 		} else {
 			$html .= '<p class="rooster-lms-muted">' . esc_html__( 'Not linked to an account.', 'rooster-lms' ) . '</p>';
 		}
-		$html .= '<p class="description">' . esc_html__( 'Optional. A linked account\'s course lines show this profile\'s photo and page. Linking gives the account no rights.', 'rooster-lms' ) . '</p>';
+		$html .= Ui::guidance( __( 'Optional. A linked account\'s course lines show this profile\'s photo and page. Linking gives the account no rights.', 'rooster-lms' ), array( 'question' => __( 'What does linking do?', 'rooster-lms' ) ) );
 		if ( current_user_can( 'create_users' ) ) {
 			$html .= '<p><a href="' . esc_url( admin_url( 'user-new.php' ) ) . '">' . esc_html__( 'Add a new user in WordPress', 'rooster-lms' ) . '</a></p>';
 		}
@@ -633,8 +628,7 @@ final class PersonPage {
 			$options[ $current ] = (string) ( Services::org_repo()->names( array( $current ), $lang )[ $current ] ?? '#' . $current );
 		}
 		$html  = self::open( 'person_org' );
-		$html .= Fields::field( __( 'Organisation', 'rooster-lms' ), 'rl-person-org-select', Fields::select( 'org_id', 'rl-person-org-select', $options, $current ) );
-		$html .= '<p class="description">' . esc_html__( 'Its managers may edit this person. It is a filter of the list too; the person can be shown with any organisation.', 'rooster-lms' ) . '</p>';
+		$html .= Fields::field( __( 'Organisation', 'rooster-lms' ), 'rl-person-org-select', Fields::select( 'org_id', 'rl-person-org-select', $options, $current ), __( 'Its managers may edit this person. It is a filter of the list too; the person can be shown with any organisation.', 'rooster-lms' ) );
 		return $html . Card::close_html();
 	}
 
@@ -663,7 +657,7 @@ final class PersonPage {
 			. Ui::check( '<input type="checkbox" name="noindex" value="1"' . checked( ( $flags & PersonFlags::NOINDEX ) !== 0, true, false ) . ' />', esc_html__( 'Hide the page from search engines', 'rooster-lms' ) ),
 			array( 'inline' => true )
 		);
-		$html   .= '<p class="description">' . esc_html__( 'The e-mail lets the privacy tools find this profile. Without a page, the person is still shown in lists.', 'rooster-lms' ) . '</p>';
+		$html   .= Ui::guidance( __( 'The e-mail lets the privacy tools find this profile. Without a page, the person is still shown in lists.', 'rooster-lms' ), array( 'question' => __( 'What are these for?', 'rooster-lms' ) ) );
 		return $html . Card::close_html();
 	}
 

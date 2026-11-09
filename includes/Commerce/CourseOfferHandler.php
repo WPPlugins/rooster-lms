@@ -41,7 +41,7 @@ final class CourseOfferHandler implements OfferHandler {
 
 	public function grant( Offer $offer, SaleLine $line, Actor $actor ): SaleGrant {
 		$flags  = Services::capacity()->has_place_locked( $offer->target_id, $line->user_id ) ? 0 : Sale::FLAG_OVERSOLD;
-		$result = Services::grants()->grant( 0, $line->user_id, $offer->target_id, GrantSource::PURCHASE, $actor );
+		$result = Services::grants()->grant( 0, $line->user_id, $offer->target_id, GrantSource::PURCHASE, $actor, $line->placed_before_archive( $offer->target_id ) );
 		Services::grant_scope()->clear( $result->grant_id, $actor );
 		$until = $offer->access_until( '' !== $line->paid_at ? $line->paid_at : \RoosterLMS\Data\Transaction::now() );
 		Services::grants()->apply_expiry( $result, $until );

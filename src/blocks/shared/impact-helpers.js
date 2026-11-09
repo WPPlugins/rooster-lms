@@ -192,9 +192,9 @@ export function removedSentence( entry ) {
 }
 
 /**
- * The sentence of a block a save would skip.
+ * The sentence of a block a save would skip, with the server's reason (problemText()).
  *
- * @param {{code: string, index: number}} problem R59 problem.
+ * @param {{code: string, index: number, message?: string}} problem R59 problem.
  * @return {string} Sentence.
  */
 export function problemSentence( problem ) {
@@ -205,8 +205,25 @@ export function problemSentence( problem ) {
 			'rooster-lms'
 		),
 		num( ( Number( problem.index ) || 0 ) + 1 ),
-		problemText( problem.code )
+		problemText( problem )
 	);
+}
+
+/**
+ * Whether R59 runs for the edited post (R60's answer): the home post of a saved quiz, and a quiz not saved yet (no
+ * unit: its first save creates one, and R59 lists the blocks that save would skip, so a rating block pasted into a
+ * new graded quiz is flagged before the first save, not after it; C3's gap 2, 8 Nov 2026). Another language's post
+ * is not analysed: its answer keys come from the main language.
+ *
+ * @param {Object|null} quiz   R60 answer.
+ * @param {number}      postId Edited post.
+ * @return {boolean} Whether to analyse.
+ */
+export function canAnalyse( quiz, postId ) {
+	if ( ! quiz || typeof quiz !== 'object' || ! ( Number( postId ) > 0 ) ) {
+		return false;
+	}
+	return ( Number( quiz.unit_id ) || 0 ) === 0 || quiz.is_home !== false;
 }
 
 /**

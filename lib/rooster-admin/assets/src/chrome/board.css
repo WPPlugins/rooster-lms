@@ -86,10 +86,12 @@
 	@apply outline-2 outline-offset-4 outline-ring outline-dashed;
 }
 
-/* The board spaces its cards: none keeps a margin of its own there. */
+/* The board spaces its cards: none keeps a margin of its own there (0.83.0: nor a card in the form that holds it). */
 .rooster-admin-band__col > .rooster-admin-card,
 .rooster-admin-band__grid > .rooster-admin-card,
-.rooster-admin-band__full > .rooster-admin-card {
+.rooster-admin-band__full > .rooster-admin-card,
+.rooster-admin-band__col > form > .rooster-admin-card,
+.rooster-admin-band__grid > form > .rooster-admin-card {
 	@apply m-0;
 }
 

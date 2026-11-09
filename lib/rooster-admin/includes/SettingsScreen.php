@@ -50,7 +50,7 @@ final class SettingsScreen {
 					$screen['option'],
 					array(
 						'type'              => 'array',
-						'sanitize_callback' => $screen['sanitize'] ?? static fn( $value ) => is_array( $value ) ? $value : array(),
+						'sanitize_callback' => array( self::class, 'sanitize' ),
 						'default'           => array(),
 						'show_in_rest'      => false,
 					)
@@ -97,6 +97,67 @@ final class SettingsScreen {
 			}
 		}
 		return $value;
+	}
+
+	public static function sanitize( $value ): array {
+		$registry = Library::registry();
+		$option   = (string) preg_replace( '/^sanitize_option_/', '', (string) current_filter() );
+		foreach ( null !== $registry ? $registry->screens() : array() as $screen ) {
+			if ( $screen['option'] !== $option ) {
+				continue;
+			}
+			if ( is_callable( $screen['sanitize'] ) ) {
+				$clean = call_user_func( $screen['sanitize'], $value );
+				return is_array( $clean ) ? $clean : array();
+			}
+			return self::sanitize_fields( $screen, $value );
+		}
+		return array();
+	}
+
+	public static function sanitize_fields( array $screen, $value ): array {
+		$value = is_array( $value ) ? $value : array();
+		$clean = array();
+		foreach ( $screen['groups'] as $group ) {
+			$sub  = (string) $group['post'];
+			$from = isset( $value[ $sub ] ) && is_array( $value[ $sub ] ) ? $value[ $sub ] : array();
+			foreach ( $group['fields'] as $name => $field ) {
+				if ( array_key_exists( $name, $from ) ) {
+					$clean[ $sub ][ $name ] = self::sanitize_field( $field, $from[ $name ] );
+				}
+			}
+		}
+		return $clean;
+	}
+
+	private static function sanitize_field( array $field, $value ) {
+		$text    = static fn( $item ): string => is_scalar( $item ) ? sanitize_text_field( (string) $item ) : '';
+		$options = is_array( $field['options'] ?? null ) ? array_map( 'strval', array_keys( $field['options'] ) ) : array();
+		switch ( $field['type'] ?? 'text' ) {
+			case 'url':
+				return esc_url_raw( $text( $value ) );
+			case 'number':
+				return is_numeric( $value ) ? $value + 0 : '';
+			case 'select':
+				$value = $text( $value );
+				return array() === $options || in_array( $value, $options, true ) ? $value : '';
+			case 'checkbox':
+				return ! empty( $value ) ? '1' : '0';
+			case 'multicheck':
+				return array_values( array_intersect( array_map( $text, is_array( $value ) ? $value : array() ), $options ) );
+			case 'color':
+				return (string) sanitize_hex_color( $text( $value ) );
+			case 'textarea':
+			case 'lines':
+				return is_scalar( $value ) ? sanitize_textarea_field( (string) $value ) : '';
+			case 'html':
+				if ( is_callable( $field['sanitize'] ?? null ) ) {
+					return call_user_func( $field['sanitize'], $value );
+				}
+				return is_array( $value ) ? map_deep( $value, $text ) : $text( $value );
+			default:
+				return $text( $value );
+		}
 	}
 
 	private static function posted( array $field, $value ) {

@@ -168,12 +168,11 @@ final class TicketView {
 				$facts = self::invitation_facts( (int) $row['course_id'], (int) $row['unit_id'], (int) $row['occurrence_id'] );
 				/* translators: %s: the event's title. */
 				$subject = sprintf( __( 'Your ticket: %s', 'rooster-lms' ), '' !== $facts['title'] ? $facts['title'] : wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) );
-				/* translators: %s: the recipient's first name. */
-				$hello = '' !== trim( $first ) ? sprintf( __( 'Hello %s,', 'rooster-lms' ), trim( $first ) ) : __( 'Hello,', 'rooster-lms' );
-				$body  = '<p>' . esc_html( $hello ) . '</p><p>' . esc_html__( 'Thank you for your answer. We look forward to seeing you:', 'rooster-lms' ) . '</p>'
+				$hello   = \RoosterLMS\I18n\Greeting::hello( $first );
+				$body    = '<p>' . esc_html( $hello ) . '</p><p>' . esc_html__( 'Thank you for your answer. We look forward to seeing you:', 'rooster-lms' ) . '</p>'
 					. '<p><strong>' . esc_html( $facts['title'] ) . '</strong>' . ( '' !== $facts['when'] ? '<br>' . esc_html( $facts['when'] ) : '' ) . ( '' !== $facts['venue'] ? '<br>' . esc_html( $facts['venue'] ) : '' ) . '</p>'
 					. self::mail_block( $code );
-				$html  = Services::branded_renderer()->render( 0, $lang, $subject, $body );
+				$html    = Services::branded_renderer()->render( 0, $lang, $subject, $body );
 				return Services::notifier()->deliver( $email, $subject, $html, 0, $lang, array(), array(), '', (int) $row['user_id'] );
 			}
 		);

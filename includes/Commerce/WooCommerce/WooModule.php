@@ -25,6 +25,7 @@ final class WooModule {
 		( new SellBox() )->register();
 		( new ProductPanel() )->register();
 		( new StaffAdminAccess() )->register();
+		( new ArchivedProducts() )->register();
 	}
 
 	public static function registered(): bool {

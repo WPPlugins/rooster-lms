@@ -84,6 +84,7 @@ final class ReportQuery {
 			'staff_status' => $this->staff_status,
 			'user_id'      => $this->user_id,
 			'not_assigned' => $this->not_assigned,
+			'former'       => $this->former,
 			'lists'        => array_filter(
 				array(
 					'course_ids'     => $this->course_list(),
@@ -131,7 +132,8 @@ final class ReportQuery {
 			MemberListQuery::ids( $list( 'job_role_ids' ) ),
 			MemberListQuery::ids( $list( 'location_ids' ) ),
 			MemberListQuery::keys( $list( 'staff_statuses' ) ),
-			self::unit_ids_of( $list( 'unit_ids' ) )
+			self::unit_ids_of( $list( 'unit_ids' ) ),
+			! empty( $data['former'] )
 		);
 	}
 

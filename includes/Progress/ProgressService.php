@@ -183,6 +183,9 @@ final class ProgressService {
 		if ( null === $course ) {
 			return false;
 		}
+		if ( $course->is_archived() && $actor->is_learner() ) {
+			return false;
+		}
 		$score   = null === $score ? null : max( 0.0, min( 100.0, $score ) );
 		$seconds = $new_attempt ? max( 0, min( DAY_IN_SECONDS, $seconds ) ) : 0;
 		return (bool) Transaction::run(
@@ -335,6 +338,9 @@ final class ProgressService {
 	public function start_new_cycle( int $user_id, int $course_id, Actor $actor, int $offering_id = 0, int $opener_org = -1 ): int {
 		if ( $user_id <= 0 || null === Services::course_repo()->get( $course_id ) ) {
 			DomainError::raise( ErrorCode::NOT_FOUND );
+		}
+		if ( Services::course_repo()->get( $course_id )->is_archived() ) {
+			DomainError::raise( ErrorCode::INVALID, array( 'reason' => AccessReason::COURSE_ARCHIVED->value ) );
 		}
 		if ( ! $actor->is_trusted() && ! $actor->is_site_admin() ) {
 			$allowed = false;

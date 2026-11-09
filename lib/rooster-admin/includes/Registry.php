@@ -50,6 +50,8 @@ final class Registry {
 
 	private array $visible = array();
 
+	private array $anchored = array();
+
 	private array $caps = array();
 
 	private int $caps_user = -1;
@@ -229,6 +231,7 @@ final class Registry {
 					'icon'     => (string) ( $field['icon'] ?? '' ),
 					'keywords' => $this->list( $field['keywords'] ?? array() ),
 					'render'   => is_callable( $field['render'] ?? null ) ? $field['render'] : null,
+					'sanitize' => is_callable( $field['sanitize'] ?? null ) ? $field['sanitize'] : null,
 					'rows'     => isset( $field['rows'] ) ? max( 2, (int) $field['rows'] ) : 4,
 				);
 			}
@@ -627,6 +630,29 @@ final class Registry {
 		return $this->entries[ $id ] ?? null;
 	}
 
+	public function anchored( string $id ): ?array {
+		if ( '' === $id ) {
+			return null;
+		}
+		$current = $this->current_product();
+		$memo    = get_current_user_id() . '|' . $current;
+		if ( ! isset( $this->anchored[ $memo ] ) ) {
+			$index = array();
+			foreach ( $this->visible( null ) as $entry ) {
+				if ( $entry['product'] !== $current && self::PAGE !== $entry['kind'] ) {
+					continue;
+				}
+				$url = (string) $entry['url'];
+				$at  = strrpos( $url, '#' );
+				if ( false !== $at && $at + 1 < strlen( $url ) ) {
+					$index[ substr( $url, $at + 1 ) ] ??= $entry;
+				}
+			}
+			$this->anchored[ $memo ] = $index;
+		}
+		return $this->anchored[ $memo ][ $id ] ?? null;
+	}
+
 	public function visible( ?string $product = null, array $kinds = self::KINDS ): array {
 		$user = get_current_user_id();
 		$memo = $user . '|' . ( $product ?? '*' ) . '|' . implode( ',', $kinds );
@@ -894,6 +920,7 @@ final class Registry {
 	public function forget(): void {
 		$this->current   = null;
 		$this->visible   = array();
+		$this->anchored  = array();
 		$this->caps      = array();
 		$this->caps_user = -1;
 	}

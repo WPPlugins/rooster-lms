@@ -281,7 +281,9 @@
 				' · ' +
 				t.noAnswer +
 				' ' +
-				( a.none || 0 )
+				( a.none || 0 ) +
+				// R4 review (8 Nov 2026): an erased person's row that was never sent, counted on its own.
+				( c.erased > 0 ? ' · ' + c.erased + ' ' + t.erased : '' )
 			);
 		}
 
@@ -877,7 +879,10 @@
 							' · ' +
 							p.weekly_cap +
 							' ' +
-							t.weeklyCap
+							t.weeklyCap +
+							( p.erased > 0
+								? ' · ' + p.erased + ' ' + t.erased
+								: '' )
 					);
 					if ( p.to_send <= 0 ) {
 						return null;
@@ -973,12 +978,17 @@
 				edit( null );
 			} );
 		}
-		root.addEventListener( 'toggle', function () {
-			if ( root.open && ! loaded ) {
-				load();
-			}
-		} );
-		if ( root.open ) {
+		// Off the admin chrome the panel is a fold that loads when it opens; on a chrome screen it is a block of its
+		// card (a div, always shown) and loads at once.
+		const fold = 'DETAILS' === root.nodeName;
+		if ( fold ) {
+			root.addEventListener( 'toggle', function () {
+				if ( root.open && ! loaded ) {
+					load();
+				}
+			} );
+		}
+		if ( ! fold || root.open ) {
 			load();
 		}
 	}

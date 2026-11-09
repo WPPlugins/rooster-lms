@@ -49,7 +49,7 @@ final class AttemptService {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'bank' ) );
 		}
 		$decision = Services::gate()->can_complete_item( $user_id, $item_id );
-		$closed = ! $decision->allowed && AccessReason::OFFERING_CLOSED === $decision->reason;
+		$closed = ! $decision->allowed && \RoosterLMS\Enrolment\AccessGate::read_only_reason( $decision->reason );
 		if ( ! $closed && ( $decision->allowed || AccessReason::CONTENT_CONTROLLED !== $decision->reason ) ) {
 			$reason = $decision->allowed ? AccessReason::NOT_ENROLLED : $decision->reason;
 			DomainError::raise( $reason->error_code(), array( 'reason' => $reason->value ) );
@@ -57,7 +57,8 @@ final class AttemptService {
 		$lang     = Language::normalize( '' !== $lang ? $lang : Switcher::current() );
 		$settings = Services::quizzes()->settings( $item->unit_id );
 		$policy = Services::policy_resolver()->for_learner( $user_id, $item_id );
-		$work    = function () use ( $user_id, $item, $lang, $settings, $policy, $closed, $device, $tz_offset ): array {
+		$why    = $closed ? $decision->reason : null;
+		$work    = function () use ( $user_id, $item, $lang, $settings, $policy, $closed, $why, $device, $tz_offset ): array {
 			global $wpdb;
 			$now = Transaction::now();
 			Services::people()->lock( $user_id );
@@ -97,7 +98,7 @@ final class AttemptService {
 				$passed   = $passed || ( QuizResult::PASSED->value === (int) $row['result'] && ! $withheld );
 			}
 			if ( $closed ) {
-				DomainError::raise( AccessReason::OFFERING_CLOSED->error_code(), array( 'reason' => AccessReason::OFFERING_CLOSED->value ) );
+				DomainError::raise( $why->error_code(), array( 'reason' => $why->value ) );
 			}
 			$refused = $passed && ! $policy->retake_after_pass ? ErrorCode::ALREADY_PASSED : ( null !== $policy->max_attempts && $counted >= $policy->max_attempts ? ErrorCode::ATTEMPTS_EXHAUSTED : null );
 			if ( null !== $refused && ! \RoosterLMS\Assessment\Reports\AttemptAllowances::read( $user_id, $item->id, $cycle, $counted, true ) ) {

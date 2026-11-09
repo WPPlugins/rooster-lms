@@ -1,7 +1,8 @@
-/* ── Fields and controls: the kit's skin for every control, inside any chrome wrapper ────────────────── */
-.rooster-admin .rooster-admin-input,
-.rooster-admin .rooster-admin-select,
-.rooster-admin .rooster-admin-textarea {
+/* ── Fields and controls: the kit's skin for every control, inside any chrome wrapper or anywhere on a chrome screen
+   (0.85.5: the LMS's fields on a term's edit screen sit in core's form, outside a wrapper; a date took core's look) ── */
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input,
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-select,
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-textarea {
 	@apply ra-control m-0 w-full max-w-[40rem];
 
 	@variant focus {
@@ -18,28 +19,28 @@
 }
 
 /* A read-only control (0.54.1): the value on the muted ground, as Metronic's; it still takes the focus and copies. */
-.rooster-admin .rooster-admin-input[readonly],
-.rooster-admin .rooster-admin-textarea[readonly] {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input[readonly],
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-textarea[readonly] {
 	@apply bg-muted text-secondary-foreground;
 }
 
-.rooster-admin .rooster-admin-input--short {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input--short {
 	@apply max-w-40;
 }
 
 /* The widths: short (a number, a code), medium (a name, a label), the default (a sentence, a URL); xs (0.59.0) and the
    select's widths are fields.css's. */
-.rooster-admin .rooster-admin-input--medium {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input--medium {
 	@apply max-w-80;
 }
 
 /* A date, time, month or week input is as wide as its value (0.43.0: the owner's "huge datetime selectors") and as tall
    as every other control (0.46.6: the browser's date field added 4px of its own). */
-.rooster-admin .rooster-admin-input[type="date"],
-.rooster-admin .rooster-admin-input[type="time"],
-.rooster-admin .rooster-admin-input[type="datetime-local"],
-.rooster-admin .rooster-admin-input[type="month"],
-.rooster-admin .rooster-admin-input[type="week"] {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input[type="date"],
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input[type="time"],
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input[type="datetime-local"],
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input[type="month"],
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input[type="week"] {
 	@apply h-8 w-auto;
 }
 
@@ -204,13 +205,13 @@
 }
 
 /* A monospace value: patterns, codes, keys (0.43.0). */
-.rooster-admin .rooster-admin-input.is-code,
-.rooster-admin .rooster-admin-textarea.is-code {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-input.is-code,
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-textarea.is-code {
 	@apply font-mono text-xs;
 }
 
 /* The select is the one select recipe (0.45.4): the combobox the script makes of it wears the same. */
-.rooster-admin .rooster-admin-select {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-select {
 	@apply ra-select mx-0 w-auto min-w-40;
 }
 
@@ -259,7 +260,7 @@
 	}
 }
 
-.rooster-admin .rooster-admin-textarea {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-textarea {
 	@apply field-sizing-content min-h-20;
 }
 
@@ -278,7 +279,7 @@
 }
 
 /* The room for the icon wins over the adoption layer's control padding (0.45.1: the icon sat on the placeholder). */
-.rooster-admin .rooster-admin-inputwrap .rooster-admin-input {
+:is(.rooster-admin, .rooster-admin-has-chrome) .rooster-admin-inputwrap .rooster-admin-input {
 	@apply ps-8;
 }
 

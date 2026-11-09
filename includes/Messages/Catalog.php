@@ -152,6 +152,19 @@ final class Catalog {
 					$entry['placeholders'] = array( 'recipient', 'course', 'site', 'message' );
 					$entry['description']  = __( 'Staff answered a problem the learner reported with a quiz, or corrected the answer.', 'rooster-lms' );
 					break;
+				case NotificationKey::ENROL_REQUEST_NEW:
+					$entry['sides']         = $staff;
+					$entry['staff_on']      = true;
+					$entry['staff_roles']   = StaffRoles::TRAINERS | StaffRoles::MANAGERS | StaffRoles::ADMINS;
+					$entry['staff_choices'] = array( 'trainers', 'managers', 'admins' );
+					$entry['staff_label']   = $key->label();
+					$entry['placeholders']  = array( 'recipient', 'course', 'site', 'message' );
+					$entry['description']   = __( 'A learner asked to join a course whose enrolment is on approval: one message per person who may approve it, with a link to the requests.', 'rooster-lms' );
+					break;
+				case NotificationKey::ENROL_REQUEST_DECIDED:
+					$entry['placeholders'] = array( 'recipient', 'course', 'site', 'message' );
+					$entry['description']  = __( 'A request to join a course was approved or not accepted, with the note staff wrote.', 'rooster-lms' );
+					break;
 				default:
 					break;
 			}
@@ -232,7 +245,7 @@ final class Catalog {
 	}
 
 	public static function default_text( string $key, Side $side ): array {
-		$hello  = '<p>' . __( 'Hello {{ recipient.first_name | fallback: "there" }},', 'rooster-lms' ) . '</p>';
+		$hello  = self::greeting();
 		$closer = '<p>{{ site.name }}</p>';
 		if ( Side::STAFF === $side ) {
 			$text = self::staff_text( $key );
@@ -257,6 +270,7 @@ final class Catalog {
 				'placement_changed' => array( __( 'Your placement has changed', 'rooster-lms' ), __( 'You have a new placement. These are your courses now:', 'rooster-lms' ) ),
 				'promotion_completed' => array( __( 'You have moved up', 'rooster-lms' ), __( 'Your new school year has started. These are your courses now:', 'rooster-lms' ) ),
 				'quiz_report_answered' => array( __( 'Your problem report was answered', 'rooster-lms' ), __( 'Staff have answered the problem you reported with a quiz:', 'rooster-lms' ) ),
+				'enrol_request_decided' => array( __( 'Your request to join a course was answered', 'rooster-lms' ), __( 'Thank you for your interest. Here is the answer to your request:', 'rooster-lms' ) ),
 				default => self::filtered_text( $key, false ),
 			};
 		}
@@ -285,10 +299,16 @@ final class Catalog {
 			'staff_completed' => array( __( 'Learners completed your courses', 'rooster-lms' ), __( 'Learners have completed courses you teach:', 'rooster-lms' ) ),
 			'staff_to_grade' => array( __( 'Work waiting for a grade', 'rooster-lms' ), __( 'Learners have handed in work for you to grade:', 'rooster-lms' ) ),
 			'quiz_report_new' => array( __( 'A learner reported a problem with a quiz', 'rooster-lms' ), __( 'Learners reported problems with quiz attempts you may grade:', 'rooster-lms' ) ),
+			'enrol_request_new' => array( __( 'A learner asked to join a course', 'rooster-lms' ), __( 'Learners have asked to join courses whose enrolment you approve:', 'rooster-lms' ) ),
 			'placement_changed' => array( __( 'A learner\'s placement changed', 'rooster-lms' ), __( '{{ learner.name | fallback: "A learner" }} has a new placement.', 'rooster-lms' ) ),
 			'promotion_completed' => array( __( 'A promotion was completed', 'rooster-lms' ), __( 'The promotion of {{ organisation.name | fallback: "an organisation" }} was completed.', 'rooster-lms' ) ),
 			default => self::filtered_text( $key, true ),
 		};
+	}
+
+	public static function greeting(): string {
+		/* translators: the greeting that opens every message of the notification centre; keep the {{ … }} tokens as they are. Greek: «Γεια σας{{ recipient.greeting_name | before: " " }},» (the first name in the vocative, or no name when its form is uncertain). */
+		return '<p>' . __( 'Hello {{ recipient.first_name | fallback: "there" }},', 'rooster-lms' ) . '</p>';
 	}
 
 	private static function filtered_text( string $key, bool $staff ): array {
@@ -301,7 +321,7 @@ final class Catalog {
 	}
 
 	public static function reminder_text( Side $side ): array {
-		$hello = '<p>' . __( 'Hello {{ recipient.first_name | fallback: "there" }},', 'rooster-lms' ) . '</p>';
+		$hello = self::greeting();
 		if ( Side::STAFF === $side ) {
 			return array(
 				'subject' => __( 'Reminder: you teach {{ lesson.title }}', 'rooster-lms' ),

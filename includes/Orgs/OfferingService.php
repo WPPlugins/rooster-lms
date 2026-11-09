@@ -55,6 +55,9 @@ final class OfferingService {
 		if ( $course_id <= 0 || null === Services::course_repo()->get( $course_id ) ) {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'course' ) );
 		}
+		if ( Services::course_repo()->get( $course_id )->is_archived() ) {
+			DomainError::raise( ErrorCode::COURSE_NOT_ACTIVE );
+		}
 		if ( ! ( Services::catalogue_repo()->contains( $org_id, array( $course_id ) )[ $course_id ] ?? false ) ) {
 			DomainError::raise( ErrorCode::NOT_IN_CATALOGUE );
 		}

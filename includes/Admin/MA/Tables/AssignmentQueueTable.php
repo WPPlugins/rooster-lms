@@ -130,14 +130,24 @@ final class AssignmentQueueTable extends AdminTable {
 		$unit   = $this->labels['items'][ (int) $row['item_id'] ] ?? 0;
 		$status = AssignmentsTab::status_of( (string) $row['status'] );
 		$badge  = null === $status ? '' : Ui::badge( $status->label(), SubmissionStatus::SUBMITTED === $status ? 'warning' : ( SubmissionStatus::PASSED === $status ? 'success' : 'secondary' ) );
+		$name   = (string) ( $this->labels['names'][ $user ] ?? '' );
+		$label  = SubmissionStatus::SUBMITTED === $status ? __( 'Grade', 'rooster-lms' ) : _x( 'Open', 'action', 'rooster-lms' );
+		$open = Ui::button(
+			$label,
+			'secondary',
+			array(
+				'href' => AssignmentsTab::url( $id ),
+				'size' => 'sm',
+			) + ( '' !== $name ? array( 'aria-label' => $label . ' ' . $name ) : array() )
+		);
 		return '<tr data-submission="' . esc_attr( (string) $id ) . '">'
-			. '<td>' . esc_html( $this->labels['names'][ $user ] ?? '' ) . '</td>'
+			. '<td>' . esc_html( $name ) . '</td>'
 			. '<td>' . esc_html( $this->labels['courses'][ (int) $row['course_id'] ] ?? '#' . (int) $row['course_id'] ) . '</td>'
 			. '<td>' . esc_html( $this->labels['units'][ $unit ] ?? '#' . $unit ) . '</td>'
 			. '<td>' . esc_html( number_format_i18n( (int) $row['try_no'] ) ) . '</td>'
 			. '<td>' . esc_html( Screen::when( null === $row['submitted_at'] ? null : (string) $row['submitted_at'] ) ) . '</td>'
 			. '<td>' . esc_html( number_format_i18n( count( (array) $row['files'] ) ) ) . '</td>'
 			. '<td>' . $badge . '</td>'
-			. '<td><a class="button" href="' . esc_url( AssignmentsTab::url( $id ) ) . '">' . esc_html( SubmissionStatus::SUBMITTED === $status ? __( 'Grade', 'rooster-lms' ) : _x( 'Open', 'action', 'rooster-lms' ) ) . '</a></td></tr>';
+			. '<td>' . $open . '</td></tr>';
 	}
 }

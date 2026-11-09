@@ -521,6 +521,32 @@ final class CourseService {
 		);
 	}
 
+	public function set_archived( ObjectType $type, int $object_id, bool $archived ): bool {
+		return (bool) Transaction::run(
+			function () use ( $type, $object_id, $archived ): bool {
+				Lock::shared( self::tree_lock( $type ) );
+				$row = $this->object_row_locked( $type, $object_id );
+				if ( null === $row ) {
+					DomainError::raise( ErrorCode::NOT_FOUND );
+				}
+				if ( $archived === ( null !== $row['archived_at'] ) ) {
+					return false;
+				}
+				if ( $archived && ObjectState::TRASHED->value === (int) $row['state'] ) {
+					DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'trashed' ) );
+				}
+				if ( $archived ) {
+					Db::query( 'UPDATE %i SET archived_at = %s, updated_at = %s WHERE id = %d', self::table( $type ), Transaction::now(), Transaction::now(), $object_id );
+				} else {
+					Db::query( 'UPDATE %i SET archived_at = NULL, updated_at = %s WHERE id = %d', self::table( $type ), Transaction::now(), $object_id );
+				}
+				$this->forget_memos( $type, array( $object_id ), array() );
+				$this->sync_object( $type, $object_id );
+				return true;
+			}
+		);
+	}
+
 	private function sync_object( ObjectType $type, int $object_id ): void {
 		Transaction::run(
 			function () use ( $type, $object_id ): void {
@@ -543,6 +569,8 @@ final class CourseService {
 				$live = array_filter( $statuses, static fn( string $s ): bool => 'trash' !== $s );
 				if ( array() === $live ) {
 					$state = ObjectState::TRASHED;
+				} elseif ( null !== ( $row['archived_at'] ?? null ) ) {
+					$state = ObjectState::ARCHIVED;
 				} elseif ( in_array( 'publish', $live, true ) ) {
 					$state = ObjectState::ACTIVE;
 				} else {
@@ -686,8 +714,8 @@ final class CourseService {
 
 	private function object_row_locked( ObjectType $type, int $object_id ): ?array {
 		return ObjectType::COURSE === $type
-			? Db::row( 'SELECT id, home_post_id, state, visibility FROM %i WHERE id = %d FOR UPDATE', Db::table( 'courses' ), $object_id )
-			: Db::row( 'SELECT id, home_post_id, state FROM %i WHERE id = %d FOR UPDATE', Db::table( 'units' ), $object_id );
+			? Db::row( 'SELECT id, home_post_id, state, visibility, archived_at FROM %i WHERE id = %d FOR UPDATE', Db::table( 'courses' ), $object_id )
+			: Db::row( 'SELECT id, home_post_id, state, archived_at FROM %i WHERE id = %d FOR UPDATE', Db::table( 'units' ), $object_id );
 	}
 
 	private static function tree_lock( ObjectType $type ): string {

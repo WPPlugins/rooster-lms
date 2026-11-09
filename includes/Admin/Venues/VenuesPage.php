@@ -199,6 +199,12 @@ final class VenuesPage {
 			'map_url'  => __( 'Map link', 'rooster-lms' ),
 			'capacity' => __( 'Capacity (0 = no limit)', 'rooster-lms' ),
 		);
+		$help = array(
+			'name'     => __( 'Learners see it, with the city, on the live sessions held here and on their certificates of attendance.', 'rooster-lms' ),
+			'address'  => __( 'Shown after the name on the live sessions held here, in their calendar entries too.', 'rooster-lms' ),
+			'map_url'  => __( 'The place on an online map: in-person sessions held here show a Directions button that opens this link.', 'rooster-lms' ),
+			'capacity' => __( 'The room\'s places, for your own reference: a course\'s or a session\'s own capacity is what limits enrolment.', 'rooster-lms' ),
+		);
 		$rows = array();
 		foreach ( self::FIELDS as $field => $spec ) {
 			$value = null === $venue ? ( 'capacity' === $field ? '0' : '' ) : (string) $venue->{$field};
@@ -210,7 +216,7 @@ final class VenuesPage {
 				$labels[ $field ],
 				'<input type="' . esc_attr( $spec[0] ) . '" class="' . esc_attr( 'number' === $spec[0] || 'country' === $field ? 'small-text' : 'regular-text' ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $field ) . '" value="' . esc_attr( $value ) . '"'
 					. ( 'number' === $spec[0] ? ' min="0" max="1000000"' : ' maxlength="' . esc_attr( (string) $spec[1] ) . '"' ) . ( 'name' === $field ? ' required' : '' ) . ' />',
-				'',
+				$help[ $field ] ?? '',
 				array( 'for' => $id )
 			);
 		}
@@ -219,7 +225,7 @@ final class VenuesPage {
 		foreach ( timezone_identifiers_list() as $tz ) {
 			$zones .= '<option value="' . esc_attr( $tz ) . '"' . selected( $tz, $zone, false ) . '>' . esc_html( $tz ) . '</option>';
 		}
-		$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'Time zone', 'rooster-lms' ), '<select id="rooster-lms-venue-timezone" name="timezone">' . $zones . '</select>', '', array( 'for' => 'rooster-lms-venue-timezone' ) );
+		$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'Time zone', 'rooster-lms' ), '<select id="rooster-lms-venue-timezone" name="timezone">' . $zones . '</select>', __( 'For your own reference: each session keeps the time zone set in its own form.', 'rooster-lms' ), array( 'for' => 'rooster-lms-venue-timezone' ) );
 		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
 		echo '</form>';
 		Card::footer();
@@ -462,7 +468,11 @@ final class VenuesPage {
 	private static function posted(): array {
 		$out = array();
 		foreach ( self::FIELDS as $field => $spec ) {
-			$out[ $field ] = 'number' === $spec[0] ? Request::posted_int( $field ) : Request::posted_text( $field, (int) $spec[1] );
+			$out[ $field ] = match ( $spec[0] ) {
+				'number' => Request::posted_int( $field ),
+				'url' => Request::posted_link( $field ),
+				default => Request::posted_text( $field, (int) $spec[1] ),
+			};
 		}
 		$out['country']  = strtoupper( (string) $out['country'] );
 		$out['timezone'] = Request::posted_text( 'timezone', 64 );

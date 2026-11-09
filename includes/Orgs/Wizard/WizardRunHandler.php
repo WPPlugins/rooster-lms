@@ -14,6 +14,7 @@ use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Fold;
 use RoosterLMS\I18n\Slug;
 use RoosterLMS\Jobs\Run;
+use RoosterLMS\Jobs\RunErrors;
 use RoosterLMS\Jobs\RunHandler;
 use RoosterLMS\Jobs\RunStatus;
 use RoosterLMS\Messages\Events;
@@ -24,7 +25,9 @@ use RoosterLMS\Orgs\OrgStatus;
 
 defined( 'ABSPATH' ) || exit;
 
-final class WizardRunHandler implements RunHandler {
+final class WizardRunHandler implements RunHandler, RunErrors {
+
+	public const ERROR_FINDINGS = array( 'create_failed', 'link_failed', 'catalogue_failed' );
 
 	public const MEMBERS_BATCH = 200;
 
@@ -36,6 +39,16 @@ final class WizardRunHandler implements RunHandler {
 
 	public function batch( Run $run, array $cursor, float $deadline ): ?array {
 		return Events::silently( fn(): ?array => $this->step( $run, $cursor, $deadline ) );
+	}
+
+	public function errors( Run $run ): int {
+		$n = 0;
+		foreach ( (array) ( $run->totals['findings'] ?? array() ) as $finding ) {
+			if ( is_array( $finding ) && in_array( (string) ( $finding['code'] ?? '' ), self::ERROR_FINDINGS, true ) ) {
+				$n += max( 1, (int) ( $finding['count'] ?? 1 ) );
+			}
+		}
+		return $n;
 	}
 
 	public function finish( Run $run, RunStatus $status ): void {

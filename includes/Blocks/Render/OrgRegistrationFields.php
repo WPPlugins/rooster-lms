@@ -22,6 +22,8 @@ final class OrgRegistrationFields {
 	public const ADMIN  = 'admin';
 	public const PORTAL = 'portal';
 
+	private const NO_ROLES_ID = 'rooster-lms-regf-no-roles';
+
 	public static function labels( int $org_id = 0 ): array {
 		return array(
 			'email'      => __( 'E-mail address', 'rooster-lms' ),
@@ -99,7 +101,7 @@ final class OrgRegistrationFields {
 		if ( '' !== $units || '' !== $place ) {
 			$html .= self::section_html( 'units', __( 'Units', 'rooster-lms' ), __( 'One row per type of unit, from the top. A required level must be named by everyone whose unit has a unit of that type below it.', 'rooster-lms' ), $units, $place );
 		}
-		$add   = '<p class="rooster-lms-regf__add">' . Ui::button(
+		$add = '<p class="rooster-lms-regf__add">' . Ui::button(
 			__( 'Add a field', 'rooster-lms' ),
 			'outline',
 			array(
@@ -107,12 +109,18 @@ final class OrgRegistrationFields {
 				'data-rl-regf-add' => true,
 			)
 		) . '</p>';
-		$empty = '' === $extras ? '<p class="rooster-lms-regf__empty" data-rl-regf-empty>' . esc_html__( 'No extra fields yet. Add one for anything else the organisation asks, such as an employee number.', 'rooster-lms' ) . '</p>' : '';
+		$empty = '';
+		if ( '' === $extras ) {
+			$empty = Ui::kit_markup() && class_exists( '\\Rooster\\Admin\\Ui' )
+				? '<div class="rooster-lms-regf__empty" data-rl-regf-empty>' . \Rooster\Admin\Ui::empty_state( __( 'No extra fields yet', 'rooster-lms' ), __( 'Add one for anything else the organisation asks, such as an employee number.', 'rooster-lms' ), array( 'compact' => true ) ) . '</div>'
+				: '<p class="rooster-lms-regf__empty" data-rl-regf-empty>' . esc_html__( 'No extra fields yet. Add one for anything else the organisation asks, such as an employee number.', 'rooster-lms' ) . '</p>';
+		}
 		$html .= self::section_html( 'extras', __( 'Extra fields', 'rooster-lms' ), '', $extras, '', $empty . $add );
 		if ( ! $view['stored'] ) {
-			$html .= '<p class="rooster-lms-regf__note">' . esc_html__( 'These are the default fields. Saving stores them for this organisation.', 'rooster-lms' ) . '</p>';
+			$note  = __( 'These are the default fields. Saving stores them for this organisation.', 'rooster-lms' );
+			$html .= Ui::kit_markup() ? Ui::guidance( $note, array( 'question' => __( 'Where do these fields come from?', 'rooster-lms' ) ) ) : '<p class="rooster-lms-regf__note">' . esc_html( $note ) . '</p>';
 		}
-		$save  = '' !== $form_id ? '' : ( Ui::kit_markup() ? Ui::button( __( 'Save registration fields', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) : '<button type="submit" class="rooster-lms-button wp-element-button rooster-lms-button--primary"' . ( $admin ? '' : ' data-wp-bind--disabled="context.busy"' ) . '>' . esc_html__( 'Save registration fields', 'rooster-lms' ) . '</button>' ) . ' ';
+		$save = '' !== $form_id ? '' : ( Ui::kit_markup() ? Ui::button( __( 'Save registration fields', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) : '<button type="submit" class="rooster-lms-button wp-element-button rooster-lms-button--primary"' . ( $admin ? '' : ' data-wp-bind--disabled="context.busy"' ) . '>' . esc_html__( 'Save registration fields', 'rooster-lms' ) . '</button>' ) . ' ';
 		$html .= '<p class="rooster-lms-regf__save">' . $save . '<span class="rooster-lms-regf__status" role="status" aria-live="polite" data-rl-regf-status></span></p>';
 		$html .= '</form>';
 		$html .= self::new_row_template( $facts );
@@ -187,7 +195,7 @@ final class OrgRegistrationFields {
 		$id = 'rooster-lms-regf-' . $key;
 		return '<section class="rooster-lms-regf__section" data-section="' . esc_attr( $key ) . '" aria-labelledby="' . esc_attr( $id ) . '">'
 			. '<h4 class="rooster-lms-regf__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</h4>'
-			. ( '' !== $note ? '<p class="rooster-lms-regf__hint">' . esc_html( $note ) . '</p>' : '' )
+			. ( '' !== $note ? ( Ui::kit_markup() ? Ui::guidance( $note, array( 'question' => 'units' === $key ? __( 'How are the rows ordered?', 'rooster-lms' ) : '' ) ) : '<p class="rooster-lms-regf__hint">' . esc_html( $note ) . '</p>' ) : '' )
 			. $lead
 			. '<ol class="rooster-lms-regf__list" data-rl-regf-list="' . esc_attr( $key ) . '">' . $rows . '</ol>'
 			. $tail . '</section>';
@@ -200,16 +208,26 @@ final class OrgRegistrationFields {
 			return '<p class="rooster-lms-regf__head">' . esc_html__( 'Own fields (no structure template).', 'rooster-lms' ) . '</p>';
 		}
 		/* translators: %s: a structure template's name ("Hotel group"). */
-		$line = sprintf( __( 'Fields from template: %s', 'rooster-lms' ), self::template_label( $key ) );
-		return '<p class="rooster-lms-regf__head"><span>' . esc_html( $line ) . '</span> '
-			. Ui::button(
-				__( 'Refresh fields from template', 'rooster-lms' ),
-				'outline',
+		$line   = sprintf( __( 'Fields from template: %s', 'rooster-lms' ), self::template_label( $key ) );
+		$button = Ui::button(
+			__( 'Refresh fields from template', 'rooster-lms' ),
+			'outline',
+			array(
+				'size'              => 'sm',
+				'data-rl-regf-sync' => true,
+			)
+		);
+		if ( Ui::kit_markup() && class_exists( '\\Rooster\\Admin\\Ui' ) ) {
+			return \Rooster\Admin\Ui::facts(
 				array(
-					'size'              => 'sm',
-					'data-rl-regf-sync' => true,
+					array(
+						'label' => __( 'Fields from template', 'rooster-lms' ),
+						'html'  => esc_html( self::template_label( $key ) ) . ' ' . $button,
+					),
 				)
-			) . '</p>';
+			);
+		}
+		return '<p class="rooster-lms-regf__head"><span>' . esc_html( $line ) . '</span> ' . $button . '</p>';
 	}
 
 	public static function template_label( string $key ): string {
@@ -293,7 +311,24 @@ final class OrgRegistrationFields {
 				}
 			} elseif ( 'job_role' === $row['core'] && 0 === (int) $facts['roles'] ) {
 				$def['no_roles'] = true;
-				$after          .= '<p class="rooster-lms-regf__warn" data-warning="reg_no_roles">' . esc_html__( 'The organisation has no active job roles: job role cannot be required.', 'rooster-lms' ) . '</p>';
+				$why             = __( 'The organisation has no active job roles: job role cannot be required.', 'rooster-lms' );
+				if ( ! Ui::kit_markup() || ! class_exists( '\\Rooster\\Admin\\Ui' ) ) {
+					$after .= '<p class="rooster-lms-regf__warn" data-warning="reg_no_roles">' . esc_html( $why ) . '</p>';
+				} elseif ( FieldDef::REQUIRED !== $mode ) {
+					$after .= '<p class="rooster-admin-reason is-essential rooster-lms-regf__why" id="' . esc_attr( self::NO_ROLES_ID ) . '" data-warning="reg_no_roles">' . esc_html( $why ) . '</p>';
+				} else {
+					$after .= \Rooster\Admin\Ui::notice(
+						esc_html( $why ),
+						'warning',
+						array(
+							'inline' => true,
+							'attrs'  => array(
+								'class'        => 'rooster-lms-regf__why',
+								'data-warning' => 'reg_no_roles',
+							),
+						)
+					);
+				}
 			}
 		} elseif ( FieldDef::LEVEL === $row['entry'] ) {
 			$id    = (int) ( $row['type'] ?? $row['depth'] ?? 0 );
@@ -334,7 +369,22 @@ final class OrgRegistrationFields {
 					)
 					: '<label class="rooster-lms-regf__above" data-rl-regf-above' . ( FieldDef::REQUIRED === $mode ? '' : ' hidden' ) . '>' . $box . ' ' . $words . '</label>';
 			}
-			$after .= '<p class="rooster-lms-regf__warn" data-warning="no_units"' . ( FieldDef::REQUIRED === $mode && 0 === $def['units'] ? '' : ' hidden' ) . '>' . esc_html__( 'There is no unit of this type yet.', 'rooster-lms' ) . '</p>';
+			$none   = esc_html__( 'There is no unit of this type yet.', 'rooster-lms' );
+			$hidden = ! ( FieldDef::REQUIRED === $mode && 0 === $def['units'] );
+			$after .= Ui::kit_markup() && class_exists( '\\Rooster\\Admin\\Ui' )
+				? \Rooster\Admin\Ui::notice(
+					$none,
+					'warning',
+					array(
+						'inline' => true,
+						'attrs'  => array(
+							'class'        => 'rooster-lms-regf__why',
+							'data-warning' => 'no_units',
+							'hidden'       => $hidden,
+						),
+					)
+				)
+				: '<p class="rooster-lms-regf__warn" data-warning="no_units"' . ( $hidden ? ' hidden' : '' ) . '>' . $none . '</p>';
 		} else {
 			$id             = (int) $row['id'];
 			$def['values']  = (bool) ( $facts['values'][ $id ] ?? false );
@@ -400,7 +450,11 @@ final class OrgRegistrationFields {
 		if ( ! Ui::kit_markup() || ! method_exists( '\Rooster\Admin\Fields', 'segmented' ) ) {
 			return '';
 		}
-		$html = \Rooster\Admin\Fields::segmented( $name, $options, $value, array( 'label' => $label ) );
+		$opts = array( 'label' => $label );
+		if ( '' !== $disabled ) {
+			$opts['attrs'] = array( 'aria-describedby' => self::NO_ROLES_ID );
+		}
+		$html = \Rooster\Admin\Fields::segmented( $name, $options, $value, $opts );
 		$html = (string) preg_replace( '/class="rooster-admin-segmented\b/', 'class="rooster-lms-regf__modes rooster-admin-segmented', $html, 1 );
 		if ( '' !== $disabled ) {
 			$html = str_replace( 'value="' . esc_attr( $disabled ) . '"', 'value="' . esc_attr( $disabled ) . '" disabled', $html );

@@ -306,7 +306,7 @@ final class OrgPlanTab {
 				)
 			);
 		}
-		return Card::open_html( OrgsPage::PAGE, 'plan_history' ) . DataTable::render(
+		return Card::open_html( OrgsPage::PAGE, 'plan_history', array( 'flush' => true ) ) . DataTable::render(
 			new StaticTable(
 				'admin.org-plan-history',
 				array(
@@ -328,6 +328,6 @@ final class OrgPlanTab {
 	}
 
 	private static function row( string $key, string $label, string $value ): string {
-		return Field::row( $label, esc_html( $value ), '', array( 'id' => 'rooster-lms-org-plan-' . $key . '-row' ) );
+		return Field::row( $label, esc_html( $value ), '', array( 'id' => 'rooster-lms-org-plan-summary-' . $key . '-row' ) );
 	}
 }

@@ -1,0 +1,328 @@
+/*
+ * The certificate's print stylesheet (the certificate designer, C4; docs/CERTIFICATE-DESIGNER-PLAN.md §2.7, §5.5):
+ * the starter designs' classes (templates/certificate/starters/), the sheet's type scale for paper, and the signature
+ * block of a placed organisation signature. Loaded by templates/certificate/page.php after the page's own rules and
+ * before the design's (place, width, background, veil), on the printed page and in the editor's preview.
+ *
+ * Print-safe: lengths in mm and pt, never px; colours exactly as shown (print-color-adjust). Colours are custom
+ * properties set once on the sheet: a starter sets its own, a dark veil turns them light, and the placed signatures
+ * (siblings of the body, not inside it) read the same values. No web font: each stack has Greek and Cyrillic in the
+ * fonts every desktop has.
+ */
+
+/* ── The sheet's tokens: a certificate built from a starter (it holds .rooster-lms-cert) ───────────────────────── */
+
+.rooster-lms-certificate-page__sheet:has(.rooster-lms-cert) {
+	--rlms-cert-ink: #1d2327;
+	--rlms-cert-muted: #50575e;
+	--rlms-cert-accent: #7a5c1e;
+	--rlms-cert-rule: #c2b28f;
+	--rlms-cert-serif: Georgia, "Times New Roman", "Noto Serif", "DejaVu Serif", serif;
+	--rlms-cert-sans: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", "DejaVu Sans", sans-serif;
+	--rlms-cert-mono: "Courier New", "DejaVu Sans Mono", monospace;
+
+	/* The type scale for paper (pt): a step is a role, never a size picked in a rule. */
+	--rlms-cert-step-meta: 7.5pt;
+	--rlms-cert-step-small: 9pt;
+	--rlms-cert-step-body: 11pt;
+	--rlms-cert-step-lead: 12pt;
+	--rlms-cert-step-kind: 20pt;
+	--rlms-cert-step-title: clamp(14pt, 3.2cqi, 19pt);
+	--rlms-cert-step-name: clamp(20pt, 5cqi, 30pt);
+	color: var(--rlms-cert-ink);
+	font-family: var(--rlms-cert-serif);
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+/* A dark veil or a dark artwork under the text: light ink (the sheet's is-veil-dark or is-art-dark,
+   CertificateDesign::sheet_classes()). */
+.rooster-lms-certificate-page__sheet:is(.is-veil-dark, .is-art-dark):has(.rooster-lms-cert) {
+	--rlms-cert-ink: #fff;
+	--rlms-cert-muted: #dcdcde;
+	--rlms-cert-accent: #f0d58c;
+	--rlms-cert-rule: #f0d58c;
+}
+
+/* A light artwork under the text (has-art without is-art-dark): darker ink, accent and rule, 4.5:1 or better on it. */
+.rooster-lms-certificate-page__sheet.has-art:not(.is-art-dark, .is-veil-dark):has(.rooster-lms-cert) {
+	--rlms-cert-ink: #0f1d2a;
+	--rlms-cert-muted: #263747;
+	--rlms-cert-accent: #13314d;
+	--rlms-cert-rule: #13314d;
+}
+
+/* ── The starter's frame: the body's one child, filling it ────────────────────────────────────────────────────── */
+
+.rooster-lms-cert {
+
+	/* The space the placed images keep free: the logo above, the signatures below (each starter sets its own). */
+	--rlms-cert-reserve-top: 30mm;
+	--rlms-cert-reserve-bottom: 40mm;
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 0;
+	margin: 0;
+	padding: var(--rlms-cert-reserve-top) 14mm var(--rlms-cert-reserve-bottom);
+	container-type: inline-size;
+	color: inherit;
+	line-height: 1.25;
+	text-align: center;
+}
+
+.rooster-lms-cert > * {
+	margin-block: 0;
+}
+
+/* A line whose placeholder has nothing on this certificate ({{attended_text}} on a course's) takes no room. */
+.rooster-lms-cert :is(p, h1, h2, h3):empty {
+	display: none;
+}
+
+/* Long names and titles (Greek ones included) wrap in balanced lines, never past the frame. */
+.rooster-lms-cert :is(.rooster-lms-cert__name, .rooster-lms-cert__title, .rooster-lms-cert__org, .rooster-lms-cert__kicker) {
+	overflow-wrap: anywhere;
+	text-wrap: balance;
+}
+
+.rooster-lms-cert__kicker {
+	color: var(--rlms-cert-accent);
+	font-size: var(--rlms-cert-step-small);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.rooster-lms-cert__kind {
+	margin-top: 3mm;
+	color: var(--rlms-cert-accent);
+	font-size: var(--rlms-cert-step-kind);
+	font-weight: 400;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+.rooster-lms-cert__lead {
+	margin-top: 5mm;
+	color: var(--rlms-cert-muted);
+	font-size: var(--rlms-cert-step-lead);
+	font-style: italic;
+}
+
+.rooster-lms-cert__name {
+	margin-top: 2mm;
+	font-size: var(--rlms-cert-step-name);
+	font-weight: 400;
+	line-height: 1.15;
+}
+
+.rooster-lms-cert__attended {
+	margin-top: 3mm;
+	color: var(--rlms-cert-muted);
+	font-size: var(--rlms-cert-step-body);
+}
+
+.rooster-lms-cert__title {
+	margin-top: 4mm;
+	font-size: var(--rlms-cert-step-title);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.rooster-lms-cert__details {
+	margin-top: 4mm;
+	color: var(--rlms-cert-muted);
+	font-size: var(--rlms-cert-step-body);
+}
+
+.rooster-lms-cert__org {
+	margin-top: 1.5mm;
+	font-size: var(--rlms-cert-step-body);
+}
+
+/* The code and the verification address: small, at the frame's foot, clear of the signatures. */
+.rooster-lms-cert__meta {
+	position: absolute;
+	bottom: 7mm;
+	left: 50%;
+	width: 80mm;
+	margin: 0;
+	transform: translateX(-50%);
+	color: var(--rlms-cert-muted);
+	font-family: var(--rlms-cert-sans);
+	font-size: var(--rlms-cert-step-meta);
+	line-height: 1.4;
+	text-align: center;
+}
+
+.rooster-lms-cert__meta > :is(.rooster-lms-cert__code, .rooster-lms-cert__verify) {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-cert__code code {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-family: var(--rlms-cert-mono);
+	font-size: 1em;
+	letter-spacing: 0.08em;
+}
+
+/* ── Landscape, classic: a double frame, centred serif ────────────────────────────────────────────────────────── */
+
+.rooster-lms-cert.is-landscape-classic {
+	--rlms-cert-reserve-top: 31mm;
+	--rlms-cert-reserve-bottom: 47mm;
+	border: 1.4mm double var(--rlms-cert-rule);
+	outline: 0.3mm solid var(--rlms-cert-rule);
+	outline-offset: -4mm;
+}
+
+/* ── Landscape, modern: a band at the start, flush sans ───────────────────────────────────────────────────────── */
+
+.rooster-lms-certificate-page__sheet:has(.rooster-lms-cert.is-landscape-modern) {
+	--rlms-cert-accent: #135e96;
+	--rlms-cert-rule: #135e96;
+	font-family: var(--rlms-cert-sans);
+}
+
+.rooster-lms-certificate-page__sheet:is(.is-veil-dark, .is-art-dark):has(.rooster-lms-cert.is-landscape-modern) {
+	--rlms-cert-accent: #b9d3ee;
+	--rlms-cert-rule: #b9d3ee;
+}
+
+.rooster-lms-cert.is-landscape-modern {
+	--rlms-cert-reserve-top: 34mm;
+	--rlms-cert-reserve-bottom: 45mm;
+	padding-inline: 20mm 16mm;
+	border-inline-start: 5mm solid var(--rlms-cert-rule);
+	text-align: start;
+}
+
+.rooster-lms-cert.is-landscape-modern .rooster-lms-cert__kind {
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+
+.rooster-lms-cert.is-landscape-modern .rooster-lms-cert__lead {
+	font-style: normal;
+}
+
+.rooster-lms-cert.is-landscape-modern .rooster-lms-cert__name {
+	font-weight: 700;
+}
+
+.rooster-lms-cert.is-landscape-modern .rooster-lms-cert__meta {
+	right: 16mm;
+	left: auto;
+	transform: none;
+	text-align: end;
+}
+
+/* ── Portrait, classic: the double frame upright ──────────────────────────────────────────────────────────────── */
+
+.rooster-lms-cert.is-portrait-classic {
+	--rlms-cert-reserve-top: 50mm;
+	--rlms-cert-reserve-bottom: 64mm;
+	--rlms-cert-step-name: clamp(18pt, 6cqi, 26pt);
+	--rlms-cert-step-title: clamp(13pt, 4cqi, 19pt);
+	padding-inline: 12mm;
+	border: 1.4mm double var(--rlms-cert-rule);
+	outline: 0.3mm solid var(--rlms-cert-rule);
+	outline-offset: -4mm;
+}
+
+/* ── Portrait, minimal: white space, flush sans, one rule ─────────────────────────────────────────────────────── */
+
+.rooster-lms-certificate-page__sheet:has(.rooster-lms-cert.is-portrait-minimal) {
+	--rlms-cert-accent: #1d2327;
+	--rlms-cert-rule: #1d2327;
+	font-family: var(--rlms-cert-sans);
+}
+
+.rooster-lms-certificate-page__sheet:is(.is-veil-dark, .is-art-dark):has(.rooster-lms-cert.is-portrait-minimal) {
+	--rlms-cert-accent: #fff;
+	--rlms-cert-rule: #fff;
+}
+
+.rooster-lms-cert.is-portrait-minimal {
+	--rlms-cert-reserve-top: 48mm;
+	--rlms-cert-reserve-bottom: 64mm;
+	--rlms-cert-step-name: clamp(18pt, 6.4cqi, 26pt);
+	--rlms-cert-step-title: clamp(13pt, 4.2cqi, 19pt);
+	padding-inline: 14mm;
+	text-align: start;
+}
+
+.rooster-lms-cert.is-portrait-minimal .rooster-lms-cert__kind {
+	padding-bottom: 4mm;
+	border-bottom: 0.4mm solid var(--rlms-cert-rule);
+	font-size: var(--rlms-cert-step-lead);
+	font-weight: 600;
+	letter-spacing: 0.2em;
+}
+
+.rooster-lms-cert.is-portrait-minimal .rooster-lms-cert__lead {
+	margin-top: 12mm;
+	font-style: normal;
+}
+
+.rooster-lms-cert.is-portrait-minimal .rooster-lms-cert__meta {
+	left: 14mm;
+	transform: none;
+	text-align: start;
+}
+
+/* ── The signature block: a placed signature's image, then its name and role under a rule ─────────────────────── */
+
+.rooster-lms-cert-el.is-figure {
+	color: var(--rlms-cert-ink, inherit);
+	text-align: center;
+}
+
+.rooster-lms-cert-el.is-figure figcaption {
+	margin-top: 1.5mm;
+}
+
+/* The signature line is the organisation's signatures' only: a seal or another captioned image has none, or its line
+   would sit apart from theirs (the owner, 7 Nov 2026: "better do without the underline in the seal"). */
+.rooster-lms-cert-el.is-figure:is(.is-org-signature-1, .is-org-signature-2) figcaption {
+	margin-top: 1mm;
+	padding-top: 1.5mm;
+	border-top: 0.3mm solid var(--rlms-cert-rule, currentColor);
+}
+
+.rooster-lms-cert-el.is-figure .rooster-lms-cert-el__name {
+	margin-top: 0;
+	font-size: var(--rlms-cert-step-small, 9pt);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.rooster-lms-cert-el.is-figure .rooster-lms-cert-el__role {
+	color: var(--rlms-cert-muted, inherit);
+	font-size: var(--rlms-cert-step-meta, 7.5pt);
+	overflow-wrap: anywhere;
+}
+
+/* On the starters set flush to the start, the signatures' names and roles follow the text. */
+.rooster-lms-certificate-page__sheet:has(.rooster-lms-cert:is(.is-landscape-modern, .is-portrait-minimal)) .rooster-lms-cert-el.is-figure {
+	text-align: start;
+}
+
+/* An organisation's signature is dark ink, and unknown when the template is designed: on a dark artwork or under a
+   dark veil it sits on a light plate, or it would vanish (a filter would wash it unevenly in print; the plate prints as
+   it shows). Its logo too, for the same reason (the owner, 7 Nov 2026: a dark logo on navy or midnight gets the plate).
+   A fixed image (a seal, a placed scan) is the author's, seen in the preview, and keeps its own look. The signature
+   prints as a figure with its name and role, or as the image alone without them; the logo always as the image. */
+.rooster-lms-certificate-page__sheet:is(.is-veil-dark, .is-art-dark) :is(
+	img.rooster-lms-cert-el:is(.is-org-logo, .is-org-signature-1, .is-org-signature-2),
+	.rooster-lms-cert-el.is-figure:is(.is-org-signature-1, .is-org-signature-2) .rooster-lms-cert-el__img
+) {
+	padding: 1.5mm 2.5mm;
+	border-radius: 1mm;
+	background: #fff;
+}

@@ -49,6 +49,9 @@ final class EnrolButton {
 			if ( Services::gate()->offering_closed( $user_id, $course_id ) ) {
 				return 'closed';
 			}
+			if ( true === Services::course_repo()->get( $course_id )?->is_archived() ) {
+				return 'archived';
+			}
 			if ( array() !== Services::gate()->missing_prerequisites( $user_id, $course_id ) && null === Services::gate()->staff_access( $user_id, $course_id ) ) {
 				return 'prerequisite';
 			}
@@ -60,6 +63,18 @@ final class EnrolButton {
 		$course = Services::course_repo()->get( $course_id );
 		if ( null !== $course && $course->is_active() && null !== Services::gate()->staff_access( $user_id, $course_id ) ) {
 			return 'start';
+		}
+		if ( null !== $course && $course->is_archived() ) {
+			return 'retired';
+		}
+		if ( null !== $course && $course->is_active() && \RoosterLMS\Content\EnrolPolicy::APPROVAL === $course->enrol_policy ) {
+			$why = \RoosterLMS\Enrolment\EnrolRequests::can_request( $user_id, $course_id );
+			if ( \RoosterLMS\Enrolment\EnrolRequests::PENDING === $why ) {
+				return 'requested';
+			}
+			if ( \RoosterLMS\Enrolment\EnrolRequests::OK === $why ) {
+				return 'request';
+			}
 		}
 		$enrol = Services::gate()->can_enrol( $user_id, $course_id );
 		if ( $enrol->allowed ) {
@@ -132,6 +147,19 @@ final class EnrolButton {
 			case 'closed':
 				$body = '<p class="rooster-lms-ended" data-reason="' . esc_attr( AccessReason::OFFERING_CLOSED->value ) . '">' . esc_html__( 'This run of the course has ended: you can still read it, but nothing more can be completed or submitted.', 'rooster-lms' ) . '</p>'
 					. self::link( $first_url, __( 'Review course', 'rooster-lms' ) );
+				break;
+			case 'archived':
+				$body = '<p class="rooster-lms-ended" data-reason="' . esc_attr( AccessReason::COURSE_ARCHIVED->value ) . '">' . esc_html__( 'This course is archived: you can still read it, but nothing more can be completed or submitted.', 'rooster-lms' ) . '</p>'
+					. self::link( $first_url, __( 'Review course', 'rooster-lms' ) );
+				break;
+			case 'retired':
+				$body = '<p class="rooster-lms-unavailable" data-reason="' . esc_attr( AccessReason::COURSE_ARCHIVED->value ) . '">' . esc_html__( 'This course is archived: it takes no new learners.', 'rooster-lms' ) . '</p>';
+				break;
+			case 'request':
+				$body = EnrolRequestForm::request_html( $user_id, $course_id, __( 'Ask to join', 'rooster-lms' ) );
+				break;
+			case 'requested':
+				$body = EnrolRequestForm::requested_html( $user_id, $course_id );
 				break;
 			default:
 				$body = '<p class="rooster-lms-unavailable">' . esc_html__( 'Ask your organisation for access.', 'rooster-lms' ) . '</p>';

@@ -112,8 +112,8 @@ export function showFormer( table, expand ) {
 			: sprintf(
 					/* translators: %s: number of former members. */
 					_n(
-						'Show former (%s)',
-						'Show former (%s)',
+						'Show %s former member',
+						'Show %s former members',
 						rows.length,
 						'rooster-lms'
 					),

@@ -1,0 +1,315 @@
+/*
+ * The certificate template's "Page design" panel (Admin\Connections\CertificateDesignBox; the certificate designer,
+ * C2, the owner, 7 Nov 2026: "make them decent"), on WordPress's edit screen, which the admin chrome does not paint:
+ * the settings beside the live preview (stacked on a phone), the stage at the paper's proportions, the handles over the
+ * placed images and the centre lines, the image checks. On the kit's tokens (assets/ui/tokens.css, on this screen
+ * through UI\Assets::enqueue_admin()), WordPress's own values as the fallbacks. The certificate itself (the iframe's
+ * page) is drawn by its own stylesheet.
+ */
+
+.rooster-lms-cert-design__layout {
+	display: grid;
+	gap: var(--rl-space-5, 20px);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 960px) {
+
+	.rooster-lms-cert-design__layout {
+		grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+		align-items: start;
+	}
+
+	/* The settings on the left, the preview (first in the markup) on the right, kept in view while scrolling. */
+	.rooster-lms-cert-design__settings {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.rooster-lms-cert-design__preview {
+		position: sticky;
+		top: var(--rl-space-4, 16px);
+		grid-column: 2;
+		grid-row: 1;
+	}
+}
+
+.rooster-lms-cert-design__settings {
+	display: grid;
+	gap: var(--rl-space-4, 16px);
+	min-width: 0;
+}
+
+.rooster-lms-cert-design__settings > .rooster-lms-fieldset {
+	margin: 0;
+	padding: var(--rl-space-3, 12px) var(--rl-space-4, 16px) var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border, #dcdcde);
+	border-radius: var(--rl-radius-md, 6px);
+	min-width: 0;
+}
+
+.rooster-lms-cert-design__settings legend {
+	padding: 0 var(--rl-space-1, 4px);
+	font-weight: 600;
+}
+
+.rooster-lms-cert-design__inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	align-items: flex-start;
+}
+
+/* Radios in one line (off the chrome the kit's checks are bare labels). */
+.rooster-lms-cert-design__choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+}
+
+.rooster-lms-cert-design__inline > .rooster-lms-field {
+	margin: 0;
+}
+
+.rooster-lms-cert-design__number {
+	width: 6.5em;
+}
+
+/* An image field: the thumbnail, its buttons, its check. */
+.rooster-lms-cert-design__image {
+	display: grid;
+	gap: var(--rl-space-2, 8px);
+	margin: 0 0 var(--rl-space-3, 12px);
+}
+
+.rooster-lms-cert-design__thumb {
+	max-width: min(12rem, 100%);
+	height: auto;
+	border: 1px solid var(--rl-border, #dcdcde);
+	border-radius: var(--rl-radius-sm, 4px);
+	background: var(--rl-muted, #f6f7f7);
+}
+
+.rooster-lms-cert-design__thumb:not([hidden]) {
+	display: block;
+}
+
+.rooster-lms-cert-design__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+}
+
+/* An image's check: its level, its resolution, its notes. */
+.rooster-lms-cert-design__check {
+	display: grid;
+	gap: var(--rl-space-1, 4px);
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	border-radius: var(--rl-radius-sm, 4px);
+	border-inline-start: 3px solid var(--rl-border, #dcdcde);
+	background: var(--rl-muted, #f6f7f7);
+	font-size: var(--rl-text-sm, 13px);
+}
+
+.rooster-lms-cert-design__check.is-print {
+	border-inline-start-color: var(--rl-tone-success, #00a32a);
+	background: var(--rl-success-soft, #edfaef);
+	color: var(--rl-success-soft-fg, #1d2327);
+}
+
+.rooster-lms-cert-design__check.is-soft {
+	border-inline-start-color: var(--rl-tone-warning, #dba617);
+	background: var(--rl-warning-soft, #fcf9e8);
+	color: var(--rl-warning-soft-fg, #1d2327);
+}
+
+.rooster-lms-cert-design__check.is-refused {
+	border-inline-start-color: var(--rl-tone-danger, #d63638);
+	background: var(--rl-destructive-soft, #fcf0f1);
+	color: var(--rl-destructive-soft-fg, #1d2327);
+}
+
+.rooster-lms-cert-design__check-level {
+	font-weight: 600;
+}
+
+.rooster-lms-cert-design__check-note {
+	display: block;
+}
+
+/* Picture choices (the artworks, the starter designs): a radio group of cards, the radio the control, the card its
+   label; the chosen card ringed, the focused one outlined. */
+.rooster-lms-cert-design__pictures {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+	gap: var(--rl-space-2, 8px);
+	margin-block: var(--rl-space-1, 4px) var(--rl-space-2, 8px);
+}
+
+.rooster-lms-cert-design__picture {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--rl-space-1, 4px);
+	padding: var(--rl-space-1, 4px);
+	border: 1px solid var(--rl-border, #dcdcde);
+	border-radius: var(--rl-radius-sm, 4px);
+	background: var(--rl-card, #fff);
+	cursor: pointer;
+}
+
+.rooster-lms-cert-design__picture:has(:checked) {
+	border-color: var(--rl-primary, #2271b1);
+	box-shadow: 0 0 0 1px var(--rl-primary, #2271b1);
+}
+
+.rooster-lms-cert-design__picture:has(:focus-visible) {
+	outline: 2px solid var(--rl-focus, #2271b1);
+	outline-offset: 2px;
+}
+
+.rooster-lms-cert-design__picture-input {
+	position: absolute;
+	inset-block-start: var(--rl-space-2, 8px);
+	inset-inline-start: var(--rl-space-2, 8px);
+	margin: 0;
+}
+
+.rooster-lms-cert-design__picture-img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 297 / 210;
+	object-fit: contain;
+	border-radius: var(--rl-radius-sm, 4px);
+	background: var(--rl-border, #dcdcde);
+}
+
+.rooster-lms-cert-design__picture-img.is-none {
+	background: var(--rl-card, #fff);
+	border: 1px dashed var(--rl-border, #dcdcde);
+	box-sizing: border-box;
+}
+
+.rooster-lms-cert-design__picture-label {
+	font-size: var(--rl-text-sm, 13px);
+	text-align: center;
+}
+
+/* The placed images' list. */
+.rooster-lms-cert-design__elements {
+	display: grid;
+	gap: var(--rl-space-3, 12px);
+	margin: 0 0 var(--rl-space-3, 12px);
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-cert-design__element > .rooster-lms-fieldset {
+	margin: 0;
+	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px) var(--rl-space-3, 12px);
+	border: 1px solid var(--rl-border, #dcdcde);
+	border-radius: var(--rl-radius-sm, 4px);
+	min-width: 0;
+}
+
+.rooster-lms-cert-design__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px);
+	margin-top: var(--rl-space-3, 12px);
+}
+
+/* The preview: the stage at the paper's proportions, the iframe at actual size scaled into it, the handles above. */
+.rooster-lms-cert-design__preview {
+	min-width: 0;
+}
+
+.rooster-lms-cert-design__stage {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 297 / 210;
+	border: 1px solid var(--rl-border, #dcdcde);
+	background: var(--rl-card, #fff);
+	box-shadow: var(--rl-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.08));
+}
+
+/* The sheet's proportions from the first paint (the script switches the attribute when the paper changes). */
+.rooster-lms-cert-design__stage[data-rl-cert-sheet="a4-portrait"] {
+	aspect-ratio: 210 / 297;
+}
+
+.rooster-lms-cert-design__stage[data-rl-cert-sheet="letter-landscape"] {
+	aspect-ratio: 279.4 / 215.9;
+}
+
+.rooster-lms-cert-design__stage[data-rl-cert-sheet="letter-portrait"] {
+	aspect-ratio: 215.9 / 279.4;
+}
+
+.rooster-lms-cert-design__stage[data-rl-cert-sheet$="-portrait"] {
+	max-width: min(100%, 32rem);
+	margin-inline: auto;
+}
+
+.rooster-lms-cert-design__frame {
+	position: absolute;
+	top: 0;
+	left: 0;
+	border: 0;
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+
+.rooster-lms-cert-design__overlay {
+	position: absolute;
+	inset: 0;
+}
+
+.rooster-lms-cert-design__handle {
+	position: absolute;
+	margin: 0;
+	padding: 0;
+	border: 1px dashed transparent;
+	border-radius: var(--rl-radius-sm, 4px);
+	background: transparent;
+	cursor: grab;
+	touch-action: none;
+}
+
+.rooster-lms-cert-design__handle:hover {
+	border-color: var(--rl-primary, #2271b1);
+}
+
+.rooster-lms-cert-design__handle:focus-visible {
+	border: 2px solid var(--rl-focus, #2271b1);
+	outline: 2px solid var(--rl-card, #fff);
+	outline-offset: 0;
+}
+
+.rooster-lms-cert-design__handle:active {
+	cursor: grabbing;
+}
+
+.rooster-lms-cert-design__guide {
+	position: absolute;
+	pointer-events: none;
+	background: var(--rl-primary, #2271b1);
+}
+
+.rooster-lms-cert-design__guide[data-rl-cert-guide="x"] {
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 1px;
+}
+
+.rooster-lms-cert-design__guide[data-rl-cert-guide="y"] {
+	top: 50%;
+	right: 0;
+	left: 0;
+	height: 1px;
+}
+
+.rooster-lms-cert-design[aria-busy="true"] .rooster-lms-cert-design__stage {
+	opacity: 0.75;
+}

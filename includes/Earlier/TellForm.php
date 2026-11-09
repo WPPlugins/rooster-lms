@@ -59,15 +59,18 @@ final class TellForm {
 				'language'  => __( 'Language', 'rooster-lms' ),
 			),
 		);
-		$button = $admin ? 'button button-primary' : 'rooster-lms-button rooster-lms-button--primary rooster-lms-button--sm';
+		$button = \RoosterLMS\UI\Ui::button_class( 'primary', array( 'size' => 'sm' ) );
 		$field  = $admin ? 'widefat' : '';
-		$html   = '<details class="rooster-lms-tell' . ( $admin ? '' : ' rooster-lms-live-lesson__form' ) . '" id="' . esc_attr( self::ANCHOR ) . '" data-rl-tell="' . esc_attr( (string) wp_json_encode( $config ) ) . '">';
-		$html  .= '<summary>' . esc_html( $unit_id > 0 ? __( 'Tell earlier learners about this lesson', 'rooster-lms' ) : __( 'Tell earlier learners about this course', 'rooster-lms' ) ) . '</summary>';
-		$html  .= '<p class="description rooster-lms-tell__help">' . esc_html__( 'E-mails the learners of the earlier lessons and linked courses who agreed to hear about new lessons, once per person, at most a few times a week. Everyone gets it in their own language, with a one-click unsubscribe.', 'rooster-lms' ) . '</p>';
-		$html  .= '<p class="rooster-lms-tell__count" data-rl-tell-count role="status"></p>';
-		$html  .= '<p class="rooster-lms-tell__langs" data-rl-tell-langs hidden><label>' . esc_html__( 'Language', 'rooster-lms' ) . ' <select data-rl-tell-lang></select></label></p>';
-		$html  .= '<p><label>' . esc_html__( 'Subject', 'rooster-lms' ) . '<br /><input type="text" class="' . esc_attr( $field ) . '" maxlength="190" data-rl-tell-subject /></label></p>';
-		$html  .= '<p><label>' . esc_html__( 'Message', 'rooster-lms' ) . '<br /><textarea rows="7" class="' . esc_attr( $field ) . '" maxlength="5000" data-rl-tell-body></textarea></label></p>';
+		if ( $admin ) {
+			\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
+		}
+		$html  = '<details class="rooster-lms-tell' . ( $admin ? ' rooster-lms-admin rooster-lms-acc rooster-lms-acc--lines' : ' rooster-lms-live-lesson__form' ) . '" id="' . esc_attr( self::ANCHOR ) . '" data-rl-tell="' . esc_attr( (string) wp_json_encode( $config ) ) . '">';
+		$html .= '<summary>' . esc_html( $unit_id > 0 ? __( 'Tell earlier learners about this lesson', 'rooster-lms' ) : __( 'Tell earlier learners about this course', 'rooster-lms' ) ) . '</summary>';
+		$html .= '<p class="description rooster-lms-tell__help">' . esc_html__( 'E-mails the learners of the earlier lessons and linked courses who agreed to hear about new lessons, once per person, at most a few times a week. Everyone gets it in their own language, with a one-click unsubscribe.', 'rooster-lms' ) . '</p>';
+		$html .= '<p class="rooster-lms-tell__count" data-rl-tell-count role="status"></p>';
+		$html .= '<p class="rooster-lms-tell__langs" data-rl-tell-langs hidden><label>' . esc_html__( 'Language', 'rooster-lms' ) . ' <select data-rl-tell-lang></select></label></p>';
+		$html .= '<p><label>' . esc_html__( 'Subject', 'rooster-lms' ) . '<br /><input type="text" class="' . esc_attr( $field ) . '" maxlength="190" data-rl-tell-subject /></label></p>';
+		$html .= '<p><label>' . esc_html__( 'Message', 'rooster-lms' ) . '<br /><textarea rows="7" class="' . esc_attr( $field ) . '" maxlength="5000" data-rl-tell-body></textarea></label></p>';
 		/* translators: the placeholders are literal and must stay as they are. */
 		$html .= '<p class="description">' . esc_html__( 'You can use {first_name}, {title}, {course}, {when} and {site}. The link to the page, the reason ("because you attended …") and "Stop these e-mails" are added.', 'rooster-lms' ) . '</p>';
 		$extra = apply_filters( 'rooster_lms_earlier_learners_form_fields', '', $course_id, $unit_id );

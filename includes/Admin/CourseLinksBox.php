@@ -53,7 +53,7 @@ final class CourseLinksBox {
 		$choices = self::choices( $course->id, array_merge( array( $course->edition_of, $next ), $related, $later ) );
 		$off     = $editable ? '' : ' disabled';
 		wp_nonce_field( self::NONCE . $course->id, self::NONCE );
-		echo '<div class="rooster-lms-links-box">';
+		echo '<div class="rooster-lms-admin rooster-lms-links-box">';
 		self::single( 'rooster_lms_edition_of', __( 'New edition of', 'rooster-lms' ), $choices, $course->edition_of, $off, __( 'The earlier run of this course: its learners hear about this one, and the course page lists the earlier editions.', 'rooster-lms' ) );
 		if ( array() !== $later ) {
 			echo '<p><strong>' . esc_html__( 'Later editions', 'rooster-lms' ) . '</strong><br />';
@@ -64,7 +64,17 @@ final class CourseLinksBox {
 			echo esc_html( implode( ', ', $names ) ) . '</p>';
 		}
 		if ( $editable && current_user_can( 'edit_rooster_courses' ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- the course post type's primitive (Core\Capabilities).
-			echo '<p><a class="button" href="' . esc_url( self::next_edition_url( $course->id ) ) . '" data-rooster-lms-confirm="' . esc_attr__( 'Create a draft copy of this course as its next edition?', 'rooster-lms' ) . '">' . esc_html__( 'Create the next edition', 'rooster-lms' ) . '</a><br />'
+			echo '<p>' . wp_kses(
+				\RoosterLMS\UI\Ui::button(
+					__( 'Create the next edition', 'rooster-lms' ),
+					'secondary',
+					array(
+						'href'                     => self::next_edition_url( $course->id ),
+						'data-rooster-lms-confirm' => __( 'Create a draft copy of this course as its next edition?', 'rooster-lms' ),
+					)
+				),
+				\RoosterLMS\UI\Kses::admin()
+			) . '<br />'
 				. '<span class="description">' . esc_html__( 'A draft copy with the same settings, lessons and staff; its live lessons are copied without dates.', 'rooster-lms' ) . '</span></p>';
 		}
 		self::single( 'rooster_lms_continues', __( 'Next course (continues into)', 'rooster-lms' ), $choices, $next, $off, __( 'Shown on the course page as "Next: …".', 'rooster-lms' ) );

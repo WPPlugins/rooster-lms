@@ -146,14 +146,35 @@ final class LookupsPage {
 	}
 
 	private static function dialog( bool $badges ): string {
-		$body = Ui::field( __( 'Label', 'rooster-lms' ), '<input class="' . esc_attr( Ui::input_class() ) . '" type="text" id="rooster-lms-lookup-label" name="label" maxlength="' . ( $badges ? '60' : '100' ) . '" required dir="auto" />', array( 'for' => 'rooster-lms-lookup-label' ) );
+		$body = Ui::field(
+			__( 'Label', 'rooster-lms' ),
+			'<input class="' . esc_attr( Ui::input_class() ) . '" type="text" id="rooster-lms-lookup-label" name="label" maxlength="' . ( $badges ? '60' : '100' ) . '" required dir="auto" />',
+			array(
+				'for'  => 'rooster-lms-lookup-label',
+				'help' => $badges ? __( 'The word on the badge, shown on the course\'s card and page between the dates the course sets, for example Hot or New.', 'rooster-lms' ) : '',
+			)
+		);
 		if ( $badges ) {
-			$body   .= Ui::field( __( 'Colour', 'rooster-lms' ), '<input type="color" id="rooster-lms-lookup-color" name="color" value="#2563eb" />', array( 'for' => 'rooster-lms-lookup-color' ) );
+			$body   .= Ui::field(
+				__( 'Colour', 'rooster-lms' ),
+				'<input type="color" id="rooster-lms-lookup-color" name="color" value="#2563eb" />',
+				array(
+					'for'  => 'rooster-lms-lookup-color',
+					'help' => __( 'The badge\'s background, behind light text: choose a colour dark enough to read.', 'rooster-lms' ),
+				)
+			);
 			$options = '';
 			foreach ( self::icons() as $key => $label ) {
 				$options .= '<option value="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</option>';
 			}
-			$body .= Ui::field( __( 'Icon', 'rooster-lms' ), '<select id="rooster-lms-lookup-icon" name="icon">' . $options . '</select>', array( 'for' => 'rooster-lms-lookup-icon' ) );
+			$body .= Ui::field(
+				__( 'Icon', 'rooster-lms' ),
+				'<select id="rooster-lms-lookup-icon" name="icon">' . $options . '</select>',
+				array(
+					'for'  => 'rooster-lms-lookup-icon',
+					'help' => __( 'Kept with the badge for themes that show an icon beside the label; the course\'s own badge shows the label alone.', 'rooster-lms' ),
+				)
+			);
 		}
 		return Ui::dialog( self::DIALOG, $badges ? __( 'Add badge', 'rooster-lms' ) : __( 'Add level', 'rooster-lms' ), Ui::kit_fields( $body ), __( 'Add', 'rooster-lms' ) );
 	}

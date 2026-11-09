@@ -299,9 +299,15 @@ final class BulkEnrolPage {
 		}
 		$html = '<select id="rooster-lms-bulk-users" name="users[]" multiple class="rooster-lms-multiselect" aria-describedby="rooster-lms-bulk-users-help"'
 			. ' data-placeholder="' . esc_attr__( 'Search users…', 'rooster-lms' ) . '"'
-			. ' data-rl-search="' . esc_attr( $url ) . '" data-rl-nonce="' . esc_attr( wp_create_nonce( 'wp_rest' ) ) . '"'
-			. ' data-rl-search-items="' . esc_attr( $keys[0] ) . '" data-rl-search-value="' . esc_attr( $keys[1] ) . '"'
-			. ' data-rl-search-label="' . esc_attr( $keys[2] ) . '" data-rl-search-meta="' . esc_attr( $keys[3] ) . '">';
+			. \RoosterLMS\UI\Ui::search_attr(
+				$url,
+				array(
+					'items' => $keys[0],
+					'value' => $keys[1],
+					'label' => $keys[2],
+					'meta'  => $keys[3],
+				)
+			) . '>';
 		if ( array() !== $s->user_ids ) {
 			$users = get_users(
 				array(

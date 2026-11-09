@@ -236,7 +236,7 @@ final class Notify {
 			/* translators: %d: hours. */
 			. $p( sprintf( _n( 'The link works for %d hour.', 'The link works for %d hours.', self::TTL_HOURS, 'rooster-lms' ), self::TTL_HOURS ) )
 			. $p( __( 'If you did not ask for this, ignore this message: nothing is stored and you will not get e-mails from us.', 'rooster-lms' ), 'margin:16px 0 0;font-size:12px;color:#646970;' );
-		Services::notifier()->deliver( $email, $subject, $body, 0, $lang );
+		Services::notifier()->deliver( $email, $subject, Services::branded_renderer()->render( 0, $lang, $subject, $body ), 0, $lang );
 	}
 
 	public static function confirm_nonce_action( string $token ): string {

@@ -140,7 +140,7 @@ final class GradeAccess {
 		list( $orgs, $units, $multi ) = self::org_part( $scope );
 		$courses                      = Services::course_staff()->course_ids_of( $user_id );
 		if ( \RoosterLMS\Core\InstructorCaps::can_without_staff( $user_id, 'edit_rooster_courses' ) ) {
-			$active = Services::course_repo()->active_ids( self::MAX_COURSES );
+			$active = Services::course_repo()->reportable_ids( self::MAX_COURSES );
 			$posts  = array();
 			foreach ( Services::course_repo()->get_many( $active ) as $course ) {
 				$posts[ $course->id ] = $course->home_post_id;

@@ -1092,6 +1092,44 @@
 				run( String( event.detail.id ) );
 			}
 		} );
+		// L2 (8 Nov 2026): the selected courses' Archive / Unarchive, one POST to admin-post (CoursesPage::bulk()). A
+		// course filed in several categories has a row in each: it is sent once.
+		el.addEventListener( 'click', ( event ) => {
+			const button = event.target.closest( '[data-rl-courses-bulk]' );
+			const bulk = config.bulk;
+			if ( ! button || ! bulk ) {
+				return;
+			}
+			const ids = [];
+			( tree.selected() || [] ).forEach( ( id ) => {
+				const match = /-c(\d+)$/.exec( String( id ) );
+				if ( match && ids.indexOf( match[ 1 ] ) < 0 ) {
+					ids.push( match[ 1 ] );
+				}
+			} );
+			if ( ! ids.length ) {
+				return;
+			}
+			button.setAttribute( 'aria-busy', 'true' );
+			button.disabled = true;
+			const form = doc.createElement( 'form' );
+			form.method = 'post';
+			form.action = bulk.url;
+			form.hidden = true;
+			const field = ( name, value ) => {
+				const input = doc.createElement( 'input' );
+				input.type = 'hidden';
+				input.name = name;
+				input.value = value;
+				form.appendChild( input );
+			};
+			field( 'action', bulk.action );
+			field( '_wpnonce', bulk.nonce );
+			field( 'op', button.getAttribute( 'data-rl-courses-bulk' ) );
+			ids.forEach( ( id ) => field( 'courses[]', id ) );
+			doc.body.appendChild( form );
+			form.submit();
+		} );
 		table.addEventListener( 'rl-tree:beforemove', ( event ) => {
 			const code = dropRule( tree.tree, event.detail.op );
 			if ( code ) {

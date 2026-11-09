@@ -16,6 +16,7 @@ use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\I18n\Names;
 use RoosterLMS\I18n\Providers;
+use RoosterLMS\Import\Lms\TimeRules;
 use RoosterLMS\UI\Column;
 use RoosterLMS\UI\Filter;
 use RoosterLMS\UI\TablePage;
@@ -257,7 +258,7 @@ final class QuizzesTable extends AdminTable {
 		$title = 'COALESCE( pl.post_title, p.post_title )';
 		$order = match ( $q->orderby ) {
 			'id'    => 'u.id ' . $dir,
-			'date'  => 'p.post_date_gmt ' . $dir . ', u.id ' . $dir,
+			'date'  => 'p.post_date ' . $dir . ', u.id ' . $dir,
 			default => $title . " = '', " . $title . ' ' . $dir . ', u.id ' . $dir,
 		};
 		$from = SqlPart::of(
@@ -274,7 +275,11 @@ final class QuizzesTable extends AdminTable {
 			'private',
 			'future'
 		);
-		$rows = Db::rows( SqlPart::of( 'SELECT u.id, u.home_post_id, u.quiz_mode, u.settings, p.post_title, p.post_status, p.post_date_gmt AS post_date, ' . $title . ' AS sort_title FROM ' )->add( $from )->add( ' WHERE ' )->add( $where )->add( ' ORDER BY ' . $order )->add( SqlPart::of( ' LIMIT %d OFFSET %d', $q->per_page, $q->offset() ) ) );
+		$rows = Db::rows( SqlPart::of( 'SELECT u.id, u.home_post_id, u.quiz_mode, u.settings, p.post_title, p.post_status, p.post_date_gmt AS post_date, p.post_date AS post_local, ' . $title . ' AS sort_title FROM ' )->add( $from )->add( ' WHERE ' )->add( $where )->add( ' ORDER BY ' . $order )->add( SqlPart::of( ' LIMIT %d OFFSET %d', $q->per_page, $q->offset() ) ) );
+		foreach ( $rows as $i => $row ) {
+			$rows[ $i ]['post_date'] = TimeRules::from_utc( $row['post_date'] ) ?? TimeRules::from_local( $row['post_local'] ?? '' ) ?? '';
+			unset( $rows[ $i ]['post_local'] );
+		}
 		if ( null !== $q->known_total ) {
 			$total = $q->known_total;
 		} elseif ( 1 === $q->page && count( $rows ) < $q->per_page ) {
@@ -363,7 +368,8 @@ final class QuizzesTable extends AdminTable {
 		foreach ( $this->figures['courses'][ $unit ] ?? array() as $course ) {
 			$names[] = (string) ( $this->figures['course_t'][ $course ]['title'] ?? '#' . $course );
 		}
-		$more    = count( $names ) > 3 ? ' ' . sprintf( /* translators: %s: number of further courses. */ __( '+%s more', 'rooster-lms' ), Format::number( count( $names ) - 3 ) ) : '';
+		$extra   = count( $names ) - 3;
+		$more    = $extra > 0 ? ' ' . sprintf( /* translators: %s: number of further courses. */ _n( '+%s more course', '+%s more courses', $extra, 'rooster-lms' ), Format::number( $extra ) ) : '';
 		$courses = array() === $names ? '—' : esc_html( implode( ', ', array_slice( $names, 0, 3 ) ) . $more );
 		$pending = (int) ( $this->figures['pending'][ $unit ] ?? 0 );
 		$last    = (string) ( $this->figures['last'][ $unit ] ?? '' );

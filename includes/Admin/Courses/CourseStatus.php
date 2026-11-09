@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class CourseStatus {
 
-	public const OPS = array( 'trash', 'untrash', 'delete' );
+	public const OPS = array( 'trash', 'untrash', 'delete', 'archive', 'unarchive' );
 
 	public static function posts( int $course_id ): array {
 		$course = $course_id > 0 ? Services::course_repo()->get( $course_id ) : null;
@@ -34,6 +34,14 @@ final class CourseStatus {
 	public static function apply( int $course_id, string $op ): int {
 		if ( ! in_array( $op, self::OPS, true ) ) {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'op' ) );
+		}
+		if ( 'archive' === $op || 'unarchive' === $op ) {
+			foreach ( self::posts( $course_id ) as $post_id ) {
+				if ( ! current_user_can( 'edit_post', $post_id ) ) {
+					DomainError::raise( ErrorCode::FORBIDDEN );
+				}
+			}
+			return Services::courses()->set_archived( ObjectType::COURSE, $course_id, 'archive' === $op ) ? 1 : 0;
 		}
 		$posts = array_values(
 			array_filter(

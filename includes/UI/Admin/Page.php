@@ -14,6 +14,8 @@ final class Page {
 
 	private static string $board = '';
 
+	private static string $deferred = '';
+
 	public static function screen( callable $render ): \Closure {
 		return static function () use ( $render ): void {
 			if ( \RoosterLMS\UI\Ui::chrome() && method_exists( '\Rooster\Admin\Board', 'page' ) ) {
@@ -40,6 +42,78 @@ final class Page {
 		$key   = 'rooster-lms/' . Registry::dashed( $page ) . ( '' !== $entry && $entry !== $page ? '/' . Registry::dashed( $entry ) : '' );
 		$key   = strtolower( (string) preg_replace( '/[^a-z0-9_.\/-]+/i', '-', $key ) );
 		return 1 === preg_match( '/^[a-z0-9][a-z0-9_.\/-]{0,119}$/', $key ) ? $key : '';
+	}
+
+	public static function board_at_first_card( string $page, array $opts = array() ): void {
+		if ( '' === self::$board ) {
+			self::$deferred = self::board_key( $page, $opts );
+		}
+	}
+
+	public static function first_card(): void {
+		if ( '' === self::$deferred ) {
+			return;
+		}
+		$key            = self::$deferred;
+		self::$deferred = '';
+		if ( \Rooster\Admin\Board::start( $key ) ) {
+			self::$board = $key;
+		}
+	}
+
+	public static function arrange( string $html ): string {
+		$end = '<hr class="wp-header-end" />';
+		$at  = strpos( $html, $end );
+		if ( false === $at || 1 !== preg_match( '/\sdata-rl-page="([^"]+)"/', substr( $html, 0, $at ), $m ) || ! method_exists( '\Rooster\Admin\Board', 'from_html' ) ) {
+			return $html;
+		}
+		$at  += strlen( $end );
+		$tail = strrpos( $html, '</div>' );
+		if ( false === $tail || $tail < $at || '' !== trim( substr( $html, $tail + 6 ) ) ) {
+			return $html;
+		}
+		$body  = substr( $html, $at, $tail - $at );
+		$notes = self::notices( $body );
+		$rest  = substr( $body, strlen( $notes ) );
+		$tab   = 1 === preg_match( '#^\s*<nav\b[^>]*\bclass="rooster-admin-tabs[^"]*"[^>]*>.*?<a\b[^>]*\bis-current\b[^>]*\bdata-rl-tab="([^"]+)"#s', $rest, $t ) ? $t[1] : '';
+		$strip = 1 === preg_match( '#^\s*<nav\b[^>]*\bclass="rooster-admin-tabs[^"]*"[^>]*>.*?</nav>#s', $rest, $s ) ? $s[0] : '';
+		$under = '' !== $strip ? self::notices( substr( $rest, strlen( $strip ) ) ) : '';
+		if ( '' !== $under ) {
+			$notes .= $strip . $under;
+			$rest   = substr( $rest, strlen( $strip . $under ) );
+		}
+		$key = self::board_key( html_entity_decode( $m[1], ENT_QUOTES ), '' !== $tab ? array( 'entry' => $tab ) : array() );
+		if ( '' === $key ) {
+			return $html;
+		}
+		$board = \Rooster\Admin\Board::from_html( $key, $rest );
+		if ( isset( \Rooster\Admin\Board::problems()[ $key ] ) ) {
+			return $html;
+		}
+		return substr( $html, 0, $at ) . $notes . $board . substr( $html, $tail );
+	}
+
+	private static function notices( string $body ): string {
+		$at = 0;
+		while ( 1 === preg_match( '#\G\s*<div\b[^>]*\bclass="([^"]*)"#', $body, $m, 0, $at ) && 1 === preg_match( '/(^|\s)(notice|rooster-admin-notice|rooster-lms-notice)(\s|$)/', $m[1] ) ) {
+			if ( ! preg_match_all( '#<(/?)div\b[^>]*>#i', $body, $hits, PREG_SET_ORDER | PREG_OFFSET_CAPTURE, $at ) ) {
+				break;
+			}
+			$depth = 0;
+			$end   = null;
+			foreach ( $hits as $hit ) {
+				$depth += '/' === $hit[1][0] ? -1 : 1;
+				if ( 0 === $depth ) {
+					$end = $hit[0][1] + strlen( $hit[0][0] );
+					break;
+				}
+			}
+			if ( null === $end ) {
+				break;
+			}
+			$at = $end;
+		}
+		return substr( $body, 0, $at );
 	}
 
 	public static function on_board(): bool {
@@ -118,6 +192,7 @@ final class Page {
 			_doing_it_wrong( self::class . '::close', esc_html__( 'Page::close() with cards still open, or without Page::open().', 'rooster-lms' ), '1.0.0' );
 			return '';
 		}
+		self::$deferred = '';
 		self::end_board();
 		self::$open = false;
 		return '</div>';
@@ -127,7 +202,8 @@ final class Page {
 		if ( '' !== self::$board ) {
 			\RoosterLMS\UI\Output::capture( array( self::class, 'end_board' ) );
 		}
-		self::$open = false;
+		self::$open     = false;
+		self::$deferred = '';
 		Card::reset();
 	}
 }

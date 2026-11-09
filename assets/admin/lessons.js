@@ -1259,12 +1259,46 @@
 			if ( op === 'trash' ) {
 				return trash( units, '' );
 			}
+			if ( op === 'archive' || op === 'unarchive' ) {
+				return archive( units, op );
+			}
 			return bulk( op, units )
 				.then( ( b ) => {
 					toast( b.message, {
 						tone: ( b.failed || [] ).length ? 'warning' : 'success',
 					} );
 					win.setTimeout( () => win.location.reload(), 800 );
+				} )
+				.catch( failed );
+		}
+
+		/**
+		 * L2 (8 Nov 2026): archive or unarchive at once (reversible, so no question first: FB11), the rows leave the
+		 * view, and the toast offers the Undo.
+		 * @param units
+		 * @param op    'archive' | 'unarchive'
+		 */
+		function archive( units, op ) {
+			return bulk( op, units )
+				.then( ( b ) => {
+					dropRows( b.done || [] );
+					toast( b.message, {
+						tone: ( b.failed || [] ).length ? 'warning' : 'success',
+						undo: ( b.undo || [] ).length
+							? () =>
+									bulk(
+										op === 'archive' ? 'unarchive' : 'archive',
+										b.undo
+									)
+										.then( () =>
+											win.setTimeout(
+												() => win.location.reload(),
+												600
+											)
+										)
+										.catch( failed )
+							: undefined,
+					} );
 				} )
 				.catch( failed );
 		}
@@ -1339,6 +1373,10 @@
 					break;
 				case 'trash':
 					trash( [ unit ], titleOf( unit ) );
+					break;
+				case 'archive':
+				case 'unarchive':
+					archive( [ unit ], d.action );
 					break;
 				case 'restore':
 					bulk( 'restore', [ unit ] )

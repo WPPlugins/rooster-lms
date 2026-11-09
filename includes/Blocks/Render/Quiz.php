@@ -133,11 +133,12 @@ final class Quiz {
 		if ( AccessReason::NOT_IN_PROGRAMME === $complete->reason ) {
 			return self::wrap( $item, $block, 'unavailable', Markup::notice( __( 'This quiz is not part of your programme.', 'rooster-lms' ) ) );
 		}
-		if ( AccessReason::OFFERING_CLOSED === $complete->reason ) {
+		if ( \RoosterLMS\Enrolment\AccessGate::read_only_reason( $complete->reason ) ) {
 			if ( self::open_in_time( $user_id, $item ) ) {
 				return self::learner( $item, $block, $user_id, $settings, $questions );
 			}
-			return self::wrap( $item, $block, 'closed', QuizMarkup::intro( $settings, $questions ) . Markup::notice( __( 'This run of the course has ended: the quiz cannot be taken any more.', 'rooster-lms' ) ) );
+			$text = AccessReason::COURSE_ARCHIVED === $complete->reason ? __( 'This course is archived: the quiz cannot be taken any more.', 'rooster-lms' ) : __( 'This run of the course has ended: the quiz cannot be taken any more.', 'rooster-lms' );
+			return self::wrap( $item, $block, 'closed', QuizMarkup::intro( $settings, $questions ) . Markup::notice( $text ) );
 		}
 		if ( $questions > 0 && QuizTry::allowed( $user_id, $item ) ) {
 			return self::try_it( $item, $block, $settings, $questions, true );

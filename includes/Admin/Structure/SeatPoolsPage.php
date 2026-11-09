@@ -206,27 +206,50 @@ final class SeatPoolsPage {
 			array(
 				'record'  => '' !== $path ? $path : $unit->name,
 				'meta'    => null === $unit->seat_limit ? '' : Ui::badge( __( 'Seat pool', 'rooster-lms' ), 'secondary sm' ),
-				/* translators: %s: an organisation's name. */
-				'desc'    => sprintf( __( 'Organisation: %s', 'rooster-lms' ), $org_name ),
 				'actions' => ScreenCards::actions_html( array_slice( $actions, 2 ) ) . ScreenCards::link_html( __( 'All seat pools', 'rooster-lms' ), self::url() ),
 			)
 		);
 		Card::open( self::PAGE, 'figures', array( 'pin' => false ) );
-		echo '<table class="form-table rooster-lms-seat-pool-figures" role="presentation"><tbody>';
-		printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Organisation', 'rooster-lms' ), esc_html( $org_name ) );
-		printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Unit', 'rooster-lms' ), esc_html( '' !== $path ? $path : $unit->name ) );
 		$learners = UnitWallets::learners_in( $org->id, $unit->id );
+		$facts    = array(
+			array(
+				'label' => __( 'Organisation', 'rooster-lms' ),
+				'value' => $org_name,
+			),
+			array(
+				'label' => __( 'Unit', 'rooster-lms' ),
+				'value' => '' !== $path ? $path : $unit->name,
+			),
+		);
 		if ( null === $unit->seat_limit ) {
-			printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Seats', 'rooster-lms' ), esc_html__( 'No seat pool of its own', 'rooster-lms' ) );
-			printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Learners', 'rooster-lms' ), esc_html( Format::number( $learners ) ) );
+			$facts[] = array(
+				'label' => __( 'Seats', 'rooster-lms' ),
+				'value' => __( 'No seat pool of its own', 'rooster-lms' ),
+			);
+			$facts[] = array(
+				'label' => __( 'Learners', 'rooster-lms' ),
+				'value' => Format::number( $learners ),
+			);
 		} else {
-			$free = max( 0, $unit->seat_limit - $learners );
-			printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Seats', 'rooster-lms' ), esc_html( Format::number( $unit->seat_limit ) ) );
-			printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Learners', 'rooster-lms' ), esc_html( Format::number( $learners ) ) );
-			printf( '<tr><th scope="row">%1$s</th><td>%2$s%3$s</td></tr>', esc_html_x( 'Free', 'free seats of a seat pool', 'rooster-lms' ), esc_html( Format::number( $free ) ), 0 === $free ? ' ' . wp_kses( Ui::badge( __( 'Full', 'rooster-lms' ), 'destructive sm' ), Kses::admin() ) : '' );
+			$free    = max( 0, $unit->seat_limit - $learners );
+			$facts[] = array(
+				'label' => __( 'Seats', 'rooster-lms' ),
+				'value' => Format::number( $unit->seat_limit ),
+			);
+			$facts[] = array(
+				'label' => __( 'Learners', 'rooster-lms' ),
+				'value' => Format::number( $learners ),
+			);
+			$facts[] = array(
+				'label' => _x( 'Free', 'free seats of a seat pool', 'rooster-lms' ),
+				'html'  => esc_html( Format::number( $free ) ) . ( 0 === $free ? ' ' . Ui::badge( __( 'Full', 'rooster-lms' ), 'destructive sm' ) : '' ),
+			);
 		}
-		printf( '<tr><th scope="row">%1$s</th><td>%2$s</td></tr>', esc_html__( 'Nested in', 'rooster-lms' ), esc_html( self::nested_in( $unit, $org->seat_limit ) ) );
-		echo '</tbody></table>';
+		$facts[] = array(
+			'label' => __( 'Nested in', 'rooster-lms' ),
+			'value' => self::nested_in( $unit, $org->seat_limit ),
+		);
+		echo wp_kses( self::facts_html( $facts ), Kses::admin() );
 		Card::close();
 		Card::open( self::PAGE, 'pool', array( 'pin' => false ) );
 		$footer = '';
@@ -269,6 +292,17 @@ final class SeatPoolsPage {
 		}
 		$scope = ScreenScope::unit_scope( $unit->org_id );
 		return null === $scope || array() !== array_intersect( $scope, Services::org_unit_repo()->ancestor_ids( $unit->id ) );
+	}
+
+	private static function facts_html( array $facts ): string {
+		if ( class_exists( '\Rooster\Admin\Ui' ) ) {
+			return \Rooster\Admin\Ui::facts( $facts, array( 'class' => 'rooster-lms-seat-pool-figures' ) );
+		}
+		$html = '';
+		foreach ( $facts as $fact ) {
+			$html .= '<dt>' . esc_html( $fact['label'] ) . '</dt><dd>' . ( $fact['html'] ?? esc_html( $fact['value'] ?? '' ) ) . '</dd>';
+		}
+		return '<dl class="rooster-lms-seat-pool-figures">' . $html . '</dl>';
 	}
 
 	private static function nested_in( OrgUnit $unit, ?int $org_seats ): string {

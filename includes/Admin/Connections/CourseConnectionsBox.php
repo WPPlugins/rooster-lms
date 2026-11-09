@@ -212,13 +212,13 @@ final class CourseConnectionsBox {
 			$rest  = max( count( $names ), (int) $count ) - min( count( $names ), $limit );
 			if ( $rest > 0 ) {
 				/* translators: %s: number of further items. */
-				$text = sprintf( _n( 'and %s more', 'and %s more', $rest, 'rooster-lms' ), Format::number( $rest ) );
+				$text = sprintf( _n( 'and %s other', 'and %s others', $rest, 'rooster-lms' ), Format::number( $rest ) );
 				if ( $details && count( $names ) > $limit ) {
 					$html .= '<details class="rooster-lms-connections__more"><summary>' . esc_html( $text ) . '</summary>' . self::names_list( array_slice( $names, $limit ) );
 					$left  = (int) $count - count( $names );
 					if ( $left > 0 ) {
 						/* translators: %s: number of further items. */
-						$html .= '<p class="rooster-lms-muted">' . esc_html( sprintf( _n( 'and %s more', 'and %s more', $left, 'rooster-lms' ), Format::number( $left ) ) ) . '</p>';
+						$html .= '<p class="rooster-lms-muted">' . esc_html( sprintf( _n( 'and %s other', 'and %s others', $left, 'rooster-lms' ), Format::number( $left ) ) ) . '</p>';
 					}
 					$html .= '</details>';
 				} else {

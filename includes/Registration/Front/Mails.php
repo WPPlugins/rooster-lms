@@ -103,8 +103,7 @@ final class Mails {
 	}
 
 	private static function hello( string $first ): string {
-		/* translators: %s: the recipient's first name. */
-		$text = '' !== trim( $first ) ? sprintf( __( 'Hello %s,', 'rooster-lms' ), trim( $first ) ) : __( 'Hello,', 'rooster-lms' );
+		$text = \RoosterLMS\I18n\Greeting::hello( $first );
 		return '<h2 style="font-family:Arial,Helvetica,sans-serif;margin:0 0 16px;font-size:20px;color:#1d2327;">' . esc_html( $text ) . '</h2>';
 	}
 

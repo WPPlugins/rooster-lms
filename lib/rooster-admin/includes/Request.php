@@ -46,6 +46,15 @@ final class Request {
 	}
 
 	public static function view_data( Registry $registry ): array {
+		return array(
+			'nonce' => wp_create_nonce( self::VIEW_ACTION ),
+			'pages' => self::pages( $registry ),
+			'admin' => (string) wp_parse_url( admin_url(), PHP_URL_PATH ),
+			'ok'    => self::view_ok(),
+		);
+	}
+
+	public static function pages( Registry $registry ): array {
 		$pages = array();
 		foreach ( $registry->products() as $product ) {
 			$pages[] = (string) ( $product['home']['slug'] ?? '' );
@@ -53,12 +62,7 @@ final class Request {
 		foreach ( $registry->visible( null ) as $entry ) {
 			$pages[] = (string) ( $entry['args']['page'] ?? '' );
 		}
-		return array(
-			'nonce' => wp_create_nonce( self::VIEW_ACTION ),
-			'pages' => array_values( array_unique( array_filter( $pages ) ) ),
-			'admin' => (string) wp_parse_url( admin_url(), PHP_URL_PATH ),
-			'ok'    => self::view_ok(),
-		);
+		return array_values( array_unique( array_filter( $pages ) ) );
 	}
 
 	public static function view_ok(): bool {

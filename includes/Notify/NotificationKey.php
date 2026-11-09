@@ -31,6 +31,8 @@ enum NotificationKey: string {
 	case STAFF_TO_GRADE = 'staff_to_grade';
 	case QUIZ_REPORT_NEW      = 'quiz_report_new';
 	case QUIZ_REPORT_ANSWERED = 'quiz_report_answered';
+	case ENROL_REQUEST_NEW     = 'enrol_request_new';
+	case ENROL_REQUEST_DECIDED = 'enrol_request_decided';
 
 	public function setting(): string {
 		return match ( $this ) {
@@ -51,6 +53,7 @@ enum NotificationKey: string {
 			self::PLACEMENT_CHANGED, self::PROMOTION_COMPLETED => '',
 			self::STAFF_TO_GRADE => '',
 			self::QUIZ_REPORT_NEW, self::QUIZ_REPORT_ANSWERED => '',
+			self::ENROL_REQUEST_NEW, self::ENROL_REQUEST_DECIDED => '',
 		};
 	}
 
@@ -63,6 +66,8 @@ enum NotificationKey: string {
 			self::STAFF_TO_GRADE => __( 'to the people who may grade the course\'s work, switched in the notification centre', 'rooster-lms' ),
 			self::QUIZ_REPORT_NEW => __( 'to the people who may grade the quiz, switched in the notification centre', 'rooster-lms' ),
 			self::QUIZ_REPORT_ANSWERED => __( 'to the learner who reported the problem, switched in the notification centre', 'rooster-lms' ),
+			self::ENROL_REQUEST_NEW => __( 'to the people who may approve the request, switched in the notification centre', 'rooster-lms' ),
+			self::ENROL_REQUEST_DECIDED => __( 'to the learner who asked to join, switched in the notification centre', 'rooster-lms' ),
 			default => '',
 		};
 	}
@@ -76,11 +81,15 @@ enum NotificationKey: string {
 	}
 
 	public function is_digest(): bool {
-		return self::PROGRAMME_CHANGED === $this || self::JOB_ROLE_CHANGED === $this || $this->is_staff() || self::QUIZ_REPORT_NEW === $this;
+		return self::PROGRAMME_CHANGED === $this || self::JOB_ROLE_CHANGED === $this || $this->is_staff() || self::QUIZ_REPORT_NEW === $this || self::ENROL_REQUEST_NEW === $this;
 	}
 
 	public function is_report(): bool {
 		return self::QUIZ_REPORT_NEW === $this || self::QUIZ_REPORT_ANSWERED === $this;
+	}
+
+	public function is_request(): bool {
+		return self::ENROL_REQUEST_NEW === $this || self::ENROL_REQUEST_DECIDED === $this;
 	}
 
 	public function is_staff(): bool {
@@ -117,6 +126,8 @@ enum NotificationKey: string {
 			self::STAFF_TO_GRADE => __( 'Work waiting for a grade', 'rooster-lms' ),
 			self::QUIZ_REPORT_NEW => __( 'A learner reported a problem with a quiz', 'rooster-lms' ),
 			self::QUIZ_REPORT_ANSWERED => __( 'Your problem report was answered', 'rooster-lms' ),
+			self::ENROL_REQUEST_NEW => __( 'A learner asked to join a course', 'rooster-lms' ),
+			self::ENROL_REQUEST_DECIDED => __( 'Your request to join a course was answered', 'rooster-lms' ),
 		};
 	}
 }

@@ -66,7 +66,7 @@ final class NotificationsPage {
 
 	private function render_counts(): void {
 		$counts = self::counts();
-		Card::open( self::PAGE, 'counts' );
+		Card::open( self::PAGE, 'counts', array( 'flush' => true ) );
 		$head = array( __( 'E-mail', 'rooster-lms' ) );
 		foreach ( NotificationStatus::cases() as $status ) {
 			$head[] = new Column( 'status_' . $status->value, self::status_label( $status ), false, 'end' );
@@ -83,7 +83,6 @@ final class NotificationsPage {
 		$due = self::due_count();
 		/* translators: %s: number of e-mails. */
 		$due_text = sprintf( _n( '%s e-mail is due now.', '%s e-mails are due now.', $due, 'rooster-lms' ), number_format_i18n( $due ) );
-		echo '<p>' . esc_html( $due_text ) . '</p>';
 		$confirm = Ui::confirm( __( 'Send every due e-mail now?', 'rooster-lms' ) . ' ' . $due_text, __( 'Send due now', 'rooster-lms' ), false );
 		echo wp_kses( $confirm['dialog'], Kses::admin() );
 		Card::footer();
@@ -100,6 +99,7 @@ final class NotificationsPage {
 			Kses::admin()
 		);
 		echo ' <span class="description">' . esc_html__( 'Due e-mails are sent in the background too; this sends up to 50 at once.', 'rooster-lms' ) . '</span></form>';
+		Card::note( $due_text );
 		Card::close();
 	}
 

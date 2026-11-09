@@ -28,6 +28,7 @@ final class Cleanup {
 		Services::course_details()->delete_course( $course_id );
 		FaqLinks::remove_target( FaqTarget::COURSE, $course_id );
 		Services::external_courses()->course_deleted( $course_id );
+		\RoosterLMS\Enrolment\EnrolRequests::course_deleted( $course_id );
 		PageTemplates::forget();
 	}
 

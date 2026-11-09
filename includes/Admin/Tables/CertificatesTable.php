@@ -3,10 +3,10 @@
 namespace RoosterLMS\Admin\Tables;
 
 use RoosterLMS\Admin\AdminModule;
-use RoosterLMS\Admin\AdminPost;
 use RoosterLMS\Admin\CurriculumMetaBox;
 use RoosterLMS\Admin\LivePage;
 use RoosterLMS\Admin\QuizScreens;
+use RoosterLMS\Admin\RowActions;
 use RoosterLMS\Blocks\LiveMarkup;
 use RoosterLMS\Certificates\Certificate;
 use RoosterLMS\Certificates\CertificateCode;
@@ -96,7 +96,7 @@ final class CertificatesTable extends AdminTable {
 
 	private function courses(): array {
 		if ( null === $this->courses ) {
-			$this->courses = Services::posts()->titles( ObjectType::COURSE, Services::course_repo()->active_ids( CurriculumMetaBox::COURSE_LIMIT ), Switcher::current() );
+			$this->courses = Services::posts()->titles( ObjectType::COURSE, Services::course_repo()->reportable_ids( CurriculumMetaBox::COURSE_LIMIT ), Switcher::current() );
 		}
 		return $this->courses;
 	}
@@ -278,16 +278,17 @@ final class CertificatesTable extends AdminTable {
 		if ( $events ) {
 			$extra['tab'] = 'events';
 		}
-		$form   = AdminPost::form( $action, $row->id, $extra, 'rooster-lms-inline-form' )
-			. Ui::button(
-				$revoked ? __( 'Restore', 'rooster-lms' ) : __( 'Revoke', 'rooster-lms' ),
-				'secondary',
-				array(
-					'type'                     => 'submit',
-					'size'                     => 'sm',
-					'data-rooster-lms-confirm' => $revoked ? __( 'Restore this certificate?', 'rooster-lms' ) : __( 'Revoke this certificate? Verification by its code will show it as revoked.', 'rooster-lms' ),
-				)
-			) . '</form>';
+		$form   = RowActions::html(
+			array(
+				RowActions::action(
+					$revoked ? __( 'Restore', 'rooster-lms' ) : __( 'Revoke', 'rooster-lms' ),
+					$action,
+					$row->id,
+					$extra,
+					$revoked ? __( 'Restore this certificate?', 'rooster-lms' ) : __( 'Revoke this certificate? Verification by its code will show it as revoked.', 'rooster-lms' )
+				),
+			)
+		);
 		$tone   = 'valid' === $row->status() ? 'success' : ( 'revoked' === $row->status() ? 'destructive' : 'warning' );
 		$status = Ui::kit_badge( $row->status_label(), $tone . ' sm' ) ?? '<span class="rooster-lms-badge rooster-lms-badge--sm rooster-lms-badge--' . esc_attr( $tone ) . '">' . esc_html( $row->status_label() ) . '</span>';
 		$code   = '<a href="' . esc_url( Services::certificate_renderer()->print_url( $row ) ) . '"><code>' . esc_html( CertificateCode::display( $row->code ) ) . '</code></a>';

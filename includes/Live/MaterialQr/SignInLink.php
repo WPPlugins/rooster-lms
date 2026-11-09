@@ -134,17 +134,21 @@ final class SignInLink {
 			return false;
 		}
 		set_transient( $rate, 1, self::RATE );
-		$link     = self::link( (int) $user->ID, $to );
-		$switched = switch_to_user_locale( (int) $user->ID );
-		$site     = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
-		/* translators: %s: site name. */
-		$subject = sprintf( __( '[%s] Your sign-in link', 'rooster-lms' ), $site );
-		$body    = __( 'Open this link to sign in and go back to what you scanned:', 'rooster-lms' ) . "\n\n" . $link . "\n\n"
-			. __( 'The link works once, for 15 minutes. If you did not ask for it, ignore this e-mail.', 'rooster-lms' ) . "\n";
-		if ( $switched ) {
-			restore_previous_locale();
-		}
-		return (bool) wp_mail( (string) $user->user_email, $subject, $body );
+		$link = self::link( (int) $user->ID, $to );
+		$lang = Services::notifier()->language_of( (int) $user->ID, 0 );
+		return (bool) \RoosterLMS\I18n\Switcher::with(
+			$lang,
+			static function () use ( $user, $link, $lang ): bool {
+				$site = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
+				/* translators: %s: site name. */
+				$subject = sprintf( __( '[%s] Your sign-in link', 'rooster-lms' ), $site );
+				$p       = static fn( string $text, string $style = 'margin:0 0 12px;' ): string => '<p style="' . $style . '">' . esc_html( $text ) . '</p>';
+				$body    = $p( __( 'Open this link to sign in and go back to what you scanned:', 'rooster-lms' ) )
+					. '<p style="margin:16px 0 20px;"><a data-rl-notrack="1" href="' . esc_url( $link ) . '" style="display:inline-block;padding:10px 18px;border-radius:6px;background:#2a69b8;color:#ffffff;text-decoration:none;font-weight:600;">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>'
+					. $p( __( 'The link works once, for 15 minutes. If you did not ask for it, ignore this e-mail.', 'rooster-lms' ), 'margin:16px 0 0;font-size:12px;color:#646970;' );
+				return Services::notifier()->deliver( (string) $user->user_email, $subject, Services::branded_renderer()->render( 0, $lang, $subject, $body ), 0, $lang );
+			}
+		);
 	}
 
 	private static function take( string $name, int $limit ): bool {

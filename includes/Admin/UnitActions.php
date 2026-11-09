@@ -33,7 +33,7 @@ final class UnitActions {
 		$back   = AdminPost::back( self::tab_of( $id ) );
 		$result = AdminPost::attempt(
 			static function () use ( $id ): string {
-				Services::org_units()->restore( $id, AdminPost::actor(), Request::int( 'type_id' ) );
+				Services::org_units()->restore( $id, AdminPost::actor(), Request::posted_int( 'type_id' ) );
 				return 'object_restored';
 			},
 			Notices::in_mode( self::REASONS, self::type_mode_of( $id ) )

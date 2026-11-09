@@ -32,6 +32,8 @@ final class MessagesModule {
 		add_action( 'rooster_lms_message_template_changed', array( ReminderScheduler::class, 'template_changed' ), 10, 2 );
 		add_action( ReminderScheduler::REARM, array( ReminderScheduler::class, 'rearm' ), 10, 1 );
 		add_action( Sender::DEFERRED, array( Sender::class, 'run_deferred' ), 10, 4 );
+		add_action( 'rooster_lms_user_purging', array( ErasedQueue::class, 'on_purging' ), 10, 2 );
+		add_action( 'rooster_lms_user_purged', array( ErasedQueue::class, 'on_purged' ), 10, 3 );
 		add_action( 'update_option_' . Settings::OPTION, array( Seeder::class, 'mirror_settings' ), 10, 2 );
 		add_action( 'add_option_' . Settings::OPTION, array( Seeder::class, 'mirror_added' ), 10, 2 );
 		add_filter( 'rooster_lms_live_trainer_panels', array( RemindersView::class, 'trainer_panel' ), 10, 2 );
@@ -84,6 +86,7 @@ final class MessagesModule {
 		Renderer::reset();
 		Catalog::forget();
 		Placeholders::forget();
+		ErasedQueue::reset();
 	}
 
 	public static function uninstall(): void {

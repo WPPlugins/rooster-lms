@@ -112,6 +112,16 @@ final class ImportService {
 		return null === $row ? null : Run::from_row( $row );
 	}
 
+	public function finished( string $source ): ?Run {
+		foreach ( Db::rows( 'SELECT * FROM %i WHERE kind = %s AND status IN (%d, %d) ORDER BY id DESC LIMIT 20', Db::table( 'runs' ), 'import:' . $source, RunStatus::DONE->value, RunStatus::FAILED->value ) as $row ) {
+			$run = Run::from_row( $row );
+			if ( RunStatus::DONE === $run->status || $run->ended_with_errors() ) {
+				return $run;
+			}
+		}
+		return null;
+	}
+
 	public function active( string $source ): ?Run {
 		$row = Db::row(
 

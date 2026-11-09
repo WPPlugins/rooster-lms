@@ -97,6 +97,29 @@ td > .rooster-admin-saved {
 	}
 }
 
+/* ── An action's outcome (States::outcome(), 0.84.2): the short line beside a button that a script writes the result
+   into; its tone is data-tone, the tone's text ink; none is the secondary ink of what is pending or neutral ── */
+.rooster-admin-outcome {
+	@apply text-xs font-medium text-secondary-foreground;
+}
+
+.rooster-admin-field__control > .rooster-admin-outcome,
+td > .rooster-admin-outcome {
+	@apply ms-2.5 align-middle;
+}
+
+.rooster-admin-outcome[data-tone="success"] {
+	@apply text-success-foreground;
+}
+
+.rooster-admin-outcome[data-tone="warning"] {
+	@apply text-warning-soft-foreground;
+}
+
+.rooster-admin-outcome[data-tone="destructive"] {
+	@apply text-destructive-foreground;
+}
+
 /* A card's form (States::form()): its blocks keep the body's rhythm (FR14); what is never seen takes none. */
 .rooster-admin-card__body > .rooster-admin-form > * {
 	@apply my-0;

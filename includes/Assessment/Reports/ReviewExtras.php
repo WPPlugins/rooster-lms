@@ -86,15 +86,19 @@ final class ReviewExtras {
 		}
 		$rows[] = array( __( 'Flags', 'rooster-lms' ), array() === $marks ? __( 'None', 'rooster-lms' ) : implode( ', ', $marks ) );
 		$why    = self::why( $q, $stored, $flags, $imported, $shown, $current );
-		$h      = '<details class="rooster-lms-answer-details" data-rl-answer-details="' . esc_attr( (string) $q->id ) . '"><summary>' . esc_html__( 'Answer details', 'rooster-lms' ) . '</summary>';
-		if ( '' !== $why ) {
-			$h .= '<p class="rooster-lms-answer-details__why">' . esc_html( $why ) . '</p>';
-		}
-		$h .= '<dl class="rooster-lms-answer-details__list">';
+		$h      = '' !== $why ? '<p class="rooster-lms-answer-details__why">' . esc_html( $why ) . '</p>' : '';
+		$h     .= '<dl class="rooster-lms-answer-details__list">';
 		foreach ( $rows as $row ) {
 			$h .= '<dt>' . esc_html( $row[0] ) . '</dt><dd>' . esc_html( $row[1] ) . '</dd>';
 		}
-		return $h . '</dl></details>';
+		return \RoosterLMS\UI\Fold::html(
+			__( 'Answer details', 'rooster-lms' ),
+			$h . '</dl>',
+			array(
+				'class' => 'rooster-lms-answer-details',
+				'attrs' => array( 'data-rl-answer-details' => (string) $q->id ),
+			)
+		);
 	}
 
 	private static function why( QuestionView $q, array $stored, int $flags, bool $imported, int $shown, ?int $current ): string {
@@ -180,8 +184,7 @@ final class ReviewExtras {
 	public static function correction_form( Attempt $a, QuestionView $q, array $stored, QuestionKey $key, float $max, int $report_id ): string {
 		$base   = 'rl-correct-' . $q->id;
 		$editor = ! in_array( $key->type, array( QuestionType::ESSAY, QuestionType::RATING ), true );
-		$h      = '<details class="rooster-lms-correct" data-rl-correct="' . esc_attr( (string) $q->id ) . '"><summary>' . esc_html__( 'Correct this answer', 'rooster-lms' ) . '</summary>';
-		$h     .= AdminPost::form(
+		$h      = AdminPost::form(
 			self::CORRECT_ACTION,
 			$a->id,
 			array(
@@ -251,7 +254,14 @@ final class ReviewExtras {
 		$h .= self::verdict_fields( $base, 'verdict', 'points', '', $max, $max );
 		$h .= '</fieldset>';
 		$h .= self::closing_fields( $base . '-reason', __( 'Reason (required for a manual verdict; the learner sees it)', 'rooster-lms' ), __( 'The attempt\'s score and result are recomputed under the rules it was taken with. A newly passed quiz completes its lesson; nothing is ever uncompleted.', 'rooster-lms' ), __( 'Save the correction', 'rooster-lms' ) );
-		return $h . '</form></details>';
+		return \RoosterLMS\UI\Fold::html(
+			__( 'Correct this answer', 'rooster-lms' ),
+			$h . '</form>',
+			array(
+				'class' => 'rooster-lms-correct',
+				'attrs' => array( 'data-rl-correct' => (string) $q->id ),
+			)
+		);
 	}
 
 	private static function verdict_fields( string $base, string $verdict, string $points, string $blank, float $max, float $value ): string {

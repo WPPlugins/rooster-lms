@@ -83,55 +83,46 @@ final class AdminPage {
 			)
 		);
 		if ( $missing ) {
-			Page::open(
-				self::PAGE,
-				array(
-					'class'   => 'rooster-lms-registration-admin',
-					'pin'     => false,
-					'actions' => $back,
-				)
+			$opts = array(
+				'class'   => 'rooster-lms-registration-admin',
+				'pin'     => false,
+				'actions' => $back,
 			);
 		} elseif ( null !== $form ) {
-			Page::open(
-				self::PAGE,
-				array(
-					'class'   => 'rooster-lms-registration-admin',
-					'record'  => $form->name,
-					'meta'    => $form->is_default ? Ui::badge( __( 'Default', 'rooster-lms' ) ) : '',
-					'desc'    => '',
-					'actions' => $back,
-				)
+			$opts = array(
+				'class'   => 'rooster-lms-registration-admin',
+				'record'  => $form->name,
+				'meta'    => $form->is_default ? Ui::badge( __( 'Default', 'rooster-lms' ) ) : '',
+				'desc'    => '',
+				'actions' => $back,
 			);
 		} elseif ( $new ) {
-			Page::open(
-				self::PAGE,
-				array(
-					'class'   => 'rooster-lms-registration-admin',
-					'entry'   => 'new_registration_form',
-					'pin'     => false,
-					'actions' => $back,
-				)
+			$opts = array(
+				'class'   => 'rooster-lms-registration-admin',
+				'entry'   => 'new_registration_form',
+				'pin'     => false,
+				'actions' => $back,
 			);
 		} else {
-			Page::open(
-				self::PAGE,
-				array(
-					'class'   => 'rooster-lms-registration-admin',
-					'actions' => Ui::button(
-						__( 'Add form', 'rooster-lms' ),
-						'primary',
-						array(
-							'href' => self::url( array( 'new' => 1 ) ),
-							'size' => 'sm',
-						)
-					),
-				)
+			$opts = array(
+				'class'   => 'rooster-lms-registration-admin',
+				'actions' => Ui::button(
+					__( 'Add form', 'rooster-lms' ),
+					'primary',
+					array(
+						'href' => self::url( array( 'new' => 1 ) ),
+						'size' => 'sm',
+					)
+				),
 			);
 		}
+		Page::open( self::PAGE, array( 'board' => false ) + $opts );
 		echo wp_kses( $this->notice(), Kses::admin() );
 		if ( ! get_option( 'users_can_register' ) ) {
-			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'WordPress\'s "Anyone can register" setting is off, so the register form shows "Registration is closed". Turn it on in Settings → General to open registration.', 'rooster-lms' ) . ' <a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Open Settings → General', 'rooster-lms' ) . '</a></p></div>';
+			$closed = esc_html__( 'WordPress\'s "Anyone can register" setting is off, so the register form shows "Registration is closed". Turn it on in Settings → General to open registration.', 'rooster-lms' ) . ' <a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Open Settings → General', 'rooster-lms' ) . '</a>';
+			echo wp_kses( Ui::kit_markup() ? \Rooster\Admin\Ui::notice( $closed, 'warning' ) : '<div class="notice notice-warning inline"><p>' . $closed . '</p></div>', Kses::admin() );
 		}
+		Page::board_at_first_card( self::PAGE, $opts );
 		if ( $missing ) {
 			Card::open( self::PAGE, 'form', array( 'pin' => false ) );
 			Card::empty_state( __( 'This form does not exist.', 'rooster-lms' ), __( 'It may have been archived or deleted.', 'rooster-lms' ), $back );
@@ -211,7 +202,7 @@ final class AdminPage {
 	}
 
 	public function archive_form(): void {
-		if ( AdminRequest::has( AdminRequest::ID_FIELD ) ) {
+		if ( AdminRequest::is_link() ) {
 			RowHandlers::row(
 				'rooster_lms_registration_archive',
 				AdminModule::SETTINGS_CAP,
@@ -520,7 +511,14 @@ final class AdminPage {
 		echo wp_kses( self::in_form( Card::rows_html( $rows ) ), Kses::admin() );
 		Card::close();
 
-		Card::open( self::PAGE, 'fields', array( 'pin' => false ) );
+		Card::open(
+			self::PAGE,
+			'fields',
+			array(
+				'pin'   => false,
+				'flush' => true,
+			)
+		);
 		$body = '';
 		foreach ( $fields as $field ) {
 			$key  = $field['key'];
@@ -560,7 +558,14 @@ final class AdminPage {
 		);
 		Card::close();
 
-		Card::open( self::PAGE, 'consents', array( 'pin' => false ) );
+		Card::open(
+			self::PAGE,
+			'consents',
+			array(
+				'pin'   => false,
+				'flush' => true,
+			)
+		);
 		$body = '';
 		foreach ( $consents as $key => $consent ) {
 			$name = 'consents[' . $key . ']';

@@ -76,7 +76,7 @@ final class SellBox {
 		if ( null === $course ) {
 			return '';
 		}
-		$html  = '<div class="rooster-lms-sell" data-rl-sell data-rl-sell-url="' . esc_url( admin_url( 'admin-post.php' ) ) . '"'
+		$html  = '<div class="rooster-lms-admin rooster-lms-sell" data-rl-sell data-rl-sell-url="' . esc_url( admin_url( 'admin-post.php' ) ) . '"'
 			. ' data-rl-sell-action="' . esc_attr( self::ACTION ) . '" data-rl-sell-nonce="' . esc_attr( wp_create_nonce( self::NONCE ) ) . '"'
 			. ' data-rl-sell-course="' . esc_attr( (string) $course_id ) . '" data-rl-sell-post="' . esc_attr( (string) $post_id ) . '">';
 		$html .= self::notice_html();
@@ -180,19 +180,31 @@ final class SellBox {
 			/* translators: %d: number of days. */
 			: sprintf( _n( '%d day', '%d days', $offer->access_days, 'rooster-lms' ), $offer->access_days );
 		$state = OfferState::ACTIVE === $offer->state ? __( 'On sale', 'rooster-lms' ) : __( 'Paused', 'rooster-lms' );
+		if ( $offer->is_course_based() && true === \RoosterLMS\Domain\Services::course_repo()->get( $offer->target_id )?->is_archived() ) {
+			$state = __( 'Not on sale: the course is archived', 'rooster-lms' );
+		}
 		$acts  = '';
 		if ( $editable ) {
-			$acts .= sprintf(
-				'<button type="button" class="button button-small" data-rl-sell-op="state" data-rl-sell-offer="%1$d" data-rl-sell-value="%2$s">%3$s</button> ',
-				$offer->id,
-				OfferState::ACTIVE === $offer->state ? 'paused' : 'active',
-				esc_html( OfferState::ACTIVE === $offer->state ? __( 'Pause', 'rooster-lms' ) : __( 'Resume', 'rooster-lms' ) )
-			);
-			$acts .= sprintf(
-				'<button type="button" class="button-link button-link-delete" data-rl-sell-op="delete" data-rl-sell-offer="%1$d" data-rl-sell-confirm="%2$s">%3$s</button>',
-				$offer->id,
-				esc_attr__( 'Remove this offer? The product stays; it simply stops giving the course.', 'rooster-lms' ),
-				esc_html__( 'Remove', 'rooster-lms' )
+			$acts .= \RoosterLMS\UI\Ui::button(
+				OfferState::ACTIVE === $offer->state ? __( 'Pause', 'rooster-lms' ) : __( 'Resume', 'rooster-lms' ),
+				'secondary',
+				array(
+					'size'               => 'sm',
+					'data-rl-sell-op'    => 'state',
+					'data-rl-sell-offer' => (string) $offer->id,
+					'data-rl-sell-value' => OfferState::ACTIVE === $offer->state ? 'paused' : 'active',
+				)
+			) . ' ';
+			$acts .= \RoosterLMS\UI\Ui::button(
+				__( 'Remove', 'rooster-lms' ),
+				'dim',
+				array(
+					'size'                 => 'sm',
+					'class'                => 'rooster-lms-button--destructive',
+					'data-rl-sell-op'      => 'delete',
+					'data-rl-sell-offer'   => (string) $offer->id,
+					'data-rl-sell-confirm' => __( 'Remove this offer? The product stays; it simply stops giving the course.', 'rooster-lms' ),
+				)
 			);
 		} else {
 			$acts = '<span class="description">' . esc_html__( 'Read only', 'rooster-lms' ) . '</span>';
@@ -228,7 +240,7 @@ final class SellBox {
 			. '<label>' . esc_html( sprintf( __( 'Price (%s)', 'rooster-lms' ), html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES ) ) ) . ' <input type="text" inputmode="decimal" size="8" data-rl-sell-field="price" /></label> '
 			. '<label>' . esc_html__( 'Tax class', 'rooster-lms' ) . ' <select data-rl-sell-field="tax_class">' . $options . '</select></label> '
 			. '<label>' . esc_html__( 'Access days', 'rooster-lms' ) . ' <input type="number" min="1" max="36500" size="6" data-rl-sell-field="access_days" placeholder="' . esc_attr__( 'no end', 'rooster-lms' ) . '" /></label> '
-			. '<button type="button" class="button button-primary" data-rl-sell-op="create">' . esc_html__( 'Create product', 'rooster-lms' ) . '</button>'
+			. \RoosterLMS\UI\Ui::button( __( 'Create product', 'rooster-lms' ), 'primary', array( 'data-rl-sell-op' => 'create' ) )
 			. '</p><p class="description">' . esc_html__( 'A virtual product named after the course; its stock follows the remaining places when the course has a capacity. Prices are entered as your shop enters prices (with or without tax).', 'rooster-lms' ) . '</p>';
 	}
 
@@ -240,7 +252,7 @@ final class SellBox {
 		return '<h4>' . esc_html__( 'Link existing product', 'rooster-lms' ) . '</h4><p class="rooster-lms-sell__fields">'
 			. '<label>' . esc_html__( 'Product', 'rooster-lms' ) . ' <select data-rl-sell-field="line"><option value="">' . esc_html__( '— Choose —', 'rooster-lms' ) . '</option>' . $options . '</select></label> '
 			. '<label>' . esc_html__( 'Access days', 'rooster-lms' ) . ' <input type="number" min="1" max="36500" size="6" data-rl-sell-field="access_days" placeholder="' . esc_attr__( 'no end', 'rooster-lms' ) . '" /></label> '
-			. '<button type="button" class="button" data-rl-sell-op="link">' . esc_html__( 'Link product', 'rooster-lms' ) . '</button></p>';
+			. \RoosterLMS\UI\Ui::button( __( 'Link product', 'rooster-lms' ), 'secondary', array( 'data-rl-sell-op' => 'link' ) ) . '</p>';
 	}
 
 	public static function product_choices(): array {

@@ -110,6 +110,8 @@ final class CategoryTreePage {
 			if ( $build['rtl'] ) {
 				wp_style_add_data( self::SCRIPT, 'rtl', 'replace' );
 			}
+			$taxonomy = CategoryTaxonomy::from_slug( Request::tab( Request::CATEGORY_TABS ) ) ?? CategoryTaxonomy::COURSE;
+			wp_add_inline_style( self::SCRIPT, '#' . self::ROOT_ID . '{--rl-tree-rows:' . (int) self::row_count( $taxonomy ) . '}' );
 		}
 	}
 
@@ -152,12 +154,11 @@ final class CategoryTreePage {
 		$build = self::build();
 		if ( null !== $build ) {
 			printf(
-				'<div id="%1$s" class="rooster-lms-category-tree" data-taxonomy="%2$s" data-lang="%3$s" data-course-order="%4$d" data-objects-panel="%4$d" data-focus="%6$d" style="--rl-tree-rows: %5$d"></div>',
+				'<div id="%1$s" class="rooster-lms-category-tree" data-taxonomy="%2$s" data-lang="%3$s" data-course-order="%4$d" data-objects-panel="%4$d" data-focus="%5$d"></div>',
 				esc_attr( self::ROOT_ID ),
 				esc_attr( $taxonomy->slug() ),
 				esc_attr( Switcher::current() ),
 				CategoryTaxonomy::COURSE === $taxonomy ? 1 : 0,
-				(int) self::row_count( $taxonomy ),
 				absint( max( 0, Request::int( 'category' ) ) )
 			);
 			echo '<noscript>';
@@ -414,7 +415,7 @@ final class CategoryTreePage {
 		echo '<input type="hidden" name="taxonomy" value="' . esc_attr( $taxonomy->slug() ) . '" />';
 		wp_nonce_field( self::nonce_action( $action ) );
 		if ( '' !== $help ) {
-			echo '<p class="' . ( Ui::kit_markup() ? 'description' : 'rooster-lms-field__help' ) . '">' . esc_html( $help ) . '</p>';
+			echo wp_kses( Ui::guidance( $help, array( 'question' => __( 'What does it do?', 'rooster-lms' ) ) ), Kses::admin() );
 		}
 		echo '</form>';
 	}

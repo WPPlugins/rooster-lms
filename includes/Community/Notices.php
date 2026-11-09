@@ -30,6 +30,23 @@ final class Notices {
 
 	public static function register(): void {
 		add_filter( 'rooster_lms_message_catalog', array( self::class, 'catalog' ) );
+		add_filter( 'rooster_lms_message_placeholder_value', array( self::class, 'details' ), 10, 3 );
+	}
+
+	public static function details( $value, $name, $ctx ) {
+		if ( 'message.details' !== $name || '' !== (string) $value || ! $ctx instanceof Context ) {
+			return $value;
+		}
+		$notice = (string) ( $ctx->extra['notice'] ?? '' );
+		if ( self::QA_POSTED === $notice ) {
+			$url = $ctx->value( 'lesson.url' );
+			return '' === $url ? $value : Context::button( __( 'Open the lesson', 'rooster-lms' ), $url );
+		}
+		if ( self::REVIEW_POSTED === $notice ) {
+			$url = $ctx->value( 'course.url' );
+			return '' === $url ? $value : Context::button( __( 'See the course', 'rooster-lms' ), $url );
+		}
+		return $value;
 	}
 
 	public static function catalog( $entries ) {
@@ -94,6 +111,7 @@ final class Notices {
 				'course_id' => $course_id,
 				'unit_id'   => $unit_id,
 				'user_id'   => $user_id,
+				'notice'    => self::QA_POSTED,
 			)
 		);
 	}
@@ -104,6 +122,7 @@ final class Notices {
 			array(
 				'course_id' => $course_id,
 				'user_id'   => $user_id,
+				'notice'    => self::REVIEW_POSTED,
 			)
 		);
 	}

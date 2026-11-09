@@ -49,6 +49,7 @@ final class AdminTables {
 		AssignmentsTable::ID                              => AssignmentsTable::class,
 		QuizReportsTable::ID                              => QuizReportsTable::class,
 		CourseLearnersTable::ID                           => CourseLearnersTable::class,
+		EnrolRequestsTable::ID                            => EnrolRequestsTable::class,
 		\RoosterLMS\H5P\Admin\ContentsTable::ID           => \RoosterLMS\H5P\Admin\ContentsTable::class,
 	);
 

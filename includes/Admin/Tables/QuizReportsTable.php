@@ -63,14 +63,14 @@ final class QuizReportsTable extends AdminTable {
 	}
 
 	public function filters(): array {
-		$statuses = array( '' => __( 'Every status', 'rooster-lms' ) );
+		$statuses = array( '' => __( 'Any status', 'rooster-lms' ) );
 		foreach ( ReportStatus::cases() as $status ) {
 			$statuses[ $status->slug() ] = $status->label();
 		}
 		return array(
-			new Filter( 'status', __( 'Status', 'rooster-lms' ), $statuses ),
-			new Filter( 'quiz', __( 'Quiz', 'rooster-lms' ), $this->quiz_options() ),
-			new Filter( 'course', __( 'Course', 'rooster-lms' ), Screen::course_options( __( 'All courses', 'rooster-lms' ) ) ),
+			new Filter( 'course', __( 'Course', 'rooster-lms' ), Screen::course_options( __( 'All courses', 'rooster-lms' ) ), Filter::MULTI ),
+			new Filter( 'quiz', __( 'Quiz', 'rooster-lms' ), $this->quiz_options(), Filter::MULTI ),
+			new Filter( 'status', __( 'Status', 'rooster-lms' ), $statuses, Filter::MULTI ),
 		);
 	}
 
@@ -159,15 +159,21 @@ final class QuizReportsTable extends AdminTable {
 		if ( $one > 0 ) {
 			$where[] = SqlPart::of( 'r.id = %d', $one );
 		}
-		$status = ReportStatus::from_slug( (string) $q->filter( 'status' ) );
-		if ( null !== $status ) {
-			$where[] = SqlPart::of( 'r.status = %d', $status->value );
+		$statuses = array();
+		foreach ( $q->values( 'status' ) as $slug ) {
+			$status = ReportStatus::from_slug( $slug );
+			if ( null !== $status ) {
+				$statuses[] = $status->value;
+			}
 		}
-		if ( (int) $q->filter( 'quiz' ) > 0 ) {
-			$where[] = SqlPart::of( 'r.unit_id = %d', (int) $q->filter( 'quiz' ) );
-		}
-		if ( (int) $q->filter( 'course' ) > 0 ) {
-			$where[] = SqlPart::of( 'a.course_id = %d', (int) $q->filter( 'course' ) );
+		foreach ( array(
+			'r.status'    => $statuses,
+			'r.unit_id'   => $q->ints( 'quiz' ),
+			'a.course_id' => $q->ints( 'course' ),
+		) as $column => $ids ) {
+			if ( array() !== $ids ) {
+				$where[] = SqlPart::and_in( $column, $ids )->strip_prefix( ' AND ' );
+			}
 		}
 		if ( '' !== $q->search ) {
 			if ( ctype_digit( $q->search ) ) {
@@ -273,7 +279,8 @@ final class QuizReportsTable extends AdminTable {
 
 	public static function reply_button( array $row ): string {
 		$reply = (string) ( $row['reply'] ?? '' );
-		return '<button type="button" class="button-link rooster-lms-ma-reply-open" data-rl-ma-open="' . esc_attr( ReportsPage::REPLY_DIALOG ) . '" data-rl-ma-save="' . esc_attr( 'quiz-reports/' . (int) $row['id'] ) . '" data-rl-ma-method="PATCH" data-rl-ma-values="' . esc_attr( (string) wp_json_encode( array( 'reply' => $reply ) ) ) . '">'
+		$class = Ui::kit_markup() ? 'rooster-admin-table__action' : 'button-link';
+		return '<button type="button" class="' . esc_attr( $class ) . ' rooster-lms-ma-reply-open" data-rl-ma-open="' . esc_attr( ReportsPage::REPLY_DIALOG ) . '" data-rl-ma-save="' . esc_attr( 'quiz-reports/' . (int) $row['id'] ) . '" data-rl-ma-method="PATCH" data-rl-ma-values="' . esc_attr( (string) wp_json_encode( array( 'reply' => $reply ) ) ) . '">'
 			. esc_html( '' === $reply ? __( 'Reply…', 'rooster-lms' ) : __( 'Edit the reply…', 'rooster-lms' ) ) . '</button>';
 	}
 
@@ -301,7 +308,9 @@ final class QuizReportsTable extends AdminTable {
 			/* translators: %s: the beginning of the staff's reply. */
 			$cell .= '<p class="rooster-lms-ma-reply">' . esc_html( sprintf( __( 'Reply: %s', 'rooster-lms' ), Screen::excerpt( (string) $row['reply'], 160 ) ) ) . '</p>';
 		}
-		$cell  .= RowActions::html( self::actions( $row, null === $info ? '' : $info['uuid'] ) ) . self::reply_button( $row );
+		$line  = RowActions::html( self::actions( $row, null === $info ? '' : $info['uuid'] ) );
+		$reply = self::reply_button( $row );
+		$cell  .= Ui::kit_markup() && str_ends_with( $line, '</div>' ) ? substr( $line, 0, -strlen( '</div>' ) ) . $reply . '</div>' : $line . $reply;
 		$user   = (int) $row['user_id'];
 		$reason_cell = esc_html( $reason->label() );
 		if ( '' !== (string) $row['message'] ) {

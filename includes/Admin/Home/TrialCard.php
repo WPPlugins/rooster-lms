@@ -148,15 +148,21 @@ final class TrialCard {
 				)
 			);
 		}
-		return '<details class="rooster-lms-signup" id="rooster-lms-signup"><summary class="' . esc_attr( Ui::button_class( 'primary' ) ) . '">' . esc_html__( 'Start my free Pro trial →', 'rooster-lms' ) . '</summary><div class="rooster-lms-signup__body">'
-			. AdminPost::form( self::SIGNUP, 0, array(), 'rooster-lms-signup__form' )
+		return \RoosterLMS\UI\Fold::html(
+			__( 'Start my free Pro trial →', 'rooster-lms' ),
+			'<div class="rooster-lms-signup__body">' . AdminPost::form( self::SIGNUP, 0, array(), 'rooster-lms-signup__form' )
 			. Ui::kit_fields(
 				$f( 'email', __( 'E-mail', 'rooster-lms' ), 'email', (string) $user->user_email, 'email' )
 				. '<div class="rooster-lms-signup__row">' . $f( 'first_name', __( 'First name', 'rooster-lms' ), 'text', (string) $user->first_name, 'given-name' ) . $f( 'surname', __( 'Surname', 'rooster-lms' ), 'text', (string) $user->last_name, 'family-name' ) . '</div>'
 				. $f( 'company', __( 'Company', 'rooster-lms' ), 'text', (string) get_bloginfo( 'name' ), 'organization' )
 			)
 			. '<p class="rooster-lms-account__note">' . esc_html__( 'Sends this e-mail address, your name and company, this site\'s address and an install fingerprint to rooster.systems. It creates your free Rooster account, or adds the Rooster LMS Pro trial to the account this address already has, after you confirm the link it e-mails you. This site then connects by itself.', 'rooster-lms' ) . '</p>'
-			. '<p>' . Ui::button( __( 'Start my free trial', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) . '</p></form></div></details>';
+			. '<p>' . Ui::button( __( 'Start my free trial', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) . '</p></form></div>',
+			array(
+				'id'    => 'rooster-lms-signup',
+				'class' => 'rooster-lms-signup',
+			)
+		);
 	}
 
 	private static function signup_waiting(): string {
@@ -229,9 +235,16 @@ final class TrialCard {
 				. Ui::button( __( 'Disconnect', 'rooster-lms' ), 'ghost', array( 'href' => self::action_url( self::DISCONNECT ) ) );
 			return rooster_admin_card( '', $title, self::connected( false ), $opts + array( 'footer' => $footer ) );
 		}
-		$html      = '<details class="rooster-lms-account" id="' . esc_attr( StatusRows::ACCOUNT_ANCHOR ) . '"' . ( $connected ? ' open' : '' ) . '><summary><span class="rooster-lms-account__title">' . esc_html( $title ) . '</span> <span class="rooster-lms-account__hint">' . esc_html( $hint ) . '</span></summary><div class="rooster-lms-account__body">';
-		$html     .= $connected ? self::connected() : self::form();
-		return $html . '</div></details>';
+		return \RoosterLMS\UI\Fold::html(
+			$title,
+			'<div class="rooster-lms-account__body">' . ( $connected ? self::connected() : self::form() ) . '</div>',
+			array(
+				'id'    => StatusRows::ACCOUNT_ANCHOR,
+				'class' => 'rooster-lms-account',
+				'open'  => $connected,
+				'meta'  => '<span class="rooster-lms-account__hint">' . esc_html( $hint ) . '</span>',
+			)
+		);
 	}
 
 	private static function form( string $id = '' ): string {

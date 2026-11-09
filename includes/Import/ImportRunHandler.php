@@ -4,12 +4,13 @@ namespace RoosterLMS\Import;
 
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Jobs\Run;
+use RoosterLMS\Jobs\RunErrors;
 use RoosterLMS\Jobs\RunHandler;
 use RoosterLMS\Jobs\RunStatus;
 
 defined( 'ABSPATH' ) || exit;
 
-final class ImportRunHandler implements RunHandler {
+final class ImportRunHandler implements RunHandler, RunErrors {
 
 	private const LIMIT = 100;
 
@@ -94,6 +95,19 @@ final class ImportRunHandler implements RunHandler {
 				'phase'  => 'finalise',
 				'cursor' => $next,
 			);
+	}
+
+	public function errors( Run $run ): int {
+		if ( 'import' !== $this->kind || $run->dry_run ) {
+			return 0;
+		}
+		$n = 0;
+		foreach ( $run->totals as $step ) {
+			if ( is_array( $step ) && is_numeric( $step['failed'] ?? null ) ) {
+				$n += max( 0, (int) $step['failed'] );
+			}
+		}
+		return $n;
 	}
 
 	public function finish( Run $run, RunStatus $status ): void {

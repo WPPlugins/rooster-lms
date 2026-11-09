@@ -113,7 +113,7 @@ final class SkillsPage {
 			)
 		);
 		Tabs::strip( self::PAGE, $tabs, $tab );
-		echo '<div class="rooster-lms-skills__body" data-rl-skills="' . esc_attr( (string) wp_json_encode( self::config() ) ) . '">';
+		echo '<div class="rooster-lms-skills__config" data-rl-skills="' . esc_attr( (string) wp_json_encode( self::config() ) ) . '" hidden></div>';
 		if ( 'categories' === $tab ) {
 			$this->render_categories( $lang );
 		} elseif ( 'import' === $tab ) {
@@ -121,7 +121,6 @@ final class SkillsPage {
 		} else {
 			$this->render_tree( $lang );
 		}
-		echo '</div>';
 		Page::close();
 	}
 
@@ -357,7 +356,7 @@ final class SkillsPage {
 		}
 		Card::close();
 		Card::open( self::PAGE, 'from_categories' );
-		echo '<p>' . esc_html__( 'Makes one top-level skill for each active question category that has no default skill yet, named after it, and makes it the category\'s default skill. Undo takes back what nothing else uses since.', 'rooster-lms' ) . '</p>';
+		echo wp_kses( Ui::guidance( __( 'Makes one top-level skill for each active question category that has no default skill yet, named after it, and makes it the category\'s default skill. Undo takes back what nothing else uses since.', 'rooster-lms' ), array( 'question' => __( 'What does it create?', 'rooster-lms' ) ) ), Kses::admin() );
 		echo wp_kses(
 			Ui::button(
 				__( 'Create skills from my question categories', 'rooster-lms' ),
@@ -377,13 +376,17 @@ final class SkillsPage {
 
 	private function render_import(): void {
 		Card::open( self::PAGE, 'export' );
-		echo '<p>' . esc_html(
-			sprintf(
-				/* translators: %s: the CSV file's columns. */
-				__( 'One row per skill, parents before their children, with the columns %s. Prerequisites are listed by uuid, separated by semicolons.', 'rooster-lms' ),
-				implode( ', ', SkillCsv::COLUMNS )
-			)
-		) . '</p>';
+		echo wp_kses(
+			Ui::guidance(
+				sprintf(
+					/* translators: %s: the CSV file's columns. */
+					__( 'One row per skill, parents before their children, with the columns %s. Prerequisites are listed by uuid, separated by semicolons.', 'rooster-lms' ),
+					implode( ', ', SkillCsv::COLUMNS )
+				),
+				array( 'question' => __( 'What is in the file?', 'rooster-lms' ) )
+			),
+			Kses::admin()
+		);
 		echo wp_kses(
 			Ui::button(
 				__( 'Download the skills (CSV)', 'rooster-lms' ),
@@ -397,7 +400,7 @@ final class SkillsPage {
 		);
 		Card::close();
 		Card::open( self::PAGE, 'import' );
-		echo '<form class="rooster-lms-skills__import" data-rl-skills-import enctype="multipart/form-data">';
+		echo '<form class="rooster-lms-skills__import" id="rooster-lms-skills-import-form" data-rl-skills-import enctype="multipart/form-data">';
 		echo wp_kses(
 			Ui::field(
 				__( 'CSV file', 'rooster-lms' ),
@@ -409,6 +412,8 @@ final class SkillsPage {
 			),
 			Kses::admin()
 		);
+		echo '</form><div class="rooster-lms-skills__result" role="status" aria-live="polite" data-rl-skills-import-result></div>';
+		Card::footer();
 		echo wp_kses(
 			Ui::button(
 				__( 'Import', 'rooster-lms' ),
@@ -416,11 +421,11 @@ final class SkillsPage {
 				array(
 					'type' => 'submit',
 					'size' => 'sm',
+					'form' => 'rooster-lms-skills-import-form',
 				)
 			),
 			Kses::admin()
 		);
-		echo '</form><div class="rooster-lms-skills__result" role="status" aria-live="polite" data-rl-skills-import-result></div>';
 		Card::close();
 	}
 

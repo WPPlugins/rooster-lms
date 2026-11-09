@@ -11,6 +11,7 @@ use RoosterLMS\Orgs\ApparentRoot;
 use RoosterLMS\Orgs\Org;
 use RoosterLMS\Orgs\OrgBranding;
 use RoosterLMS\Orgs\OrgKind;
+use RoosterLMS\Orgs\OrgSignatures;
 use RoosterLMS\Orgs\Registration\FieldSet;
 use RoosterLMS\Orgs\Registration\FieldStore;
 use RoosterLMS\UI\Looks;
@@ -20,6 +21,8 @@ defined( 'ABSPATH' ) || exit;
 final class OrgSettingsController extends Controller {
 
 	public const LOGO_MAX_BYTES = 1048576;
+
+	public const SIGNATURE_MAX_BYTES = 2097152;
 
 	public const LOGO_MIMES = array(
 		'png'      => 'image/png',
@@ -107,6 +110,37 @@ final class OrgSettingsController extends Controller {
 					'permission_callback' => array( $this, 'can_manage' ),
 					'args'                => array(
 						'org'        => $org,
+						'brand_lang' => self::brand_lang_schema(),
+						'lang'       => Args::lang(),
+					),
+				),
+			)
+		);
+		$this->route(
+			'/orgs/(?P<org>\d+)/signatures/(?P<slot>[12])/image',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'signature_image' ),
+					'permission_callback' => array( $this, 'can_manage' ),
+					'args'                => array(
+						'org'  => $org,
+						'slot' => self::slot_schema(),
+						'lang' => Args::lang(),
+					),
+				),
+			)
+		);
+		$this->route(
+			'/orgs/(?P<org>\d+)/signatures',
+			array(
+				array(
+					'methods'             => 'PATCH',
+					'callback'            => array( $this, 'signatures' ),
+					'permission_callback' => array( $this, 'can_manage' ),
+					'args'                => array(
+						'org'        => $org,
+						'signatures' => self::signatures_schema(),
 						'brand_lang' => self::brand_lang_schema(),
 						'lang'       => Args::lang(),
 					),
@@ -400,6 +434,153 @@ final class OrgSettingsController extends Controller {
 				return new \WP_REST_Response( self::shape( $org ), 201 );
 			}
 		);
+	}
+
+	private static function slot_schema(): array {
+		return Args::schema(
+			array(
+				'description' => __( 'Signature slot (1 or 2).', 'rooster-lms' ),
+				'type'        => 'integer',
+				'enum'        => OrgSignatures::SLOTS,
+				'required'    => true,
+			)
+		);
+	}
+
+	private static function signatures_schema(): array {
+		$slot = array(
+			'type'                 => 'object',
+			'additionalProperties' => false,
+			'properties'           => array(
+				'name'  => array(
+					'type'      => 'string',
+					'maxLength' => OrgSignatures::MAX_LENGTH,
+				),
+				'role'  => array(
+					'type'      => 'string',
+					'maxLength' => OrgSignatures::MAX_LENGTH,
+				),
+				'image' => array(
+					'type'    => 'integer',
+					'minimum' => 0,
+				),
+			),
+		);
+		return Args::schema(
+			array(
+				'description'          => __( 'The certificate signatures by slot (1, 2): name, role and image (0 removes it).', 'rooster-lms' ),
+				'type'                 => 'object',
+				'additionalProperties' => false,
+				'properties'           => array(
+					'1' => $slot,
+					'2' => $slot,
+				),
+				'required'             => true,
+			)
+		);
+	}
+
+	public function signature_image( \WP_REST_Request $request ) {
+		return $this->run(
+			$request,
+			static function () use ( $request ) {
+				$org_id = self::int( $request, 'org' );
+				$slot   = self::int( $request, 'slot' );
+				$org    = self::org( $org_id );
+				if ( self::hidden_root( $org_id ) ) {
+					DomainError::raise( ErrorCode::FORBIDDEN );
+				}
+				$file = self::upload( $request, 'file', self::SIGNATURE_MAX_BYTES, array( 'png', 'jpg', 'jpeg', 'webp' ) );
+				if ( $file instanceof \WP_Error ) {
+					return $file;
+				}
+				$check = wp_check_filetype_and_ext( $file['path'], $file['name'], self::LOGO_MIMES );
+				if ( empty( $check['type'] ) || ! in_array( $check['type'], self::LOGO_MIMES, true ) ) {
+					return Errors::file_rejected( 'type' );
+				}
+				$name = is_string( $check['proper_filename'] ?? null ) && '' !== $check['proper_filename'] ? $check['proper_filename'] : $file['name'];
+				if ( ! function_exists( 'wp_handle_sideload' ) ) {
+					require_once ABSPATH . 'wp-admin/includes/file.php';
+				}
+				if ( ! function_exists( 'wp_generate_attachment_metadata' ) ) {
+					require_once ABSPATH . 'wp-admin/includes/image.php';
+				}
+				if ( ! function_exists( 'media_handle_sideload' ) ) {
+					require_once ABSPATH . 'wp-admin/includes/media.php';
+				}
+				$attachment_id = media_handle_sideload(
+					array(
+						'name'     => $name,
+						'tmp_name' => $file['path'],
+					),
+					0,
+					/* translators: 1: 1 or 2, 2: organisation name. */
+					sprintf( __( 'Signature %1$d of %2$s', 'rooster-lms' ), $slot, $org->name )
+				);
+				if ( is_wp_error( $attachment_id ) ) {
+					return Errors::file_rejected( 'upload' );
+				}
+				$stored = OrgSignatures::stored( $org_id )[ $slot ];
+				try {
+					OrgSignatures::set( $org_id, $slot, (int) $attachment_id, $stored['name'], $stored['role'], self::org_actor() );
+				} catch ( \Throwable $e ) {
+					wp_delete_attachment( (int) $attachment_id, true );
+					throw $e;
+				}
+				return new \WP_REST_Response( self::signatures_shape( $org_id ), 201 );
+			}
+		);
+	}
+
+	public function signatures( \WP_REST_Request $request ) {
+		return $this->run(
+			$request,
+			static function () use ( $request ): array {
+				$org_id = self::int( $request, 'org' );
+				$org    = self::org( $org_id );
+				if ( self::hidden_root( $org_id ) ) {
+					DomainError::raise( ErrorCode::FORBIDDEN );
+				}
+				$lang  = self::brand_lang( $request );
+				$given = (array) $request->get_param( 'signatures' );
+				$actor = self::org_actor();
+				\RoosterLMS\Data\Transaction::run(
+					static function () use ( $org, $given, $lang, $actor ): void {
+						$stored = OrgSignatures::stored( $org->id );
+						foreach ( OrgSignatures::SLOTS as $slot ) {
+							$values = $given[ (string) $slot ] ?? $given[ $slot ] ?? null;
+							if ( ! is_array( $values ) ) {
+								continue;
+							}
+							$row   = $stored[ $slot ];
+							$image = array_key_exists( 'image', $values ) ? max( 0, (int) $values['image'] ) : $row['image'];
+							if ( '' === $lang ) {
+								OrgSignatures::set( $org->id, $slot, $image, (string) ( $values['name'] ?? $row['name'] ), (string) ( $values['role'] ?? $row['role'] ), $actor );
+								continue;
+							}
+							$shown = OrgBranding::signature_texts( $org, $slot, $lang );
+							OrgSignatures::set_in( $org->id, $slot, $lang, $image, (string) ( $values['name'] ?? $shown['name'] ), (string) ( $values['role'] ?? $shown['role'] ), $actor );
+						}
+					}
+				);
+				return self::signatures_shape( $org_id );
+			}
+		);
+	}
+
+	private static function signatures_shape( int $org_id ): array {
+		OrgSignatures::forget( $org_id );
+		$out = array();
+		foreach ( OrgSignatures::stored( $org_id ) as $slot => $row ) {
+			$out[] = array(
+				'slot'  => $slot,
+				'image' => $row['image'],
+				'url'   => $row['image'] > 0 ? (string) wp_get_attachment_image_url( $row['image'], 'medium' ) : '',
+				'name'  => $row['name'],
+				'role'  => $row['role'],
+			);
+		}
+		return array( 'signatures' => $out );
 	}
 
 	private static function org( int $org_id ): Org {

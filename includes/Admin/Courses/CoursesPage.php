@@ -39,6 +39,10 @@ final class CoursesPage {
 
 	public const STATUS = 'rooster_lms_course_status';
 
+	public const BULK = 'rooster_lms_courses_bulk';
+
+	public const BULK_MAX = 500;
+
 	public const HANDLE = 'rooster-lms-courses-page';
 
 	private static bool $registered = false;
@@ -52,6 +56,7 @@ final class CoursesPage {
 		add_action( 'pre_get_posts', array( self::class, 'redirect_core_list' ), 20 );
 		TranslationLinks::register();
 		add_action( 'admin_post_' . self::STATUS, array( self::class, 'status' ) );
+		add_action( 'admin_post_' . self::BULK, array( self::class, 'bulk' ) );
 		add_filter( 'parent_file', array( self::class, 'parent_file' ) );
 		add_filter( 'submenu_file', array( self::class, 'submenu_file' ), 20 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
@@ -174,37 +179,67 @@ final class CoursesPage {
 
 	public static function status(): void {
 		AdminPost::require_cap( self::CAP );
-		$ops    = array( 'trash', 'untrash', 'delete' );
+		$ops    = CourseStatus::OPS;
 		$op     = substr( Request::check_referer_any( array_map( static fn( string $op ): string => self::STATUS . '_' . $op, $ops ) ), strlen( self::STATUS ) + 1 );
 		$course = Request::posted_int( 'course' );
 		if ( ! in_array( $op, $ops, true ) || Request::posted_key( 'op' ) !== $op ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => 403 ) );
 		}
+		$key = array(
+			'trash'     => 'object_trashed',
+			'untrash'   => 'object_restored',
+			'delete'    => 'object_deleted',
+			'archive'   => 'course_archived',
+			'unarchive' => 'course_unarchived',
+		)[ $op ];
 		try {
 			CourseStatus::apply( $course, $op );
 		} catch ( \RoosterLMS\Domain\DomainError $e ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => \RoosterLMS\Domain\ErrorCode::NOT_FOUND === $e->error ? 404 : 403 ) );
+			if ( 'archive' === $op && 'trashed' === ( $e->data['reason'] ?? '' ) ) {
+				$key = 'course_archive_trashed';
+			} else {
+				wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => \RoosterLMS\Domain\ErrorCode::NOT_FOUND === $e->error ? 404 : 403 ) );
+			}
 		}
-		$key  = array(
-			'trash'   => 'object_trashed',
-			'untrash' => 'object_restored',
-			'delete'  => 'object_deleted',
-		)[ $op ];
 		$back = wp_validate_redirect( (string) wp_get_referer(), self::url() );
 		if ( ! str_contains( $back, 'page=' . self::SLUG ) ) {
 			$back = self::url();
 		}
 		$back = remove_query_arg( array_merge( array( Notices::ARG, 'trashed', 'untrashed', 'deleted', 'ids' ), Request::COUNT_ARGS ), $back );
-		if ( 'trash' === $op ) {
+		if ( 'trash' === $op || 'archive' === $op ) {
 			Notices::set_detail(
 				$key,
 				array(
-					'action_url'   => self::status_url( $course, 'untrash' ),
+					'action_url'   => self::status_url( $course, 'trash' === $op ? 'untrash' : 'unarchive' ),
 					'action_label' => __( 'Undo', 'rooster-lms' ),
 				)
 			);
 		}
 		wp_safe_redirect( \RoosterLMS\Admin\View::sign( Notices::url( $back, $key ) ), 302 );
+		exit;
+	}
+
+	public static function bulk(): void {
+		AdminPost::require_cap( self::CAP );
+		Request::check_referer( self::BULK );
+		$op = Request::posted_key( 'op' );
+		if ( ! in_array( $op, array( 'archive', 'unarchive' ), true ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'rooster-lms' ), '', array( 'response' => 403 ) );
+		}
+		$done = 0;
+		foreach ( array_slice( Request::posted_ints( 'courses' ), 0, self::BULK_MAX ) as $course ) {
+			try {
+				$done += CourseStatus::apply( $course, $op );
+			} catch ( \RoosterLMS\Domain\DomainError $e ) {
+				unset( $e );
+			}
+		}
+		$back = wp_validate_redirect( (string) wp_get_referer(), self::url() );
+		if ( ! str_contains( $back, 'page=' . self::SLUG ) ) {
+			$back = self::url();
+		}
+		$back = remove_query_arg( array_merge( array( Notices::ARG ), Request::COUNT_ARGS ), $back );
+		wp_safe_redirect( \RoosterLMS\Admin\View::sign( Notices::url( $back, 'archive' === $op ? 'courses_archived' : 'courses_unarchived', array( $done ) ) ), 302 );
 		exit;
 	}
 
@@ -271,6 +306,11 @@ final class CoursesPage {
 			),
 			'picker'     => $rights['lesson'] || $rights['quiz'] ? \RoosterLMS\CourseBuilder\Lessons\Kinds::picker( (int) $rights['user'], false ) : null,
 			'l10n'       => self::l10n(),
+			'bulk'       => array(
+				'url'    => admin_url( 'admin-post.php' ),
+				'action' => self::BULK,
+				'nonce'  => wp_create_nonce( self::BULK ),
+			),
 		);
 	}
 
@@ -414,6 +454,10 @@ final class CoursesPage {
 				'children'   => rest_url( 'rooster-lms/v1/admin/course-list/children/{id}' ) . '?lang=' . rawurlencode( $data['lang'] ),
 				'batch'      => add_query_arg( 'lang', rawurlencode( $data['lang'] ), rest_url( 'rooster-lms/v1/admin/course-list/children' ) ),
 				'count_kind' => CoursesTree::COURSE,
+				'select'     => 'trash' !== $filters['view'],
+				'bulk'       => 'trash' === $filters['view'] ? '' : ( 'archived' === $filters['view']
+					? Ui::button( __( 'Unarchive', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-courses-bulk' => 'unarchive' ) )
+					: Ui::button( __( 'Archive', 'rooster-lms' ), 'outline', array( 'size' => 'sm', 'data-rl-courses-bulk' => 'archive' ) ) ),
 				'sort'       => array(
 					'mode'    => 'client',
 					'kinds'   => array( CoursesTree::COURSE ),
@@ -449,6 +493,9 @@ final class CoursesPage {
 		if ( array() === $data['courses'] ) {
 			return __( 'No courses yet. Add your first course with “Add new course”.', 'rooster-lms' );
 		}
+		if ( 'archived' === $filters['view'] ) {
+			return __( 'No archived course. Archive a course from its row menu: it leaves the catalogue and takes no new learners, and its learners keep it, read only.', 'rooster-lms' );
+		}
 		return 'trash' === $filters['view'] ? __( 'The trash is empty.', 'rooster-lms' ) : __( 'No course matches this view and these filters.', 'rooster-lms' );
 	}
 
@@ -466,6 +513,7 @@ final class CoursesPage {
 			'all'           => __( 'All', 'rooster-lms' ),
 			'published'     => __( 'Published', 'rooster-lms' ),
 			'draft'         => __( 'Drafts', 'rooster-lms' ),
+			'archived'      => __( 'Archived', 'rooster-lms' ),
 			'trash'         => __( 'Trash', 'rooster-lms' ),
 			'uncategorised' => __( 'Uncategorised', 'rooster-lms' ),
 		);
@@ -542,6 +590,7 @@ final class CoursesPage {
 			'all'           => __( 'All', 'rooster-lms' ),
 			'published'     => __( 'Published', 'rooster-lms' ),
 			'draft'         => __( 'Drafts', 'rooster-lms' ),
+			'archived'      => __( 'Archived', 'rooster-lms' ),
 			'trash'         => __( 'Trash', 'rooster-lms' ),
 			'uncategorised' => __( 'Uncategorised', 'rooster-lms' ),
 		);

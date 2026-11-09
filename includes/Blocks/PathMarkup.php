@@ -247,7 +247,7 @@ final class PathMarkup {
 		return self::sentence( $path ) . ' <span>' . esc_html(
 			$count . ' ' . sprintf(
 				/* translators: 1: courses of the path already done, 2: courses in the path. */
-				_n( '%1$s of %2$s done.', '%1$s of %2$s done.', $n, 'rooster-lms' ),
+				_n( '%1$s of %2$s course done.', '%1$s of %2$s courses done.', $n, 'rooster-lms' ),
 				Format::number( $path->done() ),
 				Format::number( $n )
 			)
@@ -340,7 +340,7 @@ final class PathMarkup {
 			$url = '' !== $url ? $url : Urls::course_url( $path->course_id, $lang );
 			if ( '' !== $url ) {
 				/* translators: %s: number of further courses to complete. */
-				$label = sprintf( _n( '+%s more', '+%s more', $summary->more, 'rooster-lms' ), Format::number( $summary->more ) );
+				$label = sprintf( _n( '+%s more course', '+%s more courses', $summary->more, 'rooster-lms' ), Format::number( $summary->more ) );
 				$text .= ' <a class="rooster-lms-path__more-link" href="' . esc_url( $url . '#rooster-lms-path-' . $path->course_id ) . '">' . esc_html( $label ) . '</a>';
 			}
 		}

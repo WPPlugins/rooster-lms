@@ -47,8 +47,15 @@ final class MModule {
 			array( self::class, 'look_field' ),
 			AdminModule::SETTINGS_SLUG,
 			'rooster_lms_appearance',
-			array( 'label_for' => 'rooster-lms-ui-look' )
+			array(
+				'label_for' => 'rooster-lms-ui-look',
+				'help'      => array( self::class, 'help' ),
+			)
 		);
+	}
+
+	public static function help(): array {
+		return array( 'help' => __( 'The look of the organisation portal for everyone whose organisation or unit has not chosen one. Organisations choose theirs in the structure builder.', 'rooster-lms' ) );
 	}
 
 	public static function look_field(): void {
@@ -61,6 +68,5 @@ final class MModule {
 			echo '<option value="' . esc_attr( $current ) . '" selected>' . esc_html( $current ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'The look of the organisation portal for everyone whose organisation or unit has not chosen one. Organisations choose theirs in the structure builder.', 'rooster-lms' ) . '</p>';
 	}
 }

@@ -229,6 +229,7 @@ final class AdminModule {
 		add_action( 'save_post_' . PostTypes::QUIZ, array( $quiz_box, 'save' ), 25, 1 );
 		add_filter( 'redirect_post_location', array( $quiz_box, 'redirect_location' ), 10, 2 );
 		add_action( 'add_meta_boxes_' . PostTypes::LESSON, array( $courses_box, 'add' ), 10, 0 );
+		( new ArchiveBox() )->register();
 		add_action( 'save_post_' . PostTypes::LESSON, array( $courses_box, 'save' ), 25, 1 );
 		add_action( 'save_post_' . PostTypes::QUIZ, array( $courses_box, 'save' ), 26, 1 );
 		add_filter( 'redirect_post_location', array( $courses_box, 'redirect_location' ), 10, 2 );

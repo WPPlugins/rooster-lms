@@ -40,12 +40,12 @@ final class DemoCard {
 		}
 		$record = Demo::record();
 		$course = (int) ( $record['course'] ?? 0 );
-		$html  .= '<p class="rooster-lms-trial__lead">' . esc_html__( 'The demo course is installed. Open it as a learner would, or look at its quizzes in the Designer.', 'rooster-lms' ) . '</p>'
+		$confirm = Ui::confirm( __( 'Remove the demo course?', 'rooster-lms' ) . ' ' . __( 'This deletes the demo course with its lessons, quizzes, learners\' attempts and results, its interactive contents and its picture. Nothing else is touched.', 'rooster-lms' ), __( 'Remove', 'rooster-lms' ), true );
+		$html   .= '<p class="rooster-lms-trial__lead">' . esc_html__( 'The demo course is installed. Open it as a learner would, or look at its quizzes in the Designer.', 'rooster-lms' ) . '</p>'
+			. AdminPost::form( self::REMOVE ) . $confirm['dialog']
 			. '<p class="rooster-lms-trial__actions">' . Ui::button( __( 'Open the demo course', 'rooster-lms' ), 'secondary', array( 'href' => Demo::course_url() ) ) . ' '
-			. Ui::button( __( 'Open it in the Designer', 'rooster-lms' ), 'outline', array( 'href' => admin_url( 'admin.php?page=rooster-lms-course&course=' . $course ) ) ) . '</p>'
-			. '<details class="rooster-lms-demo__remove"><summary>' . esc_html__( 'Remove the demo course…', 'rooster-lms' ) . '</summary>'
-			. '<p>' . esc_html__( 'This deletes the demo course with its lessons, quizzes, learners\' attempts and results, its interactive contents and its picture. Nothing else is touched.', 'rooster-lms' ) . '</p>'
-			. AdminPost::form( self::REMOVE ) . '<p>' . Ui::button( __( 'Remove the demo course', 'rooster-lms' ), 'destructive', array( 'type' => 'submit' ) ) . '</p></form></details>';
+			. Ui::button( __( 'Open it in the Designer', 'rooster-lms' ), 'outline', array( 'href' => admin_url( 'admin.php?page=rooster-lms-course&course=' . $course ) ) ) . ' '
+			. Ui::button( __( 'Remove the demo course', 'rooster-lms' ), 'destructive', array( 'type' => 'submit' ) + $confirm['attrs'] ) . '</p></form>';
 		return $html . '</section>';
 	}
 

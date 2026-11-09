@@ -127,7 +127,7 @@ final class NotifierBridge {
 				$list .= '</ul><p style="' . $font . 'margin:0 0 18px;font-size:14px;color:#3c434a;">' . esc_html( implode( ', ', $names ) );
 				if ( $more > 0 ) {
 					/* translators: %s: number of further learners. */
-					$list .= ' ' . esc_html( sprintf( _n( 'and %s more', 'and %s more', $more, 'rooster-lms' ), number_format_i18n( $more ) ) );
+					$list .= ' ' . esc_html( sprintf( _n( 'and %s other', 'and %s others', $more, 'rooster-lms' ), number_format_i18n( $more ) ) );
 				}
 				$list .= '</p>';
 				$one = 1 === count( array_unique( $learners ) ) ? $learners[0] : 0;

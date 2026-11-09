@@ -46,7 +46,7 @@ final class Screen {
 	public static function courses(): array {
 		if ( null === self::$courses ) {
 			self::$courses = array();
-			$ids           = Services::course_repo()->active_ids( self::COURSE_LIMIT );
+			$ids           = Services::course_repo()->reportable_ids( self::COURSE_LIMIT );
 			foreach ( array() === $ids ? array() : Services::posts()->titles( ObjectType::COURSE, $ids, Switcher::current() ) as $id => $entry ) {
 				self::$courses[ (int) $id ] = (string) $entry['title'];
 			}
@@ -115,10 +115,18 @@ final class Screen {
 			. ( 'text' === $type ? ' dir="auto"' : '' ) . ' />';
 	}
 
-	public static function call_button( string $label, string $path, string $method, array $body = array(), string $confirm = '', string $class = '' ): string {
-		return '<button type="button" class="rooster-lms-ma-call button-link ' . esc_attr( $class ) . '" data-rl-ma-call="' . esc_attr( $path ) . '" data-rl-ma-method="' . esc_attr( $method ) . '"'
+	public static function call_button( string $label, string $path, string $method, array $body = array(), string $confirm = '', string $class = '', bool $row = false ): string {
+		$base = $row && \RoosterLMS\UI\Ui::kit_markup() ? 'rooster-admin-table__action' : 'button-link';
+		return '<button type="button" class="rooster-lms-ma-call ' . esc_attr( $base ) . ' ' . esc_attr( $class ) . '" data-rl-ma-call="' . esc_attr( $path ) . '" data-rl-ma-method="' . esc_attr( $method ) . '"'
 			. ' data-rl-ma-body="' . esc_attr( (string) wp_json_encode( (object) $body ) ) . '"'
 			. ( '' !== $confirm ? ' data-rl-ma-confirm="' . esc_attr( $confirm ) . '"' : '' ) . '>' . esc_html( $label ) . '</button>';
+	}
+
+	public static function actions_line( array $buttons ): string {
+		if ( \RoosterLMS\UI\Ui::kit_markup() ) {
+			return '<div class="rooster-admin-table__actions" data-rl-row-actions="">' . implode( '', $buttons ) . '</div>';
+		}
+		return '<div class="row-actions rooster-lms-row-actions rooster-lms-ma-actions">' . implode( ' <span aria-hidden="true">|</span> ', $buttons ) . '</div>';
 	}
 
 	public static function stars( int $rating ): string {

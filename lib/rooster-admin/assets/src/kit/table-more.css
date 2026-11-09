@@ -151,6 +151,20 @@ button.rooster-admin-table__action {
 	@apply ra-card-foot;
 }
 
+/* A long form's footer (0.85.2, Ui::card_footer( { sticky } )): shown while the form is unsaved, kept at the window's
+   foot while the card is in view; its line first, the product's Discard and Save at the end. */
+.rooster-admin-card__footer.is-sticky {
+	@apply sticky bottom-0 z-2 rounded-b-(--ra-shape-card) bg-card;
+}
+
+.rooster-admin-card__footer.is-sticky[hidden] {
+	@apply hidden;
+}
+
+.rooster-admin-card__dirty {
+	@apply me-auto font-medium text-foreground;
+}
+
 /* A sentence about the whole card in its footer (0.47.0), at the footer's end (0.58.0, FR14: the actions start the
    line, the note ends it); another plugin's output hosted in a body: its leading heading reads as a sub-heading. */
 .rooster-admin-card__note {
@@ -159,6 +173,24 @@ button.rooster-admin-table__action {
 
 .rooster-admin-card__footer > .rooster-admin-card__note {
 	@apply ms-auto;
+}
+
+/* Someone else's words (Ui::quote(), 0.85.3): a learner's answer, a customer's message; a rule at its start, who said
+   it under it. */
+.rooster-admin-quote {
+	@apply m-0 border-0 border-s-2 border-solid border-border ps-3 text-sm leading-relaxed text-foreground;
+}
+
+.rooster-admin-quote > p {
+	@apply m-0;
+}
+
+.rooster-admin-quote > p + p {
+	@apply mt-2;
+}
+
+.rooster-admin-quote__cite {
+	@apply mt-1.5 text-xs text-secondary-foreground;
 }
 
 .rooster-admin-card__body.is-hosted > :is(h2, h3):first-child {

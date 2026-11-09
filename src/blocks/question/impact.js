@@ -17,6 +17,7 @@ import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
 import {
+	canAnalyse,
 	createImpactRunner,
 	hasPending,
 	impactSummary,
@@ -220,9 +221,9 @@ function QuizImpact() {
 		}
 	}, [ postId ] );
 
-	// The edited content's impact (R59): home posts of an existing quiz, only while there are unsaved edits.
-	const analysable =
-		!! quiz && quiz.unit_id > 0 && quiz.is_home !== false && postId > 0;
+	// The edited content's impact (R59), only while there are unsaved edits: the home post of a saved quiz, and a quiz
+	// not saved yet (canAnalyse()).
+	const analysable = canAnalyse( quiz, postId );
 	useEffect( () => {
 		const r = impactRunner();
 		if ( ! analysable || ! dirty ) {
@@ -254,7 +255,12 @@ function QuizImpact() {
 		return null;
 	}
 	const summary = impactSummary( impact );
-	const translation = !! quiz && quiz.unit_id > 0 && quiz.is_home === false;
+	// Another language's post: saved (R60), or not saved yet and joining a translated quiz (R59).
+	const translation =
+		( !! quiz && quiz.unit_id > 0 && quiz.is_home === false ) ||
+		( !! impact && impact.status === 'translation' );
+	// A quiz not saved yet versions nothing: only the blocks its first save would skip are worth a line.
+	const unsaved = !! impact && impact.status === 'new';
 	return (
 		<Panel
 			name="rooster-lms-learners-answers"
@@ -288,6 +294,7 @@ function QuizImpact() {
 				</Notice>
 			) }
 			{ ! translation &&
+				! unsaved &&
 				dirty &&
 				impact &&
 				summary.lines.length === 0 &&

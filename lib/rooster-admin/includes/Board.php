@@ -50,6 +50,8 @@ final class Board {
 
 	private static bool $tools = false;
 
+	private static string $arranged = '';
+
 	private static ?array $page = null;
 
 	public static function capture( string $key, array $opts, callable $render ): void {
@@ -61,7 +63,7 @@ final class Board {
 		);
 
 		$i = count( self::$stack ) - 1;
-		ob_start();
+		ob_start( array( self::class, 'emit' ) );
 		try {
 			$render();
 			if ( is_array( self::$stack[ $i ]['band'] ) ) {
@@ -72,14 +74,41 @@ final class Board {
 			array_splice( self::$stack, $i );
 			throw $e;
 		}
-		$rest = (string) ob_get_clean();
-		self::loose( $i, $rest );
+		self::loose( $i, self::take() );
 		$board = array_pop( self::$stack );
 		$opts  = (array) $board['opts'];
 		if ( isset( $board['head'] ) ) {
 			$opts['head'] = (string) $board['head'];
 		}
-		echo self::render( (string) $board['key'], $board['bands'], $opts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the board's markup escaped here; the cards are the product's own escaped output, echoed as it printed them.
+		self::$arranged = self::render( (string) $board['key'], $board['bands'], $opts );
+		ob_end_flush();
+	}
+
+	public static function from_html( string $key, string $html, array $opts = array() ): string {
+		if ( self::blank( $html ) ) {
+			return $html;
+		}
+		self::$stack[] = array(
+			'key'   => $key,
+			'opts'  => $opts,
+			'bands' => array(),
+			'band'  => null,
+		);
+		self::loose( count( self::$stack ) - 1, $html );
+		$board = array_pop( self::$stack );
+		if ( isset( $board['head'] ) ) {
+			$opts['head'] = (string) $board['head'];
+		}
+		return self::render( $key, $board['bands'], $opts );
+	}
+
+	public static function emit( string $buffer, int $phase ): string {
+		if ( $phase & PHP_OUTPUT_HANDLER_CLEAN ) {
+			return '';
+		}
+		$out            = self::$arranged . $buffer;
+		self::$arranged = '';
+		return $out;
 	}
 
 	public static function page( callable $render ): void {
@@ -87,7 +116,7 @@ final class Board {
 		self::$page = array( 'board' => -1 );
 
 		$level = count( self::$stack );
-		ob_start();
+		ob_start( array( self::class, 'emit' ) );
 		try {
 			$render();
 			self::end();
@@ -134,7 +163,10 @@ final class Board {
 		if ( isset( $board['head'] ) ) {
 			$opts['head'] = (string) $board['head'];
 		}
-		echo self::render( (string) $board['key'], $board['bands'], $opts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the board's markup escaped here; the cards are the product's own escaped output, echoed as it printed them.
+		self::$arranged = self::render( (string) $board['key'], $board['bands'], $opts );
+		if ( ob_get_level() > 0 ) {
+			ob_flush();
+		}
 	}
 
 	public static function open( string $key, array $opts = array() ): void {
@@ -461,6 +493,17 @@ final class Board {
 				$at             = $end;
 				continue;
 			}
+			$end  = 'form' === $tag ? self::end_of( $html, 'form', $at ) : null;
+			$card = null !== $end ? self::form_card( substr( $html, $at, $end - $at ) ) : null;
+			if ( null !== $card ) {
+				$unit           = self::unit( $card );
+				$unit['html']   = substr( $html, $at, $end - $at );
+				$unit['before'] = $pending;
+				$units[]        = $unit;
+				$pending        = '';
+				$at             = $end;
+				continue;
+			}
 			$end = self::unseen( $html, $tag, $open[0], $at );
 			if ( null === $end ) {
 				return null;
@@ -476,6 +519,20 @@ final class Board {
 		}
 		$units[ count( $units ) - 1 ]['after'] = $pending;
 		return $units;
+	}
+
+	private static function form_card( string $form ): ?string {
+		$start = strpos( $form, '>' );
+		$close = strripos( $form, '</form' );
+		if ( false === $start || false === $close || $close <= $start ) {
+			return null;
+		}
+		$units = self::split( substr( $form, $start + 1, $close - $start - 1 ) );
+		$cards = null === $units ? array() : array_values( array_filter( $units, static fn( array $unit ): bool => empty( $unit['unseen'] ) ) );
+		if ( 1 !== count( $cards ) || ! empty( $cards[0]['alone'] ) || '' === (string) $cards[0]['key'] || 1 !== preg_match( '#^\s*<section\b#i', (string) $cards[0]['html'] ) ) {
+			return null;
+		}
+		return (string) $cards[0]['html'];
 	}
 
 	private static function unseen( string $html, string $tag, string $open, int $at ): ?int {
@@ -783,8 +840,9 @@ final class Board {
 				}
 			}
 		}
-		$any  = false;
-		$body = '';
+		$any   = false;
+		$shown = false;
+		$body  = '';
 		foreach ( $bands as $band ) {
 			if ( isset( $band['raw'] ) ) {
 				$body .= (string) $band['raw'];
@@ -802,9 +860,11 @@ final class Board {
 			foreach ( $band['columns'] as $c => $column ) {
 				$inner = '';
 				foreach ( $column as $unit ) {
-					$can    = $free && '' !== (string) $unit['key'] && $unit['movable'] && ( ! empty( $band['full'] ) ? $slots > 1 : ( $flex && empty( $unit['span'] ) ? $flex_cards > 1 : $cards > 1 ) );
+					$can    = $free && '' !== (string) $unit['key'] && $unit['movable'] && ( ! empty( $band['full'] ) ? $slots > 1 : ( $flex && empty( $unit['span'] ) ? $flex_cards > 0 : $cards > 1 ) );
+					$hide   = $can && $flex && empty( $band['full'] ) && empty( $unit['span'] ) && 1 === $flex_cards && count( $band['columns'] ) < 2;
 					$any    = $any || $can;
-					$inner .= self::card( $unit, $can );
+					$shown  = $shown || ( $can && ! $hide );
+					$inner .= self::card( $unit, $can, $hide );
 				}
 				$cols .= ! empty( $band['full'] ) || ! empty( $band['rows'] ) ? $inner : '<div class="rooster-admin-band__col" data-ra-col="' . ( $c + 1 ) . '">' . $inner . '</div>';
 			}
@@ -817,7 +877,7 @@ final class Board {
 			$class  = 'rooster-admin-band' . ( (int) $band['cols'] > 1 && empty( $band['full'] ) ? ' is-cols-' . (int) $band['cols'] : '' ) . ( '' !== (string) $band['ratio'] ? ' is-ratio-' . $band['ratio'] : '' )
 				. ( ! empty( $band['rows'] ) ? ' is-rows' : '' ) . ( ! empty( $band['full'] ) ? ' is-full' : '' ) . ( $at > 0 ? ' is-at-' . $at : '' )
 				. ( $person ? ' is-person' : '' ) . ( $empty ? ' is-empty' : '' );
-			$flex_attrs = $flex && $flex_cards > 1
+			$flex_attrs = $flex && $flex_cards > 0
 				? ' data-ra-flex="" data-ra-layout="' . esc_attr( (string) ( $band['layout'] ?? self::layout_of( (int) $band['cols'], (string) $band['ratio'] ) ) ) . '" data-ra-default-layout="' . esc_attr( (string) ( $band['default'] ?? '' ) ) . '"'
 					. ( $person ? ' data-ra-person=""' : '' ) . ( ! empty( $band['had'] ) ? ' data-ra-had=""' : '' ) . ( (float) $band['min'] > 0 ? ' data-ra-min="' . esc_attr( (string) (float) $band['min'] ) . '"' : '' )
 					. ( ! empty( $band['wide'] ) ? ' data-ra-layout-fixed=""' : '' )
@@ -826,19 +886,20 @@ final class Board {
 				. ( '' !== $title ? '<div class="rooster-admin-band__head"><p class="rooster-admin-band__title" id="' . esc_attr( $id ) . '">' . esc_html( $title ) . '</p>' . ( '' !== (string) $band['description'] ? '<p class="rooster-admin-band__desc">' . esc_html( (string) $band['description'] ) . '</p>' : '' ) . '</div>' : '' )
 				. '<div class="' . ( ! empty( $band['full'] ) ? 'rooster-admin-band__full' : 'rooster-admin-band__grid' ) . '">' . $cols . '</div></' . $tag . '>';
 		}
-		$edit = $movable && $flex_rows > 0 && $flex_cards > 1;
+		$edit = $movable && $flex_rows > 0 && $flex_cards > 0;
 		$bar  = ( $edit && ! isset( self::$head_edit[ $key ] ) ? self::edit_button( $key ) : '' )
-			. ( $any && ! isset( self::$head_reset[ $key ] ) && false !== ( $opts['reset'] ?? true ) ? self::reset_button( $key ) : '' );
+			. ( $any && ! isset( self::$head_reset[ $key ] ) && false !== ( $opts['reset'] ?? true ) ? self::reset_button( $key, false, ! $shown ) : '' );
 		$bar  = '' !== $bar ? '<div class="rooster-admin-board__bar">' . $bar . '</div>' : '';
 		if ( $any ) {
 			wp_enqueue_script( 'rooster-admin-board' );
 		}
 		$head = '' !== (string) ( $opts['head'] ?? '' ) ? '<div class="rooster-admin-board__head">' . $opts['head'] . '</div>' : '';
-		return '<div class="rooster-admin-board' . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" id="' . esc_attr( 'rooster-admin-board-' . sanitize_html_class( str_replace( '/', '-', $key ) ) ) . '" data-ra-board="' . esc_attr( $key ) . '">'
+		$shows = trim( ( $edit && isset( self::$head_edit[ $key ] ) ? 'edit ' : '' ) . ( $shown && isset( self::$head_reset[ $key ] ) && false !== ( $opts['reset'] ?? true ) ? 'reset' : '' ) );
+		return '<div class="rooster-admin-board' . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" id="' . esc_attr( 'rooster-admin-board-' . sanitize_html_class( str_replace( '/', '-', $key ) ) ) . '" data-ra-board="' . esc_attr( $key ) . '"' . ( '' !== $shows ? ' data-ra-shows="' . $shows . '"' : '' ) . '>'
 			. $head . $bar . $body . '</div>' . ( $any ? self::reset_dialog() : '' ) . ( $edit ? self::tools() : '' );
 	}
 
-	private static function card( array $unit, bool $can ): string {
+	private static function card( array $unit, bool $can, bool $hide = false ): string {
 		$html = (string) $unit['html'];
 		$key  = (string) $unit['key'];
 		$near = array( (string) ( $unit['before'] ?? '' ), (string) ( $unit['after'] ?? '' ) );
@@ -846,25 +907,28 @@ final class Board {
 			return $near[0] . $html . $near[1];
 		}
 		if ( false === strpos( (string) strstr( $html, '>', true ), 'data-ra-key=' ) ) {
-			$html = (string) preg_replace( '#^(\s*<section\b)#i', '$1 data-ra-key="' . esc_attr( $key ) . '"', $html, 1 );
+			$html = (string) preg_replace( '#^(\s*<(?:section|form)\b)#i', '$1 data-ra-key="' . esc_attr( $key ) . '"', $html, 1 );
 		}
 		$min = (float) ( $unit['min'] ?? 0 );
 		if ( $min > 0 && false === strpos( (string) strstr( $html, '>', true ), 'data-ra-min=' ) ) {
-			$html = (string) preg_replace( '#^(\s*<section\b[^>]*)>#i', '$1 data-ra-min="' . esc_attr( (string) $min ) . '">', $html, 1 );
+			$html = (string) preg_replace( '#^(\s*<(?:section|form)\b[^>]*)>#i', '$1 data-ra-min="' . esc_attr( (string) $min ) . '">', $html, 1 );
+		}
+		if ( ! empty( $unit['span'] ) && 1 === preg_match( '#^\s*<form\b#i', $html ) && false === strpos( (string) strstr( $html, '>', true ), 'data-ra-span=' ) ) {
+			$html = (string) preg_replace( '#^(\s*<form\b)#i', '$1 data-ra-span="all"', $html, 1 );
 		}
 		if ( $can ) {
-			$html = (string) preg_replace( '#(<header class="rooster-admin-card__head"[^>]*>)#', '$1' . self::grip( (string) $unit['title'] ), $html, 1 );
+			$html = (string) preg_replace( '#(<header class="rooster-admin-card__head"[^>]*>)#', '$1' . self::grip( (string) $unit['title'], $hide ), $html, 1 );
 		}
 		return $near[0] . $html . $near[1];
 	}
 
-	public static function grip( string $title ): string {
+	public static function grip( string $title, bool $hidden = false ): string {
 		/* translators: %s: the card's title. */
 		$label = sprintf( __( 'Move the card "%s": drag it, use the arrow keys, or press Enter for the Move menu', 'rooster-lms' ), $title );
-		return '<button type="button" class="rooster-admin-grip" data-ra-grip="" aria-haspopup="menu" aria-expanded="false" aria-label="' . esc_attr( $label ) . '" data-ra-tip="' . esc_attr__( 'Drag to move, or click for the Move menu', 'rooster-lms' ) . '">' . Icons::ui( 'grip', 16 ) . '</button>';
+		return '<button type="button" class="rooster-admin-grip" data-ra-grip="" aria-haspopup="menu" aria-expanded="false" aria-label="' . esc_attr( $label ) . '" data-ra-tip="' . esc_attr__( 'Drag to move, or click for the Move menu', 'rooster-lms' ) . '"' . ( $hidden ? ' hidden' : '' ) . '>' . Icons::ui( 'grip', 16 ) . '</button>';
 	}
 
-	public static function reset_button( string $key, bool $head = false ): string {
+	public static function reset_button( string $key, bool $head = false, bool $hidden = false ): string {
 		if ( $head ) {
 			self::$head_reset[ $key ] = true;
 		}
@@ -878,7 +942,8 @@ final class Board {
 				'attrs'   => array(
 					'data-ra-board-reset' => $key,
 					'data-ra-tip'         => __( 'Every card back to where the page puts it; your pins are kept', 'rooster-lms' ),
-					'hidden'              => $head,
+					'hidden'              => $head || $hidden,
+					'data-ra-pending'     => $head,
 				),
 			)
 		);
@@ -913,6 +978,7 @@ final class Board {
 					'aria-pressed'       => 'false',
 					'data-ra-tip'        => __( 'Choose the columns of each row, add rows, move cards between them', 'rooster-lms' ),
 					'hidden'             => true,
+					'data-ra-pending'    => $head,
 				),
 			)
 		);
@@ -969,7 +1035,7 @@ final class Board {
 				'attrs'     => $attrs,
 			)
 		);
-		return '<template id="rooster-admin-board-tools" data-ra-grid="' . esc_attr( (string) wp_json_encode( $grid ) ) . '">'
+		return '<template id="rooster-admin-boardgrid" data-ra-grid="' . esc_attr( (string) wp_json_encode( $grid ) ) . '">'
 			. '<div class="rooster-admin-board__add" data-ra-add-bar=""><button type="button" class="rooster-admin-button rooster-admin-button--sm" data-ra-row-add="">' . Icons::svg( 'plus', 15 ) . esc_html__( 'Add a row', 'rooster-lms' ) . '</button>'
 			. '<p class="rooster-admin-board__hint">' . esc_html__( 'A new row starts at the top: choose its layout, drag cards into its columns, move it where you like. Done keeps your layout; Reset layout brings back the page\'s own.', 'rooster-lms' ) . '</p></div>'
 			. '<div class="rooster-admin-band__tools" data-ra-row-tools=""><span class="rooster-admin-band__label" data-ra-row-label=""></span>'
@@ -1122,5 +1188,6 @@ final class Board {
 		self::$dialog     = false;
 		self::$tools      = false;
 		self::$page       = null;
+		self::$arranged   = '';
 	}
 }

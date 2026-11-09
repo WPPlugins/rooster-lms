@@ -149,26 +149,6 @@
 	@apply ra-table;
 }
 
-/* Every table on a phone (0.70.0, TABLES-PLAN; the owner, 31 Oct 2026): the frame is a size container, so a table
-   answers to its own box, never to the screen's (a table in a narrow column of a wide screen behaves the same), and it
-   scrolls inside its card, never the page (FR9). Under 40 rem the toolbar's search box takes its line and the cells
-   lose a step of padding; the narrow layouts of the kinds (a column that may go, a card per row) switch at the same
-   width. */
-@container (width < 40rem) {
-	.rooster-admin-table__toolbar .rooster-admin-inputwrap,
-	.rooster-admin-table__toolbar .rooster-admin-input {
-		@apply w-full max-w-full;
-	}
-
-	.rooster-admin-table__th {
-		@apply px-2.5;
-	}
-
-	.rooster-admin-table__td {
-		@apply px-2.5 py-2;
-	}
-}
-
 .rooster-admin-table__th {
 	@apply ra-table-th;
 }
@@ -401,6 +381,26 @@ button.rooster-admin-table__sort {
 
 .rooster-admin-table__td {
 	@apply ra-table-td;
+}
+
+/* Every table on a phone (0.70.0, TABLES-PLAN; the owner, 31 Oct 2026): the frame is a size container, so a table
+   answers to its own box, never to the screen's (a table in a narrow column of a wide screen behaves the same), and it
+   scrolls inside its card, never the page (FR9). Under 40 rem the toolbar's search box takes its line and the cells
+   lose a step of padding; the narrow layouts of the kinds (a column that may go, a card per row) switch at the same
+   width. Placed after the cells' own rules (0.84.9): before them, at the same weight, it never applied. */
+@container (width < 40rem) {
+	.rooster-admin-table__toolbar .rooster-admin-inputwrap,
+	.rooster-admin-table__toolbar .rooster-admin-input {
+		@apply w-full max-w-full;
+	}
+
+	.rooster-admin-table__th {
+		@apply px-2.5;
+	}
+
+	.rooster-admin-table__td {
+		@apply px-2.5 py-2;
+	}
 }
 
 /* A table's text size (0.68.0, Ui::table()'s `text_size`, assets/table-size.js): its body scaled (its text, rows and

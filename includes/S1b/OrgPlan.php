@@ -139,6 +139,8 @@ final class OrgPlan {
 		$after   = Services::plan_repo()->course_ids( $plan_id );
 		$added   = array_values( array_diff( $after, $before ) );
 		$removed = array_values( array_diff( $before, $after ) );
+		$live  = Services::course_repo()->get_many( $added );
+		$added = array_values( array_filter( $added, static fn( int $id ): bool => isset( $live[ $id ] ) && $live[ $id ]->is_active() ) );
 		$titles  = array();
 		foreach ( Services::posts()->titles( \RoosterLMS\Content\ObjectType::COURSE, array_merge( $added, $removed ), $lang ) as $id => $entry ) {
 			$titles[ (int) $id ] = (string) $entry['title'];

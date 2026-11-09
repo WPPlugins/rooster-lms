@@ -269,8 +269,8 @@ export default function TemplateGalleryDialog( { api, onClose } ) {
 											{ sprintf(
 												/* translators: %d: number of further sample units. */
 												_n(
-													'+ %d more',
-													'+ %d more',
+													'+ %d more unit',
+													'+ %d more units',
 													sample.more,
 													'rooster-lms'
 												),

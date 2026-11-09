@@ -38,6 +38,7 @@ final class PlacementPolicyBox {
 		echo '<div class="rooster-lms-exam-rules">';
 		echo '<h3>' . esc_html__( 'Exam rules', 'rooster-lms' ) . '</h3>';
 		echo '<p class="description">' . esc_html__( 'Per quiz in this course: the exam window, when learners see results, timing and retakes. Each setting inherits the quiz\'s own unless you change it here; organisations may change it for their learners unless you lock it.', 'rooster-lms' ) . '</p>';
+		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
 		foreach ( $placed as $placement ) {
 			$item  = $placement->item;
 			$title = (string) ( $titles[ $item->unit_id ]['title'] ?? '' );
@@ -47,7 +48,7 @@ final class PlacementPolicyBox {
 			$eff   = Services::policy_resolver()->for_scope( $item->id, 0, 0 );
 			$held  = $sealed[ $item->id ] ?? null;
 			printf(
-				'<details class="rooster-lms-placement-policy" data-item="%1$d"%2$s><summary><strong>%3$s</strong> <span class="rooster-lms-muted">%4$s</span></summary>',
+				'<details class="rooster-lms-placement-policy rooster-lms-acc" data-item="%1$d"%2$s><summary><strong>%3$s</strong> <span class="rooster-lms-muted">%4$s</span></summary>',
 				(int) $item->id,
 				$own['values']->is_empty() && 0 === $own['locks'] ? '' : ' data-overridden="1"',
 				esc_html( '' !== $title ? $title : __( 'Quiz', 'rooster-lms' ) ),

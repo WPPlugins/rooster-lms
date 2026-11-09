@@ -114,8 +114,21 @@ final class Runs {
 			}
 			Services::reset();
 			if ( null === $next ) {
-				if ( $this->save_cursor( $id, $run->cursor ) && $this->set_status( $id, RunStatus::DONE ) ) {
-					$handler->finish( $this->get( $id ) ?? $run, RunStatus::DONE );
+				if ( $this->save_cursor( $id, $run->cursor ) ) {
+					$fresh  = $this->get( $id ) ?? $run;
+					$errors = $handler instanceof RunErrors ? $handler->errors( $fresh ) : 0;
+					if ( $errors !== $fresh->errors() ) {
+						try {
+							$this->add_totals( $id, array( Run::ERRORS => $errors - $fresh->errors() ) );
+						} catch ( ClaimLost $e ) {
+							unset( $e, self::$held[ $id ] );
+							break;
+						}
+					}
+					$final = $errors > 0 ? RunStatus::FAILED : RunStatus::DONE;
+					if ( $this->set_status( $id, $final ) ) {
+						$handler->finish( $this->get( $id ) ?? $run, $final );
+					}
 				}
 				break;
 			}

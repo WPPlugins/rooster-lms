@@ -18,7 +18,7 @@ final class SendRules {
 	public static function due_sql( int|string $version ): SqlPart {
 		global $wpdb;
 		$current = is_int( $version ) ? (string) $version : ( 'v.version' === $version ? 'v.version' : '1' );
-		return SqlPart::of( '( i.state IN (%d, %d) OR ( i.state = %d AND i.sent_version < ', InviteeState::QUEUED->value, InviteeState::FAILED->value, InviteeState::SENT->value )->add( $current )->add( SqlPart::of( ' AND i.source <> %d ) OR ( i.state = %d AND i.user_id > 0 ) )', InviteeSource::NEWSLETTER->value, InviteeState::SUPPRESSED->value ) );
+		return SqlPart::of( '( ( i.state IN (%d, %d) OR ( i.state = %d AND i.sent_version < ', InviteeState::QUEUED->value, InviteeState::FAILED->value, InviteeState::SENT->value )->add( $current )->add( SqlPart::of( " AND i.source <> %d ) OR ( i.state = %d AND i.user_id > 0 ) ) AND ( i.user_id > 0 OR i.email <> '' ) )", InviteeSource::NEWSLETTER->value, InviteeState::SUPPRESSED->value ) );
 	}
 
 	public static function consent_sql(): SqlPart {
@@ -67,7 +67,7 @@ final class SendRules {
 	public static function preview( Invitation $inv ): array {
 		global $wpdb;
 		$cap = Audience::weekly_cap() > 0 ? Audience::weekly_cap() : PHP_INT_MAX;
-		$sql = SqlPart::of( 'SELECT /* outside-tx */ COUNT(*) AS total,' . ' SUM( t.due = 1 AND t.unsub = 0 AND t.consent = 1 AND t.recent < ' . (int) $cap . ' ) AS to_send,' . ' SUM( t.due = 0 AND t.unsub = 0 ) AS sent_current,' . ' SUM( t.due = 1 AND t.unsub = 0 AND t.consent = 0 ) AS no_consent,' . ' SUM( t.unsub = 1 ) AS unsubscribed,' . ' SUM( t.due = 1 AND t.unsub = 0 AND t.consent = 1 AND t.recent >= ' . (int) $cap . ' ) AS weekly_cap,' . ' SUM( t.failed ) AS failed' . ' FROM ( SELECT ( CASE WHEN ' )->add( self::due_sql( $inv->version ) )->add( ' THEN 1 ELSE 0 END ) AS due, ' )->add( self::unsubscribed_sql() )->add( ' AS unsub, ' )->add( self::consent_sql() )->add( ' AS consent, ' )->add( self::recent_sql() )->add( ' AS recent, ' )->add( SqlPart::of( '( i.state = %d ) AS failed FROM %i i LEFT JOIN %i p ON p.user_id = i.user_id WHERE i.invitation_id = %d', InviteeState::FAILED->value, Db::table( 'invitees' ), Db::table( 'people' ), $inv->id ) )->add( ' ) t' );
+		$sql = SqlPart::of( 'SELECT /* outside-tx */ COUNT(*) AS total,' . ' SUM( t.due = 1 AND t.unsub = 0 AND t.consent = 1 AND t.recent < ' . (int) $cap . ' ) AS to_send,' . ' SUM( t.due = 0 AND t.unsub = 0 AND t.erased = 0 ) AS sent_current,' . ' SUM( t.due = 1 AND t.unsub = 0 AND t.consent = 0 ) AS no_consent,' . ' SUM( t.unsub = 1 ) AS unsubscribed,' . ' SUM( t.due = 1 AND t.unsub = 0 AND t.consent = 1 AND t.recent >= ' . (int) $cap . ' ) AS weekly_cap,' . ' SUM( t.failed ) AS failed,' . ' SUM( t.erased ) AS erased' . ' FROM ( SELECT ( CASE WHEN ' )->add( self::due_sql( $inv->version ) )->add( ' THEN 1 ELSE 0 END ) AS due, ' )->add( self::unsubscribed_sql() )->add( ' AS unsub, ' )->add( self::consent_sql() )->add( ' AS consent, ' )->add( self::recent_sql() )->add( ' AS recent, ' )->add( SqlPart::of( '( i.state = %d ) AS failed, ( i.state = %d ) AS erased FROM %i i LEFT JOIN %i p ON p.user_id = i.user_id WHERE i.invitation_id = %d', InviteeState::FAILED->value, InviteeState::ERASED->value, Db::table( 'invitees' ), Db::table( 'people' ), $inv->id ) )->add( ' ) t' );
 		$row = Db::row( $sql ) ?? array();
 		return array(
 			'total'        => (int) ( $row['total'] ?? 0 ),
@@ -77,6 +77,7 @@ final class SendRules {
 			'unsubscribed' => (int) ( $row['unsubscribed'] ?? 0 ),
 			'weekly_cap'   => (int) ( $row['weekly_cap'] ?? 0 ),
 			'failed'       => (int) ( $row['failed'] ?? 0 ),
+			'erased'       => (int) ( $row['erased'] ?? 0 ),
 		);
 	}
 }

@@ -19,9 +19,10 @@ enum PointsEvent: int {
 	case AFFILIATE_PURCHASE   = 12;
 	case SPENT                = 13;
 	case ADJUSTMENT           = 14;
+	case ATTENDANCE_CERTIFICATE = 15;
 
 	public static function live(): array {
-		return array( self::REGISTERED, self::COURSE_ENROLLED, self::LESSON_PASSED, self::QUIZ_PASSED, self::PERFECT_QUIZ, self::ASSIGNMENT_PASSED, self::COURSE_COMPLETED, self::CERTIFICATE_ISSUED, self::GROUP_JOINED );
+		return array( self::REGISTERED, self::COURSE_ENROLLED, self::LESSON_PASSED, self::QUIZ_PASSED, self::PERFECT_QUIZ, self::ASSIGNMENT_PASSED, self::COURSE_COMPLETED, self::CERTIFICATE_ISSUED, self::ATTENDANCE_CERTIFICATE, self::GROUP_JOINED );
 	}
 
 	public function slug(): string {
@@ -40,6 +41,7 @@ enum PointsEvent: int {
 			self::AFFILIATE_PURCHASE   => 'affiliate_purchase',
 			self::SPENT                => 'spent',
 			self::ADJUSTMENT           => 'adjustment',
+			self::ATTENDANCE_CERTIFICATE => 'attendance_certificate',
 		};
 	}
 
@@ -59,9 +61,9 @@ enum PointsEvent: int {
 	public function default_points(): int {
 		return match ( $this ) {
 			self::REGISTERED, self::COURSE_ENROLLED => 50,
-			self::ASSIGNMENT_PASSED, self::COURSE_COMPLETED => 25,
+			self::ASSIGNMENT_PASSED, self::COURSE_COMPLETED, self::CERTIFICATE_ISSUED => 25,
 			self::QUIZ_PASSED, self::PERFECT_QUIZ => 15,
-			self::LESSON_PASSED => 10,
+			self::LESSON_PASSED, self::ATTENDANCE_CERTIFICATE => 10,
 			self::GROUP_JOINED => 5,
 			default => 0,
 		};
@@ -102,7 +104,7 @@ enum PointsEvent: int {
 			self::REGISTERED, self::AFFILIATE_REGISTERED => PointsObject::USER,
 			self::COURSE_ENROLLED, self::COURSE_COMPLETED, self::AFFILIATE_PURCHASE, self::SPENT => PointsObject::COURSE,
 			self::LESSON_PASSED, self::QUIZ_PASSED, self::PERFECT_QUIZ, self::ASSIGNMENT_PASSED => PointsObject::UNIT,
-			self::CERTIFICATE_ISSUED => PointsObject::CERTIFICATE,
+			self::CERTIFICATE_ISSUED, self::ATTENDANCE_CERTIFICATE => PointsObject::CERTIFICATE,
 			self::GROUP_JOINED => PointsObject::COHORT,
 			self::FRIENDSHIP, self::ADJUSTMENT => PointsObject::NONE,
 		};
@@ -117,13 +119,14 @@ enum PointsEvent: int {
 			self::PERFECT_QUIZ         => __( 'Quiz passed with 100%', 'rooster-lms' ),
 			self::ASSIGNMENT_PASSED    => __( 'Assignment passed', 'rooster-lms' ),
 			self::COURSE_COMPLETED     => __( 'Course completed', 'rooster-lms' ),
-			self::CERTIFICATE_ISSUED   => __( 'Certificate received', 'rooster-lms' ),
+			self::CERTIFICATE_ISSUED   => __( 'Course certificate received', 'rooster-lms' ),
 			self::GROUP_JOINED         => __( 'Group joined', 'rooster-lms' ),
 			self::FRIENDSHIP           => __( 'Friendship accepted', 'rooster-lms' ),
 			self::AFFILIATE_REGISTERED => __( 'Registration through your link', 'rooster-lms' ),
 			self::AFFILIATE_PURCHASE   => __( 'Purchase through your link', 'rooster-lms' ),
 			self::SPENT                => __( 'Points spent on a course', 'rooster-lms' ),
 			self::ADJUSTMENT           => __( 'Adjustment', 'rooster-lms' ),
+			self::ATTENDANCE_CERTIFICATE => __( 'Certificate of attendance received', 'rooster-lms' ),
 		};
 	}
 }

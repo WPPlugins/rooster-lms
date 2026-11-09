@@ -131,14 +131,14 @@ final class OrgMembersTable extends AdminTable {
 					$options[ $role->slug() ] = \RoosterLMS\Orgs\ManagerTitles::role_label( $role, $org_row );
 				}
 			}
-			$out[] = new Filter( 'role', __( 'Role', 'rooster-lms' ), $options );
+			$out[] = new Filter( 'role', __( 'Role', 'rooster-lms' ), $options, Filter::MULTI );
 		}
 		if ( count( $facets['job_roles'] ) > 1 ) {
 			$options = array( '' => __( 'Any job role', 'rooster-lms' ) );
 			foreach ( array_keys( $facets['job_roles'] ) as $id ) {
 				$options[ (string) $id ] = '0' === (string) $id ? __( 'No job role', 'rooster-lms' ) : ( $names['job_roles'][ (int) $id ] ?? '#' . $id );
 			}
-			$out[] = new Filter( 'job_role', __( 'Job role', 'rooster-lms' ), $options );
+			$out[] = new Filter( 'job_role', __( 'Job role', 'rooster-lms' ), $options, Filter::MULTI );
 		}
 		if ( count( $facets['locations'] ) > 1 ) {
 			$labels  = $this->unit_labels();
@@ -146,16 +146,16 @@ final class OrgMembersTable extends AdminTable {
 			foreach ( array_keys( $facets['locations'] ) as $id ) {
 				$options[ (string) $id ] = '0' === (string) $id ? $labels[3] : ( $names['locations'][ (int) $id ] ?? '#' . $id );
 			}
-			$out[] = new Filter( 'location', $labels[0], $options );
+			$out[] = new Filter( 'location', $labels[0], $options, Filter::MULTI );
 		}
 		if ( count( $facets['statuses'] ) > 1 ) {
-			$options = array( '' => __( 'Any status', 'rooster-lms' ) );
+			$options = array( '' => __( 'Any staff status', 'rooster-lms' ) );
 			foreach ( StaffStatus::ALL as $status ) {
 				if ( isset( $facets['statuses'][ $status ] ) ) {
 					$options[ $status ] = StaffStatus::label( $status );
 				}
 			}
-			$out[] = new Filter( 'staff_status', __( 'Status', 'rooster-lms' ), $options );
+			$out[] = new Filter( 'staff_status', __( 'Staff status', 'rooster-lms' ), $options, Filter::MULTI );
 		}
 		if ( $this->multi_unit() ) {
 			$out[] = new Filter( 'has_extras', __( 'Members with several units', 'rooster-lms' ), array( '1' => __( 'Members with several units', 'rooster-lms' ) ), Filter::TOGGLE );
@@ -473,12 +473,18 @@ final class OrgMembersTable extends AdminTable {
 		);
 		$where = SqlPart::of( ' WHERE m.org_id = %d AND m.left_at IS NULL', $org );
 		$whole = true;
-		$multi = $this->multi_unit();
-		$place = (string) $q->filter( 'location' );
+		$multi   = $this->multi_unit();
+		$places  = $q->values( 'location' );
+		$units   = $q->ints( 'location' );
+		$no_unit = in_array( '0', $places, true );
 		if ( $multi ) {
-			$branch = \RoosterLMS\Orgs\Branch::where( OrgScope::for_user( get_current_user_id() ), $org, 'm', OrgScope::MANAGE_MASK, '' !== $place && '0' !== $place ? array( (int) $place ) : null );
+			$scope  = OrgScope::for_user( get_current_user_id() );
+			$branch = \RoosterLMS\Orgs\Branch::where( $scope, $org, 'm', OrgScope::MANAGE_MASK, array() !== $units && ! $no_unit ? $units : null );
 			$where = $where->add( $branch );
 			$whole  = $branch->is_empty();
+			if ( array() !== $units && $no_unit ) {
+				$where = $where->add( SqlPart::or_none( 'm.location_id', \RoosterLMS\Orgs\Branch::where( $scope, $org, 'm', OrgScope::MANAGE_MASK, $units ), true ) );
+			}
 			if ( '1' === (string) $q->filter( 'has_extras' ) ) {
 				$where = $where->add( Services::placement_repo()->has_extras_where( 'm', null ) );
 				$whole = false;
@@ -488,33 +494,29 @@ final class OrgMembersTable extends AdminTable {
 			$where = $where->add( $branch );
 			$whole  = $branch->is_empty();
 		}
-		$role = MemberRole::mask_from_slugs( array( (string) $q->filter( 'role' ) ) );
-		if ( '' !== $q->filter( 'role' ) && $role > 0 ) {
+		$roles = $q->values( 'role' );
+		$role  = array() !== $roles ? MemberRole::mask_from_slugs( $roles ) : 0;
+		if ( $role > 0 ) {
 			$where = $where->add( SqlPart::of( ' AND ( m.roles & %d ) <> 0', $role ) );
 			$whole = $whole && 0 !== ( $role & MemberRole::LEARNER->value );
 		}
-		foreach ( array(
-			'job_role' => 'job_role_id',
-			'location' => 'location_id',
-		) as $key => $column ) {
-			$value = (string) $q->filter( $key );
-			if ( '' === $value ) {
-				continue;
-			}
+		$jobs = $q->values( 'job_role' );
+		if ( array() !== $jobs ) {
+			$ids   = $q->ints( 'job_role' );
+			$where = $where->add( SqlPart::or_none( 'm.job_role_id', array() !== $ids ? SqlPart::and_in( 'm.job_role_id', $ids ) : null, in_array( '0', $jobs, true ) ) );
 			$whole = false;
-			if ( '0' === $value ) {
-				$where = $where->add( SqlPart::of( ' AND ( %i.%i IS NULL OR %i.%i = 0 )', 'm', $column, 'm', $column ) );
-			} elseif ( 'location' === $key && $multi ) {
-				continue;
-			} elseif ( 'location' === $key ) {
-				$where = $where->add( OrgUnitRepository::subtree_where( 'm.location_id', array( (int) $value ) ) );
-			} else {
-				$where = $where->add( SqlPart::of( ' AND %i.%i = %d', 'm', $column, (int) $value ) );
+		}
+		if ( array() !== $places ) {
+			$whole = false;
+			if ( ! $multi ) {
+				$where = $where->add( SqlPart::or_none( 'm.location_id', array() !== $units ? OrgUnitRepository::subtree_where( 'm.location_id', $units ) : null, $no_unit ) );
+			} elseif ( array() === $units ) {
+				$where = $where->add( SqlPart::or_none( 'm.location_id', null, true ) );
 			}
 		}
-		$status = (string) $q->filter( 'staff_status' );
-		if ( '' !== $status ) {
-			$where = $where->add( StaffStatus::where( 'm', $status, $today ) );
+		$statuses = array_values( array_intersect( $q->values( 'staff_status' ), StaffStatus::ALL ) );
+		if ( array() !== $statuses ) {
+			$where = $where->add( StaffStatus::where_any( 'm', $statuses, $today ) );
 			$whole = false;
 		}
 		if ( '' !== $q->search ) {
@@ -565,7 +567,7 @@ final class OrgMembersTable extends AdminTable {
 		$hint = $whole && null === $fsort && ! in_array( $q->orderby, array( 'email', 'job_role', 'location', 'staff_status', 'active_until' ), true ) ? \RoosterLMS\Orgs\MemberRepository::NAME_INDEX : '';
 		$rest = $joins->add( $where );
 		$from = $table->add( $rest );
-		if ( null !== $fsort && $branch->is_empty() && '' === $place ) {
+		if ( null !== $fsort && $branch->is_empty() && array() === $places ) {
 			$rows = \RoosterLMS\Orgs\MemberRepository::field_sorted_rows( SqlPart::of( 'm.*, u.display_name AS rl_name, u.user_email AS rl_email' )->add( $ride ), $joins, $where, $org, $fsort, $dir, $q->per_page, $q->offset() );
 		} else {
 			$rows = Db::rows( SqlPart::of( 'SELECT m.*, u.display_name AS rl_name, u.user_email AS rl_email' )->add( $ride )->add( ' ' )->add( $table )->add( $hint )->add( $rest )->add( ' ORDER BY ' )->add( $order )->add( ', m.user_id ' . $dir )->add( SqlPart::of( ' LIMIT %d OFFSET %d', $q->per_page, $q->offset() ) ) );
@@ -816,6 +818,7 @@ final class OrgMembersTable extends AdminTable {
 		}
 		$org       = $this->ctx( 'org' );
 		$catalogue = Services::catalogue_repo()->course_ids( OrgScope::for_user( get_current_user_id() ), $org );
+		$catalogue = array_values( array_diff( $catalogue, array_keys( Services::course_repo()->archived_ids( $catalogue ) ) ) );
 		$capped    = count( $catalogue ) > self::CATALOGUE_LIMIT;
 		$catalogue = array_slice( $catalogue, 0, self::CATALOGUE_LIMIT );
 		$titles    = array() === $catalogue ? array() : Services::posts()->titles( ObjectType::COURSE, $catalogue, Switcher::current() );

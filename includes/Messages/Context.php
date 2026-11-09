@@ -68,7 +68,10 @@ final class Context {
 	private function group( string $group ): array {
 		switch ( $group ) {
 			case 'recipient':
-				return self::person( $this->recipient_id, false );
+				$person = self::person( $this->recipient_id, false );
+				$first                   = array_key_exists( 'recipient.first_name', $this->values ) ? (string) $this->values['recipient.first_name'] : (string) ( get_userdata( $this->recipient_id )->first_name ?? '' );
+				$person['greeting_name'] = \RoosterLMS\I18n\Greeting::name( $first, '' !== $this->lang ? $this->lang : (string) get_locale() );
+				return $person;
 			case 'learner':
 				return self::person( $this->learner_id > 0 ? $this->learner_id : $this->recipient_id, true );
 			case 'course':
@@ -253,8 +256,8 @@ final class Context {
 			? \RoosterLMS\Orgs\ManagerTitles::for_unit( $unit, $this->lang )
 			: \RoosterLMS\Orgs\ManagerTitles::for_org( $org, $this->lang );
 		return array(
-			'manager_title'        => $title['singular'],
-			'manager_title_plural' => $title['plural'],
+			'manager_title'        => \RoosterLMS\I18n\Words::in_sentence( (string) $title['singular'] ),
+			'manager_title_plural' => \RoosterLMS\I18n\Words::in_sentence( (string) $title['plural'] ),
 		);
 	}
 
@@ -266,7 +269,7 @@ final class Context {
 		}
 		$member = Services::member_repo()->get( $org->id, $user );
 		$title  = null !== $member && $member->location_id > 0 ? \RoosterLMS\Orgs\ManagerTitles::for_unit( $member->location_id, $this->lang ) : \RoosterLMS\Orgs\ManagerTitles::for_org( $org, $this->lang );
-		return array( 'manager_title' => $title['singular'] );
+		return array( 'manager_title' => \RoosterLMS\I18n\Words::in_sentence( (string) $title['singular'] ) );
 	}
 
 	private function plan(): array {
@@ -275,10 +278,11 @@ final class Context {
 			return array();
 		}
 		$ends = null === $a->ends_at ? 0 : ( new \DateTimeImmutable( (string) $a->ends_at, new \DateTimeZone( 'UTC' ) ) )->getTimestamp();
+		$status = \RoosterLMS\Plans\AssignmentStatus::from_slug( (string) ( $this->extra['status'] ?? '' ) ) ?? $a->status;
 		return array(
 			'name'    => (string) ( \RoosterLMS\S1b\OrgPlan::titles( array( $a->plan_id ), $this->lang )[ $a->plan_id ] ?? '' ),
 			'ends_on' => $ends > 0 ? \RoosterLMS\I18n\Format::date( (string) $a->ends_at ) : '',
-			'status'  => $a->status->slug(),
+			'status'  => \RoosterLMS\S1b\OrgPlan::status_label( $status ),
 			'days'    => $ends > 0 ? (string) max( 0, (int) ceil( ( $ends - \RoosterLMS\Core\Clock::timestamp() ) / DAY_IN_SECONDS ) ) : '',
 		);
 	}

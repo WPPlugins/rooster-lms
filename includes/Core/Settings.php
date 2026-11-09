@@ -94,6 +94,7 @@ final class Settings {
 		'inv_close_hours'            => 24,
 		'inv_yes_action'             => 'none',
 		'inv_from_name'              => '',
+		'mail_postal_address'        => '',
 		'points_enabled'             => false,
 		'points_label'               => '',
 		'points_rate'                => 0,
@@ -189,6 +190,8 @@ final class Settings {
 
 	public const FROM_NAME_MAX = 100;
 
+	public const POSTAL_MAX = 300;
+
 	public static function get( string $key ) {
 		if ( ! array_key_exists( $key, self::DEFAULTS ) ) {
 			return null;
@@ -255,6 +258,8 @@ final class Settings {
 				$clean[ $key ] = self::link_template( $value );
 			} elseif ( 'inv_from_name' === $key ) {
 				$clean[ $key ] = is_string( $value ) ? mb_substr( sanitize_text_field( $value ), 0, self::FROM_NAME_MAX ) : '';
+			} elseif ( 'mail_postal_address' === $key ) {
+				$clean[ $key ] = is_string( $value ) ? mb_substr( sanitize_textarea_field( $value ), 0, self::POSTAL_MAX ) : '';
 			} elseif ( 'ui_look' === $key ) {
 				$value         = is_string( $value ) ? strtolower( trim( $value ) ) : '';
 				$clean[ $key ] = 1 === preg_match( \RoosterLMS\Orgs\OrgSettings::LOOK_KEY, $value ) ? $value : $default;

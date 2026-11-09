@@ -388,8 +388,9 @@ final class AssignmentsTable extends AdminTable {
 		foreach ( $this->figures['courses'][ $unit ] ?? array() as $course ) {
 			$names[] = wp_strip_all_tags( (string) ( $this->figures['course_t'][ $course ]['title'] ?? '#' . $course ) );
 		}
+		$extra   = count( $names ) - 3;
 		/* translators: %s: number of further courses. */
-		$more    = count( $names ) > 3 ? ' ' . sprintf( __( '+%s more', 'rooster-lms' ), Format::number( count( $names ) - 3 ) ) : '';
+		$more    = $extra > 0 ? ' ' . sprintf( _n( '+%s more course', '+%s more courses', $extra, 'rooster-lms' ), Format::number( $extra ) ) : '';
 		$courses = array() === $names ? '<span class="rooster-lms-muted">' . esc_html__( 'Not in any course', 'rooster-lms' ) . '</span>' : esc_html( implode( ', ', array_slice( $names, 0, 3 ) ) . $more );
 		$tries   = (int) ( $this->figures['tries'][ $unit ] ?? 0 );
 		$waiting = (int) ( $this->figures['waiting'][ $unit ] ?? 0 );

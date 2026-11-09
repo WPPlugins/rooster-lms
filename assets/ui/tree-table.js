@@ -489,6 +489,31 @@
 		const search = $( '[data-rl-tree-search]' );
 		const countEl = $( '[data-rl-tree-count]' );
 		const empty = $( '[data-rl-tree-empty]' );
+		/**
+		 * The words of the empty state. On the kit (TreeTable: the library's empty state, G2 of 7 Nov 2026) the first
+		 * sentence is its title and the rest its text; a bare paragraph takes them whole.
+		 *
+		 * @param {string} words The words.
+		 */
+		const emptyWords = ( words ) => {
+			const title = empty.querySelector( '.rooster-admin-empty__title' );
+			if ( ! title ) {
+				empty.textContent = words;
+				return;
+			}
+			const at = words.search( /[.!?]\s/ );
+			let text = empty.querySelector( '.rooster-admin-empty__text' );
+			if ( ! text && at >= 0 ) {
+				text = doc.createElement( 'p' );
+				text.className = 'rooster-admin-empty__text';
+				title.after( text );
+			}
+			title.textContent = at < 0 ? words : words.slice( 0, at + 1 );
+			if ( text ) {
+				text.textContent = at < 0 ? '' : words.slice( at + 2 );
+				text.hidden = at < 0;
+			}
+		};
 		const live = $( '[data-rl-tree-live]' );
 		const toasts = $( '[data-rl-tree-toasts]' );
 		const bulk = $( '[data-rl-tree-bulk]' );
@@ -1054,8 +1079,9 @@
 			}
 			if ( empty ) {
 				empty.hidden = any;
-				empty.textContent =
-					order.length === 0 ? l10n.empty || '' : l10n.noMatch || '';
+				emptyWords(
+					order.length === 0 ? l10n.empty || '' : l10n.noMatch || ''
+				);
 			}
 			syncCount();
 			syncSelection();

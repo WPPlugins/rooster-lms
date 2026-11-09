@@ -105,7 +105,7 @@ final class LiveCalendarTab {
 			$providers[ $key->slug() ] = LivePage::provider_label( $key );
 		}
 		$courses = array( '' => __( 'All courses', 'rooster-lms' ) );
-		foreach ( Services::posts()->titles( ObjectType::COURSE, Services::course_repo()->active_ids( LivePage::ORG_LIMIT ), \RoosterLMS\I18n\Switcher::current() ) as $id => $entry ) {
+		foreach ( Services::posts()->titles( ObjectType::COURSE, Services::course_repo()->reportable_ids( LivePage::ORG_LIMIT ), \RoosterLMS\I18n\Switcher::current() ) as $id => $entry ) {
 			$courses[ (string) $id ] = (string) ( $entry['title'] ?? '' );
 		}
 		$venues = array( '' => __( 'Any venue', 'rooster-lms' ) );
@@ -191,6 +191,6 @@ final class LiveCalendarTab {
 				. '</li>';
 		}
 		return ( '' !== $html ? '<ul class="rooster-lms-calendar__list">' . $html . '</ul>' : '<p class="rooster-lms-calendar__none">' . esc_html__( 'No live sessions in this period.', 'rooster-lms' ) . '</p>' )
-			. '<p class="rooster-lms-calendar__nojs description">' . esc_html__( 'The calendar needs JavaScript.', 'rooster-lms' ) . ' <a href="' . esc_url( AdminModule::page_url( AdminModule::LIVE_SLUG ) ) . '">' . esc_html__( 'The Sessions tab lists the same sessions.', 'rooster-lms' ) . '</a></p>';
+			. \RoosterLMS\UI\Ui::notice( __( 'The calendar needs JavaScript.', 'rooster-lms' ), 'info', array( 'detail' => '<a href="' . esc_url( AdminModule::page_url( AdminModule::LIVE_SLUG ) ) . '">' . esc_html__( 'The Sessions tab lists the same sessions.', 'rooster-lms' ) . '</a>' ) );
 	}
 }

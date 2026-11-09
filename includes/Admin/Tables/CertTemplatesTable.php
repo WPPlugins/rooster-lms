@@ -233,12 +233,14 @@ final class CertTemplatesTable extends AdminTable {
 	}
 
 	public static function new_url( CertTemplateKind $kind ): string {
-		return add_query_arg(
-			array(
-				'post_type'                     => PostTypes::CERTIFICATE_TPL,
-				CertificateTemplatesPage::KIND_ARG => $kind->slug(),
-			),
-			admin_url( 'post-new.php' )
+		return \RoosterLMS\Admin\View::url(
+			add_query_arg(
+				array(
+					'post_type'                        => PostTypes::CERTIFICATE_TPL,
+					CertificateTemplatesPage::KIND_ARG => $kind->slug(),
+				),
+				admin_url( 'post-new.php' )
+			)
 		);
 	}
 

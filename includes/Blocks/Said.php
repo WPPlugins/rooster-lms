@@ -28,6 +28,17 @@ final class Said {
 				__( 'You are enrolled in “%s”.', 'rooster-lms' ),
 				self::title( ObjectType::COURSE, $course_id )
 			);
+		} elseif ( 'requested' === $said && null !== ( \RoosterLMS\Enrolment\EnrolRequests::pending_of( $user_id )[ $course_id ] ?? null ) ) {
+			$text = sprintf(
+				/* translators: %s: course title. */
+				__( 'Your request to join “%s” has been sent. You will get the answer by e-mail.', 'rooster-lms' ),
+				self::title( ObjectType::COURSE, $course_id )
+			);
+		} elseif ( 'withdrawn' === $said ) {
+			$latest = \RoosterLMS\Enrolment\EnrolRequests::latest( $user_id, $course_id );
+			if ( null !== $latest && \RoosterLMS\Enrolment\RequestStatus::WITHDRAWN->value === (int) $latest['status'] ) {
+				$text = __( 'Your request has been withdrawn.', 'rooster-lms' );
+			}
 		} elseif ( 1 === preg_match( '/^done-(\d+)$/', $said, $m ) ) {
 			$item_id = (int) $m[1];
 			$item    = Services::curriculum_repo()->items( array( $item_id ) )[ $item_id ] ?? null;

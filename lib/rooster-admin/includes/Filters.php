@@ -139,7 +139,7 @@ final class Filters {
 		if ( '' !== $more ) {
 			$html .= '<details class="rooster-admin-filters__more"><summary class="rooster-admin-filters__more-toggle">' . Icons::svg( 'sliders-horizontal', 15 ) . esc_html__( 'More filters', 'rooster-lms' )
 				/* translators: %s: how many of the filters under "More filters" are set. */
-				. ( $set > 0 ? ' <span class="rooster-admin-filters__more-count" aria-hidden="true">' . esc_html( number_format_i18n( $set ) ) . '</span><span class="screen-reader-text">, ' . esc_html( sprintf( _n( '%s set', '%s set', $set, 'rooster-lms' ), number_format_i18n( $set ) ) ) . '</span>' : '' )
+				. ( $set > 0 ? ' <span class="rooster-admin-filters__more-count" aria-hidden="true">' . esc_html( number_format_i18n( $set ) ) . '</span><span class="screen-reader-text">, ' . esc_html( sprintf( _n( '%s filter set', '%s filters set', $set, 'rooster-lms' ), number_format_i18n( $set ) ) ) . '</span>' : '' )
 				. '</summary><div class="rooster-admin-filters__more-body">' . $more . '</div></details>';
 		}
 		if ( $apart ) {

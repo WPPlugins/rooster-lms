@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.3.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,7 @@ Rooster LMS is complete on its own: unlimited organisations, courses and learner
 * **A public events calendar** and **invitations with one-click RSVP**, with a funnel from invited to attended.
 * **Cohorts and course runs**: intakes, and programme cohorts that follow a programme over several courses and years.
 * **Course packages (plans)** for an organisation's seats or one person: chosen courses or whole categories, for a term, with renewal reminders.
-* **Course sales with WooCommerce** and a front-end registration form.
+* **Course sales with WooCommerce**, enrolment on approval and a front-end registration form.
 * **Mass registration**: one Excel sheet registers hundreds of people at their units, and bulk enrolment by role, unit or category.
 * **Reports** per organisation and unit, rolled up level by level, with Excel and CSV exports.
 * **One course in every language** with WPML or Polylang.
@@ -309,7 +309,7 @@ What the visibility rule cannot cover: code that lists posts with `get_posts()` 
 
 = What personal data does Rooster LMS store? =
 
-Rooster LMS stores learning records in its own database tables, keyed by user ID: organisation memberships, course assignments, enrolments, course and lesson progress, quiz attempts (the answers given, essay texts included, the scores and verdicts, and the feedback and user ID of whoever graded an essay), interactive content results and saved states (H5P: scores, completion and the answers in progress), the regrade and re-evaluation history, certificates, course staff roles, the notification history and an event log. It never sends learning records to an external service (External services lists what is sent, and when). Certificate codes and question identifiers are generated on the site.
+Rooster LMS stores learning records in its own database tables, keyed by user ID: organisation memberships, course assignments, enrolments, requests to join a course on approval (the learner's note and the staff's answer), course and lesson progress, quiz attempts (the answers given, essay texts included, the scores and verdicts, and the feedback and user ID of whoever graded an essay), interactive content results and saved states (H5P: scores, completion and the answers in progress), the regrade and re-evaluation history, certificates, course staff roles, the notification history and an event log. It never sends learning records to an external service (External services lists what is sent, and when). Certificate codes and question identifiers are generated on the site.
 
 For organisations, the plugin also stores each member's job role, unit (location), staff status and "active until" date; the roles a member holds over units of the organisation (manager, instructor or reporter, their days, who gave them and when they ended); the offerings (runs of a course) each learner took part in, with the course's cycle and the joining and leaving dates; the programme cohorts a learner belongs or belonged to, with the dates; and, after a MasterStudy import, an archive of records that could not be attached to a course (kept so nothing is lost; the site owner deletes it when it is no longer needed). Staff spreadsheets are read from the upload and never stored; a large import keeps its rows only until its background run ends. Export download links carry a signed token that expires after ten minutes. Organisation logos are ordinary media attachments.
 
@@ -397,6 +397,37 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.0.0 =
+* New: the certificate designer. A certificate template's Page design panel shows the certificate as it will print and starts from four designs on their own artwork, or from your own background, printed as uploaded. Images follow size rules so the print stays sharp, and a new image starts below the text, clear of the others.
+* New: each organisation's own logo and signatures on one template. Schools set their certificate signatures on the portal's Branding tab; on a dark design the logo and signatures sit on a light plate, and a seal keeps its own look.
+* New: the admin's filters take several values, as the portal's: Course learners, Grading, Gradebook, Problem reports, Quiz attempts, Organisation progress and an organisation's Members. Excel and CSV take the same choices, "Former learners" and "Not assigned" included.
+* New: enrolment on approval. Learners ask to join a course, with an optional note; staff and the learner's organisation managers approve or reject, with a note and in bulk too, and are warned before approving over a course's capacity. Approval enrols the learner, and both sides are told by e-mail.
+* New: courses and lessons can be archived, from the row menu, the bulk actions or the editor's Archive box. An archived course leaves the catalogue, search, the sitemap and the shop and takes no new learners or invitations; its learners keep it, read only, with their progress, certificates, grades and live sessions, and an order placed before the archive still grants it. An archived lesson leaves its courses and no longer counts. Unarchive restores either as it was.
+* New: certificates earn points, in scored and unscored courses alike: "Course certificate received" (25 by default on new sites) and the new "Certificate of attendance received" (10), and a course can set its own values. Sites that already run keep what they award until an administrator sets the values in Points, Points distribution.
+* New: Settings, E-mails, "Postal address for e-mails". A message that is not an organisation's names the site, its postal address and its web address in its footer; without the setting, WooCommerce's store address is used.
+* Improved: every screen of Rooster LMS, LMS Pro and Rooster LTI takes your own layout with Edit layout.
+* Improved: the button beside a title that shows its explanation stays there and folds it again, in the colour of the menu section; the toolbar's "Rooster" item appears only when more than one Rooster product is installed.
+* Improved: one admin throughout: every settings screen explains its fields, every card says what it is for, longer explanations fold away in Compact, and buttons, notices, tables and folds look and behave the same on every screen. Actions that remove or revoke something ask first, in the plugin's own dialog.
+* Improved: certificates' Revoke and Restore are row actions that ask first.
+* Improved: one way to create a plan, Plans, Add new; a plan's translation stays on WordPress's own screen, and plan and venue links that are not web addresses are refused, never saved empty.
+* Improved: an enrolment whose access period runs out (a purchase's access days, a plan that lapses after its grace period, an imported subscription or end of access) now ends "Expired" instead of "Ended" in My courses, the course's former learners and the reports. A new purchase, a renewal or a new enrolment makes it active again, and the update marks the enrolments that already ended this way.
+* Improved: a background run (a migration, the organisations wizard) that could not do some items ends "Finished with errors", says how many failed and points to its findings; migrating again retries them.
+* Improved: the quiz editor names the real reason a question block cannot be saved (a rating outside a survey, a wrong rating scale, an interactive question without content), and checks a new quiz before its first save.
+* Improved: e-mails. Every message greets the same way, names its sender in its footer, comes from the site's name instead of "WordPress" and keeps its colours in a mail app's dark mode. The QR code's sign-in link and the waiting list's and events' confirmations are framed like every other message, and personal links are never click-tracked.
+* Improved: e-mails' wording: a plan's status in words, in the recipient's language; an invitation reminder's "We have not had your answer yet" after the greeting; trainers' Q&A and review notices link to the lesson or course; manager titles in lower case mid-sentence; in Greek, the polite greeting with the first name.
+* Improved: privacy. Erasing a person's data, or deleting or removing their account, cancels the messages still waiting to be sent to them or about them, and the trainers' pending digests stop naming them.
+* Improved: invitations. A person whose data was erased is never sent an invitation again, by a later send or a new version; an invitation not sent to them shows "Not sent (data erased)", counted on its own, and their answers still count. The update repairs the rows erased before, in small batches.
+* Improved: privacy. An audit confirms that Rooster LMS contacts another server only for a feature an administrator switched on, and tests now guard it. No setting changes.
+* Fixed: a draft's Created date on All courses, All lessons and the quiz lists (it showed 30/11/-0001).
+* Fixed: the search inside pickers that look up the server, on every admin screen.
+* Fixed: six actions opened from admin lists lost their arguments.
+* Fixed: "Add attendance template" makes an attendance template again.
+* Fixed: a plan's call-to-action link keeps its encoded characters on every save.
+* Fixed: a PHP notice on the question banks' screen.
+* Fixed: an invitation that asks for no answer no longer asks the recipient to let us know whether they will attend.
+* Fixed: with WPML String Translation, a count shows the right Greek form for one and for many.
+* Improved: the Greek translation is complete again.
+
 = 1.3.0 =
 * New: a learner's progress, managed from their page in Courses, Learners. A site administrator's menu on each lesson marks it completed or not completed, and the learner's menu marks the whole course completed or restarts it.
 * New: every Rooster LMS admin screen can take your own layout. Edit layout chooses each row's columns from eleven layouts, each drawn as a picture, adds your own rows and moves any card into any row; Reset layout brings back the screen's own. Nothing changes for anyone who does not personalise.
@@ -433,6 +464,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+The certificate designer with starter designs and each organisation's own logo and signatures, enrolment on approval, course archiving, certificate points, filters that take several values, and one consistent admin across Rooster LMS, LMS Pro and Rooster LTI.
 
 = 1.3.0 =
 Manage a learner's lessons and course from their page, give every admin screen your own layout, and fixes for Firefox and for sites that hide wp-login.php.

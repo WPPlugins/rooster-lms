@@ -33,7 +33,7 @@ final class LessonsController extends Controller {
 
 	public const PARTS_ROW = '[kc]\d{1,19}-l\d{1,19}-parts';
 
-	public const BULK_OPS = array( 'add', 'remove', 'publish', 'draft', 'trash', 'restore' );
+	public const BULK_OPS = array( 'add', 'remove', 'publish', 'draft', 'trash', 'restore', 'archive', 'unarchive' );
 
 	public const BULK_MAX = 200;
 
@@ -484,6 +484,13 @@ final class LessonsController extends Controller {
 								LessonStatus::trash( $unit );
 								$undo[] = $unit;
 								break;
+							case 'archive':
+							case 'unarchive':
+								if ( ! LessonStatus::archive( $unit, 'archive' === $op ) ) {
+									continue 2;
+								}
+								$undo[] = $unit;
+								break;
 							default:
 								LessonStatus::restore( $unit );
 						}
@@ -498,11 +505,14 @@ final class LessonsController extends Controller {
 				}
 				Services::reset();
 				$count   = count( $done );
-				$message = sprintf(
+				$message = match ( $op ) {
 					/* translators: %s: number of lessons. */
-					_n( '%s lesson changed.', '%s lessons changed.', $count, 'rooster-lms' ),
-					Format::number( $count )
-				);
+					'archive' => sprintf( _n( '%s lesson archived: it has left its courses and no longer counts towards them. Learners keep their records of it.', '%s lessons archived: they have left their courses and no longer count towards them. Learners keep their records of them.', $count, 'rooster-lms' ), Format::number( $count ) ),
+					/* translators: %s: number of lessons. */
+					'unarchive' => sprintf( _n( '%s lesson unarchived: it is back in its courses and counts again.', '%s lessons unarchived: they are back in their courses and count again.', $count, 'rooster-lms' ), Format::number( $count ) ),
+					/* translators: %s: number of lessons. */
+					default => sprintf( _n( '%s lesson changed.', '%s lessons changed.', $count, 'rooster-lms' ), Format::number( $count ) ),
+				};
 				if ( array() !== $failed ) {
 					$refused  = count( $failed );
 					$message .= ' ' . sprintf(

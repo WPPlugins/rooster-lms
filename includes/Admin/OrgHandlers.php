@@ -44,6 +44,7 @@ final class OrgHandlers {
 		'rooster_lms_grant_add'             => 'grant',
 		'rooster_lms_grant_revoke'          => 'revoke',
 		'rooster_lms_org_branding'          => 'save_branding',
+		'rooster_lms_org_signatures'        => 'save_signatures',
 		'rooster_lms_location_add'          => 'add_unit',
 		'rooster_lms_locations_save'        => 'save_units',
 		'rooster_lms_location_archive'      => 'archive_unit',
@@ -388,6 +389,37 @@ final class OrgHandlers {
 		return 'branding_saved';
 	}
 
+	public function save_signatures(): void {
+		$in    = $this->input( OrgSignaturesCard::ACTION );
+		$lang  = NameFields::posted_language();
+		$slots = array();
+		foreach ( \RoosterLMS\Orgs\OrgSignatures::SLOTS as $slot ) {
+			$slots[ $slot ] = array(
+				'image' => (int) Request::posted_optional_int( OrgSignaturesCard::image_field( $slot ) ),
+				'name'  => Request::posted_text( \RoosterLMS\Orgs\OrgSignatures::field( $slot, 'name' ), \RoosterLMS\Orgs\OrgSignatures::MAX_LENGTH ),
+				'role'  => Request::posted_text( \RoosterLMS\Orgs\OrgSignatures::field( $slot, 'role' ), \RoosterLMS\Orgs\OrgSignatures::MAX_LENGTH ),
+			);
+		}
+		$key = $this->attempt(
+			static function () use ( $in, $lang, $slots ): string {
+				Transaction::run(
+					static function () use ( $in, $lang, $slots ): void {
+						$actor = Actor::admin( get_current_user_id() );
+						foreach ( $slots as $slot => $values ) {
+							if ( '' === $lang ) {
+								\RoosterLMS\Orgs\OrgSignatures::set( $in['org'], $slot, $values['image'], $values['name'], $values['role'], $actor );
+							} else {
+								\RoosterLMS\Orgs\OrgSignatures::set_in( $in['org'], $slot, $lang, $values['image'], $values['name'], $values['role'], $actor );
+							}
+						}
+					}
+				);
+				return 'signatures_saved';
+			}
+		);
+		$this->redirect( $this->tab_args( $in ), $key );
+	}
+
 	public function add_unit(): void {
 		$in      = $this->input( 'rooster_lms_unit_add', 'rooster_lms_location_add' );
 		$parent  = Request::posted_int( 'parent' );
@@ -498,7 +530,7 @@ final class OrgHandlers {
 	}
 
 	public function archive_unit(): void {
-		if ( Request::has( Request::ID_FIELD ) ) {
+		if ( Request::is_link() ) {
 			RowHandlers::row(
 				'rooster_lms_unit_archive',
 				AdminModule::ORGS_CAP,

@@ -86,18 +86,23 @@ final class LessonLiveBox {
 			)
 		);
 		if ( 1 === count( $courses ) ) {
-			return '<p class="rooster-lms-live-course__add"><a class="button" href="' . esc_url( $url( $courses[0] ) ) . '">' . esc_html__( 'Add live activity to this lesson', 'rooster-lms' ) . '</a></p>';
+			return '<p class="rooster-lms-live-course__add">' . \RoosterLMS\UI\Ui::button( __( 'Add live activity to this lesson', 'rooster-lms' ), 'secondary', array( 'href' => $url( $courses[0] ) ) ) . '</p>';
 		}
 		$titles = Services::posts()->titles( ObjectType::COURSE, $courses, Switcher::current() );
 		$html   = '<p class="rooster-lms-live-course__add"><strong>' . esc_html__( 'Add live activity to this lesson', 'rooster-lms' ) . '</strong></p><ul class="rooster-lms-live-course__add-list">';
 		foreach ( $courses as $course ) {
-			$html .= '<li><a class="button button-small" href="' . esc_url( $url( $course ) ) . '">' . esc_html(
+			$html .= '<li>' . \RoosterLMS\UI\Ui::button(
 				sprintf(
 					/* translators: %s: course title. */
 					__( 'In «%s»', 'rooster-lms' ),
 					$titles[ $course ]['title'] ?? ''
+				),
+				'secondary',
+				array(
+					'href' => $url( $course ),
+					'size' => 'sm',
 				)
-			) . '</a></li>';
+			) . '</li>';
 		}
 		return $html . '</ul>';
 	}

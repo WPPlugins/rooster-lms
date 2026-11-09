@@ -81,4 +81,9 @@ final class LessonStatus {
 			remove_filter( 'wp_untrash_post_status', 'wp_untrash_post_set_previous_status', 10 );
 		}
 	}
+
+	public static function archive( int $unit_id, bool $archived ): bool {
+		self::authorise( self::posts( $unit_id ), 'edit_post' );
+		return \RoosterLMS\Domain\Services::courses()->set_archived( ObjectType::UNIT, $unit_id, $archived );
+	}
 }

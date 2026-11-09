@@ -69,7 +69,7 @@ final class BulkEnroller {
 
 	private function preview_resolved( BulkSelection $s, Actor $actor, bool $enrol ): array {
 		self::authorize( $s, $actor );
-		$r = $this->resolve( $s, $actor );
+		$r = $this->resolve( $s, $actor, $enrol );
 		if ( $s->org_id > 0 ) {
 			GrantService::authorize_members( $s->org_id, $r['learners'], $actor );
 		}
@@ -176,7 +176,7 @@ final class BulkEnroller {
 		return $at >= count( $users ) ? null : array( 'at' => $at );
 	}
 
-	private function resolve( BulkSelection $s, Actor $actor ): array {
+	private function resolve( BulkSelection $s, Actor $actor, bool $enrol = true ): array {
 		global $wpdb;
 		$sel   = $s->to_array();
 		$users = $sel['user_ids'];
@@ -250,7 +250,7 @@ final class BulkEnroller {
 		$wanted  = CourseRepository::ids( $wanted );
 		$courses = array();
 		foreach ( Services::course_repo()->get_many( $wanted ) as $id => $course ) {
-			if ( ObjectState::ACTIVE === $course->state ) {
+			if ( ObjectState::ACTIVE === $course->state || ( ! $enrol && ObjectState::ARCHIVED === $course->state ) ) {
 				$courses[] = $id;
 			}
 		}

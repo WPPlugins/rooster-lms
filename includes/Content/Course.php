@@ -37,7 +37,8 @@ final class Course {
 		public readonly string $page_template = '',
 		public readonly int $grade_scale_id = 0,
 		public readonly int $meeting_links = 0,
-		public readonly int $qa_private = 0
+		public readonly int $qa_private = 0,
+		public readonly ?string $archived_at = null
 	) {}
 
 	public static function from_row( array $row ): self {
@@ -72,12 +73,17 @@ final class Course {
 			(string) ( $row['page_template'] ?? '' ),
 			(int) ( $row['grade_scale_id'] ?? 0 ),
 			(int) ( $row['meeting_links'] ?? 0 ),
-			(int) ( $row['qa_private'] ?? 0 )
+			(int) ( $row['qa_private'] ?? 0 ),
+			isset( $row['archived_at'] ) ? (string) $row['archived_at'] : null
 		);
 	}
 
 	public function is_active(): bool {
 		return ObjectState::ACTIVE === $this->state;
+	}
+
+	public function is_archived(): bool {
+		return ObjectState::ARCHIVED === $this->state;
 	}
 
 	public function is_coming_soon( string $now ): bool {

@@ -39,6 +39,8 @@ final class Revs {
 		'reviews_mode'        => 'reviews_mode',
 		'meeting_links'       => 'meeting_links',
 		'qa_private'          => 'qa_private',
+		'certificate_points'  => 'certificate_points',
+		'attendance_points'   => 'attendance_points',
 	);
 
 	public static function detail_values( Course $course, string $lang ): array {
@@ -64,6 +66,7 @@ final class Revs {
 	}
 
 	public static function setting_values( Course $course ): array {
+		$points = \RoosterLMS\Points\CoursePoints::of( $course->id );
 		return array(
 			'visibility'    => $course->visibility->value,
 			'enrol_policy'  => $course->enrol_policy->value,
@@ -77,6 +80,8 @@ final class Revs {
 			'reviews_mode'  => $course->reviews_mode,
 			'meeting_links' => $course->meeting_links,
 			'qa_private'    => $course->qa_private,
+			'certificate_points' => $points[ \RoosterLMS\Points\PointsEvent::CERTIFICATE_ISSUED->value ],
+			'attendance_points'  => $points[ \RoosterLMS\Points\PointsEvent::ATTENDANCE_CERTIFICATE->value ],
 		);
 	}
 

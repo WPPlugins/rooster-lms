@@ -8,6 +8,12 @@ final class Ui {
 
 	private static ?bool $forced = null;
 
+	private static array $confirm_printed = array();
+
+	public static function forget(): void {
+		self::$confirm_printed = array();
+	}
+
 	public static function chrome(): bool {
 		if ( null !== self::$forced ) {
 			return self::$forced;
@@ -47,6 +53,14 @@ final class Ui {
 	public const BADGES = array( 'primary', 'secondary', 'success', 'warning', 'destructive', 'info', 'mono' );
 
 	public const NOTICES = array( '', 'info', 'success', 'warning', 'destructive' );
+
+	public static function guidance( string $text, array $opts = array() ): string {
+		if ( self::kit_markup() && class_exists( '\\Rooster\\Admin\\Guidance' ) ) {
+			return \Rooster\Admin\Guidance::text( $text, 'guidance', $opts );
+		}
+		$id = (string) ( $opts['id'] ?? '' );
+		return '<p class="rooster-lms-field__help"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '>' . ( '' !== (string) ( $opts['html'] ?? '' ) ? (string) $opts['html'] : esc_html( $text ) ) . '</p>';
+	}
 
 	public static function kit_toggle( string $name, bool $on, array $opts = array() ): ?string {
 		return self::kit_markup() ? \Rooster\Admin\Ui::toggle( $name, $on, $opts ) : null;
@@ -173,6 +187,29 @@ final class Ui {
 
 	public static function kit_fields( string $rows_html ): string {
 		return self::kit_markup() ? '<div class="rooster-admin-fields rooster-admin-fields--stacked">' . $rows_html . '</div>' : $rows_html;
+	}
+
+	public static function search_attrs( string $url, array $keys = array() ): array {
+		$p     = self::chrome() ? 'data-ra-' : 'data-rl-';
+		$attrs = array(
+			$p . 'search'       => str_replace( '%7Bq%7D', '{q}', $url ),
+			$p . 'nonce'        => wp_create_nonce( 'wp_rest' ),
+			$p . 'search-items' => (string) ( $keys['items'] ?? '' ),
+			$p . 'search-value' => (string) ( $keys['value'] ?? 'id' ),
+			$p . 'search-label' => (string) ( $keys['label'] ?? 'name' ),
+		);
+		if ( '' !== (string) ( $keys['meta'] ?? '' ) ) {
+			$attrs[ $p . 'search-meta' ] = (string) $keys['meta'];
+		}
+		return $attrs;
+	}
+
+	public static function search_attr( string $url, array $keys = array() ): string {
+		$html = '';
+		foreach ( self::search_attrs( $url, $keys ) as $name => $value ) {
+			$html .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+		}
+		return $html;
 	}
 
 	public static function input_class( string $ours = 'rooster-lms-input', array $kit = array() ): string {
@@ -402,14 +439,12 @@ final class Ui {
 				'dialog' => '',
 			);
 		}
-		static $printed = array();
-
-		$id             = 'rl-confirm-' . substr( md5( $question . "\n" . $label . "\n" . ( $destructive ? 'd' : 'a' ) ), 0, 12 );
-		$parts          = preg_split( '/(?<=\?)\s+/u', trim( $question ), 2 );
-		$title          = (string) ( $parts[0] ?? $question );
-		$body           = isset( $parts[1] ) ? '<p>' . esc_html( (string) $parts[1] ) . '</p>' : '';
-		$dialog         = isset( $printed[ $id ] ) ? '' : \Rooster\Admin\States::confirm( $id, $destructive ? 'delete' : 'reset', $title, $body, array( 'confirm' => $label ) );
-		$printed[ $id ] = true;
+		$id                           = 'rl-confirm-' . substr( md5( $question . "\n" . $label . "\n" . ( $destructive ? 'd' : 'a' ) ), 0, 12 );
+		$parts                        = preg_split( '/(?<=\?)\s+/u', trim( $question ), 2 );
+		$title                        = (string) ( $parts[0] ?? $question );
+		$body                         = isset( $parts[1] ) ? '<p>' . esc_html( (string) $parts[1] ) . '</p>' : '';
+		$dialog                       = isset( self::$confirm_printed[ $id ] ) ? '' : \Rooster\Admin\States::confirm( $id, $destructive ? 'delete' : 'reset', $title, $body, array( 'confirm' => $label ) );
+		self::$confirm_printed[ $id ] = true;
 		return array(
 			'attrs'  => LibraryTable::confirm_attrs( $id ),
 			'dialog' => $dialog,

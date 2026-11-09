@@ -26,7 +26,7 @@ if ( ! function_exists( 'rooster_admin_card_open_html' ) ) {
 			$section = $registry->current_section( $slug, $registry->visible( $slug ) );
 			$sec     = '' !== $section ? \Rooster\Admin\Chrome::sec_class( $slug, $section ) : '';
 		}
-		$pin   = array_key_exists( 'pin', $opts ) ? ( false === $opts['pin'] ? '' : (string) $opts['pin'] ) : ( null !== $entry ? \Rooster\Admin\Chrome::pin_button( $entry ) : '' );
+		$pin   = array_key_exists( 'pin', $opts ) ? ( false === $opts['pin'] ? '' : (string) $opts['pin'] ) : ( null !== $entry ? \Rooster\Admin\Chrome::pin_button( $entry ) : null );
 		$place = array(
 			'data-ra-col'     => isset( $opts['col'] ) && (int) $opts['col'] >= 1 ? (string) min( 3, (int) $opts['col'] ) : null,
 			'data-ra-span'    => 'all' === ( $opts['span'] ?? '' ) ? 'all' : null,
@@ -40,6 +40,7 @@ if ( ! function_exists( 'rooster_admin_card_open_html' ) ) {
 			'data-ra-dismissed'   => $gone,
 			'hidden'              => $gone,
 		);
+		$place = array_filter( $place, static fn( $value ): bool => null !== $value && false !== $value );
 		return \Rooster\Admin\Ui::card_open(
 			$title,
 			array(
@@ -80,6 +81,11 @@ if ( ! function_exists( 'rooster_admin_board_capture' ) ) {
 		\Rooster\Admin\Board::capture( $key, $opts, $render );
 	}
 }
+if ( ! function_exists( 'rooster_admin_board_html' ) ) {
+	function rooster_admin_board_html( string $key, string $html, array $opts = array() ): string {
+		return \Rooster\Admin\Board::from_html( $key, $html, $opts );
+	}
+}
 if ( ! function_exists( 'rooster_admin_board_open' ) ) {
 	function rooster_admin_board_open( string $key, array $opts = array() ): void {
 		\Rooster\Admin\Board::open( $key, $opts );
@@ -115,14 +121,14 @@ if ( ! function_exists( 'rooster_admin_table_assets' ) ) {
 
 if ( ! function_exists( 'rooster_admin_card' ) ) {
 	function rooster_admin_card( string $id, string $title, string $body, array $opts = array() ): string {
-		$footer = isset( $opts['footer'] ) && '' !== (string) $opts['footer'] ? rooster_admin_card_footer_html() . (string) $opts['footer'] : '';
+		$footer = isset( $opts['footer'] ) && '' !== (string) $opts['footer'] ? rooster_admin_card_footer_html( is_array( $opts['footer_opts'] ?? null ) ? $opts['footer_opts'] : array() ) . (string) $opts['footer'] : '';
 		return rooster_admin_card_open_html( $id, $title, $opts ) . $body . $footer . rooster_admin_card_close_html();
 	}
 }
 
 if ( ! function_exists( 'rooster_admin_card_footer_html' ) ) {
-	function rooster_admin_card_footer_html(): string {
-		return \Rooster\Admin\Ui::card_footer();
+	function rooster_admin_card_footer_html( array $opts = array() ): string {
+		return \Rooster\Admin\Ui::card_footer( $opts );
 	}
 }
 

@@ -42,7 +42,7 @@
 	display: inline-block;
 	box-sizing: border-box;
 	width: 100%;
-	min-width: 12rem;
+	min-width: min(12rem, 100%); /* never past its column: a narrow meta box (7 Nov 2026); combo.css's reserved select twins it */
 	max-width: 100%;
 	vertical-align: middle;
 	font-family: var(--rl-font);

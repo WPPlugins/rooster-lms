@@ -25,18 +25,31 @@ final class InvitationTexts {
 
 	public const PLACEHOLDERS = array( '{first_name}', '{title}', '{course}', '{when}', '{rsvp_until}', '{site}' );
 
-	public static function defaults( string $lang = '' ): array {
+	public static function defaults( string $lang = '', bool $asks = true ): array {
 		$make = static fn(): array => array(
 			/* translators: {title} is replaced with the lesson's or course's title: keep it as it is. */
 			'subject' => __( 'Invitation: {title}', 'rooster-lms' ),
-			/* translators: {first_name}, {title}, {course} and {when} are replaced with the recipient's first name, the lesson, the course and the date: keep them as they are. */
+			/* translators: {first_name}, {title}, {course} and {when} are replaced with the recipient's first name, the lesson, the course and the date: keep them as they are. The last paragraph (asking for an answer) is left out of an invitation that asks for none: keep it a paragraph of its own. */
 			'body'    => __( "Hello {first_name},\n\nYou are invited to {title} ({course}).\nWhen: {when}\n\nPlease let us know whether you will attend.", 'rooster-lms' ),
 		);
-		return '' === $lang ? $make() : Switcher::with( $lang, $make );
+		$text = '' === $lang ? $make() : Switcher::with( $lang, $make );
+		if ( ! $asks ) {
+			$text['body'] = self::without_question( $text['body'] );
+		}
+		return $text;
 	}
 
-	public static function template_defaults(): array {
-		$text  = self::defaults();
+	private static function without_question( string $body ): string {
+		$paras = preg_split( '/\n{2,}/', trim( str_replace( "\r", '', $body ) ) );
+		if ( ! is_array( $paras ) || count( $paras ) < 2 || str_contains( (string) end( $paras ), '{' ) ) {
+			return $body;
+		}
+		array_pop( $paras );
+		return implode( "\n\n", $paras );
+	}
+
+	public static function template_defaults( bool $asks = true ): array {
+		$text  = self::defaults( '', $asks );
 		$map   = array(
 			'{first_name}' => '{{ recipient.first_name }}',
 			'{title}'      => '{{ invitation.title }}',
@@ -62,7 +75,7 @@ final class InvitationTexts {
 
 	public static function for_language( Invitation $inv, string $lang ): array {
 		if ( '' !== $inv->subject || '' !== $inv->body ) {
-			$base     = self::defaults( $lang );
+			$base     = self::defaults( $lang, $inv->asks() );
 			$own      = array(
 				'subject' => '' !== $inv->subject ? $inv->subject : $base['subject'],
 				'body'    => '' !== $inv->body ? $inv->body : $base['body'],
@@ -87,7 +100,7 @@ final class InvitationTexts {
 			}
 			return $own;
 		}
-		$text = self::defaults( $lang );
+		$text = self::defaults( $lang, $inv->asks() );
 		$filtered = apply_filters( 'rooster_lms_invitation_text', $text, $inv->id, $inv->template_id, $lang );
 		if ( is_array( $filtered ) && is_string( $filtered['subject'] ?? null ) && is_string( $filtered['body'] ?? null ) && '' !== trim( $filtered['subject'] ) ) {
 			$out = array(
@@ -151,7 +164,7 @@ final class InvitationTexts {
 		$facts = self::facts( $inv, $lang );
 		$until = RsvpService::closes_at( $inv );
 		return array(
-			'{first_name}' => $first_name,
+			'{first_name}' => \RoosterLMS\I18n\Greeting::name( $first_name, $lang ),
 			'{title}'      => $facts['title'],
 			'{course}'     => $facts['course'],
 			'{when}'       => '' !== $facts['when'] ? $facts['when'] : __( 'Date to be announced', 'rooster-lms' ),

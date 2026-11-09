@@ -105,6 +105,12 @@ final class Programme {
 						}
 					}
 				}
+				$frozen = Services::course_repo()->archived_ids( array_keys( $have ) );
+				if ( array() !== $frozen ) {
+					foreach ( $remove as $bit => $courses ) {
+						$remove[ $bit ] = array_values( array_filter( $courses, static fn( int $id ): bool => ! isset( $frozen[ $id ] ) ) );
+					}
+				}
 				$added   = array();
 				$removed = array();
 				$grants  = Services::grants();
