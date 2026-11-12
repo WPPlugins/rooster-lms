@@ -45,6 +45,8 @@ final class Events {
 			'showPrice'     => $bool( 'showPrice', true ),
 			'showPlaces'    => $bool( 'showPlaces', true ),
 			'ctaStyle'      => 'link' === ( $attributes['ctaStyle'] ?? '' ) ? 'link' : 'button',
+			'phoneLayout'   => 'stack' === ( $attributes['phoneLayout'] ?? '' ) ? 'stack' : 'swipe',
+			'showPager'     => $bool( 'showPager', true ),
 			'heading'       => $text( 'heading' ),
 			'showHeading'   => $bool( 'showHeading', true ),
 			'headingLevel'  => max( 2, min( 4, (int) ( $attributes['headingLevel'] ?? 2 ) ) ),
@@ -97,7 +99,7 @@ final class Events {
 		$extra  = array(
 			'data-view'        => $a['view'],
 			'data-group'       => $a['group'],
-			'class'            => 'rooster-lms-events--' . $a['view'],
+			'class'            => 'rooster-lms-events--' . $a['view'] . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] ? ' rooster-lms-events--stack' : '' ),
 			'data-rl-ev-yours' => __( 'Your time', 'rooster-lms' ),
 			/* translators: 1: time in the lesson's zone, 2: the city of that zone (e.g. "18:00 in Athens"). */
 			'data-rl-ev-at'    => __( '%1$s in %2$s', 'rooster-lms' ),
@@ -134,7 +136,7 @@ final class Events {
 				$html .= '<p class="rooster-lms-events__none" data-rl-ev-none' . ( 0 === $shown ? '' : ' hidden' ) . '>' . esc_html__( 'No live lessons match these filters.', 'rooster-lms' ) . '</p>'
 					. '<p class="screen-reader-text" role="status" aria-live="polite" data-rl-ev-count data-rl-ev-one="' . esc_attr( $one ) . '" data-rl-ev-many="' . esc_attr( $many ) . '"></p>';
 			}
-			$html .= Cards::pager( $q->page, $next );
+			$html .= $a['showPager'] ? Cards::pager( $q->page, $next ) : '';
 		}
 		$prices = array();
 		foreach ( $events as $e ) {
@@ -189,6 +191,8 @@ final class Events {
 			'show_price'      => 'showPrice',
 			'show_places'     => 'showPlaces',
 			'cta_style'       => 'ctaStyle',
+			'phone_layout'    => 'phoneLayout',
+			'show_pager'      => 'showPager',
 			'heading'         => 'heading',
 			'show_heading'    => 'showHeading',
 			'heading_level'   => 'headingLevel',
@@ -205,7 +209,7 @@ final class Events {
 			$value = sanitize_text_field( (string) $atts[ $key ] );
 			if ( in_array( $attr, array( 'count', 'trainer', 'months', 'headingLevel' ), true ) ) {
 				$attrs[ $attr ] = (int) $value;
-			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showHeading' ), true ) ) {
+			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showHeading', 'showPager' ), true ) ) {
 				$attrs[ $attr ] = (bool) filter_var( $value, FILTER_VALIDATE_BOOLEAN );
 			} else {
 				$attrs[ $attr ] = $value;

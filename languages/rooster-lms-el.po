@@ -10841,6 +10841,13 @@ msgid_plural "%s places left"
 msgstr[0] "Απομένει %s θέση"
 msgstr[1] "Απομένουν %s θέσεις"
 
+#: includes/Events/Cards.php
+#. translators: 1: places left, 2: the course's places.
+msgid "%1$s of %2$s place left"
+msgid_plural "%1$s of %2$s places left"
+msgstr[0] "Απομένει %1$s από %2$s θέσεις"
+msgstr[1] "Απομένουν %1$s από %2$s θέσεις"
+
 #: includes/Admin/CourseScheduleBox.php:113
 msgid "Attendance is required to complete a live lesson"
 msgstr "Η παρουσία είναι απαραίτητη για την ολοκλήρωση μιας ζωντανής ενότητας"
@@ -59015,3 +59022,27 @@ msgid "+ %d more unit"
 msgid_plural "+ %d more units"
 msgstr[0] "+ %d ακόμη μονάδα"
 msgstr[1] "+ %d ακόμη μονάδες"
+
+#: build/blocks/events/index.js:1
+msgid "On phones"
+msgstr "Σε κινητά"
+
+#: build/blocks/events/index.js:1
+msgid "On phones and tablets: a row to swipe, the next card showing at the edge, or the cards one under another."
+msgstr "Σε κινητά και tablet: μια σειρά που σύρετε, με την επόμενη κάρτα να φαίνεται στην άκρη, ή οι κάρτες η μία κάτω από την άλλη."
+
+#: build/blocks/events/index.js:1
+msgid "A row to swipe"
+msgstr "Σειρά που σύρετε"
+
+#: build/blocks/events/index.js:1
+msgid "One per row"
+msgstr "Μία ανά σειρά"
+
+#: build/blocks/events/index.js:1
+msgid "Show the links to more pages"
+msgstr "Εμφάνιση των συνδέσμων για περισσότερες σελίδες"
+
+#: build/blocks/events/index.js:1
+msgid "Off for a short showcase that links to every date itself."
+msgstr "Απενεργοποιήστε το σε μια σύντομη προβολή που οδηγεί η ίδια σε όλες τις ημερομηνίες."

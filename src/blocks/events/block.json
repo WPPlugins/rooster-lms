@@ -118,6 +118,18 @@
 			],
 			"default": "button"
 		},
+		"phoneLayout": {
+			"type": "string",
+			"enum": [
+				"swipe",
+				"stack"
+			],
+			"default": "swipe"
+		},
+		"showPager": {
+			"type": "boolean",
+			"default": true
+		},
 		"heading": {
 			"type": "string",
 			"default": ""

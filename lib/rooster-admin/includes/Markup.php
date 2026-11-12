@@ -26,6 +26,7 @@ final class Markup {
 		'kbd'      => array(),
 		'img'      => array( 'decoding', 'fetchpriority', 'srcset', 'sizes' ),
 		'template' => array(),
+		'noscript' => array(),
 		'time'     => array( 'datetime' ),
 		'meter'    => array( 'value', 'min', 'max', 'low', 'high', 'optimum' ),
 		'progress' => array( 'value', 'max' ),

@@ -244,7 +244,8 @@ final class EventRepository {
 			$more,
 			max( 0, (int) ( $row['more_count'] ?? 0 ) ),
 			1 === (int) ( $row['open_to_viewer'] ?? 1 ),
-			CalendarColours::category_of( $row['c_cat'] ?? null )
+			CalendarColours::category_of( $row['c_cat'] ?? null ),
+			$capacity > 0 ? $capacity : null
 		);
 	}
 }

@@ -42,3 +42,18 @@ html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-l
 	color: var(--wp--preset--color--bg, var(--rl-background));
 }
 
+/* A band with its own background and text colour (the course page's call to action: the page's ink, its colour as the
+   text; 11 Nov 2026, «Already bought it? Log in» drawn ink on ink there): secondary and outline take the band's text
+   colour for their words and border, as the theme's outline button does on a band; a hover turns to the page's colours,
+   so no button sinks into an ink band. */
+html[data-rooster-design="theme"] .has-background.has-text-color .rooster-lms .rooster-lms-button:is(.rooster-lms-button--secondary, .rooster-lms-button--outline) {
+	border-color: currentcolor;
+	color: inherit;
+}
+
+html[data-rooster-design="theme"] .has-background.has-text-color .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .rooster-lms-button--secondary, .rooster-lms-button--outline, .wp-element-button):not(.rooster-lms-button--ghost, .is-disabled, [disabled]):is(:hover, :active) {
+	border-color: var(--wp--preset--color--bg, var(--rl-background));
+	background: var(--wp--preset--color--bg, var(--rl-background));
+	color: var(--wp--preset--color--fg, var(--rl-foreground));
+}
+

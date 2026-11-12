@@ -131,7 +131,53 @@ if ( ! function_exists( 'rooster_table_engine' ) ) {
 			}
 			wp_enqueue_script( $handle . '-filters' );
 		}
+		if ( ! empty( $opts['select'] ) ) {
+			$known = wp_scripts()->query( $handle . '-select', 'registered' );
+			if ( false === $known || version_compare( $ver, (string) $known->ver, '>' ) ) {
+				wp_deregister_script( $handle . '-select' );
+				wp_deregister_style( $handle . '-select' );
+				$min = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+				wp_register_script(
+					$handle . '-select',
+					rtrim( $url, '/' ) . '/assets/select' . $min . '.js',
+					array(),
+					$ver,
+					array(
+						'in_footer' => true,
+						'strategy'  => 'defer',
+					)
+				);
+				wp_register_style( $handle . '-select', rtrim( $url, '/' ) . '/assets/front-select' . $min . '.css', array(), $ver );
+				wp_add_inline_script( $handle . '-select', 'window.roosterSelectL10n = ' . wp_json_encode( rooster_table_select_words() ) . ';', 'before' );
+			}
+			wp_enqueue_script( $handle . '-select' );
+			wp_enqueue_style( $handle . '-select' );
+		}
 		return $handle;
+	}
+}
+
+if ( ! function_exists( 'rooster_table_select_words' ) ) {
+	function rooster_table_select_words(): array {
+		return array(
+			'search'    => __( 'Search…', 'rooster-lms' ),
+			'choose'    => __( 'Choose…', 'rooster-lms' ),
+			'noResults' => __( 'No results', 'rooster-lms' ),
+			'searching' => __( 'Searching…', 'rooster-lms' ),
+			/* translators: %d: a number of characters. */
+			'typeMore'  => __( 'Type at least %d characters to search', 'rooster-lms' ),
+			/* translators: %d: a number of options. */
+			'more'      => __( '%d more: type to narrow the list', 'rooster-lms' ),
+			/* translators: %s: the chosen option's label. */
+			'remove'    => __( 'Remove %s', 'rooster-lms' ),
+			'clear'     => __( 'Clear', 'rooster-lms' ),
+			/* translators: %d: a number of options. */
+			'selectAll' => __( 'Select all shown (%d)', 'rooster-lms' ),
+			/* translators: %d: a number of options. */
+			'selected'  => __( '%d selected', 'rooster-lms' ),
+			'separator' => _x( ', ', 'between chosen labels', 'rooster-lms' ),
+			'error'     => __( 'The search failed. Try again.', 'rooster-lms' ),
+		);
 	}
 }
 

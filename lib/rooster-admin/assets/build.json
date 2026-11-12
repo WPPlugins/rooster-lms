@@ -1,6 +1,6 @@
 {
-	"version": "0.89.3",
-	"built": "2026-11-09T18:40:45.727Z",
+	"version": "0.90.1",
+	"built": "2026-11-10T20:22:54.068Z",
 	"tailwind": "4.3.3",
 	"esbuild": "0.28.2",
 	"sources": {
@@ -12,7 +12,7 @@
 		"assets/guidance.js": "23fbb62dae43e5501a38efd729995c1129d9b04e2bf18b68a3181d667f249594",
 		"assets/panel.js": "a14588d8da4b8803ee1b56b4fbe6c2289cb25e9b5be0430a7114f9c6dbe871b2",
 		"assets/row-menu.js": "cbdad22f1c4fea60d3cf985afd52850d0f8d5625823d53e194d978c25925845f",
-		"assets/select.js": "d6752bf502d1c295a4f24d96bb90cc816d26f50c8efce2bf7db92dd5fe94ddac",
+		"assets/select.js": "2377c3b8a629a7bd821d4e277f05bd8b99024153a9eb22b375b2569a727d51ea",
 		"assets/src/adopt-rooster-demo.css": "d68d409a24cd7fbffe3f667df547a955d01fad41f6a88f8a1bba7ba960989be7",
 		"assets/src/adopt-rooster-one.css": "ed834f9abefe479ec9a60533a77b4c1c4b639eaeb4875d77eb0b871a6cae5024",
 		"assets/src/adopt.css": "fa09fe72179fca1c820b94bc11c12d73259fa407c8ec07fbee7d6bbbebf9ec42",
@@ -42,7 +42,8 @@
 		"assets/src/filters.css": "fb6dad0bf1229e18f8e51bb427516dc289bcff36608a2829925b31c91cc40860",
 		"assets/src/front-app.css": "fb25548f6948945480cb02994a35335c05c10e1535e7b852f90298b3b967d9a9",
 		"assets/src/front-board.css": "f39c7cc5e6cf2ae39721e9e3ab1bf0b1b16a75856e3ef758b7adc6468ea16714",
-		"assets/src/front-tokens.css": "47106e60ebe672c6a304adb6d1c49e5f92b59ac926653d1f2fb606428d3d1eba",
+		"assets/src/front-select.css": "7d381dca3920ffa7a2844f2593e673ce997f7314927ae46caef990ad8b90cb73",
+		"assets/src/front-tokens.css": "098eca4db568c960524a40625356a54e9d3eec47a4b744695aedf103e589baf9",
 		"assets/src/front-windows.css": "828687354063d4d1f59b9546e74007b9a83eea2c8c9c163d6c65313d9f4b4937",
 		"assets/src/guidance.css": "cb700d00d3f6fb25352c26d67888f6d6e0ff39d10737bd64fdf71f84174f4f57",
 		"assets/src/kit.css": "40e40c249452fc15b07bda7ca71b05a73a18a79c67d1531336e54c0222dd7e05",
@@ -81,7 +82,7 @@
 		"assets/states.js": "5390ba9eb5ed172904b59609442a2294f388a3eb9960d887c63ac4cb653cf55d",
 		"assets/table-counts.js": "f0d6a9a0b283ad34fb89f824bb437d0714f6edc38043e0f79b67edd08c814365",
 		"assets/table-edit.js": "9922f72e449c2ff7fa9e21c225ecc4b78c09802b391badf852e3783d2ca08868",
-		"assets/table-local.js": "4555c698a1d51a90596d23ff32fbc6e0a4ec6feecde5aa092d09694cb178073e",
+		"assets/table-local.js": "f10693a364a14adbad05afa6706d5176c1e740d2bdfe05472ae6c5aaaf866897",
 		"assets/table-size.js": "6ee13dedcd9ce06fc76267130810693ebf25f662cccfd249eec7499bcbd7027c",
 		"assets/table-totals.js": "6761be075f8ffae695e306f1cb0658b8083b9c27c123d8cbccb2c04d8cf9ed56",
 		"assets/table-twin.js": "e7548f533c33c6bae116106aa6219c08919bd2f4c45cac59f4133c2529efd9f2",
@@ -131,14 +132,14 @@
 			"sha256": "8b26bd46eca56a1972416fcc413d7874e9dbe4f734ae3417216d46eb3228c1c8"
 		},
 		"assets/front-app.css": {
-			"bytes": 158047,
-			"gzip": 17863,
-			"sha256": "c45657287a33d4863cf3c18331fae115c228aac2c0c04dbc543cbb467c22d934"
+			"bytes": 158069,
+			"gzip": 17869,
+			"sha256": "d5e9cc26a4e49519967a29b8ce3719925d78befe63de52704adeb57055b40ac5"
 		},
 		"assets/front-app.min.css": {
-			"bytes": 144509,
-			"gzip": 16988,
-			"sha256": "12de6306bab07abb9f990fc2f71fead907287aa41a6c6a629996446167c90f2e"
+			"bytes": 144866,
+			"gzip": 16998,
+			"sha256": "32dcf87c5c265ddac14aed23d3d76e963751954f2bba5cf89b1e5839eb757e5f"
 		},
 		"assets/front-board.css": {
 			"bytes": 14099,
@@ -159,6 +160,16 @@
 			"bytes": 7326,
 			"gzip": 1576,
 			"sha256": "b88a94b5ebf615c5abb2573cd28d5c4234e43cbf8cb92284c8a4f27249d39a4d"
+		},
+		"assets/front-select.css": {
+			"bytes": 29959,
+			"gzip": 4402,
+			"sha256": "8955f6b6e17ccc4a261c27f85d9712e085036f3303a1116b7db16d5bfd62c717"
+		},
+		"assets/front-select.min.css": {
+			"bytes": 27862,
+			"gzip": 4337,
+			"sha256": "8ff90791c715bbb454aec867b39b07e736a32cb8d6063ed65f66aae671995c67"
 		},
 		"assets/adopt-rooster-demo.css": {
 			"bytes": 4047,
@@ -201,14 +212,14 @@
 			"sha256": "c75259c93634c894950736faa87139162592dd32f4182544af0a80e93fb92103"
 		},
 		"assets/select.js": {
-			"bytes": 35818,
-			"gzip": 10799,
-			"sha256": "d6752bf502d1c295a4f24d96bb90cc816d26f50c8efce2bf7db92dd5fe94ddac"
+			"bytes": 36531,
+			"gzip": 11042,
+			"sha256": "2377c3b8a629a7bd821d4e277f05bd8b99024153a9eb22b375b2569a727d51ea"
 		},
 		"assets/select.min.js": {
-			"bytes": 15704,
-			"gzip": 5865,
-			"sha256": "6ee0557b7f9ed93757304d6d924de3d930c0e9acbda3e7d0267cc3dc3aadb6da"
+			"bytes": 15852,
+			"gzip": 5903,
+			"sha256": "efd715366c424bc7032fad7a903d865170bfa734a2b971496eedbc6093c250bd"
 		},
 		"assets/front.js": {
 			"bytes": 3440,
@@ -241,14 +252,14 @@
 			"sha256": "e9e5bfbdf06192b3ea8ae91e1aba5414a21c8cb1239730487bddddf1211ab325"
 		},
 		"assets/table-local.js": {
-			"bytes": 46996,
-			"gzip": 13851,
-			"sha256": "4555c698a1d51a90596d23ff32fbc6e0a4ec6feecde5aa092d09694cb178073e"
+			"bytes": 48197,
+			"gzip": 14209,
+			"sha256": "f10693a364a14adbad05afa6706d5176c1e740d2bdfe05472ae6c5aaaf866897"
 		},
 		"assets/table-local.min.js": {
-			"bytes": 21778,
-			"gzip": 7767,
-			"sha256": "5820b34201dca2895d9bf0a145e97be9ccf7d5a4be9f8703189b4e4b96bbd896"
+			"bytes": 22241,
+			"gzip": 7894,
+			"sha256": "e55be8467a51f0a48c322c4c20b16b2810298785f0291b2b19d58b655bc1f197"
 		},
 		"assets/table-counts.js": {
 			"bytes": 6962,

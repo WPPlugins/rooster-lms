@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -397,6 +397,12 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.1.0 =
+* Improved: the course's buy box: a full-width Buy now, with "Already bought it? Log in" as a button under it.
+* Improved: the events showcase card shows the date on its picture, how and where it takes place, and the places left.
+* Improved: calendar menus draw a line between their choices.
+* Fixed: on Rooster Zero, the events block's filters no longer show a plain list under each drop-down.
+
 = 2.0.0 =
 * New: the certificate designer. A certificate template's Page design panel shows the certificate as it will print and starts from four designs on their own artwork, or from your own background, printed as uploaded. Images follow size rules so the print stays sharp, and a new image starts below the text, clear of the others.
 * New: each organisation's own logo and signatures on one template. Schools set their certificate signatures on the portal's Branding tab; on a dark design the logo and signatures sit on a light plate, and a seal keeps its own look.
@@ -464,6 +470,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+A cleaner buy box on the course page, the events showcase's new card and a fix to the events filters.
 
 = 2.0.0 =
 The certificate designer with starter designs and each organisation's own logo and signatures, enrolment on approval, course archiving, certificate points, filters that take several values, and one consistent admin across Rooster LMS, LMS Pro and Rooster LTI.

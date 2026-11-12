@@ -1582,6 +1582,18 @@ return array(
 				),
 				'default' => 'button'
 			),
+			'phoneLayout' => array(
+				'type' => 'string',
+				'enum' => array(
+					'swipe',
+					'stack'
+				),
+				'default' => 'swipe'
+			),
+			'showPager' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
 			'heading' => array(
 				'type' => 'string',
 				'default' => ''

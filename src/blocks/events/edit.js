@@ -44,6 +44,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		showPrice,
 		showPlaces,
 		ctaStyle,
+		phoneLayout,
+		showPager,
 		heading,
 		showHeading,
 		headingLevel,
@@ -297,6 +299,41 @@ export default function Edit( { attributes, setAttributes } ) {
 						] }
 						onChange={ set( 'ctaStyle' ) }
 					/>
+					{ 'grid' === view && (
+						<SelectControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'On phones', 'rooster-lms' ) }
+							help={ __(
+								'On phones and tablets: a row to swipe, the next card showing at the edge, or the cards one under another.',
+								'rooster-lms'
+							) }
+							value={ phoneLayout }
+							options={ [
+								{
+									value: 'swipe',
+									label: __( 'A row to swipe', 'rooster-lms' ),
+								},
+								{
+									value: 'stack',
+									label: __( 'One per row', 'rooster-lms' ),
+								},
+							] }
+							onChange={ set( 'phoneLayout' ) }
+						/>
+					) }
+					{ 'calendar' !== view && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							label={ __( 'Show the links to more pages', 'rooster-lms' ) }
+							help={ __(
+								'Off for a short showcase that links to every date itself.',
+								'rooster-lms'
+							) }
+							checked={ showPager }
+							onChange={ set( 'showPager' ) }
+						/>
+					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Show the heading', 'rooster-lms' ) }

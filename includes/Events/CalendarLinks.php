@@ -46,7 +46,7 @@ final class CalendarLinks {
 		return ( $office ? self::OFFICE : self::OUTLOOK ) . '?' . self::query( $args );
 	}
 
-	public static function menu( array $e, string $size = 'sm', bool $split = false ): string {
+	public static function menu( array $e, string $size = 'sm', bool $split = false, string $variant = 'outline' ): string {
 		$start = $e['start'] ?? null;
 		$end   = $e['end'] ?? null;
 		if ( ! $start instanceof \DateTimeImmutable || ! $end instanceof \DateTimeImmutable ) {
@@ -77,7 +77,7 @@ final class CalendarLinks {
 		if ( '' !== $ics ) {
 			$items[] = array( __( 'Apple Calendar or other (.ics file)', 'rooster-lms' ), $ics, false );
 		}
-		return self::details( __( 'Add to calendar', 'rooster-lms' ), $items, $size, 'rooster-lms-calmenu--date' );
+		return self::details( __( 'Add to calendar', 'rooster-lms' ), $items, $size, 'rooster-lms-calmenu--date', '', $variant );
 	}
 
 	public static function subscribe( string $feed, string $name, string $size = 'sm', string $variant = 'outline' ): string {
@@ -152,7 +152,7 @@ final class CalendarLinks {
 			$list .= '<li><a href="' . esc_url( $item[1], array( 'http', 'https', 'webcal' ) ) . '" rel="nofollow noopener"' . ( $item[2] ? ' target="_blank"' : '' ) . '>' . esc_html( $item[0] )
 				. ( $item[2] ? '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'rooster-lms' ) . '</span>' : '' ) . '</a></li>';
 		}
-		$button = 'rooster-lms-button rooster-lms-button--' . $variant . ( 'sm' === $size ? ' rooster-lms-button--sm' : '' );
+		$button = 'link' === $variant ? 'rooster-lms-calmenu__link' : 'rooster-lms-button rooster-lms-button--' . $variant . ( 'sm' === $size ? ' rooster-lms-button--sm' : '' );
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::SCHEDULE );
 		return '<details class="rooster-lms-calmenu ' . esc_attr( $modifier ) . '"><summary class="' . esc_attr( $button ) . '">' . esc_html( $label ) . '</summary>'
 			. '<ul class="rooster-lms-calmenu__list">' . $list . $extra . '</ul></details>';

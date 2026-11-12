@@ -156,14 +156,18 @@ final class Filters {
 		$clear = remove_query_arg( array_merge( $own, array( $prefix . 'paged' ) ), self::here() );
 		/* translators: %s: the table's caption. */
 		$name = '' !== (string) ( $opts['caption'] ?? '' ) ? sprintf( __( 'Filters of %s', 'rooster-lms' ), (string) $opts['caption'] ) : __( 'Filters', 'rooster-lms' );
+		$apply = '<div class="rooster-admin-filters__actions">' . Ui::button(
+			__( 'Apply', 'rooster-lms' ),
+			array(
+				'type'  => 'submit',
+				'attrs' => array( 'data-ra-apply' => '' ),
+			)
+		) . '</div>';
+		if ( ! empty( $opts['live'] ) ) {
+			$apply = '<noscript>' . $apply . '</noscript>';
+		}
 		return '<form class="rooster-admin-filters" method="get" role="search" aria-label="' . esc_attr( $name ) . '" data-ra-filters="' . esc_attr( $table ) . '">' . $keep . Request::view_field() . $html
-			. '<div class="rooster-admin-filters__actions">' . Ui::button(
-				__( 'Apply', 'rooster-lms' ),
-				array(
-					'type'  => 'submit',
-					'attrs' => array( 'data-ra-apply' => '' ),
-				)
-			) . '</div></form>';
+			. $apply . '</form>';
 	}
 
 	private static function grouped( string $table, array $items ): string {

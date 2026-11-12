@@ -11,7 +11,8 @@
  * the rest of the page. BuildTest checks that every token the compiled sheet reads is mapped here.
  */
 
-.rooster-admin-app {
+.rooster-admin-app,
+.rooster-admin-front {
 	/* The accent of every interactive piece: the variation's brand accent, and the text that reads on it. */
 	--ra-accent: var(--wp--preset--color--accent);
 	--ra-accent-on: var(--wp--preset--color--on-accent);

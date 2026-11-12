@@ -25,7 +25,8 @@ final class Event {
 		public readonly array $more = array(),
 		public readonly int $more_count = 0,
 		public readonly bool $open = true,
-		public readonly ?array $category = null
+		public readonly ?array $category = null,
+		public readonly ?int $capacity = null
 	) {}
 
 	public function id(): int {

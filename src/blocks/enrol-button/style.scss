@@ -31,6 +31,32 @@
 		flex: 1 1 100%;
 	}
 
+	// A sold course's box (BuyButton): the price, then Buy now at the box's full width like the actions above; a
+	// guest's «Already bought it? Log in» follows it as the outline button (owner, 11 Nov 2026), and "No places left."
+	// takes the place of both.
+	> .rooster-lms-buy {
+		display: grid;
+		flex: 1 1 100%;
+		gap: var(--rl-space-3, 12px);
+	}
+
+	.rooster-lms-buy__price,
+	.rooster-lms-buy__full {
+		margin: 0;
+	}
+
+	.rooster-lms-buy__button {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--rl-control-h-lg, 40px);
+		padding: 0 var(--rl-space-5, 24px);
+		font-size: var(--rl-text-base, 14px);
+		text-align: center;
+	}
+
 	.rooster-lms-done {
 		margin: 0;
 		padding: 0 var(--rl-space-3, 12px);

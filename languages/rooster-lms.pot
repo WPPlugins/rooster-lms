@@ -68502,3 +68502,27 @@ msgstr ""
 msgctxt "block keyword"
 msgid "passage"
 msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "On phones"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "On phones and tablets: a row to swipe, the next card showing at the edge, or the cards one under another."
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "A row to swipe"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "One per row"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "Show the links to more pages"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "Off for a short showcase that links to every date itself."
+msgstr ""

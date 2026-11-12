@@ -1535,6 +1535,7 @@ final class Ui {
 					'keys'     => array( 's' => $skey ),
 					'caption'  => (string) ( $opts['caption'] ?? '' ),
 					'detached' => $grid,
+					'live'     => $live,
 				)
 			) . (string) ( $opts['toolbar'] ?? '' );
 		}

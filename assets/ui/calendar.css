@@ -351,7 +351,8 @@
 	list-style: none;
 }
 
-.rooster-lms-calendar__list li {
+/* The list's own rows only: a row's "Add to calendar" menu draws its own lines (schedule.css). */
+.rooster-lms-calendar__list > li {
 	padding: var(--rl-space-1) 0;
 	border-bottom: 1px solid var(--rl-border);
 }

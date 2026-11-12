@@ -21,9 +21,9 @@
 			"twin_sha256": "59e03c0d02e4a7fb4bd0969d823ae2b9b188d4d88a8f9eaa54cc7b6c709210a6"
 		},
 		"assets/ui/calendar.css": {
-			"sha256": "d24021493508772051659ca35e260c4cc61ca2a1f01f7876bb1adc0051d4feb1",
+			"sha256": "8b08b8ffc8b83ccbadb6c11766fdb19d85fc0aea9aee38a7a2b30252a750ed3b",
 			"twin": "assets/ui/calendar.min.css",
-			"twin_sha256": "47e782a1a23f1b00fb809d266d502b6fef2dffaeaa9e15b0f6f61ae424df8995"
+			"twin_sha256": "906a9f71e94e97e0b7838f5200b434b10f289812feeb5bac96f3ed68fd42b02f"
 		},
 		"assets/ui/charts.css": {
 			"sha256": "41ab77842cacbf0c1c2d09591f1eee3f2c8db116c6f32de48bba6cdb99154ae3",
@@ -136,9 +136,9 @@
 			"twin_sha256": "f5832a7989f40cea3751a679e24e4d0622d4396df9bf8dcc31b8accfab65a41e"
 		},
 		"assets/ui/kit/button-theme.css": {
-			"sha256": "b7d2ef2aef7f744eaf9378e7730c669429dc9e50febd9e3fff6ed7887e21a757",
+			"sha256": "c639422cca02c6a6c1e20e2a5ff5fda1de810c1fc859fd09ebdc01d78c0c508b",
 			"twin": "assets/ui/kit/button-theme.min.css",
-			"twin_sha256": "df7f8dc0f9007ec975ecc7d19c0bbd1426f730f442cd7e8b4f7fe012337e0203"
+			"twin_sha256": "590e01d7638db31ffe04fdbfa060eb708d39970ce2c715413273fb071e159a1e"
 		},
 		"assets/ui/kit/button.css": {
 			"sha256": "87ddca89b8f133116a0edc3900f457bfd9e6c2ed3d500f51fb50ad9d80900ffa",
@@ -296,9 +296,9 @@
 			"twin_sha256": "f8b8bf014555cf6b314a5fb40166d1bfb7971f7475fb7291abe93ebb2736ffee"
 		},
 		"assets/ui/schedule.css": {
-			"sha256": "24dd90cc4f70f0546b0b65ce802d32b91c5981fb4ffaa67582afa9e7201c7418",
+			"sha256": "db5b077bac8dc7e129040536b37550a407bf8d4b0d89c5eed004dcc5a7bddeaa",
 			"twin": "assets/ui/schedule.min.css",
-			"twin_sha256": "a51414816c23cd18d5450cd20462a5fd6be4c7f0bcf769c41ffd91c4b0f9b845"
+			"twin_sha256": "9270d093fae11ef6df0f34833c2561af8b8beaa876faa2a5bd74398acae9265b"
 		},
 		"assets/ui/select.js": {
 			"sha256": "4f4541b32e50632d41375031e974d8aa4b87ba74c7ac96b6dbdaaf016d051338",

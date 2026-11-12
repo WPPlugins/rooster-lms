@@ -16,7 +16,7 @@ final class BlockStyles {
 
 	public function register(): void {
 		add_action( 'template_redirect', array( self::class, 'front' ) );
-		add_filter( 'render_block', array( self::class, 'note' ), 10, 2 );
+		add_filter( 'render_block', array( self::class, 'note' ), PHP_INT_MAX, 2 );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'queue_missing' ), PHP_INT_MAX );
 		add_action( 'wp_footer', array( self::class, 'print_missing' ), 15 );
 	}

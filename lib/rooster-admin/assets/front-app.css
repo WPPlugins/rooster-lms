@@ -14,7 +14,7 @@
   }
 }
 @layer utilities;
-.rooster-admin-app {
+.rooster-admin-app, .rooster-admin-front {
   --ra-accent: var(--wp--preset--color--accent);
   --ra-accent-on: var(--wp--preset--color--on-accent);
   --ra-page: var(--wp--preset--color--bg);

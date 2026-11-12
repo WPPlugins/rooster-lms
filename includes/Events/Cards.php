@@ -9,8 +9,6 @@ use RoosterLMS\Content\CourseVisibility;
 use RoosterLMS\Content\Delivery;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\Live\ProviderKey;
-use RoosterLMS\S1b\CourseFront;
-use RoosterLMS\UI\Ui;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -30,41 +28,85 @@ final class Cards {
 		}
 		$html = '<li class="rooster-lms-events__item" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '"' . $filter . '>'
 			. '<article class="' . esc_attr( $classes ) . '">';
+		$date = self::date_tile( $e );
 		if ( is_array( $image ) && '' !== (string) ( $image['src'] ?? '' ) ) {
-			$html .= '<img class="rooster-lms-events__image" src="' . esc_url( (string) $image['src'] ) . '" alt="' . esc_attr( (string) $image['alt'] ) . '"'
+			$html .= '<figure class="rooster-lms-events__media"><img class="rooster-lms-events__image" src="' . esc_url( (string) $image['src'] ) . '" alt="' . esc_attr( (string) $image['alt'] ) . '"'
 				. ( (int) $image['width'] > 0 ? ' width="' . esc_attr( (string) (int) $image['width'] ) . '" height="' . esc_attr( (string) (int) $image['height'] ) . '"' : '' )
-				. ' loading="lazy" decoding="async" />';
+				. ' loading="lazy" decoding="async" />' . $date . '</figure>';
+			$date = '';
 		}
-		$html  .= '<div class="rooster-lms-card__body">'
-			. '<p class="rooster-lms-events__badges">' . self::badges( $e, ! empty( $a['showPlaces'] ) ) . '</p>'
+		$html  .= '<div class="rooster-lms-card__body">' . $date
+			. '<p class="rooster-lms-events__kind">' . self::kind( $e ) . '</p>'
 			. '<h' . $level . ' class="rooster-lms-events__title">' . $name . '</h' . $level . '>';
 		$course = (string) ( $post['course_title'] ?? '' );
 		if ( '' !== $course && $course !== $title ) {
 			$html .= '<p class="rooster-lms-events__course">' . esc_html( $course ) . '</p>';
 		}
-		$html .= '<p class="rooster-lms-events__when">' . self::time( $e, $e->occurrence->start(), true ) . '</p>'
-			. '<p class="rooster-lms-events__sub"><span class="rooster-lms-events__duration">' . esc_html( LiveMarkup::duration( $e->session->duration_min ) ) . '</span>'
-			. '<span class="rooster-lms-events__zone" data-rl-ev-zone hidden></span></p>';
+		$html .= '<dl class="rooster-lms-events__facts"><dt>' . esc_html__( 'When', 'rooster-lms' ) . '</dt>'
+			. '<dd class="rooster-lms-events__when">' . self::time( $e, $e->occurrence->start(), true )
+			. '<span class="rooster-lms-events__sub"><span class="rooster-lms-events__duration">' . esc_html( LiveMarkup::duration( $e->session->duration_min ) ) . '</span>'
+			. '<span class="rooster-lms-events__zone" data-rl-ev-zone hidden></span></span></dd>';
 		if ( Delivery::ONLINE !== $e->delivery() && null !== $e->venue ) {
-			$html .= '<p class="rooster-lms-events__venue"><span class="screen-reader-text">' . esc_html__( 'Where:', 'rooster-lms' ) . ' </span>' . esc_html( $e->venue_line() ) . '</p>';
+			$html .= '<dt>' . esc_html__( 'Where', 'rooster-lms' ) . '</dt><dd class="rooster-lms-events__venue">' . esc_html( $e->venue_line() ) . '</dd>';
 		}
+		$cta_html = $cta['html'];
+		if ( 'buy' === $cta['kind'] && 1 === preg_match( '#<p class="rooster-lms-buy__price">(.*?)</p>#s', $cta_html, $m ) ) {
+			$cta_html = str_replace( $m[0], '', $cta_html );
+			if ( ! empty( $a['showPrice'] ) ) {
+				$html .= '<dt>' . esc_html__( 'Price', 'rooster-lms' ) . '</dt><dd class="rooster-lms-events__price">' . $m[1] . '</dd>';
+			}
+		}
+		$html .= '</dl>';
 		if ( $e->more_count > 0 ) {
 			$html .= self::more( $e );
 		}
+		if ( ! empty( $a['showPlaces'] ) ) {
+			$html .= self::seats( $e );
+		}
 		$html .= Notify::notice( $e->id(), $e->course_id )
-			. '<div class="rooster-lms-events__actions">' . $cta['html'] . ' ' . self::calendar_menu( $e, $post, $user ) . ' ' . self::subscribe_menu( $e, $post, $user ) . '</div>'
+			. '<div class="rooster-lms-events__actions">' . $cta_html . ' ' . self::calendar_menu( $e, $post, $user ) . ' ' . self::subscribe_menu( $e, $post, $user ) . '</div>'
 			. '</div></article></li>';
 		return $html;
 	}
 
-	public static function badges( Event $e, bool $places ): string {
+	public static function kind( Event $e ): string {
 		$city = null === $e->venue ? '' : (string) $e->venue['city'];
-		$out  = '';
-		if ( Delivery::IN_PERSON !== $e->delivery() ) {
-			$out .= Ui::badge( self::provider( $e->session->provider ), 'secondary sm' ) . ' ';
+		if ( Delivery::IN_PERSON === $e->delivery() || Delivery::HYBRID === $e->delivery() ) {
+			$hybrid = Delivery::HYBRID === $e->delivery();
+			if ( '' === $city ) {
+				return esc_html( $hybrid ? __( 'Hybrid', 'rooster-lms' ) : __( 'In person', 'rooster-lms' ) );
+			}
+			/* translators: %s: city. */
+			return esc_html( sprintf( $hybrid ? __( 'Hybrid · %s', 'rooster-lms' ) : __( 'In person · %s', 'rooster-lms' ), $city ) );
 		}
-		$out .= CourseFront::badges( Delivery::ONLINE === $e->delivery() ? Delivery::SELF_PACED : $e->delivery(), $city, $places ? $e->places_left : null );
-		return trim( $out );
+		$provider = in_array( $e->session->provider, array( ProviderKey::ZOOM, ProviderKey::EROOM, ProviderKey::TEAMS, ProviderKey::MEET, ProviderKey::STREAM ), true ) ? ' · ' . self::provider( $e->session->provider ) : '';
+		return '<span class="rooster-lms-events__live">' . esc_html( __( 'Live online', 'rooster-lms' ) . $provider ) . '</span>';
+	}
+
+	public static function date_tile( Event $e ): string {
+		$start = $e->occurrence->start()->getTimestamp();
+		return '<p class="rooster-lms-events__date" aria-hidden="true"><b>' . esc_html( Format::number( (int) wp_date( 'j', $start, $e->zone() ) ) ) . '</b>'
+			. '<span>' . esc_html( (string) wp_date( 'M', $start, $e->zone() ) ) . '</span></p>';
+	}
+
+	public static function seats( Event $e ): string {
+		$left = $e->places_left;
+		if ( null === $left ) {
+			return '';
+		}
+		$cap   = null !== $e->capacity && $e->capacity >= $left ? $e->capacity : null;
+		$class = 'rooster-lms-events__seats' . ( $left <= 0 ? ' is-full' : ( $left <= 5 ? ' is-low' : '' ) );
+		if ( $left <= 0 ) {
+			$text = __( 'Full', 'rooster-lms' );
+		} elseif ( null !== $cap ) {
+			/* translators: 1: places left, 2: the course's places. */
+			$text = sprintf( _n( '%1$s of %2$s place left', '%1$s of %2$s places left', $left, 'rooster-lms' ), Format::number( $left ), Format::number( $cap ) );
+		} else {
+			/* translators: %s: number of places left. */
+			$text = sprintf( _n( '%s place left', '%s places left', $left, 'rooster-lms' ), Format::number( $left ) );
+		}
+		$bar = null !== $cap && $cap > 0 ? '<progress class="rooster-lms-events__bar" max="' . esc_attr( (string) $cap ) . '" value="' . esc_attr( (string) ( $cap - max( 0, $left ) ) ) . '" aria-hidden="true"></progress>' : '';
+		return '<p class="' . esc_attr( $class ) . '"><span>' . esc_html( $text ) . '</span>' . $bar . '</p>';
 	}
 
 	public static function provider( ProviderKey $key ): string {
@@ -108,14 +150,17 @@ final class Cards {
 				'location' => $e->location(),
 				'zone'     => $e->zone()->getName(),
 				'ics'      => self::ics_url( $e, $user ),
-			)
+			),
+			'sm',
+			false,
+			'link'
 		);
 	}
 
 	public static function subscribe_menu( Event $e, array $post, int $user ): string {
 		$feed = Feed::course_url( $e->course_id, $e->visibility, $user );
 		$name = (string) ( $post['course_title'] ?? '' );
-		return '' === $feed ? '' : CalendarLinks::subscribe( $feed, '' !== $name ? $name : (string) ( $post['title'] ?? '' ), 'sm', 'ghost' );
+		return '' === $feed ? '' : CalendarLinks::subscribe( $feed, '' !== $name ? $name : (string) ( $post['title'] ?? '' ), 'sm', 'link' );
 	}
 
 	public static function ics_url( Event $e, int $user ): string {

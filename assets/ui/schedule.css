@@ -39,9 +39,16 @@
 	margin: 0;
 }
 
+/* Every calendar menu: lines between its choices, none after the last (owner, 11 Nov 2026). */
+.rooster-lms-calmenu__list > li + li {
+	border-top: 1px solid var(--rl-border, #e4e4e7);
+}
+
+/* An entry, not a text link: no underline, not even the theme's link motion (a background). */
 .rooster-lms-calmenu__list a {
 	display: block;
-	padding: 6px 8px;
+	padding: 8px;
+	background-image: none;
 	border-radius: 6px;
 	text-decoration: none;
 }
