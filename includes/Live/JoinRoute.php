@@ -41,6 +41,10 @@ final class JoinRoute {
 	}
 
 	public static function context_url( Session $s ): string {
+		if ( Placement::APPOINTMENT === $s->placement ) {
+			$url = apply_filters( 'rooster_lms_live_session_context_url', home_url( '/' ), $s->id, $s );
+			return is_string( $url ) && '' !== $url ? wp_validate_redirect( $url, home_url( '/' ) ) : home_url( '/' );
+		}
 		if ( $s->placement->in_course() ) {
 			if ( $s->unit_id > 0 ) {
 				$post = Services::posts()->for_objects( ObjectType::UNIT, array( $s->unit_id ) )[ $s->unit_id ] ?? 0;

@@ -118,7 +118,7 @@ final class LiveNotices {
 
 	public static function schedule_session( int $session_id, ?\DateTimeImmutable $now = null ): int {
 		$session = Services::live_session_repo()->get( $session_id );
-		if ( null === $session || ! $session->is_active() || ! $session->placement->in_course() || ! $session->is_scheduled() ) {
+		if ( null === $session || ! $session->is_active() || ! $session->placement->has_audience() || ! $session->is_scheduled() ) {
 			return 0;
 		}
 		$now = $now ?? PhaseService::now();
@@ -319,6 +319,10 @@ final class LiveNotices {
 			if ( null === $s || SessionState::TRASHED === $s->state || ! Services::live_visibility()->can_see( $s, $recipient ) ) {
 				continue;
 			}
+			$reminder = self::REMINDER_24H === $key->value || self::REMINDER_1H === $key->value;
+			if ( $reminder && ! (bool) apply_filters( 'rooster_lms_live_session_reminder', true, $key->value, $s, $recipient ) ) {
+				continue;
+			}
 			$true = match ( $key->value ) {
 				self::REMINDER_24H, self::REMINDER_1H => ! $o->is_cancelled() && $o->starts_at === $item['at'] && $o->start() > $now && $s->is_active(),
 				self::CHANGED => ! $o->is_cancelled() && $o->starts_at === $item['at'] && $s->is_active(),
@@ -347,13 +351,21 @@ final class LiveNotices {
 	}
 
 	private static function enqueue( string $key, int $session_id, int $occurrence_id, array $payload ): void {
-		if ( ! self::enabled( $key ) || ! self::scheduler() ) {
+		if ( ! self::enabled( $key ) || ! self::scheduler() || self::booking_plugin_tells( $key, $session_id ) ) {
 			return;
 		}
 		$args = array( $key, $session_id, $occurrence_id, $payload, 0 );
 		if ( ! as_has_scheduled_action( self::NOTICE, $args, Runs::GROUP ) ) {
 			as_schedule_single_action( time(), self::NOTICE, $args, Runs::GROUP, false );
 		}
+	}
+
+	private static function booking_plugin_tells( string $key, int $session_id ): bool {
+		if ( self::CHANGED !== $key && self::CANCELLED !== $key ) {
+			return false;
+		}
+		$session = Services::live_session_repo()->get( $session_id );
+		return null !== $session && Placement::APPOINTMENT === $session->placement;
 	}
 
 	private static function scheduler(): bool {

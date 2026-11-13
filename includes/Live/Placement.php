@@ -7,15 +7,17 @@ namespace RoosterLMS\Live;
 defined( 'ABSPATH' ) || exit;
 
 enum Placement: int {
-	case STANDALONE = 0;
-	case LESSON     = 1;
-	case ACTIVITY   = 2;
+	case STANDALONE  = 0;
+	case LESSON      = 1;
+	case ACTIVITY    = 2;
+	case APPOINTMENT = 3;
 
 	public function slug(): string {
 		return match ( $this ) {
 			self::STANDALONE => 'standalone',
 			self::LESSON => 'lesson',
 			self::ACTIVITY => 'activity',
+			self::APPOINTMENT => 'appointment',
 		};
 	}
 
@@ -29,6 +31,10 @@ enum Placement: int {
 	}
 
 	public function in_course(): bool {
+		return self::LESSON === $this || self::ACTIVITY === $this;
+	}
+
+	public function has_audience(): bool {
 		return self::STANDALONE !== $this;
 	}
 }

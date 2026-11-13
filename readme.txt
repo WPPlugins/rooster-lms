@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -397,6 +397,11 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.2.0 =
+* Improved: calendar menus (Add to calendar, More calendars, Subscribe to this course's calendar) show each choice on one line, in smaller text, the menu as wide as its longest choice.
+* Improved: a card's explanations share one comment button beside its title, and a description under a subtitle of its own has its button beside that subtitle.
+* New for developers: live sessions placed as an appointment, seen by their own people only (used by Rooster LMS Pro's appointments), and the filter `rooster_lms_live_session_reminder` to hold back one session's 24-hour or one-hour reminder for one person.
+
 = 2.1.0 =
 * Improved: the course's buy box: a full-width Buy now, with "Already bought it? Log in" as a button under it.
 * Improved: the events showcase card shows the date on its picture, how and where it takes place, and the places left.
@@ -470,6 +475,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Tidier calendar menus and explanation buttons, and what Rooster LMS Pro's appointments need. Update Rooster LMS and Rooster LMS Pro together.
 
 = 2.1.0 =
 A cleaner buy box on the course page, the events showcase's new card and a fix to the events filters.

@@ -5891,11 +5891,18 @@ a.rooster-admin-change__link {
 .rooster-admin-pagehead__title + .rooster-admin-tipbtn {
   margin-inline-start: 0px;
 }
-.rooster-admin-card__subtitle:has(+ .rooster-admin-tipbtn) {
+.rooster-admin-card__subtitle:where(:not([hidden])):has(+ .rooster-admin-tipbtn) {
   display: inline;
+}
+.rooster-admin-card__subtitle[hidden] + .rooster-admin-tipbtn {
+  display: none;
 }
 .rooster-admin-card > .rooster-admin-card__body > .rooster-admin-card__subtitle + .rooster-admin-tipbtn {
   margin-block: calc(var(--ra-spacing) * -1);
+}
+.rooster-admin-card	> .rooster-admin-card__body	> *	~ .rooster-admin-card__subtitle:where(:not([hidden])):has(+ .rooster-admin-tipbtn) {
+  display: inline-block;
+  max-width: calc(100% - 1.75rem);
 }
 .rooster-admin-guidance {
   margin: 0px;
@@ -5943,7 +5950,7 @@ a.rooster-admin-change__link {
 :where(.js.rooster-admin-guidance-compact .rooster-admin-pagehead)	> .rooster-admin-card__body:has(> .rooster-admin-card__desc:only-child:not(.is-essential)) {
   display: none;
 }
-:where(body:not(.rooster-admin-guidance-compact)) :is(.rooster-admin-learnmore.is-compact, .rooster-admin-tipbtn.is-compact.is-why) {
+:where(body:not(.rooster-admin-guidance-compact))	:is(.rooster-admin-learnmore.is-compact, .rooster-admin-tipbtn.is-compact.is-why) {
   display: none;
 }
 .rooster-admin-tipbtn.is-compact {

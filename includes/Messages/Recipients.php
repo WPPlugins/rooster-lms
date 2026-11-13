@@ -33,6 +33,11 @@ final class Recipients {
 				}
 			}
 			$out = array_merge( $out, self::$trainers[ $course_id ] );
+		} elseif ( ( $roles & StaffRoles::TRAINERS ) && $session_id > 0 ) {
+			$session = Services::live_session_repo()->get( $session_id );
+			if ( null !== $session ) {
+				$out = array_merge( $out, Services::live_visibility()->hosts( $session ) );
+			}
 		}
 		if ( $roles & ( StaffRoles::MANAGERS | StaffRoles::UNIT_MANAGERS ) ) {
 			foreach ( self::orgs( $course_id, $session_id, $org_id, $learner_id ) as $org ) {

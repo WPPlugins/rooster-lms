@@ -296,9 +296,9 @@
 			"twin_sha256": "f8b8bf014555cf6b314a5fb40166d1bfb7971f7475fb7291abe93ebb2736ffee"
 		},
 		"assets/ui/schedule.css": {
-			"sha256": "db5b077bac8dc7e129040536b37550a407bf8d4b0d89c5eed004dcc5a7bddeaa",
+			"sha256": "62ab6eb598bb418912229f7ba89751f6deeb259d9394f378cd7498b05cf9deb2",
 			"twin": "assets/ui/schedule.min.css",
-			"twin_sha256": "9270d093fae11ef6df0f34833c2561af8b8beaa876faa2a5bd74398acae9265b"
+			"twin_sha256": "c3a78330db93feaa17995c094124a07d2182b67e5bce432b905caa202b0f0c90"
 		},
 		"assets/ui/select.js": {
 			"sha256": "4f4541b32e50632d41375031e974d8aa4b87ba74c7ac96b6dbdaaf016d051338",

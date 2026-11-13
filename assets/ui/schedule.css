@@ -24,8 +24,11 @@
 .rooster-lms-calmenu__list {
 	position: absolute;
 	z-index: 20;
-	min-width: 15rem;
+	width: max-content;
+	min-width: 100%;
 	margin: var(--rl-space-1, 4px) 0 0;
+	font-size: var(--rl-text-sm, 0.875rem);
+	line-height: 1.4;
 	padding: var(--rl-space-2, 8px);
 	list-style: none;
 	background: var(--rl-card, #fff);
@@ -47,7 +50,8 @@
 /* An entry, not a text link: no underline, not even the theme's link motion (a background). */
 .rooster-lms-calmenu__list a {
 	display: block;
-	padding: 8px;
+	padding: 8px 10px;
+	white-space: nowrap;
 	background-image: none;
 	border-radius: 6px;
 	text-decoration: none;
@@ -79,6 +83,7 @@
 @media (max-width: 600px) {
 	.rooster-lms-calmenu__list {
 		position: static;
+		width: auto;
 		min-width: 0;
 	}
 }

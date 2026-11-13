@@ -39,13 +39,27 @@
 	@apply ms-0; /* the version and the actions keep their places after it */
 }
 
-/* After a section's title, on its line: the body's rhythm gives the icon no margin of its own. */
-.rooster-admin-card__subtitle:has(+ .rooster-admin-tipbtn) {
+/* After a section's title, on its line: the body's rhythm gives the icon no margin of its own. A title a product keeps
+   out of sight (hidden) stays so, and its icon with it (0.90.2). */
+.rooster-admin-card__subtitle:where(:not([hidden])):has(+ .rooster-admin-tipbtn) {
 	@apply inline;
+}
+
+.rooster-admin-card__subtitle[hidden] + .rooster-admin-tipbtn {
+	@apply hidden;
 }
 
 .rooster-admin-card > .rooster-admin-card__body > .rooster-admin-card__subtitle + .rooster-admin-tipbtn {
 	@apply -my-1;
+}
+
+/* A title further down its body (0.90.2: a description under a subtitle of its own has its icon beside that subtitle):
+   a box on the line, so it keeps the body's rhythm above it, and room for the icon after a title of several lines. */
+.rooster-admin-card
+	> .rooster-admin-card__body
+	> *
+	~ .rooster-admin-card__subtitle:where(:not([hidden])):has(+ .rooster-admin-tipbtn) {
+	@apply inline-block max-w-[calc(100%-1.75rem)];
 }
 
 /* The text roles (Guidance::text()): one block of the card body's rhythm, in the description's ink and on its 20 px
@@ -121,7 +135,8 @@
 /* The explanation's button (the script's, beside a title or a label) stays in Guided, where it folds the texts again
    (0.89.0); Compact's copies of a "Learn more" link and a "Why?" with no title near are gone in Guided, where the text
    stands in their place. */
-:where(body:not(.rooster-admin-guidance-compact)) :is(.rooster-admin-learnmore.is-compact, .rooster-admin-tipbtn.is-compact.is-why) {
+:where(body:not(.rooster-admin-guidance-compact))
+	:is(.rooster-admin-learnmore.is-compact, .rooster-admin-tipbtn.is-compact.is-why) {
 	@apply hidden;
 }
 

@@ -374,7 +374,7 @@ final class InvitationsTab {
 		global $wpdb;
 		$now   = Clock::timestamp();
 		$scope = Services::live_visibility()->sql_for_editor( $user, 's' );
-		if ( '1=1' !== $scope->text() && user_can( $user, 'edit_rooster_courses' ) ) {
+		if ( ! user_can( $user, \RoosterLMS\Live\Visibility::STANDALONE_CAP ) && user_can( $user, 'edit_rooster_courses' ) ) {
 			$scope = SqlPart::of( '( ' )->add( $scope )->add( SqlPart::of( ' OR s.course_id IN ( SELECT co.id FROM %i co JOIN %i p ON p.ID = co.home_post_id WHERE p.post_author = %d ) )', Db::table( 'courses' ), $wpdb->posts, $user ) );
 		}
 		$rows  = Db::rows(

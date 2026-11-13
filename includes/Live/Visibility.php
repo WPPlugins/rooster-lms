@@ -27,6 +27,9 @@ final class Visibility {
 		if ( self::is_site_staff( $user_id ) || $this->can_edit( $s, $user_id ) ) {
 			return true;
 		}
+		if ( Placement::APPOINTMENT === $s->placement ) {
+			return in_array( $user_id, $this->attendees( $s ), true );
+		}
 		if ( $s->placement->in_course() ) {
 			if ( $s->unit_id <= 0 || ! Services::gate()->can_open_unit( $user_id, $s->unit_id )->allowed ) {
 				return false;
@@ -53,10 +56,45 @@ final class Visibility {
 		if ( $user_id <= 0 ) {
 			return false;
 		}
+		if ( Placement::APPOINTMENT === $s->placement ) {
+			return Users::can( $user_id, self::STANDALONE_CAP ) || in_array( $user_id, $this->hosts( $s ), true );
+		}
 		if ( ! $s->placement->in_course() ) {
 			return Users::can( $user_id, self::STANDALONE_CAP );
 		}
 		return $this->can_edit_course( $s->course_id, $user_id );
+	}
+
+	public function attendees( Session $s ): array {
+		if ( Placement::APPOINTMENT !== $s->placement ) {
+			return array();
+		}
+		return self::ids( apply_filters( 'rooster_lms_live_session_attendees', array(), $s->id, $s ) );
+	}
+
+	public function hosts( Session $s ): array {
+		if ( Placement::APPOINTMENT !== $s->placement ) {
+			return array();
+		}
+		return self::ids( apply_filters( 'rooster_lms_live_session_hosts', array(), $s->id, $s ) );
+	}
+
+	public function appointments_of( int $user_id ): array {
+		if ( $user_id <= 0 ) {
+			return array();
+		}
+		return self::ids( apply_filters( 'rooster_lms_live_user_appointments', array(), $user_id ) );
+	}
+
+	private static function ids( $raw ): array {
+		$out = array();
+		foreach ( is_array( $raw ) ? $raw : array() as $id ) {
+			if ( is_numeric( $id ) && (int) $id > 0 ) {
+				$out[ (int) $id ] = (int) $id;
+			}
+		}
+		ksort( $out );
+		return array_values( $out );
 	}
 
 	public function can_edit_course( int $course_id, int $user_id ): bool {
@@ -108,20 +146,22 @@ final class Visibility {
 		}
 		$standalone = SqlPart::of( '%i.placement = %d', $a, Placement::STANDALONE->value );
 		$in_course  = SqlPart::of( '%i.placement IN (%d, %d)', $a, Placement::LESSON->value, Placement::ACTIVITY->value );
-		return SqlPart::of( '( ( ' )->add( $standalone )->add( ' AND ' )->add( $orgs )->add( ' ) OR ( ' )->add( $in_course )->add( ' AND ( ' )->add( $staff )->add( ' OR ( ( ' )->add( $enrol )->add( $direct )->add( ' ) AND ' )->add( $orgs )->add( ' ) ) ) )' );
+		$own        = $this->appointments_of( $user_id );
+		$booked     = array() === $own ? SqlPart::of( '' ) : SqlPart::of( ' OR ( %i.placement = %d AND %i.id IN (', $a, Placement::APPOINTMENT->value, $a )->add( SqlPart::in_list( $own ) )->add( ') )' );
+		return SqlPart::of( '( ( ' )->add( $standalone )->add( ' AND ' )->add( $orgs )->add( ' ) OR ( ' )->add( $in_course )->add( ' AND ( ' )->add( $staff )->add( ' OR ( ( ' )->add( $enrol )->add( $direct )->add( ' ) AND ' )->add( $orgs )->add( ' ) ) )' )->add( $booked )->add( ' )' );
 	}
 
 	public function sql_for_editor( int $user_id, string $alias = 's' ): SqlPart {
 		if ( $user_id <= 0 ) {
 			return SqlPart::of( '1=0' );
 		}
-		if ( Users::can( $user_id, self::STANDALONE_CAP ) ) {
-			return SqlPart::of( '1=1' );
-		}
 		global $wpdb;
 		$a = self::alias( $alias );
+		if ( Users::can( $user_id, self::STANDALONE_CAP ) ) {
+			return SqlPart::of( '%i.placement <> %d', $a, Placement::APPOINTMENT->value );
+		}
 		if ( Users::can( $user_id, 'edit_others_rooster_courses' ) ) {
-			return SqlPart::of( '%i.placement <> %d', $a, Placement::STANDALONE->value );
+			return SqlPart::of( '%i.placement IN (%d, %d)', $a, Placement::LESSON->value, Placement::ACTIVITY->value );
 		}
 		if ( ! Users::can( $user_id, self::SCREEN_CAP ) ) {
 			return SqlPart::of( '1=0' );

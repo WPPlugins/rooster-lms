@@ -49,7 +49,7 @@ final class ReminderScheduler {
 			return 0;
 		}
 		$s = Services::live_session_repo()->get( $o->session_id );
-		if ( null === $s || ! $s->is_active() || ! $s->placement->in_course() ) {
+		if ( null === $s || ! $s->is_active() || ! $s->placement->has_audience() ) {
 			return 0;
 		}
 		$start = $o->start()->getTimestamp();

@@ -1,6 +1,6 @@
 {
-  "version": "0.90.1",
-  "deployed": "2026-11-10T22:23:46+02:00",
+  "version": "0.90.2",
+  "deployed": "2026-11-12T14:48:14+02:00",
   "files": {
     "assets/adopt-rooster-demo.css": "c2f169c805d33b54580c5d9125175854d2b5b379ac5a97d155d13375fae32cab",
     "assets/adopt-rooster-demo.min.css": "4dde56a0a6e404aef5df2d1b3864edc80c2e516a773f9063bb6adb5d0dc89e61",
@@ -11,11 +11,11 @@
     "assets/board.js": "4064129c07e46175690d8e9dd84fe6361d67a9027610486a9ac11a0d7b4494a6",
     "assets/board.min.js": "5a638aec2d4298b6e072073f3fff1ecfd420030c077297c91195c63736b7d0bf",
     "assets/board.min.js.map": "f5a73254e269d482e9b8b719b86e631ce33d12cf1ed56600561de843e9cca207",
-    "assets/build.json": "efa96e78e157c822e7b44f2b013ab385087a3e55d5c03bf54dd7a0307755ab02",
-    "assets/chrome.css": "cbc724fa6b643255b0c1e2af4e9834cf361366de95d0b879f7eb65a25773f8a0",
+    "assets/build.json": "0ad64cac1e2d1f51574eb38ab1907d574e156d8b007e7f74c4f88dff2499126a",
+    "assets/chrome.css": "6b950c5e9c5876eee44fa04cef4d96ef20a6505e37209ed70898477d7e0056a5",
     "assets/chrome.js": "c7bc3a19de90a452bb180833ec59eb80646e3aeb829496a774999cd488d968bf",
-    "assets/chrome.min.css": "2503c0e783ad7b350a853a6f3a7ca12bd3adca45472bbad841dd04b762327343",
-    "assets/chrome.min.css.map": "98ae1cf4f053778efc4978673b5d22be72b8da5644f8b8f8bfb4285247f66f39",
+    "assets/chrome.min.css": "5b0a8f544d94fe8e81c4389e5ac039c61c3d999753b1e48fef419950dc56de9f",
+    "assets/chrome.min.css.map": "aad9a26c1fb7744ba9c5a49b709ede14f3dd242bacd51affc6ab8fbf2dcad521",
     "assets/chrome.min.js": "aea5d3ddae65837d942e421b7f14be58ccb29c7a6b1196356c660f61082af1ae",
     "assets/chrome.min.js.map": "89159294afc2bce87d382e3ebf74a96a4e9d21e93c879347e6c04769d3b32d5f",
     "assets/fields.js": "f8bc970d02ef8207b7f8650884b2fc704be3159a66a8db0cf4d2a9f1b6290323",
@@ -42,9 +42,9 @@
     "assets/front.js": "712194b443caf8cb92d3d31b3adbda5eb4920d74152be2980d860d0590c9e719",
     "assets/front.min.js": "e3eb0b523c168f52d84b3bd97dcfc128e47b9002f6ea35ef7fc21f1e12f802af",
     "assets/front.min.js.map": "a465e853eca14db78a523cafbb7eeb8fc6612fd543bdedec3f9c77ab6fb099b3",
-    "assets/guidance.js": "23fbb62dae43e5501a38efd729995c1129d9b04e2bf18b68a3181d667f249594",
-    "assets/guidance.min.js": "13b68d09c8c8baa6db932a89097c1068a99ce27706e1a30a1658aee04e6886bd",
-    "assets/guidance.min.js.map": "f0633fda939ce68065e1177e005f80c07b897f22b4006b724d3ea5ec08e54402",
+    "assets/guidance.js": "597cfa7a24484118a416b4eea6e9e9e4b70ed603d98c925ef3fe3136adf274f7",
+    "assets/guidance.min.js": "c8c9473557b06666c79c2ae99630114f9a31d5613c432fe8193e8157c4ccdc0a",
+    "assets/guidance.min.js.map": "5a680139977a3bdbb8f9a579ba9dc53164dd6080aa1a45c00f8808b567fc02b6",
     "assets/images/home-hero.webp": "ca501f22b2bb4e70d19ec574c97061e6434a6d87018cac8d1da3d36663db9149",
     "assets/images/rooster-logo.svg": "c205478554f09f530ab2bd5525911b44733bbd710c556818c03927bca8b8dd49",
     "assets/LICENSE-lucide.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
@@ -92,7 +92,7 @@
     "assets/src/front-select.css": "7d381dca3920ffa7a2844f2593e673ce997f7314927ae46caef990ad8b90cb73",
     "assets/src/front-tokens.css": "098eca4db568c960524a40625356a54e9d3eec47a4b744695aedf103e589baf9",
     "assets/src/front-windows.css": "828687354063d4d1f59b9546e74007b9a83eea2c8c9c163d6c65313d9f4b4937",
-    "assets/src/guidance.css": "cb700d00d3f6fb25352c26d67888f6d6e0ff39d10737bd64fdf71f84174f4f57",
+    "assets/src/guidance.css": "a7af60732176d36f8a0dba63a41c2a1ec7bcafb187df90ad08a6c81ed4a3bea9",
     "assets/src/kit.css": "40e40c249452fc15b07bda7ca71b05a73a18a79c67d1531336e54c0222dd7e05",
     "assets/src/kit/badges.css": "4bff2985e4c6bb5bef6cf836dce19c0d757f4d82d937a42fc8e203f11397f721",
     "assets/src/kit/buttons.css": "22e3a8f3a8595b2b11470bf4cc6f27058d1d0abf0dfb0f363c516693343a1108",
@@ -174,7 +174,7 @@
     "includes/helpers.php": "e954c9ddeb926ac844a2b7d9a252abe67fbebf6e1b479c1c44d91d3320282b1b",
     "includes/HomePage.php": "680bd9e0b74390e9904c9d04bcff1cbd27a28e7ad5fc82cc4872a85578c3d3d1",
     "includes/Icons.php": "50ebb900e4a4ea55f614b8d314932cfd4667d0ba18bc19b6468aca70fe227dce",
-    "includes/Library.php": "bddebae4b49116d2b036d39b5aa4ac00a4cf9404ec39988dd3403b10eb265aa6",
+    "includes/Library.php": "f76a12546dd4f3bd85169881f97d25f1a7decb155b437d53803bf26c3d04022f",
     "includes/Markup.php": "9e63d0a61d22383671ba6b7b769656445ace594189e129ae28e2e3ecf7c8b632",
     "includes/Notices.php": "b6e217c5ca76a2c2c0928f1bd720b3e0804281b7375815f23e9e88976a09886a",
     "includes/Personas.php": "8c24e88734c93453727924340a447a56f7b406bd3cc5e725d1926b97fba2beef",
@@ -190,6 +190,6 @@
     "LICENSE.txt": "cce389b9eb507d4d937881911f91dde53b1da3dd4a935b0bf590ea9852cf1fdc",
     "rooster-admin.php": "68509f95990c822226a55dd1a3affa385c2a39e53d21f077a1be304147da0076",
     "table-engine.php": "0740a96fbcbe7b7eb8055b95926e6763c9c3dce3d07fe964239ac9227ebee5b7",
-    "version.php": "c23b7e75ee4cc7f97ccfa175478a1b96dc086b5158045d4105394cfe57379e2d"
+    "version.php": "2561a7a6e5f5081b051725ad5ae923abe25bac0455c6606f9af9adfd26459fd2"
   }
 }

@@ -450,7 +450,7 @@ final class LivePage {
 	private function render_edit( int $session_id ): void {
 		$session = $session_id > 0 ? Services::live_session_repo()->get( $session_id ) : null;
 		$back    = AdminModule::page_url( AdminModule::LIVE_SLUG );
-		if ( $session_id > 0 && ( null === $session || SessionState::TRASHED === $session->state || ! Services::live_visibility()->can_edit( $session, get_current_user_id() ) ) ) {
+		if ( $session_id > 0 && ( null === $session || SessionState::TRASHED === $session->state || Placement::APPOINTMENT === $session->placement || ! Services::live_visibility()->can_edit( $session, get_current_user_id() ) ) ) {
 			self::open_page( array( 'pin' => false ) );
 			Card::open( self::PAGE, 'not_found', array( 'pin' => false ) );
 			Card::empty_state(

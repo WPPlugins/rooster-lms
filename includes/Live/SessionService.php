@@ -206,6 +206,9 @@ final class SessionService {
 			if ( null === $wanted ) {
 				self::invalid( 'placement' );
 			}
+			if ( ( Placement::APPOINTMENT === $current->placement ) !== ( Placement::APPOINTMENT === $wanted ) ) {
+				self::invalid( 'placement', 'locked' );
+			}
 			if ( Placement::LESSON === $current->placement ) {
 				if ( Placement::LESSON !== $wanted || ( array_key_exists( 'unit_id', $input ) && self::int( $input['unit_id'] ) !== $current->unit_id ) ) {
 					self::invalid( 'placement', 'locked' );
@@ -914,7 +917,7 @@ final class SessionService {
 		if ( null === $session || ( SessionState::TRASHED === $session->state && ! $allow_trashed ) ) {
 			DomainError::raise( ErrorCode::NOT_FOUND );
 		}
-		if ( ! $actor->is_trusted() && ( $actor->is_learner() || ! Services::live_visibility()->can_edit( $session, $actor->user_id ) ) ) {
+		if ( ! $actor->is_trusted() && ( Placement::APPOINTMENT === $session->placement || $actor->is_learner() || ! Services::live_visibility()->can_edit( $session, $actor->user_id ) ) ) {
 			DomainError::raise( ErrorCode::FORBIDDEN );
 		}
 		return $session;
@@ -922,8 +925,8 @@ final class SessionService {
 
 	private function target( Placement $placement, array $input, Actor $actor, int $except = 0 ): array {
 		$visibility = Services::live_visibility();
-		if ( Placement::STANDALONE === $placement ) {
-			if ( ! $actor->is_trusted() && ( $actor->is_learner() || ! $visibility->can_edit_standalone( $actor->user_id ) ) ) {
+		if ( Placement::STANDALONE === $placement || Placement::APPOINTMENT === $placement ) {
+			if ( ! $actor->is_trusted() && ( Placement::APPOINTMENT === $placement || $actor->is_learner() || ! $visibility->can_edit_standalone( $actor->user_id ) ) ) {
 				DomainError::raise( ErrorCode::FORBIDDEN );
 			}
 			return array(

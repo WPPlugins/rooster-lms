@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rooster LMS 2.0.0\n"
+"Project-Id-Version: Rooster LMS 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rooster-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-08T15:26:29+00:00\n"
+"POT-Creation-Date: 2026-11-13T19:21:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rooster-lms\n"
@@ -152,7 +152,7 @@ msgstr ""
 #: includes/Admin/AdminMenuSections.php:323
 #: includes/Admin/AdminModule.php:457
 #: includes/Admin/Home/data/capabilities.php:635
-#: includes/Admin/LivePage.php:1463
+#: includes/Admin/LivePage.php:1464
 #: includes/Admin/Plans/PlansPage.php:979
 #: includes/Admin/Tables/CourseLearnersTable.php:120
 #: includes/Admin/Tables/LiveSessionsTable.php:161
@@ -284,7 +284,7 @@ msgstr ""
 #: includes/Blocks/Render/Account.php:323
 #: includes/Blocks/Render/OrgAnswers.php:255
 #: includes/Display/Render/CourseFiles.php:96
-#: includes/Events/CalendarLinks.php:254
+#: includes/Events/CalendarLinks.php:256
 #: includes/S1b/CourseFront.php:119
 #: includes/UI/TreeTable.php:515
 #: lib/rooster-admin/includes/Chrome.php:315
@@ -353,7 +353,7 @@ msgstr ""
 #: includes/Admin/Lessons/LessonsPage.php:215
 #: includes/Admin/Lessons/LessonsPage.php:842
 #: includes/Admin/Lessons/LessonsPage.php:980
-#: includes/Admin/LivePage.php:1075
+#: includes/Admin/LivePage.php:1076
 #: includes/Admin/Persons/PersonPage.php:568
 #: includes/Admin/Tables/LiveSessionsTable.php:154
 #: includes/Blocks/Render/CourseGrid.php:608
@@ -725,7 +725,7 @@ msgstr ""
 #: includes/Admin/Lessons/LessonsPage.php:824
 #: includes/Admin/Lessons/LessonsPage.php:918
 #: includes/Admin/LiveCalendarTab.php:174
-#: includes/Admin/LivePage.php:1162
+#: includes/Admin/LivePage.php:1163
 #: includes/Admin/MA/CommunityPage.php:377
 #: includes/Admin/MA/FaqPage.php:515
 #: includes/Admin/MA/GradebookPage.php:80
@@ -979,9 +979,9 @@ msgstr ""
 #: includes/Account/Render/ScopeForm.php:80
 #: includes/Admin/CourseLearners/CourseLearnersPage.php:510
 #: includes/Admin/FeedbackReportPage.php:180
-#: lib/rooster-admin/includes/Filters.php:443
-#: lib/rooster-admin/includes/Filters.php:444
-#: lib/rooster-admin/includes/Filters.php:602
+#: lib/rooster-admin/includes/Filters.php:452
+#: lib/rooster-admin/includes/Filters.php:453
+#: lib/rooster-admin/includes/Filters.php:611
 #: build/admin/course-builder-questions.js:18
 #: build/admin/questions.js:41
 #: build/blocks/question/index.js:57
@@ -1037,7 +1037,7 @@ msgstr ""
 #: includes/Admin/LiveCalendarTab.php:265
 #: includes/Admin/LiveCourseBox.php:127
 #: includes/Admin/LivePage.php:290
-#: includes/Admin/LivePage.php:735
+#: includes/Admin/LivePage.php:736
 #: includes/Admin/RunView.php:77
 #: includes/Admin/Tables/InvitationsTable.php:676
 #: includes/Admin/Tables/LiveSessionsTable.php:435
@@ -1345,12 +1345,12 @@ msgid "Every course"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:72
-#: lib/rooster-admin/includes/Filters.php:815
+#: lib/rooster-admin/includes/Filters.php:824
 msgid "This month"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:73
-#: lib/rooster-admin/includes/Filters.php:816
+#: lib/rooster-admin/includes/Filters.php:825
 msgid "Last month"
 msgstr ""
 
@@ -1359,13 +1359,13 @@ msgid "Last 30 days"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:75
-#: lib/rooster-admin/includes/Filters.php:817
+#: lib/rooster-admin/includes/Filters.php:826
 msgid "This year"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:76
 #: includes/Messages/Catalog.php:56
-#: lib/rooster-admin/includes/Filters.php:488
+#: lib/rooster-admin/includes/Filters.php:497
 msgid "Custom"
 msgstr ""
 
@@ -1386,9 +1386,9 @@ msgstr ""
 #: includes/Invitations/Panel.php:279
 #: includes/Messages/CentreView.php:276
 #: includes/Privacy/UserDataRegistry.php:293
-#: lib/rooster-admin/includes/Filters.php:443
-#: lib/rooster-admin/includes/Filters.php:444
-#: lib/rooster-admin/includes/Filters.php:602
+#: lib/rooster-admin/includes/Filters.php:452
+#: lib/rooster-admin/includes/Filters.php:453
+#: lib/rooster-admin/includes/Filters.php:611
 #: build/admin/course-builder-questions.js:18
 #: build/admin/questions.js:41
 #: build/blocks/question/index.js:57
@@ -1411,7 +1411,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgPortal.php:650
 #: includes/Elementor/ControlMap.php:239
 #: includes/Elementor/ControlMap.php:293
-#: includes/Events/Cards.php:336
+#: includes/Events/Cards.php:399
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:28
 #: build/admin/course-builder-lesson.js:15
 #: build/admin/course-builder-lesson.js:16
@@ -1760,10 +1760,10 @@ msgstr ""
 #: includes/Rest/StaffController.php:936
 #: includes/Rest/StaffController.php:1083
 #: lib/rooster-admin/includes/Chrome.php:1203
-#: lib/rooster-admin/includes/Filters.php:322
-#: lib/rooster-admin/includes/Filters.php:350
-#: lib/rooster-admin/includes/Filters.php:956
-#: lib/rooster-admin/includes/Ui.php:2940
+#: lib/rooster-admin/includes/Filters.php:331
+#: lib/rooster-admin/includes/Filters.php:359
+#: lib/rooster-admin/includes/Filters.php:965
+#: lib/rooster-admin/includes/Ui.php:2941
 #: build/admin/org-builder-invite.js:1
 msgid "Yes"
 msgstr ""
@@ -1804,10 +1804,10 @@ msgstr ""
 #: includes/Rest/StaffController.php:936
 #: includes/Rest/StaffController.php:1084
 #: lib/rooster-admin/includes/Chrome.php:1204
-#: lib/rooster-admin/includes/Filters.php:323
-#: lib/rooster-admin/includes/Filters.php:351
-#: lib/rooster-admin/includes/Filters.php:957
-#: lib/rooster-admin/includes/Ui.php:2940
+#: lib/rooster-admin/includes/Filters.php:332
+#: lib/rooster-admin/includes/Filters.php:360
+#: lib/rooster-admin/includes/Filters.php:966
+#: lib/rooster-admin/includes/Ui.php:2941
 #: build/admin/org-builder-invite.js:1
 msgid "No"
 msgstr ""
@@ -1913,7 +1913,7 @@ msgstr ""
 #: includes/Reports/Export/ReportExport.php:87
 #: includes/Rest/OfferingsController.php:656
 #: lib/rooster-admin/includes/Chrome.php:1207
-#: lib/rooster-admin/includes/Ui.php:2974
+#: lib/rooster-admin/includes/Ui.php:2975
 #: build/blocks/grading-queue/index.js:1
 #: build/blocks/org-assessments/index.js:1
 #: build/blocks/org-branding/index.js:1
@@ -3820,7 +3820,7 @@ msgstr ""
 
 #: includes/Admin/BulkEnrolPage.php:520
 #: includes/Messages/Placeholders.php:124
-#: lib/rooster-admin/includes/Ui.php:2454
+#: lib/rooster-admin/includes/Ui.php:2455
 #: build/admin/questions-skill-depth.js:3
 msgid "Total"
 msgstr ""
@@ -4149,7 +4149,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgMatrix.php:204
 #: includes/Display/CataloguePanel.php:185
 #: includes/Elementor/ControlMap.php:244
-#: includes/Events/Cards.php:299
+#: includes/Events/Cards.php:362
 #: includes/Import/Posts/PersonsPage.php:265
 #: includes/Persons/PersonTarget.php:92
 #: build/admin/category-tree.js:11
@@ -4371,7 +4371,7 @@ msgstr ""
 #: includes/Admin/Lessons/LessonsPage.php:810
 #: includes/Admin/Lessons/LessonsPage.php:835
 #: includes/Admin/Lessons/LessonsPage.php:945
-#: includes/Admin/LivePage.php:2131
+#: includes/Admin/LivePage.php:2132
 #: includes/Admin/OrgDeletePage.php:160
 #: includes/Admin/Persons/PersonsPage.php:557
 #: includes/Admin/Plans/OrgPlanTab.php:277
@@ -4558,7 +4558,7 @@ msgstr ""
 #: includes/Admin/OrgWizardPage.php:572
 #: includes/Admin/TermFields.php:191
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:100
-#: lib/rooster-admin/includes/Ui.php:2846
+#: lib/rooster-admin/includes/Ui.php:2847
 msgid "Image"
 msgstr ""
 
@@ -5154,9 +5154,9 @@ msgstr ""
 #: includes/Blocks/Tables/AccountEnrolRequestsTable.php:337
 #: includes/Persons/Render/Card.php:229
 #: lib/rooster-admin/includes/Chrome.php:521
-#: lib/rooster-admin/includes/Filters.php:484
-#: lib/rooster-admin/includes/Filters.php:896
-#: lib/rooster-admin/includes/Ui.php:2795
+#: lib/rooster-admin/includes/Filters.php:493
+#: lib/rooster-admin/includes/Filters.php:905
+#: lib/rooster-admin/includes/Ui.php:2796
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -5220,7 +5220,7 @@ msgstr ""
 
 #: includes/Admin/Connections/CourseConnectionsBox.php:610
 #: includes/Admin/CurriculumMetaBox.php:1151
-#: includes/Admin/LivePage.php:1930
+#: includes/Admin/LivePage.php:1931
 #: includes/CourseBuilder/Settings/Sections.php:351
 msgid "No certificate"
 msgstr ""
@@ -5254,7 +5254,7 @@ msgstr ""
 #: includes/Admin/CurriculumMetaBox.php:1034
 #: includes/Admin/CurriculumMetaBox.php:1083
 #: includes/Admin/Home/data/cards/course_builder.php:94
-#: includes/Admin/LivePage.php:1955
+#: includes/Admin/LivePage.php:1956
 #: includes/Admin/Tables/CourseLearnersTable.php:125
 #: includes/Certificates/CertificateKind.php:83
 #: includes/Certificates/CertificateRenderer.php:242
@@ -5553,7 +5553,7 @@ msgid "Plan"
 msgstr ""
 
 #: includes/Admin/Connections/CourseConnectionsBox.php:999
-#: includes/Events/Cards.php:307
+#: includes/Events/Cards.php:370
 #: includes/Live/Lesson/Roster.php:184
 #: includes/Live/Lesson/RosterView.php:194
 #: build/admin/course-builder-settings-people.js:1
@@ -6082,7 +6082,7 @@ msgstr ""
 #: includes/Admin/CourseLearners/LearnerProgress.php:181
 #: includes/Admin/CurriculumMetaBox.php:1480
 #: includes/Admin/Lists/ListExports.php:117
-#: includes/Admin/LivePage.php:1152
+#: includes/Admin/LivePage.php:1153
 #: includes/Admin/MA/FaqPage.php:516
 #: includes/Admin/MA/Tables/QaTable.php:123
 #: includes/Admin/MA/Tables/QaTable.php:149
@@ -6180,7 +6180,7 @@ msgstr ""
 #: includes/UI/TreeTable.php:512
 #: lib/rooster-admin/includes/Chrome.php:1209
 #: lib/rooster-admin/includes/Ui.php:1563
-#: lib/rooster-admin/includes/Ui.php:2427
+#: lib/rooster-admin/includes/Ui.php:2428
 #: build/admin/category-tree.js:11
 #: build/admin/course-builder-settings-access.js:11
 #: build/admin/course-builder-settings-people.js:1
@@ -6386,6 +6386,7 @@ msgstr ""
 #: includes/UI/Assets.php:954
 #: includes/UI/Assets.php:1579
 #: lib/rooster-admin/includes/Chrome.php:1225
+#: lib/rooster-admin/table-engine.php:211
 #: build/admin/org-builder-panels.js:11
 msgid "Searching…"
 msgstr ""
@@ -6556,7 +6557,7 @@ msgstr ""
 #: lib/rooster-admin/includes/Feedback.php:145
 #: lib/rooster-admin/includes/Ui.php:1730
 #: lib/rooster-admin/includes/Ui.php:1780
-#: lib/rooster-admin/includes/Ui.php:2863
+#: lib/rooster-admin/includes/Ui.php:2864
 #: lib/rooster-admin/includes/Welcome.php:119
 #: build/admin/category-tree.js:16
 #: build/admin/course-builder-content-editor.js:3
@@ -6627,8 +6628,8 @@ msgstr[1] ""
 #: includes/Admin/Courses/CoursesPage.php:606
 #: lib/rooster-admin/includes/Chrome.php:639
 #: lib/rooster-admin/includes/Ui.php:1855
-#: lib/rooster-admin/includes/Ui.php:2775
-#: lib/rooster-admin/includes/Ui.php:2777
+#: lib/rooster-admin/includes/Ui.php:2776
+#: lib/rooster-admin/includes/Ui.php:2778
 #: build/blocks/question/index.js:4
 #, php-format,js-format
 msgid "%s item"
@@ -6700,7 +6701,7 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:757
 #: includes/Admin/Courses/CoursesPage.php:855
 #: includes/Blocks/Render/OrgMatrix.php:193
-#: includes/Events/Cards.php:299
+#: includes/Events/Cards.php:362
 #: build/blocks/category-list/index.js:1
 msgid "All categories"
 msgstr ""
@@ -6763,7 +6764,7 @@ msgstr ""
 #: includes/UI/DataTable.php:1240
 #: includes/UI/DataTable.php:1259
 #: lib/rooster-admin/includes/Chrome.php:781
-#: lib/rooster-admin/includes/Filters.php:255
+#: lib/rooster-admin/includes/Filters.php:254
 #: lib/rooster-admin/includes/States.php:741
 msgid "Apply"
 msgstr ""
@@ -6772,14 +6773,14 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:885
 #: includes/Admin/Quizzes/QuizzesPage.php:471
 #: includes/Admin/Quizzes/QuizzesPage.php:534
-#: includes/Events/Cards.php:339
+#: includes/Events/Cards.php:402
 #: includes/UI/DataTable.php:576
 #: includes/UI/DataTable.php:880
 #: includes/UI/DataTable.php:946
-#: lib/rooster-admin/includes/Filters.php:880
+#: lib/rooster-admin/includes/Filters.php:889
 #: lib/rooster-admin/includes/States.php:334
-#: lib/rooster-admin/includes/Ui.php:2494
-#: lib/rooster-admin/includes/Ui.php:2798
+#: lib/rooster-admin/includes/Ui.php:2495
+#: lib/rooster-admin/includes/Ui.php:2799
 msgid "Clear filters"
 msgstr ""
 
@@ -7021,7 +7022,7 @@ msgstr ""
 #: includes/Admin/Courses/CoursesTree.php:1201
 #: includes/Admin/CurriculumMetaBox.php:1480
 #: includes/Admin/CurriculumMetaBox.php:1531
-#: includes/Admin/LivePage.php:1178
+#: includes/Admin/LivePage.php:1179
 #: includes/Admin/UnitCoursesBox.php:326
 #: includes/Admin/UnitCoursesBox.php:440
 #: includes/Import/PreviewLabels.php:635
@@ -7057,6 +7058,7 @@ msgstr ""
 #: includes/Admin/CourseScheduleBox.php:56
 #: includes/Chat/LearningFacts.php:333
 #: includes/Display/CataloguePanel.php:424
+#: includes/Events/Cards.php:119
 #: includes/Live/Lesson/LessonView.php:717
 #: includes/S1b/Catalogue.php:237
 #: includes/S1b/CourseFront.php:144
@@ -7071,8 +7073,9 @@ msgstr ""
 #: includes/Chat/LearningFacts.php:334
 #: includes/CourseBuilder/Lessons/Kinds.php:222
 #: includes/Display/CataloguePanel.php:425
-#: includes/Events/Cards.php:112
-#: includes/Events/Cards.php:376
+#: includes/Events/Cards.php:113
+#: includes/Events/Cards.php:172
+#: includes/Events/Cards.php:439
 #: includes/Import/PreviewLabels.php:391
 #: includes/Live/Calendar/CalendarAssets.php:307
 #: includes/Live/Lesson/LessonView.php:715
@@ -7107,6 +7110,7 @@ msgstr ""
 
 #. translators: %s: number of places left.
 #: includes/Admin/CourseScheduleBox.php:110
+#: includes/Events/Cards.php:155
 #: includes/S1b/CourseFront.php:161
 #, php-format
 msgid "%s place left"
@@ -7284,13 +7288,13 @@ msgid "Learners get a certificate with a verification code when they complete th
 msgstr ""
 
 #: includes/Admin/CurriculumMetaBox.php:1075
-#: includes/Admin/LivePage.php:1947
+#: includes/Admin/LivePage.php:1948
 #: build/admin/course-builder-settings-access.js:8
 msgid "Edit the templates"
 msgstr ""
 
 #: includes/Admin/CurriculumMetaBox.php:1080
-#: includes/Admin/LivePage.php:1951
+#: includes/Admin/LivePage.php:1952
 #: build/admin/course-builder-settings-access.js:8
 msgid "New template"
 msgstr ""
@@ -7529,7 +7533,7 @@ msgstr ""
 #: includes/Admin/CurriculumMetaBox.php:1521
 #: includes/Admin/CurriculumMetaBox.php:1532
 #: includes/Admin/CurriculumMetaBox.php:1720
-#: includes/Admin/LivePage.php:1165
+#: includes/Admin/LivePage.php:1166
 #: includes/Admin/UnitCoursesBox.php:351
 #: includes/Admin/UnitCoursesBox.php:443
 msgid "No section"
@@ -7568,7 +7572,7 @@ msgid "Days after enrolment"
 msgstr ""
 
 #: includes/Admin/CurriculumMetaBox.php:1578
-#: includes/Admin/LivePage.php:1405
+#: includes/Admin/LivePage.php:1406
 #: build/admin/course-builder-curriculum.js:14
 #: build/admin/course-builder-sequencing.js:5
 msgid "On a date"
@@ -10410,7 +10414,7 @@ msgstr ""
 #: includes/Blocks/LiveMarkup.php:423
 #: includes/CourseBuilder/Lessons/Kinds.php:218
 #: includes/Elementor/ControlMap.php:633
-#: includes/Events/Cards.php:108
+#: includes/Events/Cards.php:168
 #: includes/Import/ERoom/Admin/ERoomPage.php:384
 #: includes/Live/Providers/ProviderAdmin.php:364
 #: includes/Live/Providers/ZoomProvider.php:118
@@ -10451,7 +10455,7 @@ msgid "The title in the language shown, and where the session belongs: a course 
 msgstr ""
 
 #: includes/Admin/Home/data/cards/live.php:144
-#: includes/Admin/LivePage.php:1270
+#: includes/Admin/LivePage.php:1271
 #: includes/Live/Lesson/LessonView.php:409
 msgid "Date and time"
 msgstr ""
@@ -10461,7 +10465,7 @@ msgid "When the session starts in the meeting's own time zone, and how long it l
 msgstr ""
 
 #: includes/Admin/Home/data/cards/live.php:151
-#: includes/Admin/LivePage.php:1331
+#: includes/Admin/LivePage.php:1332
 #: includes/Admin/Tables/LiveSessionsTable.php:158
 msgid "Repeats"
 msgstr ""
@@ -10488,7 +10492,7 @@ msgid "Choose the certificate learners earn by attending: one for each date, or 
 msgstr ""
 
 #: includes/Admin/Home/data/cards/live.php:172
-#: includes/Admin/LivePage.php:1485
+#: includes/Admin/LivePage.php:1486
 #: includes/Import/ERoom/Admin/ERoomPage.php:277
 msgid "How people join"
 msgstr ""
@@ -10527,9 +10531,9 @@ msgstr ""
 
 #: includes/Admin/Home/data/cards/live.php:207
 #: includes/Admin/Home/data/cards/orgs.php:122
-#: includes/Admin/LivePage.php:2078
-#: includes/Admin/LivePage.php:2117
-#: includes/Admin/LivePage.php:2130
+#: includes/Admin/LivePage.php:2079
+#: includes/Admin/LivePage.php:2118
+#: includes/Admin/LivePage.php:2131
 #: includes/Admin/MA/CommunityPage.php:410
 #: includes/Admin/OrgDeletePage.php:160
 #: includes/Admin/Tables/CertTemplatesTable.php:487
@@ -10621,7 +10625,7 @@ msgstr ""
 #: includes/Live/Calendar/CalendarAssets.php:304
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:123
 #: includes/Newsletter/EventsBlock.php:593
-#: lib/rooster-admin/includes/Ui.php:2418
+#: lib/rooster-admin/includes/Ui.php:2419
 #: build/admin/course-builder-settings-access.js:1
 #: build/admin/org-builder.js:92
 #: build/admin/org-builder.js:96
@@ -11563,7 +11567,7 @@ msgid "The short summary for cards and the full CV of the profile page, in the l
 msgstr ""
 
 #: includes/Admin/Home/data/cards/persons.php:99
-#: includes/Admin/LivePage.php:883
+#: includes/Admin/LivePage.php:884
 #: includes/Admin/Persons/PersonPage.php:482
 #: includes/Admin/VersionsPage.php:164
 #: includes/Elementor/ControlMap.php:319
@@ -14679,7 +14683,7 @@ msgstr ""
 #: includes/Admin/Quizzes/QuizList.php:847
 #: includes/Admin/Quizzes/QuizList.php:902
 #: includes/Blocks/Render/OrgDashboard.php:206
-#: lib/rooster-admin/includes/Ui.php:2612
+#: lib/rooster-admin/includes/Ui.php:2613
 #: build/admin/org-builder.js:59
 #, php-format,js-format
 msgid "%1$s of %2$s"
@@ -14694,7 +14698,7 @@ msgstr ""
 #: includes/Admin/Lessons/LessonRows.php:397
 #: includes/Admin/Lessons/LessonsPage.php:514
 #: includes/Admin/Lessons/LessonsPage.php:790
-#: includes/Admin/LivePage.php:1222
+#: includes/Admin/LivePage.php:1223
 msgid "Open the course"
 msgstr ""
 
@@ -15419,7 +15423,8 @@ msgstr ""
 #: includes/Admin/Lessons/LessonsPage.php:646
 #: includes/UI/Assets.php:1586
 #: lib/rooster-admin/includes/Chrome.php:1232
-#: lib/rooster-admin/includes/Filters.php:512
+#: lib/rooster-admin/includes/Filters.php:521
+#: lib/rooster-admin/table-engine.php:218
 #: build/admin/org-builder.js:96
 msgid "Clear"
 msgstr ""
@@ -15726,8 +15731,8 @@ msgid "Session"
 msgstr ""
 
 #: includes/Admin/LiveCourseBox.php:173
-#: includes/Admin/LivePage.php:1097
-#: includes/Admin/LivePage.php:1125
+#: includes/Admin/LivePage.php:1098
+#: includes/Admin/LivePage.php:1126
 #: includes/Admin/Tables/LiveSessionsTable.php:160
 #: includes/Blocks/Render/OrgRegistrationFields.php:385
 #: includes/Blocks/Render/OrgRegistrationFields.php:390
@@ -15741,6 +15746,7 @@ msgstr ""
 #: includes/Admin/MA/Tables/PointsLedgerTable.php:78
 #: includes/Admin/Tables/LiveSessionsTable.php:156
 #: includes/Admin/Venues/VenuesPage.php:431
+#: includes/Events/Cards.php:73
 #: includes/Live/Calendar/CalendarAssets.php:310
 #: build/admin/course-builder-settings-live.js:10
 msgid "When"
@@ -15770,7 +15776,7 @@ msgstr ""
 
 #. translators: %s: course title.
 #: includes/Admin/LiveCourseBox.php:201
-#: includes/Admin/LivePage.php:1099
+#: includes/Admin/LivePage.php:1100
 #, php-format
 msgid "A lesson of its own in \"%s\""
 msgstr ""
@@ -15791,7 +15797,7 @@ msgstr ""
 
 #: includes/Admin/LivePage.php:246
 #: includes/CourseBuilder/Lessons/Kinds.php:91
-#: includes/Events/Cards.php:111
+#: includes/Events/Cards.php:171
 #: includes/Live/Lesson/ProviderFields.php:75
 msgid "Live stream"
 msgstr ""
@@ -15800,7 +15806,7 @@ msgstr ""
 #: includes/Blocks/LiveMarkup.php:411
 #: includes/Blocks/LiveMarkup.php:417
 #: includes/CourseBuilder/Lessons/Kinds.php:219
-#: includes/Events/Cards.php:110
+#: includes/Events/Cards.php:170
 #: includes/Import/ERoom/Admin/ERoomPage.php:382
 #: includes/Live/Providers/ProviderAdmin.php:365
 msgid "Google Meet"
@@ -15810,14 +15816,14 @@ msgstr ""
 #: includes/Blocks/LiveMarkup.php:413
 #: includes/Blocks/LiveMarkup.php:420
 #: includes/CourseBuilder/Lessons/Kinds.php:220
-#: includes/Events/Cards.php:109
+#: includes/Events/Cards.php:169
 #: includes/Import/ERoom/Admin/ERoomPage.php:383
 #: includes/Live/Providers/ProviderAdmin.php:366
 msgid "Microsoft Teams"
 msgstr ""
 
 #: includes/Admin/LivePage.php:249
-#: includes/Admin/LivePage.php:1562
+#: includes/Admin/LivePage.php:1563
 #: includes/CourseBuilder/Lessons/Kinds.php:223
 #: includes/Import/ERoom/Admin/ERoomPage.php:403
 #: includes/Live/Providers/LinkProvider.php:39
@@ -15904,7 +15910,7 @@ msgid "The site's time zone (%s)"
 msgstr ""
 
 #: includes/Admin/LivePage.php:475
-#: includes/Admin/LivePage.php:1438
+#: includes/Admin/LivePage.php:1439
 msgid "Join opens"
 msgstr ""
 
@@ -15954,78 +15960,78 @@ msgstr ""
 msgid "Search time zones…"
 msgstr ""
 
-#: includes/Admin/LivePage.php:684
+#: includes/Admin/LivePage.php:685
 #: includes/Live/IcsRoute.php:86
 msgid "Live session not found."
 msgstr ""
 
-#: includes/Admin/LivePage.php:685
+#: includes/Admin/LivePage.php:686
 msgid "It may be in the trash or deleted, or it is not one you may edit. Open it again from the list."
 msgstr ""
 
-#: includes/Admin/LivePage.php:687
+#: includes/Admin/LivePage.php:688
 msgid "Back to live sessions"
 msgstr ""
 
-#: includes/Admin/LivePage.php:742
+#: includes/Admin/LivePage.php:743
 msgid "This meeting belongs to eRoom: change its date, time, repeats and passcode in eRoom; Rooster follows. Here you can change its title, placement and who may join."
 msgstr ""
 
-#: includes/Admin/LivePage.php:750
+#: includes/Admin/LivePage.php:751
 msgid "Reactivate this live session? Participants see it again and its provider creates a new meeting."
 msgstr ""
 
-#: includes/Admin/LivePage.php:750
-#: includes/Admin/LivePage.php:756
+#: includes/Admin/LivePage.php:751
+#: includes/Admin/LivePage.php:757
 msgid "Reactivate session"
 msgstr ""
 
-#: includes/Admin/LivePage.php:842
+#: includes/Admin/LivePage.php:843
 msgid "Start as host"
 msgstr ""
 
-#: includes/Admin/LivePage.php:853
+#: includes/Admin/LivePage.php:854
 #: includes/Admin/Tables/LiveSessionsTable.php:551
 msgid "Copy join link"
 msgstr ""
 
-#: includes/Admin/LivePage.php:858
+#: includes/Admin/LivePage.php:859
 #: includes/Admin/Tables/LiveSessionsTable.php:557
-#: includes/Events/CalendarLinks.php:179
+#: includes/Events/CalendarLinks.php:181
 #: includes/Live/MaterialQr/MaterialQrCard.php:171
 #: build/admin/course-builder-kind-live.js:2
 #: build/admin/course-builder-settings-live.js:1
 msgid "Copied"
 msgstr ""
 
-#: includes/Admin/LivePage.php:859
+#: includes/Admin/LivePage.php:860
 #: includes/Admin/Tables/LiveSessionsTable.php:558
 msgid "Copies the meeting's join link (never the host link), to share with participants."
 msgstr ""
 
-#: includes/Admin/LivePage.php:864
+#: includes/Admin/LivePage.php:865
 #: includes/Admin/Tables/LiveSessionsTable.php:564
 #: includes/Commerce/WooCommerce/BuyerView.php:345
-#: includes/Events/CalendarLinks.php:123
-#: includes/Events/CalendarLinks.php:136
+#: includes/Events/CalendarLinks.php:125
+#: includes/Events/CalendarLinks.php:138
 #: includes/Live/Calendar/CalendarAssets.php:303
 msgid "Add to calendar"
 msgstr ""
 
-#: includes/Admin/LivePage.php:869
+#: includes/Admin/LivePage.php:870
 msgid "Cancel this date only? The other dates of the series stay, and the learners are told."
 msgstr ""
 
-#: includes/Admin/LivePage.php:869
-#: includes/Admin/LivePage.php:871
+#: includes/Admin/LivePage.php:870
+#: includes/Admin/LivePage.php:872
 msgid "Cancel this date"
 msgstr ""
 
-#: includes/Admin/LivePage.php:880
+#: includes/Admin/LivePage.php:881
 msgid "Next date"
 msgstr ""
 
-#: includes/Admin/LivePage.php:880
+#: includes/Admin/LivePage.php:881
 #: includes/Admin/MA/Tables/ReviewsTable.php:89
 #: includes/Admin/Tables/InvitationsTable.php:193
 #: includes/Admin/Tables/QuizReportsTable.php:84
@@ -16041,92 +16047,92 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: includes/Admin/LivePage.php:888
+#: includes/Admin/LivePage.php:889
 msgid "The meeting provider did not take every change of single dates (a cancelled or moved date). Check the meeting on the provider's side."
 msgstr ""
 
 #. translators: %s: Zoom meeting ID.
-#: includes/Admin/LivePage.php:922
+#: includes/Admin/LivePage.php:923
 #, php-format
 msgid "Rooster could not remove the earlier meeting from Zoom (meeting ID %s). Delete it in Zoom."
 msgstr ""
 
-#: includes/Admin/LivePage.php:923
+#: includes/Admin/LivePage.php:924
 msgid "Rooster could not remove the earlier meeting from its provider. Delete it there."
 msgstr ""
 
-#: includes/Admin/LivePage.php:943
+#: includes/Admin/LivePage.php:944
 msgid "Resync"
 msgstr ""
 
-#: includes/Admin/LivePage.php:949
+#: includes/Admin/LivePage.php:950
 msgid "Sends Rooster's date, time and repeats to the meeting again. Rooster stays the reference: nothing is copied back."
 msgstr ""
 
-#: includes/Admin/LivePage.php:993
-#: includes/Admin/LivePage.php:996
+#: includes/Admin/LivePage.php:994
+#: includes/Admin/LivePage.php:997
 msgid "Cancel session"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1005
-#: includes/Admin/LivePage.php:1008
+#: includes/Admin/LivePage.php:1006
+#: includes/Admin/LivePage.php:1009
 msgid "Move to trash"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1028
+#: includes/Admin/LivePage.php:1029
 msgid "Cancel this live session? Participants see it as cancelled and its meeting is removed. This cannot be undone."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1040
+#: includes/Admin/LivePage.php:1041
 msgid "Move this live session to the trash? Its lesson leaves the course and goes to the bin."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1042
+#: includes/Admin/LivePage.php:1043
 msgid "Move this live session to the trash? Its meeting is removed; if you restore it, it gets a new one."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1050
+#: includes/Admin/LivePage.php:1051
 msgid "Move the selected live sessions to the trash? Their meetings are removed; a lesson session's lesson goes to the bin."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1077
+#: includes/Admin/LivePage.php:1078
 msgid "The title of its lesson: translate it with the lesson."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1111
+#: includes/Admin/LivePage.php:1112
 msgid "Standalone (a site-wide event)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1114
+#: includes/Admin/LivePage.php:1115
 msgid "An activity of a lesson (shown on the lesson)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1116
+#: includes/Admin/LivePage.php:1117
 msgid "A lesson of its own in a course"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1127
+#: includes/Admin/LivePage.php:1128
 msgid "Course sessions are for the learners who can open the course's lessons; standalone ones for every logged-in user, or the organisations chosen below."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1139
+#: includes/Admin/LivePage.php:1140
 msgid "Search lessons…"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1140
+#: includes/Admin/LivePage.php:1141
 msgid "Choose a lesson…"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1164
+#: includes/Admin/LivePage.php:1165
 #: includes/Admin/UnitCoursesBox.php:442
 msgid "The course's last section"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1180
+#: includes/Admin/LivePage.php:1181
 msgid "Added at the end of the section, as an optional lesson (it does not count towards completion). Reorder it in the course's curriculum."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1223
+#: includes/Admin/LivePage.php:1224
 #: includes/Community/Notices.php:74
 #: includes/Events/Cta.php:57
 #: includes/Live/Calendar/CalendarAssets.php:297
@@ -16138,7 +16144,7 @@ msgstr ""
 msgid "Open the lesson"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1271
+#: includes/Admin/LivePage.php:1272
 #: includes/Admin/OrgAssessments.php:871
 #: includes/Admin/OrgAssessments.php:877
 #: includes/Admin/Questions/QuestionRows.php:122
@@ -16148,11 +16154,11 @@ msgstr ""
 msgid "Time"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1272
+#: includes/Admin/LivePage.php:1273
 msgid "In the meeting's time zone below. Leave the date empty for a session without a date yet."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1276
+#: includes/Admin/LivePage.php:1277
 #: includes/Admin/OrgTabs.php:1562
 #: includes/Admin/Tables/VenuesTable.php:99
 #: includes/Admin/Venues/VenuesPage.php:304
@@ -16162,11 +16168,11 @@ msgstr ""
 msgid "Time zone"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1278
+#: includes/Admin/LivePage.php:1279
 msgid "The meeting keeps this zone's wall time, also across daylight saving changes."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1282
+#: includes/Admin/LivePage.php:1283
 #: includes/Admin/Tables/LiveSessionsTable.php:157
 #: includes/Chat/LearningFacts.php:248
 #: includes/Chat/LearningFacts.php:316
@@ -16179,56 +16185,56 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1287
+#: includes/Admin/LivePage.php:1288
 #: includes/Admin/QuizMetaBox.php:439
 #: includes/Messages/CentreView.php:241
 #: includes/Messages/RemindersView.php:153
 msgid "minutes"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1313
+#: includes/Admin/LivePage.php:1314
 msgid "Does not repeat"
 msgstr ""
 
 #. translators: %d: number of days.
-#: includes/Admin/LivePage.php:1314
+#: includes/Admin/LivePage.php:1315
 #: includes/Live/Recurrence.php:38
 msgid "Daily"
 msgstr ""
 
 #. translators: %d: number of weeks.
-#: includes/Admin/LivePage.php:1315
+#: includes/Admin/LivePage.php:1316
 #: includes/Live/Recurrence.php:43
 msgid "Weekly"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1316
+#: includes/Admin/LivePage.php:1317
 msgid "Monthly"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1325
+#: includes/Admin/LivePage.php:1326
 msgid "every"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1327
+#: includes/Admin/LivePage.php:1328
 msgid "day(s)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1327
+#: includes/Admin/LivePage.php:1328
 msgid "week(s)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1327
+#: includes/Admin/LivePage.php:1328
 #: includes/Admin/Plans/PlansPage.php:1014
 msgid "month(s)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1333
+#: includes/Admin/LivePage.php:1334
 msgid "Up to every 90 days, 12 weeks or 3 months (the limits Zoom shares)."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1364
-#: includes/Admin/LivePage.php:1392
+#: includes/Admin/LivePage.php:1365
+#: includes/Admin/LivePage.php:1393
 #: includes/Admin/MA/PointsPage.php:134
 #: includes/Admin/MA/PointsPage.php:135
 #: includes/Blocks/Render/OrgAssessments.php:471
@@ -16242,52 +16248,52 @@ msgstr ""
 msgid "On"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1366
+#: includes/Admin/LivePage.php:1367
 msgid "None chosen: the start date's weekday."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1378
+#: includes/Admin/LivePage.php:1379
 msgid "day"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1380
+#: includes/Admin/LivePage.php:1381
 msgid "Day of the month"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1381
+#: includes/Admin/LivePage.php:1382
 msgid "the"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1382
+#: includes/Admin/LivePage.php:1383
 msgid "Which week"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1386
+#: includes/Admin/LivePage.php:1387
 msgid "Weekday"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1394
+#: includes/Admin/LivePage.php:1395
 msgid "Months without that day are skipped."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1403
+#: includes/Admin/LivePage.php:1404
 msgid "Never (kept 18 months ahead)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1404
+#: includes/Admin/LivePage.php:1405
 msgid "After a number of times"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1413
+#: includes/Admin/LivePage.php:1414
 msgid "Number of times"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1414
+#: includes/Admin/LivePage.php:1415
 msgid "Last date"
 msgstr ""
 
 #. translators: %s: time zone name.
-#: includes/Admin/LivePage.php:1417
+#: includes/Admin/LivePage.php:1418
 #: includes/Admin/OrgAssessments.php:486
 #: includes/Admin/OrgOfferings.php:295
 #: includes/Admin/Plans/OrgPlanTab.php:423
@@ -16303,114 +16309,114 @@ msgstr ""
 msgid "Ends"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1419
+#: includes/Admin/LivePage.php:1420
 msgid "Zoom repeats a meeting at most 60 times: with Zoom or eRoom, a series that never ends ends after 60 meetings."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1443
+#: includes/Admin/LivePage.php:1444
 msgid "minutes before each start"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1447
+#: includes/Admin/LivePage.php:1448
 msgid "Passcode"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1449
+#: includes/Admin/LivePage.php:1450
 msgid "Optional. Shown to participants who can join."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1457
+#: includes/Admin/LivePage.php:1458
 msgid "Search organisations…"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1465
+#: includes/Admin/LivePage.php:1466
 msgid "None: everyone the placement allows. Chosen: only the current members of these organisations (course sessions: those of them who can open the course)."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1564
+#: includes/Admin/LivePage.php:1565
 msgid "Paste the meeting's link (Google Meet, Microsoft Teams, Zoom, Webex …). Participants reach it through the Join button, only while the session is open."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1568
+#: includes/Admin/LivePage.php:1569
 msgid "Host link"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1570
+#: includes/Admin/LivePage.php:1571
 msgid "Optional. Stored encrypted; shown only to the people who can edit this session."
 msgstr ""
 
 #. translators: %s: provider name.
-#: includes/Admin/LivePage.php:1595
+#: includes/Admin/LivePage.php:1596
 #, php-format
 msgid "%s (existing meetings only)"
 msgstr ""
 
 #. translators: %s: provider name.
-#: includes/Admin/LivePage.php:1597
+#: includes/Admin/LivePage.php:1598
 #, php-format
 msgid "%s (not available now)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1931
+#: includes/Admin/LivePage.php:1932
 msgid "Built-in certificate of attendance"
 msgstr ""
 
 #. translators: %d: template post ID.
-#: includes/Admin/LivePage.php:1939
+#: includes/Admin/LivePage.php:1940
 #, php-format
 msgid "Template #%d (not available)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1945
+#: includes/Admin/LivePage.php:1946
 msgid "Learners marked Present or Late receive it once the date has ended. Attendance templates are made under Certificate templates → Live events."
 msgstr ""
 
-#: includes/Admin/LivePage.php:1973
+#: includes/Admin/LivePage.php:1974
 msgid "Share of the dates"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1975
+#: includes/Admin/LivePage.php:1976
 msgid "% of its dates (a series with an end: a number of times or an end date, or a single date)"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1980
+#: includes/Admin/LivePage.php:1981
 msgid "Earned by"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1983
+#: includes/Admin/LivePage.php:1984
 msgid "Issue now"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1985
+#: includes/Admin/LivePage.php:1986
 #: includes/Live/Lesson/RosterView.php:128
 msgid "Issue certificates of attendance"
 msgstr ""
 
-#: includes/Admin/LivePage.php:1993
+#: includes/Admin/LivePage.php:1994
 msgid "Issues what the ended dates (or the ended series) earned and nobody holds yet; nothing is issued twice and nothing is taken back."
 msgstr ""
 
-#: includes/Admin/LivePage.php:2069
+#: includes/Admin/LivePage.php:2070
 msgid "Back to the trash"
 msgstr ""
 
-#: includes/Admin/LivePage.php:2084
+#: includes/Admin/LivePage.php:2085
 msgid "Live session not found in the trash."
 msgstr ""
 
-#: includes/Admin/LivePage.php:2084
+#: includes/Admin/LivePage.php:2085
 msgid "It may have been restored or deleted already. Open the trash to see what it holds."
 msgstr ""
 
 #. translators: 1: session title in quotes, 2: number of dates.
-#: includes/Admin/LivePage.php:2093
+#: includes/Admin/LivePage.php:2094
 #, php-format
 msgid "Delete %1$s permanently, with its %2$s date and its organisation links? This cannot be undone."
 msgid_plural "Delete %1$s permanently, with its %2$s dates and its organisation links? This cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/LivePage.php:2109
+#: includes/Admin/LivePage.php:2110
 msgid "A session that was held stays in the trash; restore it to use it again."
 msgstr ""
 
@@ -16869,6 +16875,7 @@ msgstr ""
 
 #: includes/Admin/MA/FaqPage.php:490
 #: includes/Admin/Questions/AllQuestions.php:243
+#: includes/Events/Cards.php:78
 #: includes/Live/Calendar/CalendarAssets.php:311
 msgid "Where"
 msgstr ""
@@ -17218,7 +17225,7 @@ msgstr ""
 #: includes/UI/DataTable.php:746
 #: includes/UI/TreeTable.php:557
 #: lib/rooster-admin/includes/States.php:306
-#: lib/rooster-admin/includes/Ui.php:2793
+#: lib/rooster-admin/includes/Ui.php:2794
 #: build/admin/course-builder-kind-h5p.js:1
 #: build/admin/course-builder-lesson.js:15
 #: build/admin/course-builder-lesson.js:17
@@ -17280,7 +17287,7 @@ msgstr ""
 #: includes/Blocks/Render/MarkComplete.php:217
 #: includes/Learn/QaView.php:306
 #: includes/Live/Calendar/CalendarAssets.php:249
-#: lib/rooster-admin/includes/Ui.php:3561
+#: lib/rooster-admin/includes/Ui.php:3562
 msgid "Next"
 msgstr ""
 
@@ -21035,7 +21042,7 @@ msgstr ""
 #: includes/Admin/OrgWizardPage.php:759
 #: includes/Admin/OrgWizardPage.php:804
 #: includes/Admin/SurveyWizard.php:481
-#: lib/rooster-admin/includes/Ui.php:3586
+#: lib/rooster-admin/includes/Ui.php:3587
 #: build/admin/course-builder-kind-h5p.js:2
 msgid "Back"
 msgstr ""
@@ -21054,7 +21061,7 @@ msgstr ""
 #. translators: %s: the row's name.
 #: includes/Admin/OrgWizardPage.php:478
 #: includes/Admin/OrgWizardPage.php:550
-#: lib/rooster-admin/includes/Ui.php:2609
+#: lib/rooster-admin/includes/Ui.php:2610
 #, php-format
 msgid "Choose %s"
 msgstr ""
@@ -21515,8 +21522,9 @@ msgstr ""
 #: lib/rooster-admin/includes/Chrome.php:1231
 #: lib/rooster-admin/includes/Fields.php:395
 #: lib/rooster-admin/includes/Fields.php:452
-#: lib/rooster-admin/includes/Filters.php:866
-#: lib/rooster-admin/includes/Ui.php:2797
+#: lib/rooster-admin/includes/Filters.php:875
+#: lib/rooster-admin/includes/Ui.php:2798
+#: lib/rooster-admin/table-engine.php:217
 #: build/admin/course-builder-curriculum.js:21
 #: build/admin/course-builder-questions.js:16
 #: build/admin/questions.js:39
@@ -21669,6 +21677,7 @@ msgstr ""
 #: includes/Registration/Front/RegisterBlock.php:398
 #: includes/UI/Assets.php:1577
 #: lib/rooster-admin/includes/Chrome.php:1223
+#: lib/rooster-admin/table-engine.php:209
 #: build/admin/course-builder-lesson.js:29
 #: build/admin/course-builder-questions.js:5
 #: build/admin/course-builder-settings.js:9
@@ -22161,7 +22170,7 @@ msgstr ""
 
 #: includes/Admin/Persons/PersonPage.php:848
 #: includes/Live/Calendar/CalendarAssets.php:247
-#: lib/rooster-admin/includes/Filters.php:813
+#: lib/rooster-admin/includes/Filters.php:822
 msgid "Today"
 msgstr ""
 
@@ -22897,6 +22906,7 @@ msgstr ""
 #: includes/Admin/Plans/PlansPage.php:281
 #: includes/Commerce/WooCommerce/SellBox.php:241
 #: includes/Display/CataloguePanel.php:190
+#: includes/Events/Cards.php:86
 #: includes/Import/PreviewLabels.php:622
 #: build/admin/course-builder-settings-access.js:1
 #: build/blocks/plans/index.js:1
@@ -24573,7 +24583,7 @@ msgstr ""
 #: includes/UI/LibraryTable.php:113
 #: includes/UI/LibraryTable.php:265
 #: lib/rooster-admin/includes/Chrome.php:1206
-#: lib/rooster-admin/includes/Ui.php:2409
+#: lib/rooster-admin/includes/Ui.php:2410
 #: build/admin/course-builder-settings-access.js:14
 #: build/admin/course-builder-settings-live.js:12
 #: build/admin/course-builder-settings-people.js:6
@@ -27579,6 +27589,7 @@ msgstr ""
 
 #: includes/Admin/Structure/SeatPoolsPage.php:320
 #: includes/Admin/Tables/SeatPoolsTable.php:371
+#: includes/Events/Cards.php:149
 #: includes/S1b/CourseFront.php:159
 msgid "Full"
 msgstr ""
@@ -29177,7 +29188,7 @@ msgstr ""
 
 #: includes/Admin/Tables/VenuesTable.php:96
 #: includes/Admin/Venues/VenuesPage.php:268
-#: includes/Events/Cards.php:311
+#: includes/Events/Cards.php:374
 #: includes/Messages/Placeholders.php:98
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:80
 #: includes/S1b/Catalogue.php:272
@@ -29731,7 +29742,7 @@ msgstr ""
 #: lib/rooster-admin/includes/Fields.php:569
 #: lib/rooster-admin/includes/States.php:112
 #: lib/rooster-admin/includes/Ui.php:784
-#: lib/rooster-admin/table-engine.php:239
+#: lib/rooster-admin/table-engine.php:294
 #: build/admin/course-builder-content-editor.js:1
 #: build/admin/course-builder.js:2
 #: build/admin/org-builder.js:56
@@ -29931,7 +29942,7 @@ msgstr ""
 #: includes/Blocks/Render/Quiz.php:316
 #: includes/Learn/AssignmentView.php:216
 #: includes/UI/TreeTable.php:560
-#: lib/rooster-admin/includes/Ui.php:2512
+#: lib/rooster-admin/includes/Ui.php:2513
 #: build/admin/course-builder-lesson.js:17
 #: build/admin/course-builder-moderation.js:5
 #: build/admin/course-builder-questions.js:4
@@ -30909,7 +30920,7 @@ msgstr ""
 #. translators: %s: a number of days ("7 days": seen in the last 7 days).
 #: includes/Blocks/LiveMarkup.php:389
 #: includes/Messages/Reminders.php:221
-#: lib/rooster-admin/includes/Filters.php:825
+#: lib/rooster-admin/includes/Filters.php:834
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -30937,6 +30948,7 @@ msgstr ""
 #. translators: %s: venue name.
 #. translators: %s: city.
 #: includes/Blocks/LiveMarkup.php:461
+#: includes/Events/Cards.php:116
 #: includes/S1b/CourseFront.php:148
 #, php-format
 msgid "In person · %s"
@@ -30948,8 +30960,8 @@ msgstr ""
 
 #: includes/Blocks/LiveMarkup.php:585
 #: includes/Certificates/CertificateRenderer.php:671
-#: includes/Events/Cards.php:378
-#: includes/Events/Event.php:104
+#: includes/Events/Cards.php:441
+#: includes/Events/Event.php:107
 #: includes/Live/Calendar/CalendarAssets.php:306
 #: includes/Live/Lesson/LessonView.php:251
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:74
@@ -31068,7 +31080,7 @@ msgstr ""
 #: includes/Blocks/Render/GradingQueue.php:198
 #: includes/Blocks/Render/MyCertificates.php:122
 #: includes/Blocks/Render/OrgProgress.php:774
-#: includes/Events/Cards.php:366
+#: includes/Events/Cards.php:429
 #: includes/Import/PreviewLabels.php:458
 #: includes/Learn/MediaPlayer.php:440
 #: includes/UI/AccessMatrix.php:520
@@ -31079,7 +31091,7 @@ msgstr ""
 #: includes/UI/TreeTable.php:168
 #: lib/rooster-admin/includes/Ui.php:1852
 #: lib/rooster-admin/includes/Ui.php:1890
-#: lib/rooster-admin/includes/Ui.php:2779
+#: lib/rooster-admin/includes/Ui.php:2780
 msgid "Pages"
 msgstr ""
 
@@ -31781,7 +31793,7 @@ msgid "Next question"
 msgstr ""
 
 #: includes/Blocks/QuizStep.php:366
-#: lib/rooster-admin/includes/Ui.php:3562
+#: lib/rooster-admin/includes/Ui.php:3563
 msgid "Finish"
 msgstr ""
 
@@ -32070,7 +32082,7 @@ msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:637
 #: lib/rooster-admin/includes/Chrome.php:1208
-#: lib/rooster-admin/includes/Ui.php:2410
+#: lib/rooster-admin/includes/Ui.php:2411
 msgid "Sort by"
 msgstr ""
 
@@ -32198,35 +32210,35 @@ msgstr ""
 msgid "Withdraw the request"
 msgstr ""
 
-#: includes/Blocks/Render/Events.php:88
+#: includes/Blocks/Render/Events.php:95
 msgid "Upcoming live lessons"
 msgstr ""
 
-#: includes/Blocks/Render/Events.php:140
+#: includes/Blocks/Render/Events.php:147
 msgid "Your time"
 msgstr ""
 
 #. translators: 1: time in the lesson's zone, 2: the city of that zone (e.g. "18:00 in Athens").
-#: includes/Blocks/Render/Events.php:142
+#: includes/Blocks/Render/Events.php:149
 #, php-format
 msgid "%1$s in %2$s"
 msgstr ""
 
-#: includes/Blocks/Render/Events.php:158
+#: includes/Blocks/Render/Events.php:165
 msgid "No live lessons are coming up."
 msgstr ""
 
-#: includes/Blocks/Render/Events.php:173
+#: includes/Blocks/Render/Events.php:180
 msgid "1 live lesson"
 msgstr ""
 
 #. translators: %d: how many live lessons the filters show (2 or more).
-#: includes/Blocks/Render/Events.php:175
+#: includes/Blocks/Render/Events.php:182
 #, php-format
 msgid "%d live lessons"
 msgstr ""
 
-#: includes/Blocks/Render/Events.php:176
+#: includes/Blocks/Render/Events.php:183
 msgid "No live lessons match these filters."
 msgstr ""
 
@@ -32402,7 +32414,7 @@ msgstr ""
 #: includes/UI/Pager.php:204
 #: includes/UI/TreeTable.php:170
 #: lib/rooster-admin/includes/Ui.php:1876
-#: lib/rooster-admin/includes/Ui.php:2781
+#: lib/rooster-admin/includes/Ui.php:2782
 msgid "Next page"
 msgstr ""
 
@@ -33030,7 +33042,7 @@ msgid "Tick the courses this organisation may use. Ticking a category ticks its 
 msgstr ""
 
 #: includes/Blocks/Render/OrgCatalogue.php:75
-#: lib/rooster-admin/includes/Ui.php:2415
+#: lib/rooster-admin/includes/Ui.php:2416
 msgid "Select all"
 msgstr ""
 
@@ -33406,6 +33418,7 @@ msgstr ""
 #: includes/UI/TreeTable.php:503
 #: lib/rooster-admin/includes/Chrome.php:1222
 #: lib/rooster-admin/includes/Ui.php:1781
+#: lib/rooster-admin/table-engine.php:208
 msgid "Search…"
 msgstr ""
 
@@ -35315,16 +35328,16 @@ msgstr ""
 msgid "This course is not on sale at the moment."
 msgstr ""
 
-#: includes/Commerce/WooCommerce/BuyButton.php:81
+#: includes/Commerce/WooCommerce/BuyButton.php:84
 msgid "Already bought it? Log in"
 msgstr ""
 
-#: includes/Commerce/WooCommerce/BuyButton.php:163
+#: includes/Commerce/WooCommerce/BuyButton.php:166
 #: includes/Events/EventOffers.php:186
 msgid "No places left."
 msgstr ""
 
-#: includes/Commerce/WooCommerce/BuyButton.php:171
+#: includes/Commerce/WooCommerce/BuyButton.php:174
 #: includes/Events/EventOffers.php:190
 #: includes/Live/Calendar/CalendarPayload.php:282
 #: includes/Live/Calendar/ShowcaseCalendar.php:225
@@ -35656,11 +35669,11 @@ msgstr ""
 #: includes/Invitations/InviteesTable.php:86
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:73
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:83
-#: lib/rooster-admin/includes/Filters.php:340
-#: lib/rooster-admin/includes/Filters.php:346
-#: lib/rooster-admin/includes/Filters.php:464
-#: lib/rooster-admin/includes/Filters.php:555
-#: lib/rooster-admin/includes/Filters.php:639
+#: lib/rooster-admin/includes/Filters.php:349
+#: lib/rooster-admin/includes/Filters.php:355
+#: lib/rooster-admin/includes/Filters.php:473
+#: lib/rooster-admin/includes/Filters.php:564
+#: lib/rooster-admin/includes/Filters.php:648
 #: build/blocks/events/index.js:1
 msgid "Any"
 msgstr ""
@@ -39038,7 +39051,8 @@ msgstr ""
 
 #. translators: %s: city.
 #: includes/Display/CataloguePanel.php:426
-#: includes/Events/Cards.php:377
+#: includes/Events/Cards.php:113
+#: includes/Events/Cards.php:440
 #: includes/Live/Calendar/CalendarAssets.php:308
 #: includes/Live/Lesson/LessonView.php:716
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:76
@@ -40371,6 +40385,7 @@ msgid "Spread out"
 msgstr ""
 
 #: includes/Elementor/ControlMap.php:324
+#: build/blocks/events/index.js:1
 msgid "On phones"
 msgstr ""
 
@@ -41914,63 +41929,73 @@ msgstr ""
 msgid "You are viewing this course as staff: your progress is not reported to any organisation."
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:116
-#: includes/Events/CalendarLinks.php:153
+#: includes/Events/CalendarLinks.php:118
+#: includes/Events/CalendarLinks.php:155
 #: includes/Live/Calendar/CalendarAssets.php:313
 #: includes/Newsletter/EventsBlock.php:599
 msgid "Google Calendar"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:117
-#: includes/Events/CalendarLinks.php:155
+#: includes/Events/CalendarLinks.php:119
+#: includes/Events/CalendarLinks.php:157
 #: includes/Live/Calendar/CalendarAssets.php:314
 #: includes/Newsletter/EventsBlock.php:600
 msgid "Outlook.com"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:118
-#: includes/Events/CalendarLinks.php:165
+#: includes/Events/CalendarLinks.php:120
+#: includes/Events/CalendarLinks.php:167
 msgid "Microsoft 365"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:131
+#: includes/Events/CalendarLinks.php:133
 msgid "More calendars"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:134
+#: includes/Events/CalendarLinks.php:136
 msgid "Apple Calendar or other (.ics file)"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:174
+#: includes/Events/CalendarLinks.php:176
 msgid "Apple Calendar or other"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:177
+#: includes/Events/CalendarLinks.php:179
 msgid "Calendar address"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:179
+#: includes/Events/CalendarLinks.php:181
 #: includes/Live/MaterialQr/MaterialQrCard.php:165
 #: build/admin/course-builder-kind-live.js:2
 #: build/admin/course-builder-settings-live.js:1
 msgid "Copy link"
 msgstr ""
 
-#: includes/Events/CalendarLinks.php:180
+#: includes/Events/CalendarLinks.php:182
 msgid "Subscribe to this course's calendar"
 msgstr ""
 
-#: includes/Events/Cards.php:73
-#: includes/S1b/CourseFront.php:117
-msgid "Where:"
+#. translators: %s: city.
+#: includes/Events/Cards.php:116
+#: includes/S1b/CourseFront.php:152
+#, php-format
+msgid "Hybrid · %s"
 msgstr ""
 
-#: includes/Events/Cards.php:113
+#. translators: 1: places left, 2: the course's places.
+#: includes/Events/Cards.php:152
+#, php-format
+msgid "%1$s of %2$s place left"
+msgid_plural "%1$s of %2$s places left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Events/Cards.php:173
 msgid "Online link"
 msgstr ""
 
 #. translators: %s: number of further dates.
-#: includes/Events/Cards.php:143
+#: includes/Events/Cards.php:203
 #, php-format
 msgid "and %s more date"
 msgid_plural "and %s more dates"
@@ -41978,71 +42003,71 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of further dates.
-#: includes/Events/Cards.php:146
+#: includes/Events/Cards.php:206
 #, php-format
 msgid "%s more date"
 msgid_plural "%s more dates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Events/Cards.php:269
-#: lib/rooster-admin/includes/Filters.php:509
+#: includes/Events/Cards.php:332
+#: lib/rooster-admin/includes/Filters.php:518
 msgid "Previous month"
 msgstr ""
 
-#: includes/Events/Cards.php:272
-#: lib/rooster-admin/includes/Filters.php:509
+#: includes/Events/Cards.php:335
+#: lib/rooster-admin/includes/Filters.php:518
 msgid "Next month"
 msgstr ""
 
-#: includes/Events/Cards.php:274
+#: includes/Events/Cards.php:337
 msgid "No live lessons this month."
 msgstr ""
 
-#: includes/Events/Cards.php:276
+#: includes/Events/Cards.php:339
 msgid "Months"
 msgstr ""
 
-#: includes/Events/Cards.php:303
+#: includes/Events/Cards.php:366
 msgid "Any way"
 msgstr ""
 
-#: includes/Events/Cards.php:311
+#: includes/Events/Cards.php:374
 #: includes/S1b/Catalogue.php:251
 msgid "Any city"
 msgstr ""
 
-#: includes/Events/Cards.php:315
+#: includes/Events/Cards.php:378
 msgid "Any month"
 msgstr ""
 
-#: includes/Events/Cards.php:322
+#: includes/Events/Cards.php:385
 #: includes/Live/Calendar/CalendarAssets.php:250
 #: includes/S1b/Catalogue.php:270
 #: build/blocks/events/index.js:1
 msgid "Month"
 msgstr ""
 
-#: includes/Events/Cards.php:326
+#: includes/Events/Cards.php:389
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:83
 msgid "Trainer"
 msgstr ""
 
-#: includes/Events/Cards.php:326
+#: includes/Events/Cards.php:389
 msgid "Any trainer"
 msgstr ""
 
-#: includes/Events/Cards.php:340
+#: includes/Events/Cards.php:403
 msgid "Filter the events"
 msgstr ""
 
-#: includes/Events/Cards.php:359
+#: includes/Events/Cards.php:422
 msgid "Earlier dates"
 msgstr ""
 
 #. translators: %s: page number.
 #. translators: %s: a page number.
-#: includes/Events/Cards.php:362
+#: includes/Events/Cards.php:425
 #: includes/UI/AccessMatrix.php:342
 #: includes/UI/AccessMatrix.php:548
 #: includes/UI/DataTable.php:762
@@ -42051,12 +42076,12 @@ msgstr ""
 #: includes/UI/Pager.php:201
 #: includes/UI/TreeTable.php:172
 #: lib/rooster-admin/includes/Ui.php:1872
-#: lib/rooster-admin/includes/Ui.php:2783
+#: lib/rooster-admin/includes/Ui.php:2784
 #, php-format
 msgid "Page %s"
 msgstr ""
 
-#: includes/Events/Cards.php:364
+#: includes/Events/Cards.php:427
 msgid "Later dates"
 msgstr ""
 
@@ -42861,8 +42886,8 @@ msgid "Audio Recorder"
 msgstr ""
 
 #: includes/H5P/Catalogue.php:189
-#: lib/rooster-admin/includes/Ui.php:3110
-#: lib/rooster-admin/includes/Ui.php:3295
+#: lib/rooster-admin/includes/Ui.php:3111
+#: lib/rooster-admin/includes/Ui.php:3296
 msgid "Chart"
 msgstr ""
 
@@ -46241,7 +46266,7 @@ msgstr ""
 #: includes/UI/Pager.php:192
 #: includes/UI/TreeTable.php:169
 #: lib/rooster-admin/includes/Ui.php:1863
-#: lib/rooster-admin/includes/Ui.php:2780
+#: lib/rooster-admin/includes/Ui.php:2781
 msgid "Previous page"
 msgstr ""
 
@@ -47725,7 +47750,7 @@ msgid "last"
 msgstr ""
 
 #. translators: %s: number of attendance marks.
-#: includes/Live/SessionService.php:964
+#: includes/Live/SessionService.php:967
 #, php-format
 msgid "has %s attendance mark"
 msgid_plural "has %s attendance marks"
@@ -47733,7 +47758,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of invitations.
-#: includes/Live/SessionService.php:966
+#: includes/Live/SessionService.php:969
 #, php-format
 msgid "has %s invitation"
 msgid_plural "has %s invitations"
@@ -47741,7 +47766,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of recordings.
-#: includes/Live/SessionService.php:968
+#: includes/Live/SessionService.php:971
 #, php-format
 msgid "has %s recording"
 msgid_plural "has %s recordings"
@@ -47749,7 +47774,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of certificates of attendance.
-#: includes/Live/SessionService.php:970
+#: includes/Live/SessionService.php:973
 #, php-format
 msgid "has %s certificate of attendance"
 msgid_plural "has %s certificates of attendance"
@@ -54865,10 +54890,8 @@ msgstr ""
 msgid "When and where"
 msgstr ""
 
-#. translators: %s: city.
-#: includes/S1b/CourseFront.php:152
-#, php-format
-msgid "Hybrid · %s"
+#: includes/S1b/CourseFront.php:117
+msgid "Where:"
 msgstr ""
 
 #: includes/S1b/CourseFront.php:195
@@ -55578,6 +55601,7 @@ msgstr ""
 #: includes/UI/Assets.php:957
 #: includes/UI/Assets.php:1592
 #: lib/rooster-admin/includes/Chrome.php:1238
+#: lib/rooster-admin/table-engine.php:224
 msgid "The search failed. Try again."
 msgstr ""
 
@@ -55630,6 +55654,7 @@ msgstr ""
 #: includes/UI/DataTable.php:755
 #: includes/UI/DataTable.php:1311
 #: lib/rooster-admin/includes/Chrome.php:1224
+#: lib/rooster-admin/table-engine.php:210
 msgid "No results"
 msgstr ""
 
@@ -55637,6 +55662,7 @@ msgstr ""
 #. translators: %d: a number of characters.
 #: includes/UI/Assets.php:1581
 #: lib/rooster-admin/includes/Chrome.php:1227
+#: lib/rooster-admin/table-engine.php:213
 #, php-format
 msgid "Type at least %d characters to search"
 msgstr ""
@@ -55645,6 +55671,7 @@ msgstr ""
 #. translators: %d: a number of options.
 #: includes/UI/Assets.php:1583
 #: lib/rooster-admin/includes/Chrome.php:1229
+#: lib/rooster-admin/table-engine.php:215
 #, php-format
 msgid "%d more: type to narrow the list"
 msgstr ""
@@ -55653,6 +55680,7 @@ msgstr ""
 #. translators: %d: a number of options.
 #: includes/UI/Assets.php:1588
 #: lib/rooster-admin/includes/Chrome.php:1234
+#: lib/rooster-admin/table-engine.php:220
 #, php-format
 msgid "Select all shown (%d)"
 msgstr ""
@@ -55661,6 +55689,7 @@ msgstr ""
 #. translators: %d: a number of options.
 #: includes/UI/Assets.php:1590
 #: lib/rooster-admin/includes/Chrome.php:1236
+#: lib/rooster-admin/table-engine.php:222
 #, php-format
 msgid "%d selected"
 msgstr ""
@@ -55884,7 +55913,7 @@ msgstr ""
 
 #: includes/UI/TreeTable.php:510
 #: lib/rooster-admin/includes/Chrome.php:1205
-#: lib/rooster-admin/includes/Ui.php:2437
+#: lib/rooster-admin/includes/Ui.php:2438
 #: build/admin/course-builder-settings-access.js:14
 #: build/admin/course-builder-settings-live.js:12
 #: build/admin/course-builder-settings-people.js:6
@@ -56062,7 +56091,7 @@ msgstr[1] ""
 
 #: lib/rooster-admin/front-app.php:89
 #: lib/rooster-admin/includes/States.php:113
-#: lib/rooster-admin/table-engine.php:236
+#: lib/rooster-admin/table-engine.php:291
 #: build/admin/course-builder-content-editor.js:2
 #: build/admin/course-builder.js:2
 #: build/admin/questions.js:19
@@ -56611,6 +56640,7 @@ msgid "\"%s\" is shown again."
 msgstr ""
 
 #: lib/rooster-admin/includes/Chrome.php:1237
+#: lib/rooster-admin/table-engine.php:223
 msgctxt "between chosen labels"
 msgid ", "
 msgstr ""
@@ -56767,7 +56797,7 @@ msgstr ""
 #: lib/rooster-admin/includes/Fields.php:393
 #: lib/rooster-admin/includes/Fields.php:445
 #: lib/rooster-admin/includes/Fields.php:510
-#: lib/rooster-admin/includes/Ui.php:2568
+#: lib/rooster-admin/includes/Ui.php:2569
 #, php-format
 msgid "Move \"%s\": drag it, use the arrow keys, or press Enter for the Move menu"
 msgstr ""
@@ -56792,7 +56822,7 @@ msgstr ""
 
 #: lib/rooster-admin/includes/Fields.php:498
 #: lib/rooster-admin/includes/Ui.php:816
-#: lib/rooster-admin/includes/Ui.php:2412
+#: lib/rooster-admin/includes/Ui.php:2413
 msgid "Order"
 msgstr ""
 
@@ -56866,54 +56896,54 @@ msgid "Filters of %s"
 msgstr ""
 
 #. translators: %s: a range's start.
-#: lib/rooster-admin/includes/Filters.php:473
-#: lib/rooster-admin/includes/Filters.php:943
-#: lib/rooster-admin/includes/Ui.php:2800
+#: lib/rooster-admin/includes/Filters.php:482
+#: lib/rooster-admin/includes/Filters.php:952
+#: lib/rooster-admin/includes/Ui.php:2801
 #, php-format
 msgid "from %s"
 msgstr ""
 
 #. translators: %s: a range's end.
-#: lib/rooster-admin/includes/Filters.php:475
-#: lib/rooster-admin/includes/Filters.php:943
-#: lib/rooster-admin/includes/Ui.php:2802
+#: lib/rooster-admin/includes/Filters.php:484
+#: lib/rooster-admin/includes/Filters.php:952
+#: lib/rooster-admin/includes/Ui.php:2803
 #, php-format
 msgid "to %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Filters.php:476
+#: lib/rooster-admin/includes/Filters.php:485
 msgid "Choose the start date."
 msgstr ""
 
 #. translators: %s: the start date chosen ("3 Nov 2026").
-#: lib/rooster-admin/includes/Filters.php:478
+#: lib/rooster-admin/includes/Filters.php:487
 #, php-format
 msgid "Start %s. Now choose the end date."
 msgstr ""
 
 #. translators: %s: a day ("Tuesday 3 November 2026").
-#: lib/rooster-admin/includes/Filters.php:480
+#: lib/rooster-admin/includes/Filters.php:489
 #, php-format
 msgid "%s, start of the range"
 msgstr ""
 
 #. translators: %s: a day ("Tuesday 3 November 2026").
-#: lib/rooster-admin/includes/Filters.php:482
+#: lib/rooster-admin/includes/Filters.php:491
 #, php-format
 msgid "%s, end of the range"
 msgstr ""
 
-#: lib/rooster-admin/includes/Filters.php:508
+#: lib/rooster-admin/includes/Filters.php:517
 #: build/admin/org-builder-panels.js:11
 msgid "Presets"
 msgstr ""
 
-#: lib/rooster-admin/includes/Filters.php:814
+#: lib/rooster-admin/includes/Filters.php:823
 msgid "Yesterday"
 msgstr ""
 
 #. translators: %s: a number of days.
-#: lib/rooster-admin/includes/Filters.php:827
+#: lib/rooster-admin/includes/Filters.php:836
 #, php-format
 msgid "Last %s day"
 msgid_plural "Last %s days"
@@ -57307,12 +57337,12 @@ msgstr ""
 msgid "See the log"
 msgstr ""
 
-#: lib/rooster-admin/includes/Toolbar.php:47
+#: lib/rooster-admin/includes/Toolbar.php:65
 msgctxt "the toolbar node of the ecosystem"
 msgid "Rooster"
 msgstr ""
 
-#: lib/rooster-admin/includes/Toolbar.php:49
+#: lib/rooster-admin/includes/Toolbar.php:67
 msgid "The Rooster products on this site"
 msgstr ""
 
@@ -57340,7 +57370,7 @@ msgstr ""
 
 #. translators: %s: the table's text size, "110 %".
 #: lib/rooster-admin/includes/Ui.php:1059
-#: lib/rooster-admin/table-engine.php:206
+#: lib/rooster-admin/table-engine.php:261
 #, php-format
 msgid "Text size: %s"
 msgstr ""
@@ -57440,8 +57470,8 @@ msgstr ""
 #. translators: %s: the number of rows ticked (one).
 #. translators: %s: the number of rows ticked (none or several).
 #: lib/rooster-admin/includes/Ui.php:1778
-#: lib/rooster-admin/includes/Ui.php:2785
-#: lib/rooster-admin/includes/Ui.php:2787
+#: lib/rooster-admin/includes/Ui.php:2786
+#: lib/rooster-admin/includes/Ui.php:2788
 #, php-format
 msgid "%s item selected"
 msgid_plural "%s items selected"
@@ -57467,114 +57497,114 @@ msgid_plural "%s variations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/rooster-admin/includes/Ui.php:2379
+#: lib/rooster-admin/includes/Ui.php:2380
 msgid "Rows a page"
 msgstr ""
 
 #. translators: the row of chips that shows the active filters.
-#: lib/rooster-admin/includes/Ui.php:2405
+#: lib/rooster-admin/includes/Ui.php:2406
 msgid "Active filters"
 msgstr ""
 
 #. translators: 1: the rows shown, 2: every row.
-#: lib/rooster-admin/includes/Ui.php:2470
+#: lib/rooster-admin/includes/Ui.php:2471
 #, php-format
 msgid "Showing the first %1$s of %2$s rows. Narrow the search or the filters to see the others."
 msgstr ""
 
 #. translators: %s: the rows shown.
-#: lib/rooster-admin/includes/Ui.php:2475
+#: lib/rooster-admin/includes/Ui.php:2476
 #, php-format
 msgid "Showing the first %s rows. Narrow the search or the filters to see the others."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2492
+#: lib/rooster-admin/includes/Ui.php:2493
 msgid "Try other words or fewer filters."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2509
+#: lib/rooster-admin/includes/Ui.php:2510
 msgid "load the rows"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2510
+#: lib/rooster-admin/includes/Ui.php:2511
 msgid "Try again in a moment."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2572
+#: lib/rooster-admin/includes/Ui.php:2573
 msgid "Select this row"
 msgstr ""
 
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Ui.php:2577
+#: lib/rooster-admin/includes/Ui.php:2578
 #, php-format
 msgid "Details of %s"
 msgstr ""
 
 #. translators: %s: the table's caption.
-#: lib/rooster-admin/includes/Ui.php:2779
+#: lib/rooster-admin/includes/Ui.php:2780
 #, php-format
 msgid "Pages of %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2788
+#: lib/rooster-admin/includes/Ui.php:2789
 msgid "Tick rows first"
 msgstr ""
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2790
+#: lib/rooster-admin/includes/Ui.php:2791
 #, php-format
 msgid "Select all %s"
 msgstr ""
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2792
+#: lib/rooster-admin/includes/Ui.php:2793
 #, php-format
 msgid "All %s selected"
 msgstr ""
 
 #. translators: %s: the image's description, or its row's name.
-#: lib/rooster-admin/includes/Ui.php:2862
+#: lib/rooster-admin/includes/Ui.php:2863
 #, php-format
 msgid "Preview %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2988
-#: lib/rooster-admin/includes/Ui.php:3576
+#: lib/rooster-admin/includes/Ui.php:2989
+#: lib/rooster-admin/includes/Ui.php:3577
 msgid "Steps"
 msgstr ""
 
 #. translators: 1: the rating, 2: the maximum.
-#: lib/rooster-admin/includes/Ui.php:3015
-#: lib/rooster-admin/includes/Ui.php:3023
+#: lib/rooster-admin/includes/Ui.php:3016
+#: lib/rooster-admin/includes/Ui.php:3024
 #, php-format
 msgid "%1$d out of %2$d"
 msgstr ""
 
 #. translators: %s: the stat's label.
-#: lib/rooster-admin/includes/Ui.php:3069
+#: lib/rooster-admin/includes/Ui.php:3070
 #, php-format
 msgid "Trend of %s"
 msgstr ""
 
 #. translators: %s: a share, "62 %".
-#: lib/rooster-admin/includes/Ui.php:3249
+#: lib/rooster-admin/includes/Ui.php:3250
 #, php-format
 msgid "%s of the step before"
 msgstr ""
 
 #. translators: %s: a share, "37 %".
-#: lib/rooster-admin/includes/Ui.php:3253
+#: lib/rooster-admin/includes/Ui.php:3254
 #, php-format
 msgid "%s of the first step"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:3413
+#: lib/rooster-admin/includes/Ui.php:3414
 #: build/admin/course-builder-content-editor.js:3
 msgid "Unsaved changes"
 msgstr ""
 
 #. translators: 1: the step's number, 2: its label.
-#: lib/rooster-admin/includes/Ui.php:3581
+#: lib/rooster-admin/includes/Ui.php:3582
 #, php-format
 msgid "Step %1$d: %2$s"
 msgstr ""
@@ -57607,11 +57637,11 @@ msgstr ""
 msgid "Let's go"
 msgstr ""
 
-#: lib/rooster-admin/table-engine.php:237
+#: lib/rooster-admin/table-engine.php:292
 msgid "A value is needed"
 msgstr ""
 
-#: lib/rooster-admin/table-engine.php:238
+#: lib/rooster-admin/table-engine.php:293
 msgid "Not a valid value"
 msgstr ""
 
@@ -65906,6 +65936,26 @@ msgid "Button"
 msgstr ""
 
 #: build/blocks/events/index.js:1
+msgid "On phones and tablets: a row to swipe, the next card showing at the edge, or the cards one under another."
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "A row to swipe"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "One per row"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "Show the links to more pages"
+msgstr ""
+
+#: build/blocks/events/index.js:1
+msgid "Off for a short showcase that links to every date itself."
+msgstr ""
+
+#: build/blocks/events/index.js:1
 msgid "Empty: “Upcoming live lessons”."
 msgstr ""
 
@@ -68501,28 +68551,4 @@ msgstr ""
 #: build/blocks/stimulus/block.json
 msgctxt "block keyword"
 msgid "passage"
-msgstr ""
-
-#: build/blocks/events/index.js:1
-msgid "On phones"
-msgstr ""
-
-#: build/blocks/events/index.js:1
-msgid "On phones and tablets: a row to swipe, the next card showing at the edge, or the cards one under another."
-msgstr ""
-
-#: build/blocks/events/index.js:1
-msgid "A row to swipe"
-msgstr ""
-
-#: build/blocks/events/index.js:1
-msgid "One per row"
-msgstr ""
-
-#: build/blocks/events/index.js:1
-msgid "Show the links to more pages"
-msgstr ""
-
-#: build/blocks/events/index.js:1
-msgid "Off for a short showcase that links to every date itself."
 msgstr ""
