@@ -26,6 +26,7 @@
 }
 
 /* Before the script: the closed box at the theme's field size, no option shown and no click taken. */
+/* stylelint-disable-next-line selector-max-specificity -- the storefront's select before the script, above the theme's own select recipes, which no load order settles on the storefront (0.90.1; lint red from then to 0.98.0) */
 .rooster-admin-front select[multiple][data-ra-combo]:not(.rooster-admin-combo__native) {
 	box-sizing: border-box;
 	height: var(--wp--custom--rooster--field--height);
@@ -51,6 +52,7 @@
 	line-height: 1.4;
 }
 
+/* stylelint-disable-next-line selector-max-specificity -- the kit's single-choice rule (kit/select.css) in the storefront's palette, one class above it (0.90.0; lint red from then to 0.98.0) */
 .rooster-admin-front .rooster-admin-combo.is-single .rooster-admin-combo__control::after {
 	background-color: var(--wp--preset--color--muted);
 }

@@ -1,0 +1,316 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+.rooster-admin-timeline {
+  display: grid;
+  min-width: 0px;
+  gap: calc(var(--ra-spacing) * 3);
+  container-type: inline-size;
+}
+.rooster-admin-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: calc(var(--ra-spacing) * 4);
+  row-gap: calc(var(--ra-spacing) * 2);
+}
+.rooster-admin-timeline__range {
+  margin: 0px;
+  font-size: var(--ra-text-sm);
+  line-height: var(--tw-leading, var(--ra-leading-sm));
+  --tw-font-weight: var(--font-weight-semibold, 600);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--ra-foreground);
+}
+.rooster-admin-timeline__head > .rooster-admin-pager {
+  margin-inline-start: auto;
+}
+.rooster-admin-timeline__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--ra-radius-md);
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  border-color: var(--ra-border);
+  background-color: var(--ra-card);
+  &:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+    outline-offset: calc(2px * -1);
+    outline-color: var(--ra-link);
+  }
+}
+.rooster-admin-timeline__table {
+  margin: 0px;
+  width: 100%;
+  border-collapse: separate;
+  --tw-border-spacing-x: 0px;
+  --tw-border-spacing-y: 0px;
+  border-spacing: var(--tw-border-spacing-x) var(--tw-border-spacing-y);
+  font-size: var(--ra-text-xs);
+  line-height: var(--tw-leading, var(--ra-leading-xs));
+}
+:where(.rooster-admin-timeline__table) :is(th, td) {
+  padding: 0px;
+  vertical-align: middle;
+  --tw-font-weight: var(--font-weight-normal, 400);
+  font-weight: var(--font-weight-normal, 400);
+  border-inline-start: 1px solid var(--ra-border);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-inline-start: 1px solid color-mix(in srgb, var(--ra-border) 60%, transparent);
+  }
+}
+:where(.rooster-admin-timeline__table tbody) :is(th, td) {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+  border-top-color: var(--ra-border);
+}
+:where(.rooster-admin-timeline__table) :is(th, td).is-week-start {
+  border-inline-start-color: var(--ra-control-border);
+}
+.rooster-admin-timeline__corner, .rooster-admin-timeline__name {
+  position: sticky;
+  inset-inline-start: calc(var(--ra-spacing) * 0);
+  z-index: 2;
+  background-color: var(--ra-card);
+  text-align: start;
+  border-inline-end: 1px solid var(--ra-border);
+}
+.rooster-admin-timeline__corner {
+  padding-inline: calc(var(--ra-spacing) * 3);
+  padding-block: calc(var(--ra-spacing) * 1.5);
+  --tw-font-weight: var(--font-weight-semibold, 600);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--ra-secondary-foreground);
+}
+.rooster-admin-timeline__who {
+  box-sizing: border-box;
+  display: block;
+  width: calc(var(--ra-spacing) * 56);
+  overflow: hidden;
+  padding-inline: calc(var(--ra-spacing) * 3);
+  padding-block: calc(var(--ra-spacing) * 1.5);
+}
+.rooster-admin-timeline__link, .rooster-admin-timeline__label {
+  font-size: var(--ra-text-sm);
+  line-height: var(--tw-leading, var(--ra-leading-sm));
+  --tw-font-weight: var(--font-weight-medium, 500);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--ra-foreground);
+}
+.rooster-admin-timeline__link {
+  color: var(--ra-link);
+  &:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+    outline-offset: 2px;
+    outline-color: var(--ra-accent);
+  }
+}
+.rooster-admin-timeline__note {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ra-secondary-foreground);
+}
+.rooster-admin-timeline__week {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-inline: calc(var(--ra-spacing) * 1.5);
+  padding-block: var(--ra-spacing);
+  text-align: start;
+  font-size: var(--ra-text-2xs);
+  line-height: var(--tw-leading, var(--ra-leading-2xs));
+  color: var(--ra-secondary-foreground);
+}
+.rooster-admin-timeline__day {
+  padding-block: var(--ra-spacing);
+  text-align: center;
+  font-size: var(--ra-text-2xs);
+  line-height: var(--tw-leading, var(--ra-leading-2xs));
+  color: var(--ra-secondary-foreground);
+}
+.rooster-admin-timeline__dow, .rooster-admin-timeline__num {
+  margin-inline: auto;
+  display: block;
+  min-width: calc(var(--ra-spacing) * 7);
+}
+.rooster-admin-timeline__num {
+  width: calc(var(--ra-spacing) * 5);
+  height: calc(var(--ra-spacing) * 5);
+  border-radius: calc(infinity * 1px);
+  font-size: var(--ra-text-xs);
+  line-height: var(--tw-leading, var(--ra-leading-xs));
+  --tw-leading: calc(var(--ra-spacing) * 5);
+  line-height: calc(var(--ra-spacing) * 5);
+  --tw-font-weight: var(--font-weight-semibold, 600);
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--ra-foreground);
+}
+.rooster-admin-timeline__day.is-today .rooster-admin-timeline__num {
+  min-width: calc(var(--ra-spacing) * 5);
+  background-color: var(--ra-accent);
+  color: var(--ra-accent-on);
+}
+.rooster-admin-timeline__cell.is-today {
+  background: var(--ra-accent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(in srgb, var(--ra-accent) 7%, transparent);
+  }
+}
+.rooster-admin-timeline__cell {
+  position: relative;
+  height: calc(var(--ra-spacing) * 10);
+}
+.rooster-admin-timeline__bar {
+  position: absolute;
+  inset-inline: 0px;
+  top: calc(1 / 2 * 100%);
+  margin-top: calc(var(--ra-spacing) * -2);
+  height: calc(var(--ra-spacing) * 4);
+  background: var(--ra-tone);
+}
+.rooster-admin-timeline__bar.is-draft {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: dashed;
+  border-style: dashed;
+  background-color: var(--ra-card);
+  border-color: var(--ra-tone);
+}
+.rooster-admin-timeline__bar.is-start {
+  margin-inline-start: calc(var(--ra-spacing) * 0.5);
+  border-start-start-radius: calc(infinity * 1px);
+  border-end-start-radius: calc(infinity * 1px);
+}
+.rooster-admin-timeline__bar.is-end {
+  margin-inline-end: calc(var(--ra-spacing) * 0.5);
+  border-start-end-radius: calc(infinity * 1px);
+  border-end-end-radius: calc(infinity * 1px);
+}
+.rooster-admin-timeline__bar.is-from-1 {
+  inset-inline-start: calc(1/4 * 100%);
+}
+.rooster-admin-timeline__bar.is-from-2 {
+  inset-inline-start: calc(1/2 * 100%);
+}
+.rooster-admin-timeline__bar.is-from-3 {
+  inset-inline-start: calc(3/4 * 100%);
+}
+.rooster-admin-timeline__bar.is-to-1 {
+  inset-inline-end: calc(3/4 * 100%);
+}
+.rooster-admin-timeline__bar.is-to-2 {
+  inset-inline-end: calc(1/2 * 100%);
+}
+.rooster-admin-timeline__bar.is-to-3 {
+  inset-inline-end: calc(1/4 * 100%);
+}
+.rooster-admin-timeline__marks {
+  position: absolute;
+  inset-inline-end: calc(var(--ra-spacing) * 0.5);
+  top: calc(var(--ra-spacing) * 0.5);
+  z-index: 1;
+  display: flex;
+  gap: calc(var(--ra-spacing) * 0.5);
+}
+.rooster-admin-timeline__mark {
+  display: inline-flex;
+  border-radius: var(--ra-radius-sm);
+  --tw-leading: 0;
+  line-height: 0;
+  color: var(--ra-tone-fg);
+  &:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+    outline-offset: 2px;
+    outline-color: var(--ra-accent);
+  }
+}
+.rooster-admin-timeline__legend {
+  margin-top: 0px;
+}
+.rooster-admin-timeline__swatch {
+  display: inline-block;
+  height: calc(var(--ra-spacing) * 2.5);
+  width: calc(var(--ra-spacing) * 4);
+  border-radius: calc(infinity * 1px);
+  background: var(--ra-tone, var(--ra-muted-foreground));
+}
+.rooster-admin-timeline__swatch.is-draft {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  --tw-border-style: dashed;
+  border-style: dashed;
+  background-color: var(--ra-card);
+  border-color: var(--ra-tone);
+}
+.rooster-admin-timeline__swatch.is-part {
+  background: linear-gradient(to right, transparent 50%, var(--ra-muted-foreground) 50%);
+}
+.rooster-admin-timeline__swatch.is-part:dir(rtl) {
+  background: linear-gradient(to left, transparent 50%, var(--ra-muted-foreground) 50%);
+}
+.rooster-admin-timeline__swatch.is-today {
+  border-radius: var(--ra-radius-sm);
+  background: var(--ra-accent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(in srgb, var(--ra-accent) 18%, transparent);
+  }
+}
+@media (forced-colors: active) {
+  .rooster-admin-timeline__bar,	.rooster-admin-timeline__swatch {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .rooster-admin-timeline__bar.is-draft,	.rooster-admin-timeline__swatch.is-draft {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+}
+@container (width < 40rem) {
+  .rooster-admin-timeline__who {
+    width: calc(var(--ra-spacing) * 36);
+  }
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-border-spacing-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-spacing-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-font-weight: initial;
+      --tw-border-style: solid;
+      --tw-outline-style: solid;
+      --tw-border-spacing-x: 0;
+      --tw-border-spacing-y: 0;
+      --tw-leading: initial;
+    }
+  }
+}

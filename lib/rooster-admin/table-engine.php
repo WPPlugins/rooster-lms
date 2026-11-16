@@ -129,6 +129,7 @@ if ( ! function_exists( 'rooster_table_engine' ) ) {
 					)
 				);
 			}
+			wp_add_inline_script( $handle . '-filters', 'window.roosterTableFiltersConf = ' . wp_json_encode( rooster_table_filters_conf() ) . ';', 'before' );
 			wp_enqueue_script( $handle . '-filters' );
 		}
 		if ( ! empty( $opts['select'] ) ) {
@@ -212,6 +213,39 @@ if ( ! function_exists( 'rooster_table_text_size_attrs' ) ) {
 			$out .= ' ' . $name . '="' . esc_attr( $value ) . '"';
 		}
 		return $out;
+	}
+}
+
+if ( ! function_exists( 'rooster_table_filters_conf' ) ) {
+	function rooster_table_filters_conf(): array {
+		return array(
+			'today' => current_datetime()->format( 'Y-m-d' ),
+			'week'  => max( 0, min( 6, (int) get_option( 'start_of_week', 1 ) ) ),
+			'words' => array(
+				'any'     => __( 'Not set', 'rooster-lms' ),
+				/* translators: %s: a range's start. */
+				'from'    => __( 'from %s', 'rooster-lms' ),
+				/* translators: %s: a range's end. */
+				'to'      => __( 'to %s', 'rooster-lms' ),
+				'begin'   => __( 'Choose the start date.', 'rooster-lms' ),
+				/* translators: %s: the start date chosen ("3 Nov 2026"). */
+				'start'   => __( 'Start %s. Now choose the end date.', 'rooster-lms' ),
+				/* translators: %s: a day ("Tuesday 3 November 2026"). */
+				'first'   => __( '%s, start of the range', 'rooster-lms' ),
+				/* translators: %s: a day ("Tuesday 3 November 2026"). */
+				'last'    => __( '%s, end of the range', 'rooster-lms' ),
+				/* translators: 1: a filter, 2: its range ("When: 1 – 30 Nov 2026"). */
+				'chosen'  => __( '%1$s: %2$s', 'rooster-lms' ),
+				'noEnd'   => __( 'No end date', 'rooster-lms' ),
+				'noStart' => __( 'No start date', 'rooster-lms' ),
+				/* translators: %s: a date field's name ("Ends, time"). */
+				'time'    => __( '%s, time', 'rooster-lms' ),
+				'clear'   => __( 'Clear', 'rooster-lms' ),
+				'prev'    => __( 'Previous month', 'rooster-lms' ),
+				'next'    => __( 'Next month', 'rooster-lms' ),
+				'pick'    => __( 'Choose a date', 'rooster-lms' ),
+			),
+		);
 	}
 }
 

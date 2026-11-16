@@ -46,10 +46,11 @@
 .rooster-admin-button--destructive {
 	@apply ra-button-destructive;
 
+	/* 0.97.1: toward the foreground (darker in the light scheme, lighter in the dark), its own text in both: AA either way */
 	@variant hover {
-		border-color: color-mix(in srgb, var(--ra-destructive) 85%, black);
-		background: color-mix(in srgb, var(--ra-destructive) 85%, black);
-		color: white;
+		border-color: color-mix(in srgb, var(--ra-destructive) 85%, var(--ra-foreground));
+		background: color-mix(in srgb, var(--ra-destructive) 85%, var(--ra-foreground));
+		color: var(--ra-destructive-on);
 	}
 }
 
@@ -77,8 +78,10 @@
 	@apply min-w-7;
 }
 
+/* 0.97.1: a disabled file control looks as a disabled button (the browser greyed only its name) */
 .rooster-admin-button:disabled,
-.rooster-admin-button[aria-disabled="true"] {
+.rooster-admin-button[aria-disabled="true"],
+.rooster-admin-file:disabled {
 	@apply pointer-events-none opacity-50;
 }
 

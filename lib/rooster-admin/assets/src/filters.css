@@ -225,3 +225,33 @@
 		@apply border border-solid;
 	}
 }
+
+/* ── The date field (0.92.0, CONTRACT §8.7): the calendar in a form; the button and its time fields on one line ── */
+.rooster-admin-fc__line {
+	@apply inline-flex max-w-full flex-wrap items-center gap-2;
+}
+
+.rooster-admin-fc__line:empty {
+	display: none;
+}
+
+.rooster-admin-fc.is-single .rooster-admin-fc__button {
+	@apply w-48;
+}
+
+.rooster-admin-fc__line > .rooster-admin-input[type="time"] {
+	@apply w-32;
+}
+
+.rooster-admin-fc__button:disabled {
+	@apply cursor-not-allowed opacity-60;
+}
+
+.rooster-admin-fc__button[aria-invalid="true"] {
+	border-color: var(--ra-destructive);
+}
+
+/* One month: the arrows over it alone. */
+.rooster-admin-fc__months.is-one {
+	@apply min-w-64;
+}

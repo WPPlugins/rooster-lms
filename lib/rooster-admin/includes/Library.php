@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.90.2';
+	public const VERSION = '0.100.0';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
@@ -206,20 +206,13 @@ final class Library {
 		}
 		self::register_assets();
 		$view = Request::view_data( $registry );
-		if ( (bool) apply_filters( 'rooster_admin_view_script', self::rooster_page(), function_exists( 'get_current_screen' ) ? get_current_screen() : null ) ) {
-			wp_enqueue_script(
-				self::VIEW_HANDLE,
-				self::asset( 'assets/view' . self::suffix() . '.js' ),
-				array(),
-				self::VERSION,
-				array(
-					'in_footer' => true,
-					'strategy'  => 'defer',
-				)
-			);
-			wp_add_inline_script( self::VIEW_HANDLE, 'var roosterAdminView = ' . wp_json_encode( $view, JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
-		}
+		$signs = (bool) apply_filters( 'rooster_admin_view_script', self::rooster_page(), function_exists( 'get_current_screen' ) ? get_current_screen() : null );
+		$data  = 'var roosterAdminView = ' . wp_json_encode( $view, JSON_HEX_TAG | JSON_HEX_AMP ) . ';';
 		if ( '' === $registry->current_product() ) {
+			if ( $signs ) {
+				wp_enqueue_script( self::VIEW_HANDLE );
+				wp_add_inline_script( self::VIEW_HANDLE, $data, 'before' );
+			}
 			return;
 		}
 		wp_enqueue_style( self::HANDLE, self::asset( 'assets/chrome' . self::suffix() . '.css' ), array(), self::VERSION );
@@ -242,6 +235,9 @@ final class Library {
 			}
 		}
 		wp_enqueue_script( self::HANDLE );
+		if ( $signs ) {
+			wp_add_inline_script( self::HANDLE, $data, 'before' );
+		}
 		wp_add_inline_script( self::HANDLE, 'var roosterAdminChrome = ' . wp_json_encode( Chrome::script_data( $registry ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 		wp_enqueue_script( 'rooster-admin-table' );
 		wp_enqueue_script(
@@ -264,6 +260,16 @@ final class Library {
 		wp_register_script(
 			self::HANDLE,
 			self::asset( 'assets/chrome' . self::suffix() . '.js' ),
+			array(),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_register_script(
+			self::VIEW_HANDLE,
+			self::asset( 'assets/view' . self::suffix() . '.js' ),
 			array(),
 			self::VERSION,
 			array(
@@ -333,6 +339,7 @@ final class Library {
 		);
 		wp_register_style( Filters::HANDLE, self::asset( 'assets/filters' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
 		wp_register_style( 'rooster-admin-table-cards', self::asset( 'assets/table-cards' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
+		wp_register_style( 'rooster-admin-timeline', self::asset( 'assets/timeline' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
 		wp_register_script(
 			Filters::HANDLE,
 			self::asset( 'assets/filters' . self::suffix() . '.js' ),
@@ -394,6 +401,17 @@ final class Library {
 				'strategy'  => 'defer',
 			)
 		);
+		wp_register_style( 'rooster-admin-picker', self::asset( 'assets/picker' . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
+		wp_register_script(
+			'rooster-admin-picker',
+			self::asset( 'assets/picker' . self::suffix() . '.js' ),
+			array( self::HANDLE ),
+			self::VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
 		wp_register_script(
 			'rooster-admin-fields',
 			self::asset( 'assets/fields' . self::suffix() . '.js' ),
@@ -406,6 +424,7 @@ final class Library {
 		);
 		require_once dirname( __DIR__ ) . '/table-engine.php';
 		wp_add_inline_script( 'rooster-admin-table-edit', 'window.roosterTableEditLabels = ' . wp_json_encode( rooster_table_edit_labels() ) . ';', 'before' );
+		wp_add_inline_script( Filters::HANDLE, 'window.roosterTableFiltersConf = ' . wp_json_encode( rooster_table_filters_conf() ) . ';', 'before' );
 	}
 
 	public static function off_chrome(): bool {
@@ -427,6 +446,7 @@ final class Library {
 			'cards'    => 'rooster-admin-table-cards',
 			'twin'     => 'rooster-admin-table-twin',
 			'row-menu' => 'rooster-admin-row-menu',
+			'picker'   => 'rooster-admin-picker',
 		);
 		foreach ( array_intersect_key( $handles, array_flip( $parts ) ) as $part => $handle ) {
 			if ( 'cards' === $part ) {
@@ -434,7 +454,7 @@ final class Library {
 				continue;
 			}
 			wp_enqueue_script( $handle );
-			if ( 'filters' === $part || 'row-menu' === $part ) {
+			if ( in_array( $part, array( 'filters', 'row-menu', 'picker' ), true ) ) {
 				wp_enqueue_style( $handle );
 			}
 		}
@@ -444,11 +464,23 @@ final class Library {
 		if ( in_array( 'row-menu', $parts, true ) ) {
 			Icons::need( array( 'ellipsis-vertical' ) );
 		}
+		if ( in_array( 'picker', $parts, true ) ) {
+			Icons::need( array( 'chevron-right', 'x', 'search' ) );
+		}
 		Icons::need( $icons );
 		if ( in_array( 'move', $parts, true ) && '' === self::$registry->current_product() && ! self::$board_words ) {
 			self::$board_words = true;
 			wp_add_inline_script( 'rooster-admin-board', 'window.roosterAdminBoardWords = ' . wp_json_encode( Chrome::board_words() ) . ';', 'before' );
 		}
+	}
+
+	public static function picker_assets(): void {
+		if ( ! self::island_style() ) {
+			return;
+		}
+		wp_enqueue_script( 'rooster-admin-picker' );
+		wp_enqueue_style( 'rooster-admin-picker' );
+		Icons::need( array( 'chevron-right', 'x', 'search' ) );
 	}
 
 	public static function island_style(): bool {

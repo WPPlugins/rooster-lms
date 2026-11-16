@@ -143,7 +143,7 @@ msgstr "Βαθμολόγηση των δοκιμίων"
 msgid "No audiences yet."
 msgstr "Δεν υπάρχουν ακόμη ομάδες κοινού."
 
-#: includes/Admin/AudiencesPage.php:208 includes/Admin/AudiencesPage.php:253 includes/Admin/AudiencesPage.php:296 includes/Admin/CurriculumMetaBox.php:1320 includes/Admin/Home/data/cards/access_templates.php:34 includes/Admin/Home/data/cards/persons.php:72 includes/Admin/Home/data/cards/persons.php:196 includes/Admin/JobRolesPage.php:139 includes/Admin/JobRolesPage.php:216 includes/Admin/JobRolesPage.php:312 includes/Admin/MA/BanksPage.php:157 includes/Admin/MA/FaqPage.php:456 includes/Admin/MA/FaqPage.php:490 includes/Admin/MA/GradeScalesPage.php:176 includes/Admin/MA/Tables/GradeScalesTable.php:76 includes/Admin/MA/Tables/QuestionCategoriesTable.php:73 includes/Admin/MA/Tables/QuestionCategoriesTable.php:191 includes/Admin/OrgAssessments.php:665 includes/Admin/OrgOfferings.php:292 includes/Admin/OrgSignaturesCard.php:126 includes/Admin/OrgsPage.php:502 includes/Admin/OrgTabs.php:678 includes/Admin/OrgTabs.php:828 includes/Admin/OrgTabs.php:1474 includes/Admin/OrgTabs.php:1505 includes/Admin/Persons/GroupPage.php:323 includes/Admin/Persons/GroupsTable.php:114 includes/Admin/Persons/OrgPersonsTab.php:190 includes/Admin/Persons/VocabularyTab.php:233 includes/Admin/Persons/VocabularyTable.php:91 includes/Admin/Plans/PlansPage.php:415 includes/Admin/Questions/AllQuestions.php:557 includes/Admin/Skills/SkillsPage.php:300 includes/Admin/Skills/SkillsPage.php:376 includes/Admin/Structure/OfferingsPage.php:280 includes/Admin/Structure/UnitForms.php:119 includes/Admin/Structure/UnitForms.php:193 includes/Admin/Tables/OrgMembersTable.php:189 includes/Admin/Tables/OrgsTable.php:154 includes/Admin/Tables/PersonsTable.php:146 includes/Admin/Tables/UnitsTable.php:179 includes/Admin/Tables/VenuesTable.php:94 includes/Admin/TemplatesPage.php:206 includes/Admin/TemplatesPage.php:228 includes/Admin/TemplatesPage.php:252 includes/Admin/TemplatesPage.php:371 includes/Admin/TemplatesPage.php:552 includes/Admin/Venues/VenuesPage.php:266 includes/Blocks/Render/CertificateVerify.php:117 includes/Blocks/Render/OrgAssessments.php:217 includes/Blocks/Render/OrgAssessments.php:872 includes/Blocks/Render/OrgBranding.php:181 includes/Blocks/Render/OrgMatrix.php:160 includes/Blocks/Render/OrgStructure.php:368 includes/Blocks/Tables/PortalMembersTable.php:276 includes/Commerce/WooCommerce/SellBox.php:337 includes/Live/Lesson/Roster.php:184 includes/Messages/CentreView.php:227 includes/Messages/Placeholders.php:96 includes/Messages/Placeholders.php:105 includes/Messages/Placeholders.php:114 includes/Reports/OrgProgressReport.php:255 includes/S1r/AdminPage.php:560 includes/S1r/AdminPage.php:601 build/admin/org-builder-courses.js:1 build/admin/org-builder-panels.js:4 build/admin/org-builder.js:67 build/admin/org-builder.js:73
+#: includes/Admin/AudiencesPage.php:208 includes/Admin/AudiencesPage.php:253 includes/Admin/AudiencesPage.php:296 includes/Admin/CurriculumMetaBox.php:1320 includes/Admin/Home/data/cards/access_templates.php:34 includes/Admin/Home/data/cards/persons.php:72 includes/Admin/Home/data/cards/persons.php:196 includes/Admin/JobRolesPage.php:139 includes/Admin/JobRolesPage.php:216 includes/Admin/JobRolesPage.php:312 includes/Admin/MA/BanksPage.php:157 includes/Admin/MA/FaqPage.php:456 includes/Admin/MA/FaqPage.php:490 includes/Admin/MA/GradeScalesPage.php:176 includes/Admin/MA/Tables/GradeScalesTable.php:76 includes/Admin/MA/Tables/QuestionCategoriesTable.php:73 includes/Admin/MA/Tables/QuestionCategoriesTable.php:191 includes/Admin/OrgAssessments.php:665 includes/Admin/OrgOfferings.php:292 includes/Admin/OrgSignaturesCard.php:126 includes/Admin/OrgsPage.php:502 includes/Admin/OrgTabs.php:678 includes/Admin/OrgTabs.php:828 includes/Admin/OrgTabs.php:1474 includes/Admin/OrgTabs.php:1505 includes/Admin/Persons/GroupPage.php:323 includes/Admin/Persons/GroupsTable.php:114 includes/Admin/Persons/OrgPersonsTab.php:190 includes/Admin/Persons/VocabularyTab.php:233 includes/Admin/Persons/VocabularyTable.php:91 includes/Admin/Plans/PlansPage.php:415 includes/Admin/Questions/AllQuestions.php:557 includes/Admin/Skills/SkillsPage.php:300 includes/Admin/Skills/SkillsPage.php:376 includes/Admin/Structure/OfferingsPage.php:280 includes/Admin/Structure/UnitForms.php:119 includes/Admin/Structure/UnitForms.php:193 includes/Admin/Tables/OrgMembersTable.php:189 includes/Admin/Tables/OrgsTable.php:154 includes/Admin/Tables/PersonsTable.php:146 includes/Admin/Tables/UnitsTable.php:179 includes/Admin/Tables/VenuesTable.php:94 includes/Admin/TemplatesPage.php:206 includes/Admin/TemplatesPage.php:228 includes/Admin/TemplatesPage.php:252 includes/Admin/TemplatesPage.php:371 includes/Admin/TemplatesPage.php:552 includes/Admin/Venues/VenuesPage.php:266 includes/Blocks/Render/CertificateVerify.php:117 includes/Blocks/Render/OrgAssessments.php:217 includes/Blocks/Render/OrgAssessments.php:872 includes/Blocks/Render/OrgBranding.php:181 includes/Blocks/Render/OrgMatrix.php:160 includes/Blocks/Render/OrgStructure.php:368 includes/Blocks/Tables/PortalMembersTable.php:276 includes/Commerce/WooCommerce/SellBox.php:337 includes/Live/Lesson/Roster.php:184 includes/Messages/CentreView.php:227 includes/Messages/Placeholders.php:96 includes/Messages/Placeholders.php:105 includes/Messages/Placeholders.php:114 includes/Reports/OrgProgressReport.php:255 includes/S1r/AdminPage.php:560 includes/S1r/AdminPage.php:601 lib/rooster-admin/includes/Ui.php:4110 build/admin/org-builder-courses.js:1 build/admin/org-builder-panels.js:4 build/admin/org-builder.js:67 build/admin/org-builder.js:73
 msgid "Name"
 msgstr "Όνομα"
 
@@ -344,7 +344,7 @@ msgstr "Λογαριασμοί που εξαιρέθηκαν (προστατευ
 msgid "Removals the programme may give back"
 msgstr "Αφαιρέσεις που το πρόγραμμα μπορεί να αποδώσει ξανά"
 
-#: includes/Admin/BulkEnrolPage.php:520 includes/Messages/Placeholders.php:124 lib/rooster-admin/includes/Ui.php:2455 build/admin/questions-skill-depth.js:3
+#: includes/Admin/BulkEnrolPage.php:520 includes/Messages/Placeholders.php:124 lib/rooster-admin/includes/Ui.php:2778 build/admin/questions-skill-depth.js:3
 msgid "Total"
 msgstr "Σύνολο"
 
@@ -570,7 +570,7 @@ msgstr "Οι εκπαιδευόμενοι διατηρούν την πρόοδό
 msgid "Confirm and save"
 msgstr "Επιβεβαίωση και αποθήκευση"
 
-#: includes/Admin/Confirmation.php:131 includes/Admin/CourseLearners/CourseLearnersPage.php:855 includes/Admin/Courses/CoursesPage.php:496 includes/Admin/Home/TrialCard.php:236 includes/Admin/Home/TrialCard.php:241 includes/Admin/Lessons/LessonsPage.php:470 includes/Admin/Lessons/LessonsPage.php:810 includes/Admin/Lessons/LessonsPage.php:835 includes/Admin/Lessons/LessonsPage.php:945 includes/Admin/LivePage.php:2132 includes/Admin/OrgDeletePage.php:160 includes/Admin/Persons/PersonsPage.php:557 includes/Admin/Plans/OrgPlanTab.php:277 includes/Admin/Plans/PlansPage.php:798 includes/Admin/Plans/PlansPage.php:842 includes/Admin/Plans/PlansPage.php:843 includes/Admin/Questions/ImportScreen.php:255 includes/Admin/Structure/LevelsEditor.php:593 includes/Admin/Tables/LiveSessionsTable.php:489 includes/Blocks/Interactivity.php:229 includes/Blocks/OrgView.php:103 includes/Blocks/OrgView.php:136 includes/Blocks/Render/OrgAssessments.php:754 includes/Blocks/Render/OrgAssessments.php:878 includes/Blocks/Render/OrgMembers.php:605 includes/Blocks/Render/OrgRegistrationFields.php:751 includes/Blocks/Render/OrgRegistrationFields.php:778 includes/Blocks/Tables/AccountEnrolRequestsTable.php:351 includes/Earlier/TellForm.php:92 includes/H5P/Player.php:830 includes/Invitations/Panel.php:310 includes/Learn/QaView.php:506 includes/Live/Lesson/LessonView.php:748 includes/UI/Assets.php:1019 includes/UI/Assets.php:1081 includes/UI/DataTable.php:750 includes/UI/TreeTable.php:538 includes/UI/Ui.php:736 lib/rooster-admin/includes/Board.php:1428 lib/rooster-admin/includes/Chrome.php:1197 lib/rooster-admin/includes/Feedback.php:175 lib/rooster-admin/includes/Ui.php:1743 lib/rooster-admin/includes/Ui.php:1785 build/admin/course-builder-curriculum.js:3 build/admin/course-builder-faq.js:5 build/admin/course-builder-faq.js:11 build/admin/course-builder-kind-h5p.js:2 build/admin/course-builder-materials.js:2 build/admin/course-builder-moderation.js:11 build/admin/course-builder-questions.js:2 build/admin/course-builder-questions.js:5 build/admin/course-builder-sequencing.js:3 build/admin/course-builder-settings-access.js:4 build/admin/curriculum.js:4 build/admin/curriculum.js:11 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-courses.js:1 build/admin/org-builder-invite.js:4 build/admin/org-builder-mapping.js:2 build/admin/org-builder-move-to.js:3 build/admin/org-builder-paste.js:2 build/admin/org-builder-prompt.js:1 build/admin/org-builder-template-gallery.js:1 build/admin/org-builder-ui.js:27 build/admin/persons-builder.js:16 build/admin/persons.js:7 build/admin/questions-metadata.js:4 build/admin/questions.js:21 build/admin/questions.js:27 build/blocks/question/index.js:30 build/blocks/question/index.js:39 build/blocks/question/index.js:44
+#: includes/Admin/Confirmation.php:131 includes/Admin/CourseLearners/CourseLearnersPage.php:855 includes/Admin/Courses/CoursesPage.php:496 includes/Admin/Home/TrialCard.php:236 includes/Admin/Home/TrialCard.php:241 includes/Admin/Lessons/LessonsPage.php:470 includes/Admin/Lessons/LessonsPage.php:810 includes/Admin/Lessons/LessonsPage.php:835 includes/Admin/Lessons/LessonsPage.php:945 includes/Admin/LivePage.php:2132 includes/Admin/OrgDeletePage.php:160 includes/Admin/Persons/PersonsPage.php:557 includes/Admin/Plans/OrgPlanTab.php:277 includes/Admin/Plans/PlansPage.php:798 includes/Admin/Plans/PlansPage.php:842 includes/Admin/Plans/PlansPage.php:843 includes/Admin/Questions/ImportScreen.php:255 includes/Admin/Structure/LevelsEditor.php:593 includes/Admin/Tables/LiveSessionsTable.php:489 includes/Blocks/Interactivity.php:229 includes/Blocks/OrgView.php:103 includes/Blocks/OrgView.php:136 includes/Blocks/Render/OrgAssessments.php:754 includes/Blocks/Render/OrgAssessments.php:878 includes/Blocks/Render/OrgMembers.php:605 includes/Blocks/Render/OrgRegistrationFields.php:751 includes/Blocks/Render/OrgRegistrationFields.php:778 includes/Blocks/Tables/AccountEnrolRequestsTable.php:351 includes/Earlier/TellForm.php:92 includes/H5P/Player.php:830 includes/Invitations/Panel.php:310 includes/Learn/QaView.php:506 includes/Live/Lesson/LessonView.php:748 includes/UI/Assets.php:1019 includes/UI/Assets.php:1081 includes/UI/DataTable.php:750 includes/UI/TreeTable.php:538 includes/UI/Ui.php:736 lib/rooster-admin/includes/Board.php:1428 lib/rooster-admin/includes/Chrome.php:1197 lib/rooster-admin/includes/Feedback.php:175 lib/rooster-admin/includes/Ui.php:1808 lib/rooster-admin/includes/Ui.php:1962 build/admin/course-builder-curriculum.js:3 build/admin/course-builder-faq.js:5 build/admin/course-builder-faq.js:11 build/admin/course-builder-kind-h5p.js:2 build/admin/course-builder-materials.js:2 build/admin/course-builder-moderation.js:11 build/admin/course-builder-questions.js:2 build/admin/course-builder-questions.js:5 build/admin/course-builder-sequencing.js:3 build/admin/course-builder-settings-access.js:4 build/admin/curriculum.js:4 build/admin/curriculum.js:11 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-courses.js:1 build/admin/org-builder-invite.js:4 build/admin/org-builder-mapping.js:2 build/admin/org-builder-move-to.js:3 build/admin/org-builder-paste.js:2 build/admin/org-builder-prompt.js:1 build/admin/org-builder-template-gallery.js:1 build/admin/org-builder-ui.js:27 build/admin/persons-builder.js:16 build/admin/persons.js:7 build/admin/questions-metadata.js:4 build/admin/questions.js:21 build/admin/questions.js:27 build/blocks/question/index.js:30 build/blocks/question/index.js:39 build/blocks/question/index.js:44
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -578,7 +578,7 @@ msgstr "Ακύρωση"
 msgid "Visibility"
 msgstr "Ορατότητα"
 
-#: includes/Admin/CourseListColumns.php:78 includes/Admin/Questions/QuestionRows.php:650 includes/Admin/Questions/QuestionsPage.php:517 lib/rooster-admin/includes/States.php:151 build/admin/course-builder-questions.js:39 build/admin/course-builder-questions.js:41 build/admin/questions.js:14 build/admin/questions.js:16
+#: includes/Admin/CourseListColumns.php:78 includes/Admin/Questions/QuestionRows.php:650 includes/Admin/Questions/QuestionsPage.php:517 lib/rooster-admin/includes/Fields.php:322 lib/rooster-admin/includes/States.php:151 lib/rooster-admin/table-engine.php:297 build/admin/course-builder-questions.js:39 build/admin/course-builder-questions.js:41 build/admin/questions.js:14 build/admin/questions.js:16
 msgid "Not set"
 msgstr "Δεν έχει οριστεί"
 
@@ -616,7 +616,7 @@ msgstr "Δεν υπάρχουν ακόμη ομάδες κοινού. Οι ομ�
 
 #. translators: %s: question category name.
 #. translators: %s: job role.
-#: includes/Admin/Connections/CertificateDesignBox.php:224 includes/Admin/CourseLinksBox.php:295 includes/Admin/CourseScheduleBox.php:94 includes/Admin/CurriculumMetaBox.php:460 includes/Admin/CurriculumMetaBox.php:1187 includes/Admin/CurriculumMetaBox.php:1309 includes/Admin/Plans/PlansPage.php:513 includes/Admin/Plans/PlansPage.php:560 includes/Admin/Plans/PlansPage.php:1039 includes/Admin/PolicyForm.php:675 includes/Admin/QuizMetaBox.php:376 includes/Admin/QuizMetaBox.php:504 includes/Admin/Skills/SkillsPage.php:428 includes/Admin/Tables/OrgMembersTable.php:1044 includes/Admin/Tables/OrgProgressTable.php:570 includes/Assessment/Reports/ReviewExtras.php:135 includes/Blocks/Render/OrgAssessments.php:555 includes/Blocks/Render/OrgMembers.php:443 includes/Blocks/Render/OrgMembers.php:586 includes/Blocks/Render/OrgMembers.php:589 includes/Blocks/Render/OrgMembers.php:871 includes/CourseBuilder/Portal/TeachingList.php:210 includes/Elementor/ControlMap.php:594 includes/Elementor/ControlMap.php:758 includes/Elementor/ControlMap.php:926 includes/Elementor/ControlMap.php:1129 includes/UI/AccessMatrix.php:410 lib/rooster-admin/includes/Ui.php:1937 build/admin/course-builder-settings-live.js:2 build/admin/course-builder-settings-live.js:7 build/admin/course-builder-settings-people.js:3 build/admin/org-builder-courses.js:1 build/admin/org-builder-invite.js:1 build/blocks/live-sessions/index.js:1 build/blocks/person-groups/index.js:6 build/blocks/person/index.js:1 build/blocks/persons/index.js:6 build/blocks/question/index.js:44
+#: includes/Admin/Connections/CertificateDesignBox.php:224 includes/Admin/CourseLinksBox.php:295 includes/Admin/CourseScheduleBox.php:94 includes/Admin/CurriculumMetaBox.php:460 includes/Admin/CurriculumMetaBox.php:1187 includes/Admin/CurriculumMetaBox.php:1309 includes/Admin/Plans/PlansPage.php:513 includes/Admin/Plans/PlansPage.php:560 includes/Admin/Plans/PlansPage.php:1039 includes/Admin/PolicyForm.php:675 includes/Admin/QuizMetaBox.php:376 includes/Admin/QuizMetaBox.php:504 includes/Admin/Skills/SkillsPage.php:428 includes/Admin/Tables/OrgMembersTable.php:1044 includes/Admin/Tables/OrgProgressTable.php:570 includes/Assessment/Reports/ReviewExtras.php:135 includes/Blocks/Render/OrgAssessments.php:555 includes/Blocks/Render/OrgMembers.php:443 includes/Blocks/Render/OrgMembers.php:586 includes/Blocks/Render/OrgMembers.php:589 includes/Blocks/Render/OrgMembers.php:871 includes/CourseBuilder/Portal/TeachingList.php:210 includes/Elementor/ControlMap.php:594 includes/Elementor/ControlMap.php:758 includes/Elementor/ControlMap.php:926 includes/Elementor/ControlMap.php:1129 includes/UI/AccessMatrix.php:410 lib/rooster-admin/includes/Ui.php:2244 build/admin/course-builder-settings-live.js:2 build/admin/course-builder-settings-live.js:7 build/admin/course-builder-settings-people.js:3 build/admin/org-builder-courses.js:1 build/admin/org-builder-invite.js:1 build/blocks/live-sessions/index.js:1 build/blocks/person-groups/index.js:6 build/blocks/person/index.js:1 build/blocks/persons/index.js:6 build/blocks/question/index.js:44
 msgid "None"
 msgstr "Καμία"
 
@@ -680,11 +680,11 @@ msgstr "Ποσοστό ολοκλήρωσης"
 msgid "Sequential"
 msgstr "Διαδοχική"
 
-#: includes/Account/Render/SettingsSection.php:351 includes/Admin/AnswersPage.php:372 includes/Admin/CurriculumMetaBox.php:1033 includes/Admin/CurriculumMetaBox.php:1523 includes/Admin/CurriculumMetaBox.php:1524 includes/Admin/ImportPage.php:811 includes/Admin/Lists/ListExports.php:153 includes/Admin/OrgTabs.php:1733 includes/Admin/PolicyForm.php:645 includes/Admin/PolicyForm.php:672 includes/Admin/Questions/AllQuestions.php:366 includes/Admin/Questions/AllQuestions.php:479 includes/Admin/Questions/AllQuestions.php:486 includes/Admin/Questions/AllQuestions.php:847 includes/Admin/Quizzes/QuizList.php:219 includes/Admin/Tables/InvitationsTable.php:161 includes/Admin/Tables/ReevalRowsTable.php:112 includes/Admin/UnitCoursesBox.php:353 includes/Assessment/Reports/AnswersViews.php:148 includes/Assessment/Reports/ReviewExtras.php:122 includes/Blocks/Render/OrgAssessments.php:831 includes/Blocks/Render/OrgMembers.php:207 includes/Blocks/Render/OrgMembers.php:449 includes/Blocks/Tables/PortalMembersTable.php:449 includes/CourseBuilder/Settings/Sections.php:798 includes/Invitations/Panel.php:263 includes/Invitations/RsvpAnswer.php:83 includes/Orgs/Registration.php:2549 includes/Orgs/Registration/FieldValues.php:766 includes/Persons/Privacy.php:228 includes/Persons/Privacy.php:229 includes/Reports/Export/MembersExport.php:453 includes/Rest/StaffController.php:936 includes/Rest/StaffController.php:1083 lib/rooster-admin/includes/Chrome.php:1203 lib/rooster-admin/includes/Filters.php:331 lib/rooster-admin/includes/Filters.php:359 lib/rooster-admin/includes/Filters.php:965 lib/rooster-admin/includes/Ui.php:2941 build/admin/org-builder-invite.js:1
+#: includes/Account/Render/SettingsSection.php:351 includes/Admin/AnswersPage.php:372 includes/Admin/CurriculumMetaBox.php:1033 includes/Admin/CurriculumMetaBox.php:1523 includes/Admin/CurriculumMetaBox.php:1524 includes/Admin/ImportPage.php:811 includes/Admin/Lists/ListExports.php:153 includes/Admin/OrgTabs.php:1733 includes/Admin/PolicyForm.php:645 includes/Admin/PolicyForm.php:672 includes/Admin/Questions/AllQuestions.php:366 includes/Admin/Questions/AllQuestions.php:479 includes/Admin/Questions/AllQuestions.php:486 includes/Admin/Questions/AllQuestions.php:847 includes/Admin/Quizzes/QuizList.php:219 includes/Admin/Tables/InvitationsTable.php:161 includes/Admin/Tables/ReevalRowsTable.php:112 includes/Admin/UnitCoursesBox.php:353 includes/Assessment/Reports/AnswersViews.php:148 includes/Assessment/Reports/ReviewExtras.php:122 includes/Blocks/Render/OrgAssessments.php:831 includes/Blocks/Render/OrgMembers.php:207 includes/Blocks/Render/OrgMembers.php:449 includes/Blocks/Tables/PortalMembersTable.php:449 includes/CourseBuilder/Settings/Sections.php:798 includes/Invitations/Panel.php:263 includes/Invitations/RsvpAnswer.php:83 includes/Orgs/Registration.php:2549 includes/Orgs/Registration/FieldValues.php:766 includes/Persons/Privacy.php:228 includes/Persons/Privacy.php:229 includes/Reports/Export/MembersExport.php:453 includes/Rest/StaffController.php:936 includes/Rest/StaffController.php:1083 lib/rooster-admin/includes/Chrome.php:1203 lib/rooster-admin/includes/Filters.php:331 lib/rooster-admin/includes/Filters.php:359 lib/rooster-admin/includes/Filters.php:1034 lib/rooster-admin/includes/Ui.php:3264 build/admin/org-builder-invite.js:1
 msgid "Yes"
 msgstr "Ναι"
 
-#: includes/Account/Render/SettingsSection.php:351 includes/Admin/CurriculumMetaBox.php:1033 includes/Admin/CurriculumMetaBox.php:1523 includes/Admin/CurriculumMetaBox.php:1524 includes/Admin/FeedbackFormsPage.php:506 includes/Admin/ImportPage.php:811 includes/Admin/Lists/ListExports.php:153 includes/Admin/OrgTabs.php:1733 includes/Admin/PolicyForm.php:646 includes/Admin/PolicyForm.php:672 includes/Admin/Questions/AllQuestions.php:366 includes/Admin/Questions/AllQuestions.php:479 includes/Admin/Questions/AllQuestions.php:486 includes/Admin/Questions/AllQuestions.php:847 includes/Admin/Quizzes/QuizList.php:219 includes/Admin/Tables/InvitationsTable.php:162 includes/Admin/UnitCoursesBox.php:353 includes/Assessment/Reports/ReviewExtras.php:122 includes/Blocks/Render/OrgAssessments.php:831 includes/Blocks/Render/OrgMembers.php:208 includes/Blocks/Render/OrgMembers.php:449 includes/Blocks/Render/OrgMembers.php:1096 includes/Blocks/Render/OrgMembers.php:1100 includes/Blocks/Tables/PortalMembersTable.php:450 includes/CourseBuilder/Settings/Sections.php:799 includes/Earlier/ConsentProfile.php:92 includes/Invitations/Panel.php:264 includes/Invitations/RsvpAnswer.php:84 includes/Orgs/Registration.php:2552 includes/Orgs/Registration/FieldValues.php:766 includes/Persons/Privacy.php:228 includes/Persons/Privacy.php:229 includes/Reports/Export/MembersExport.php:454 includes/Rest/StaffController.php:936 includes/Rest/StaffController.php:1084 lib/rooster-admin/includes/Chrome.php:1204 lib/rooster-admin/includes/Filters.php:332 lib/rooster-admin/includes/Filters.php:360 lib/rooster-admin/includes/Filters.php:966 lib/rooster-admin/includes/Ui.php:2941 build/admin/org-builder-invite.js:1
+#: includes/Account/Render/SettingsSection.php:351 includes/Admin/CurriculumMetaBox.php:1033 includes/Admin/CurriculumMetaBox.php:1523 includes/Admin/CurriculumMetaBox.php:1524 includes/Admin/FeedbackFormsPage.php:506 includes/Admin/ImportPage.php:811 includes/Admin/Lists/ListExports.php:153 includes/Admin/OrgTabs.php:1733 includes/Admin/PolicyForm.php:646 includes/Admin/PolicyForm.php:672 includes/Admin/Questions/AllQuestions.php:366 includes/Admin/Questions/AllQuestions.php:479 includes/Admin/Questions/AllQuestions.php:486 includes/Admin/Questions/AllQuestions.php:847 includes/Admin/Quizzes/QuizList.php:219 includes/Admin/Tables/InvitationsTable.php:162 includes/Admin/UnitCoursesBox.php:353 includes/Assessment/Reports/ReviewExtras.php:122 includes/Blocks/Render/OrgAssessments.php:831 includes/Blocks/Render/OrgMembers.php:208 includes/Blocks/Render/OrgMembers.php:449 includes/Blocks/Render/OrgMembers.php:1096 includes/Blocks/Render/OrgMembers.php:1100 includes/Blocks/Tables/PortalMembersTable.php:450 includes/CourseBuilder/Settings/Sections.php:799 includes/Earlier/ConsentProfile.php:92 includes/Invitations/Panel.php:264 includes/Invitations/RsvpAnswer.php:84 includes/Orgs/Registration.php:2552 includes/Orgs/Registration/FieldValues.php:766 includes/Persons/Privacy.php:228 includes/Persons/Privacy.php:229 includes/Reports/Export/MembersExport.php:454 includes/Rest/StaffController.php:936 includes/Rest/StaffController.php:1084 lib/rooster-admin/includes/Chrome.php:1204 lib/rooster-admin/includes/Filters.php:332 lib/rooster-admin/includes/Filters.php:360 lib/rooster-admin/includes/Filters.php:1035 lib/rooster-admin/includes/Ui.php:3264 build/admin/org-builder-invite.js:1
 msgid "No"
 msgstr "Όχι"
 
@@ -1141,7 +1141,7 @@ msgid "Components"
 msgstr "Στοιχεία"
 
 #. translators: %s: what the actions act on (a row's name: "Lesson 3").
-#: includes/Admin/CourseLearners/LearnerProgress.php:190 includes/Admin/ImportPage.php:830 includes/Admin/LiveCourseBox.php:176 includes/Admin/MA/GradeScalesPage.php:215 includes/Admin/MA/Tables/AssignmentQueueTable.php:89 includes/Admin/OrgAssessments.php:234 includes/Admin/OrgAssessments.php:489 includes/Admin/OrgsPage.php:732 includes/Admin/OrgTabs.php:833 includes/Admin/OrgTabs.php:1114 includes/Admin/OrgTabs.php:1477 includes/Admin/Persons/PersonPage.php:479 includes/Admin/Persons/PersonPage.php:568 includes/Admin/Persons/PersonPage.php:648 includes/Admin/ReleasePage.php:291 includes/Admin/Tables/CertificatesTable.php:146 includes/Admin/Tables/CertificatesTable.php:157 includes/Admin/Tables/GradingTable.php:88 includes/Admin/Tables/LiveSessionsTable.php:162 includes/Admin/Tables/PlanAssignmentsTable.php:86 includes/Blocks/Render/MyCertificates.php:110 includes/Blocks/Render/OrgAssessments.php:217 includes/Blocks/Render/OrgAssessments.php:326 includes/Blocks/Render/OrgAssessments.php:603 includes/Blocks/Tables/PortalMembersTable.php:288 includes/Blocks/Tables/PortalOfferingsTable.php:148 includes/Commerce/WooCommerce/SellBox.php:245 includes/CourseBuilder/Portal/TeachingList.php:156 includes/UI/TreeTable.php:512 lib/rooster-admin/includes/Chrome.php:1209 lib/rooster-admin/includes/Ui.php:1563 lib/rooster-admin/includes/Ui.php:2428 build/admin/category-tree.js:11 build/admin/course-builder-settings-access.js:11 build/admin/course-builder-settings-people.js:1 build/admin/org-builder.js:73
+#: includes/Admin/CourseLearners/LearnerProgress.php:190 includes/Admin/ImportPage.php:830 includes/Admin/LiveCourseBox.php:176 includes/Admin/MA/GradeScalesPage.php:215 includes/Admin/MA/Tables/AssignmentQueueTable.php:89 includes/Admin/OrgAssessments.php:234 includes/Admin/OrgAssessments.php:489 includes/Admin/OrgsPage.php:732 includes/Admin/OrgTabs.php:833 includes/Admin/OrgTabs.php:1114 includes/Admin/OrgTabs.php:1477 includes/Admin/Persons/PersonPage.php:479 includes/Admin/Persons/PersonPage.php:568 includes/Admin/Persons/PersonPage.php:648 includes/Admin/ReleasePage.php:291 includes/Admin/Tables/CertificatesTable.php:146 includes/Admin/Tables/CertificatesTable.php:157 includes/Admin/Tables/GradingTable.php:88 includes/Admin/Tables/LiveSessionsTable.php:162 includes/Admin/Tables/PlanAssignmentsTable.php:86 includes/Blocks/Render/MyCertificates.php:110 includes/Blocks/Render/OrgAssessments.php:217 includes/Blocks/Render/OrgAssessments.php:326 includes/Blocks/Render/OrgAssessments.php:603 includes/Blocks/Tables/PortalMembersTable.php:288 includes/Blocks/Tables/PortalOfferingsTable.php:148 includes/Commerce/WooCommerce/SellBox.php:245 includes/CourseBuilder/Portal/TeachingList.php:156 includes/UI/TreeTable.php:512 lib/rooster-admin/includes/Chrome.php:1211 lib/rooster-admin/includes/Guidance.php:307 lib/rooster-admin/includes/Ui.php:1626 lib/rooster-admin/includes/Ui.php:2751 build/admin/category-tree.js:11 build/admin/course-builder-settings-access.js:11 build/admin/course-builder-settings-people.js:1 build/admin/org-builder.js:73
 msgid "Actions"
 msgstr "Ενέργειες"
 
@@ -1185,7 +1185,7 @@ msgstr "Βήμα"
 msgid "Rows"
 msgstr "Γραμμές"
 
-#: includes/Admin/Home/data/cards/orgs.php:33 includes/Admin/ImportPage.php:984 includes/Admin/ImportPage.php:1120 includes/Admin/OrgTabs.php:102 includes/Admin/Tables/FindingsTable.php:150 includes/Blocks/Render/OrgMembers.php:1005 includes/Live/Calendar/CalendarAssets.php:304 includes/Newsletter/blocks/rooster-lms-events/options.php:123 includes/Newsletter/EventsBlock.php:593 lib/rooster-admin/includes/Ui.php:2419 build/admin/course-builder-settings-access.js:1 build/admin/org-builder.js:92 build/admin/org-builder.js:96 build/admin/org-builder.js:97
+#: includes/Admin/Home/data/cards/orgs.php:33 includes/Admin/ImportPage.php:984 includes/Admin/ImportPage.php:1120 includes/Admin/OrgTabs.php:102 includes/Admin/Tables/FindingsTable.php:150 includes/Blocks/Render/OrgMembers.php:1005 includes/Live/Calendar/CalendarAssets.php:304 includes/Newsletter/blocks/rooster-lms-events/options.php:123 includes/Newsletter/EventsBlock.php:593 lib/rooster-admin/includes/Ui.php:2739 lib/rooster-calendar/includes/Assets.php:296 build/admin/course-builder-settings-access.js:1 build/admin/org-builder.js:92 build/admin/org-builder.js:96 build/admin/org-builder.js:97
 msgid "Details"
 msgstr "Στοιχεία"
 
@@ -1304,7 +1304,7 @@ msgstr "Δεν υπάρχουν ακόμη ειδικότητες."
 msgid "Active"
 msgstr "Ενεργό"
 
-#: includes/Admin/AudiencesPage.php:164 includes/Admin/AudiencesPage.php:276 includes/Admin/Connections/CourseConnectionsBox.php:913 includes/Admin/Courses/CoursesPage.php:715 includes/Admin/Courses/CoursesPage.php:807 includes/Admin/Courses/CoursesTree.php:801 includes/Admin/Courses/CoursesTree.php:814 includes/Admin/FeedbackFormsPage.php:468 includes/Admin/FeedbackFormsPage.php:509 includes/Admin/FeedbackFormsPage.php:811 includes/Admin/JobRolesPage.php:171 includes/Admin/JobRolesPage.php:211 includes/Admin/JobRolesPage.php:289 includes/Admin/Lessons/LessonRows.php:320 includes/Admin/Lessons/LessonsPage.php:346 includes/Admin/MA/BanksPage.php:148 includes/Admin/MA/FaqPage.php:260 includes/Admin/MA/FaqPage.php:341 includes/Admin/MA/FaqPage.php:401 includes/Admin/MA/FaqPage.php:430 includes/Admin/MA/GradeScalesPage.php:132 includes/Admin/MA/LookupsPage.php:159 includes/Admin/MA/Tables/BanksTable.php:229 includes/Admin/OrgAssessments.php:422 includes/Admin/OrgAssessments.php:453 includes/Admin/OrgsPage.php:63 includes/Admin/OrgsPage.php:709 includes/Admin/Persons/Fields.php:188 includes/Admin/Persons/Lookup.php:487 includes/Admin/Persons/Lookup.php:500 includes/Admin/Persons/PersonPage.php:211 includes/Admin/Persons/PersonPage.php:742 includes/Admin/Persons/PersonsPage.php:314 includes/Admin/Persons/VocabularyTab.php:199 includes/Admin/Plans/PlansPage.php:216 includes/Admin/Plans/PlansPage.php:1002 includes/Admin/QuizMetaBox.php:292 includes/Admin/Skills/SkillsPage.php:272 includes/Admin/Structure/CohortsPage.php:154 includes/Admin/Structure/CohortsPage.php:282 includes/Admin/Structure/LevelsPage.php:95 includes/Admin/Structure/UnitsPage.php:122 includes/Admin/TemplatesPage.php:409 includes/Admin/TemplatesPage.php:531 includes/Admin/Venues/VenuesPage.php:171 includes/Admin/Venues/VenuesPage.php:257 includes/Admin/Venues/VenuesPage.php:388 includes/Blocks/Render/OrgAssessments.php:179 includes/Blocks/Render/OrgPortal.php:708 includes/Display/Catalogue.php:82 includes/H5P/Admin/ContentsPage.php:228 includes/Orgs/Offering.php:140 includes/Privacy/UserDataRegistry.php:409 includes/S1r/AdminPage.php:513 includes/Skills/SkillState.php:35 build/admin/category-tree.js:11 build/admin/org-builder-panels.js:4 build/admin/org-builder.js:59
+#: includes/Admin/AudiencesPage.php:164 includes/Admin/AudiencesPage.php:276 includes/Admin/Connections/CourseConnectionsBox.php:913 includes/Admin/Courses/CoursesPage.php:715 includes/Admin/Courses/CoursesPage.php:807 includes/Admin/Courses/CoursesTree.php:801 includes/Admin/Courses/CoursesTree.php:814 includes/Admin/FeedbackFormsPage.php:468 includes/Admin/FeedbackFormsPage.php:509 includes/Admin/FeedbackFormsPage.php:811 includes/Admin/JobRolesPage.php:171 includes/Admin/JobRolesPage.php:211 includes/Admin/JobRolesPage.php:289 includes/Admin/Lessons/LessonRows.php:320 includes/Admin/Lessons/LessonsPage.php:346 includes/Admin/MA/BanksPage.php:148 includes/Admin/MA/FaqPage.php:260 includes/Admin/MA/FaqPage.php:341 includes/Admin/MA/FaqPage.php:401 includes/Admin/MA/FaqPage.php:430 includes/Admin/MA/GradeScalesPage.php:132 includes/Admin/MA/LookupsPage.php:159 includes/Admin/MA/Tables/BanksTable.php:229 includes/Admin/OrgAssessments.php:422 includes/Admin/OrgAssessments.php:453 includes/Admin/OrgsPage.php:63 includes/Admin/OrgsPage.php:709 includes/Admin/Persons/Fields.php:188 includes/Admin/Persons/Lookup.php:487 includes/Admin/Persons/Lookup.php:500 includes/Admin/Persons/PersonPage.php:211 includes/Admin/Persons/PersonPage.php:742 includes/Admin/Persons/PersonsPage.php:314 includes/Admin/Persons/VocabularyTab.php:199 includes/Admin/Plans/PlansPage.php:216 includes/Admin/Plans/PlansPage.php:1002 includes/Admin/QuizMetaBox.php:292 includes/Admin/Skills/SkillsPage.php:272 includes/Admin/Structure/CohortsPage.php:154 includes/Admin/Structure/CohortsPage.php:282 includes/Admin/Structure/LevelsPage.php:95 includes/Admin/Structure/UnitsPage.php:122 includes/Admin/TemplatesPage.php:409 includes/Admin/TemplatesPage.php:531 includes/Admin/Venues/VenuesPage.php:171 includes/Admin/Venues/VenuesPage.php:257 includes/Admin/Venues/VenuesPage.php:388 includes/Blocks/Render/OrgAssessments.php:179 includes/Blocks/Render/OrgPortal.php:708 includes/Display/Catalogue.php:82 includes/H5P/Admin/ContentsPage.php:228 includes/Orgs/Offering.php:140 includes/Privacy/UserDataRegistry.php:409 includes/S1r/AdminPage.php:513 includes/Skills/SkillState.php:35 lib/rooster-admin/includes/Ui.php:4086 build/admin/category-tree.js:11 build/admin/org-builder-panels.js:4 build/admin/org-builder.js:59
 msgid "Archived"
 msgstr "Αρχειοθετημένο"
 
@@ -2261,7 +2261,7 @@ msgid_plural "%1$s rows of deleted accounts (%2$s) are left."
 msgstr[0] "Απομένει %1$s γραμμή διαγραμμένων λογαριασμών (%2$s)."
 msgstr[1] "Απομένουν %1$s γραμμές διαγραμμένων λογαριασμών (%2$s)."
 
-#: includes/Admin/Questions/QuestionsPage.php:278 includes/UI/DataTable.php:165 includes/UI/LibraryTable.php:113 includes/UI/LibraryTable.php:265 lib/rooster-admin/includes/Chrome.php:1206 lib/rooster-admin/includes/Ui.php:2410 build/admin/course-builder-settings-access.js:14 build/admin/course-builder-settings-live.js:12 build/admin/course-builder-settings-people.js:6 build/admin/org-builder-invite.js:1 build/admin/org-builder-mapping.js:1 build/admin/questions-item-facts.js:1 build/admin/questions-skill-depth.js:1
+#: includes/Admin/Questions/QuestionsPage.php:278 includes/UI/DataTable.php:165 includes/UI/LibraryTable.php:113 includes/UI/LibraryTable.php:265 lib/rooster-admin/includes/Chrome.php:1206 lib/rooster-admin/includes/Ui.php:2730 build/admin/course-builder-settings-access.js:14 build/admin/course-builder-settings-live.js:12 build/admin/course-builder-settings-people.js:6 build/admin/org-builder-invite.js:1 build/admin/org-builder-mapping.js:1 build/admin/questions-item-facts.js:1 build/admin/questions-skill-depth.js:1
 msgid "Table"
 msgstr "Πίνακας"
 
@@ -2914,15 +2914,15 @@ msgstr "Ανατέθηκε"
 msgid "Waiting to start"
 msgstr "Σε αναμονή έναρξης"
 
-#: includes/Admin/LivePage.php:441 includes/Admin/RunView.php:72
+#: includes/Admin/LivePage.php:441 includes/Admin/RunView.php:72 lib/rooster-admin/includes/Ui.php:4082
 msgid "Running"
 msgstr "Σε εξέλιξη"
 
-#: includes/Admin/ImportPage.php:451 includes/Admin/RunView.php:73 includes/Blocks/Render/OrgDashboard.php:194 includes/Blocks/Render/OrgRegistrationFields.php:858 lib/rooster-admin/includes/Board.php:1679 lib/rooster-admin/includes/Feedback.php:184 lib/rooster-admin/includes/Ui.php:1786 build/admin/course-builder-curriculum.js:15 build/admin/org-builder-invite.js:4 build/admin/org-builder-ui.js:32 build/blocks/question/index.js:55
+#: includes/Admin/ImportPage.php:451 includes/Admin/RunView.php:73 includes/Blocks/Render/OrgDashboard.php:194 includes/Blocks/Render/OrgRegistrationFields.php:858 lib/rooster-admin/includes/Board.php:1679 lib/rooster-admin/includes/Feedback.php:184 lib/rooster-admin/includes/Ui.php:1963 build/admin/course-builder-curriculum.js:15 build/admin/org-builder-invite.js:4 build/admin/org-builder-ui.js:32 build/blocks/question/index.js:55
 msgid "Done"
 msgstr "Ολοκληρώθηκε"
 
-#: includes/Admin/RunView.php:74 includes/Commerce/WooCommerce/ProductPanel.php:281 includes/Commerce/WooCommerce/ProductPanel.php:284 includes/Commerce/WooCommerce/SellBox.php:275
+#: includes/Admin/RunView.php:74 includes/Commerce/WooCommerce/ProductPanel.php:281 includes/Commerce/WooCommerce/ProductPanel.php:284 includes/Commerce/WooCommerce/SellBox.php:275 lib/rooster-admin/includes/Ui.php:4083
 msgid "Paused"
 msgstr "Σε παύση"
 
@@ -2930,7 +2930,7 @@ msgstr "Σε παύση"
 msgid "Undone"
 msgstr "Αναιρέθηκε"
 
-#: includes/Account/Render/Calendar.php:148 includes/Admin/Lessons/LessonRows.php:870 includes/Admin/LiveCalendarTab.php:265 includes/Admin/LiveCourseBox.php:127 includes/Admin/LivePage.php:290 includes/Admin/LivePage.php:736 includes/Admin/RunView.php:77 includes/Admin/Tables/InvitationsTable.php:676 includes/Admin/Tables/LiveSessionsTable.php:435 includes/Blocks/LiveMarkup.php:373 includes/Commerce/WooCommerce/SalesTable.php:316 includes/Live/Calendar/CalendarAssets.php:283 includes/S1b/OrgPlan.php:136 build/admin/course-builder-settings-live.js:10
+#: includes/Account/Render/Calendar.php:148 includes/Admin/Lessons/LessonRows.php:870 includes/Admin/LiveCalendarTab.php:265 includes/Admin/LiveCourseBox.php:127 includes/Admin/LivePage.php:290 includes/Admin/LivePage.php:736 includes/Admin/RunView.php:77 includes/Admin/Tables/InvitationsTable.php:676 includes/Admin/Tables/LiveSessionsTable.php:435 includes/Blocks/LiveMarkup.php:373 includes/Commerce/WooCommerce/SalesTable.php:316 includes/Live/Calendar/CalendarAssets.php:283 includes/S1b/OrgPlan.php:136 lib/rooster-calendar/includes/Assets.php:281 lib/rooster-calendar/includes/Markup.php:181 build/admin/course-builder-settings-live.js:10
 msgid "Cancelled"
 msgstr "Ακυρώθηκε"
 
@@ -3516,7 +3516,7 @@ msgstr "Δοκίμια που περιμένουν βαθμολόγηση"
 msgid "No essays are waiting for a grade."
 msgstr "Δεν υπάρχουν δοκίμια που περιμένουν βαθμολόγηση."
 
-#: includes/Blocks/Render/GradingQueue.php:196 includes/Learn/MediaPlayer.php:448 includes/UI/AccessMatrix.php:339 includes/UI/AccessMatrix.php:551 includes/UI/DataTable.php:760 includes/UI/DataTable.php:1487 includes/UI/Pager.php:101 includes/UI/Pager.php:120 includes/UI/Pager.php:125 includes/UI/Pager.php:204 includes/UI/TreeTable.php:170 lib/rooster-admin/includes/Ui.php:1876 lib/rooster-admin/includes/Ui.php:2782
+#: includes/Blocks/Render/GradingQueue.php:196 includes/Learn/MediaPlayer.php:448 includes/UI/AccessMatrix.php:339 includes/UI/AccessMatrix.php:551 includes/UI/DataTable.php:760 includes/UI/DataTable.php:1487 includes/UI/Pager.php:101 includes/UI/Pager.php:120 includes/UI/Pager.php:125 includes/UI/Pager.php:204 includes/UI/TreeTable.php:170 lib/rooster-admin/includes/Ui.php:2183 lib/rooster-admin/includes/Ui.php:3105
 msgid "Next page"
 msgstr "Επόμενη σελίδα"
 
@@ -3637,7 +3637,7 @@ msgid_plural "The first %d catalogue courses are offered here."
 msgstr[0] "Εδώ προσφέρεται το πρώτο %d μάθημα του καταλόγου."
 msgstr[1] "Εδώ προσφέρονται τα πρώτα %d μαθήματα του καταλόγου."
 
-#: includes/Account/Sections.php:191 includes/Admin/AdminMenuSections.php:324 includes/Admin/CourseLearners/LearnerProgress.php:141 includes/Admin/MA/GradebookPage.php:183 includes/Admin/MA/Tables/GradebookTable.php:159 includes/Admin/Tables/CourseLearnersTable.php:123 includes/Admin/Tables/CourseLearnersTable.php:489 includes/Admin/Tables/OfferingRosterTable.php:105 includes/Admin/Tables/OrgProgressTable.php:143 includes/Blocks/Render/OrgPortal.php:739 includes/Blocks/Tables/AccountCourseLearnersTable.php:83 includes/Blocks/Tables/PortalProgressTable.php:211 includes/Import/PreviewLabels.php:273 includes/Reports/Export/ReportExport.php:87 includes/Rest/OfferingsController.php:656 lib/rooster-admin/includes/Chrome.php:1207 lib/rooster-admin/includes/Ui.php:2975 build/blocks/grading-queue/index.js:1 build/blocks/org-assessments/index.js:1 build/blocks/org-branding/index.js:1 build/blocks/org-catalogue/index.js:1 build/blocks/org-dashboard/index.js:1 build/blocks/org-enroller/index.js:1 build/blocks/org-job-roles/index.js:1 build/blocks/org-locations/index.js:1 build/blocks/org-matrix/index.js:1 build/blocks/org-members/index.js:1 build/blocks/org-offerings/index.js:1 build/blocks/org-portal/index.js:1 build/blocks/org-quiz-results/index.js:1 build/blocks/org-registration-fields/index.js:1 build/blocks/org-structure/index.js:1
+#: includes/Account/Sections.php:191 includes/Admin/AdminMenuSections.php:324 includes/Admin/CourseLearners/LearnerProgress.php:141 includes/Admin/MA/GradebookPage.php:183 includes/Admin/MA/Tables/GradebookTable.php:159 includes/Admin/Tables/CourseLearnersTable.php:123 includes/Admin/Tables/CourseLearnersTable.php:489 includes/Admin/Tables/OfferingRosterTable.php:105 includes/Admin/Tables/OrgProgressTable.php:143 includes/Blocks/Render/OrgPortal.php:739 includes/Blocks/Tables/AccountCourseLearnersTable.php:83 includes/Blocks/Tables/PortalProgressTable.php:211 includes/Import/PreviewLabels.php:273 includes/Reports/Export/ReportExport.php:87 includes/Rest/OfferingsController.php:656 lib/rooster-admin/includes/Chrome.php:1209 lib/rooster-admin/includes/Ui.php:3298 build/blocks/grading-queue/index.js:1 build/blocks/org-assessments/index.js:1 build/blocks/org-branding/index.js:1 build/blocks/org-catalogue/index.js:1 build/blocks/org-dashboard/index.js:1 build/blocks/org-enroller/index.js:1 build/blocks/org-job-roles/index.js:1 build/blocks/org-locations/index.js:1 build/blocks/org-matrix/index.js:1 build/blocks/org-members/index.js:1 build/blocks/org-offerings/index.js:1 build/blocks/org-portal/index.js:1 build/blocks/org-quiz-results/index.js:1 build/blocks/org-registration-fields/index.js:1 build/blocks/org-structure/index.js:1
 msgid "Progress"
 msgstr "Πρόοδος"
 
@@ -3702,7 +3702,7 @@ msgstr "Δημιουργήθηκε"
 msgid "Published"
 msgstr "Δημοσιεύτηκε"
 
-#: includes/Admin/Courses/CoursesTree.php:926 includes/Admin/Lessons/LessonRows.php:127 includes/Admin/MA/FaqPage.php:400 includes/Admin/MA/FaqPage.php:430 includes/Admin/MA/Tables/BanksTable.php:228 includes/Admin/Persons/Lookup.php:486 includes/Admin/Persons/PersonPage.php:212 includes/Admin/Persons/PersonPage.php:739 includes/Admin/Persons/PersonsPage.php:310 includes/Admin/Quizzes/QuizzesPage.php:771 includes/Admin/Tables/InvitationsTable.php:342 includes/Admin/Tables/QuizzesTable.php:191 includes/Admin/Venues/VenuesPage.php:389 includes/Assessment/SubmissionStatus.php:36 includes/CourseBuilder/Portal/TeachingList.php:224 includes/Invitations/Panel.php:320 includes/Newsletter/EventsBlock.php:341 build/admin/category-tree.js:11 build/admin/course-builder-curriculum.js:12 build/admin/course-builder-faq.js:8 build/admin/course-builder-lesson.js:10 build/admin/course-builder-lesson.js:17 build/admin/course-builder-materials.js:3 build/admin/course-builder.js:5 build/admin/curriculum.js:1 build/admin/curriculum.js:4 build/admin/persons-builder.js:6
+#: includes/Admin/Courses/CoursesTree.php:926 includes/Admin/Lessons/LessonRows.php:127 includes/Admin/MA/FaqPage.php:400 includes/Admin/MA/FaqPage.php:430 includes/Admin/MA/Tables/BanksTable.php:228 includes/Admin/Persons/Lookup.php:486 includes/Admin/Persons/PersonPage.php:212 includes/Admin/Persons/PersonPage.php:739 includes/Admin/Persons/PersonsPage.php:310 includes/Admin/Quizzes/QuizzesPage.php:771 includes/Admin/Tables/InvitationsTable.php:342 includes/Admin/Tables/QuizzesTable.php:191 includes/Admin/Venues/VenuesPage.php:389 includes/Assessment/SubmissionStatus.php:36 includes/CourseBuilder/Portal/TeachingList.php:224 includes/Invitations/Panel.php:320 includes/Newsletter/EventsBlock.php:341 lib/rooster-admin/includes/Ui.php:4080 build/admin/category-tree.js:11 build/admin/course-builder-curriculum.js:12 build/admin/course-builder-faq.js:8 build/admin/course-builder-lesson.js:10 build/admin/course-builder-lesson.js:17 build/admin/course-builder-materials.js:3 build/admin/course-builder.js:5 build/admin/curriculum.js:1 build/admin/curriculum.js:4 build/admin/persons-builder.js:6
 msgid "Draft"
 msgstr "Πρόχειρο"
 
@@ -3726,7 +3726,7 @@ msgstr "Δεν υπάρχουν ακόμη κουίζ που μπορείτε ν
 msgid "Versions"
 msgstr "Εκδόσεις"
 
-#: includes/Admin/LiveCourseBox.php:138 includes/Admin/Persons/GroupPage.php:325 includes/Admin/Persons/PersonPage.php:279 includes/Admin/Questions/QuestionRows.php:584 includes/Admin/RowActions.php:220 includes/Admin/Skills/SkillsPage.php:237 includes/Admin/Tables/InvitationsTable.php:645 includes/Admin/Tables/OrgMembersTable.php:1046 includes/Admin/Tables/QuizzesTable.php:557 includes/Blocks/Render/OrgAssessments.php:597 includes/Blocks/Render/OrgRegistrationFields.php:690 includes/Blocks/Tables/PortalMembersTable.php:961 includes/CourseBuilder/EditorPreference.php:176 includes/CourseBuilder/EditorSwitch.php:248 includes/Invitations/Panel.php:277 includes/Learn/QaView.php:400 includes/Live/Calendar/CalendarAssets.php:299 build/admin/course-builder-faq.js:3
+#: includes/Admin/LiveCourseBox.php:138 includes/Admin/Persons/GroupPage.php:325 includes/Admin/Persons/PersonPage.php:279 includes/Admin/Questions/QuestionRows.php:584 includes/Admin/RowActions.php:220 includes/Admin/Skills/SkillsPage.php:237 includes/Admin/Tables/InvitationsTable.php:645 includes/Admin/Tables/OrgMembersTable.php:1046 includes/Admin/Tables/QuizzesTable.php:557 includes/Blocks/Render/OrgAssessments.php:597 includes/Blocks/Render/OrgRegistrationFields.php:690 includes/Blocks/Tables/PortalMembersTable.php:961 includes/CourseBuilder/EditorPreference.php:176 includes/CourseBuilder/EditorSwitch.php:248 includes/Invitations/Panel.php:277 includes/Learn/QaView.php:400 includes/Live/Calendar/CalendarAssets.php:299 lib/rooster-calendar/includes/Assets.php:292 build/admin/course-builder-faq.js:3
 msgid "Edit"
 msgstr "Επεξεργασία"
 
@@ -3852,7 +3852,7 @@ msgstr[1] "%s ενότητες"
 msgid "This term is not linked to a category yet (for example, it has no language yet). Save it again, or rebuild the categories on the Category tree screen."
 msgstr "Αυτός ο όρος δεν είναι ακόμη συνδεδεμένος με κατηγορία (για παράδειγμα, δεν έχει ακόμη γλώσσα). Αποθηκεύστε τον ξανά ή ξαναχτίστε τις κατηγορίες στην οθόνη Δέντρο κατηγοριών."
 
-#: includes/Admin/Connections/CertificateDesignBox.php:233 includes/Admin/OrgSignaturesCard.php:117 includes/Admin/OrgWizardPage.php:572 includes/Admin/TermFields.php:191 includes/Newsletter/blocks/rooster-lms-events/options.php:100 lib/rooster-admin/includes/Ui.php:2847
+#: includes/Admin/Connections/CertificateDesignBox.php:233 includes/Admin/OrgSignaturesCard.php:117 includes/Admin/OrgWizardPage.php:572 includes/Admin/TermFields.php:191 includes/Newsletter/blocks/rooster-lms-events/options.php:100 lib/rooster-admin/includes/Ui.php:3170
 msgid "Image"
 msgstr "Εικόνα"
 
@@ -4054,7 +4054,7 @@ msgstr "%1$s, %2$s βαθμοί"
 msgid "Version"
 msgstr "Έκδοση"
 
-#: includes/Admin/VersionsPage.php:285 includes/Community/Privacy.php:121 lib/rooster-admin/includes/Fields.php:569 lib/rooster-admin/includes/States.php:112 lib/rooster-admin/includes/Ui.php:784 lib/rooster-admin/table-engine.php:294 build/admin/course-builder-content-editor.js:1 build/admin/course-builder.js:2 build/admin/org-builder.js:56 build/admin/org-builder.js:61 build/admin/questions.js:19
+#: includes/Admin/VersionsPage.php:285 includes/Community/Privacy.php:121 lib/rooster-admin/includes/Fields.php:786 lib/rooster-admin/includes/States.php:112 lib/rooster-admin/includes/Ui.php:847 lib/rooster-admin/table-engine.php:335 build/admin/course-builder-content-editor.js:1 build/admin/course-builder.js:2 build/admin/org-builder.js:56 build/admin/org-builder.js:61 build/admin/questions.js:19
 msgid "Saved"
 msgstr "Αποθηκεύτηκε"
 
@@ -4411,7 +4411,7 @@ msgid "Log in"
 msgstr "Σύνδεση"
 
 #. translators: %s: the table's caption.
-#: includes/Blocks/Markup.php:221 includes/Blocks/Render/GradingQueue.php:198 includes/Blocks/Render/MyCertificates.php:122 includes/Blocks/Render/OrgProgress.php:774 includes/Events/Cards.php:429 includes/Import/PreviewLabels.php:458 includes/Learn/MediaPlayer.php:440 includes/UI/AccessMatrix.php:520 includes/UI/DataTable.php:758 includes/UI/Pager.php:177 includes/UI/Pager.php:191 includes/UI/Pager.php:215 includes/UI/TreeTable.php:168 lib/rooster-admin/includes/Ui.php:1852 lib/rooster-admin/includes/Ui.php:1890 lib/rooster-admin/includes/Ui.php:2780
+#: includes/Blocks/Markup.php:221 includes/Blocks/Render/GradingQueue.php:198 includes/Blocks/Render/MyCertificates.php:122 includes/Blocks/Render/OrgProgress.php:774 includes/Events/Cards.php:429 includes/Import/PreviewLabels.php:458 includes/Learn/MediaPlayer.php:440 includes/UI/AccessMatrix.php:520 includes/UI/DataTable.php:758 includes/UI/Pager.php:177 includes/UI/Pager.php:191 includes/UI/Pager.php:215 includes/UI/TreeTable.php:168 lib/rooster-admin/includes/Ui.php:2159 lib/rooster-admin/includes/Ui.php:2197 lib/rooster-admin/includes/Ui.php:3103
 msgid "Pages"
 msgstr "Σελίδες"
 
@@ -4450,7 +4450,7 @@ msgstr "Επιλέξτε οργανισμό."
 msgid "You have no organisation to manage."
 msgstr "Δεν έχετε οργανισμό για διαχείριση."
 
-#: includes/Blocks/OrgView.php:102 includes/Community/Waitlist.php:284 includes/Events/Notify.php:415 includes/H5P/Player.php:831 includes/UI/DataTable.php:749 lib/rooster-admin/includes/Chrome.php:1198 lib/rooster-admin/includes/Ui.php:1723
+#: includes/Blocks/OrgView.php:102 includes/Community/Waitlist.php:284 includes/Events/Notify.php:415 includes/H5P/Player.php:831 includes/UI/DataTable.php:749 lib/rooster-admin/includes/Chrome.php:1198 lib/rooster-admin/includes/Ui.php:1788
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
 
@@ -4814,7 +4814,7 @@ msgstr "Ερώτηση %1$s από %2$s"
 msgid "Put the items in the right order."
 msgstr "Βάλτε τα στοιχεία στη σωστή σειρά."
 
-#: includes/Admin/Persons/GroupPage.php:442 includes/Admin/Persons/PersonPage.php:715 includes/Admin/Persons/PersonPage.php:718 includes/Admin/Persons/PersonsPage.php:522 includes/Admin/Persons/PersonsPage.php:538 includes/Admin/Persons/TargetPersons.php:261 includes/Blocks/QuizMarkup.php:339 includes/Blocks/Render/OrgPortal.php:592 includes/Blocks/ZoneMarkup.php:84 includes/Registration/Front/RegisterBlock.php:398 includes/UI/Assets.php:1577 lib/rooster-admin/includes/Chrome.php:1223 lib/rooster-admin/table-engine.php:209 build/admin/course-builder-lesson.js:29 build/admin/course-builder-questions.js:5 build/admin/course-builder-settings.js:9 build/admin/questions.js:25 build/admin/questions.js:27 build/blocks/person-groups/index.js:6 build/blocks/persons/index.js:6 build/blocks/question/index.js:44
+#: includes/Admin/Persons/GroupPage.php:442 includes/Admin/Persons/PersonPage.php:715 includes/Admin/Persons/PersonPage.php:718 includes/Admin/Persons/PersonsPage.php:522 includes/Admin/Persons/PersonsPage.php:538 includes/Admin/Persons/TargetPersons.php:261 includes/Blocks/QuizMarkup.php:339 includes/Blocks/Render/OrgPortal.php:592 includes/Blocks/ZoneMarkup.php:84 includes/Registration/Front/RegisterBlock.php:398 includes/UI/Assets.php:1577 lib/rooster-admin/includes/Chrome.php:1225 lib/rooster-admin/table-engine.php:210 build/admin/course-builder-lesson.js:29 build/admin/course-builder-questions.js:5 build/admin/course-builder-settings.js:9 build/admin/questions.js:25 build/admin/questions.js:27 build/blocks/person-groups/index.js:6 build/blocks/persons/index.js:6 build/blocks/question/index.js:44
 msgid "Choose…"
 msgstr "Επιλέξτε…"
 
@@ -4859,7 +4859,7 @@ msgstr "Μετακίνηση κάτω"
 msgid "Breadcrumb"
 msgstr "Διαδρομή πλοήγησης"
 
-#: includes/Blocks/Render/Breadcrumbs.php:526 lib/rooster-admin/includes/Chrome.php:546 lib/rooster-admin/includes/Registry.php:290 build/admin/org-builder-type.js:11 build/blocks/breadcrumbs/index.js:2
+#: includes/Blocks/Render/Breadcrumbs.php:526 lib/rooster-admin/includes/Chrome.php:547 lib/rooster-admin/includes/Registry.php:290 build/admin/org-builder-type.js:11 build/blocks/breadcrumbs/index.js:2
 msgid "Home"
 msgstr "Αρχική"
 
@@ -4925,7 +4925,7 @@ msgstr "Κατηγορίες"
 msgid "Search courses"
 msgstr "Αναζήτηση μαθημάτων"
 
-#: includes/Blocks/Render/CourseGrid.php:590 includes/Blocks/Render/CourseGrid.php:592 includes/Blocks/Render/OrgPortal.php:612 includes/Blocks/Render/OrgProgress.php:732 includes/CourseBuilder/CoursePicker.php:204 includes/Elementor/CourseSearch.php:72 lib/rooster-admin/includes/Filters.php:192 lib/rooster-admin/includes/Ui.php:1781 build/admin/course-builder-kind-h5p.js:1 build/admin/persons-builder.js:13
+#: includes/Blocks/Render/CourseGrid.php:590 includes/Blocks/Render/CourseGrid.php:592 includes/Blocks/Render/OrgPortal.php:612 includes/Blocks/Render/OrgProgress.php:732 includes/CourseBuilder/CoursePicker.php:204 includes/Elementor/CourseSearch.php:72 lib/rooster-admin/includes/Filters.php:192 lib/rooster-admin/includes/Ui.php:1947 build/admin/course-builder-kind-h5p.js:1 build/admin/persons-builder.js:13
 msgid "Search"
 msgstr "Αναζήτηση"
 
@@ -4949,7 +4949,7 @@ msgstr "Πιο δημοφιλή"
 msgid "Category order"
 msgstr "Σειρά κατηγορίας"
 
-#: includes/Blocks/Render/CourseGrid.php:637 lib/rooster-admin/includes/Chrome.php:1208 lib/rooster-admin/includes/Ui.php:2411
+#: includes/Blocks/Render/CourseGrid.php:637 lib/rooster-admin/includes/Chrome.php:1210 lib/rooster-admin/includes/Ui.php:2731
 msgid "Sort by"
 msgstr "Ταξινόμηση κατά"
 
@@ -5181,7 +5181,7 @@ msgstr[1] "%s μαθήματα ανατέθηκαν"
 msgid "Tick the courses this organisation may use. Ticking a category ticks its courses. Courses taken out of the catalogue stay with the learners who have them."
 msgstr "Επιλέξτε τα μαθήματα που μπορεί να χρησιμοποιεί αυτός ο οργανισμός. Η επιλογή μιας κατηγορίας επιλέγει τα μαθήματά της. Τα μαθήματα που αφαιρούνται από τον κατάλογο μένουν στους εκπαιδευόμενους που τα έχουν."
 
-#: includes/Blocks/Render/OrgCatalogue.php:75 lib/rooster-admin/includes/Ui.php:2416
+#: includes/Blocks/Render/OrgCatalogue.php:75 lib/rooster-admin/includes/Ui.php:2736
 msgid "Select all"
 msgstr "Επιλογή όλων"
 
@@ -5447,7 +5447,7 @@ msgstr "Προαιρετικό: αναζητήστε εκπαιδευόμενο�
 msgid "Search learners…"
 msgstr "Αναζήτηση εκπαιδευομένων…"
 
-#: includes/Blocks/Render/OrgEnroller.php:219 includes/UI/Assets.php:1576 includes/UI/TreeTable.php:503 lib/rooster-admin/includes/Chrome.php:1222 lib/rooster-admin/includes/Ui.php:1781 lib/rooster-admin/table-engine.php:208
+#: includes/Blocks/Render/OrgEnroller.php:219 includes/UI/Assets.php:1576 includes/UI/TreeTable.php:503 lib/rooster-admin/includes/Chrome.php:1224 lib/rooster-admin/includes/Ui.php:1947 lib/rooster-admin/table-engine.php:209
 msgid "Search…"
 msgstr "Αναζήτηση…"
 
@@ -5548,9 +5548,10 @@ msgstr "Κορυφαία κατηγορία"
 #. translators: 1: course title, 2: what approving does to its capacity.
 #. translators: 1: a link's kind (LinkedIn, ORCID, Website…), 2: the person's name.
 #. translators: 1: the action, e.g. "Fix" or "Activate", 2: the row's name.
-#. translators: 1: a filter, 2: its range ("When: 1 – 30 Nov 2026").
 #. translators: 1: a filter, 2: its value ("Status: Low").
-#: includes/Admin/Connections/CourseConnectionsBox.php:499 includes/Admin/Connections/CourseConnectionsBox.php:845 includes/Admin/Notices.php:1167 includes/Admin/Questions/QuestionRows.php:1111 includes/Admin/Questions/QuestionsPage.php:405 includes/Admin/StarterSurveys.php:44 includes/Blocks/Render/Account.php:194 includes/Blocks/Render/MarkComplete.php:221 includes/Blocks/Render/OrgMembers.php:184 includes/Blocks/Render/OrgStructure.php:421 includes/Blocks/Render/OrgStructure.php:429 includes/Blocks/Tables/AccountEnrolRequestsTable.php:337 includes/Persons/Render/Card.php:229 lib/rooster-admin/includes/Chrome.php:521 lib/rooster-admin/includes/Filters.php:493 lib/rooster-admin/includes/Filters.php:905 lib/rooster-admin/includes/Ui.php:2796
+#. translators: 1: a state ("Running"), 2: what runs ("Brush week").
+#. translators: 1: a filter, 2: its range ("When: 1 – 30 Nov 2026").
+#: includes/Admin/Connections/CourseConnectionsBox.php:499 includes/Admin/Connections/CourseConnectionsBox.php:845 includes/Admin/Notices.php:1167 includes/Admin/Questions/QuestionRows.php:1111 includes/Admin/Questions/QuestionsPage.php:405 includes/Admin/StarterSurveys.php:44 includes/Blocks/Render/Account.php:194 includes/Blocks/Render/MarkComplete.php:221 includes/Blocks/Render/OrgMembers.php:184 includes/Blocks/Render/OrgStructure.php:421 includes/Blocks/Render/OrgStructure.php:429 includes/Blocks/Tables/AccountEnrolRequestsTable.php:337 includes/Persons/Render/Card.php:229 lib/rooster-admin/includes/Chrome.php:521 lib/rooster-admin/includes/Filters.php:974 lib/rooster-admin/includes/Ui.php:3119 lib/rooster-admin/includes/Ui.php:4169 lib/rooster-admin/table-engine.php:310
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
@@ -5852,7 +5853,7 @@ msgstr "Οποιαδήποτε κατάσταση προσωπικού"
 msgid "Rows per page"
 msgstr "Γραμμές ανά σελίδα"
 
-#: includes/Admin/Courses/CoursesPage.php:783 includes/Admin/Courses/CoursesPage.php:885 includes/Admin/Quizzes/QuizzesPage.php:471 includes/Admin/Quizzes/QuizzesPage.php:534 includes/Events/Cards.php:402 includes/UI/DataTable.php:576 includes/UI/DataTable.php:880 includes/UI/DataTable.php:946 lib/rooster-admin/includes/Filters.php:889 lib/rooster-admin/includes/States.php:334 lib/rooster-admin/includes/Ui.php:2495 lib/rooster-admin/includes/Ui.php:2799
+#: includes/Admin/Courses/CoursesPage.php:783 includes/Admin/Courses/CoursesPage.php:885 includes/Admin/Quizzes/QuizzesPage.php:471 includes/Admin/Quizzes/QuizzesPage.php:534 includes/Events/Cards.php:402 includes/UI/DataTable.php:576 includes/UI/DataTable.php:880 includes/UI/DataTable.php:946 lib/rooster-admin/includes/Filters.php:958 lib/rooster-admin/includes/States.php:334 lib/rooster-admin/includes/Ui.php:2818 lib/rooster-admin/includes/Ui.php:3122
 msgid "Clear filters"
 msgstr "Καθαρισμός φίλτρων"
 
@@ -5904,7 +5905,7 @@ msgstr "Δεν σας απομένουν προσπάθειες."
 msgid "Start quiz"
 msgstr "Έναρξη κουίζ"
 
-#: includes/Assessment/Practice.php:173 includes/Assessment/QuizTry.php:257 includes/Blocks/Render/Quiz.php:316 includes/Learn/AssignmentView.php:216 includes/UI/TreeTable.php:560 lib/rooster-admin/includes/Ui.php:2513 build/admin/course-builder-lesson.js:17 build/admin/course-builder-moderation.js:5 build/admin/course-builder-questions.js:4 build/admin/course-builder-settings-access.js:9 build/admin/course-builder-settings.js:1 build/admin/course-builder.js:5 build/admin/question-preview.js:3 build/admin/questions.js:23
+#: includes/Assessment/Practice.php:173 includes/Assessment/QuizTry.php:257 includes/Blocks/Render/Quiz.php:316 includes/Learn/AssignmentView.php:216 includes/UI/TreeTable.php:560 lib/rooster-admin/includes/Ui.php:2836 build/admin/course-builder-lesson.js:17 build/admin/course-builder-moderation.js:5 build/admin/course-builder-questions.js:4 build/admin/course-builder-settings-access.js:9 build/admin/course-builder-settings.js:1 build/admin/course-builder.js:5 build/admin/question-preview.js:3 build/admin/questions.js:23
 msgid "Try again"
 msgstr "Δοκιμάστε ξανά"
 
@@ -6316,7 +6317,7 @@ msgstr "Γεια σου, %s"
 msgid "No account yet?"
 msgstr "Δεν έχετε λογαριασμό;"
 
-#: includes/Admin/Courses/CoursesPage.php:523 includes/Admin/Lessons/LessonsPage.php:469 includes/Admin/Lessons/LessonsPage.php:882 includes/Admin/OrgOfferings.php:702 includes/Admin/OrgOfferings.php:739 includes/Admin/OrgTabs.php:1008 includes/Admin/Tables/QuizReportsTable.php:384 includes/Blocks/Render/OrgAssessments.php:899 includes/Blocks/Render/OrgBranding.php:239 includes/Blocks/Render/OrgMembers.php:689 includes/Blocks/Render/OrgRegistrationFields.php:736 includes/Blocks/Tables/PortalOfferingsTable.php:289 includes/Elementor/AccountLinks.php:265 includes/Elementor/AccountLinks.php:315 includes/H5P/Player.php:807 includes/Invitations/Panel.php:276 includes/Learn/QaView.php:180 includes/Live/Calendar/CalendarAssets.php:258 includes/Live/Calendar/CalendarAssets.php:305 includes/UI/TreeTable.php:550 lib/rooster-admin/includes/Chrome.php:1196 lib/rooster-admin/includes/Feedback.php:145 lib/rooster-admin/includes/Ui.php:1730 lib/rooster-admin/includes/Ui.php:1780 lib/rooster-admin/includes/Ui.php:2864 lib/rooster-admin/includes/Welcome.php:119 build/admin/category-tree.js:16 build/admin/course-builder-content-editor.js:3 build/admin/course-builder-curriculum.js:10 build/admin/course-builder-faq.js:3 build/admin/course-builder-lesson.js:8 build/admin/course-builder-questions.js:4 build/admin/course-builder.js:3 build/admin/curriculum.js:2 build/admin/lesson-picker.js:1 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-invite.js:4 build/admin/org-builder.js:1 build/admin/persons.js:7 build/admin/question-preview.js:1 build/admin/question-preview.js:3 build/admin/questions.js:4 build/admin/questions.js:23 build/admin/questions.js:45
+#: includes/Admin/Courses/CoursesPage.php:523 includes/Admin/Lessons/LessonsPage.php:469 includes/Admin/Lessons/LessonsPage.php:882 includes/Admin/OrgOfferings.php:702 includes/Admin/OrgOfferings.php:739 includes/Admin/OrgTabs.php:1008 includes/Admin/Tables/QuizReportsTable.php:384 includes/Blocks/Render/OrgAssessments.php:899 includes/Blocks/Render/OrgBranding.php:239 includes/Blocks/Render/OrgMembers.php:689 includes/Blocks/Render/OrgRegistrationFields.php:736 includes/Blocks/Tables/PortalOfferingsTable.php:289 includes/Elementor/AccountLinks.php:265 includes/Elementor/AccountLinks.php:315 includes/H5P/Player.php:807 includes/Invitations/Panel.php:276 includes/Learn/QaView.php:180 includes/Live/Calendar/CalendarAssets.php:258 includes/Live/Calendar/CalendarAssets.php:305 includes/UI/TreeTable.php:550 lib/rooster-admin/includes/Chrome.php:1196 lib/rooster-admin/includes/Feedback.php:145 lib/rooster-admin/includes/Ui.php:1795 lib/rooster-admin/includes/Ui.php:1946 lib/rooster-admin/includes/Ui.php:3187 lib/rooster-admin/includes/Welcome.php:119 lib/rooster-calendar/includes/Assets.php:254 lib/rooster-calendar/includes/Assets.php:297 build/admin/category-tree.js:16 build/admin/course-builder-content-editor.js:3 build/admin/course-builder-curriculum.js:10 build/admin/course-builder-faq.js:3 build/admin/course-builder-lesson.js:8 build/admin/course-builder-questions.js:4 build/admin/course-builder.js:3 build/admin/curriculum.js:2 build/admin/lesson-picker.js:1 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-invite.js:4 build/admin/org-builder.js:1 build/admin/persons.js:7 build/admin/question-preview.js:1 build/admin/question-preview.js:3 build/admin/questions.js:4 build/admin/questions.js:23 build/admin/questions.js:45
 msgid "Close"
 msgstr "Κλείσιμο"
 
@@ -6778,7 +6779,7 @@ msgstr "Σύνδεσμοι λογαριασμού"
 msgid "Style"
 msgstr "Στυλ"
 
-#: includes/Admin/Tables/UnitRolesTable.php:437 includes/Blocks/LiveMarkup.php:371 includes/Live/Lesson/LessonView.php:689 includes/Privacy/UserDataRegistry.php:262 includes/UI/Assets.php:992
+#: includes/Admin/Tables/UnitRolesTable.php:437 includes/Blocks/LiveMarkup.php:371 includes/Live/Lesson/LessonView.php:689 includes/Privacy/UserDataRegistry.php:262 includes/UI/Assets.php:992 lib/rooster-admin/includes/Ui.php:4085
 msgid "Ended"
 msgstr "Έληξε"
 
@@ -7115,7 +7116,7 @@ msgstr "Εγγραφή"
 msgid "Rooster LMS: learning events"
 msgstr "Rooster LMS: μαθησιακά συμβάντα"
 
-#: includes/Admin/LivePage.php:881 includes/Admin/MA/Tables/ReviewsTable.php:89 includes/Admin/Tables/InvitationsTable.php:193 includes/Admin/Tables/QuizReportsTable.php:84 includes/Blocks/Render/OrgRegistrationFields.php:640 includes/Commerce/WooCommerce/SalesTable.php:79 includes/Display/CataloguePanel.php:188 includes/Display/Render/MyPoints.php:128 includes/Earlier/PrivacyExport.php:112 includes/Messages/Placeholders.php:82 includes/Points/Privacy.php:41 includes/Privacy/UserDataRegistry.php:420 includes/Privacy/UserDataRegistry.php:480
+#: includes/Admin/LivePage.php:881 includes/Admin/MA/Tables/ReviewsTable.php:89 includes/Admin/Tables/InvitationsTable.php:193 includes/Admin/Tables/QuizReportsTable.php:84 includes/Blocks/Render/OrgRegistrationFields.php:640 includes/Commerce/WooCommerce/SalesTable.php:79 includes/Display/CataloguePanel.php:188 includes/Display/Render/MyPoints.php:128 includes/Earlier/PrivacyExport.php:112 includes/Messages/Placeholders.php:82 includes/Points/Privacy.php:41 includes/Privacy/UserDataRegistry.php:420 includes/Privacy/UserDataRegistry.php:480 lib/rooster-admin/includes/Fields.php:329
 msgid "Date"
 msgstr "Ημερομηνία"
 
@@ -8214,7 +8215,7 @@ msgstr "Κατηγορία ενοτήτων"
 msgid "Displays the lessons and subcategories of a lesson category."
 msgstr "Εμφανίζει τις ενότητες και τις υποκατηγορίες μιας κατηγορίας ενοτήτων."
 
-#: includes/Admin/Courses/CoursesPage.php:498 includes/UI/Assets.php:954 includes/UI/Assets.php:1579 lib/rooster-admin/includes/Chrome.php:1225 lib/rooster-admin/table-engine.php:211 build/admin/org-builder-panels.js:11
+#: includes/Admin/Courses/CoursesPage.php:498 includes/UI/Assets.php:954 includes/UI/Assets.php:1579 lib/rooster-admin/includes/Chrome.php:1227 lib/rooster-admin/includes/Ui.php:1895 lib/rooster-admin/table-engine.php:212 build/admin/org-builder-panels.js:11
 msgid "Searching…"
 msgstr "Αναζήτηση…"
 
@@ -8224,7 +8225,7 @@ msgstr "Αναζήτηση…"
 msgid "%d courses suggested. Use the arrow keys to choose one."
 msgstr "Προτείνονται %d μαθήματα. Επιλέξτε ένα με τα βέλη του πληκτρολογίου."
 
-#: includes/UI/Assets.php:957 includes/UI/Assets.php:1592 lib/rooster-admin/includes/Chrome.php:1238 lib/rooster-admin/table-engine.php:224
+#: includes/UI/Assets.php:957 includes/UI/Assets.php:1592 lib/rooster-admin/includes/Chrome.php:1240 lib/rooster-admin/includes/Ui.php:1896 lib/rooster-admin/table-engine.php:225
 msgid "The search failed. Try again."
 msgstr "Η αναζήτηση απέτυχε. Δοκιμάστε ξανά."
 
@@ -8236,20 +8237,20 @@ msgstr "Σύνδεση…"
 msgid "The login failed. Try again."
 msgstr "Η σύνδεση απέτυχε. Δοκιμάστε ξανά."
 
-#: includes/UI/Assets.php:1578 includes/UI/DataTable.php:755 includes/UI/DataTable.php:1311 lib/rooster-admin/includes/Chrome.php:1224 lib/rooster-admin/table-engine.php:210
+#: includes/UI/Assets.php:1578 includes/UI/DataTable.php:755 includes/UI/DataTable.php:1311 lib/rooster-admin/includes/Chrome.php:1226 lib/rooster-admin/table-engine.php:211
 msgid "No results"
 msgstr "Κανένα αποτέλεσμα"
 
 #. translators: %d: minimum number of characters.
 #. translators: %d: a number of characters.
-#: includes/UI/Assets.php:1581 lib/rooster-admin/includes/Chrome.php:1227 lib/rooster-admin/table-engine.php:213
+#: includes/UI/Assets.php:1581 lib/rooster-admin/includes/Chrome.php:1229 lib/rooster-admin/table-engine.php:214
 #, php-format
 msgid "Type at least %d characters to search"
 msgstr "Πληκτρολογήστε τουλάχιστον %d χαρακτήρες για αναζήτηση"
 
 #. translators: %d: number of options not shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1583 lib/rooster-admin/includes/Chrome.php:1229 lib/rooster-admin/table-engine.php:215
+#: includes/UI/Assets.php:1583 lib/rooster-admin/includes/Chrome.php:1231 lib/rooster-admin/table-engine.php:216
 #, php-format
 msgid "%d more: type to narrow the list"
 msgstr "%d ακόμη: πληκτρολογήστε για να περιορίσετε τη λίστα"
@@ -8261,28 +8262,29 @@ msgstr "%d ακόμη: πληκτρολογήστε για να περιορίσ
 #. translators: %s: the chosen option's label.
 #. translators: %s: a file's title.
 #. translators: %s: an active filter, "Status: Low".
+#. translators: %s: a chosen item's name.
 #. translators: %s: lesson title.
 #. translators: %s: the answer's text or "Option 2".
 #. translators: %s: an item's name.
-#: includes/Admin/Persons/Fields.php:141 includes/Admin/Persons/TargetPersons.php:226 includes/Learn/AssignmentView.php:334 includes/UI/Assets.php:1585 lib/rooster-admin/includes/Chrome.php:1231 lib/rooster-admin/includes/Fields.php:395 lib/rooster-admin/includes/Fields.php:452 lib/rooster-admin/includes/Filters.php:875 lib/rooster-admin/includes/Ui.php:2798 lib/rooster-admin/table-engine.php:217 build/admin/course-builder-curriculum.js:21 build/admin/course-builder-questions.js:16 build/admin/questions.js:39 build/blocks/person-groups/index.js:5 build/blocks/persons/index.js:5
+#: includes/Admin/Persons/Fields.php:141 includes/Admin/Persons/TargetPersons.php:226 includes/Learn/AssignmentView.php:334 includes/UI/Assets.php:1585 lib/rooster-admin/includes/Chrome.php:1233 lib/rooster-admin/includes/Fields.php:612 lib/rooster-admin/includes/Fields.php:669 lib/rooster-admin/includes/Filters.php:944 lib/rooster-admin/includes/Ui.php:1956 lib/rooster-admin/includes/Ui.php:3121 lib/rooster-admin/table-engine.php:218 build/admin/course-builder-curriculum.js:21 build/admin/course-builder-questions.js:16 build/admin/questions.js:39 build/blocks/person-groups/index.js:5 build/blocks/persons/index.js:5
 #, php-format, js-format
 msgid "Remove %s"
 msgstr "Αφαίρεση: %s"
 
-#: includes/Admin/Lessons/LessonsPage.php:588 includes/Admin/Lessons/LessonsPage.php:646 includes/UI/Assets.php:1586 lib/rooster-admin/includes/Chrome.php:1232 lib/rooster-admin/includes/Filters.php:521 lib/rooster-admin/table-engine.php:218 build/admin/org-builder.js:96
+#: includes/Admin/Lessons/LessonsPage.php:588 includes/Admin/Lessons/LessonsPage.php:646 includes/UI/Assets.php:1586 lib/rooster-admin/includes/Chrome.php:1234 lib/rooster-admin/includes/Fields.php:507 lib/rooster-admin/includes/Filters.php:506 lib/rooster-admin/includes/Ui.php:2030 lib/rooster-admin/table-engine.php:219 lib/rooster-admin/table-engine.php:315 build/admin/org-builder.js:96
 msgid "Clear"
 msgstr "Καθαρισμός"
 
 #. translators: %d: number of options shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1588 lib/rooster-admin/includes/Chrome.php:1234 lib/rooster-admin/table-engine.php:220
+#: includes/UI/Assets.php:1588 lib/rooster-admin/includes/Chrome.php:1236 lib/rooster-admin/table-engine.php:221
 #, php-format
 msgid "Select all shown (%d)"
 msgstr "Επιλογή όλων όσων εμφανίζονται (%d)"
 
 #. translators: %d: number of selected options.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1590 lib/rooster-admin/includes/Chrome.php:1236 lib/rooster-admin/table-engine.php:222
+#: includes/UI/Assets.php:1590 lib/rooster-admin/includes/Chrome.php:1238 lib/rooster-admin/table-engine.php:223
 #, php-format
 msgid "%d selected"
 msgstr "Επιλέχθηκαν %d"
@@ -8292,7 +8294,7 @@ msgid "The table could not be loaded. Try again."
 msgstr "Ο πίνακας δεν μπόρεσε να φορτωθεί. Δοκιμάστε ξανά."
 
 #. translators: %s: what is loading, in the plural ("orders").
-#: includes/Admin/MA/Screen.php:64 includes/Elementor/AccountLinks.php:316 includes/Invitations/Panel.php:254 includes/Learn/QaView.php:222 includes/Learn/QaView.php:508 includes/Live/Calendar/CalendarAssets.php:279 includes/UI/DataTable.php:746 includes/UI/TreeTable.php:557 lib/rooster-admin/includes/States.php:306 lib/rooster-admin/includes/Ui.php:2794 build/admin/course-builder-kind-h5p.js:1 build/admin/course-builder-lesson.js:15 build/admin/course-builder-lesson.js:17 build/admin/course-builder-moderation.js:5 build/admin/course-builder-questions.js:5 build/admin/course-builder-settings-live.js:2 build/admin/course-builder-settings-people.js:6 build/admin/course-builder.js:3 build/admin/org-builder-courses.js:4 build/admin/org-builder.js:58 build/admin/persons-builder.js:6 build/admin/persons-builder.js:15 build/admin/question-preview.js:4 build/admin/questions.js:24
+#: includes/Admin/MA/Screen.php:64 includes/Elementor/AccountLinks.php:316 includes/Invitations/Panel.php:254 includes/Learn/QaView.php:222 includes/Learn/QaView.php:508 includes/Live/Calendar/CalendarAssets.php:279 includes/UI/DataTable.php:746 includes/UI/TreeTable.php:557 lib/rooster-admin/includes/States.php:306 lib/rooster-admin/includes/Ui.php:3117 lib/rooster-calendar/includes/Assets.php:275 build/admin/course-builder-kind-h5p.js:1 build/admin/course-builder-lesson.js:15 build/admin/course-builder-lesson.js:17 build/admin/course-builder-moderation.js:5 build/admin/course-builder-questions.js:5 build/admin/course-builder-settings-live.js:2 build/admin/course-builder-settings-people.js:6 build/admin/course-builder.js:3 build/admin/org-builder-courses.js:4 build/admin/org-builder.js:58 build/admin/persons-builder.js:6 build/admin/persons-builder.js:15 build/admin/question-preview.js:4 build/admin/questions.js:24
 msgid "Loading…"
 msgstr "Φόρτωση…"
 
@@ -8335,13 +8337,13 @@ msgstr ", ταξινομημένο σε αύξουσα σειρά"
 msgid ", sorted descending"
 msgstr ", ταξινομημένο σε φθίνουσα σειρά"
 
-#: includes/Learn/MediaPlayer.php:441 includes/UI/AccessMatrix.php:338 includes/UI/AccessMatrix.php:539 includes/UI/DataTable.php:759 includes/UI/Pager.php:82 includes/UI/Pager.php:119 includes/UI/Pager.php:125 includes/UI/Pager.php:192 includes/UI/TreeTable.php:169 lib/rooster-admin/includes/Ui.php:1863 lib/rooster-admin/includes/Ui.php:2781
+#: includes/Learn/MediaPlayer.php:441 includes/UI/AccessMatrix.php:338 includes/UI/AccessMatrix.php:539 includes/UI/DataTable.php:759 includes/UI/Pager.php:82 includes/UI/Pager.php:119 includes/UI/Pager.php:125 includes/UI/Pager.php:192 includes/UI/TreeTable.php:169 lib/rooster-admin/includes/Ui.php:2170 lib/rooster-admin/includes/Ui.php:3104
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"
 
 #. translators: %s: page number.
 #. translators: %s: a page number.
-#: includes/Events/Cards.php:425 includes/UI/AccessMatrix.php:342 includes/UI/AccessMatrix.php:548 includes/UI/DataTable.php:762 includes/UI/Pager.php:94 includes/UI/Pager.php:97 includes/UI/Pager.php:201 includes/UI/TreeTable.php:172 lib/rooster-admin/includes/Ui.php:1872 lib/rooster-admin/includes/Ui.php:2784
+#: includes/Events/Cards.php:425 includes/UI/AccessMatrix.php:342 includes/UI/AccessMatrix.php:548 includes/UI/DataTable.php:762 includes/UI/Pager.php:94 includes/UI/Pager.php:97 includes/UI/Pager.php:201 includes/UI/TreeTable.php:172 lib/rooster-admin/includes/Ui.php:2179 lib/rooster-admin/includes/Ui.php:3107
 #, php-format
 msgid "Page %s"
 msgstr "Σελίδα %s"
@@ -8939,9 +8941,10 @@ msgstr[1] "%s επιλογές"
 
 #. translators: %s: number of lessons and quizzes.
 #. translators: %s: how many destinations a menu item holds.
+#. translators: %s: how many items the picker lists.
 #. translators: %s: the number of items.
 #. translators: %s: number of ordering items.
-#: includes/Admin/Courses/CoursesPage.php:606 lib/rooster-admin/includes/Chrome.php:639 lib/rooster-admin/includes/Ui.php:1855 lib/rooster-admin/includes/Ui.php:2776 lib/rooster-admin/includes/Ui.php:2778 build/blocks/question/index.js:4
+#: includes/Admin/Courses/CoursesPage.php:606 lib/rooster-admin/includes/Chrome.php:639 lib/rooster-admin/includes/Ui.php:1884 lib/rooster-admin/includes/Ui.php:2162 lib/rooster-admin/includes/Ui.php:3099 lib/rooster-admin/includes/Ui.php:3101 build/blocks/question/index.js:4
 #, js-format, php-format
 msgid "%s item"
 msgid_plural "%s items"
@@ -10180,7 +10183,7 @@ msgstr "Δεν έχετε μάθημα ή οργανισμό για να στε�
 msgid "Also send it by e-mail"
 msgstr "Αποστολή και με e-mail"
 
-#: includes/Account/Render/Announcements.php:143 includes/Account/Render/ScopeForm.php:80 includes/Admin/CourseLearners/CourseLearnersPage.php:510 includes/Admin/FeedbackReportPage.php:180 lib/rooster-admin/includes/Filters.php:452 lib/rooster-admin/includes/Filters.php:453 lib/rooster-admin/includes/Filters.php:611 build/admin/course-builder-questions.js:18 build/admin/questions.js:41 build/blocks/question/index.js:57
+#: includes/Account/Render/Announcements.php:143 includes/Account/Render/ScopeForm.php:80 includes/Admin/CourseLearners/CourseLearnersPage.php:510 includes/Admin/FeedbackReportPage.php:180 lib/rooster-admin/includes/Fields.php:427 lib/rooster-admin/includes/Filters.php:452 lib/rooster-admin/includes/Filters.php:453 lib/rooster-admin/includes/Filters.php:616 build/admin/course-builder-questions.js:18 build/admin/questions.js:41 build/blocks/question/index.js:57
 msgid "To"
 msgstr "Προς"
 
@@ -10248,11 +10251,11 @@ msgstr "Όλοι οι οργανισμοί"
 msgid "Every course"
 msgstr "Όλα τα μαθήματα"
 
-#: includes/Account/Render/ScopeForm.php:72 lib/rooster-admin/includes/Filters.php:824
+#: includes/Account/Render/ScopeForm.php:72 lib/rooster-admin/includes/Filters.php:878
 msgid "This month"
 msgstr "Αυτός ο μήνας"
 
-#: includes/Account/Render/ScopeForm.php:73 lib/rooster-admin/includes/Filters.php:825
+#: includes/Account/Render/ScopeForm.php:73 lib/rooster-admin/includes/Filters.php:880
 msgid "Last month"
 msgstr "Προηγούμενος μήνας"
 
@@ -10260,15 +10263,15 @@ msgstr "Προηγούμενος μήνας"
 msgid "Last 30 days"
 msgstr "Τελευταίες 30 ημέρες"
 
-#: includes/Account/Render/ScopeForm.php:75 lib/rooster-admin/includes/Filters.php:826
+#: includes/Account/Render/ScopeForm.php:75 lib/rooster-admin/includes/Filters.php:881
 msgid "This year"
 msgstr "Φέτος"
 
-#: includes/Account/Render/ScopeForm.php:76 includes/Messages/Catalog.php:56 lib/rooster-admin/includes/Filters.php:497
+#: includes/Account/Render/ScopeForm.php:76 includes/Messages/Catalog.php:56 lib/rooster-admin/includes/Filters.php:482
 msgid "Custom"
 msgstr "Προσαρμοσμένο"
 
-#: includes/Account/Render/ScopeForm.php:79 includes/Admin/CourseLearners/CourseLearnersPage.php:509 includes/Admin/FeedbackReportPage.php:179 includes/Admin/FeedbackReportPage.php:397 includes/Admin/OrgTabs.php:1112 includes/Admin/OrgTabs.php:1171 includes/Admin/Persons/PersonPage.php:645 includes/Admin/Persons/PersonPage.php:723 includes/Admin/Persons/PersonPage.php:725 includes/Admin/Persons/PersonsPage.php:536 includes/Admin/Persons/TargetPersons.php:169 includes/Admin/Persons/TargetPersons.php:265 includes/Admin/Structure/UnitRolesPage.php:467 includes/Admin/Tables/UnitRolesTable.php:134 includes/Invitations/Panel.php:279 includes/Messages/CentreView.php:276 includes/Privacy/UserDataRegistry.php:293 lib/rooster-admin/includes/Filters.php:452 lib/rooster-admin/includes/Filters.php:453 lib/rooster-admin/includes/Filters.php:611 build/admin/course-builder-questions.js:18 build/admin/questions.js:41 build/blocks/question/index.js:57
+#: includes/Account/Render/ScopeForm.php:79 includes/Admin/CourseLearners/CourseLearnersPage.php:509 includes/Admin/FeedbackReportPage.php:179 includes/Admin/FeedbackReportPage.php:397 includes/Admin/OrgTabs.php:1112 includes/Admin/OrgTabs.php:1171 includes/Admin/Persons/PersonPage.php:645 includes/Admin/Persons/PersonPage.php:723 includes/Admin/Persons/PersonPage.php:725 includes/Admin/Persons/PersonsPage.php:536 includes/Admin/Persons/TargetPersons.php:169 includes/Admin/Persons/TargetPersons.php:265 includes/Admin/Structure/UnitRolesPage.php:467 includes/Admin/Tables/UnitRolesTable.php:134 includes/Invitations/Panel.php:279 includes/Messages/CentreView.php:276 includes/Privacy/UserDataRegistry.php:293 lib/rooster-admin/includes/Fields.php:427 lib/rooster-admin/includes/Filters.php:452 lib/rooster-admin/includes/Filters.php:453 lib/rooster-admin/includes/Filters.php:616 build/admin/course-builder-questions.js:18 build/admin/questions.js:41 build/blocks/question/index.js:57
 msgid "From"
 msgstr "Από"
 
@@ -11060,7 +11063,7 @@ msgid "end of the course"
 msgstr "τέλος του μαθήματος"
 
 #. translators: %s: the product's name.
-#: includes/Account/AccountMenu.php:195 includes/Admin/Home/MoreCard.php:72 includes/Admin/Home/TrialCard.php:121 includes/Admin/Home/TrialCard.php:142 includes/Admin/Home/TrialCard.php:304 includes/Admin/Home/TrialCard.php:398 includes/Admin/Home/TrialCard.php:435 includes/Blocks/Render/Account.php:323 includes/Blocks/Render/OrgAnswers.php:255 includes/Display/Render/CourseFiles.php:96 includes/Events/CalendarLinks.php:256 includes/S1b/CourseFront.php:119 includes/UI/TreeTable.php:515 lib/rooster-admin/includes/Chrome.php:315 lib/rooster-admin/includes/Chrome.php:457 lib/rooster-admin/includes/Chrome.php:487 lib/rooster-admin/includes/Chrome.php:499 lib/rooster-admin/includes/Chrome.php:500 lib/rooster-admin/includes/Chrome.php:1201 lib/rooster-admin/includes/Feedback.php:182 lib/rooster-admin/includes/Guidance.php:230 lib/rooster-admin/includes/helpers.php:305 lib/rooster-admin/includes/HomePage.php:382 lib/rooster-admin/includes/HomePage.php:387 lib/rooster-admin/includes/Ui.php:143
+#: includes/Account/AccountMenu.php:195 includes/Admin/Home/MoreCard.php:72 includes/Admin/Home/TrialCard.php:121 includes/Admin/Home/TrialCard.php:142 includes/Admin/Home/TrialCard.php:304 includes/Admin/Home/TrialCard.php:398 includes/Admin/Home/TrialCard.php:435 includes/Blocks/Render/Account.php:323 includes/Blocks/Render/OrgAnswers.php:255 includes/Display/Render/CourseFiles.php:96 includes/Events/CalendarLinks.php:256 includes/S1b/CourseFront.php:119 includes/UI/TreeTable.php:515 lib/rooster-admin/includes/Chrome.php:315 lib/rooster-admin/includes/Chrome.php:457 lib/rooster-admin/includes/Chrome.php:487 lib/rooster-admin/includes/Chrome.php:499 lib/rooster-admin/includes/Chrome.php:500 lib/rooster-admin/includes/Chrome.php:1201 lib/rooster-admin/includes/Feedback.php:182 lib/rooster-admin/includes/Guidance.php:230 lib/rooster-admin/includes/helpers.php:317 lib/rooster-admin/includes/HomePage.php:382 lib/rooster-admin/includes/HomePage.php:387 lib/rooster-admin/includes/Ui.php:156
 msgid "(opens in a new tab)"
 msgstr "(ανοίγει σε νέα καρτέλα)"
 
@@ -12014,7 +12017,7 @@ msgstr "Συνεδρία"
 msgid "Placement"
 msgstr "Τοποθέτηση"
 
-#: includes/Admin/LiveCourseBox.php:175 includes/Admin/MA/Tables/PointsLedgerTable.php:78 includes/Admin/Tables/LiveSessionsTable.php:156 includes/Admin/Venues/VenuesPage.php:431 includes/Events/Cards.php:73 includes/Live/Calendar/CalendarAssets.php:310 build/admin/course-builder-settings-live.js:10
+#: includes/Admin/LiveCourseBox.php:175 includes/Admin/MA/Tables/PointsLedgerTable.php:78 includes/Admin/Tables/LiveSessionsTable.php:156 includes/Admin/Venues/VenuesPage.php:431 includes/Events/Cards.php:73 includes/Live/Calendar/CalendarAssets.php:310 lib/rooster-calendar/includes/Assets.php:298 build/admin/course-builder-settings-live.js:10
 msgid "When"
 msgstr "Πότε"
 
@@ -12169,7 +12172,7 @@ msgstr "Αντιγράφει τον σύνδεσμο συμμετοχής της
 msgid "Copy join link"
 msgstr "Αντιγραφή συνδέσμου συμμετοχής"
 
-#: includes/Admin/LivePage.php:865 includes/Admin/Tables/LiveSessionsTable.php:564 includes/Commerce/WooCommerce/BuyerView.php:345 includes/Events/CalendarLinks.php:125 includes/Events/CalendarLinks.php:138 includes/Live/Calendar/CalendarAssets.php:303
+#: includes/Admin/LivePage.php:865 includes/Admin/Tables/LiveSessionsTable.php:564 includes/Commerce/WooCommerce/BuyerView.php:345 includes/Events/CalendarLinks.php:125 includes/Events/CalendarLinks.php:138 includes/Live/Calendar/CalendarAssets.php:303 lib/rooster-calendar/includes/Assets.php:295
 msgid "Add to calendar"
 msgstr "Προσθήκη στο ημερολόγιο"
 
@@ -12303,7 +12306,7 @@ msgstr "μήνα(-ες)"
 msgid "Up to every 90 days, 12 weeks or 3 months (the limits Zoom shares)."
 msgstr "Έως κάθε 90 ημέρες, 12 εβδομάδες ή 3 μήνες (τα όρια που ισχύουν και στο Zoom)."
 
-#: includes/Admin/LivePage.php:1365 includes/Admin/LivePage.php:1393 includes/Admin/MA/PointsPage.php:134 includes/Admin/MA/PointsPage.php:135 includes/Blocks/Render/OrgAssessments.php:471 includes/Blocks/Render/OrgAssessments.php:687 includes/Live/MaterialQr/MaterialQrCard.php:134 includes/Messages/CentreView.php:226 lib/rooster-admin/includes/SettingsScreen.php:609 lib/rooster-admin/includes/States.php:154 build/admin/course-builder-moderation.js:10 build/admin/course-builder-settings-access.js:1
+#: includes/Admin/LivePage.php:1365 includes/Admin/LivePage.php:1393 includes/Admin/MA/PointsPage.php:134 includes/Admin/MA/PointsPage.php:135 includes/Blocks/Render/OrgAssessments.php:471 includes/Blocks/Render/OrgAssessments.php:687 includes/Live/MaterialQr/MaterialQrCard.php:134 includes/Messages/CentreView.php:226 lib/rooster-admin/includes/SettingsScreen.php:630 lib/rooster-admin/includes/States.php:154 build/admin/course-builder-moderation.js:10 build/admin/course-builder-settings-access.js:1
 msgid "On"
 msgstr "Ενεργό"
 
@@ -13078,7 +13081,7 @@ msgstr "Ακύρωση πακέτου"
 msgid "While the plan is lapsed, a job-role change cannot bring the plan's courses back: they are suspended again at once."
 msgstr "Όσο το πακέτο έχει λήξει, μια αλλαγή ειδικότητας δεν μπορεί να επαναφέρει τα μαθήματα του πακέτου: αναστέλλονται ξανά αμέσως."
 
-#: includes/Admin/Plans/OrgPlanTab.php:411 includes/Admin/Tables/PlanAssignmentsTable.php:208 includes/Commerce/WooCommerce/ProductPanel.php:274 includes/Commerce/WooCommerce/SellBox.php:272 includes/S1b/PortalPlan.php:118
+#: includes/Admin/Plans/OrgPlanTab.php:411 includes/Admin/Tables/PlanAssignmentsTable.php:208 includes/Commerce/WooCommerce/ProductPanel.php:274 includes/Commerce/WooCommerce/SellBox.php:272 includes/S1b/PortalPlan.php:118 lib/rooster-calendar/includes/Assets.php:280
 msgid "No end"
 msgstr "Χωρίς λήξη"
 
@@ -14285,7 +14288,8 @@ msgstr[0] "%1$s, %2$s φορά"
 msgstr[1] "%1$s, %2$s φορές"
 
 #. translators: 1: recurrence, 2: last date.
-#: includes/Blocks/LiveMarkup.php:330
+#. translators: 1: what runs, 2: the hour it stops.
+#: includes/Blocks/LiveMarkup.php:330 lib/rooster-admin/includes/Ui.php:4178
 #, php-format
 msgid "%1$s, until %2$s"
 msgstr "%1$s, έως %2$s"
@@ -14322,7 +14326,7 @@ msgstr "Ανοιχτή: συμμετάσχετε τώρα"
 
 #. translators: %s: number of days.
 #. translators: %s: a number of days ("7 days": seen in the last 7 days).
-#: includes/Blocks/LiveMarkup.php:389 includes/Messages/Reminders.php:221 lib/rooster-admin/includes/Filters.php:834
+#: includes/Blocks/LiveMarkup.php:389 includes/Messages/Reminders.php:221 lib/rooster-admin/includes/Filters.php:903
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -14497,15 +14501,15 @@ msgstr "Η επόμενη ερώτησή σας είναι έτοιμη."
 msgid "Next question"
 msgstr "Επόμενη ερώτηση"
 
-#: includes/Blocks/QuizStep.php:366 lib/rooster-admin/includes/Ui.php:3563
+#: includes/Blocks/QuizStep.php:366 lib/rooster-admin/includes/Ui.php:3960
 msgid "Finish"
 msgstr "Ολοκλήρωση"
 
-#: includes/Admin/MA/SettingsCards.php:85 includes/Admin/OrgWizardPage.php:332 includes/Admin/OrgWizardPage.php:453 includes/Admin/SurveyWizard.php:310 includes/Blocks/QuizStep.php:366 includes/Blocks/Render/MarkComplete.php:217 includes/Learn/QaView.php:306 includes/Live/Calendar/CalendarAssets.php:249 lib/rooster-admin/includes/Ui.php:3562
+#: includes/Admin/MA/SettingsCards.php:85 includes/Admin/OrgWizardPage.php:332 includes/Admin/OrgWizardPage.php:453 includes/Admin/SurveyWizard.php:310 includes/Blocks/QuizStep.php:366 includes/Blocks/Render/MarkComplete.php:217 includes/Learn/QaView.php:306 includes/Live/Calendar/CalendarAssets.php:249 lib/rooster-admin/includes/Ui.php:3959 lib/rooster-calendar/includes/Assets.php:245
 msgid "Next"
 msgstr "Επόμενο"
 
-#: includes/Blocks/QuizStep.php:368 includes/Blocks/Render/MarkComplete.php:217 includes/Learn/QaView.php:303 includes/Live/Calendar/CalendarAssets.php:248
+#: includes/Blocks/QuizStep.php:368 includes/Blocks/Render/MarkComplete.php:217 includes/Learn/QaView.php:303 includes/Live/Calendar/CalendarAssets.php:248 lib/rooster-calendar/includes/Assets.php:244
 msgid "Previous"
 msgstr "Προηγούμενο"
 
@@ -14736,7 +14740,8 @@ msgid "Their answers"
 msgstr "Οι απαντήσεις τους"
 
 #. translators: 1: opening date and time, 2: closing date and time.
-#: includes/Blocks/Render/OrgAssessments.php:517
+#. translators: 1: the first category of a band, 2: its last ("3 Dec to 5 Dec").
+#: includes/Blocks/Render/OrgAssessments.php:517 lib/rooster-admin/includes/Ui.php:3519
 #, php-format
 msgid "%1$s to %2$s"
 msgstr "%1$s έως %2$s"
@@ -15202,7 +15207,7 @@ msgstr[1] "%d πληρωμένες θέσεις μαθημάτων δόθηκα�
 msgid "See the sales"
 msgstr "Προβολή πωλήσεων"
 
-#: includes/Commerce/WooCommerce/OversoldNotice.php:103 lib/rooster-admin/includes/Chrome.php:1195 lib/rooster-admin/includes/Ui.php:259 build/admin/course-builder.js:3 build/admin/org-builder.js:63 build/admin/org-builder.js:94 build/admin/questions.js:20
+#: includes/Commerce/WooCommerce/OversoldNotice.php:103 lib/rooster-admin/includes/Chrome.php:1195 lib/rooster-admin/includes/Ui.php:272 build/admin/course-builder.js:3 build/admin/org-builder.js:63 build/admin/org-builder.js:94 build/admin/questions.js:20
 msgid "Dismiss"
 msgstr "Απόρριψη"
 
@@ -15322,7 +15327,7 @@ msgstr "Σημάνσεις"
 msgid "Any state"
 msgstr "Οποιαδήποτε κατάσταση"
 
-#: includes/Commerce/WooCommerce/SalesTable.php:101 includes/Invitations/InviteesTable.php:86 includes/Newsletter/blocks/rooster-lms-events/options.php:73 includes/Newsletter/blocks/rooster-lms-events/options.php:83 lib/rooster-admin/includes/Filters.php:349 lib/rooster-admin/includes/Filters.php:355 lib/rooster-admin/includes/Filters.php:473 lib/rooster-admin/includes/Filters.php:564 lib/rooster-admin/includes/Filters.php:648 build/blocks/events/index.js:1
+#: includes/Commerce/WooCommerce/SalesTable.php:101 includes/Invitations/InviteesTable.php:86 includes/Newsletter/blocks/rooster-lms-events/options.php:73 includes/Newsletter/blocks/rooster-lms-events/options.php:83 lib/rooster-admin/includes/Filters.php:349 lib/rooster-admin/includes/Filters.php:355 lib/rooster-admin/includes/Filters.php:473 lib/rooster-admin/includes/Filters.php:569 lib/rooster-admin/includes/Filters.php:653 build/blocks/events/index.js:1
 msgid "Any"
 msgstr "Οποιαδήποτε"
 
@@ -15955,7 +15960,7 @@ msgstr "Ενός οργανισμού"
 msgid "All the viewer may see"
 msgstr "Όλα όσα μπορεί να δει ο τρέχων χρήστης"
 
-#: includes/Admin/Questions/QuestionsPage.php:277 includes/Display/CataloguePanel.php:542 includes/Elementor/ControlMap.php:388 includes/Elementor/ControlMap.php:444 includes/Elementor/ControlMap.php:457 includes/Elementor/ControlMap.php:477 includes/Elementor/ControlMap.php:602 includes/Invitations/Panel.php:281 includes/Live/Calendar/CalendarAssets.php:254 includes/Newsletter/blocks/rooster-lms-events/options.php:95 build/blocks/course-grid/index.js:2 build/blocks/course-points/index.js:1 build/blocks/events/index.js:1 build/blocks/faq/index.js:1 build/blocks/live-sessions/index.js:1 build/blocks/person-groups/index.js:6 build/blocks/persons/index.js:6
+#: includes/Admin/Questions/QuestionsPage.php:277 includes/Display/CataloguePanel.php:542 includes/Elementor/ControlMap.php:388 includes/Elementor/ControlMap.php:444 includes/Elementor/ControlMap.php:457 includes/Elementor/ControlMap.php:477 includes/Elementor/ControlMap.php:602 includes/Invitations/Panel.php:281 includes/Live/Calendar/CalendarAssets.php:254 includes/Newsletter/blocks/rooster-lms-events/options.php:95 lib/rooster-calendar/includes/Assets.php:250 build/blocks/course-grid/index.js:2 build/blocks/course-points/index.js:1 build/blocks/events/index.js:1 build/blocks/faq/index.js:1 build/blocks/live-sessions/index.js:1 build/blocks/person-groups/index.js:6 build/blocks/persons/index.js:6
 msgid "List"
 msgstr "Λίστα"
 
@@ -16510,7 +16515,7 @@ msgstr "Να σταλεί τώρα αυτή η πρόσκληση σε %s άτο
 msgid "Sending: the e-mails go out in the next minutes."
 msgstr "Αποστολή: τα e-mail φεύγουν μέσα στα επόμενα λεπτά."
 
-#: includes/Admin/OrgOfferings.php:397 includes/Admin/Tables/InvitationsTable.php:647 includes/Invitations/Panel.php:307 includes/Live/Lesson/RosterView.php:96 lib/rooster-admin/includes/Guidance.php:426
+#: includes/Admin/OrgOfferings.php:397 includes/Admin/Tables/InvitationsTable.php:647 includes/Invitations/Panel.php:307 includes/Live/Lesson/RosterView.php:96 lib/rooster-admin/includes/Guidance.php:429
 msgid "Export CSV"
 msgstr "Εξαγωγή CSV"
 
@@ -16550,7 +16555,7 @@ msgstr "προσκλήθηκαν"
 msgid "E-mail to earlier learners"
 msgstr "E-mail σε προηγούμενους εκπαιδευόμενους"
 
-#: includes/Admin/Courses/CoursesTree.php:929 includes/Admin/Lessons/LessonRows.php:125 includes/Admin/Tables/InvitationsTable.php:343 includes/CourseBuilder/Portal/TeachingList.php:223 includes/Invitations/Panel.php:321 includes/Newsletter/EventsBlock.php:342 lib/rooster-admin/includes/States.php:157 build/admin/course-builder.js:5
+#: includes/Admin/Courses/CoursesTree.php:929 includes/Admin/Lessons/LessonRows.php:125 includes/Admin/Tables/InvitationsTable.php:343 includes/CourseBuilder/Portal/TeachingList.php:223 includes/Invitations/Panel.php:321 includes/Newsletter/EventsBlock.php:342 lib/rooster-admin/includes/States.php:157 lib/rooster-admin/includes/Ui.php:4081 build/admin/course-builder.js:5
 msgid "Scheduled"
 msgstr "Προγραμματισμένη"
 
@@ -17739,7 +17744,7 @@ msgstr "Αναζήτηση ειδοποιήσεων"
 msgid "On their event"
 msgstr "Με το συμβάν τους"
 
-#: includes/Live/Calendar/CalendarAssets.php:256 includes/Messages/CentreView.php:222
+#: includes/Live/Calendar/CalendarAssets.php:256 includes/Messages/CentreView.php:222 lib/rooster-calendar/includes/Assets.php:252
 msgid "Timed"
 msgstr "Με χρονισμό"
 
@@ -19237,7 +19242,7 @@ msgstr "Φιλτράρισμα κατά μορφή, ημερομηνία και 
 msgid "Format"
 msgstr "Μορφή"
 
-#: includes/Events/Cards.php:385 includes/Live/Calendar/CalendarAssets.php:250 includes/S1b/Catalogue.php:270 build/blocks/events/index.js:1
+#: includes/Events/Cards.php:385 includes/Live/Calendar/CalendarAssets.php:250 includes/S1b/Catalogue.php:270 lib/rooster-calendar/includes/Assets.php:246 build/blocks/events/index.js:1
 msgid "Month"
 msgstr "Μήνας"
 
@@ -20507,11 +20512,11 @@ msgstr "Απλό"
 msgid "Text alignment"
 msgstr "Στοίχιση κειμένου"
 
-#: includes/Events/CalendarLinks.php:118 includes/Events/CalendarLinks.php:155 includes/Live/Calendar/CalendarAssets.php:313 includes/Newsletter/EventsBlock.php:599
+#: includes/Events/CalendarLinks.php:118 includes/Events/CalendarLinks.php:155 includes/Live/Calendar/CalendarAssets.php:313 includes/Newsletter/EventsBlock.php:599 lib/rooster-calendar/includes/Assets.php:300
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: includes/Events/CalendarLinks.php:119 includes/Events/CalendarLinks.php:157 includes/Live/Calendar/CalendarAssets.php:314 includes/Newsletter/EventsBlock.php:600
+#: includes/Events/CalendarLinks.php:119 includes/Events/CalendarLinks.php:157 includes/Live/Calendar/CalendarAssets.php:314 includes/Newsletter/EventsBlock.php:600 lib/rooster-calendar/includes/Assets.php:301
 msgid "Outlook.com"
 msgstr "Outlook.com"
 
@@ -20563,11 +20568,11 @@ msgid_plural "%s more dates"
 msgstr[0] "%s ακόμη ημερομηνία"
 msgstr[1] "%s ακόμη ημερομηνίες"
 
-#: includes/Events/Cards.php:332 lib/rooster-admin/includes/Filters.php:518
+#: includes/Events/Cards.php:332 lib/rooster-admin/includes/Fields.php:506 lib/rooster-admin/includes/Filters.php:503 lib/rooster-admin/table-engine.php:316
 msgid "Previous month"
 msgstr "Προηγούμενος μήνας"
 
-#: includes/Events/Cards.php:335 lib/rooster-admin/includes/Filters.php:518
+#: includes/Events/Cards.php:335 lib/rooster-admin/includes/Fields.php:506 lib/rooster-admin/includes/Filters.php:503 lib/rooster-admin/includes/Filters.php:879 lib/rooster-admin/table-engine.php:317
 msgid "Next month"
 msgstr "Επόμενος μήνας"
 
@@ -23832,7 +23837,7 @@ msgid_plural "Nothing was saved: %s members also belong to another organisation.
 msgstr[0] "Δεν αποθηκεύτηκε τίποτα: %s μέλος ανήκει και σε άλλον οργανισμό."
 msgstr[1] "Δεν αποθηκεύτηκε τίποτα: %s μέλη ανήκουν και σε άλλον οργανισμό."
 
-#: includes/Admin/MA/Tables/AssignmentQueueTable.php:214 includes/Admin/OrgDeletePage.php:104 includes/Admin/ReportPage.php:208 includes/Admin/ReportPage.php:231 includes/Admin/Tables/InvitationsTable.php:642 includes/Admin/Tables/QuizzesTable.php:145 includes/Live/Calendar/CalendarAssets.php:296 build/admin/course-builder-curriculum.js:10 build/admin/course-builder-curriculum.js:29 build/admin/course-builder-lesson.js:8 build/admin/course-builder-settings-people.js:1 build/admin/org-builder-ui.js:32 build/admin/questions.js:55 build/admin/questions.js:67
+#: includes/Admin/MA/Tables/AssignmentQueueTable.php:214 includes/Admin/OrgDeletePage.php:104 includes/Admin/ReportPage.php:208 includes/Admin/ReportPage.php:231 includes/Admin/Tables/InvitationsTable.php:642 includes/Admin/Tables/QuizzesTable.php:145 includes/Live/Calendar/CalendarAssets.php:296 lib/rooster-calendar/includes/Assets.php:291 build/admin/course-builder-curriculum.js:10 build/admin/course-builder-curriculum.js:29 build/admin/course-builder-lesson.js:8 build/admin/course-builder-settings-people.js:1 build/admin/org-builder-ui.js:32 build/admin/questions.js:55 build/admin/questions.js:67
 msgctxt "action"
 msgid "Open"
 msgstr "Άνοιγμα"
@@ -25686,7 +25691,7 @@ msgstr "Ρυθμίστε τον οργανισμό σας"
 #. translators: 1: steps done, 2: all steps.
 #. translators: 1: a column, 2: a row.
 #. translators: 1: steps done; 2: all steps.
-#: includes/Admin/Lessons/LessonRows.php:374 includes/Admin/Quizzes/QuizList.php:673 includes/Admin/Quizzes/QuizList.php:847 includes/Admin/Quizzes/QuizList.php:902 includes/Blocks/Render/OrgDashboard.php:206 lib/rooster-admin/includes/Ui.php:2613 build/admin/org-builder.js:59
+#: includes/Admin/Lessons/LessonRows.php:374 includes/Admin/Quizzes/QuizList.php:673 includes/Admin/Quizzes/QuizList.php:847 includes/Admin/Quizzes/QuizList.php:902 includes/Blocks/Render/OrgDashboard.php:206 lib/rooster-admin/includes/Ui.php:2936 build/admin/org-builder.js:59
 #, php-format, js-format
 msgid "%1$s of %2$s"
 msgstr "%1$s από %2$s"
@@ -26395,7 +26400,7 @@ msgstr "Επιστροφή στα επίπεδα…"
 msgid "Use unit types…"
 msgstr "Χρήση τύπων μονάδων…"
 
-#: lib/rooster-admin/includes/Filters.php:517 build/admin/org-builder-panels.js:11
+#: lib/rooster-admin/includes/Fields.php:505 lib/rooster-admin/includes/Filters.php:502 build/admin/org-builder-panels.js:11
 msgid "Presets"
 msgstr "Προεπιλογές"
 
@@ -27244,7 +27249,7 @@ msgstr "Σύμπτυξη έως το επίπεδο…"
 msgid "Undo (Ctrl+Z)"
 msgstr "Αναίρεση (Ctrl+Z)"
 
-#: includes/Admin/CertificateTemplatesPage.php:362 includes/Admin/Courses/CoursesPage.php:271 includes/Admin/Courses/CoursesPage.php:339 includes/Admin/Home/data/cards/orgs.php:208 includes/Admin/Lessons/LessonsPage.php:466 includes/Admin/Lessons/LessonsPage.php:836 includes/Admin/Lessons/LessonsPage.php:954 includes/Admin/MA/Screen.php:60 includes/Admin/OrgWizardPage.php:1069 includes/UI/TreeTable.php:548 lib/rooster-admin/includes/Chrome.php:1217 lib/rooster-admin/includes/States.php:120 lib/rooster-admin/includes/Ui.php:790 build/admin/course-builder-lesson-app.js:4 build/admin/course-builder.js:3 build/admin/course-builder.js:5 build/admin/org-builder.js:63 build/admin/portal-content-editor.js:3 build/admin/questions.js:20 build/admin/questions.js:45 build/admin/questions.js:54 build/admin/skills.js:2
+#: includes/Admin/CertificateTemplatesPage.php:362 includes/Admin/Courses/CoursesPage.php:271 includes/Admin/Courses/CoursesPage.php:339 includes/Admin/Home/data/cards/orgs.php:208 includes/Admin/Lessons/LessonsPage.php:466 includes/Admin/Lessons/LessonsPage.php:836 includes/Admin/Lessons/LessonsPage.php:954 includes/Admin/MA/Screen.php:60 includes/Admin/OrgWizardPage.php:1069 includes/UI/TreeTable.php:548 lib/rooster-admin/includes/Chrome.php:1219 lib/rooster-admin/includes/States.php:120 lib/rooster-admin/includes/Ui.php:853 build/admin/course-builder-lesson-app.js:4 build/admin/course-builder.js:3 build/admin/course-builder.js:5 build/admin/org-builder.js:63 build/admin/portal-content-editor.js:3 build/admin/questions.js:20 build/admin/questions.js:45 build/admin/questions.js:54 build/admin/skills.js:2
 msgid "Undo"
 msgstr "Αναίρεση"
 
@@ -27916,7 +27921,7 @@ msgstr[1] "%s άτομα"
 #. translators: %s: what the actions act on (a row's name: "Lesson 3").
 #. translators: %s: section or lesson title.
 #. translators: %s: unit name.
-#: includes/UI/TreeTable.php:514 lib/rooster-admin/includes/Ui.php:1563 build/admin/course-builder-curriculum.js:5 build/admin/course-builder-curriculum.js:6 build/admin/course-builder-curriculum.js:7 build/admin/course-builder-lesson.js:3 build/admin/course-builder-lesson.js:4 build/admin/course-builder-lesson.js:5 build/admin/org-builder.js:70 build/admin/org-builder.js:97
+#: includes/UI/TreeTable.php:514 lib/rooster-admin/includes/Ui.php:1626 build/admin/course-builder-curriculum.js:5 build/admin/course-builder-curriculum.js:6 build/admin/course-builder-curriculum.js:7 build/admin/course-builder-lesson.js:3 build/admin/course-builder-lesson.js:4 build/admin/course-builder-lesson.js:5 build/admin/org-builder.js:70 build/admin/org-builder.js:97
 #, js-format, php-format
 msgid "Actions for %s"
 msgstr "Ενέργειες: %s"
@@ -29082,7 +29087,7 @@ msgstr "E-mail επικοινωνίας (δεν εμφανίζεται ποτέ)
 msgid "Agreed to be shown on"
 msgstr "Συμφώνησε να εμφανίζεται στις"
 
-#: includes/Admin/Persons/PersonPage.php:848 includes/Live/Calendar/CalendarAssets.php:247 lib/rooster-admin/includes/Filters.php:822
+#: includes/Admin/Persons/PersonPage.php:848 includes/Live/Calendar/CalendarAssets.php:247 lib/rooster-admin/includes/Filters.php:870 lib/rooster-admin/includes/Filters.php:875 lib/rooster-admin/includes/Ui.php:4228 lib/rooster-calendar/includes/Assets.php:243
 msgid "Today"
 msgstr "Σήμερα"
 
@@ -33539,7 +33544,7 @@ msgstr[1] "%s έμειναν ως είχαν (ήδη διακομμένες ή �
 msgid "Portal tabs"
 msgstr "Καρτέλες πύλης"
 
-#: includes/Admin/OrgTabs.php:1701 includes/Admin/SettingsPage.php:939 includes/Admin/SettingsPage.php:951 includes/S1r/AdminPage.php:653 lib/rooster-admin/includes/Guidance.php:306
+#: includes/Admin/OrgTabs.php:1701 includes/Admin/SettingsPage.php:939 includes/Admin/SettingsPage.php:951 includes/S1r/AdminPage.php:653 lib/rooster-admin/includes/Guidance.php:309
 msgid "Always shown"
 msgstr "Εμφανίζεται πάντα"
 
@@ -33711,7 +33716,7 @@ msgstr "Δεν υπάρχει πρόσκληση RSVP αυτής της ενότ
 msgid "Every subscriber gets personal answer buttons of this invitation; people not on it yet are added when the newsletter is sent (source \"Newsletter list\"). Its answers show in the invitation's report."
 msgstr "Κάθε συνδρομητής λαμβάνει προσωπικά κουμπιά απάντησης αυτής της πρόσκλησης· όσοι δεν είναι ακόμη σε αυτήν προστίθενται κατά την αποστολή του newsletter (πηγή «Λίστα Newsletter»). Οι απαντήσεις εμφανίζονται στην αναφορά της πρόσκλησης."
 
-#: includes/Import/PreviewLabels.php:362 includes/Newsletter/blocks/rooster-lms-events/options.php:63
+#: includes/Import/PreviewLabels.php:362 includes/Newsletter/blocks/rooster-lms-events/options.php:63 lib/rooster-calendar/includes/Assets.php:255 lib/rooster-calendar/includes/Assets.php:302
 msgid "Events"
 msgstr "Εκδηλώσεις"
 
@@ -33889,7 +33894,7 @@ msgstr "Πρώτη ημερομηνία"
 msgid "A session chooses its template in its own \"Certificate of attendance\" card."
 msgstr "Κάθε συνεδρία επιλέγει το πρότυπό της στη δική της κάρτα «Βεβαίωση παρακολούθησης»."
 
-#: includes/Admin/Home/data/capabilities.php:258 includes/Admin/Home/data/cards/live.php:73 includes/Admin/LivePage.php:366 includes/Live/Calendar/CalendarAssets.php:275 includes/Live/Calendar/CalendarMarkup.php:55 build/blocks/events/index.js:1
+#: includes/Admin/Home/data/capabilities.php:258 includes/Admin/Home/data/cards/live.php:73 includes/Admin/LivePage.php:366 includes/Live/Calendar/CalendarAssets.php:275 includes/Live/Calendar/CalendarMarkup.php:55 lib/rooster-admin/includes/Ui.php:4029 lib/rooster-calendar/includes/Assets.php:271 lib/rooster-calendar/includes/Markup.php:64 build/blocks/events/index.js:1
 msgid "Calendar"
 msgstr "Ημερολόγιο"
 
@@ -33977,7 +33982,7 @@ msgstr "Φιλτράρισμα του ημερολογίου"
 msgid "Show cancelled"
 msgstr "Εμφάνιση ακυρωμένων"
 
-#: includes/Admin/LiveCalendarTab.php:189 includes/Live/Calendar/CalendarAssets.php:285
+#: includes/Admin/LiveCalendarTab.php:189 includes/Live/Calendar/CalendarAssets.php:285 lib/rooster-calendar/includes/Assets.php:283
 msgid "Colour by"
 msgstr "Χρώμα ανά"
 
@@ -34168,53 +34173,54 @@ msgstr "Παρακολούθηση ζωντανών εκδηλώσεων"
 msgid "Course completion"
 msgstr "Ολοκλήρωση μαθήματος"
 
-#: includes/Live/Calendar/CalendarAssets.php:251 build/blocks/events/index.js:1
+#: includes/Live/Calendar/CalendarAssets.php:251 lib/rooster-calendar/includes/Assets.php:247 build/blocks/events/index.js:1
 msgid "Week"
 msgstr "Εβδομάδα"
 
-#: includes/Live/Calendar/CalendarAssets.php:252
+#: includes/Live/Calendar/CalendarAssets.php:252 lib/rooster-calendar/includes/Assets.php:248
 msgctxt "abbreviation of week"
 msgid "Wk"
 msgstr "Εβδ"
 
-#: includes/Live/Calendar/CalendarAssets.php:253 build/blocks/events/index.js:1
+#: includes/Live/Calendar/CalendarAssets.php:253 lib/rooster-calendar/includes/Assets.php:249 build/blocks/events/index.js:1
 msgid "Day"
 msgstr "Ημέρα"
 
-#: includes/Live/Calendar/CalendarAssets.php:255
+#: includes/Live/Calendar/CalendarAssets.php:255 lib/rooster-calendar/includes/Assets.php:251
 msgid "All day"
 msgstr "Ολοήμερο"
 
-#: includes/Live/Calendar/CalendarAssets.php:260
+#: includes/Live/Calendar/CalendarAssets.php:260 lib/rooster-calendar/includes/Assets.php:256
 msgid "Change the view"
 msgstr "Αλλαγή προβολής"
 
 #. translators: %s: the period shown (month, week or day).
-#: includes/Live/Calendar/CalendarAssets.php:263
+#: includes/Live/Calendar/CalendarAssets.php:263 lib/rooster-calendar/includes/Assets.php:259
 #, php-format
 msgid "Previous %s"
 msgstr "Προηγούμενη περίοδος: %s"
 
 #. translators: %s: the period shown (month, week or day).
-#: includes/Live/Calendar/CalendarAssets.php:265
+#: includes/Live/Calendar/CalendarAssets.php:265 lib/rooster-calendar/includes/Assets.php:261
 #, php-format
 msgid "Next %s"
 msgstr "Επόμενη περίοδος: %s"
 
 #. translators: %s: the period shown (month, week or day).
-#: includes/Live/Calendar/CalendarAssets.php:267
+#: includes/Live/Calendar/CalendarAssets.php:267 lib/rooster-calendar/includes/Assets.php:263
 #, php-format
 msgid "This %s"
 msgstr "Τρέχουσα περίοδος: %s"
 
 #. translators: %s: a date.
-#: includes/Live/Calendar/CalendarAssets.php:269
+#: includes/Live/Calendar/CalendarAssets.php:269 lib/rooster-calendar/includes/Assets.php:265
 #, php-format
 msgid "Go to %s"
 msgstr "Μετάβαση σε %s"
 
 #. translators: %d: number of further sessions on that day.
-#: includes/Live/Calendar/CalendarAssets.php:271
+#. translators: %d: the number of further events on that day.
+#: includes/Live/Calendar/CalendarAssets.php:271 lib/rooster-calendar/includes/Assets.php:267
 #, php-format
 msgid "+%d more"
 msgstr "+%d ακόμη"
@@ -34225,7 +34231,7 @@ msgstr "+%d ακόμη"
 msgid "Show %d more sessions"
 msgstr "Εμφάνιση %d ακόμη συνεδριών"
 
-#: includes/Live/Calendar/CalendarAssets.php:276 includes/Live/Calendar/CalendarMarkup.php:58
+#: includes/Live/Calendar/CalendarAssets.php:276 includes/Live/Calendar/CalendarMarkup.php:58 lib/rooster-calendar/includes/Assets.php:272 lib/rooster-calendar/includes/Markup.php:67
 msgid "Skip the calendar"
 msgstr "Παράλειψη του ημερολογίου"
 
@@ -34235,7 +34241,7 @@ msgstr "Παράλειψη του ημερολογίου"
 msgid "%1$s: %2$d live sessions"
 msgstr "%1$s: %2$d ζωντανές συνεδρίες"
 
-#: includes/Live/Calendar/CalendarAssets.php:280
+#: includes/Live/Calendar/CalendarAssets.php:280 lib/rooster-calendar/includes/Assets.php:276
 msgid "The calendar could not load these dates."
 msgstr "Το ημερολόγιο δεν μπόρεσε να φορτώσει αυτές τις ημερομηνίες."
 
@@ -34247,7 +34253,7 @@ msgstr "Εμφανίζονται μόνο οι πρώτες 1.000 ημερομη
 msgid "Dates are scheduled up to 18 months ahead."
 msgstr "Οι ημερομηνίες προγραμματίζονται έως 18 μήνες μπροστά."
 
-#: includes/Live/Calendar/CalendarAssets.php:284
+#: includes/Live/Calendar/CalendarAssets.php:284 lib/rooster-calendar/includes/Assets.php:282
 msgid "Legend"
 msgstr "Υπόμνημα"
 
@@ -34256,20 +34262,23 @@ msgid "No category colour"
 msgstr "Χωρίς χρώμα κατηγορίας"
 
 #. translators: %s: time zone name.
+#. translators: %s: a time zone's name.
 #. translators: %s: the site's time zone ("Europe/Athens").
-#: includes/Live/Calendar/CalendarAssets.php:291 build/admin/course-builder-curriculum.js:32 build/admin/course-builder-sequencing.js:7 build/admin/course-builder-settings-access.js:12 build/admin/course-builder-settings-live.js:12 build/admin/course-builder-settings-main.js:4
+#: includes/Live/Calendar/CalendarAssets.php:291 lib/rooster-calendar/includes/Assets.php:285 build/admin/course-builder-curriculum.js:32 build/admin/course-builder-sequencing.js:7 build/admin/course-builder-settings-access.js:12 build/admin/course-builder-settings-live.js:12 build/admin/course-builder-settings-main.js:4
 #, php-format, js-format
 msgid "Site time (%s)"
 msgstr "Ώρα ιστότοπου (%s)"
 
 #. translators: %s: time zone name.
-#: includes/Live/Calendar/CalendarAssets.php:293
+#. translators: %s: a time zone's name.
+#: includes/Live/Calendar/CalendarAssets.php:293 lib/rooster-calendar/includes/Assets.php:287
 #, php-format
 msgid "My time zone (%s)"
 msgstr "Η ζώνη ώρας μου (%s)"
 
 #. translators: %s: time zone name.
-#: includes/Live/Calendar/CalendarAssets.php:295
+#. translators: %s: a time zone's name or a city.
+#: includes/Live/Calendar/CalendarAssets.php:295 lib/rooster-calendar/includes/Assets.php:289
 #, php-format
 msgid "Times in %s"
 msgstr "Ώρες σε %s"
@@ -34280,11 +34289,11 @@ msgstr "Ώρες σε %s"
 msgid "Add a live session on %s"
 msgstr "Προσθήκη ζωντανής συνεδρίας στις %s"
 
-#: includes/Admin/MA/FaqPage.php:490 includes/Admin/Questions/AllQuestions.php:243 includes/Events/Cards.php:78 includes/Live/Calendar/CalendarAssets.php:311
+#: includes/Admin/MA/FaqPage.php:490 includes/Admin/Questions/AllQuestions.php:243 includes/Events/Cards.php:78 includes/Live/Calendar/CalendarAssets.php:311 lib/rooster-calendar/includes/Assets.php:299
 msgid "Where"
 msgstr "Πού"
 
-#: includes/Live/Calendar/CalendarAssets.php:315
+#: includes/Live/Calendar/CalendarAssets.php:315 lib/rooster-calendar/includes/Assets.php:290
 msgid "Show in my time zone"
 msgstr "Εμφάνιση στη ζώνη ώρας μου"
 
@@ -34369,7 +34378,8 @@ msgid "Cancelled dates too (never on the public scope)."
 msgstr "Και οι ακυρωμένες ημερομηνίες (ποτέ στο δημόσιο πεδίο)."
 
 #. translators: %d: the most days a calendar range may span.
-#: includes/Rest/CalendarController.php:153
+#. translators: %d: the longest range in days.
+#: includes/Rest/CalendarController.php:153 lib/rooster-calendar/includes/Range.php:102
 #, php-format
 msgid "The range must end after it starts and span at most %d days."
 msgstr "Το διάστημα πρέπει να τελειώνει μετά την αρχή του και να καλύπτει το πολύ %d ημέρες."
@@ -35417,7 +35427,7 @@ msgstr "Οριστική διαγραφή αυτού του μαθήματος; 
 #. translators: %s: why it was not saved.
 #. translators: %s: why the save failed.
 #. translators: %s: the reason.
-#: includes/Admin/Courses/CoursesPage.php:515 includes/Admin/Lessons/LessonsPage.php:483 includes/Admin/Quizzes/QuizzesPage.php:766 lib/rooster-admin/includes/Fields.php:571 lib/rooster-admin/includes/States.php:115 lib/rooster-admin/includes/Ui.php:786 build/admin/course-builder-content-editor.js:2 build/admin/course-builder.js:2 build/admin/questions.js:19 build/admin/questions.js:55
+#: includes/Admin/Courses/CoursesPage.php:515 includes/Admin/Lessons/LessonsPage.php:483 includes/Admin/Quizzes/QuizzesPage.php:766 lib/rooster-admin/includes/Fields.php:788 lib/rooster-admin/includes/States.php:115 lib/rooster-admin/includes/Ui.php:849 build/admin/course-builder-content-editor.js:2 build/admin/course-builder.js:2 build/admin/questions.js:19 build/admin/questions.js:55
 #, php-format, js-format
 msgid "Not saved: %s"
 msgstr "Δεν αποθηκεύτηκε: %s"
@@ -36892,7 +36902,7 @@ msgstr "Κατάταξη"
 msgid "Show learners' names on the leaderboard (off: their initials)"
 msgstr "Εμφάνιση των ονομάτων των εκπαιδευομένων στον πίνακα κατάταξης (ανενεργό: τα αρχικά τους)"
 
-#: includes/Admin/MA/Screen.php:61 includes/UI/TreeTable.php:549 lib/rooster-admin/includes/Ui.php:791 build/admin/questions.js:54 build/admin/questions.js:55 build/admin/questions.js:67 build/admin/skills.js:2
+#: includes/Admin/MA/Screen.php:61 includes/UI/TreeTable.php:549 lib/rooster-admin/includes/Ui.php:854 build/admin/questions.js:54 build/admin/questions.js:55 build/admin/questions.js:67 build/admin/skills.js:2
 msgid "Undone."
 msgstr "Αναιρέθηκε."
 
@@ -38799,11 +38809,11 @@ msgstr "Αναζήτηση στις γραμμές"
 msgid "%1$s of %2$s rows"
 msgstr "%1$s από %2$s γραμμές"
 
-#: includes/UI/TreeTable.php:510 lib/rooster-admin/includes/Chrome.php:1205 lib/rooster-admin/includes/Ui.php:2438 build/admin/course-builder-settings-access.js:14 build/admin/course-builder-settings-live.js:12 build/admin/course-builder-settings-people.js:6 build/admin/org-builder-invite.js:1 build/admin/org-builder-mapping.js:1 build/admin/questions-item-facts.js:1 build/admin/questions-skill-depth.js:1
+#: includes/UI/TreeTable.php:510 lib/rooster-admin/includes/Chrome.php:1205 lib/rooster-admin/includes/Ui.php:2761 build/admin/course-builder-settings-access.js:14 build/admin/course-builder-settings-live.js:12 build/admin/course-builder-settings-people.js:6 build/admin/org-builder-invite.js:1 build/admin/org-builder-mapping.js:1 build/admin/questions-item-facts.js:1 build/admin/questions-skill-depth.js:1
 msgid "Nothing here yet."
 msgstr "Δεν υπάρχει τίποτα ακόμη."
 
-#: includes/UI/TreeTable.php:511
+#: includes/UI/TreeTable.php:511 lib/rooster-admin/includes/Ui.php:1880
 msgid "Nothing matches the search."
 msgstr "Τίποτα δεν ταιριάζει με την αναζήτηση."
 
@@ -39696,7 +39706,7 @@ msgstr "%s (προεπιλογή)"
 msgid "Not saved: offline"
 msgstr "Δεν αποθηκεύτηκε: εκτός σύνδεσης"
 
-#: lib/rooster-admin/front-app.php:89 lib/rooster-admin/includes/States.php:113 lib/rooster-admin/table-engine.php:291 build/admin/course-builder-content-editor.js:2 build/admin/course-builder.js:2 build/admin/questions.js:19
+#: lib/rooster-admin/front-app.php:89 lib/rooster-admin/includes/States.php:113 lib/rooster-admin/table-engine.php:332 build/admin/course-builder-content-editor.js:2 build/admin/course-builder.js:2 build/admin/questions.js:19
 msgid "Not saved"
 msgstr "Δεν αποθηκεύτηκε"
 
@@ -42232,7 +42242,7 @@ msgstr "Περιεχόμενο: %s"
 msgid "Open the full editor"
 msgstr "Άνοιγμα του πλήρους επεξεργαστή"
 
-#: lib/rooster-admin/includes/Ui.php:3414 build/admin/course-builder-content-editor.js:3
+#: lib/rooster-admin/includes/Ui.php:3805 build/admin/course-builder-content-editor.js:3
 msgid "Unsaved changes"
 msgstr "Μη αποθηκευμένες αλλαγές"
 
@@ -43027,7 +43037,7 @@ msgctxt "the third source of the organisations wizard"
 msgid "C"
 msgstr "Γ"
 
-#: includes/Admin/OrgWizardPage.php:454 includes/Admin/OrgWizardPage.php:759 includes/Admin/OrgWizardPage.php:804 includes/Admin/SurveyWizard.php:481 lib/rooster-admin/includes/Ui.php:3587 build/admin/course-builder-kind-h5p.js:2
+#: includes/Admin/OrgWizardPage.php:454 includes/Admin/OrgWizardPage.php:759 includes/Admin/OrgWizardPage.php:804 includes/Admin/SurveyWizard.php:481 lib/rooster-admin/includes/Ui.php:3992 build/admin/course-builder-kind-h5p.js:2
 msgid "Back"
 msgstr "Πίσω"
 
@@ -43038,7 +43048,7 @@ msgstr "Επιλέξτε το Β ή το Γ για να τους δημιουρ�
 #. translators: %s: an organisation's name.
 #. translators: %s: a course category's name.
 #. translators: %s: the row's name.
-#: includes/Admin/OrgWizardPage.php:478 includes/Admin/OrgWizardPage.php:550 lib/rooster-admin/includes/Ui.php:2610
+#: includes/Admin/OrgWizardPage.php:478 includes/Admin/OrgWizardPage.php:550 lib/rooster-admin/includes/Ui.php:2933
 #, php-format
 msgid "Choose %s"
 msgstr "Επιλογή: %s"
@@ -47905,7 +47915,7 @@ msgstr "Οι τράπεζες ερωτήσεων δεν φορτώθηκαν."
 msgid "The questions are written in %s; their translations are edited in the quiz’s block editor in each language."
 msgstr "Οι ερωτήσεις είναι γραμμένες στα %s· οι μεταφράσεις τους γίνονται στον επεξεργαστή μπλοκ του κουίζ, σε κάθε γλώσσα."
 
-#: lib/rooster-admin/includes/Ui.php:1199 build/admin/course-builder.js:1 build/admin/org-builder.js:73
+#: lib/rooster-admin/includes/Ui.php:1262 build/admin/course-builder.js:1 build/admin/org-builder.js:73
 msgid "Float over the page"
 msgstr "Αιώρηση πάνω από τη σελίδα"
 
@@ -49376,7 +49386,7 @@ msgstr "Θα ξεκινήσετε από την αρχή."
 msgid "by"
 msgstr "από"
 
-#: includes/H5P/Player.php:825
+#: includes/H5P/Player.php:825 lib/rooster-admin/includes/Ui.php:1935
 msgid "Show more"
 msgstr "Εμφάνιση περισσότερων"
 
@@ -50571,7 +50581,7 @@ msgstr "Σύνολο ερωτήσεων"
 msgid "Audio Recorder"
 msgstr "Ηχογράφηση"
 
-#: includes/H5P/Catalogue.php:189 lib/rooster-admin/includes/Ui.php:3111 lib/rooster-admin/includes/Ui.php:3296
+#: includes/H5P/Catalogue.php:189 lib/rooster-admin/includes/Ui.php:3445 lib/rooster-admin/includes/Ui.php:3687
 msgid "Chart"
 msgstr "Γράφημα"
 
@@ -52982,11 +52992,11 @@ msgstr "Το περιθώριό της αριστερά και δεξιά, σε 
 msgid "The page that asks is under the Rooster admin chrome: the head and the pager in the kit markup."
 msgstr "Η σελίδα που ζητά βρίσκεται στο περιβάλλον διαχείρισης Rooster: η κεφαλίδα και η σελιδοποίηση με τη σήμανση του κιτ."
 
-#: includes/UI/Dock.php:182 lib/rooster-admin/includes/Ui.php:1197
+#: includes/UI/Dock.php:182 lib/rooster-admin/includes/Ui.php:1260
 msgid "Dock at the start"
 msgstr "Πρόσδεση στην αρχή"
 
-#: includes/UI/Dock.php:183 lib/rooster-admin/includes/Ui.php:1198
+#: includes/UI/Dock.php:183 lib/rooster-admin/includes/Ui.php:1261
 msgid "Dock at the end"
 msgstr "Πρόσδεση στο τέλος"
 
@@ -55542,7 +55552,7 @@ msgstr[1] "χρησιμοποιείται σε %s αντλήσεις κουίζ"
 
 #. translators: 1: the columns shown, 2: all the columns.
 #. translators: 1: the columns shown, 2: the table's columns.
-#: includes/UI/DataTable.php:1175 lib/rooster-admin/includes/Guidance.php:309
+#: includes/UI/DataTable.php:1175 lib/rooster-admin/includes/Guidance.php:312
 #, php-format
 msgid "Columns %1$s of %2$s"
 msgstr "Στήλες %1$s από %2$s"
@@ -55589,7 +55599,7 @@ msgstr "Το e-shop Manager: κατάλογος, τιμολόγηση, βιτρ�
 msgid "Move the card \"%s\": drag it, use the arrow keys, or press Enter for the Move menu"
 msgstr "Μετακίνηση της κάρτας «%s»: σύρετέ τη, χρησιμοποιήστε τα πλήκτρα βέλους ή πατήστε Enter για το μενού «Μετακίνηση»"
 
-#: lib/rooster-admin/includes/Board.php:1384 lib/rooster-admin/includes/Fields.php:471
+#: lib/rooster-admin/includes/Board.php:1384 lib/rooster-admin/includes/Fields.php:688
 msgid "Drag to move, or click for the Move menu"
 msgstr "Σύρετε για μετακίνηση ή κάντε κλικ για το μενού «Μετακίνηση»"
 
@@ -55815,7 +55825,7 @@ msgid "Unpin \"%s\""
 msgstr "Ξεκαρφίτσωμα του «%s»"
 
 #. translators: A pinned card, tab or setting of the menu bar. 1: the page's title, 2: the item's title.
-#: lib/rooster-admin/includes/Chrome.php:864 lib/rooster-admin/includes/Chrome.php:1245
+#: lib/rooster-admin/includes/Chrome.php:864 lib/rooster-admin/includes/Chrome.php:1247
 #, php-format
 msgctxt "pinned card, tab or setting"
 msgid "%1$s: %2$s"
@@ -55862,7 +55872,7 @@ msgctxt "keyboard key"
 msgid "Esc"
 msgstr "Esc"
 
-#: lib/rooster-admin/includes/Chrome.php:1090 lib/rooster-admin/includes/Chrome.php:1242
+#: lib/rooster-admin/includes/Chrome.php:1090 lib/rooster-admin/includes/Chrome.php:1244
 msgid "No match. Try another word."
 msgstr "Κανένα αποτέλεσμα. Δοκιμάστε άλλη λέξη."
 
@@ -55891,58 +55901,58 @@ msgstr "Προσθέστε πρώτα ένα σύντομο μήνυμα."
 msgid "Could not send. Please try again."
 msgstr "Δεν ήταν δυνατή η αποστολή. Δοκιμάστε ξανά."
 
-#: lib/rooster-admin/includes/Chrome.php:1193 lib/rooster-admin/includes/Rest.php:270 lib/rooster-admin/includes/Rest.php:292 lib/rooster-admin/includes/Rest.php:314 lib/rooster-admin/includes/Rest.php:336 lib/rooster-admin/includes/Rest.php:351 lib/rooster-admin/includes/Rest.php:361
+#: lib/rooster-admin/includes/Chrome.php:1193 lib/rooster-admin/includes/Rest.php:282 lib/rooster-admin/includes/Rest.php:304 lib/rooster-admin/includes/Rest.php:326 lib/rooster-admin/includes/Rest.php:348 lib/rooster-admin/includes/Rest.php:363 lib/rooster-admin/includes/Rest.php:373
 msgid "That was not saved. Try again."
 msgstr "Δεν αποθηκεύτηκε. Δοκιμάστε ξανά."
 
 #. translators: %s: the word to type.
-#: lib/rooster-admin/includes/Chrome.php:1200 lib/rooster-admin/includes/Ui.php:1735
+#: lib/rooster-admin/includes/Chrome.php:1200 lib/rooster-admin/includes/Ui.php:1800
 #, php-format
 msgid "Type %s to confirm"
 msgstr "Πληκτρολογήστε %s για επιβεβαίωση"
 
-#: lib/rooster-admin/includes/Chrome.php:1211
+#: lib/rooster-admin/includes/Chrome.php:1213
 msgid "The menu bar holds 32 pins. Unpin one first."
 msgstr "Η γραμμή μενού χωράει έως 32 καρφιτσωμένα στοιχεία. Ξεκαρφιτσώστε πρώτα ένα."
 
 #. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Chrome.php:1214
+#: lib/rooster-admin/includes/Chrome.php:1216
 #, php-format
 msgid "\"%s\" is hidden."
 msgstr "Η κάρτα «%s» κρύφτηκε."
 
 #. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Chrome.php:1216
+#: lib/rooster-admin/includes/Chrome.php:1218
 #, php-format
 msgid "\"%s\" is hidden. Reset layout brings it back."
 msgstr "Η κάρτα «%s» κρύφτηκε. Η «Επαναφορά διάταξης» την επαναφέρει."
 
 #. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Chrome.php:1219
+#: lib/rooster-admin/includes/Chrome.php:1221
 #, php-format
 msgid "\"%s\" is shown again."
 msgstr "Η κάρτα «%s» εμφανίζεται ξανά."
 
-#: lib/rooster-admin/includes/Chrome.php:1237 lib/rooster-admin/table-engine.php:223
+#: lib/rooster-admin/includes/Chrome.php:1239 lib/rooster-admin/table-engine.php:224
 msgctxt "between chosen labels"
 msgid ", "
 msgstr ", "
 
 #. translators: %d: number of results.
-#: lib/rooster-admin/includes/Chrome.php:1241
+#: lib/rooster-admin/includes/Chrome.php:1243
 #, php-format
 msgid "%d results"
 msgstr "%d αποτελέσματα"
 
 #. translators: A card, tab or setting in the search results. 1: the page's title, 2: the item's title.
-#: lib/rooster-admin/includes/Chrome.php:1247
+#: lib/rooster-admin/includes/Chrome.php:1249
 #, php-format
 msgctxt "search result of a card, tab or setting"
 msgid "%1$s › %2$s"
 msgstr "%1$s › %2$s"
 
 #. translators: 1: a product's name, 2: a section's name (a palette result of another product).
-#: lib/rooster-admin/includes/Chrome.php:1249
+#: lib/rooster-admin/includes/Chrome.php:1251
 #, php-format
 msgctxt "palette result of another product"
 msgid "%1$s · %2$s"
@@ -56031,7 +56041,7 @@ msgstr "Σας αρέσει το %s;"
 msgid "A review helps others find it."
 msgstr "Μια κριτική βοηθά και άλλους να το ανακαλύψουν."
 
-#: lib/rooster-admin/includes/Feedback.php:241 lib/rooster-admin/includes/Rest.php:252
+#: lib/rooster-admin/includes/Feedback.php:241 lib/rooster-admin/includes/Rest.php:264
 msgid "Unknown product."
 msgstr "Άγνωστο προϊόν."
 
@@ -56062,83 +56072,83 @@ msgstr "Επιλογέας χρώματος"
 msgid "Not a colour. Use a hex code (#1d2327, or #1d232780 with transparency), rgb(), rgba() or transparent."
 msgstr "Δεν είναι χρώμα. Χρησιμοποιήστε δεκαεξαδικό κωδικό (#1d2327 ή #1d232780 με διαφάνεια), rgb(), rgba() ή transparent."
 
-#: lib/rooster-admin/includes/Fields.php:374
+#: lib/rooster-admin/includes/Fields.php:591
 msgid "Chosen files"
 msgstr "Επιλεγμένα αρχεία"
 
-#: lib/rooster-admin/includes/Fields.php:390
+#: lib/rooster-admin/includes/Fields.php:607
 msgid "Nothing chosen yet."
 msgstr "Δεν έχει επιλεγεί τίποτα ακόμη."
 
 #. translators: %s: a file's title.
 #. translators: %s: a row's label.
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Fields.php:393 lib/rooster-admin/includes/Fields.php:445 lib/rooster-admin/includes/Fields.php:510 lib/rooster-admin/includes/Ui.php:2569
+#: lib/rooster-admin/includes/Fields.php:610 lib/rooster-admin/includes/Fields.php:662 lib/rooster-admin/includes/Fields.php:727 lib/rooster-admin/includes/Ui.php:2892
 #, php-format
 msgid "Move \"%s\": drag it, use the arrow keys, or press Enter for the Move menu"
 msgstr "Μετακίνηση «%s»: σύρετέ το, χρησιμοποιήστε τα βέλη του πληκτρολογίου ή πατήστε Enter για το μενού «Μετακίνηση»"
 
 #. translators: %s: a file's title.
-#: lib/rooster-admin/includes/Fields.php:397
+#: lib/rooster-admin/includes/Fields.php:614
 #, php-format
 msgid "Removed %s"
 msgstr "Αφαιρέθηκε: %s"
 
-#: lib/rooster-admin/includes/Fields.php:398
+#: lib/rooster-admin/includes/Fields.php:615
 msgid "Move to the start"
 msgstr "Μετακίνηση στην αρχή"
 
-#: lib/rooster-admin/includes/Fields.php:400
+#: lib/rooster-admin/includes/Fields.php:617
 msgid "Choose from the Media Library"
 msgstr "Επιλογή από τη βιβλιοθήκη πολυμέσων"
 
-#: lib/rooster-admin/includes/Fields.php:400
+#: lib/rooster-admin/includes/Fields.php:617
 msgid "Choose a file"
 msgstr "Επιλογή αρχείου"
 
-#: lib/rooster-admin/includes/Fields.php:498 lib/rooster-admin/includes/Ui.php:816 lib/rooster-admin/includes/Ui.php:2413
+#: lib/rooster-admin/includes/Fields.php:715 lib/rooster-admin/includes/Ui.php:879 lib/rooster-admin/includes/Ui.php:2733
 msgid "Order"
 msgstr "Σειρά ταξινόμησης"
 
 #. translators: %s: a row's label.
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Fields.php:526 lib/rooster-admin/includes/Ui.php:1435
+#: lib/rooster-admin/includes/Fields.php:743 lib/rooster-admin/includes/Ui.php:1498
 #, php-format
 msgid "Show %s"
 msgstr "Εμφάνιση: %s"
 
-#: lib/rooster-admin/includes/Fields.php:545 lib/rooster-admin/includes/Fields.php:559 lib/rooster-admin/includes/Ui.php:819 lib/rooster-admin/includes/Ui.php:833
+#: lib/rooster-admin/includes/Fields.php:762 lib/rooster-admin/includes/Fields.php:776 lib/rooster-admin/includes/Ui.php:882 lib/rooster-admin/includes/Ui.php:896
 msgid "Reset to default"
 msgstr "Επαναφορά στην προεπιλογή"
 
 #. translators: %s: the list's name.
-#: lib/rooster-admin/includes/Fields.php:556 lib/rooster-admin/includes/Ui.php:830
+#: lib/rooster-admin/includes/Fields.php:773 lib/rooster-admin/includes/Ui.php:893
 #, php-format
 msgid "Reset the order of \"%s\"?"
 msgstr "Επαναφορά της σειράς στη λίστα «%s»;"
 
-#: lib/rooster-admin/includes/Fields.php:557 lib/rooster-admin/includes/Ui.php:831
+#: lib/rooster-admin/includes/Fields.php:774 lib/rooster-admin/includes/Ui.php:894
 msgid "Every row goes back to its default place. What each row shows is kept."
 msgstr "Κάθε γραμμή επιστρέφει στην προεπιλεγμένη θέση της. Ό,τι εμφανίζει κάθε γραμμή διατηρείται."
 
 #. translators: %s: the owner's catalogue title, "Rooster One Pro › AI models".
-#: lib/rooster-admin/includes/Fields.php:605
+#: lib/rooster-admin/includes/Fields.php:822
 #, php-format
 msgid "Change in %s"
 msgstr "Αλλαγή στο %s"
 
 #. translators: %s: the field's name, "API key".
-#: lib/rooster-admin/includes/Fields.php:657
+#: lib/rooster-admin/includes/Fields.php:874
 #, php-format
 msgid "Replace %s"
 msgstr "Αντικατάσταση: %s"
 
 #. translators: %s: the field's name, "API key".
-#: lib/rooster-admin/includes/Fields.php:657 lib/rooster-admin/includes/Fields.php:660 lib/rooster-admin/includes/States.php:744
+#: lib/rooster-admin/includes/Fields.php:874 lib/rooster-admin/includes/Fields.php:877 lib/rooster-admin/includes/States.php:744
 msgid "Replace"
 msgstr "Αντικατάσταση"
 
-#: lib/rooster-admin/includes/Fields.php:671
+#: lib/rooster-admin/includes/Fields.php:888
 msgid "Keep the saved one"
 msgstr "Διατήρηση του αποθηκευμένου"
 
@@ -56153,45 +56163,45 @@ msgid "Filters of %s"
 msgstr "Φίλτρα: %s"
 
 #. translators: %s: a range's start.
-#: lib/rooster-admin/includes/Filters.php:482 lib/rooster-admin/includes/Filters.php:952 lib/rooster-admin/includes/Ui.php:2801
+#: lib/rooster-admin/includes/Filters.php:1021 lib/rooster-admin/includes/Ui.php:3124 lib/rooster-admin/table-engine.php:299
 #, php-format
 msgid "from %s"
 msgstr "από %s"
 
 #. translators: %s: a range's end.
-#: lib/rooster-admin/includes/Filters.php:484 lib/rooster-admin/includes/Filters.php:952 lib/rooster-admin/includes/Ui.php:2803
+#: lib/rooster-admin/includes/Filters.php:1021 lib/rooster-admin/includes/Ui.php:3126 lib/rooster-admin/table-engine.php:301
 #, php-format
 msgid "to %s"
 msgstr "έως %s"
 
-#: lib/rooster-admin/includes/Filters.php:485
+#: lib/rooster-admin/table-engine.php:302
 msgid "Choose the start date."
 msgstr "Επιλέξτε την ημερομηνία έναρξης."
 
 #. translators: %s: the start date chosen ("3 Nov 2026").
-#: lib/rooster-admin/includes/Filters.php:487
+#: lib/rooster-admin/table-engine.php:304
 #, php-format
 msgid "Start %s. Now choose the end date."
 msgstr "Έναρξη: %s. Τώρα επιλέξτε την ημερομηνία λήξης."
 
 #. translators: %s: a day ("Tuesday 3 November 2026").
-#: lib/rooster-admin/includes/Filters.php:489
+#: lib/rooster-admin/table-engine.php:306
 #, php-format
 msgid "%s, start of the range"
 msgstr "%s, αρχή του διαστήματος"
 
 #. translators: %s: a day ("Tuesday 3 November 2026").
-#: lib/rooster-admin/includes/Filters.php:491
+#: lib/rooster-admin/table-engine.php:308
 #, php-format
 msgid "%s, end of the range"
 msgstr "%s, τέλος του διαστήματος"
 
-#: lib/rooster-admin/includes/Filters.php:823
+#: lib/rooster-admin/includes/Filters.php:872 lib/rooster-admin/includes/Filters.php:877
 msgid "Yesterday"
 msgstr "Χθες"
 
 #. translators: %s: a number of days.
-#: lib/rooster-admin/includes/Filters.php:836
+#: lib/rooster-admin/includes/Filters.php:905
 #, php-format
 msgid "Last %s day"
 msgid_plural "Last %s days"
@@ -56229,28 +56239,28 @@ msgstr "Επεξηγήσεις: εμφανίζονται πλήρως. Αλλα�
 msgid "Explanations: compact, as info icons. Switch to guided"
 msgstr "Επεξηγήσεις: συνοπτικές, ως εικονίδια πληροφοριών. Αλλαγή σε καθοδηγούμενη προβολή"
 
-#: lib/rooster-admin/includes/Guidance.php:310
+#: lib/rooster-admin/includes/Guidance.php:313
 msgid "Columns of the table"
 msgstr "Στήλες του πίνακα"
 
-#: lib/rooster-admin/includes/Guidance.php:316
+#: lib/rooster-admin/includes/Guidance.php:319
 msgid "Columns shown"
 msgstr "Εμφανιζόμενες στήλες"
 
-#: lib/rooster-admin/includes/Guidance.php:317
+#: lib/rooster-admin/includes/Guidance.php:320
 msgid "Reset to defaults"
 msgstr "Επαναφορά προεπιλογών"
 
-#: lib/rooster-admin/includes/Guidance.php:424
+#: lib/rooster-admin/includes/Guidance.php:427
 msgid "Every view, one sheet each"
 msgstr "Κάθε προβολή σε δικό της φύλλο"
 
-#: lib/rooster-admin/includes/Guidance.php:426
+#: lib/rooster-admin/includes/Guidance.php:429
 msgid "Export XLSX"
 msgstr "Εξαγωγή XLSX"
 
 #. translators: %s: how many rows are ticked.
-#: lib/rooster-admin/includes/Guidance.php:451
+#: lib/rooster-admin/includes/Guidance.php:454
 #, php-format
 msgid "Exports the %s rows you ticked"
 msgstr "Εξάγει τις γραμμές που επιλέξατε (%s)"
@@ -56323,35 +56333,35 @@ msgid_plural "Everything else — %s functions for other roles"
 msgstr[0] "Όλα τα υπόλοιπα — %s λειτουργία για άλλους ρόλους"
 msgstr[1] "Όλα τα υπόλοιπα — %s λειτουργίες για άλλους ρόλους"
 
-#: lib/rooster-admin/includes/Rest.php:241
+#: lib/rooster-admin/includes/Rest.php:253
 msgid "You must be signed in."
 msgstr "Πρέπει να έχετε συνδεθεί."
 
-#: lib/rooster-admin/includes/Rest.php:246
+#: lib/rooster-admin/includes/Rest.php:258
 msgid "Unknown preference."
 msgstr "Άγνωστη προτίμηση."
 
-#: lib/rooster-admin/includes/Rest.php:256
+#: lib/rooster-admin/includes/Rest.php:268
 msgid "The value is too large."
 msgstr "Η τιμή είναι πολύ μεγάλη."
 
-#: lib/rooster-admin/includes/Rest.php:260
+#: lib/rooster-admin/includes/Rest.php:272
 msgid "The value is not acceptable."
 msgstr "Η τιμή δεν είναι αποδεκτή."
 
-#: lib/rooster-admin/includes/Rest.php:265
+#: lib/rooster-admin/includes/Rest.php:277
 msgid "Unknown board."
 msgstr "Άγνωστος πίνακας καρτών."
 
-#: lib/rooster-admin/includes/Rest.php:281 lib/rooster-admin/includes/Rest.php:347
+#: lib/rooster-admin/includes/Rest.php:293 lib/rooster-admin/includes/Rest.php:359
 msgid "Unknown table."
 msgstr "Άγνωστος πίνακας."
 
-#: lib/rooster-admin/includes/Rest.php:303
+#: lib/rooster-admin/includes/Rest.php:315
 msgid "Unknown panel."
 msgstr "Άγνωστο πάνελ."
 
-#: lib/rooster-admin/includes/Rest.php:325
+#: lib/rooster-admin/includes/Rest.php:337
 msgid "Unknown layout."
 msgstr "Άγνωστη διάταξη."
 
@@ -56567,123 +56577,123 @@ msgstr "Rooster"
 msgid "The Rooster products on this site"
 msgstr "Τα προϊόντα Rooster σε αυτόν τον ιστότοπο"
 
-#: lib/rooster-admin/includes/Ui.php:277
+#: lib/rooster-admin/includes/Ui.php:290
 msgid "Sections of this page"
 msgstr "Μέρη αυτής της σελίδας"
 
 #. translators: %s: the field with its row, "Title of Hair basics".
-#: lib/rooster-admin/includes/Ui.php:710
+#: lib/rooster-admin/includes/Ui.php:773
 #, php-format
 msgid "Edit %s"
 msgstr "Επεξεργασία: %s"
 
-#: lib/rooster-admin/includes/Ui.php:787
+#: lib/rooster-admin/includes/Ui.php:850
 msgid "The row is back where it was."
 msgstr "Η γραμμή επέστρεψε στη θέση της."
 
-#: lib/rooster-admin/includes/Ui.php:788
+#: lib/rooster-admin/includes/Ui.php:851
 msgid "Clear the sort, the filters and the search to change the order."
 msgstr "Καταργήστε την ταξινόμηση, τα φίλτρα και την αναζήτηση για να αλλάξετε τη σειρά."
 
-#: lib/rooster-admin/includes/Ui.php:789
+#: lib/rooster-admin/includes/Ui.php:852
 msgid "Move to the bottom"
 msgstr "Μετακίνηση στο κάτω μέρος"
 
 #. translators: %s: the table's text size, "110 %".
-#: lib/rooster-admin/includes/Ui.php:1059 lib/rooster-admin/table-engine.php:261
+#: lib/rooster-admin/includes/Ui.php:1122 lib/rooster-admin/table-engine.php:262
 #, php-format
 msgid "Text size: %s"
 msgstr "Μέγεθος κειμένου: %s"
 
-#: lib/rooster-admin/includes/Ui.php:1192
+#: lib/rooster-admin/includes/Ui.php:1255
 msgid "Move the panel: the arrow keys (Shift and an arrow key resizes it), or drag its head"
 msgstr "Μετακίνηση του πάνελ: με τα βέλη του πληκτρολογίου (με Shift και ένα βέλος αλλάζει το μέγεθός του) ή σύροντας την κεφαλίδα του"
 
-#: lib/rooster-admin/includes/Ui.php:1193
+#: lib/rooster-admin/includes/Ui.php:1256
 msgid "Fold the panel to its head"
 msgstr "Σύμπτυξη του πάνελ στην κεφαλίδα του"
 
-#: lib/rooster-admin/includes/Ui.php:1194
+#: lib/rooster-admin/includes/Ui.php:1257
 msgid "Put the panel back in its place"
 msgstr "Επαναφορά του πάνελ στη θέση του"
 
-#: lib/rooster-admin/includes/Ui.php:1195
+#: lib/rooster-admin/includes/Ui.php:1258
 msgid "Panel layout"
 msgstr "Διάταξη πάνελ"
 
-#: lib/rooster-admin/includes/Ui.php:1205
+#: lib/rooster-admin/includes/Ui.php:1268
 msgid "Fold the panel away"
 msgstr "Απόκρυψη του πάνελ"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1388
+#: lib/rooster-admin/includes/Ui.php:1451
 #, php-format
 msgid "Move %s: drag its head, or use the arrow keys (Shift and an arrow key resizes it while it floats)"
 msgstr "Μετακίνηση «%s»: σύρετε την κεφαλίδα ή χρησιμοποιήστε τα βέλη του πληκτρολογίου (με Shift και ένα βέλος αλλάζει το μέγεθος όσο αιωρείται)"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1391
+#: lib/rooster-admin/includes/Ui.php:1454
 #, php-format
 msgid "Fold %s to its head"
 msgstr "Σύμπτυξη στην κεφαλίδα: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1393
+#: lib/rooster-admin/includes/Ui.php:1456
 #, php-format
 msgid "Put %s back in its place"
 msgstr "Επαναφορά στην αρχική θέση: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1395
+#: lib/rooster-admin/includes/Ui.php:1458
 #, php-format
 msgid "Layout of %s"
 msgstr "Διάταξη: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1398
+#: lib/rooster-admin/includes/Ui.php:1461
 #, php-format
 msgid "Dock %s at the start"
 msgstr "Πρόσδεση στην αρχή: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1400
+#: lib/rooster-admin/includes/Ui.php:1463
 #, php-format
 msgid "Dock %s at the end"
 msgstr "Πρόσδεση στο τέλος: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1402
+#: lib/rooster-admin/includes/Ui.php:1465
 #, php-format
 msgid "Float %s over the page"
 msgstr "Αιώρηση πάνω από τη σελίδα: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1407
+#: lib/rooster-admin/includes/Ui.php:1470
 #, php-format
 msgid "Fold %s away"
 msgstr "Απόκρυψη: %s"
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1449
+#: lib/rooster-admin/includes/Ui.php:1512
 #, php-format
 msgid "Dock %s"
 msgstr "Πρόσδεση: %s"
 
 #. translators: 1: the window's name, 2: its place among the docked windows, 3: how many are docked.
-#: lib/rooster-admin/includes/Ui.php:1466
+#: lib/rooster-admin/includes/Ui.php:1529
 #, php-format
 msgid "%1$s: place %2$d of %3$d"
 msgstr "%1$s: θέση %2$d από %3$d"
 
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1778
+#: lib/rooster-admin/includes/Ui.php:1944
 msgid "Nothing picked"
 msgstr "Δεν επιλέχθηκε τίποτα"
 
 #. translators: %s: the number of items picked.
 #. translators: %s: the number of rows ticked (one).
 #. translators: %s: the number of rows ticked (none or several).
-#: lib/rooster-admin/includes/Ui.php:1778 lib/rooster-admin/includes/Ui.php:2786 lib/rooster-admin/includes/Ui.php:2788
+#: lib/rooster-admin/includes/Ui.php:1944 lib/rooster-admin/includes/Ui.php:3109 lib/rooster-admin/includes/Ui.php:3111
 #, php-format
 msgid "%s item selected"
 msgid_plural "%s items selected"
@@ -56691,124 +56701,124 @@ msgstr[0] "%s επιλεγμένο στοιχείο"
 msgstr[1] "%s επιλεγμένα στοιχεία"
 
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1778 lib/rooster-admin/includes/Ui.php:1784
+#: lib/rooster-admin/includes/Ui.php:1944 lib/rooster-admin/includes/Ui.php:1961
 #, php-format
 msgid "%s items selected"
 msgstr "%s επιλεγμένα στοιχεία"
 
-#: lib/rooster-admin/includes/Ui.php:1807
+#: lib/rooster-admin/includes/Ui.php:2062 lib/rooster-admin/includes/Ui.php:2114
 msgid "Show the variations"
 msgstr "Εμφάνιση των παραλλαγών"
 
 #. translators: %s: how many variations.
-#: lib/rooster-admin/includes/Ui.php:1812
+#: lib/rooster-admin/includes/Ui.php:1902 lib/rooster-admin/includes/Ui.php:1904 lib/rooster-admin/includes/Ui.php:2119
 #, php-format
 msgid "%s variation"
 msgid_plural "%s variations"
 msgstr[0] "%s παραλλαγή"
 msgstr[1] "%s παραλλαγές"
 
-#: lib/rooster-admin/includes/Ui.php:2380
+#: lib/rooster-admin/includes/Ui.php:2693
 msgid "Rows a page"
 msgstr "Γραμμές ανά σελίδα"
 
 #. translators: the row of chips that shows the active filters.
-#: lib/rooster-admin/includes/Ui.php:2406
+#: lib/rooster-admin/includes/Ui.php:2725
 msgid "Active filters"
 msgstr "Ενεργά φίλτρα"
 
 #. translators: 1: the rows shown, 2: every row.
-#: lib/rooster-admin/includes/Ui.php:2471
+#: lib/rooster-admin/includes/Ui.php:2794
 #, php-format
 msgid "Showing the first %1$s of %2$s rows. Narrow the search or the filters to see the others."
 msgstr "Εμφανίζονται οι πρώτες %1$s από %2$s γραμμές. Περιορίστε την αναζήτηση ή τα φίλτρα για να δείτε τις υπόλοιπες."
 
 #. translators: %s: the rows shown.
-#: lib/rooster-admin/includes/Ui.php:2476
+#: lib/rooster-admin/includes/Ui.php:2799
 #, php-format
 msgid "Showing the first %s rows. Narrow the search or the filters to see the others."
 msgstr "Εμφανίζονται οι πρώτες %s γραμμές. Περιορίστε την αναζήτηση ή τα φίλτρα για να δείτε τις υπόλοιπες."
 
-#: lib/rooster-admin/includes/Ui.php:2493
+#: lib/rooster-admin/includes/Ui.php:2816
 msgid "Try other words or fewer filters."
 msgstr "Δοκιμάστε άλλες λέξεις ή λιγότερα φίλτρα."
 
-#: lib/rooster-admin/includes/Ui.php:2510
+#: lib/rooster-admin/includes/Ui.php:2833
 msgid "load the rows"
 msgstr "φορτωθούν οι γραμμές"
 
-#: lib/rooster-admin/includes/Ui.php:2511
+#: lib/rooster-admin/includes/Ui.php:2834
 msgid "Try again in a moment."
 msgstr "Δοκιμάστε ξανά σε λίγο."
 
-#: lib/rooster-admin/includes/Ui.php:2573
+#: lib/rooster-admin/includes/Ui.php:2896
 msgid "Select this row"
 msgstr "Επιλογή αυτής της γραμμής"
 
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Ui.php:2578
+#: lib/rooster-admin/includes/Ui.php:2901
 #, php-format
 msgid "Details of %s"
 msgstr "Λεπτομέρειες: %s"
 
 #. translators: %s: the table's caption.
-#: lib/rooster-admin/includes/Ui.php:2780
+#: lib/rooster-admin/includes/Ui.php:3103
 #, php-format
 msgid "Pages of %s"
 msgstr "Σελίδες: %s"
 
-#: lib/rooster-admin/includes/Ui.php:2789
+#: lib/rooster-admin/includes/Ui.php:3112
 msgid "Tick rows first"
 msgstr "Επιλέξτε πρώτα γραμμές"
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2791
+#: lib/rooster-admin/includes/Ui.php:3114
 #, php-format
 msgid "Select all %s"
 msgstr "Επιλογή όλων (%s)"
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2793
+#: lib/rooster-admin/includes/Ui.php:3116
 #, php-format
 msgid "All %s selected"
 msgstr "Επιλέχθηκαν όλα (%s)"
 
 #. translators: %s: the image's description, or its row's name.
-#: lib/rooster-admin/includes/Ui.php:2863
+#: lib/rooster-admin/includes/Ui.php:3186
 #, php-format
 msgid "Preview %s"
 msgstr "Προεπισκόπηση: %s"
 
-#: lib/rooster-admin/includes/Ui.php:2989 lib/rooster-admin/includes/Ui.php:3577
+#: lib/rooster-admin/includes/Ui.php:3314 lib/rooster-admin/includes/Ui.php:3979
 msgid "Steps"
 msgstr "Βήματα"
 
 #. translators: 1: the rating, 2: the maximum.
-#: lib/rooster-admin/includes/Ui.php:3016 lib/rooster-admin/includes/Ui.php:3024
+#: lib/rooster-admin/includes/Ui.php:3346 lib/rooster-admin/includes/Ui.php:3354
 #, php-format
 msgid "%1$d out of %2$d"
 msgstr "%1$d από %2$d"
 
 #. translators: %s: the stat's label.
-#: lib/rooster-admin/includes/Ui.php:3070
+#: lib/rooster-admin/includes/Ui.php:3400
 #, php-format
 msgid "Trend of %s"
 msgstr "Τάση: %s"
 
 #. translators: %s: a share, "62 %".
-#: lib/rooster-admin/includes/Ui.php:3250
+#: lib/rooster-admin/includes/Ui.php:3641
 #, php-format
 msgid "%s of the step before"
 msgstr "%s του προηγούμενου βήματος"
 
 #. translators: %s: a share, "37 %".
-#: lib/rooster-admin/includes/Ui.php:3254
+#: lib/rooster-admin/includes/Ui.php:3645
 #, php-format
 msgid "%s of the first step"
 msgstr "%s του πρώτου βήματος"
 
 #. translators: 1: the step's number, 2: its label.
-#: lib/rooster-admin/includes/Ui.php:3582
+#: lib/rooster-admin/includes/Ui.php:3987
 #, php-format
 msgid "Step %1$d: %2$s"
 msgstr "Βήμα %1$d: %2$s"
@@ -56841,11 +56851,11 @@ msgstr "Άνοιγμα της σελίδας Αρχική"
 msgid "Let's go"
 msgstr "Ξεκινάμε"
 
-#: lib/rooster-admin/table-engine.php:292
+#: lib/rooster-admin/table-engine.php:333
 msgid "A value is needed"
 msgstr "Απαιτείται τιμή"
 
-#: lib/rooster-admin/table-engine.php:293
+#: lib/rooster-admin/table-engine.php:334
 msgid "Not a valid value"
 msgstr "Μη έγκυρη τιμή"
 
@@ -57067,7 +57077,7 @@ msgstr "Διάμεσος χρόνος απόκρισης"
 msgid "How often each answer was chosen"
 msgstr "Πόσο συχνά επιλέχθηκε κάθε απάντηση"
 
-#: build/admin/questions-item-facts.js:3
+#: lib/rooster-admin/includes/Ui.php:1931 build/admin/questions-item-facts.js:3
 msgid "Chosen"
 msgstr "Επιλέχθηκε"
 
@@ -59043,3 +59053,208 @@ msgstr "Εμφάνιση των συνδέσμων για περισσότερε
 #: build/blocks/events/index.js:1
 msgid "Off for a short showcase that links to every date itself."
 msgstr "Απενεργοποιήστε το σε μια σύντομη προβολή που οδηγεί η ίδια σε όλες τις ημερομηνίες."
+
+#. translators: %s: the table's caption.
+#: lib/rooster-admin/includes/Chrome.php:1208 lib/rooster-admin/includes/Ui.php:2717
+#, php-format
+msgid "Scrollable table: %s"
+msgstr "Κυλιόμενος πίνακας: %s"
+
+#. translators: %s: a date field's name ("Ends, time").
+#: lib/rooster-admin/includes/Fields.php:395 lib/rooster-admin/table-engine.php:314
+#, php-format
+msgid "%s, time"
+msgstr "%s, ώρα"
+
+#: lib/rooster-admin/includes/Fields.php:434 lib/rooster-admin/table-engine.php:311
+msgid "No end date"
+msgstr "Χωρίς ημερομηνία λήξης"
+
+#: lib/rooster-admin/includes/Fields.php:434 lib/rooster-admin/table-engine.php:312
+msgid "No start date"
+msgstr "Χωρίς ημερομηνία έναρξης"
+
+#. translators: %s: a date range's name ("Runs, start time").
+#: lib/rooster-admin/includes/Fields.php:439
+#, php-format
+msgid "%s, start time"
+msgstr "%s, ώρα έναρξης"
+
+#. translators: %s: a date range's name ("Runs, end time").
+#: lib/rooster-admin/includes/Fields.php:441
+#, php-format
+msgid "%s, end time"
+msgstr "%s, ώρα λήξης"
+
+#: lib/rooster-admin/includes/Filters.php:871 lib/rooster-admin/includes/Filters.php:876
+msgid "Tomorrow"
+msgstr "Αύριο"
+
+#: lib/rooster-admin/includes/Filters.php:873
+msgid "Start of next month"
+msgstr "Αρχή του επόμενου μήνα"
+
+#. translators: %s: a number of days ("In 7 days": a week from today).
+#: lib/rooster-admin/includes/Filters.php:889
+#, php-format
+msgid "In %s day"
+msgid_plural "In %s days"
+msgstr[0] "Σε %s ημέρα"
+msgstr[1] "Σε %s ημέρες"
+
+#. translators: %s: a number of days ("Next 7 days": today and the six after it).
+#: lib/rooster-admin/includes/Filters.php:898
+#, php-format
+msgid "Next %s day"
+msgid_plural "Next %s days"
+msgstr[0] "Επόμενη %s ημέρα"
+msgstr[1] "Επόμενες %s ημέρες"
+
+#. translators: 1: how many items the search shows, 2: how many the picker lists.
+#: lib/rooster-admin/includes/Ui.php:1878
+#, php-format
+msgid "%1$s of %2$s shown"
+msgstr "%1$s από %2$s εμφανίζονται"
+
+#. translators: %s: how many results the search has shown so far.
+#: lib/rooster-admin/includes/Ui.php:1893
+#, php-format
+msgid "%s shown"
+msgstr "%s εμφανίζονται"
+
+#. translators: %s: how many results a page holds.
+#: lib/rooster-admin/includes/Ui.php:1898
+#, php-format
+msgid "The first %s are shown: type more of a name to narrow the search."
+msgstr "Εμφανίζονται τα πρώτα %s: συνεχίστε να πληκτρολογείτε το όνομα για να περιορίσετε την αναζήτηση."
+
+#. translators: %s: how many characters must be typed.
+#: lib/rooster-admin/includes/Ui.php:1900
+#, php-format
+msgid "Type at least %s characters to search."
+msgstr "Πληκτρολογήστε τουλάχιστον %s χαρακτήρες για αναζήτηση."
+
+#: lib/rooster-admin/includes/Ui.php:2029
+msgid "Select all shown"
+msgstr "Επιλογή όλων όσων εμφανίζονται"
+
+#. translators: %s: how many items "Select all shown" ticked (one).
+#. translators: %s: how many items "Select all shown" ticked (none or several).
+#: lib/rooster-admin/includes/Ui.php:2036 lib/rooster-admin/includes/Ui.php:2038
+#, php-format
+msgid "%s item added."
+msgid_plural "%s items added."
+msgstr[0] "Προστέθηκε %s στοιχείο."
+msgstr[1] "Προστέθηκαν %s στοιχεία."
+
+#: lib/rooster-admin/includes/Ui.php:2039
+msgid "Only those shown: more match the search."
+msgstr "Μόνο όσα εμφανίζονται: η αναζήτηση ταιριάζει και με άλλα."
+
+#: lib/rooster-admin/includes/Ui.php:4057
+msgid "Earlier weeks"
+msgstr "Προηγούμενες εβδομάδες"
+
+#: lib/rooster-admin/includes/Ui.php:4062
+msgid "Later weeks"
+msgstr "Επόμενες εβδομάδες"
+
+#. translators: %s: the timeline's caption.
+#: lib/rooster-admin/includes/Ui.php:4068
+#, php-format
+msgid "%s: other weeks"
+msgstr "%s: άλλες εβδομάδες"
+
+#: lib/rooster-admin/includes/Ui.php:4073
+msgid "Nothing in these weeks"
+msgstr "Τίποτα σε αυτές τις εβδομάδες"
+
+#: lib/rooster-admin/includes/Ui.php:4084
+msgid "Limit reached"
+msgstr "Έφτασε το όριο"
+
+#. translators: %s: a week's first day shown ("16 November 2026").
+#: lib/rooster-admin/includes/Ui.php:4107
+#, php-format
+msgid "Week of %s"
+msgstr "Εβδομάδα της %s"
+
+#: lib/rooster-admin/includes/Ui.php:4112
+msgid "today"
+msgstr "σήμερα"
+
+#. translators: 1: what runs, 2: the hour it starts, 3: the hour it stops.
+#: lib/rooster-admin/includes/Ui.php:4172
+#, php-format
+msgid "%1$s, from %2$s until %3$s"
+msgstr "%1$s, από %2$s έως %3$s"
+
+#. translators: 1: what runs, 2: the hour it starts.
+#: lib/rooster-admin/includes/Ui.php:4175
+#, php-format
+msgid "%1$s, from %2$s"
+msgstr "%1$s, από %2$s"
+
+#: lib/rooster-admin/includes/Ui.php:4192 lib/rooster-admin/includes/Ui.php:4225
+msgid "A note on this day"
+msgstr "Μια σημείωση για αυτή την ημέρα"
+
+#: lib/rooster-admin/includes/Ui.php:4222
+msgid "Part of a day"
+msgstr "Μέρος της ημέρας"
+
+#. translators: %s: the timeline's caption.
+#: lib/rooster-admin/includes/Ui.php:4232
+#, php-format
+msgid "Legend of %s"
+msgstr "Υπόμνημα: %s"
+
+#: lib/rooster-admin/table-engine.php:318
+msgid "Choose a date"
+msgstr "Επιλέξτε ημερομηνία"
+
+#: lib/rooster-calendar/includes/Assets.php:253 lib/rooster-calendar/includes/Assets.php:303 lib/rooster-calendar/includes/Markup.php:161
+msgid "No events in this period."
+msgstr ""
+
+#. translators: %d: the number of further events on that day.
+#: lib/rooster-calendar/includes/Assets.php:269
+#, php-format
+msgid "Show %d more events"
+msgstr ""
+
+#. translators: 1: the period shown ("November 2026"), 2: the number of events in it.
+#: lib/rooster-calendar/includes/Assets.php:274
+#, php-format
+msgid "%1$s: %2$d events"
+msgstr ""
+
+#. translators: %d: the number of events shown.
+#: lib/rooster-calendar/includes/Assets.php:278
+#, php-format
+msgid "Showing the first %d events; narrow the range or the filters."
+msgstr ""
+
+#: lib/rooster-calendar/includes/Assets.php:279
+msgid "Nothing is planned this far ahead yet."
+msgstr ""
+
+#. translators: %s: a date.
+#: lib/rooster-calendar/includes/Assets.php:294
+#, php-format
+msgid "Add an event on %s"
+msgstr ""
+
+#: lib/rooster-calendar/includes/Range.php:67
+msgid "The first instant of the range (inclusive), ISO 8601."
+msgstr ""
+
+#: lib/rooster-calendar/includes/Range.php:68
+msgid "The instant after the range (exclusive), ISO 8601."
+msgstr ""
+
+#. translators: %s: a parameter's name (start, end).
+#: lib/rooster-calendar/includes/Range.php:92
+#, php-format
+msgid "Invalid parameter: %s"
+msgstr ""

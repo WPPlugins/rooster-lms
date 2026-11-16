@@ -118,7 +118,7 @@
 }
 
 .rooster-admin.rooster-admin-adopt .aieo-c-btn--dim {
-	@apply text-muted-foreground;
+	@apply text-secondary-foreground;
 }
 
 .rooster-admin.rooster-admin-adopt .aieo-c-btn--sm {
@@ -190,10 +190,11 @@
 	@apply ra-tone-info;
 }
 
-/* A muted badge (a row still listed but no longer live): the mono badge, its word a step dimmer. */
+/* A muted badge (a row still listed but no longer live): the mono badge, its word a step dimmer, still AA (0.98.0:
+   the secondary text, where the muted grey read at 2.3:1 in the dark). */
 .rooster-admin.rooster-admin-adopt .aieo-c-badge--muted,
 .rooster-admin.rooster-admin-adopt .aieo-t-badge--muted {
-	@apply text-muted-foreground;
+	@apply text-secondary-foreground;
 }
 
 .rooster-admin.rooster-admin-adopt .aieo-attr-pill a {
@@ -272,209 +273,16 @@
 	@apply ra-tone-mono;
 }
 
-/* ── Pickers (0.32.0, UI-PLAN Phase 3, D3c; 0.43.0: the product picker prints the kit's pick field, chips and dialog
-   itself, so only the marketplace feeds page's hand-written copy (aieo-feed-*) and its copy of the modal (aieo-pm-*,
-   appended to body, outside the page wrapper, so scoped by the body class) are aliased here until that page follows). ── */
+/* ── Pickers (0.32.0, UI-PLAN Phase 3, D3c). 0.96.0: Rooster One's pickers are the library's (15 Nov 2026: its
+   dmm-product-picker.js and aieo-value-picker.js deleted), so the aliases of their markup are out: the marketplace
+   feeds page's hand-written pick field (aieo-feed-prodpick*, its chips and empty text) and the modal both scripts built
+   (aieo-pm-*). The feed rule's block stays. ── */
 .rooster-admin.rooster-admin-adopt .aieo-feed-rule {
 	@apply mb-4 flex flex-col gap-1;
 }
 
 .rooster-admin.rooster-admin-adopt .aieo-feed-rule > label {
 	@apply mb-0 text-sm font-semibold text-foreground;
-}
-
-/* One control, never two lines: the chips wrap inside their own box and the Choose button keeps the field's end
-   (0.42.0: with chips chosen, the field used to wrap the button under them, so a filled Brand(s) field read unlike
-   the empty Category and Need fields beside it; the owner's symmetry rule). */
-.rooster-admin.rooster-admin-adopt .aieo-feed-prodpick {
-	@apply ra-pickfield h-auto min-h-9 flex-nowrap items-start py-1;
-
-	@variant focus-within {
-		@apply ra-control-focus;
-	}
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-chips {
-	@apply m-0 flex max-h-40 min-w-0 flex-auto flex-wrap items-center gap-1.5 overflow-y-auto;
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-chips .aieo-chip {
-	@apply ra-badge ra-chip ra-tone-mono max-w-full pe-1.5;
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-chips .aieo-chip.is-var {
-	@apply ra-tone-primary;
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-chips .aieo-chip.is-grey {
-	@apply text-muted-foreground;
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-chips .aieo-chip-t {
-	@apply max-w-[14rem] truncate;
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-chips .aieo-chip-x {
-	@apply ra-chip-remove size-auto text-sm leading-none opacity-100;
-
-	@variant hover {
-		@apply bg-muted text-destructive-foreground;
-	}
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-empty {
-	@apply text-xs text-secondary-foreground not-italic;
-}
-
-.rooster-admin.rooster-admin-adopt .aieo-feed-prodpick-open {
-	@apply ra-button ra-button-secondary ra-button-sm my-0 ms-auto h-auto flex-none self-start shadow-none;
-
-	@variant hover {
-		background: color-mix(in srgb, var(--ra-muted) 70%, var(--ra-foreground) 8%);
-	}
-
-	@variant focus-visible {
-		@apply ra-ring;
-	}
-}
-
-/* The modal: the kit's dialog, the picker's search, rows, children, footer. */
-.rooster-admin-has-chrome .aieo-pm-overlay {
-	@apply fixed inset-0 z-(--ra-z-modal) flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs;
-}
-
-.rooster-admin-has-chrome .aieo-pm-card {
-	@apply ra-dialog relative flex h-[min(86vh,48rem)] w-[min(46rem,calc(100vw-32px))] flex-col overflow-hidden;
-}
-
-.rooster-admin-has-chrome .aieo-pm-head {
-	@apply ra-dialog-header flex items-center justify-between gap-2 border-b border-border pb-3 pe-12;
-}
-
-.rooster-admin-has-chrome .aieo-pm-head h3 {
-	@apply m-0 text-lg leading-snug font-semibold text-foreground;
-}
-
-.rooster-admin-has-chrome .aieo-pm-close {
-	@apply ra-dialog-x size-auto text-xl leading-none opacity-100;
-
-	@variant hover {
-		@apply bg-muted text-foreground;
-	}
-
-	@variant focus-visible {
-		@apply ra-ring;
-	}
-}
-
-.rooster-admin-has-chrome .aieo-pm-search {
-	@apply ra-picker-search;
-}
-
-/* The search box: One's script restates core's input at .wp-core-ui weight, so this names the card as well. */
-.rooster-admin-has-chrome .aieo-pm-card .aieo-pm-search input[type] {
-	@apply ra-control h-auto min-h-9 w-full max-w-none;
-
-	@variant focus {
-		@apply ra-control-focus;
-	}
-}
-
-.rooster-admin-has-chrome .aieo-pm-results {
-	@apply ra-picker-body max-h-none min-h-44 flex-auto;
-}
-
-.rooster-admin-has-chrome .aieo-pm-row {
-	@apply border-b border-border;
-
-	@variant last {
-		@apply border-b-0;
-	}
-}
-
-.rooster-admin-has-chrome .aieo-pm-line {
-	@apply ra-picker-row;
-}
-
-.rooster-admin-has-chrome .aieo-pm-row:hover > .aieo-pm-line {
-	@apply bg-muted;
-}
-
-.rooster-admin-has-chrome .aieo-pm-line label,
-.rooster-admin-has-chrome .aieo-pm-vrow label {
-	@apply ra-picker-check m-0 text-sm font-normal;
-}
-
-.rooster-admin-has-chrome .aieo-pm-cb,
-.rooster-admin-has-chrome .aieo-pm-vcb {
-	@apply m-0 size-4 flex-none;
-	accent-color: var(--ra-accent);
-}
-
-.rooster-admin-has-chrome .aieo-pm-row.is-grey > .aieo-pm-line label > span:first-of-type {
-	@apply text-muted-foreground;
-}
-
-.rooster-admin-has-chrome .aieo-pm-caret {
-	@apply ra-picker-toggle text-2xs select-none;
-}
-
-.rooster-admin-has-chrome .aieo-pm-caret.is-spacer {
-	@apply invisible cursor-default;
-}
-
-.rooster-admin-has-chrome .aieo-pm-badge {
-	@apply ra-badge ra-badge-sm ra-tone-mono tracking-normal normal-case;
-}
-
-.rooster-admin-has-chrome .aieo-pm-badge.var {
-	@apply ra-tone-primary;
-}
-
-.rooster-admin-has-chrome .aieo-pm-badge.draft {
-	@apply ra-tone-warning;
-}
-
-.rooster-admin-has-chrome .aieo-pm-vars {
-	@apply ra-picker-children pb-2;
-}
-
-.rooster-admin-has-chrome .aieo-pm-vrow {
-	@apply ra-picker-row py-1.5;
-}
-
-.rooster-admin-has-chrome .aieo-pm-foot {
-	@apply ra-dialog-footer ra-picker-foot justify-between pt-3;
-}
-
-.rooster-admin-has-chrome .aieo-pm-count {
-	@apply ra-picker-selected;
-}
-
-.rooster-admin-has-chrome .aieo-pm-foot .button {
-	@apply ra-button h-auto shadow-none;
-
-	@variant hover {
-		@apply bg-muted text-foreground;
-	}
-
-	@variant focus-visible {
-		@apply ra-ring;
-	}
-}
-
-.rooster-admin-has-chrome .aieo-pm-foot .button-primary {
-	@apply ra-button-primary;
-
-	@variant hover {
-		border-color: color-mix(in srgb, var(--ra-accent) 88%, black);
-		background: color-mix(in srgb, var(--ra-accent) 88%, black);
-		color: var(--ra-accent-on);
-	}
-}
-
-.rooster-admin-has-chrome .aieo-pm-muted {
-	@apply px-2.5 py-4 text-sm text-secondary-foreground;
 }
 
 /* ── Notices (0.33.0, UI-PLAN Phase 3, D3d). Core's notices are the adoption layer's (every product). The e-shop
@@ -653,7 +461,7 @@
 .rooster-admin.rooster-admin-adopt .aieo-t-tone--muted,
 .rooster-admin.rooster-admin-adopt .aieo-t-diff-from,
 .rooster-admin.rooster-admin-adopt .aieo-t-diff-arrow {
-	@apply text-muted-foreground;
+	@apply text-secondary-foreground; /* words and figures that must read (0.98.0: the muted grey is 2.57:1 in the dark) */
 }
 
 .rooster-admin.rooster-admin-adopt .aieo-t-tone--success,
@@ -770,7 +578,7 @@
 	--aieo-mono-soft: var(--ra-muted);
 	--aieo-mono-soft-fg: var(--ra-foreground);
 	--aieo-tone-secondary: var(--ra-secondary-foreground);
-	--aieo-tone-muted: var(--ra-muted-foreground);
+	--aieo-tone-muted: var(--ra-secondary-foreground); /* a word, so readable (0.98.0) */
 	--aieo-tone-danger: light-dark(
 		color-mix(in srgb, var(--ra-destructive) 85%, black),
 		color-mix(in srgb, var(--ra-destructive) 70%, white)

@@ -3,7 +3,6 @@
 @layer theme {
   :root, :host {
     --color-black: #000;
-    --color-white: #fff;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -225,18 +224,18 @@
 .rooster-admin-button--destructive {
   border-color: var(--ra-destructive);
   background-color: var(--ra-destructive);
-  color: var(--color-white);
+  color: var(--ra-destructive-on);
   &:hover {
     @media (hover: hover) {
       border-color: var(--ra-destructive);
       @supports (color: color-mix(in lab, red, red)) {
-        border-color: color-mix(in srgb, var(--ra-destructive) 85%, black);
+        border-color: color-mix(in srgb, var(--ra-destructive) 85%, var(--ra-foreground));
       }
       background: var(--ra-destructive);
       @supports (color: color-mix(in lab, red, red)) {
-        background: color-mix(in srgb, var(--ra-destructive) 85%, black);
+        background: color-mix(in srgb, var(--ra-destructive) 85%, var(--ra-foreground));
       }
-      color: white;
+      color: var(--ra-destructive-on);
     }
   }
 }
@@ -270,7 +269,7 @@
 .rooster-admin-button--icon.rooster-admin-button--sm {
   min-width: calc(var(--ra-spacing) * 7);
 }
-.rooster-admin-button:disabled, .rooster-admin-button[aria-disabled="true"] {
+.rooster-admin-button:disabled, .rooster-admin-button[aria-disabled="true"], .rooster-admin-file:disabled {
   pointer-events: none;
   opacity: 50%;
 }
@@ -1405,6 +1404,9 @@ ul.rooster-admin-chips > li {
   position: relative;
   max-height: 90vh;
   overflow-y: auto;
+}
+.rooster-admin-dialog--kit:modal {
+  position: fixed;
 }
 .rooster-admin-dialog--kit.is-wide {
   width: min(56rem, calc(100vw - 32px));
@@ -3018,18 +3020,25 @@ button.rooster-admin-stars__star {
   transform: rotate(90deg);
 }
 .rooster-admin-code {
+  border: 1px solid var(--ra-border);
   margin: 0px;
   scrollbar-width: thin;
   overflow-x: auto;
   border-radius: var(--ra-radius-md);
-  background-color: var(--ra-foreground);
+  background-color: var(--ra-muted);
   padding: calc(var(--ra-spacing) * 3);
   font-size: var(--ra-text-xs);
-  line-height: var(--tw-leading, var(--ra-leading-xs));
-  --tw-leading: var(--leading-relaxed);
   line-height: var(--leading-relaxed);
   tab-size: 2;
-  color: var(--ra-background);
+  color: var(--ra-foreground);
+}
+.rooster-admin-storefront {
+  color-scheme: light;
+  background-color: var(--ra-background);
+  color: var(--ra-foreground);
+}
+.rooster-admin-storefront.is-dark {
+  color-scheme: dark;
 }
 .rooster-admin-edit {
   position: relative;
@@ -3826,9 +3835,15 @@ a.rooster-admin-change__link {
 }
 .rooster-admin-steps__link {
   display: inline-flex;
+  cursor: pointer;
   align-items: center;
   gap: calc(var(--ra-spacing) * 2);
   border-radius: var(--ra-radius-sm);
+  border-style: var(--tw-border-style);
+  border-width: 0px;
+  background-color: transparent;
+  padding: 0px;
+  font-family: inherit;
   color: inherit;
   text-decoration-line: none;
   &:focus-visible {

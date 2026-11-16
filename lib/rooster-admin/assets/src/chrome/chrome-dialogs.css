@@ -93,7 +93,7 @@
 }
 
 .rooster-admin-feedback__consent {
-	@apply m-0 text-xs leading-normal text-secondary-foreground;
+	@apply m-0 text-xs/normal text-secondary-foreground;
 }
 
 .rooster-admin-feedback__foot {
@@ -165,20 +165,20 @@
 }
 
 .rooster-admin-welcome__title {
-	@apply m-0 mb-3 text-center text-lg leading-snug font-semibold text-foreground;
+	@apply m-0 mb-3 text-center text-lg/snug font-semibold text-foreground;
 }
 
 .rooster-admin-welcome__intro,
 .rooster-admin-welcome__around {
-	@apply my-2 text-sm leading-relaxed text-secondary-foreground;
+	@apply my-2 text-sm/relaxed text-secondary-foreground;
 }
 
 .rooster-admin-welcome__punch {
-	@apply my-3 text-base leading-snug font-semibold text-foreground;
+	@apply my-3 text-base/snug font-semibold text-foreground;
 }
 
 .rooster-admin-welcome__caution {
-	@apply my-3 rounded-lg border border-warning-border bg-warning-soft px-4 py-3 text-sm leading-relaxed text-warning-soft-foreground;
+	@apply my-3 rounded-lg border border-warning-border bg-warning-soft px-4 py-3 text-sm/relaxed text-warning-soft-foreground;
 }
 
 .rooster-admin-welcome__caution p {
@@ -215,7 +215,7 @@
 }
 
 .rooster-admin-welcome__fold-body p {
-	@apply my-2 text-sm leading-relaxed text-foreground;
+	@apply my-2 text-sm/relaxed text-foreground;
 }
 
 .rooster-admin-welcome__foot {

@@ -306,14 +306,14 @@ final class Chrome {
 
 	private static function menubar( Registry $registry, array $product, array $visible, array $selected ): string {
 		$slug    = $product['slug'];
-		$here    = $registry->current_id( $visible );
+		$menu    = Registry::listed( $registry->visible( $slug, Registry::MENU_KINDS ) );
+		$here    = $registry->menu_current( $menu, $visible );
 		$section = $registry->current_section( $slug, $visible );
 		$on_home = Registry::current_page() === $product['home']['slug'];
 		$html    = '<nav class="rooster-admin-menubar" aria-label="' . esc_attr( $product['name'] ) . '"><div class="rooster-admin-menubar__pills">';
 		if ( $product['home']['enabled'] && $registry->any_visible( $slug ) ) {
 			$html .= '<a class="rooster-admin-pill is-home' . ( $on_home ? ' is-active' : '' ) . '" href="' . esc_url( $registry->home_url( $slug ) ) . '"' . ( $on_home ? ' aria-current="page"' : '' ) . '>' . Icons::ui( 'home', 16 ) . self::text( esc_html__( 'Home', 'rooster-lms' ) ) . '</a>';
 		}
-		$menu = Registry::listed( $registry->visible( $slug, Registry::MENU_KINDS ) );
 		$by   = $registry->by_section( $menu, $slug );
 		$lens = Personas::sections( $product, $by, $selected, $section );
 		foreach ( $lens['core'] as $key ) {
@@ -765,6 +765,8 @@ final class Chrome {
 					'no'            => __( 'No', 'rooster-lms' ),
 					'nothing'       => __( 'Nothing here yet.', 'rooster-lms' ),
 					'table'         => __( 'Table', 'rooster-lms' ),
+					/* translators: %s: the table's caption. */
+					'region'        => __( 'Scrollable table: %s', 'rooster-lms' ),
 					'progress'      => __( 'Progress', 'rooster-lms' ),
 					'sortBy'        => __( 'Sort by', 'rooster-lms' ),
 					'actions'       => __( 'Actions', 'rooster-lms' ),

@@ -119,6 +119,12 @@ if ( ! function_exists( 'rooster_admin_table_assets' ) ) {
 	}
 }
 
+if ( ! function_exists( 'rooster_admin_picker_assets' ) ) {
+	function rooster_admin_picker_assets(): void {
+		\Rooster\Admin\Library::picker_assets();
+	}
+}
+
 if ( ! function_exists( 'rooster_admin_card' ) ) {
 	function rooster_admin_card( string $id, string $title, string $body, array $opts = array() ): string {
 		$footer = isset( $opts['footer'] ) && '' !== (string) $opts['footer'] ? rooster_admin_card_footer_html( is_array( $opts['footer_opts'] ?? null ) ? $opts['footer_opts'] : array() ) . (string) $opts['footer'] : '';

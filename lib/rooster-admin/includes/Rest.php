@@ -16,11 +16,15 @@ final class Rest {
 
 	private static bool $registered = false;
 
+	private static $server = null;
+
 	public static function routes(): void {
-		if ( self::$registered ) {
+		$server = $GLOBALS['wp_rest_server'] ?? null;
+		if ( self::$registered && $server === self::$server ) {
 			return;
 		}
 		self::$registered = true;
+		self::$server     = $server;
 		$args             = array(
 			'key'     => array(
 				'type'     => 'string',
@@ -132,6 +136,7 @@ final class Rest {
 
 	public static function reset(): void {
 		self::$registered = false;
+		self::$server     = null;
 	}
 
 	public static function permission(): bool {

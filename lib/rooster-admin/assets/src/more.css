@@ -4,9 +4,10 @@
  * these extend.
  */
 
-/* ── A wizard's rail (Ui::steps() with links): a done step links back to itself; the current and later ones never ── */
+/* ── A wizard's rail (Ui::steps() with links): a done step links back to itself; the current and later ones never.
+   0.91.0: a wizard's done step is a button back to it (Ui::wizard()), the same look ── */
 .rooster-admin-steps__link {
-	@apply inline-flex items-center gap-2 rounded-sm text-inherit no-underline;
+	@apply inline-flex cursor-pointer items-center gap-2 rounded-sm border-0 bg-transparent p-0 font-[inherit] text-inherit no-underline;
 
 	@variant focus-visible {
 		@apply ra-ring;

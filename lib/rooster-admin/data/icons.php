@@ -379,6 +379,11 @@ return array(
 		array( 'path', 'd', 'M17 7.5h4' ),
 		array( 'path', 'd', 'M17 16.5h4' ),
 	),
+	'flask-conical'        => array(
+		array( 'path', 'd', 'M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2' ),
+		array( 'path', 'd', 'M6.453 15h11.094' ),
+		array( 'path', 'd', 'M8.5 2h7' ),
+	),
 	'folder'               => array(
 		array( 'path', 'd', 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z' ),
 	),
@@ -618,6 +623,14 @@ return array(
 		array( 'path', 'd', 'M12 22V12' ),
 		array( 'polyline', 'points', '3.29 7 12 12 20.71 7' ),
 		array( 'path', 'd', 'm7.5 4.27 9 5.15' ),
+	),
+	'package-x'            => array(
+		array( 'path', 'd', 'M12 22V12' ),
+		array( 'path', 'd', 'm16.5 14.5 5 5' ),
+		array( 'path', 'd', 'm16.5 19.5 5-5' ),
+		array( 'path', 'd', 'M21 10.5V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l.13-.074' ),
+		array( 'path', 'd', 'M3.29 7 12 12l8.71-5' ),
+		array( 'path', 'd', 'm7.5 4.27 8.997 5.148' ),
 	),
 	'palette'              => array(
 		array( 'path', 'd', 'M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z' ),

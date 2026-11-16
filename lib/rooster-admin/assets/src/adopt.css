@@ -82,7 +82,7 @@
 }
 
 :is(div.notice, div.error, div.updated) a.rooster-admin-button--destructive:is(:link, :visited) {
-	@apply text-white;
+	@apply text-destructive-on;
 }
 
 :is(div.notice, div.error, div.updated) a.rooster-admin-button--mono:is(:link, :visited) {
@@ -123,7 +123,7 @@
 }
 
 .rooster-admin-adopt table.widefat tbody td {
-	@apply ra-table-td;
+	@apply ra-table-td text-secondary-foreground; /* 0.97.1: core's #50575e in the chrome's token (it stayed on the dark card, 2.61:1) */
 }
 
 .rooster-admin-adopt table.widefat.striped > tbody > tr:nth-child(odd) {
@@ -163,7 +163,7 @@
 
 .rooster-admin-adopt .button-primary,
 .rooster-admin-adopt .button-primary:focus {
-	@apply border-accent bg-accent text-white;
+	@apply border-accent bg-accent text-accent-on; /* 0.97.1: the accent's own text (white on the dark scheme's grey accent was 2.56:1) */
 }
 
 .rooster-admin-adopt .button-primary:hover {
@@ -356,7 +356,9 @@
 /* Select2 is not skinned (0.36.0): on a chrome screen every select is the kit's searchable select (assets/select.js);
    a product that still runs Select2 does so on core's screens, outside the chrome. */
 
-.rooster-admin-adopt code {
+/* Above core's description code (edit.css: p.description code, #50575e) too (0.98.0). */
+.rooster-admin-adopt code,
+.rooster-admin-adopt .description code {
 	@apply rounded-sm bg-muted px-1.5 py-0.5 text-xs font-normal text-secondary-foreground;
 }
 

@@ -325,22 +325,7 @@ final class Filters {
 			'today'   => self::today()->format( 'Y-m-d' ),
 			'week'    => max( 0, min( 6, (int) get_option( 'start_of_week', 1 ) ) ),
 			'presets' => array_keys( $list ),
-			'words'   => array(
-				'any'    => $any,
-				/* translators: %s: a range's start. */
-				'from'   => __( 'from %s', 'rooster-lms' ),
-				/* translators: %s: a range's end. */
-				'to'     => __( 'to %s', 'rooster-lms' ),
-				'begin'  => __( 'Choose the start date.', 'rooster-lms' ),
-				/* translators: %s: the start date chosen ("3 Nov 2026"). */
-				'start'  => __( 'Start %s. Now choose the end date.', 'rooster-lms' ),
-				/* translators: %s: a day ("Tuesday 3 November 2026"). */
-				'first'  => __( '%s, start of the range', 'rooster-lms' ),
-				/* translators: %s: a day ("Tuesday 3 November 2026"). */
-				'last'   => __( '%s, end of the range', 'rooster-lms' ),
-				/* translators: 1: a filter, 2: its range ("When: 1 – 30 Nov 2026"). */
-				'chosen' => __( '%1$s: %2$s', 'rooster-lms' ),
-			),
+			'words'   => array( 'any' => $any ) + self::calendar_words(),
 		);
 		$side  = '';
 		foreach ( $list + array( 'custom' => __( 'Custom', 'rooster-lms' ) ) as $preset => $words ) {
@@ -377,6 +362,17 @@ final class Filters {
 					),
 				)
 			) . '</div></div><span class="screen-reader-text" data-ra-fc-said="" aria-live="polite"></span></div>';
+	}
+
+	public static function calendar_words(): array {
+		require_once dirname( __DIR__ ) . '/table-engine.php';
+		$words = (array) ( rooster_table_filters_conf()['words'] ?? array() );
+		unset( $words['any'] );
+		return array_map( 'strval', $words );
+	}
+
+	public static function today_ymd(): string {
+		return self::today()->format( 'Y-m-d' );
 	}
 
 	private static function recency( string $id, string $name, array $filter, $value ): string {
@@ -538,9 +534,16 @@ final class Filters {
 		if ( $recency ) {
 			return null;
 		}
+		if ( 1 === preg_match( '/^next_([1-9]\d{0,3})d$/', $preset, $m ) ) {
+			return $pair( $day( $today ), $day( $today->modify( '+' . ( (int) $m[1] - 1 ) . ' days' ) ) );
+		}
 		switch ( $preset ) {
 			case 'today':
 				return $pair( $day( $today ), $day( $today ) );
+			case 'tomorrow':
+				return $pair( $day( $today->modify( '+1 day' ) ), $day( $today->modify( '+1 day' ) ) );
+			case 'next_month':
+				return $pair( $day( $today->modify( 'first day of next month' ) ), $day( $today->modify( 'last day of next month' ) ) );
 			case 'yesterday':
 				return $pair( $day( $today->modify( '-1 day' ) ), $day( $today->modify( '-1 day' ) ) );
 			case 'this_month':
@@ -551,6 +554,20 @@ final class Filters {
 				return $pair( $today->format( 'Y' ) . '-01-01', $today->format( 'Y' ) . '-12-31' );
 		}
 		return null;
+	}
+
+	public static function preset_day( string $preset, ?\DateTimeImmutable $today = null ): ?string {
+		$today = null !== $today ? $today->setTime( 12, 0 ) : self::today();
+		if ( 1 === preg_match( '/^in_([1-9]\d{0,3})d$/', $preset, $m ) ) {
+			return $today->modify( '+' . $m[1] . ' days' )->format( 'Y-m-d' );
+		}
+		$moves = array(
+			'today'      => 'today',
+			'tomorrow'   => '+1 day',
+			'yesterday'  => '-1 day',
+			'next_month' => 'first day of next month',
+		);
+		return isset( $moves[ $preset ] ) ? $today->modify( $moves[ $preset ] )->setTime( 12, 0 )->format( 'Y-m-d' ) : null;
 	}
 
 	public static function bucket_range( string $bucket ): ?array {
@@ -592,16 +609,43 @@ final class Filters {
 
 	private static function preset_words( array $filter, bool $recency ): array {
 		$asked = is_array( $filter['presets'] ?? null ) && array() !== $filter['presets'] ? array_map( 'strval', array_filter( $filter['presets'], 'is_scalar' ) ) : ( $recency ? self::RECENCY : self::PRESETS );
-		$named = array(
+		return self::presets_of( $asked, $recency ? 'recency' : 'range' );
+	}
+
+	public static function presets_of( array $asked, string $kind = 'range' ): array {
+		$recency = 'recency' === $kind;
+		$single  = 'single' === $kind;
+		$named   = $single ? array(
 			'today'      => __( 'Today', 'rooster-lms' ),
+			'tomorrow'   => __( 'Tomorrow', 'rooster-lms' ),
+			'yesterday'  => __( 'Yesterday', 'rooster-lms' ),
+			'next_month' => __( 'Start of next month', 'rooster-lms' ),
+		) : array(
+			'today'      => __( 'Today', 'rooster-lms' ),
+			'tomorrow'   => __( 'Tomorrow', 'rooster-lms' ),
 			'yesterday'  => __( 'Yesterday', 'rooster-lms' ),
 			'this_month' => __( 'This month', 'rooster-lms' ),
+			'next_month' => __( 'Next month', 'rooster-lms' ),
 			'last_month' => __( 'Last month', 'rooster-lms' ),
 			'this_year'  => __( 'This year', 'rooster-lms' ),
 		);
-		$out   = array();
-		foreach ( $asked as $preset ) {
-			if ( 1 === preg_match( '/^([1-9]\d{0,3})d$/', $preset, $m ) ) {
+		$out     = array();
+		foreach ( array_map( 'strval', array_filter( $asked, 'is_scalar' ) ) as $preset ) {
+			if ( $single ) {
+				if ( 1 === preg_match( '/^in_([1-9]\d{0,3})d$/', $preset, $m ) ) {
+					$n              = (int) $m[1];
+					/* translators: %s: a number of days ("In 7 days": a week from today). */
+					$out[ $preset ] = sprintf( _n( 'In %s day', 'In %s days', $n, 'rooster-lms' ), number_format_i18n( $n ) );
+				} elseif ( isset( $named[ $preset ] ) ) {
+					$out[ $preset ] = $named[ $preset ];
+				}
+				continue;
+			}
+			if ( ! $recency && 1 === preg_match( '/^next_([1-9]\d{0,3})d$/', $preset, $m ) ) {
+				$n              = (int) $m[1];
+				/* translators: %s: a number of days ("Next 7 days": today and the six after it). */
+				$out[ $preset ] = sprintf( _n( 'Next %s day', 'Next %s days', $n, 'rooster-lms' ), number_format_i18n( $n ) );
+			} elseif ( 1 === preg_match( '/^([1-9]\d{0,3})d$/', $preset, $m ) ) {
 				$n             = (int) $m[1];
 				$out[ $preset ] = $recency
 					/* translators: %s: a number of days ("7 days": seen in the last 7 days). */

@@ -35,6 +35,8 @@ final class SettingsScreen {
 
 	public const CARD_FIELD = 'rooster_admin_settings_card';
 
+	private static $sanitizing = array();
+
 	public static function register_settings(): void {
 		$registry = Library::registry();
 		if ( null === $registry ) {
@@ -102,17 +104,25 @@ final class SettingsScreen {
 	public static function sanitize( $value ): array {
 		$registry = Library::registry();
 		$option   = (string) preg_replace( '/^sanitize_option_/', '', (string) current_filter() );
-		foreach ( null !== $registry ? $registry->screens() : array() as $screen ) {
-			if ( $screen['option'] !== $option ) {
-				continue;
-			}
-			if ( is_callable( $screen['sanitize'] ) ) {
-				$clean = call_user_func( $screen['sanitize'], $value );
-				return is_array( $clean ) ? $clean : array();
-			}
-			return self::sanitize_fields( $screen, $value );
+		if ( isset( self::$sanitizing[ $option ] ) ) {
+			return is_array( $value ) ? $value : array();
 		}
-		return array();
+		self::$sanitizing[ $option ] = true;
+		try {
+			foreach ( null !== $registry ? $registry->screens() : array() as $screen ) {
+				if ( $screen['option'] !== $option ) {
+					continue;
+				}
+				if ( is_callable( $screen['sanitize'] ) ) {
+					$clean = call_user_func( $screen['sanitize'], $value );
+					return is_array( $clean ) ? $clean : array();
+				}
+				return self::sanitize_fields( $screen, $value );
+			}
+			return array();
+		} finally {
+			unset( self::$sanitizing[ $option ] );
+		}
 	}
 
 	public static function sanitize_fields( array $screen, $value ): array {

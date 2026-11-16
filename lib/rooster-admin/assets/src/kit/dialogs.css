@@ -3,6 +3,14 @@
 	@apply relative max-h-[90vh] overflow-y-auto;
 }
 
+/* 0.94.0 (CONTRACT §8.10): a modal kit dialog stays in the window, as the browser's own modal does (`relative` above,
+   for the × inside it, made the top layer place it as an absolute box at the document's top). On a chrome screen the
+   document never scrolls, so nothing moved; off the chrome (a post's editor at a phone's width, a classic editor) the
+   document scrolls, and a picker opened down the page came up out of view. */
+.rooster-admin-dialog--kit:modal {
+	position: fixed;
+}
+
 .rooster-admin-dialog--kit.is-wide {
 	@apply w-[min(56rem,calc(100vw-32px))];
 }

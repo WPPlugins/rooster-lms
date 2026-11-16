@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -397,6 +397,12 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.2.1 =
+* Improved: a direct link to a Rooster LMS admin screen opens its menu and marks the screen in it.
+* Improved: the admin filters that pick several values offer "Select all shown" and "Clear" under their search box, each chosen value has its own remove button, and long lists are searched on the server as you type.
+* Improved: a table that scrolls sideways is named as such for screen readers.
+* Improved: the admin screens load one script fewer. The shared admin library is updated to 0.100.0.
+
 = 2.2.0 =
 * Improved: calendar menus (Add to calendar, More calendars, Subscribe to this course's calendar) show each choice on one line, in smaller text, the menu as wide as its longest choice.
 * Improved: a card's explanations share one comment button beside its title, and a description under a subtitle of its own has its button beside that subtitle.
@@ -475,6 +481,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+Admin improvements: menus that follow direct links, filters with "Select all shown" and "Clear". Update Rooster LMS and Rooster LMS Pro together.
 
 = 2.2.0 =
 Tidier calendar menus and explanation buttons, and what Rooster LMS Pro's appointments need. Update Rooster LMS and Rooster LMS Pro together.

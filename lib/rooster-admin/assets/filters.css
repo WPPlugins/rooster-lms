@@ -391,6 +391,32 @@
     border-style: solid;
   }
 }
+.rooster-admin-fc__line {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--ra-spacing) * 2);
+}
+.rooster-admin-fc__line:empty {
+  display: none;
+}
+.rooster-admin-fc.is-single .rooster-admin-fc__button {
+  width: calc(var(--ra-spacing) * 48);
+}
+.rooster-admin-fc__line > .rooster-admin-input[type="time"] {
+  width: calc(var(--ra-spacing) * 32);
+}
+.rooster-admin-fc__button:disabled {
+  cursor: not-allowed;
+  opacity: 60%;
+}
+.rooster-admin-fc__button[aria-invalid="true"] {
+  border-color: var(--ra-destructive);
+}
+.rooster-admin-fc__months.is-one {
+  min-width: calc(var(--ra-spacing) * 64);
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;

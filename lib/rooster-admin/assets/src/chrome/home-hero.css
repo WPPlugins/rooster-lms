@@ -74,7 +74,7 @@
 }
 
 .rooster-admin-hero__search input[type="search"] {
-	@apply min-h-10 w-full rounded-xl border border-ring bg-background px-3.5 py-2 text-base;
+	@apply min-h-10 w-full rounded-xl border border-ring bg-background px-3.5 py-2 text-base text-foreground; /* 0.97.1: its text (core's #1e1e1e on the dark field) */
 }
 
 .rooster-admin-hero__search input[type="search"]:focus {

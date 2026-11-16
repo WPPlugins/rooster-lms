@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-13T19:21:37+00:00\n"
+"POT-Creation-Date: 2026-11-16T10:59:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rooster-lms\n"
@@ -295,10 +295,10 @@ msgstr ""
 #: lib/rooster-admin/includes/Chrome.php:1201
 #: lib/rooster-admin/includes/Feedback.php:182
 #: lib/rooster-admin/includes/Guidance.php:230
-#: lib/rooster-admin/includes/helpers.php:305
+#: lib/rooster-admin/includes/helpers.php:317
 #: lib/rooster-admin/includes/HomePage.php:382
 #: lib/rooster-admin/includes/HomePage.php:387
-#: lib/rooster-admin/includes/Ui.php:143
+#: lib/rooster-admin/includes/Ui.php:156
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -979,9 +979,10 @@ msgstr ""
 #: includes/Account/Render/ScopeForm.php:80
 #: includes/Admin/CourseLearners/CourseLearnersPage.php:510
 #: includes/Admin/FeedbackReportPage.php:180
+#: lib/rooster-admin/includes/Fields.php:427
 #: lib/rooster-admin/includes/Filters.php:452
 #: lib/rooster-admin/includes/Filters.php:453
-#: lib/rooster-admin/includes/Filters.php:611
+#: lib/rooster-admin/includes/Filters.php:616
 #: build/admin/course-builder-questions.js:18
 #: build/admin/questions.js:41
 #: build/blocks/question/index.js:57
@@ -1045,6 +1046,8 @@ msgstr ""
 #: includes/Commerce/WooCommerce/SalesTable.php:316
 #: includes/Live/Calendar/CalendarAssets.php:283
 #: includes/S1b/OrgPlan.php:136
+#: lib/rooster-calendar/includes/Assets.php:281
+#: lib/rooster-calendar/includes/Markup.php:181
 #: build/admin/course-builder-settings-live.js:10
 msgid "Cancelled"
 msgstr ""
@@ -1345,12 +1348,12 @@ msgid "Every course"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:72
-#: lib/rooster-admin/includes/Filters.php:824
+#: lib/rooster-admin/includes/Filters.php:878
 msgid "This month"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:73
-#: lib/rooster-admin/includes/Filters.php:825
+#: lib/rooster-admin/includes/Filters.php:880
 msgid "Last month"
 msgstr ""
 
@@ -1359,13 +1362,13 @@ msgid "Last 30 days"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:75
-#: lib/rooster-admin/includes/Filters.php:826
+#: lib/rooster-admin/includes/Filters.php:881
 msgid "This year"
 msgstr ""
 
 #: includes/Account/Render/ScopeForm.php:76
 #: includes/Messages/Catalog.php:56
-#: lib/rooster-admin/includes/Filters.php:497
+#: lib/rooster-admin/includes/Filters.php:482
 msgid "Custom"
 msgstr ""
 
@@ -1386,9 +1389,10 @@ msgstr ""
 #: includes/Invitations/Panel.php:279
 #: includes/Messages/CentreView.php:276
 #: includes/Privacy/UserDataRegistry.php:293
+#: lib/rooster-admin/includes/Fields.php:427
 #: lib/rooster-admin/includes/Filters.php:452
 #: lib/rooster-admin/includes/Filters.php:453
-#: lib/rooster-admin/includes/Filters.php:611
+#: lib/rooster-admin/includes/Filters.php:616
 #: build/admin/course-builder-questions.js:18
 #: build/admin/questions.js:41
 #: build/blocks/question/index.js:57
@@ -1762,8 +1766,8 @@ msgstr ""
 #: lib/rooster-admin/includes/Chrome.php:1203
 #: lib/rooster-admin/includes/Filters.php:331
 #: lib/rooster-admin/includes/Filters.php:359
-#: lib/rooster-admin/includes/Filters.php:965
-#: lib/rooster-admin/includes/Ui.php:2941
+#: lib/rooster-admin/includes/Filters.php:1034
+#: lib/rooster-admin/includes/Ui.php:3264
 #: build/admin/org-builder-invite.js:1
 msgid "Yes"
 msgstr ""
@@ -1806,8 +1810,8 @@ msgstr ""
 #: lib/rooster-admin/includes/Chrome.php:1204
 #: lib/rooster-admin/includes/Filters.php:332
 #: lib/rooster-admin/includes/Filters.php:360
-#: lib/rooster-admin/includes/Filters.php:966
-#: lib/rooster-admin/includes/Ui.php:2941
+#: lib/rooster-admin/includes/Filters.php:1035
+#: lib/rooster-admin/includes/Ui.php:3264
 #: build/admin/org-builder-invite.js:1
 msgid "No"
 msgstr ""
@@ -1912,8 +1916,8 @@ msgstr ""
 #: includes/Import/PreviewLabels.php:273
 #: includes/Reports/Export/ReportExport.php:87
 #: includes/Rest/OfferingsController.php:656
-#: lib/rooster-admin/includes/Chrome.php:1207
-#: lib/rooster-admin/includes/Ui.php:2975
+#: lib/rooster-admin/includes/Chrome.php:1209
+#: lib/rooster-admin/includes/Ui.php:3298
 #: build/blocks/grading-queue/index.js:1
 #: build/blocks/org-assessments/index.js:1
 #: build/blocks/org-branding/index.js:1
@@ -3241,6 +3245,7 @@ msgstr ""
 #: includes/Privacy/UserDataRegistry.php:409
 #: includes/S1r/AdminPage.php:513
 #: includes/Skills/SkillState.php:35
+#: lib/rooster-admin/includes/Ui.php:4086
 #: build/admin/category-tree.js:11
 #: build/admin/org-builder-panels.js:4
 #: build/admin/org-builder.js:59
@@ -3311,6 +3316,7 @@ msgstr ""
 #: includes/Reports/OrgProgressReport.php:255
 #: includes/S1r/AdminPage.php:560
 #: includes/S1r/AdminPage.php:601
+#: lib/rooster-admin/includes/Ui.php:4110
 #: build/admin/org-builder-courses.js:1
 #: build/admin/org-builder-panels.js:4
 #: build/admin/org-builder.js:67
@@ -3820,7 +3826,7 @@ msgstr ""
 
 #: includes/Admin/BulkEnrolPage.php:520
 #: includes/Messages/Placeholders.php:124
-#: lib/rooster-admin/includes/Ui.php:2455
+#: lib/rooster-admin/includes/Ui.php:2778
 #: build/admin/questions-skill-depth.js:3
 msgid "Total"
 msgstr ""
@@ -4316,9 +4322,9 @@ msgstr ""
 #: includes/Admin/MA/Screen.php:60
 #: includes/Admin/OrgWizardPage.php:1069
 #: includes/UI/TreeTable.php:548
-#: lib/rooster-admin/includes/Chrome.php:1217
+#: lib/rooster-admin/includes/Chrome.php:1219
 #: lib/rooster-admin/includes/States.php:120
-#: lib/rooster-admin/includes/Ui.php:790
+#: lib/rooster-admin/includes/Ui.php:853
 #: build/admin/course-builder-lesson-app.js:4
 #: build/admin/course-builder.js:3
 #: build/admin/course-builder.js:5
@@ -4403,8 +4409,8 @@ msgstr ""
 #: lib/rooster-admin/includes/Board.php:1428
 #: lib/rooster-admin/includes/Chrome.php:1197
 #: lib/rooster-admin/includes/Feedback.php:175
-#: lib/rooster-admin/includes/Ui.php:1743
-#: lib/rooster-admin/includes/Ui.php:1785
+#: lib/rooster-admin/includes/Ui.php:1808
+#: lib/rooster-admin/includes/Ui.php:1962
 #: build/admin/course-builder-curriculum.js:3
 #: build/admin/course-builder-faq.js:5
 #: build/admin/course-builder-faq.js:11
@@ -4531,7 +4537,7 @@ msgstr ""
 #: includes/Elementor/ControlMap.php:926
 #: includes/Elementor/ControlMap.php:1129
 #: includes/UI/AccessMatrix.php:410
-#: lib/rooster-admin/includes/Ui.php:1937
+#: lib/rooster-admin/includes/Ui.php:2244
 #: build/admin/course-builder-settings-live.js:2
 #: build/admin/course-builder-settings-live.js:7
 #: build/admin/course-builder-settings-people.js:3
@@ -4558,7 +4564,7 @@ msgstr ""
 #: includes/Admin/OrgWizardPage.php:572
 #: includes/Admin/TermFields.php:191
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:100
-#: lib/rooster-admin/includes/Ui.php:2847
+#: lib/rooster-admin/includes/Ui.php:3170
 msgid "Image"
 msgstr ""
 
@@ -5138,8 +5144,9 @@ msgstr ""
 #. translators: 1: course title, 2: what approving does to its capacity.
 #. translators: 1: a link's kind (LinkedIn, ORCID, Website…), 2: the person's name.
 #. translators: 1: the action, e.g. "Fix" or "Activate", 2: the row's name.
-#. translators: 1: a filter, 2: its range ("When: 1 – 30 Nov 2026").
 #. translators: 1: a filter, 2: its value ("Status: Low").
+#. translators: 1: a state ("Running"), 2: what runs ("Brush week").
+#. translators: 1: a filter, 2: its range ("When: 1 – 30 Nov 2026").
 #: includes/Admin/Connections/CourseConnectionsBox.php:499
 #: includes/Admin/Connections/CourseConnectionsBox.php:845
 #: includes/Admin/Notices.php:1167
@@ -5154,9 +5161,10 @@ msgstr ""
 #: includes/Blocks/Tables/AccountEnrolRequestsTable.php:337
 #: includes/Persons/Render/Card.php:229
 #: lib/rooster-admin/includes/Chrome.php:521
-#: lib/rooster-admin/includes/Filters.php:493
-#: lib/rooster-admin/includes/Filters.php:905
-#: lib/rooster-admin/includes/Ui.php:2796
+#: lib/rooster-admin/includes/Filters.php:974
+#: lib/rooster-admin/includes/Ui.php:3119
+#: lib/rooster-admin/includes/Ui.php:4169
+#: lib/rooster-admin/table-engine.php:310
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
@@ -6178,9 +6186,10 @@ msgstr ""
 #: includes/Commerce/WooCommerce/SellBox.php:245
 #: includes/CourseBuilder/Portal/TeachingList.php:156
 #: includes/UI/TreeTable.php:512
-#: lib/rooster-admin/includes/Chrome.php:1209
-#: lib/rooster-admin/includes/Ui.php:1563
-#: lib/rooster-admin/includes/Ui.php:2428
+#: lib/rooster-admin/includes/Chrome.php:1211
+#: lib/rooster-admin/includes/Guidance.php:307
+#: lib/rooster-admin/includes/Ui.php:1626
+#: lib/rooster-admin/includes/Ui.php:2751
 #: build/admin/category-tree.js:11
 #: build/admin/course-builder-settings-access.js:11
 #: build/admin/course-builder-settings-people.js:1
@@ -6280,7 +6289,9 @@ msgstr ""
 #: includes/Admin/CourseListColumns.php:78
 #: includes/Admin/Questions/QuestionRows.php:650
 #: includes/Admin/Questions/QuestionsPage.php:517
+#: lib/rooster-admin/includes/Fields.php:322
 #: lib/rooster-admin/includes/States.php:151
+#: lib/rooster-admin/table-engine.php:297
 #: build/admin/course-builder-questions.js:39
 #: build/admin/course-builder-questions.js:41
 #: build/admin/questions.js:14
@@ -6385,8 +6396,9 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:498
 #: includes/UI/Assets.php:954
 #: includes/UI/Assets.php:1579
-#: lib/rooster-admin/includes/Chrome.php:1225
-#: lib/rooster-admin/table-engine.php:211
+#: lib/rooster-admin/includes/Chrome.php:1227
+#: lib/rooster-admin/includes/Ui.php:1895
+#: lib/rooster-admin/table-engine.php:212
 #: build/admin/org-builder-panels.js:11
 msgid "Searching…"
 msgstr ""
@@ -6488,9 +6500,9 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:515
 #: includes/Admin/Lessons/LessonsPage.php:483
 #: includes/Admin/Quizzes/QuizzesPage.php:766
-#: lib/rooster-admin/includes/Fields.php:571
+#: lib/rooster-admin/includes/Fields.php:788
 #: lib/rooster-admin/includes/States.php:115
-#: lib/rooster-admin/includes/Ui.php:786
+#: lib/rooster-admin/includes/Ui.php:849
 #: build/admin/course-builder-content-editor.js:2
 #: build/admin/course-builder.js:2
 #: build/admin/questions.js:19
@@ -6555,10 +6567,12 @@ msgstr ""
 #: includes/UI/TreeTable.php:550
 #: lib/rooster-admin/includes/Chrome.php:1196
 #: lib/rooster-admin/includes/Feedback.php:145
-#: lib/rooster-admin/includes/Ui.php:1730
-#: lib/rooster-admin/includes/Ui.php:1780
-#: lib/rooster-admin/includes/Ui.php:2864
+#: lib/rooster-admin/includes/Ui.php:1795
+#: lib/rooster-admin/includes/Ui.php:1946
+#: lib/rooster-admin/includes/Ui.php:3187
 #: lib/rooster-admin/includes/Welcome.php:119
+#: lib/rooster-calendar/includes/Assets.php:254
+#: lib/rooster-calendar/includes/Assets.php:297
 #: build/admin/category-tree.js:16
 #: build/admin/course-builder-content-editor.js:3
 #: build/admin/course-builder-curriculum.js:10
@@ -6623,13 +6637,15 @@ msgstr[1] ""
 
 #. translators: %s: number of lessons and quizzes.
 #. translators: %s: how many destinations a menu item holds.
+#. translators: %s: how many items the picker lists.
 #. translators: %s: the number of items.
 #. translators: %s: number of ordering items.
 #: includes/Admin/Courses/CoursesPage.php:606
 #: lib/rooster-admin/includes/Chrome.php:639
-#: lib/rooster-admin/includes/Ui.php:1855
-#: lib/rooster-admin/includes/Ui.php:2776
-#: lib/rooster-admin/includes/Ui.php:2778
+#: lib/rooster-admin/includes/Ui.php:1884
+#: lib/rooster-admin/includes/Ui.php:2162
+#: lib/rooster-admin/includes/Ui.php:3099
+#: lib/rooster-admin/includes/Ui.php:3101
 #: build/blocks/question/index.js:4
 #, php-format,js-format
 msgid "%s item"
@@ -6777,10 +6793,10 @@ msgstr ""
 #: includes/UI/DataTable.php:576
 #: includes/UI/DataTable.php:880
 #: includes/UI/DataTable.php:946
-#: lib/rooster-admin/includes/Filters.php:889
+#: lib/rooster-admin/includes/Filters.php:958
 #: lib/rooster-admin/includes/States.php:334
-#: lib/rooster-admin/includes/Ui.php:2495
-#: lib/rooster-admin/includes/Ui.php:2799
+#: lib/rooster-admin/includes/Ui.php:2818
+#: lib/rooster-admin/includes/Ui.php:3122
 msgid "Clear filters"
 msgstr ""
 
@@ -6904,6 +6920,7 @@ msgstr[1] ""
 #: includes/CourseBuilder/Portal/TeachingList.php:224
 #: includes/Invitations/Panel.php:320
 #: includes/Newsletter/EventsBlock.php:341
+#: lib/rooster-admin/includes/Ui.php:4080
 #: build/admin/category-tree.js:11
 #: build/admin/course-builder-curriculum.js:12
 #: build/admin/course-builder-faq.js:8
@@ -6942,6 +6959,7 @@ msgstr ""
 #: includes/Invitations/Panel.php:321
 #: includes/Newsletter/EventsBlock.php:342
 #: lib/rooster-admin/includes/States.php:157
+#: lib/rooster-admin/includes/Ui.php:4081
 #: build/admin/course-builder.js:5
 msgid "Scheduled"
 msgstr ""
@@ -8511,6 +8529,9 @@ msgstr ""
 #: includes/Admin/LivePage.php:366
 #: includes/Live/Calendar/CalendarAssets.php:275
 #: includes/Live/Calendar/CalendarMarkup.php:55
+#: lib/rooster-admin/includes/Ui.php:4029
+#: lib/rooster-calendar/includes/Assets.php:271
+#: lib/rooster-calendar/includes/Markup.php:64
 #: build/blocks/events/index.js:1
 msgid "Calendar"
 msgstr ""
@@ -10625,7 +10646,8 @@ msgstr ""
 #: includes/Live/Calendar/CalendarAssets.php:304
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:123
 #: includes/Newsletter/EventsBlock.php:593
-#: lib/rooster-admin/includes/Ui.php:2419
+#: lib/rooster-admin/includes/Ui.php:2739
+#: lib/rooster-calendar/includes/Assets.php:296
 #: build/admin/course-builder-settings-access.js:1
 #: build/admin/org-builder.js:92
 #: build/admin/org-builder.js:96
@@ -14017,7 +14039,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgRegistrationFields.php:858
 #: lib/rooster-admin/includes/Board.php:1679
 #: lib/rooster-admin/includes/Feedback.php:184
-#: lib/rooster-admin/includes/Ui.php:1786
+#: lib/rooster-admin/includes/Ui.php:1963
 #: build/admin/course-builder-curriculum.js:15
 #: build/admin/org-builder-invite.js:4
 #: build/admin/org-builder-ui.js:32
@@ -14683,7 +14705,7 @@ msgstr ""
 #: includes/Admin/Quizzes/QuizList.php:847
 #: includes/Admin/Quizzes/QuizList.php:902
 #: includes/Blocks/Render/OrgDashboard.php:206
-#: lib/rooster-admin/includes/Ui.php:2613
+#: lib/rooster-admin/includes/Ui.php:2936
 #: build/admin/org-builder.js:59
 #, php-format,js-format
 msgid "%1$s of %2$s"
@@ -15422,9 +15444,12 @@ msgstr ""
 #: includes/Admin/Lessons/LessonsPage.php:588
 #: includes/Admin/Lessons/LessonsPage.php:646
 #: includes/UI/Assets.php:1586
-#: lib/rooster-admin/includes/Chrome.php:1232
-#: lib/rooster-admin/includes/Filters.php:521
-#: lib/rooster-admin/table-engine.php:218
+#: lib/rooster-admin/includes/Chrome.php:1234
+#: lib/rooster-admin/includes/Fields.php:507
+#: lib/rooster-admin/includes/Filters.php:506
+#: lib/rooster-admin/includes/Ui.php:2030
+#: lib/rooster-admin/table-engine.php:219
+#: lib/rooster-admin/table-engine.php:315
 #: build/admin/org-builder.js:96
 msgid "Clear"
 msgstr ""
@@ -15651,6 +15676,7 @@ msgstr ""
 
 #: includes/Admin/LiveCalendarTab.php:189
 #: includes/Live/Calendar/CalendarAssets.php:285
+#: lib/rooster-calendar/includes/Assets.php:283
 msgid "Colour by"
 msgstr ""
 
@@ -15708,6 +15734,7 @@ msgstr ""
 #: includes/Invitations/Panel.php:277
 #: includes/Learn/QaView.php:400
 #: includes/Live/Calendar/CalendarAssets.php:299
+#: lib/rooster-calendar/includes/Assets.php:292
 #: build/admin/course-builder-faq.js:3
 msgid "Edit"
 msgstr ""
@@ -15748,6 +15775,7 @@ msgstr ""
 #: includes/Admin/Venues/VenuesPage.php:431
 #: includes/Events/Cards.php:73
 #: includes/Live/Calendar/CalendarAssets.php:310
+#: lib/rooster-calendar/includes/Assets.php:298
 #: build/admin/course-builder-settings-live.js:10
 msgid "When"
 msgstr ""
@@ -15885,6 +15913,7 @@ msgstr ""
 
 #: includes/Admin/LivePage.php:441
 #: includes/Admin/RunView.php:72
+#: lib/rooster-admin/includes/Ui.php:4082
 msgid "Running"
 msgstr ""
 
@@ -16015,6 +16044,7 @@ msgstr ""
 #: includes/Events/CalendarLinks.php:125
 #: includes/Events/CalendarLinks.php:138
 #: includes/Live/Calendar/CalendarAssets.php:303
+#: lib/rooster-calendar/includes/Assets.php:295
 msgid "Add to calendar"
 msgstr ""
 
@@ -16044,6 +16074,7 @@ msgstr ""
 #: includes/Points/Privacy.php:41
 #: includes/Privacy/UserDataRegistry.php:420
 #: includes/Privacy/UserDataRegistry.php:480
+#: lib/rooster-admin/includes/Fields.php:329
 msgid "Date"
 msgstr ""
 
@@ -16241,7 +16272,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgAssessments.php:687
 #: includes/Live/MaterialQr/MaterialQrCard.php:134
 #: includes/Messages/CentreView.php:226
-#: lib/rooster-admin/includes/SettingsScreen.php:609
+#: lib/rooster-admin/includes/SettingsScreen.php:630
 #: lib/rooster-admin/includes/States.php:154
 #: build/admin/course-builder-moderation.js:10
 #: build/admin/course-builder-settings-access.js:1
@@ -16877,6 +16908,7 @@ msgstr ""
 #: includes/Admin/Questions/AllQuestions.php:243
 #: includes/Events/Cards.php:78
 #: includes/Live/Calendar/CalendarAssets.php:311
+#: lib/rooster-calendar/includes/Assets.php:299
 msgid "Where"
 msgstr ""
 
@@ -17203,7 +17235,7 @@ msgstr ""
 
 #: includes/Admin/MA/Screen.php:61
 #: includes/UI/TreeTable.php:549
-#: lib/rooster-admin/includes/Ui.php:791
+#: lib/rooster-admin/includes/Ui.php:854
 #: build/admin/questions.js:54
 #: build/admin/questions.js:55
 #: build/admin/questions.js:67
@@ -17225,7 +17257,8 @@ msgstr ""
 #: includes/UI/DataTable.php:746
 #: includes/UI/TreeTable.php:557
 #: lib/rooster-admin/includes/States.php:306
-#: lib/rooster-admin/includes/Ui.php:2794
+#: lib/rooster-admin/includes/Ui.php:3117
+#: lib/rooster-calendar/includes/Assets.php:275
 #: build/admin/course-builder-kind-h5p.js:1
 #: build/admin/course-builder-lesson.js:15
 #: build/admin/course-builder-lesson.js:17
@@ -17287,7 +17320,8 @@ msgstr ""
 #: includes/Blocks/Render/MarkComplete.php:217
 #: includes/Learn/QaView.php:306
 #: includes/Live/Calendar/CalendarAssets.php:249
-#: lib/rooster-admin/includes/Ui.php:3562
+#: lib/rooster-admin/includes/Ui.php:3959
+#: lib/rooster-calendar/includes/Assets.php:245
 msgid "Next"
 msgstr ""
 
@@ -17525,6 +17559,7 @@ msgstr ""
 #: includes/Admin/Tables/InvitationsTable.php:642
 #: includes/Admin/Tables/QuizzesTable.php:145
 #: includes/Live/Calendar/CalendarAssets.php:296
+#: lib/rooster-calendar/includes/Assets.php:291
 #: build/admin/course-builder-curriculum.js:10
 #: build/admin/course-builder-curriculum.js:29
 #: build/admin/course-builder-lesson.js:8
@@ -20202,7 +20237,7 @@ msgstr ""
 #: includes/Admin/Tables/InvitationsTable.php:647
 #: includes/Invitations/Panel.php:307
 #: includes/Live/Lesson/RosterView.php:96
-#: lib/rooster-admin/includes/Guidance.php:426
+#: lib/rooster-admin/includes/Guidance.php:429
 msgid "Export CSV"
 msgstr ""
 
@@ -20892,7 +20927,7 @@ msgstr ""
 #: includes/Admin/SettingsPage.php:939
 #: includes/Admin/SettingsPage.php:951
 #: includes/S1r/AdminPage.php:653
-#: lib/rooster-admin/includes/Guidance.php:306
+#: lib/rooster-admin/includes/Guidance.php:309
 msgid "Always shown"
 msgstr ""
 
@@ -21042,7 +21077,7 @@ msgstr ""
 #: includes/Admin/OrgWizardPage.php:759
 #: includes/Admin/OrgWizardPage.php:804
 #: includes/Admin/SurveyWizard.php:481
-#: lib/rooster-admin/includes/Ui.php:3587
+#: lib/rooster-admin/includes/Ui.php:3992
 #: build/admin/course-builder-kind-h5p.js:2
 msgid "Back"
 msgstr ""
@@ -21061,7 +21096,7 @@ msgstr ""
 #. translators: %s: the row's name.
 #: includes/Admin/OrgWizardPage.php:478
 #: includes/Admin/OrgWizardPage.php:550
-#: lib/rooster-admin/includes/Ui.php:2610
+#: lib/rooster-admin/includes/Ui.php:2933
 #, php-format
 msgid "Choose %s"
 msgstr ""
@@ -21512,6 +21547,7 @@ msgstr ""
 #. translators: %s: the chosen option's label.
 #. translators: %s: a file's title.
 #. translators: %s: an active filter, "Status: Low".
+#. translators: %s: a chosen item's name.
 #. translators: %s: lesson title.
 #. translators: %s: the answer's text or "Option 2".
 #. translators: %s: an item's name.
@@ -21519,12 +21555,13 @@ msgstr ""
 #: includes/Admin/Persons/TargetPersons.php:226
 #: includes/Learn/AssignmentView.php:334
 #: includes/UI/Assets.php:1585
-#: lib/rooster-admin/includes/Chrome.php:1231
-#: lib/rooster-admin/includes/Fields.php:395
-#: lib/rooster-admin/includes/Fields.php:452
-#: lib/rooster-admin/includes/Filters.php:875
-#: lib/rooster-admin/includes/Ui.php:2798
-#: lib/rooster-admin/table-engine.php:217
+#: lib/rooster-admin/includes/Chrome.php:1233
+#: lib/rooster-admin/includes/Fields.php:612
+#: lib/rooster-admin/includes/Fields.php:669
+#: lib/rooster-admin/includes/Filters.php:944
+#: lib/rooster-admin/includes/Ui.php:1956
+#: lib/rooster-admin/includes/Ui.php:3121
+#: lib/rooster-admin/table-engine.php:218
 #: build/admin/course-builder-curriculum.js:21
 #: build/admin/course-builder-questions.js:16
 #: build/admin/questions.js:39
@@ -21676,8 +21713,8 @@ msgstr ""
 #: includes/Blocks/ZoneMarkup.php:84
 #: includes/Registration/Front/RegisterBlock.php:398
 #: includes/UI/Assets.php:1577
-#: lib/rooster-admin/includes/Chrome.php:1223
-#: lib/rooster-admin/table-engine.php:209
+#: lib/rooster-admin/includes/Chrome.php:1225
+#: lib/rooster-admin/table-engine.php:210
 #: build/admin/course-builder-lesson.js:29
 #: build/admin/course-builder-questions.js:5
 #: build/admin/course-builder-settings.js:9
@@ -22170,7 +22207,10 @@ msgstr ""
 
 #: includes/Admin/Persons/PersonPage.php:848
 #: includes/Live/Calendar/CalendarAssets.php:247
-#: lib/rooster-admin/includes/Filters.php:822
+#: lib/rooster-admin/includes/Filters.php:870
+#: lib/rooster-admin/includes/Filters.php:875
+#: lib/rooster-admin/includes/Ui.php:4228
+#: lib/rooster-calendar/includes/Assets.php:243
 msgid "Today"
 msgstr ""
 
@@ -22707,6 +22747,7 @@ msgstr ""
 #: includes/Commerce/WooCommerce/ProductPanel.php:274
 #: includes/Commerce/WooCommerce/SellBox.php:272
 #: includes/S1b/PortalPlan.php:118
+#: lib/rooster-calendar/includes/Assets.php:280
 msgid "No end"
 msgstr ""
 
@@ -24568,6 +24609,7 @@ msgstr ""
 #: includes/Invitations/Panel.php:281
 #: includes/Live/Calendar/CalendarAssets.php:254
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:95
+#: lib/rooster-calendar/includes/Assets.php:250
 #: build/blocks/course-grid/index.js:2
 #: build/blocks/course-points/index.js:1
 #: build/blocks/events/index.js:1
@@ -24583,7 +24625,7 @@ msgstr ""
 #: includes/UI/LibraryTable.php:113
 #: includes/UI/LibraryTable.php:265
 #: lib/rooster-admin/includes/Chrome.php:1206
-#: lib/rooster-admin/includes/Ui.php:2410
+#: lib/rooster-admin/includes/Ui.php:2730
 #: build/admin/course-builder-settings-access.js:14
 #: build/admin/course-builder-settings-live.js:12
 #: build/admin/course-builder-settings-people.js:6
@@ -26003,6 +26045,7 @@ msgstr ""
 #: includes/Commerce/WooCommerce/ProductPanel.php:281
 #: includes/Commerce/WooCommerce/ProductPanel.php:284
 #: includes/Commerce/WooCommerce/SellBox.php:275
+#: lib/rooster-admin/includes/Ui.php:4083
 msgid "Paused"
 msgstr ""
 
@@ -29149,6 +29192,7 @@ msgstr ""
 #: includes/Live/Lesson/LessonView.php:689
 #: includes/Privacy/UserDataRegistry.php:262
 #: includes/UI/Assets.php:992
+#: lib/rooster-admin/includes/Ui.php:4085
 msgid "Ended"
 msgstr ""
 
@@ -29739,10 +29783,10 @@ msgstr ""
 
 #: includes/Admin/VersionsPage.php:285
 #: includes/Community/Privacy.php:121
-#: lib/rooster-admin/includes/Fields.php:569
+#: lib/rooster-admin/includes/Fields.php:786
 #: lib/rooster-admin/includes/States.php:112
-#: lib/rooster-admin/includes/Ui.php:784
-#: lib/rooster-admin/table-engine.php:294
+#: lib/rooster-admin/includes/Ui.php:847
+#: lib/rooster-admin/table-engine.php:335
 #: build/admin/course-builder-content-editor.js:1
 #: build/admin/course-builder.js:2
 #: build/admin/org-builder.js:56
@@ -29942,7 +29986,7 @@ msgstr ""
 #: includes/Blocks/Render/Quiz.php:316
 #: includes/Learn/AssignmentView.php:216
 #: includes/UI/TreeTable.php:560
-#: lib/rooster-admin/includes/Ui.php:2513
+#: lib/rooster-admin/includes/Ui.php:2836
 #: build/admin/course-builder-lesson.js:17
 #: build/admin/course-builder-moderation.js:5
 #: build/admin/course-builder-questions.js:4
@@ -30893,7 +30937,9 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: recurrence, 2: last date.
+#. translators: 1: what runs, 2: the hour it stops.
 #: includes/Blocks/LiveMarkup.php:330
+#: lib/rooster-admin/includes/Ui.php:4178
 #, php-format
 msgid "%1$s, until %2$s"
 msgstr ""
@@ -30920,7 +30966,7 @@ msgstr ""
 #. translators: %s: a number of days ("7 days": seen in the last 7 days).
 #: includes/Blocks/LiveMarkup.php:389
 #: includes/Messages/Reminders.php:221
-#: lib/rooster-admin/includes/Filters.php:834
+#: lib/rooster-admin/includes/Filters.php:903
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
@@ -31089,9 +31135,9 @@ msgstr ""
 #: includes/UI/Pager.php:191
 #: includes/UI/Pager.php:215
 #: includes/UI/TreeTable.php:168
-#: lib/rooster-admin/includes/Ui.php:1852
-#: lib/rooster-admin/includes/Ui.php:1890
-#: lib/rooster-admin/includes/Ui.php:2780
+#: lib/rooster-admin/includes/Ui.php:2159
+#: lib/rooster-admin/includes/Ui.php:2197
+#: lib/rooster-admin/includes/Ui.php:3103
 msgid "Pages"
 msgstr ""
 
@@ -31117,7 +31163,7 @@ msgstr ""
 #: includes/H5P/Player.php:831
 #: includes/UI/DataTable.php:749
 #: lib/rooster-admin/includes/Chrome.php:1198
-#: lib/rooster-admin/includes/Ui.php:1723
+#: lib/rooster-admin/includes/Ui.php:1788
 msgid "Confirm"
 msgstr ""
 
@@ -31793,7 +31839,7 @@ msgid "Next question"
 msgstr ""
 
 #: includes/Blocks/QuizStep.php:366
-#: lib/rooster-admin/includes/Ui.php:3563
+#: lib/rooster-admin/includes/Ui.php:3960
 msgid "Finish"
 msgstr ""
 
@@ -31801,6 +31847,7 @@ msgstr ""
 #: includes/Blocks/Render/MarkComplete.php:217
 #: includes/Learn/QaView.php:303
 #: includes/Live/Calendar/CalendarAssets.php:248
+#: lib/rooster-calendar/includes/Assets.php:244
 msgid "Previous"
 msgstr ""
 
@@ -31910,7 +31957,7 @@ msgid "Breadcrumb"
 msgstr ""
 
 #: includes/Blocks/Render/Breadcrumbs.php:526
-#: lib/rooster-admin/includes/Chrome.php:546
+#: lib/rooster-admin/includes/Chrome.php:547
 #: lib/rooster-admin/includes/Registry.php:290
 #: build/admin/org-builder-type.js:11
 #: build/blocks/breadcrumbs/index.js:2
@@ -32031,7 +32078,7 @@ msgstr ""
 #: includes/CourseBuilder/CoursePicker.php:204
 #: includes/Elementor/CourseSearch.php:72
 #: lib/rooster-admin/includes/Filters.php:192
-#: lib/rooster-admin/includes/Ui.php:1781
+#: lib/rooster-admin/includes/Ui.php:1947
 #: build/admin/course-builder-kind-h5p.js:1
 #: build/admin/persons-builder.js:13
 msgid "Search"
@@ -32081,8 +32128,8 @@ msgid "By category order"
 msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:637
-#: lib/rooster-admin/includes/Chrome.php:1208
-#: lib/rooster-admin/includes/Ui.php:2411
+#: lib/rooster-admin/includes/Chrome.php:1210
+#: lib/rooster-admin/includes/Ui.php:2731
 msgid "Sort by"
 msgstr ""
 
@@ -32413,8 +32460,8 @@ msgstr ""
 #: includes/UI/Pager.php:125
 #: includes/UI/Pager.php:204
 #: includes/UI/TreeTable.php:170
-#: lib/rooster-admin/includes/Ui.php:1876
-#: lib/rooster-admin/includes/Ui.php:2782
+#: lib/rooster-admin/includes/Ui.php:2183
+#: lib/rooster-admin/includes/Ui.php:3105
 msgid "Next page"
 msgstr ""
 
@@ -32751,7 +32798,9 @@ msgid "Their answers"
 msgstr ""
 
 #. translators: 1: opening date and time, 2: closing date and time.
+#. translators: 1: the first category of a band, 2: its last ("3 Dec to 5 Dec").
 #: includes/Blocks/Render/OrgAssessments.php:517
+#: lib/rooster-admin/includes/Ui.php:3519
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
@@ -33042,7 +33091,7 @@ msgid "Tick the courses this organisation may use. Ticking a category ticks its 
 msgstr ""
 
 #: includes/Blocks/Render/OrgCatalogue.php:75
-#: lib/rooster-admin/includes/Ui.php:2416
+#: lib/rooster-admin/includes/Ui.php:2736
 msgid "Select all"
 msgstr ""
 
@@ -33416,9 +33465,9 @@ msgstr ""
 #: includes/Blocks/Render/OrgEnroller.php:219
 #: includes/UI/Assets.php:1576
 #: includes/UI/TreeTable.php:503
-#: lib/rooster-admin/includes/Chrome.php:1222
-#: lib/rooster-admin/includes/Ui.php:1781
-#: lib/rooster-admin/table-engine.php:208
+#: lib/rooster-admin/includes/Chrome.php:1224
+#: lib/rooster-admin/includes/Ui.php:1947
+#: lib/rooster-admin/table-engine.php:209
 msgid "Search…"
 msgstr ""
 
@@ -35507,7 +35556,7 @@ msgstr ""
 
 #: includes/Commerce/WooCommerce/OversoldNotice.php:103
 #: lib/rooster-admin/includes/Chrome.php:1195
-#: lib/rooster-admin/includes/Ui.php:259
+#: lib/rooster-admin/includes/Ui.php:272
 #: build/admin/course-builder.js:3
 #: build/admin/org-builder.js:63
 #: build/admin/org-builder.js:94
@@ -35672,8 +35721,8 @@ msgstr ""
 #: lib/rooster-admin/includes/Filters.php:349
 #: lib/rooster-admin/includes/Filters.php:355
 #: lib/rooster-admin/includes/Filters.php:473
-#: lib/rooster-admin/includes/Filters.php:564
-#: lib/rooster-admin/includes/Filters.php:648
+#: lib/rooster-admin/includes/Filters.php:569
+#: lib/rooster-admin/includes/Filters.php:653
 #: build/blocks/events/index.js:1
 msgid "Any"
 msgstr ""
@@ -41933,6 +41982,7 @@ msgstr ""
 #: includes/Events/CalendarLinks.php:155
 #: includes/Live/Calendar/CalendarAssets.php:313
 #: includes/Newsletter/EventsBlock.php:599
+#: lib/rooster-calendar/includes/Assets.php:300
 msgid "Google Calendar"
 msgstr ""
 
@@ -41940,6 +41990,7 @@ msgstr ""
 #: includes/Events/CalendarLinks.php:157
 #: includes/Live/Calendar/CalendarAssets.php:314
 #: includes/Newsletter/EventsBlock.php:600
+#: lib/rooster-calendar/includes/Assets.php:301
 msgid "Outlook.com"
 msgstr ""
 
@@ -42011,12 +42062,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/Events/Cards.php:332
-#: lib/rooster-admin/includes/Filters.php:518
+#: lib/rooster-admin/includes/Fields.php:506
+#: lib/rooster-admin/includes/Filters.php:503
+#: lib/rooster-admin/table-engine.php:316
 msgid "Previous month"
 msgstr ""
 
 #: includes/Events/Cards.php:335
-#: lib/rooster-admin/includes/Filters.php:518
+#: lib/rooster-admin/includes/Fields.php:506
+#: lib/rooster-admin/includes/Filters.php:503
+#: lib/rooster-admin/includes/Filters.php:879
+#: lib/rooster-admin/table-engine.php:317
 msgid "Next month"
 msgstr ""
 
@@ -42044,6 +42100,7 @@ msgstr ""
 #: includes/Events/Cards.php:385
 #: includes/Live/Calendar/CalendarAssets.php:250
 #: includes/S1b/Catalogue.php:270
+#: lib/rooster-calendar/includes/Assets.php:246
 #: build/blocks/events/index.js:1
 msgid "Month"
 msgstr ""
@@ -42075,8 +42132,8 @@ msgstr ""
 #: includes/UI/Pager.php:97
 #: includes/UI/Pager.php:201
 #: includes/UI/TreeTable.php:172
-#: lib/rooster-admin/includes/Ui.php:1872
-#: lib/rooster-admin/includes/Ui.php:2784
+#: lib/rooster-admin/includes/Ui.php:2179
+#: lib/rooster-admin/includes/Ui.php:3107
 #, php-format
 msgid "Page %s"
 msgstr ""
@@ -42886,8 +42943,8 @@ msgid "Audio Recorder"
 msgstr ""
 
 #: includes/H5P/Catalogue.php:189
-#: lib/rooster-admin/includes/Ui.php:3111
-#: lib/rooster-admin/includes/Ui.php:3296
+#: lib/rooster-admin/includes/Ui.php:3445
+#: lib/rooster-admin/includes/Ui.php:3687
 msgid "Chart"
 msgstr ""
 
@@ -43121,6 +43178,7 @@ msgid "by"
 msgstr ""
 
 #: includes/H5P/Player.php:825
+#: lib/rooster-admin/includes/Ui.php:1935
 msgid "Show more"
 msgstr ""
 
@@ -44678,6 +44736,8 @@ msgstr ""
 
 #: includes/Import/PreviewLabels.php:362
 #: includes/Newsletter/blocks/rooster-lms-events/options.php:63
+#: lib/rooster-calendar/includes/Assets.php:255
+#: lib/rooster-calendar/includes/Assets.php:302
 msgid "Events"
 msgstr ""
 
@@ -46265,8 +46325,8 @@ msgstr ""
 #: includes/UI/Pager.php:125
 #: includes/UI/Pager.php:192
 #: includes/UI/TreeTable.php:169
-#: lib/rooster-admin/includes/Ui.php:1863
-#: lib/rooster-admin/includes/Ui.php:2781
+#: lib/rooster-admin/includes/Ui.php:2170
+#: lib/rooster-admin/includes/Ui.php:3104
 msgid "Previous page"
 msgstr ""
 
@@ -46553,59 +46613,71 @@ msgid "A repair means a write path changed the data without updating the statist
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:251
+#: lib/rooster-calendar/includes/Assets.php:247
 #: build/blocks/events/index.js:1
 msgid "Week"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:252
+#: lib/rooster-calendar/includes/Assets.php:248
 msgctxt "abbreviation of week"
 msgid "Wk"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:253
+#: lib/rooster-calendar/includes/Assets.php:249
 #: build/blocks/events/index.js:1
 msgid "Day"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:255
+#: lib/rooster-calendar/includes/Assets.php:251
 msgid "All day"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:256
 #: includes/Messages/CentreView.php:222
+#: lib/rooster-calendar/includes/Assets.php:252
 msgid "Timed"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:260
+#: lib/rooster-calendar/includes/Assets.php:256
 msgid "Change the view"
 msgstr ""
 
 #. translators: %s: the period shown (month, week or day).
 #: includes/Live/Calendar/CalendarAssets.php:263
+#: lib/rooster-calendar/includes/Assets.php:259
 #, php-format
 msgid "Previous %s"
 msgstr ""
 
 #. translators: %s: the period shown (month, week or day).
 #: includes/Live/Calendar/CalendarAssets.php:265
+#: lib/rooster-calendar/includes/Assets.php:261
 #, php-format
 msgid "Next %s"
 msgstr ""
 
 #. translators: %s: the period shown (month, week or day).
 #: includes/Live/Calendar/CalendarAssets.php:267
+#: lib/rooster-calendar/includes/Assets.php:263
 #, php-format
 msgid "This %s"
 msgstr ""
 
 #. translators: %s: a date.
 #: includes/Live/Calendar/CalendarAssets.php:269
+#: lib/rooster-calendar/includes/Assets.php:265
 #, php-format
 msgid "Go to %s"
 msgstr ""
 
 #. translators: %d: number of further sessions on that day.
+#. translators: %d: the number of further events on that day.
 #: includes/Live/Calendar/CalendarAssets.php:271
+#: lib/rooster-calendar/includes/Assets.php:267
 #, php-format
 msgid "+%d more"
 msgstr ""
@@ -46618,6 +46690,8 @@ msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:276
 #: includes/Live/Calendar/CalendarMarkup.php:58
+#: lib/rooster-calendar/includes/Assets.php:272
+#: lib/rooster-calendar/includes/Markup.php:67
 msgid "Skip the calendar"
 msgstr ""
 
@@ -46628,6 +46702,7 @@ msgid "%1$s: %2$d live sessions"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:280
+#: lib/rooster-calendar/includes/Assets.php:276
 msgid "The calendar could not load these dates."
 msgstr ""
 
@@ -46640,6 +46715,7 @@ msgid "Dates are scheduled up to 18 months ahead."
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:284
+#: lib/rooster-calendar/includes/Assets.php:282
 msgid "Legend"
 msgstr ""
 
@@ -46648,8 +46724,10 @@ msgid "No category colour"
 msgstr ""
 
 #. translators: %s: time zone name.
+#. translators: %s: a time zone's name.
 #. translators: %s: the site's time zone ("Europe/Athens").
 #: includes/Live/Calendar/CalendarAssets.php:291
+#: lib/rooster-calendar/includes/Assets.php:285
 #: build/admin/course-builder-curriculum.js:32
 #: build/admin/course-builder-sequencing.js:7
 #: build/admin/course-builder-settings-access.js:12
@@ -46660,13 +46738,17 @@ msgid "Site time (%s)"
 msgstr ""
 
 #. translators: %s: time zone name.
+#. translators: %s: a time zone's name.
 #: includes/Live/Calendar/CalendarAssets.php:293
+#: lib/rooster-calendar/includes/Assets.php:287
 #, php-format
 msgid "My time zone (%s)"
 msgstr ""
 
 #. translators: %s: time zone name.
+#. translators: %s: a time zone's name or a city.
 #: includes/Live/Calendar/CalendarAssets.php:295
+#: lib/rooster-calendar/includes/Assets.php:289
 #, php-format
 msgid "Times in %s"
 msgstr ""
@@ -46678,6 +46760,7 @@ msgid "Add a live session on %s"
 msgstr ""
 
 #: includes/Live/Calendar/CalendarAssets.php:315
+#: lib/rooster-calendar/includes/Assets.php:290
 msgid "Show in my time zone"
 msgstr ""
 
@@ -52130,7 +52213,9 @@ msgid "Cancelled dates too (never on the public scope)."
 msgstr ""
 
 #. translators: %d: the most days a calendar range may span.
+#. translators: %d: the longest range in days.
 #: includes/Rest/CalendarController.php:153
+#: lib/rooster-calendar/includes/Range.php:102
 #, php-format
 msgid "The range must end after it starts and span at most %d days."
 msgstr ""
@@ -55600,8 +55685,9 @@ msgstr ""
 
 #: includes/UI/Assets.php:957
 #: includes/UI/Assets.php:1592
-#: lib/rooster-admin/includes/Chrome.php:1238
-#: lib/rooster-admin/table-engine.php:224
+#: lib/rooster-admin/includes/Chrome.php:1240
+#: lib/rooster-admin/includes/Ui.php:1896
+#: lib/rooster-admin/table-engine.php:225
 msgid "The search failed. Try again."
 msgstr ""
 
@@ -55653,16 +55739,16 @@ msgstr ""
 #: includes/UI/Assets.php:1578
 #: includes/UI/DataTable.php:755
 #: includes/UI/DataTable.php:1311
-#: lib/rooster-admin/includes/Chrome.php:1224
-#: lib/rooster-admin/table-engine.php:210
+#: lib/rooster-admin/includes/Chrome.php:1226
+#: lib/rooster-admin/table-engine.php:211
 msgid "No results"
 msgstr ""
 
 #. translators: %d: minimum number of characters.
 #. translators: %d: a number of characters.
 #: includes/UI/Assets.php:1581
-#: lib/rooster-admin/includes/Chrome.php:1227
-#: lib/rooster-admin/table-engine.php:213
+#: lib/rooster-admin/includes/Chrome.php:1229
+#: lib/rooster-admin/table-engine.php:214
 #, php-format
 msgid "Type at least %d characters to search"
 msgstr ""
@@ -55670,8 +55756,8 @@ msgstr ""
 #. translators: %d: number of options not shown.
 #. translators: %d: a number of options.
 #: includes/UI/Assets.php:1583
-#: lib/rooster-admin/includes/Chrome.php:1229
-#: lib/rooster-admin/table-engine.php:215
+#: lib/rooster-admin/includes/Chrome.php:1231
+#: lib/rooster-admin/table-engine.php:216
 #, php-format
 msgid "%d more: type to narrow the list"
 msgstr ""
@@ -55679,8 +55765,8 @@ msgstr ""
 #. translators: %d: number of options shown.
 #. translators: %d: a number of options.
 #: includes/UI/Assets.php:1588
-#: lib/rooster-admin/includes/Chrome.php:1234
-#: lib/rooster-admin/table-engine.php:220
+#: lib/rooster-admin/includes/Chrome.php:1236
+#: lib/rooster-admin/table-engine.php:221
 #, php-format
 msgid "Select all shown (%d)"
 msgstr ""
@@ -55688,8 +55774,8 @@ msgstr ""
 #. translators: %d: number of selected options.
 #. translators: %d: a number of options.
 #: includes/UI/Assets.php:1590
-#: lib/rooster-admin/includes/Chrome.php:1236
-#: lib/rooster-admin/table-engine.php:222
+#: lib/rooster-admin/includes/Chrome.php:1238
+#: lib/rooster-admin/table-engine.php:223
 #, php-format
 msgid "%d selected"
 msgstr ""
@@ -55739,7 +55825,7 @@ msgstr ""
 #. translators: 1: the columns shown, 2: all the columns.
 #. translators: 1: the columns shown, 2: the table's columns.
 #: includes/UI/DataTable.php:1175
-#: lib/rooster-admin/includes/Guidance.php:309
+#: lib/rooster-admin/includes/Guidance.php:312
 #, php-format
 msgid "Columns %1$s of %2$s"
 msgstr ""
@@ -55781,12 +55867,12 @@ msgid "Dock on the right"
 msgstr ""
 
 #: includes/UI/Dock.php:182
-#: lib/rooster-admin/includes/Ui.php:1197
+#: lib/rooster-admin/includes/Ui.php:1260
 msgid "Dock at the start"
 msgstr ""
 
 #: includes/UI/Dock.php:183
-#: lib/rooster-admin/includes/Ui.php:1198
+#: lib/rooster-admin/includes/Ui.php:1261
 msgid "Dock at the end"
 msgstr ""
 
@@ -55913,7 +55999,7 @@ msgstr ""
 
 #: includes/UI/TreeTable.php:510
 #: lib/rooster-admin/includes/Chrome.php:1205
-#: lib/rooster-admin/includes/Ui.php:2438
+#: lib/rooster-admin/includes/Ui.php:2761
 #: build/admin/course-builder-settings-access.js:14
 #: build/admin/course-builder-settings-live.js:12
 #: build/admin/course-builder-settings-people.js:6
@@ -55925,6 +56011,7 @@ msgid "Nothing here yet."
 msgstr ""
 
 #: includes/UI/TreeTable.php:511
+#: lib/rooster-admin/includes/Ui.php:1880
 msgid "Nothing matches the search."
 msgstr ""
 
@@ -55933,7 +56020,7 @@ msgstr ""
 #. translators: %s: section or lesson title.
 #. translators: %s: unit name.
 #: includes/UI/TreeTable.php:514
-#: lib/rooster-admin/includes/Ui.php:1563
+#: lib/rooster-admin/includes/Ui.php:1626
 #: build/admin/course-builder-curriculum.js:5
 #: build/admin/course-builder-curriculum.js:6
 #: build/admin/course-builder-curriculum.js:7
@@ -56091,7 +56178,7 @@ msgstr[1] ""
 
 #: lib/rooster-admin/front-app.php:89
 #: lib/rooster-admin/includes/States.php:113
-#: lib/rooster-admin/table-engine.php:291
+#: lib/rooster-admin/table-engine.php:332
 #: build/admin/course-builder-content-editor.js:2
 #: build/admin/course-builder.js:2
 #: build/admin/questions.js:19
@@ -56125,7 +56212,7 @@ msgid "Move the card \"%s\": drag it, use the arrow keys, or press Enter for the
 msgstr ""
 
 #: lib/rooster-admin/includes/Board.php:1384
-#: lib/rooster-admin/includes/Fields.php:471
+#: lib/rooster-admin/includes/Fields.php:688
 msgid "Drag to move, or click for the Move menu"
 msgstr ""
 
@@ -56520,7 +56607,7 @@ msgstr ""
 
 #. translators: A pinned card, tab or setting of the menu bar. 1: the page's title, 2: the item's title.
 #: lib/rooster-admin/includes/Chrome.php:864
-#: lib/rooster-admin/includes/Chrome.php:1245
+#: lib/rooster-admin/includes/Chrome.php:1247
 #, php-format
 msgctxt "pinned card, tab or setting"
 msgid "%1$s: %2$s"
@@ -56570,7 +56657,7 @@ msgid "Esc"
 msgstr ""
 
 #: lib/rooster-admin/includes/Chrome.php:1090
-#: lib/rooster-admin/includes/Chrome.php:1242
+#: lib/rooster-admin/includes/Chrome.php:1244
 msgid "No match. Try another word."
 msgstr ""
 
@@ -56601,65 +56688,72 @@ msgid "Could not send. Please try again."
 msgstr ""
 
 #: lib/rooster-admin/includes/Chrome.php:1193
-#: lib/rooster-admin/includes/Rest.php:270
-#: lib/rooster-admin/includes/Rest.php:292
-#: lib/rooster-admin/includes/Rest.php:314
-#: lib/rooster-admin/includes/Rest.php:336
-#: lib/rooster-admin/includes/Rest.php:351
-#: lib/rooster-admin/includes/Rest.php:361
+#: lib/rooster-admin/includes/Rest.php:282
+#: lib/rooster-admin/includes/Rest.php:304
+#: lib/rooster-admin/includes/Rest.php:326
+#: lib/rooster-admin/includes/Rest.php:348
+#: lib/rooster-admin/includes/Rest.php:363
+#: lib/rooster-admin/includes/Rest.php:373
 msgid "That was not saved. Try again."
 msgstr ""
 
 #. translators: %s: the word to type.
 #: lib/rooster-admin/includes/Chrome.php:1200
-#: lib/rooster-admin/includes/Ui.php:1735
+#: lib/rooster-admin/includes/Ui.php:1800
 #, php-format
 msgid "Type %s to confirm"
 msgstr ""
 
-#: lib/rooster-admin/includes/Chrome.php:1211
-msgid "The menu bar holds 32 pins. Unpin one first."
+#. translators: %s: the table's caption.
+#: lib/rooster-admin/includes/Chrome.php:1208
+#: lib/rooster-admin/includes/Ui.php:2717
+#, php-format
+msgid "Scrollable table: %s"
 msgstr ""
 
-#. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Chrome.php:1214
-#, php-format
-msgid "\"%s\" is hidden."
+#: lib/rooster-admin/includes/Chrome.php:1213
+msgid "The menu bar holds 32 pins. Unpin one first."
 msgstr ""
 
 #. translators: %s: the card's title.
 #: lib/rooster-admin/includes/Chrome.php:1216
 #, php-format
+msgid "\"%s\" is hidden."
+msgstr ""
+
+#. translators: %s: the card's title.
+#: lib/rooster-admin/includes/Chrome.php:1218
+#, php-format
 msgid "\"%s\" is hidden. Reset layout brings it back."
 msgstr ""
 
 #. translators: %s: the card's title.
-#: lib/rooster-admin/includes/Chrome.php:1219
+#: lib/rooster-admin/includes/Chrome.php:1221
 #, php-format
 msgid "\"%s\" is shown again."
 msgstr ""
 
-#: lib/rooster-admin/includes/Chrome.php:1237
-#: lib/rooster-admin/table-engine.php:223
+#: lib/rooster-admin/includes/Chrome.php:1239
+#: lib/rooster-admin/table-engine.php:224
 msgctxt "between chosen labels"
 msgid ", "
 msgstr ""
 
 #. translators: %d: number of results.
-#: lib/rooster-admin/includes/Chrome.php:1241
+#: lib/rooster-admin/includes/Chrome.php:1243
 #, php-format
 msgid "%d results"
 msgstr ""
 
 #. translators: A card, tab or setting in the search results. 1: the page's title, 2: the item's title.
-#: lib/rooster-admin/includes/Chrome.php:1247
+#: lib/rooster-admin/includes/Chrome.php:1249
 #, php-format
 msgctxt "search result of a card, tab or setting"
 msgid "%1$s › %2$s"
 msgstr ""
 
 #. translators: 1: a product's name, 2: a section's name (a palette result of another product).
-#: lib/rooster-admin/includes/Chrome.php:1249
+#: lib/rooster-admin/includes/Chrome.php:1251
 #, php-format
 msgctxt "palette result of another product"
 msgid "%1$s · %2$s"
@@ -56750,7 +56844,7 @@ msgid "A review helps others find it."
 msgstr ""
 
 #: lib/rooster-admin/includes/Feedback.php:241
-#: lib/rooster-admin/includes/Rest.php:252
+#: lib/rooster-admin/includes/Rest.php:264
 msgid "Unknown product."
 msgstr ""
 
@@ -56783,96 +56877,131 @@ msgstr ""
 msgid "Not a colour. Use a hex code (#1d2327, or #1d232780 with transparency), rgb(), rgba() or transparent."
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:374
+#. translators: %s: a date field's name ("Ends, time").
+#: lib/rooster-admin/includes/Fields.php:395
+#: lib/rooster-admin/table-engine.php:314
+#, php-format
+msgid "%s, time"
+msgstr ""
+
+#: lib/rooster-admin/includes/Fields.php:434
+#: lib/rooster-admin/table-engine.php:311
+msgid "No end date"
+msgstr ""
+
+#: lib/rooster-admin/includes/Fields.php:434
+#: lib/rooster-admin/table-engine.php:312
+msgid "No start date"
+msgstr ""
+
+#. translators: %s: a date range's name ("Runs, start time").
+#: lib/rooster-admin/includes/Fields.php:439
+#, php-format
+msgid "%s, start time"
+msgstr ""
+
+#. translators: %s: a date range's name ("Runs, end time").
+#: lib/rooster-admin/includes/Fields.php:441
+#, php-format
+msgid "%s, end time"
+msgstr ""
+
+#: lib/rooster-admin/includes/Fields.php:505
+#: lib/rooster-admin/includes/Filters.php:502
+#: build/admin/org-builder-panels.js:11
+msgid "Presets"
+msgstr ""
+
+#: lib/rooster-admin/includes/Fields.php:591
 msgid "Chosen files"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:390
+#: lib/rooster-admin/includes/Fields.php:607
 msgid "Nothing chosen yet."
 msgstr ""
 
 #. translators: %s: a file's title.
 #. translators: %s: a row's label.
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Fields.php:393
-#: lib/rooster-admin/includes/Fields.php:445
-#: lib/rooster-admin/includes/Fields.php:510
-#: lib/rooster-admin/includes/Ui.php:2569
+#: lib/rooster-admin/includes/Fields.php:610
+#: lib/rooster-admin/includes/Fields.php:662
+#: lib/rooster-admin/includes/Fields.php:727
+#: lib/rooster-admin/includes/Ui.php:2892
 #, php-format
 msgid "Move \"%s\": drag it, use the arrow keys, or press Enter for the Move menu"
 msgstr ""
 
 #. translators: %s: a file's title.
-#: lib/rooster-admin/includes/Fields.php:397
+#: lib/rooster-admin/includes/Fields.php:614
 #, php-format
 msgid "Removed %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:398
+#: lib/rooster-admin/includes/Fields.php:615
 msgid "Move to the start"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:400
+#: lib/rooster-admin/includes/Fields.php:617
 msgid "Choose from the Media Library"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:400
+#: lib/rooster-admin/includes/Fields.php:617
 msgid "Choose a file"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:498
-#: lib/rooster-admin/includes/Ui.php:816
-#: lib/rooster-admin/includes/Ui.php:2413
+#: lib/rooster-admin/includes/Fields.php:715
+#: lib/rooster-admin/includes/Ui.php:879
+#: lib/rooster-admin/includes/Ui.php:2733
 msgid "Order"
 msgstr ""
 
 #. translators: %s: a row's label.
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Fields.php:526
-#: lib/rooster-admin/includes/Ui.php:1435
+#: lib/rooster-admin/includes/Fields.php:743
+#: lib/rooster-admin/includes/Ui.php:1498
 #, php-format
 msgid "Show %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:545
-#: lib/rooster-admin/includes/Fields.php:559
-#: lib/rooster-admin/includes/Ui.php:819
-#: lib/rooster-admin/includes/Ui.php:833
+#: lib/rooster-admin/includes/Fields.php:762
+#: lib/rooster-admin/includes/Fields.php:776
+#: lib/rooster-admin/includes/Ui.php:882
+#: lib/rooster-admin/includes/Ui.php:896
 msgid "Reset to default"
 msgstr ""
 
 #. translators: %s: the list's name.
-#: lib/rooster-admin/includes/Fields.php:556
-#: lib/rooster-admin/includes/Ui.php:830
+#: lib/rooster-admin/includes/Fields.php:773
+#: lib/rooster-admin/includes/Ui.php:893
 #, php-format
 msgid "Reset the order of \"%s\"?"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:557
-#: lib/rooster-admin/includes/Ui.php:831
+#: lib/rooster-admin/includes/Fields.php:774
+#: lib/rooster-admin/includes/Ui.php:894
 msgid "Every row goes back to its default place. What each row shows is kept."
 msgstr ""
 
 #. translators: %s: the owner's catalogue title, "Rooster One Pro › AI models".
-#: lib/rooster-admin/includes/Fields.php:605
+#: lib/rooster-admin/includes/Fields.php:822
 #, php-format
 msgid "Change in %s"
 msgstr ""
 
 #. translators: %s: the field's name, "API key".
-#: lib/rooster-admin/includes/Fields.php:657
+#: lib/rooster-admin/includes/Fields.php:874
 #, php-format
 msgid "Replace %s"
 msgstr ""
 
 #. translators: %s: the field's name, "API key".
-#: lib/rooster-admin/includes/Fields.php:657
-#: lib/rooster-admin/includes/Fields.php:660
+#: lib/rooster-admin/includes/Fields.php:874
+#: lib/rooster-admin/includes/Fields.php:877
 #: lib/rooster-admin/includes/States.php:744
 msgid "Replace"
 msgstr ""
 
-#: lib/rooster-admin/includes/Fields.php:671
+#: lib/rooster-admin/includes/Fields.php:888
 msgid "Keep the saved one"
 msgstr ""
 
@@ -56895,60 +57024,59 @@ msgstr[1] ""
 msgid "Filters of %s"
 msgstr ""
 
-#. translators: %s: a range's start.
-#: lib/rooster-admin/includes/Filters.php:482
-#: lib/rooster-admin/includes/Filters.php:952
-#: lib/rooster-admin/includes/Ui.php:2801
-#, php-format
-msgid "from %s"
+#: lib/rooster-admin/includes/Filters.php:871
+#: lib/rooster-admin/includes/Filters.php:876
+msgid "Tomorrow"
 msgstr ""
 
-#. translators: %s: a range's end.
-#: lib/rooster-admin/includes/Filters.php:484
-#: lib/rooster-admin/includes/Filters.php:952
-#: lib/rooster-admin/includes/Ui.php:2803
-#, php-format
-msgid "to %s"
-msgstr ""
-
-#: lib/rooster-admin/includes/Filters.php:485
-msgid "Choose the start date."
-msgstr ""
-
-#. translators: %s: the start date chosen ("3 Nov 2026").
-#: lib/rooster-admin/includes/Filters.php:487
-#, php-format
-msgid "Start %s. Now choose the end date."
-msgstr ""
-
-#. translators: %s: a day ("Tuesday 3 November 2026").
-#: lib/rooster-admin/includes/Filters.php:489
-#, php-format
-msgid "%s, start of the range"
-msgstr ""
-
-#. translators: %s: a day ("Tuesday 3 November 2026").
-#: lib/rooster-admin/includes/Filters.php:491
-#, php-format
-msgid "%s, end of the range"
-msgstr ""
-
-#: lib/rooster-admin/includes/Filters.php:517
-#: build/admin/org-builder-panels.js:11
-msgid "Presets"
-msgstr ""
-
-#: lib/rooster-admin/includes/Filters.php:823
+#: lib/rooster-admin/includes/Filters.php:872
+#: lib/rooster-admin/includes/Filters.php:877
 msgid "Yesterday"
 msgstr ""
 
+#: lib/rooster-admin/includes/Filters.php:873
+msgid "Start of next month"
+msgstr ""
+
+#. translators: %s: a number of days ("In 7 days": a week from today).
+#: lib/rooster-admin/includes/Filters.php:889
+#, php-format
+msgid "In %s day"
+msgid_plural "In %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of days ("Next 7 days": today and the six after it).
+#: lib/rooster-admin/includes/Filters.php:898
+#, php-format
+msgid "Next %s day"
+msgid_plural "Next %s days"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: a number of days.
-#: lib/rooster-admin/includes/Filters.php:836
+#: lib/rooster-admin/includes/Filters.php:905
 #, php-format
 msgid "Last %s day"
 msgid_plural "Last %s days"
 msgstr[0] ""
 msgstr[1] ""
+
+#. translators: %s: a range's start.
+#: lib/rooster-admin/includes/Filters.php:1021
+#: lib/rooster-admin/includes/Ui.php:3124
+#: lib/rooster-admin/table-engine.php:299
+#, php-format
+msgid "from %s"
+msgstr ""
+
+#. translators: %s: a range's end.
+#: lib/rooster-admin/includes/Filters.php:1021
+#: lib/rooster-admin/includes/Ui.php:3126
+#: lib/rooster-admin/table-engine.php:301
+#, php-format
+msgid "to %s"
+msgstr ""
 
 #. translators: %s: what the tip explains (a field's label, a card's title).
 #. translators: %s: what the tip explains.
@@ -56983,28 +57111,28 @@ msgstr ""
 msgid "Explanations: compact, as info icons. Switch to guided"
 msgstr ""
 
-#: lib/rooster-admin/includes/Guidance.php:310
+#: lib/rooster-admin/includes/Guidance.php:313
 msgid "Columns of the table"
 msgstr ""
 
-#: lib/rooster-admin/includes/Guidance.php:316
+#: lib/rooster-admin/includes/Guidance.php:319
 msgid "Columns shown"
 msgstr ""
 
-#: lib/rooster-admin/includes/Guidance.php:317
+#: lib/rooster-admin/includes/Guidance.php:320
 msgid "Reset to defaults"
 msgstr ""
 
-#: lib/rooster-admin/includes/Guidance.php:424
+#: lib/rooster-admin/includes/Guidance.php:427
 msgid "Every view, one sheet each"
 msgstr ""
 
-#: lib/rooster-admin/includes/Guidance.php:426
+#: lib/rooster-admin/includes/Guidance.php:429
 msgid "Export XLSX"
 msgstr ""
 
 #. translators: %s: how many rows are ticked.
-#: lib/rooster-admin/includes/Guidance.php:451
+#: lib/rooster-admin/includes/Guidance.php:454
 #, php-format
 msgid "Exports the %s rows you ticked"
 msgstr ""
@@ -57077,36 +57205,36 @@ msgid_plural "Everything else — %s functions for other roles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/rooster-admin/includes/Rest.php:241
+#: lib/rooster-admin/includes/Rest.php:253
 msgid "You must be signed in."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:246
+#: lib/rooster-admin/includes/Rest.php:258
 msgid "Unknown preference."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:256
+#: lib/rooster-admin/includes/Rest.php:268
 msgid "The value is too large."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:260
+#: lib/rooster-admin/includes/Rest.php:272
 msgid "The value is not acceptable."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:265
+#: lib/rooster-admin/includes/Rest.php:277
 msgid "Unknown board."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:281
-#: lib/rooster-admin/includes/Rest.php:347
+#: lib/rooster-admin/includes/Rest.php:293
+#: lib/rooster-admin/includes/Rest.php:359
 msgid "Unknown table."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:303
+#: lib/rooster-admin/includes/Rest.php:315
 msgid "Unknown panel."
 msgstr ""
 
-#: lib/rooster-admin/includes/Rest.php:325
+#: lib/rooster-admin/includes/Rest.php:337
 msgid "Unknown layout."
 msgstr ""
 
@@ -57346,132 +57474,171 @@ msgstr ""
 msgid "The Rooster products on this site"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:277
+#: lib/rooster-admin/includes/Ui.php:290
 msgid "Sections of this page"
 msgstr ""
 
 #. translators: %s: the field with its row, "Title of Hair basics".
-#: lib/rooster-admin/includes/Ui.php:710
+#: lib/rooster-admin/includes/Ui.php:773
 #, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:787
+#: lib/rooster-admin/includes/Ui.php:850
 msgid "The row is back where it was."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:788
+#: lib/rooster-admin/includes/Ui.php:851
 msgid "Clear the sort, the filters and the search to change the order."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:789
+#: lib/rooster-admin/includes/Ui.php:852
 msgid "Move to the bottom"
 msgstr ""
 
 #. translators: %s: the table's text size, "110 %".
-#: lib/rooster-admin/includes/Ui.php:1059
-#: lib/rooster-admin/table-engine.php:261
+#: lib/rooster-admin/includes/Ui.php:1122
+#: lib/rooster-admin/table-engine.php:262
 #, php-format
 msgid "Text size: %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1192
+#: lib/rooster-admin/includes/Ui.php:1255
 msgid "Move the panel: the arrow keys (Shift and an arrow key resizes it), or drag its head"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1193
+#: lib/rooster-admin/includes/Ui.php:1256
 msgid "Fold the panel to its head"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1194
+#: lib/rooster-admin/includes/Ui.php:1257
 msgid "Put the panel back in its place"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1195
+#: lib/rooster-admin/includes/Ui.php:1258
 msgid "Panel layout"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1199
+#: lib/rooster-admin/includes/Ui.php:1262
 #: build/admin/course-builder.js:1
 #: build/admin/org-builder.js:73
 msgid "Float over the page"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1205
+#: lib/rooster-admin/includes/Ui.php:1268
 msgid "Fold the panel away"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1388
+#: lib/rooster-admin/includes/Ui.php:1451
 #, php-format
 msgid "Move %s: drag its head, or use the arrow keys (Shift and an arrow key resizes it while it floats)"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1391
+#: lib/rooster-admin/includes/Ui.php:1454
 #, php-format
 msgid "Fold %s to its head"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1393
+#: lib/rooster-admin/includes/Ui.php:1456
 #, php-format
 msgid "Put %s back in its place"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1395
+#: lib/rooster-admin/includes/Ui.php:1458
 #, php-format
 msgid "Layout of %s"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1398
+#: lib/rooster-admin/includes/Ui.php:1461
 #, php-format
 msgid "Dock %s at the start"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1400
+#: lib/rooster-admin/includes/Ui.php:1463
 #, php-format
 msgid "Dock %s at the end"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1402
+#: lib/rooster-admin/includes/Ui.php:1465
 #, php-format
 msgid "Float %s over the page"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1407
+#: lib/rooster-admin/includes/Ui.php:1470
 #, php-format
 msgid "Fold %s away"
 msgstr ""
 
 #. translators: %s: the window's name.
-#: lib/rooster-admin/includes/Ui.php:1449
+#: lib/rooster-admin/includes/Ui.php:1512
 #, php-format
 msgid "Dock %s"
 msgstr ""
 
 #. translators: 1: the window's name, 2: its place among the docked windows, 3: how many are docked.
-#: lib/rooster-admin/includes/Ui.php:1466
+#: lib/rooster-admin/includes/Ui.php:1529
 #, php-format
 msgid "%1$s: place %2$d of %3$d"
 msgstr ""
 
+#. translators: 1: how many items the search shows, 2: how many the picker lists.
+#: lib/rooster-admin/includes/Ui.php:1878
+#, php-format
+msgid "%1$s of %2$s shown"
+msgstr ""
+
+#. translators: %s: how many results the search has shown so far.
+#: lib/rooster-admin/includes/Ui.php:1893
+#, php-format
+msgid "%s shown"
+msgstr ""
+
+#. translators: %s: how many results a page holds.
+#: lib/rooster-admin/includes/Ui.php:1898
+#, php-format
+msgid "The first %s are shown: type more of a name to narrow the search."
+msgstr ""
+
+#. translators: %s: how many characters must be typed.
+#: lib/rooster-admin/includes/Ui.php:1900
+#, php-format
+msgid "Type at least %s characters to search."
+msgstr ""
+
+#. translators: %s: how many variations.
+#: lib/rooster-admin/includes/Ui.php:1902
+#: lib/rooster-admin/includes/Ui.php:1904
+#: lib/rooster-admin/includes/Ui.php:2119
+#, php-format
+msgid "%s variation"
+msgid_plural "%s variations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/rooster-admin/includes/Ui.php:1931
+#: build/admin/questions-item-facts.js:3
+msgid "Chosen"
+msgstr ""
+
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1778
+#: lib/rooster-admin/includes/Ui.php:1944
 msgid "Nothing picked"
 msgstr ""
 
 #. translators: %s: the number of items picked.
 #. translators: %s: the number of rows ticked (one).
 #. translators: %s: the number of rows ticked (none or several).
-#: lib/rooster-admin/includes/Ui.php:1778
-#: lib/rooster-admin/includes/Ui.php:2786
-#: lib/rooster-admin/includes/Ui.php:2788
+#: lib/rooster-admin/includes/Ui.php:1944
+#: lib/rooster-admin/includes/Ui.php:3109
+#: lib/rooster-admin/includes/Ui.php:3111
 #, php-format
 msgid "%s item selected"
 msgid_plural "%s items selected"
@@ -57479,134 +57646,204 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the number of items picked.
-#: lib/rooster-admin/includes/Ui.php:1778
-#: lib/rooster-admin/includes/Ui.php:1784
+#: lib/rooster-admin/includes/Ui.php:1944
+#: lib/rooster-admin/includes/Ui.php:1961
 #, php-format
 msgid "%s items selected"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:1807
-msgid "Show the variations"
+#: lib/rooster-admin/includes/Ui.php:2029
+msgid "Select all shown"
 msgstr ""
 
-#. translators: %s: how many variations.
-#: lib/rooster-admin/includes/Ui.php:1812
+#. translators: %s: how many items "Select all shown" ticked (one).
+#. translators: %s: how many items "Select all shown" ticked (none or several).
+#: lib/rooster-admin/includes/Ui.php:2036
+#: lib/rooster-admin/includes/Ui.php:2038
 #, php-format
-msgid "%s variation"
-msgid_plural "%s variations"
+msgid "%s item added."
+msgid_plural "%s items added."
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/rooster-admin/includes/Ui.php:2380
+#: lib/rooster-admin/includes/Ui.php:2039
+msgid "Only those shown: more match the search."
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:2062
+#: lib/rooster-admin/includes/Ui.php:2114
+msgid "Show the variations"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:2693
 msgid "Rows a page"
 msgstr ""
 
 #. translators: the row of chips that shows the active filters.
-#: lib/rooster-admin/includes/Ui.php:2406
+#: lib/rooster-admin/includes/Ui.php:2725
 msgid "Active filters"
 msgstr ""
 
 #. translators: 1: the rows shown, 2: every row.
-#: lib/rooster-admin/includes/Ui.php:2471
+#: lib/rooster-admin/includes/Ui.php:2794
 #, php-format
 msgid "Showing the first %1$s of %2$s rows. Narrow the search or the filters to see the others."
 msgstr ""
 
 #. translators: %s: the rows shown.
-#: lib/rooster-admin/includes/Ui.php:2476
+#: lib/rooster-admin/includes/Ui.php:2799
 #, php-format
 msgid "Showing the first %s rows. Narrow the search or the filters to see the others."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2493
+#: lib/rooster-admin/includes/Ui.php:2816
 msgid "Try other words or fewer filters."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2510
+#: lib/rooster-admin/includes/Ui.php:2833
 msgid "load the rows"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2511
+#: lib/rooster-admin/includes/Ui.php:2834
 msgid "Try again in a moment."
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2573
+#: lib/rooster-admin/includes/Ui.php:2896
 msgid "Select this row"
 msgstr ""
 
 #. translators: %s: the row's name.
-#: lib/rooster-admin/includes/Ui.php:2578
+#: lib/rooster-admin/includes/Ui.php:2901
 #, php-format
 msgid "Details of %s"
 msgstr ""
 
 #. translators: %s: the table's caption.
-#: lib/rooster-admin/includes/Ui.php:2780
+#: lib/rooster-admin/includes/Ui.php:3103
 #, php-format
 msgid "Pages of %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2789
+#: lib/rooster-admin/includes/Ui.php:3112
 msgid "Tick rows first"
 msgstr ""
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2791
+#: lib/rooster-admin/includes/Ui.php:3114
 #, php-format
 msgid "Select all %s"
 msgstr ""
 
 #. translators: %s: how many rows match the search and the filters.
-#: lib/rooster-admin/includes/Ui.php:2793
+#: lib/rooster-admin/includes/Ui.php:3116
 #, php-format
 msgid "All %s selected"
 msgstr ""
 
 #. translators: %s: the image's description, or its row's name.
-#: lib/rooster-admin/includes/Ui.php:2863
+#: lib/rooster-admin/includes/Ui.php:3186
 #, php-format
 msgid "Preview %s"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:2989
-#: lib/rooster-admin/includes/Ui.php:3577
+#: lib/rooster-admin/includes/Ui.php:3314
+#: lib/rooster-admin/includes/Ui.php:3979
 msgid "Steps"
 msgstr ""
 
 #. translators: 1: the rating, 2: the maximum.
-#: lib/rooster-admin/includes/Ui.php:3016
-#: lib/rooster-admin/includes/Ui.php:3024
+#: lib/rooster-admin/includes/Ui.php:3346
+#: lib/rooster-admin/includes/Ui.php:3354
 #, php-format
 msgid "%1$d out of %2$d"
 msgstr ""
 
 #. translators: %s: the stat's label.
-#: lib/rooster-admin/includes/Ui.php:3070
+#: lib/rooster-admin/includes/Ui.php:3400
 #, php-format
 msgid "Trend of %s"
 msgstr ""
 
 #. translators: %s: a share, "62 %".
-#: lib/rooster-admin/includes/Ui.php:3250
+#: lib/rooster-admin/includes/Ui.php:3641
 #, php-format
 msgid "%s of the step before"
 msgstr ""
 
 #. translators: %s: a share, "37 %".
-#: lib/rooster-admin/includes/Ui.php:3254
+#: lib/rooster-admin/includes/Ui.php:3645
 #, php-format
 msgid "%s of the first step"
 msgstr ""
 
-#: lib/rooster-admin/includes/Ui.php:3414
+#: lib/rooster-admin/includes/Ui.php:3805
 #: build/admin/course-builder-content-editor.js:3
 msgid "Unsaved changes"
 msgstr ""
 
 #. translators: 1: the step's number, 2: its label.
-#: lib/rooster-admin/includes/Ui.php:3582
+#: lib/rooster-admin/includes/Ui.php:3987
 #, php-format
 msgid "Step %1$d: %2$s"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4057
+msgid "Earlier weeks"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4062
+msgid "Later weeks"
+msgstr ""
+
+#. translators: %s: the timeline's caption.
+#: lib/rooster-admin/includes/Ui.php:4068
+#, php-format
+msgid "%s: other weeks"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4073
+msgid "Nothing in these weeks"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4084
+msgid "Limit reached"
+msgstr ""
+
+#. translators: %s: a week's first day shown ("16 November 2026").
+#: lib/rooster-admin/includes/Ui.php:4107
+#, php-format
+msgid "Week of %s"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4112
+msgid "today"
+msgstr ""
+
+#. translators: 1: what runs, 2: the hour it starts, 3: the hour it stops.
+#: lib/rooster-admin/includes/Ui.php:4172
+#, php-format
+msgid "%1$s, from %2$s until %3$s"
+msgstr ""
+
+#. translators: 1: what runs, 2: the hour it starts.
+#: lib/rooster-admin/includes/Ui.php:4175
+#, php-format
+msgid "%1$s, from %2$s"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4192
+#: lib/rooster-admin/includes/Ui.php:4225
+msgid "A note on this day"
+msgstr ""
+
+#: lib/rooster-admin/includes/Ui.php:4222
+msgid "Part of a day"
+msgstr ""
+
+#. translators: %s: the timeline's caption.
+#: lib/rooster-admin/includes/Ui.php:4232
+#, php-format
+msgid "Legend of %s"
 msgstr ""
 
 #: lib/rooster-admin/includes/Welcome.php:45
@@ -57637,16 +57874,90 @@ msgstr ""
 msgid "Let's go"
 msgstr ""
 
-#: lib/rooster-admin/table-engine.php:292
+#: lib/rooster-admin/table-engine.php:302
+msgid "Choose the start date."
+msgstr ""
+
+#. translators: %s: the start date chosen ("3 Nov 2026").
+#: lib/rooster-admin/table-engine.php:304
+#, php-format
+msgid "Start %s. Now choose the end date."
+msgstr ""
+
+#. translators: %s: a day ("Tuesday 3 November 2026").
+#: lib/rooster-admin/table-engine.php:306
+#, php-format
+msgid "%s, start of the range"
+msgstr ""
+
+#. translators: %s: a day ("Tuesday 3 November 2026").
+#: lib/rooster-admin/table-engine.php:308
+#, php-format
+msgid "%s, end of the range"
+msgstr ""
+
+#: lib/rooster-admin/table-engine.php:318
+msgid "Choose a date"
+msgstr ""
+
+#: lib/rooster-admin/table-engine.php:333
 msgid "A value is needed"
 msgstr ""
 
-#: lib/rooster-admin/table-engine.php:293
+#: lib/rooster-admin/table-engine.php:334
 msgid "Not a valid value"
 msgstr ""
 
 #: lib/rooster-blocks/includes/Elementor/Factory.php:501
 msgid "This widget has no settings: it shows what the page and the viewer call for."
+msgstr ""
+
+#: lib/rooster-calendar/includes/Assets.php:253
+#: lib/rooster-calendar/includes/Assets.php:303
+#: lib/rooster-calendar/includes/Markup.php:161
+msgid "No events in this period."
+msgstr ""
+
+#. translators: %d: the number of further events on that day.
+#: lib/rooster-calendar/includes/Assets.php:269
+#, php-format
+msgid "Show %d more events"
+msgstr ""
+
+#. translators: 1: the period shown ("November 2026"), 2: the number of events in it.
+#: lib/rooster-calendar/includes/Assets.php:274
+#, php-format
+msgid "%1$s: %2$d events"
+msgstr ""
+
+#. translators: %d: the number of events shown.
+#: lib/rooster-calendar/includes/Assets.php:278
+#, php-format
+msgid "Showing the first %d events; narrow the range or the filters."
+msgstr ""
+
+#: lib/rooster-calendar/includes/Assets.php:279
+msgid "Nothing is planned this far ahead yet."
+msgstr ""
+
+#. translators: %s: a date.
+#: lib/rooster-calendar/includes/Assets.php:294
+#, php-format
+msgid "Add an event on %s"
+msgstr ""
+
+#: lib/rooster-calendar/includes/Range.php:67
+msgid "The first instant of the range (inclusive), ISO 8601."
+msgstr ""
+
+#: lib/rooster-calendar/includes/Range.php:68
+msgid "The instant after the range (exclusive), ISO 8601."
+msgstr ""
+
+#. translators: %s: a parameter's name (start, end).
+#: lib/rooster-calendar/includes/Range.php:92
+#, php-format
+msgid "Invalid parameter: %s"
 msgstr ""
 
 #. translators: 1: minimum PHP version, 2: minimum WordPress version.
@@ -65377,10 +65688,6 @@ msgstr ""
 
 #: build/admin/questions-item-facts.js:3
 msgid "How often each answer was chosen"
-msgstr ""
-
-#: build/admin/questions-item-facts.js:3
-msgid "Chosen"
 msgstr ""
 
 #: build/admin/questions-item-facts.js:3

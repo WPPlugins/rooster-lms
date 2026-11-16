@@ -54,7 +54,7 @@
 }
 
 @utility ra-button-destructive {
-	@apply border-destructive bg-destructive text-white;
+	@apply border-destructive bg-destructive text-destructive-on; /* 0.97.1: white on the dark scheme's red was 3.76:1 */
 }
 
 @utility ra-button-mono {
@@ -214,6 +214,30 @@
 
 @utility ra-picker-body {
 	@apply max-h-[56vh] overflow-y-auto px-2 py-1 scrollbar-thin scrollbar-gutter-stable;
+}
+
+/* The sheet (0.92.0, CONTRACT §8.8): a dialog of three parts at ONE height (the owner, of the picker that collapsed as it
+   was typed into and lost its footer under a long list; the rules of the storefront's variations window): a column of a
+   fixed height, its head, its search and its foot fixed, its body alone scrolling. The picker always takes it, a kit
+   dialog with `sheet`; on a phone it fills the screen with the same three parts. */
+@utility ra-sheet {
+	@apply box-border flex-col overflow-hidden;
+	height: min(80dvh, 640px);
+	max-height: calc(100dvh - 32px);
+}
+
+@utility ra-sheet-body {
+	@apply min-h-0 flex-auto overflow-y-auto overscroll-contain;
+	max-height: none;
+	scrollbar-gutter: stable;
+}
+
+@utility ra-sheet-phone {
+	@apply m-0 rounded-none border-0;
+	width: 100vw;
+	max-width: 100vw;
+	height: 100dvh;
+	max-height: 100dvh;
 }
 
 @utility ra-picker-row {

@@ -39,6 +39,7 @@
 	--color-warning-border: var(--ra-warning-border);
 	--color-destructive: var(--ra-destructive);
 	--color-destructive-foreground: var(--ra-destructive-foreground);
+	--color-destructive-on: var(--ra-destructive-on); /* 0.97.1: the text on a solid destructive fill */
 	--color-info: var(--ra-info);
 	--color-info-soft: var(--ra-info-soft);
 	--color-info-wash: var(--ra-info-wash);

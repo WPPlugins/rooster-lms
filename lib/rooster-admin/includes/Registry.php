@@ -550,6 +550,7 @@ final class Registry {
 		$path      = is_array( $parts ) && isset( $parts['path'] ) ? basename( (string) $parts['path'] ) : '';
 		$args      = array_map( 'strval', array_filter( $args, 'is_scalar' ) );
 		$available = ! isset( $row['available'] ) || ! empty( $row['available'] );
+		$owns      = $this->owns( $row['owns'] ?? array(), $path, $args, $id );
 		if ( $available && in_array( $path, array( 'edit-tags.php', 'term.php' ), true ) && '' !== (string) ( $args['taxonomy'] ?? '' ) && ! taxonomy_exists( (string) $args['taxonomy'] ) ) {
 			$available = false;
 		}
@@ -579,7 +580,44 @@ final class Registry {
 			'path'         => $path,
 			'args'         => $args,
 			'anchor'       => is_array( $parts ) ? (string) ( $parts['fragment'] ?? '' ) : '',
+			'owns'         => $owns,
 		);
+	}
+
+	private function owns( $owns, string $path, array $args, string $id ): array {
+		$out = array();
+		foreach ( is_array( $owns ) ? $owns : array( $owns ) as $item ) {
+			if ( is_array( $item ) ) {
+				$own = $args;
+				foreach ( $item as $name => $value ) {
+					if ( null === $value ) {
+						unset( $own[ (string) $name ] );
+					} elseif ( is_scalar( $value ) ) {
+						$own[ (string) $name ] = (string) $value;
+					}
+				}
+				$file = $path;
+			} elseif ( is_string( $item ) && '' !== $item ) {
+				$parts = wp_parse_url( $item );
+				$own   = array();
+				if ( is_array( $parts ) && isset( $parts['query'] ) ) {
+					parse_str( (string) $parts['query'], $own );
+				}
+				$own  = array_map( 'strval', array_filter( $own, 'is_scalar' ) );
+				$file = is_array( $parts ) && isset( $parts['path'] ) ? basename( (string) $parts['path'] ) : '';
+			} else {
+				continue;
+			}
+			if ( array() === $own || '' === $file ) {
+				$this->problems[ $id ] = 'an owned screen names no argument';
+				continue;
+			}
+			$out[] = array(
+				'path' => $file,
+				'args' => $own,
+			);
+		}
+		return $out;
 	}
 
 	private function list( $value ): array {
@@ -853,7 +891,7 @@ final class Registry {
 		return (string) ( $GLOBALS['plugin_page'] ?? '' );
 	}
 
-	private static function request_arg( string $name ): ?string {
+	private static function request_arg( string $name, ?array $address = null ): ?string {
 		$core = array(
 			'page'      => 'plugin_page',
 			'post_type' => 'typenow',
@@ -862,6 +900,9 @@ final class Registry {
 		if ( isset( $core[ $name ] ) ) {
 			$value = (string) ( $GLOBALS[ $core[ $name ] ] ?? '' );
 			return '' === $value ? null : $value;
+		}
+		if ( null !== $address ) {
+			return $address[ $name ] ?? null;
 		}
 		return Request::text( $name );
 	}
@@ -925,35 +966,69 @@ final class Registry {
 		$this->caps_user = -1;
 	}
 
-	public function current_id( array $visible ): string {
-		$page = self::current_page();
-		if ( '' !== $page ) {
-			foreach ( $this->products as $product ) {
-				if ( $page === $product['home']['slug'] ) {
-					return '';
+	private function matched( array $visible, bool $addresses ): string {
+		$now     = (string) ( $GLOBALS['pagenow'] ?? '' );
+		$address = Request::view_ok() ? null : Request::address();
+		$seen    = array();
+		$carries = static function ( array $args ) use ( &$seen, $address ): bool {
+			foreach ( $args as $name => $value ) {
+				$name = (string) $name;
+				if ( ! array_key_exists( $name, $seen ) ) {
+					$seen[ $name ] = self::request_arg( $name, $address );
+				}
+				if ( $seen[ $name ] !== $value ) {
+					return false;
 				}
 			}
-		}
-		$now  = (string) ( $GLOBALS['pagenow'] ?? '' );
+			return true;
+		};
 		$best = '';
 		$most = -1;
 		foreach ( $visible as $id => $entry ) {
-			if ( ! $entry['available'] || ! $entry['current'] || '' !== $entry['anchor'] || $entry['path'] !== $now ) {
+			if ( ! $entry['available'] || ! $entry['current'] || '' !== $entry['anchor'] ) {
 				continue;
 			}
-			foreach ( $entry['args'] as $name => $value ) {
-				$got = self::request_arg( (string) $name );
-				if ( $got !== $value ) {
-					continue 2;
+			$score = $addresses && $entry['path'] === $now && $carries( $entry['args'] ) ? 2 * count( $entry['args'] ) + 1 : -1;
+			foreach ( $entry['owns'] ?? array() as $own ) {
+				if ( 2 * count( $own['args'] ) > $score && $own['path'] === $now && $carries( $own['args'] ) ) {
+					$score = 2 * count( $own['args'] );
 				}
 			}
-			if ( count( $entry['args'] ) > $most ) {
+			if ( $score > $most ) {
 				$best = (string) $id;
-				$most = count( $entry['args'] );
+				$most = $score;
 			}
 		}
+		return $best;
+	}
+
+	public function current_id( array $visible ): string {
+		if ( $this->is_home( self::current_page() ) ) {
+			return '';
+		}
+		$best = $this->matched( $visible, true );
 		$best = (string) apply_filters( 'rooster/admin/current_id', $best, $visible );
 		return isset( $visible[ $best ] ) ? $best : '';
+	}
+
+	public function menu_current( array $menu, array $visible ): string {
+		$id = $this->current_id( $visible );
+		for ( $depth = 0; '' !== $id && ! isset( $menu[ $id ] ) && $depth < 5; $depth++ ) {
+			$id = (string) ( $visible[ $id ]['parent'] ?? '' );
+		}
+		if ( '' !== $id && isset( $menu[ $id ] ) ) {
+			return $id;
+		}
+		return $this->is_home( self::current_page() ) ? '' : $this->matched( $menu, false );
+	}
+
+	private function is_home( string $page ): bool {
+		foreach ( $this->products as $product ) {
+			if ( $page === $product['home']['slug'] ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public function current_section( string $product, array $visible ): string {
@@ -965,12 +1040,16 @@ final class Registry {
 		if ( '' !== $id ) {
 			return (string) $visible[ $id ]['section'];
 		}
-		$now = (string) ( $GLOBALS['pagenow'] ?? '' );
+		if ( '' === $page ) {
+			return '';
+		}
+		$now      = (string) ( $GLOBALS['pagenow'] ?? '' );
+		$sections = array();
 		foreach ( $visible as $entry ) {
-			if ( $entry['path'] === $now && ( $entry['args']['page'] ?? '' ) === $page && '' !== $page ) {
-				return (string) $entry['section'];
+			if ( '' === $entry['anchor'] && $entry['path'] === $now && ( $entry['args']['page'] ?? '' ) === $page ) {
+				$sections[ (string) $entry['section'] ] = true;
 			}
 		}
-		return '';
+		return 1 === count( $sections ) ? (string) array_key_first( $sections ) : '';
 	}
 }

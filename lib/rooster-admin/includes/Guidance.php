@@ -160,8 +160,11 @@ final class Guidance {
 			$is_on  = $fixed || in_array( $key, $shown, true );
 			$on    += $is_on ? 1 : 0;
 			$why    = $fixed ? $table . '-always-' . $place : '';
+			$name   = (string) ( $col['label'] ?? '' );
+			$name   = '' !== $name ? $name : (string) ( $col['sr_label'] ?? '' );
+			$name   = '' !== $name ? $name : ( 'actions' === ( $col['type'] ?? '' ) ? __( 'Actions', 'rooster-lms' ) : $key );
 			$checks .= '<label class="rooster-admin-check"><input type="checkbox" value="' . esc_attr( $key ) . '" data-ra-place="' . (int) $place . '" data-ra-default="' . ( $fixed || in_array( $key, $default, true ) ? '1' : '0' ) . '"' . ( $is_on ? ' checked' : '' ) . ( $fixed ? ' disabled aria-describedby="' . esc_attr( $why ) . '"' : '' ) . ' />'
-				. '<span>' . esc_html( (string) ( $col['label'] ?? $key ) ) . '</span>' . ( $fixed ? ' <span class="rooster-admin-reason" id="' . esc_attr( $why ) . '">' . esc_html__( 'Always shown', 'rooster-lms' ) . '</span>' : '' ) . '</label>';
+				. '<span>' . esc_html( $name ) . '</span>' . ( $fixed ? ' <span class="rooster-admin-reason" id="' . esc_attr( $why ) . '">' . esc_html__( 'Always shown', 'rooster-lms' ) . '</span>' : '' ) . '</label>';
 		}
 		/* translators: 1: the columns shown, 2: the table's columns. */
 		$count = __( 'Columns %1$s of %2$s', 'rooster-lms' );

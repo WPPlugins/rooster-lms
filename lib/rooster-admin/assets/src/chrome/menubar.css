@@ -49,14 +49,16 @@
 
 .rooster-admin-pill.is-active,
 .rooster-admin-pill.is-active[aria-expanded="true"] {
-	@apply border-sec-ink bg-sec-ink text-white;
+	@apply border-sec-ink bg-sec-ink text-sec-on; /* 0.97.1: the ink's own text, not white (white on the dark scheme's grey ink was 2.56:1) */
 	box-shadow: 0 2px 6px color-mix(in srgb, var(--ra-sec-ink, var(--ra-product-ink)) 35%, transparent);
 }
 
+/* 0.97.2: toward the foreground, as the destructive fill's hover (darker in the light scheme, lighter in the dark), so
+   .is-active's text, the ink's own, keeps AA on it (toward black, the dark scheme's product blue fell to 4.37:1); the
+   border transparent, the fill painting under it. */
 .rooster-admin-pill.is-active:hover {
-	border-color: color-mix(in srgb, var(--ra-sec-ink, var(--ra-product-ink)) 88%, black);
-	background: color-mix(in srgb, var(--ra-sec-ink, var(--ra-product-ink)) 88%, black);
-	color: white;
+	border-color: transparent;
+	background: color-mix(in srgb, var(--ra-sec-ink, var(--ra-product-ink)) 88%, var(--ra-foreground));
 }
 
 @media (forced-colors: active) {

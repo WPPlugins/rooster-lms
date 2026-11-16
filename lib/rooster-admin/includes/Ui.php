@@ -8,6 +8,16 @@ final class Ui {
 
 	public const TONES = array( 'primary', 'success', 'warning', 'destructive', 'info', 'mono' );
 
+	public const TIMELINE_STATES = array(
+		'draft'     => 'mono',
+		'scheduled' => 'info',
+		'running'   => 'success',
+		'paused'    => 'warning',
+		'exhausted' => 'mono',
+		'ended'     => 'mono',
+		'archived'  => 'mono',
+	);
+
 	public const BUTTON_VARIANTS = array( 'outline', 'primary', 'secondary', 'ghost', 'destructive', 'mono' );
 
 	private static function tone( string $tone, string $fallback = 'mono' ): string {
@@ -210,13 +220,14 @@ final class Ui {
 				'joiner' => (string) ( $field['joiner'] ?? '' ),
 			)
 		) : (string) ( $field['control'] ?? '' );
+		$named = '' !== $id && ! $group && false !== strpos( $control, 'aria-labelledby="' . esc_attr( $id ) . '-label' );
 		if ( array() !== $tied && $group ) {
 			$attrs['aria-describedby'] = implode( ' ', array_unique( array_merge( preg_split( '/\s+/', trim( (string) ( $attrs['aria-describedby'] ?? '' ) ), -1, PREG_SPLIT_NO_EMPTY ), $tied ) ) );
 		} elseif ( array() !== $tied && '' !== $id ) {
 			$control = self::describe( $control, $id, $tied );
 		}
 		$html = '<div class="rooster-admin-field' . ( '' !== $error ? ' is-invalid' : '' ) . ( ! empty( $field['wide'] ) ? ' is-wide' : '' ) . ( '' !== (string) ( $field['class'] ?? '' ) ? ' ' . esc_attr( (string) $field['class'] ) : '' ) . '"' . ( $group && '' !== $id ? ' role="group" aria-labelledby="' . esc_attr( $id ) . '-label"' : '' ) . self::attrs( $attrs ) . '>'
-			. '<div class="rooster-admin-field__label">' . ( $group || '' === $id ? '<span' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '-label"' : '' ) . '>' : '<label for="' . esc_attr( $id ) . '">' )
+			. '<div class="rooster-admin-field__label">' . ( $group || '' === $id ? '<span' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '-label"' : '' ) . '>' : '<label for="' . esc_attr( $id ) . '"' . ( $named ? ' id="' . esc_attr( $id ) . '-label"' : '' ) . '>' )
 			. esc_html( $label ) . ( ! empty( $field['required'] ) ? ' <span class="rooster-admin-field__required" aria-hidden="true">*</span>' : '' )
 			. ( $group || '' === $id ? '</span>' : '</label>' ) . '</div>'
 			. '<div class="rooster-admin-field__control">' . $control . ( '' !== $reason ? '<p class="rooster-admin-reason is-essential"' . ( '' !== $rid ? ' id="' . esc_attr( $rid ) . '"' : '' ) . '>' . esc_html( $reason ) . '</p>' : '' ) . '</div>'
@@ -354,6 +365,30 @@ final class Ui {
 		return '<textarea' . self::attrs( $attrs ) . '>' . esc_textarea( $value ) . '</textarea>';
 	}
 
+	public static function file( string $name, array $opts = array() ): string {
+		$attrs = self::merge_attrs(
+			array(
+				'type'  => 'file',
+				'class' => 'rooster-admin-file' . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ),
+			),
+			self::control_attrs( $name, $opts )
+		);
+		foreach ( array( 'accept' => 'accept', 'form' => 'form', 'labelledby' => 'aria-labelledby' ) as $key => $attr ) {
+			if ( '' !== (string) ( $opts[ $key ] ?? '' ) ) {
+				$attrs[ $attr ] = (string) $opts[ $key ];
+			}
+		}
+		if ( '' !== (string) ( $opts['describedby'] ?? '' ) ) {
+			$attrs['aria-describedby'] = trim( (string) ( $attrs['aria-describedby'] ?? '' ) . ' ' . (string) $opts['describedby'] );
+		}
+		foreach ( array( 'multiple', 'hidden' ) as $flag ) {
+			if ( ! empty( $opts[ $flag ] ) ) {
+				$attrs[ $flag ] = true;
+			}
+		}
+		return '<input' . self::attrs( $attrs ) . ' />';
+	}
+
 	public static function checks( string $name, array $options, array $values = array(), array $opts = array() ): string {
 		$radio = 'radio' === ( $opts['type'] ?? '' );
 		$html  = '<div class="rooster-admin-checks' . ( ! empty( $opts['inline'] ) ? ' is-inline' : '' ) . ( ! empty( $opts['grid'] ) ? ' is-grid' : '' ) . '">';
@@ -418,7 +453,7 @@ final class Ui {
 
 	public static function editable( string $shown_html, array $opts ): string {
 		$type  = (string) ( $opts['type'] ?? 'text' );
-		$type  = in_array( $type, array( 'text', 'number', 'date', 'select', 'toggle' ), true ) ? $type : 'text';
+		$type  = in_array( $type, array( 'text', 'number', 'date', 'datetime', 'select', 'toggle' ), true ) ? $type : 'text';
 		$label = (string) ( $opts['label'] ?? '' );
 		$attrs = array(
 			'class'         => 'rooster-admin-edit' . ( 'toggle' === $type ? ' is-toggle' : '' ),
@@ -440,6 +475,14 @@ final class Ui {
 		}
 		if ( ! empty( $opts['required'] ) ) {
 			$attrs['data-ra-required'] = '';
+		}
+		if ( 'date' === $type || 'datetime' === $type ) {
+			$default = (string) ( $opts['default_time'] ?? '' );
+			if ( 1 === preg_match( '/^\d{2}:\d{2}$/', $default ) ) {
+				$attrs['data-ra-default-time'] = $default;
+			}
+			wp_enqueue_script( Filters::HANDLE );
+			wp_enqueue_style( Filters::HANDLE );
 		}
 		if ( 'toggle' === $type ) {
 			wp_enqueue_script( 'rooster-admin-table-edit' );
@@ -1160,7 +1203,7 @@ final class Ui {
 		$word        = (string) ( $opts['confirm_word'] ?? '' );
 		$form        = is_array( $opts['form'] ?? null );
 		$hooks       = static fn( string $key ): string => self::attrs( is_array( $opts[ $key ] ?? null ) ? $opts[ $key ] : array() );
-		$html        = '<dialog class="rooster-admin-dialog rooster-admin-dialog--kit' . ( ! empty( $opts['wide'] ) ? ' is-wide' : '' ) . ( $destructive ? ' is-destructive' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-title"' . $hooks( 'dialog_attrs' ) . '>'
+		$html        = '<dialog class="rooster-admin-dialog rooster-admin-dialog--kit' . ( ! empty( $opts['wide'] ) ? ' is-wide' : '' ) . ( $destructive ? ' is-destructive' : '' ) . ( ! empty( $opts['sheet'] ) ? ' is-sheet' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . esc_attr( (string) $opts['class'] ) : '' ) . '" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-title"' . $hooks( 'dialog_attrs' ) . '>'
 			. ( $form ? '<form method="' . esc_attr( (string) ( $opts['form']['method'] ?? 'post' ) ) . '"' . ( '' !== (string) ( $opts['form']['action'] ?? '' ) ? ' action="' . esc_url( (string) $opts['form']['action'] ) . '"' : '' ) . '>' : '' )
 			. '<div class="rooster-admin-dialog__header"><h2 id="' . esc_attr( $id ) . '-title"' . $hooks( 'title_attrs' ) . '>' . esc_html( $title ) . '</h2>'
 			. '<button type="button" class="rooster-admin-dialog__x" data-ra-dialog-close="" aria-label="' . esc_attr__( 'Close', 'rooster-lms' ) . '">' . Icons::ui( 'close', 16 ) . '</button></div>'
@@ -1195,21 +1238,204 @@ final class Ui {
 	}
 
 	public static function picker( string $id, string $title, array $items, array $opts = array() ): string {
-		$name = (string) ( $opts['name'] ?? $id );
+		$name   = (string) ( $opts['name'] ?? $id );
+		$form   = (string) ( $opts['form'] ?? '' );
+		$source = is_array( $opts['source'] ?? null ) ? self::picker_source( $opts['source'] ) : null;
+		$single = ! (bool) ( $opts['multiple'] ?? true );
+		$tools     = ! $single && (bool) ( $opts['tools'] ?? true );
+		$removable = (bool) ( $opts['removable'] ?? true );
+		$island = ! empty( $opts['island'] ) || Library::off_chrome();
+		if ( ( $island && Library::island_style() ) || ( ( $tools || $removable ) && function_exists( 'wp_enqueue_style' ) ) ) {
+			wp_enqueue_style( 'rooster-admin-picker' );
+		}
+		if ( function_exists( 'wp_enqueue_script' ) ) {
+			wp_enqueue_script( 'rooster-admin-picker' );
+		}
+		/* translators: 1: how many items the search shows, 2: how many the picker lists. */
+		$shown = (string) ( $opts['shown'] ?? __( '%1$s of %2$s shown', 'rooster-lms' ) );
+		$attrs = array();
+		$none  = '<p class="rooster-admin-picker__none" data-ra-picker-none="" hidden>' . esc_html( (string) ( $opts['none'] ?? __( 'Nothing matches the search.', 'rooster-lms' ) ) ) . '</p>';
+		if ( null === $source ) {
+			$total = self::picker_total( $items );
+			/* translators: %s: how many items the picker lists. */
+			$sub   = sprintf( (string) ( $opts['total'] ?? _n( '%s item', '%s items', $total, 'rooster-lms' ) ), number_format_i18n( $total ) );
+			$head  = '<p class="rooster-admin-picker__sub" data-ra-picker-total="' . esc_attr( (string) $total ) . '" data-shown="' . esc_attr( $shown ) . '" data-all="' . esc_attr( $sub ) . '">' . esc_html( $sub ) . '</p>';
+			$taken = false;
+			$body  = self::picker_list( $items, $name, $id, $form, $single, $taken ) . $none;
+			$after = '';
+		} else {
+			$attrs = array(
+				'data-ra-picker-source' => (string) wp_json_encode( $source ),
+				/* translators: %s: how many results the search has shown so far. */
+				'data-loaded'           => (string) ( $opts['loaded'] ?? __( '%s shown', 'rooster-lms' ) ),
+				'data-shown'            => $shown,
+				'data-searching'        => (string) ( $opts['searching'] ?? __( 'Searching…', 'rooster-lms' ) ),
+				'data-failed'           => (string) ( $opts['failed'] ?? __( 'The search failed. Try again.', 'rooster-lms' ) ),
+				/* translators: %s: how many results a page holds. */
+				'data-capped'           => (string) ( $opts['capped'] ?? __( 'The first %s are shown: type more of a name to narrow the search.', 'rooster-lms' ) ),
+				/* translators: %s: how many characters must be typed. */
+				'data-type-more'        => (string) ( $opts['type_more'] ?? __( 'Type at least %s characters to search.', 'rooster-lms' ) ),
+				/* translators: %s: how many variations. */
+				'data-kids-one'         => (string) ( $opts['kids_one'] ?? _n( '%s variation', '%s variations', 1, 'rooster-lms' ) ),
+				/* translators: %s: how many variations. */
+				'data-kids-many'        => (string) ( $opts['kids_many'] ?? _n( '%s variation', '%s variations', 2, 'rooster-lms' ) ),
+			);
+			$chosen = '';
+			$store  = '';
+			foreach ( $items as $item ) {
+				$value = is_array( $item ) ? (string) ( $item['value'] ?? '' ) : '';
+				if ( '' === $value ) {
+					continue;
+				}
+				if ( $single && '' !== $store ) {
+					break;
+				}
+				$label   = '' !== (string) ( $item['label'] ?? '' ) ? (string) $item['label'] : $value;
+				$parent  = (string) ( $item['parent'] ?? '' );
+				$chosen .= self::picker_row( $value, $label, $label, $parent, (string) ( $item['note'] ?? '' ), true, false, $single );
+				$store  .= '<input' . self::attrs(
+					array(
+						'type'        => 'hidden',
+						'name'        => $name . ( $single ? '' : '[]' ),
+						'value'       => $value,
+						'data-label'  => $label,
+						'data-parent' => '' !== $parent ? $parent : null,
+						'form'        => '' !== $form ? $form : null,
+					)
+				) . ' />';
+			}
+			$head  = '<p class="rooster-admin-picker__sub" data-ra-picker-sub=""></p>';
+			$body  = '<div class="rooster-admin-picker__chosen" data-ra-picker-chosen=""' . ( '' === $chosen ? ' hidden' : '' ) . '><p class="rooster-admin-picker__group" id="' . esc_attr( $id ) . '-chosen">' . esc_html( (string) ( $opts['chosen'] ?? __( 'Chosen', 'rooster-lms' ) ) ) . '</p>'
+				. '<ul class="rooster-admin-picker__list" aria-labelledby="' . esc_attr( $id ) . '-chosen">' . $chosen . '</ul></div>'
+				. '<ul class="rooster-admin-picker__list" data-ra-picker-results=""></ul>'
+				. '<p class="rooster-admin-picker__state" data-ra-picker-state="" role="status" aria-live="polite"></p>'
+				. '<div class="rooster-admin-picker__more" data-ra-picker-more="" hidden>' . self::button( (string) ( $opts['more'] ?? __( 'Show more', 'rooster-lms' ) ), array( 'size' => 'sm', 'variant' => 'ghost', 'attrs' => array( 'data-ra-picker-next' => '' ) ) ) . '</div>'
+				. '<p class="rooster-admin-picker__capped" data-ra-picker-capped="" hidden></p>' . $none;
+			if ( function_exists( 'wp_enqueue_style' ) ) {
+				wp_enqueue_style( 'rooster-admin-picker' );
+			}
+			$after = '<div class="rooster-admin-picker__store" data-ra-picker-store="" data-name="' . esc_attr( $name ) . '"' . ( '' !== $form ? ' data-form="' . esc_attr( $form ) . '"' : '' ) . ' hidden>' . $store . '</div>'
+				. '<template data-ra-picker-row="">' . self::picker_row( '', '', '', '', '', false, true, $single ) . '</template>';
+		}
 		/* translators: %s: the number of items picked. */
-		$html = '<dialog class="rooster-admin-dialog rooster-admin-dialog--kit rooster-admin-picker' . ( ! empty( $opts['wide'] ) ? ' is-wide' : '' ) . '" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-title" data-ra-picker="" data-empty="' . esc_attr( (string) ( $opts['empty'] ?? __( 'Nothing picked', 'rooster-lms' ) ) ) . '" data-one="' . esc_attr( (string) ( $opts['one'] ?? __( '%s item selected', 'rooster-lms' ) ) ) . '" data-many="' . esc_attr( (string) ( $opts['many'] ?? __( '%s items selected', 'rooster-lms' ) ) ) . '">'
-			. '<div class="rooster-admin-dialog__header"><h2 id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>'
+		$html = '<dialog class="rooster-admin-dialog rooster-admin-dialog--kit rooster-admin-picker' . ( ! empty( $opts['wide'] ) ? ' is-wide' : '' ) . '" id="' . esc_attr( $id ) . '" aria-labelledby="' . esc_attr( $id ) . '-title" data-ra-picker="" data-empty="' . esc_attr( (string) ( $opts['empty'] ?? __( 'Nothing picked', 'rooster-lms' ) ) ) . '" data-one="' . esc_attr( (string) ( $opts['one'] ?? __( '%s item selected', 'rooster-lms' ) ) ) . '" data-many="' . esc_attr( (string) ( $opts['many'] ?? __( '%s items selected', 'rooster-lms' ) ) ) . '"' . ( $single ? ' data-ra-picker-single=""' : '' ) . self::attrs( $attrs ) . '>'
+			. '<div class="rooster-admin-dialog__header"><h2 id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>' . $head
 			. '<button type="button" class="rooster-admin-dialog__x" data-ra-dialog-close="" aria-label="' . esc_attr__( 'Close', 'rooster-lms' ) . '">' . Icons::ui( 'close', 16 ) . '</button></div>'
-			. '<div class="rooster-admin-picker__search">' . self::input( $id . '-search', '', array( 'type' => 'search', 'icon' => 'search', 'placeholder' => (string) ( $opts['search'] ?? __( 'Search…', 'rooster-lms' ) ), 'attrs' => array( 'data-ra-picker-search' => '', 'aria-label' => (string) ( $opts['search'] ?? __( 'Search', 'rooster-lms' ) ) ) ) ) . '</div>'
-			. '<div class="rooster-admin-dialog__body rooster-admin-picker__body">' . self::picker_list( $items, $name, $id ) . '</div>'
+			. '<div class="rooster-admin-picker__search">' . self::input( $id . '-search', '', array( 'type' => 'search', 'icon' => 'search', 'placeholder' => (string) ( $opts['search'] ?? __( 'Search…', 'rooster-lms' ) ), 'attrs' => array( 'data-ra-picker-search' => '', 'aria-label' => (string) ( $opts['search'] ?? __( 'Search', 'rooster-lms' ) ) ) ) ) . ( $tools ? self::picker_tools( $opts ) : '' ) . '</div>'
+			. '<div class="rooster-admin-dialog__body rooster-admin-picker__body">' . $body . '</div>'
+			. ( $removable ? '<template data-ra-picker-chip="">' . self::badge(
+				'',
+				'primary',
+				array(
+					'chip'         => true,
+					'html'         => '<span class="rooster-admin-badge__text"></span>',
+					/* translators: %s: a chosen item's name. */
+					'remove'       => (string) ( $opts['remove'] ?? __( 'Remove %s', 'rooster-lms' ) ),
+					'remove_attrs' => array( 'data-ra-picker-remove' => '' ),
+				)
+			) . '</template>' : '' )
 			/* translators: %s: the number of items picked. */
 			. '<div class="rooster-admin-dialog__footer rooster-admin-picker__foot"><span class="rooster-admin-picker__selected" data-ra-picker-count="">' . esc_html( sprintf( (string) ( $opts['many'] ?? __( '%s items selected', 'rooster-lms' ) ), '0' ) ) . '</span>'
 			. self::button( (string) ( $opts['cancel'] ?? __( 'Cancel', 'rooster-lms' ) ), array( 'attrs' => array( 'data-ra-dialog-close' => '' ) ) )
-			. self::button( (string) ( $opts['done'] ?? __( 'Done', 'rooster-lms' ) ), array( 'variant' => 'primary', 'attrs' => array( 'data-ra-dialog-confirm' => '' ) ) ) . '</div></dialog>';
-		return $html;
+			. self::button( (string) ( $opts['done'] ?? __( 'Done', 'rooster-lms' ) ), array( 'variant' => 'primary', 'attrs' => array( 'data-ra-dialog-confirm' => '' ) ) ) . '</div>'
+			. $after . '</dialog>';
+		return $island ? '<div class="rooster-admin rooster-admin-island">' . $html . '</div>' : $html;
 	}
 
-	private static function picker_list( array $items, string $name, string $id ): string {
+	private static function picker_source( array $source ): array {
+		$url  = static function ( $value ): string {
+			$value = str_replace( array( '{q}', '%7Bq%7D', '%7bq%7d' ), 'RAPICKERQ', (string) $value );
+			return str_replace( 'RAPICKERQ', '{q}', esc_url_raw( $value ) );
+		};
+		$path = static fn( $value ): string => (string) preg_replace( '/[^A-Za-z0-9_.\-]/', '', (string) $value );
+		$word = static fn( $value ): string => (string) preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $value );
+		$keys = array(
+			'value'    => 'id',
+			'label'    => 'text',
+			'note'     => '',
+			'count'    => '',
+			'badge'    => '',
+			'children' => 'children',
+		);
+		foreach ( $keys as $key => $default ) {
+			if ( isset( $source['keys'][ $key ] ) && is_scalar( $source['keys'][ $key ] ) ) {
+				$keys[ $key ] = $path( $source['keys'][ $key ] );
+			}
+		}
+		$params = array();
+		foreach ( is_array( $source['params'] ?? null ) ? $source['params'] : array() as $key => $value ) {
+			if ( is_scalar( $value ) && '' !== $word( $key ) ) {
+				$params[ $word( $key ) ] = is_bool( $value ) ? ( $value ? '1' : '' ) : (string) $value;
+			}
+		}
+		$children = is_array( $source['children'] ?? null ) ? $source['children'] : array();
+		return array(
+			'url'      => $url( $source['url'] ?? '' ),
+			'action'   => $word( $source['action'] ?? '' ),
+			'nonce'    => $word( $source['nonce'] ?? '' ),
+			'params'   => (object) $params,
+			'items'    => $path( $source['items'] ?? 'results' ),
+			'keys'     => $keys,
+			'more'     => $path( $source['more'] ?? 'more' ),
+			'total'    => $path( $source['total'] ?? 'total' ),
+			'limit'    => absint( $source['limit'] ?? 0 ),
+			'min'      => absint( $source['min'] ?? 0 ),
+			'children' => array() !== $children ? array(
+				'url'    => '' !== (string) ( $children['url'] ?? '' ) ? $url( $children['url'] ) : '',
+				'action' => $word( $children['action'] ?? '' ),
+				'param'  => '' !== $word( $children['param'] ?? '' ) ? $word( $children['param'] ) : 'parent',
+			) : null,
+		);
+	}
+
+	private static function picker_tools( array $opts ): string {
+		return '<div class="rooster-admin-picker__tools" data-ra-picker-tools="">'
+			. self::button( (string) ( $opts['all'] ?? __( 'Select all shown', 'rooster-lms' ) ), array( 'size' => 'sm', 'variant' => 'ghost', 'attrs' => array( 'data-ra-picker-all' => '' ) ) )
+			. self::button( (string) ( $opts['clear'] ?? __( 'Clear', 'rooster-lms' ) ), array( 'size' => 'sm', 'variant' => 'ghost', 'attrs' => array( 'data-ra-picker-clear' => '' ) ) )
+			. '<span' . self::attrs(
+				array(
+					'class'               => 'rooster-admin-picker__said',
+					'data-ra-picker-said' => '',
+					/* translators: %s: how many items "Select all shown" ticked (one). */
+					'data-one'            => (string) ( $opts['added_one'] ?? _n( '%s item added.', '%s items added.', 1, 'rooster-lms' ) ),
+					/* translators: %s: how many items "Select all shown" ticked (none or several). */
+					'data-many'           => (string) ( $opts['added_many'] ?? _n( '%s item added.', '%s items added.', 2, 'rooster-lms' ) ),
+					'data-part'           => (string) ( $opts['partial'] ?? __( 'Only those shown: more match the search.', 'rooster-lms' ) ),
+					'role'                => 'status',
+					'aria-live'           => 'polite',
+				)
+			) . '></span></div>';
+	}
+
+	private static function picker_row( string $value, string $shown, string $label, string $parent, string $note, bool $checked, bool $template = false, bool $single = false ): string {
+		$text = implode( '<span class="rooster-admin-picker__sep" aria-hidden="true">›</span>', array_map( 'esc_html', '' !== $shown ? explode( ' › ', $shown ) : array() ) );
+		return '<li class="rooster-admin-picker__item"><div class="rooster-admin-picker__row">'
+			. ( $template ? '<button type="button" class="rooster-admin-picker__toggle" aria-expanded="false" aria-label="' . esc_attr__( 'Show the variations', 'rooster-lms' ) . '">' . Icons::ui( 'chevron', 14 ) . '</button>' : '' )
+			. '<label class="rooster-admin-picker__check"><input' . self::attrs(
+				array(
+					'type'        => $single ? 'radio' : 'checkbox',
+					'value'       => $value,
+					'checked'     => $checked,
+					'data-label'  => $label,
+					'data-parent' => '' !== $parent ? $parent : null,
+				)
+			) . ' /><span class="rooster-admin-picker__label">' . $text
+			. ( '' !== $note ? ' <span class="rooster-admin-picker__note">[' . esc_html( $note ) . ']</span>' : '' ) . '</span></label>'
+			. ( $template ? self::badge( '', 'mono', array( 'sm' => true, 'attrs' => array( 'data-ra-picker-badge' => '' ) ) ) . self::badge( '', 'info', array( 'sm' => true, 'attrs' => array( 'data-ra-picker-kids' => '' ) ) ) : '' )
+			. '</div>' . ( $template ? '<div class="rooster-admin-picker__children" hidden></div>' : '' ) . '</li>';
+	}
+
+	private static function picker_total( array $items ): int {
+		$n = 0;
+		foreach ( $items as $item ) {
+			if ( is_array( $item ) && '' !== (string) ( $item['label'] ?? '' ) ) {
+				$n += 1 + ( is_array( $item['children'] ?? null ) ? self::picker_total( $item['children'] ) : 0 );
+			}
+		}
+		return $n;
+	}
+
+	private static function picker_list( array $items, string $name, string $id, string $form = '', bool $single = false, bool &$taken = false ): string {
 		$html = '<ul class="rooster-admin-picker__list">';
 		foreach ( $items as $i => $item ) {
 			if ( ! is_array( $item ) || '' === (string) ( $item['label'] ?? '' ) ) {
@@ -1218,14 +1444,16 @@ final class Ui {
 			$children = is_array( $item['children'] ?? null ) ? $item['children'] : array();
 			$path     = explode( ' › ', (string) $item['label'] );
 			$label    = implode( '<span class="rooster-admin-picker__sep" aria-hidden="true">›</span>', array_map( 'esc_html', $path ) );
+			$checked  = ! empty( $item['checked'] ) && ! ( $single && $taken );
+			$taken    = $taken || $checked;
 			$html    .= '<li class="rooster-admin-picker__item' . ( array() !== $children ? ' has-children' : '' ) . '"><div class="rooster-admin-picker__row">'
 				. ( array() !== $children ? '<button type="button" class="rooster-admin-picker__toggle" aria-expanded="false" aria-label="' . esc_attr__( 'Show the variations', 'rooster-lms' ) . '">' . Icons::ui( 'chevron', 14 ) . '</button>' : '' )
-				. '<label class="rooster-admin-picker__check"><input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( (string) ( $item['value'] ?? $i ) ) . '"' . ( ! empty( $item['checked'] ) ? ' checked' : '' ) . ' data-label="' . esc_attr( end( $path ) ) . '" /><span class="rooster-admin-picker__label">' . $label
+				. '<label class="rooster-admin-picker__check"><input type="' . ( $single ? 'radio' : 'checkbox' ) . '" name="' . esc_attr( $name ) . ( $single ? '' : '[]' ) . '" value="' . esc_attr( (string) ( $item['value'] ?? $i ) ) . '"' . ( $checked ? ' checked' : '' ) . ( '' !== $form ? ' form="' . esc_attr( $form ) . '"' : '' ) . ' data-label="' . esc_attr( end( $path ) ) . '" /><span class="rooster-admin-picker__label">' . $label
 				. ( '' !== (string) ( $item['note'] ?? '' ) ? ' <span class="rooster-admin-picker__note">[' . esc_html( (string) $item['note'] ) . ']</span>' : '' )
 				. ( isset( $item['count'] ) && null !== $item['count'] ? ' <span class="rooster-admin-picker__count">(' . esc_html( (string) $item['count'] ) . ')</span>' : '' ) . '</span></label>'
 				/* translators: %s: how many variations. */
 				. ( array() !== $children ? self::badge( sprintf( _n( '%s variation', '%s variations', count( $children ), 'rooster-lms' ), number_format_i18n( count( $children ) ) ), 'info', array( 'sm' => true ) ) : '' )
-				. '</div>' . ( array() !== $children ? '<div class="rooster-admin-picker__children" hidden>' . self::picker_list( $children, $name, $id ) . '</div>' : '' ) . '</li>';
+				. '</div>' . ( array() !== $children ? '<div class="rooster-admin-picker__children" hidden>' . self::picker_list( $children, $name, $id, $form, $single, $taken ) . '</div>' : '' ) . '</li>';
 		}
 		return $html . '</ul>';
 	}
@@ -1574,7 +1802,11 @@ final class Ui {
 		if ( $island ) {
 			Library::table_assets( array_keys( array_filter( array( 'local' => $live, 'move' => null !== $move, 'cards' => $cards ) ) ) );
 		}
-		$name   = is_string( $region ) && '' !== $region ? $region : (string) ( $opts['caption'] ?? '' );
+		$caption = (string) ( $opts['caption'] ?? '' );
+		$name    = (string) ( $opts['region_label'] ?? '' );
+		$name    = '' !== $name ? $name : ( is_string( $region ) && '' !== $region ? $region : '' );
+		/* translators: %s: the table's caption. */
+		$name = '' !== $name || '' === $caption ? $name : sprintf( __( 'Scrollable table: %s', 'rooster-lms' ), $caption );
 		$html   = '<div class="rooster-admin-table' . ( ! empty( $opts['striped'] ) ? ' is-striped' : '' ) . ( ! empty( $opts['dense'] ) ? ' is-dense' : '' ) . ( ! empty( $opts['sticky'] ) ? ' is-sticky' : '' ) . ( $stick ? ' is-sticky-first' : '' ) . ( $cards ? ' is-cards' : '' ) . $hide . '"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . ( array() !== $drop ? ' data-ra-drop="' . esc_attr( implode( ',', $drop ) ) . '"' : '' ) . ( $scale > 0 ? ' data-ra-text-size="' . $scale . '"' : '' ) . ( $live ? ' data-ra-local="' . esc_attr( (string) wp_json_encode( self::local_config( is_array( $opts['local'] ) ? $opts['local'] : array(), $far, $decl, (string) ( $opts['caption'] ?? '' ) ) ) ) . '"' : '' ) . self::edit_attrs( $opts['edit'] ?? null ) . self::move_attrs( $move, '' !== $id ? $id : 'rooster-admin-table' ) . self::row_attrs( $opts['attrs'] ?? null ) . '>';
 		if ( '' !== (string) ( $opts['toolbar'] ?? '' ) || '' !== (string) ( $opts['bulk'] ?? '' ) || '' !== $aside || '' !== $scaler ) {
 			$html .= '<div class="rooster-admin-table__toolbar">' . (string) ( $opts['toolbar'] ?? '' ) . $scaler . ( '' !== (string) ( $opts['bulk'] ?? '' ) ? '<div class="rooster-admin-table__bulk">' . (string) $opts['bulk'] . '</div>' : '' )
@@ -1584,7 +1816,7 @@ final class Ui {
 			/* translators: the row of chips that shows the active filters. */
 			$html .= '<div class="rooster-admin-table__chips" data-ra-chips="" role="group" aria-label="' . esc_attr__( 'Active filters', 'rooster-lms' ) . '">' . Filters::chips( $decl, $fval, $pre ) . '</div>';
 		}
-		$scroll = $region ? ' tabindex="0" role="region" aria-label="' . esc_attr( '' !== $name ? $name : __( 'Table', 'rooster-lms' ) ) . '" data-ra-region=""' : '';
+		$scroll = $region ? ' tabindex="0" role="region" aria-label="' . esc_attr( '' !== $name ? $name : __( 'Table', 'rooster-lms' ) ) . '" data-ra-region=""' : ( '' !== $name ? ' data-ra-region-name="' . esc_attr( $name ) . '"' : '' );
 		$html  .= '<div class="rooster-admin-table__scroll"' . $scroll . '><table class="rooster-admin-table__table">' . ( '' !== (string) ( $opts['caption'] ?? '' ) ? '<caption class="screen-reader-text">' . esc_html( (string) $opts['caption'] ) . '</caption>' : '' ) . '<thead>' . self::group_row( $columns, array( 'move' => null !== $move, 'check' => $select, 'detail' => $details ), $hidden, $stick ) . '<tr' . ( $cards && self::sorts( $columns ) ? ' data-ra-sort-label="' . esc_attr__( 'Sort by', 'rooster-lms' ) . '"' : '' ) . '>';
 		if ( null !== $move ) {
 			$html .= '<th class="rooster-admin-table__th is-move" scope="col"><span class="screen-reader-text">' . esc_html__( 'Order', 'rooster-lms' ) . '</span></th>';
@@ -1598,15 +1830,18 @@ final class Ui {
 		foreach ( $columns as $i => $col ) {
 			$type  = (string) ( $col['type'] ?? 'text' );
 			$sort  = (string) ( $col['sort'] ?? '' );
+			$label = (string) ( $col['label'] ?? '' );
+			$sr    = '' === $label ? (string) ( $col['sr_label'] ?? '' ) : '';
+			$said  = '' !== $sr ? '<span class="screen-reader-text">' . esc_html( $sr ) . '</span>' : esc_html( $label );
 			$html .= '<th class="rooster-admin-table__th is-' . esc_attr( $type ) . ( $stick && 0 === $i ? ' is-first' : '' ) . self::col_classes( $col ) . '" scope="col"' . ( '' !== $sort && 'none' !== $sort ? ' aria-sort="' . ( 'asc' === $sort ? 'ascending' : 'descending' ) . '"' : '' ) . '>';
 			if ( isset( $col['sort'] ) && '' !== (string) ( $col['sort_url'] ?? '' ) ) {
-				$html .= '<a class="rooster-admin-table__sort' . ( '' !== $sort && 'none' !== $sort ? ' is-on' : '' ) . '" href="' . esc_url( (string) $col['sort_url'] ) . '" data-ra-sort="' . esc_attr( (string) ( $col['key'] ?? '' ) ) . '" data-ra-sort-type="' . esc_attr( self::sort_type( $col ) ) . '">' . esc_html( (string) $col['label'] ) . Icons::ui( 'caret', 12 ) . '</a>';
+				$html .= '<a class="rooster-admin-table__sort' . ( '' !== $sort && 'none' !== $sort ? ' is-on' : '' ) . '" href="' . esc_url( (string) $col['sort_url'] ) . '" data-ra-sort="' . esc_attr( (string) ( $col['key'] ?? '' ) ) . '" data-ra-sort-type="' . esc_attr( self::sort_type( $col ) ) . '">' . $said . Icons::ui( 'caret', 12 ) . '</a>';
 			} elseif ( 'actions' === $type ) {
-				$html .= '<span class="screen-reader-text">' . esc_html( '' !== (string) ( $col['label'] ?? '' ) ? (string) $col['label'] : __( 'Actions', 'rooster-lms' ) ) . '</span>';
+				$html .= '<span class="screen-reader-text">' . esc_html( '' !== $label ? $label : __( 'Actions', 'rooster-lms' ) ) . '</span>';
 			} else {
-				$html .= esc_html( (string) $col['label'] );
+				$html .= $said;
 			}
-			$html .= ( '' !== (string) ( $col['tip'] ?? '' ) ? ' ' . Guidance::tip( (string) $col['tip'], (string) ( $col['label'] ?? '' ) ) : '' ) . '</th>';
+			$html .= ( '' !== (string) ( $col['tip'] ?? '' ) ? ' ' . Guidance::tip( (string) $col['tip'], '' !== $label ? $label : $sr ) : '' ) . '</th>';
 		}
 		$html .= '</tr></thead><tbody>';
 		if ( array() === $rows ) {
@@ -2055,16 +2290,21 @@ final class Ui {
 	}
 
 	public static function steps( array $steps, int $current, array $opts = array() ): string {
-		$html = '<ol class="rooster-admin-steps" aria-label="' . esc_attr( (string) ( $opts['label'] ?? __( 'Steps', 'rooster-lms' ) ) ) . '">';
-		$n    = 0;
+		$html    = '<ol class="rooster-admin-steps" aria-label="' . esc_attr( (string) ( $opts['label'] ?? __( 'Steps', 'rooster-lms' ) ) ) . '">';
+		$n       = 0;
+		$buttons = ! empty( $opts['buttons'] );
 		foreach ( $steps as $step ) {
 			++$n;
 			$label = is_array( $step ) ? (string) ( $step['label'] ?? '' ) : (string) $step;
 			$url   = is_array( $step ) && $n < $current ? (string) ( $step['url'] ?? '' ) : '';
 			$state = $n < $current ? 'is-done' : ( $n === $current ? 'is-current' : '' );
 			$inner = '<span class="rooster-admin-steps__num" aria-hidden="true">' . ( $n < $current ? Icons::ui( 'check', 12 ) : esc_html( (string) $n ) ) . '</span><span class="rooster-admin-steps__label">' . esc_html( $label ) . '</span>';
-			$html .= '<li class="rooster-admin-steps__step' . ( '' !== $state ? ' ' . $state : '' ) . '"' . ( $n === $current ? ' aria-current="step"' : '' ) . '>'
-				. ( '' !== $url ? '<a class="rooster-admin-steps__link" href="' . esc_url( $url ) . '">' . $inner . '</a>' : $inner ) . '</li>';
+			if ( $buttons && $n < $current ) {
+				$inner = '<button type="button" class="rooster-admin-steps__link" data-ra-wizard-to="' . $n . '">' . $inner . '</button>';
+			} elseif ( '' !== $url ) {
+				$inner = '<a class="rooster-admin-steps__link" href="' . esc_url( $url ) . '">' . $inner . '</a>';
+			}
+			$html .= '<li class="rooster-admin-steps__step' . ( '' !== $state ? ' ' . $state : '' ) . '"' . ( $n === $current ? ' aria-current="step"' : '' ) . '>' . $inner . '</li>';
 		}
 		return $html . '</ol>';
 	}
@@ -2141,7 +2381,7 @@ final class Ui {
 			++$n;
 			$series[] = array(
 				'label'  => (string) ( $s['label'] ?? '' ),
-				'values' => array_values( array_map( 'floatval', $s['values'] ) ),
+				'values' => array_values( array_map( static fn( $v ): ?float => null === $v ? null : (float) $v, $s['values'] ) ),
 				'tone'   => self::tone( (string) ( $s['tone'] ?? '' ), '' ),
 				'n'      => $n,
 			);
@@ -2154,13 +2394,12 @@ final class Ui {
 		if ( 'funnel' === $type ) {
 			return self::funnel( $series[0] ?? null, $labels, $name, $fmt, $class, ! empty( $spec['legend'] ) );
 		}
+		$show   = ! empty( $spec['legend'] ) && 'spark' !== $type;
 		$legend = '';
-		if ( ! empty( $spec['legend'] ) && 'spark' !== $type ) {
-			$legend = '<ul class="rooster-admin-chart__legend">';
+		if ( $show ) {
 			foreach ( $series as $i => $s ) {
 				$legend .= '<li class="' . esc_attr( $class( $s ) ) . '"><span class="rooster-admin-chart__swatch" aria-hidden="true"></span>' . esc_html( '' !== $s['label'] ? $s['label'] : ( $labels[ $i ] ?? '' ) ) . '</li>';
 			}
-			$legend .= '</ul>';
 		}
 		$body = '';
 		if ( 'donut' === $type ) {
@@ -2179,7 +2418,7 @@ final class Ui {
 				$off  += $v;
 			}
 			$body .= '<text class="rooster-admin-chart__total" x="50" y="50" text-anchor="middle" dominant-baseline="central">' . esc_html( $fmt( $total ) ) . '</text></svg>';
-			return '<figure class="rooster-admin-chart is-donut">' . $body . $legend . '</figure>';
+			return '<figure class="rooster-admin-chart is-donut">' . $body . ( $show ? '<ul class="rooster-admin-chart__legend">' . $legend . '</ul>' : '' ) . '</figure>';
 		}
 		$w      = 'spark' === $type ? 120 : 600;
 		$h      = (int) ( $spec['height'] ?? ( 'spark' === $type ? 32 : 220 ) );
@@ -2189,7 +2428,8 @@ final class Ui {
 		$max    = (float) ( $spec['max'] ?? 0 );
 		$count  = 0;
 		foreach ( $series as $s ) {
-			$max   = max( $max, array() !== $s['values'] ? max( $s['values'] ) : 0 );
+			$known = array_filter( $s['values'], static fn( $v ): bool => null !== $v );
+			$max   = max( $max, array() !== $known ? max( $known ) : 0 );
 			$count = max( $count, count( $s['values'] ) );
 		}
 		$max   = $max > 0 ? $max : 1;
@@ -2198,18 +2438,57 @@ final class Ui {
 		$x     = static fn( int $i ) => $count > 1 ? $padl + $plotw * $i / ( $count - 1 ) : $padl + $plotw / 2;
 		$y     = static fn( float $v ) => $padt + $ploth - $ploth * $v / $max;
 		$body  = '<svg class="rooster-admin-chart__svg" viewBox="0 0 ' . $w . ' ' . $h . '" role="img" aria-label="' . esc_attr( $name ) . '"' . ( 'spark' === $type ? ' preserveAspectRatio="none"' : '' ) . '><title>' . esc_html( $name ) . '</title>';
+		$keys = array();
+		if ( 'spark' !== $type && $count > 0 ) {
+			$named = static fn( int $i ): string => (string) ( $labels[ $i ] ?? number_format_i18n( $i + 1 ) );
+			$step  = 'bar' === $type ? $plotw / $count : ( $count > 1 ? $plotw / ( $count - 1 ) : $plotw );
+			foreach ( is_array( $spec['bands'] ?? null ) ? $spec['bands'] : array() as $band ) {
+				if ( ! is_array( $band ) || ! is_numeric( $band['from'] ?? null ) ) {
+					continue;
+				}
+				$from = (int) $band['from'];
+				$to   = is_numeric( $band['to'] ?? null ) ? (int) $band['to'] : $from;
+				if ( $to < $from ) {
+					list( $from, $to ) = array( $to, $from );
+				}
+				if ( $to < 0 || $from >= $count ) {
+					continue;
+				}
+				$from  = max( 0, $from );
+				$to    = min( $count - 1, $to );
+				$tone  = self::tone( (string) ( $band['tone'] ?? '' ), 'warning' );
+				$label = (string) ( $band['label'] ?? '' );
+				/* translators: 1: the first category of a band, 2: its last ("3 Dec to 5 Dec"). */
+				$range = $from === $to ? $named( $from ) : sprintf( __( '%1$s to %2$s', 'rooster-lms' ), $named( $from ), $named( $to ) );
+				$x1    = 'bar' === $type ? $padl + $step * $from : max( (float) $padl, $x( $from ) - $step / 2 );
+				$x2    = 'bar' === $type ? $padl + $step * ( $to + 1 ) : min( (float) ( $padl + $plotw ), $x( $to ) + $step / 2 );
+				if ( 'line' === $type && 1 === $count ) {
+					$x1 = $padl;
+					$x2 = $padl + $plotw;
+				}
+				$body .= '<rect class="rooster-admin-chart__band rooster-admin-chart__series is-' . $tone . '" x="' . number_format( $x1, 1, '.', '' ) . '" y="' . $padt . '" width="' . number_format( max( 1, $x2 - $x1 ), 1, '.', '' ) . '" height="' . $ploth . '" fill="currentColor" opacity="0.14"><title>' . esc_html( '' !== $label ? $label . ': ' . $range : $range ) . '</title></rect>';
+				$key   = $tone . '|' . $label;
+				$keys[ $key ] = array( $tone, $label, array_merge( $keys[ $key ][2] ?? array(), array( $range ) ) );
+			}
+		}
 		if ( 'spark' !== $type ) {
 			for ( $g = 0; $g <= 4; $g++ ) {
 				$gy    = $padt + $ploth * $g / 4;
 				$body .= '<line class="rooster-admin-chart__grid" x1="' . $padl . '" y1="' . number_format( $gy, 1, '.', '' ) . '" x2="' . ( $w - 8 ) . '" y2="' . number_format( $gy, 1, '.', '' ) . '" stroke="currentColor" />'
 					. '<text class="rooster-admin-chart__axis" x="' . ( $padl - 6 ) . '" y="' . number_format( $gy, 1, '.', '' ) . '" text-anchor="end" dominant-baseline="central">' . esc_html( $fmt( $max * ( 4 - $g ) / 4 ) ) . '</text>';
 			}
+			$every = max( 1, (int) ( $spec['label_every'] ?? 1 ) );
+			$final = min( count( $labels ), $count ) - 1;
 			foreach ( $labels as $i => $label ) {
 				if ( $i >= $count ) {
 					break;
 				}
+				if ( 0 !== $i % $every && $i !== $final ) {
+					continue;
+				}
 				$lx    = 'bar' === $type ? $padl + $plotw * ( $i + 0.5 ) / max( 1, $count ) : $x( (int) $i );
-				$body .= '<text class="rooster-admin-chart__axis" x="' . number_format( $lx, 1, '.', '' ) . '" y="' . ( $h - 6 ) . '" text-anchor="middle">' . esc_html( $label ) . '</text>';
+				$end   = 'line' === $type && $count > 1 && $i === $count - 1;
+				$body .= '<text class="rooster-admin-chart__axis" x="' . number_format( $lx, 1, '.', '' ) . '" y="' . ( $h - 6 ) . '" text-anchor="' . ( $end ? 'end' : 'middle' ) . '">' . esc_html( $label ) . '</text>';
 			}
 		}
 		if ( 'bar' === $type ) {
@@ -2218,33 +2497,48 @@ final class Ui {
 			$bw     = $gw * 0.7 / max( 1, count( $series ) );
 			foreach ( $series as $si => $s ) {
 				foreach ( $s['values'] as $i => $v ) {
+					if ( null === $v ) {
+						continue;
+					}
 					$bx    = $padl + $gw * $i + $gw * 0.15 + $bw * $si;
 					$body .= '<rect class="' . esc_attr( $class( $s ) ) . '" x="' . number_format( $bx, 1, '.', '' ) . '" y="' . number_format( $y( $v ), 1, '.', '' ) . '" width="' . number_format( max( 1, $bw - 2 ), 1, '.', '' ) . '" height="' . number_format( max( 0, $padt + $ploth - $y( $v ) ), 1, '.', '' ) . '" rx="2" fill="currentColor"><title>' . esc_html( ( $labels[ $i ] ?? '' ) . ( '' !== $s['label'] ? ' · ' . $s['label'] : '' ) . ': ' . $fmt( $v ) ) . '</title></rect>';
 				}
 			}
 		} else {
+			$base = number_format( $padt + $ploth, 1, '.', '' );
 			foreach ( $series as $s ) {
-				$points = array();
+				$runs = array( array() );
 				foreach ( $s['values'] as $i => $v ) {
-					$points[] = number_format( $x( (int) $i ), 1, '.', '' ) . ',' . number_format( $y( $v ), 1, '.', '' );
+					if ( null === $v ) {
+						$runs[] = array();
+						continue;
+					}
+					$runs[ count( $runs ) - 1 ][] = number_format( $x( (int) $i ), 1, '.', '' ) . ',' . number_format( $y( $v ), 1, '.', '' );
 				}
-				if ( array() === $points ) {
-					continue;
+				foreach ( $runs as $points ) {
+					if ( count( $points ) < 2 ) {
+						continue;
+					}
+					$first = explode( ',', $points[0] )[0];
+					$last  = explode( ',', $points[ count( $points ) - 1 ] )[0];
+					$body .= '<path class="' . esc_attr( $class( $s ) ) . ' is-area" d="M' . $first . ',' . $base . ' L' . implode( ' L', $points ) . ' L' . $last . ',' . $base . ' Z" fill="currentColor" opacity="0.12" />'
+						. '<polyline class="' . esc_attr( $class( $s ) ) . '" points="' . esc_attr( implode( ' ', $points ) ) . '" fill="none" stroke="currentColor" stroke-width="' . ( 'spark' === $type ? 2 : 2.5 ) . '" stroke-linecap="round" stroke-linejoin="round"><title>' . esc_html( $s['label'] ) . '</title></polyline>';
 				}
-				$first = explode( ',', $points[0] )[0];
-				$last  = explode( ',', $points[ count( $points ) - 1 ] )[0];
-				$base  = number_format( $padt + $ploth, 1, '.', '' );
-				$body .= '<path class="' . esc_attr( $class( $s ) ) . ' is-area" d="M' . $first . ',' . $base . ' L' . implode( ' L', $points ) . ' L' . $last . ',' . $base . ' Z" fill="currentColor" opacity="0.12" />'
-					. '<polyline class="' . esc_attr( $class( $s ) ) . '" points="' . esc_attr( implode( ' ', $points ) ) . '" fill="none" stroke="currentColor" stroke-width="' . ( 'spark' === $type ? 2 : 2.5 ) . '" stroke-linecap="round" stroke-linejoin="round"><title>' . esc_html( $s['label'] ) . '</title></polyline>';
 				if ( 'spark' !== $type ) {
 					foreach ( $s['values'] as $i => $v ) {
+						if ( null === $v ) {
+							continue;
+						}
 						$body .= '<circle class="' . esc_attr( $class( $s ) ) . '" cx="' . number_format( $x( (int) $i ), 1, '.', '' ) . '" cy="' . number_format( $y( $v ), 1, '.', '' ) . '" r="3" fill="currentColor"><title>' . esc_html( ( $labels[ $i ] ?? '' ) . ( '' !== $s['label'] ? ' · ' . $s['label'] : '' ) . ': ' . $fmt( $v ) ) . '</title></circle>';
 					}
 				}
 			}
 		}
 		$body .= '</svg>';
-		return '<figure class="rooster-admin-chart is-' . $type . '">' . $body . $legend . '</figure>';
+		foreach ( $keys as $key ) {
+			$legend .= '<li class="rooster-admin-chart__series is-band is-' . $key[0] . '"><span class="rooster-admin-chart__swatch" aria-hidden="true"></span>' . esc_html( ( '' !== $key[1] ? $key[1] . ': ' : '' ) . implode( ', ', $key[2] ) ) . '</li>';
+		}
+		return '<figure class="rooster-admin-chart is-' . $type . '">' . $body . ( $show || array() !== $keys ? '<ul class="rooster-admin-chart__legend">' . $legend . '</ul>' : '' ) . '</figure>';
 	}
 
 	private static function funnel( ?array $series, array $labels, string $name, callable $fmt, callable $class, bool $legend ): string {
@@ -2453,6 +2747,7 @@ final class Ui {
 		$current = max( 1, min( $current, max( 1, $count ) ) );
 		$next    = (string) ( $opts['next'] ?? __( 'Next', 'rooster-lms' ) );
 		$finish  = (string) ( $opts['finish'] ?? __( 'Finish', 'rooster-lms' ) );
+		$footer  = ! empty( $opts['footer'] );
 		$labels  = array();
 		foreach ( $steps as $step ) {
 			$labels[] = (string) ( $step['label'] ?? '' );
@@ -2466,7 +2761,14 @@ final class Ui {
 				'data-ra-wizard-finish' => $finish,
 				'data-ra-wizard-submit' => ! empty( $opts['submit'] ) ? '' : null,
 			)
-		) . '>' . self::steps( $labels, $current, array( 'label' => (string) ( $opts['label'] ?? __( 'Steps', 'rooster-lms' ) ) ) ) . '<div class="rooster-admin-wizard__panels">';
+		) . '>' . self::steps(
+			$labels,
+			$current,
+			array(
+				'label'   => (string) ( $opts['label'] ?? __( 'Steps', 'rooster-lms' ) ),
+				'buttons' => true,
+			)
+		) . '<div class="rooster-admin-wizard__panels">';
 		$n    = 0;
 		foreach ( $steps as $step ) {
 			++$n;
@@ -2474,11 +2776,244 @@ final class Ui {
 			$name  = sprintf( __( 'Step %1$d: %2$s', 'rooster-lms' ), $n, (string) ( $step['label'] ?? '' ) );
 			$html .= '<section class="rooster-admin-wizard__panel" data-ra-wizard-panel="' . $n . '" aria-label="' . esc_attr( $name ) . '"' . ( $n === $current ? '' : ' hidden inert' ) . '>' . (string) ( $step['body'] ?? '' ) . '</section>';
 		}
-		$last  = $current === $count;
-		$html .= '</div><div class="rooster-admin-actions rooster-admin-wizard__actions">'
-			. self::button( (string) ( $opts['back'] ?? __( 'Back', 'rooster-lms' ) ), array( 'disabled' => 1 === $current, 'attrs' => array( 'data-ra-wizard-back' => '' ) ) )
-			. self::button( $last ? $finish : $next, array( 'variant' => 'primary', 'type' => $last && ! empty( $opts['submit'] ) ? 'submit' : 'button', 'attrs' => array( 'data-ra-wizard-next' => '' ) ) )
-			. '</div></div>';
-		return $html;
+		$last    = $current === $count;
+		$for     = $footer ? array( 'data-ra-wizard-for' => $id ) : array();
+		$buttons = self::button( (string) ( $opts['back'] ?? __( 'Back', 'rooster-lms' ) ), array( 'disabled' => 1 === $current, 'attrs' => array( 'data-ra-wizard-back' => '' ) + $for ) )
+			. self::button( $last ? $finish : $next, array( 'variant' => 'primary', 'type' => $last && ! empty( $opts['submit'] ) ? 'submit' : 'button', 'attrs' => array( 'data-ra-wizard-next' => '' ) + $for ) )
+			. (string) ( $opts['actions'] ?? '' );
+		if ( $footer ) {
+			return $html . '</div></div>' . self::card_footer() . $buttons;
+		}
+		return $html . '</div><div class="rooster-admin-actions rooster-admin-wizard__actions">' . $buttons . '</div></div>';
+	}
+
+	public static function timeline_assets(): void {
+		if ( class_exists( Library::class, false ) && Library::island_style() ) {
+			wp_enqueue_style( 'rooster-admin-timeline' );
+		}
+	}
+
+	public static function timeline( array $args ): string {
+		self::timeline_assets();
+		$id      = '' !== (string) ( $args['id'] ?? '' ) ? (string) $args['id'] : wp_unique_id( 'rooster-admin-timeline-' );
+		$caption = (string) ( $args['caption'] ?? __( 'Calendar', 'rooster-lms' ) );
+		$utc     = new \DateTimeZone( 'UTC' );
+		$date    = static fn( string $format, int $ts ): string => (string) wp_date( $format, $ts, $utc );
+		$days    = array();
+		foreach ( is_array( $args['days'] ?? null ) ? $args['days'] : array() as $day ) {
+			$ts = 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $day ) ? self::timeline_time( (string) $day, false ) : null;
+			if ( null !== $ts ) {
+				$days[ (string) $day ] = $ts;
+			}
+		}
+		asort( $days );
+		$attrs = self::merge_attrs(
+			array(
+				'class' => trim( 'rooster-admin-timeline ' . (string) ( $args['class'] ?? '' ) ),
+				'id'    => $id,
+			),
+			$args['attrs'] ?? null
+		);
+		$html  = '<div' . self::attrs( $attrs ) . '>';
+		$range = (string) ( $args['range_label'] ?? '' );
+		$prev  = (string) ( $args['prev_href'] ?? '' );
+		$next  = (string) ( $args['next_href'] ?? '' );
+		if ( '' !== $range || '' !== $prev || '' !== $next ) {
+			$html .= '<div class="rooster-admin-timeline__head">' . ( '' !== $range ? '<p class="rooster-admin-timeline__range">' . esc_html( $range ) . '</p>' : '' )
+				. ( '' !== $prev || '' !== $next ? self::pager_links(
+					array(
+						array(
+							'label' => (string) ( $args['prev_label'] ?? __( 'Earlier weeks', 'rooster-lms' ) ),
+							'url'   => $prev,
+							'kind'  => 'prev',
+						),
+						array(
+							'label' => (string) ( $args['next_label'] ?? __( 'Later weeks', 'rooster-lms' ) ),
+							'url'   => $next,
+							'kind'  => 'next',
+						),
+					),
+					/* translators: %s: the timeline's caption. */
+					array( 'label' => sprintf( __( '%s: other weeks', 'rooster-lms' ), $caption ) )
+				) : '' ) . '</div>';
+		}
+		$rows = array_values( array_filter( is_array( $args['rows'] ?? null ) ? $args['rows'] : array(), 'is_array' ) );
+		if ( array() === $rows || array() === $days ) {
+			return $html . self::empty_state( (string) ( $args['empty'] ?? __( 'Nothing in these weeks', 'rooster-lms' ) ), (string) ( $args['empty_text'] ?? '' ), array( 'icon' => 'calendar-range', 'compact' => true ) ) . '</div>';
+		}
+		$today = (string) ( $args['today'] ?? '' );
+		$start = (int) get_option( 'start_of_week', 1 );
+		$long  = 'l, ' . (string) get_option( 'date_format', 'j F Y' );
+		$clock = (string) get_option( 'time_format', 'H:i' );
+		$words = array(
+			'draft'     => __( 'Draft', 'rooster-lms' ),
+			'scheduled' => __( 'Scheduled', 'rooster-lms' ),
+			'running'   => __( 'Running', 'rooster-lms' ),
+			'paused'    => __( 'Paused', 'rooster-lms' ),
+			'exhausted' => __( 'Limit reached', 'rooster-lms' ),
+			'ended'     => __( 'Ended', 'rooster-lms' ),
+			'archived'  => __( 'Archived', 'rooster-lms' ),
+		);
+		foreach ( is_array( $args['words'] ?? null ) ? $args['words'] : array() as $key => $word ) {
+			$words[ (string) $key ] = (string) $word;
+		}
+		$marked = array();
+		$weeks  = array();
+		$before = null;
+		foreach ( $days as $day => $ts ) {
+			$first = (int) gmdate( 'w', $ts ) === $start;
+			if ( null === $before || $first || $ts - $before !== DAY_IN_SECONDS ) {
+				$weeks[] = array( $ts, 0 );
+			}
+			++$weeks[ count( $weeks ) - 1 ][1];
+			$marked[ $day ] = ( $first ? ' is-week-start' : '' ) . ( $day === $today ? ' is-today' : '' );
+			$before         = $ts;
+		}
+		$head = '<tr class="rooster-admin-timeline__weeks"><td class="rooster-admin-timeline__corner"></td>';
+		foreach ( $weeks as $week ) {
+			/* translators: %s: a week's first day shown ("16 November 2026"). */
+			$whole = sprintf( __( 'Week of %s', 'rooster-lms' ), $date( (string) get_option( 'date_format', 'j F Y' ), $week[0] ) );
+			$head .= '<th scope="colgroup" colspan="' . $week[1] . '" class="rooster-admin-timeline__week">' . ( $week[1] > 1 ? '<span aria-hidden="true">' . esc_html( $date( 'j M', $week[0] ) ) . '</span>' : '' ) . '<span class="screen-reader-text">' . esc_html( $whole ) . '</span></th>';
+		}
+		$head .= '</tr><tr><th scope="col" class="rooster-admin-timeline__corner">' . esc_html( (string) ( $args['heading'] ?? __( 'Name', 'rooster-lms' ) ) ) . '</th>';
+		foreach ( $days as $day => $ts ) {
+			$whole = $date( $long, $ts ) . ( $day === $today ? ', ' . __( 'today', 'rooster-lms' ) : '' );
+			$head .= '<th scope="col" class="rooster-admin-timeline__day' . $marked[ $day ] . '"><span class="rooster-admin-timeline__dow" aria-hidden="true">' . esc_html( $date( 'D', $ts ) ) . '</span><span class="rooster-admin-timeline__num" aria-hidden="true">' . esc_html( $date( 'j', $ts ) ) . '</span><span class="screen-reader-text">' . esc_html( $whole ) . '</span></th>';
+		}
+		$head .= '</tr>';
+		$used  = array();
+		$part  = false;
+		$signs = false;
+		$body  = '';
+		$hour  = static fn( int $ts ): string => $date( $clock, $ts );
+		foreach ( $rows as $row ) {
+			$label = (string) ( $row['label'] ?? '' );
+			$href  = (string) ( $row['href'] ?? '' );
+			$note  = (string) ( $row['note'] ?? '' );
+			$key   = (string) ( $row['key'] ?? '' );
+			$bars  = array();
+			foreach ( is_array( $row['bars'] ?? null ) ? $row['bars'] : array() as $bar ) {
+				if ( ! is_array( $bar ) ) {
+					continue;
+				}
+				$from = '' === trim( (string) ( $bar['from'] ?? '' ) ) ? PHP_INT_MIN : self::timeline_time( (string) $bar['from'], false );
+				$to   = '' === trim( (string) ( $bar['to'] ?? '' ) ) ? PHP_INT_MAX : self::timeline_time( (string) $bar['to'], true );
+				if ( null === $from || null === $to || $to <= $from ) {
+					continue;
+				}
+				$tone   = (string) ( $bar['tone'] ?? '' );
+				$tone   = isset( self::TIMELINE_STATES[ $tone ] ) || in_array( $tone, self::TONES, true ) ? $tone : 'mono';
+				$bars[] = array( $from, $to, $tone, (string) ( $bar['label'] ?? '' ) );
+			}
+			$marks = array();
+			foreach ( is_array( $row['marks'] ?? null ) ? $row['marks'] : array() as $mark ) {
+				if ( is_array( $mark ) && isset( $days[ (string) ( $mark['day'] ?? '' ) ] ) ) {
+					$marks[ (string) $mark['day'] ][] = $mark;
+				}
+			}
+			$body .= '<tr' . ( '' !== $key ? ' data-ra-row="' . esc_attr( $key ) . '"' : '' ) . '><th scope="row" class="rooster-admin-timeline__name"><span class="rooster-admin-timeline__who">'
+				. ( '' !== $href ? '<a class="rooster-admin-timeline__link" href="' . esc_url( $href ) . '">' . esc_html( $label ) . '</a>' : '<span class="rooster-admin-timeline__label">' . esc_html( $label ) . '</span>' )
+				. ( '' !== $note ? '<span class="rooster-admin-timeline__note" title="' . esc_attr( $note ) . '">' . esc_html( $note ) . '</span>' : '' ) . '</span></th>';
+			foreach ( $days as $day => $ts ) {
+				$end  = $ts + DAY_IN_SECONDS;
+				$cell = '';
+				$said = array();
+				foreach ( $bars as $bar ) {
+					list( $from, $to, $tone, $name ) = $bar;
+					if ( $from >= $end || $to <= $ts ) {
+						continue;
+					}
+					$used[ $tone ] = true;
+					$q_from        = $from > $ts ? max( 1, min( 3, (int) round( ( $from - $ts ) / 21600 ) ) ) : 0;
+					$q_to          = $to < $end ? max( 1, min( 3, (int) round( ( $to - $ts ) / 21600 ) ) ) : 0;
+					if ( $q_from > 0 && $q_to > 0 && $q_to <= $q_from ) {
+						$q_from = min( $q_from, 2 );
+						$q_to   = $q_from + 1;
+					}
+					$part = $part || $q_from > 0 || $q_to > 0;
+					$word = (string) ( $words[ $tone ] ?? '' );
+					/* translators: 1: a state ("Running"), 2: what runs ("Brush week"). */
+					$text = '' !== $word && '' !== $name ? sprintf( __( '%1$s: %2$s', 'rooster-lms' ), $word, $name ) : ( '' !== $word ? $word : ( '' !== $name ? $name : $label ) );
+					if ( $from > $ts && $to < $end ) {
+						/* translators: 1: what runs, 2: the hour it starts, 3: the hour it stops. */
+						$text = sprintf( __( '%1$s, from %2$s until %3$s', 'rooster-lms' ), $text, $hour( $from ), $hour( $to ) );
+					} elseif ( $from > $ts ) {
+						/* translators: 1: what runs, 2: the hour it starts. */
+						$text = sprintf( __( '%1$s, from %2$s', 'rooster-lms' ), $text, $hour( $from ) );
+					} elseif ( $to < $end ) {
+						/* translators: 1: what runs, 2: the hour it stops. */
+						$text = sprintf( __( '%1$s, until %2$s', 'rooster-lms' ), $text, $hour( $to ) );
+					}
+					$state  = isset( self::TIMELINE_STATES[ $tone ] ) ? self::TIMELINE_STATES[ $tone ] : $tone;
+					$cell  .= '<span class="rooster-admin-timeline__bar is-' . $state . ( 'draft' === $tone ? ' is-draft' : '' ) . ( $from >= $ts ? ' is-start' : '' ) . ( $to <= $end ? ' is-end' : '' ) . ( $q_from > 0 ? ' is-from-' . $q_from : '' ) . ( $q_to > 0 ? ' is-to-' . $q_to : '' ) . '" title="' . esc_attr( $text ) . '" aria-hidden="true"></span>';
+					$said[] = $text;
+				}
+				if ( isset( $marks[ $day ] ) ) {
+					$signs  = true;
+					$shared = array();
+					$tone   = '';
+					$links  = '';
+					foreach ( $marks[ $day ] as $mark ) {
+						$mtone = in_array( $mark['tone'] ?? '', self::TONES, true ) ? (string) $mark['tone'] : 'warning';
+						$title = (string) ( $mark['title'] ?? '' );
+						$title = '' !== $title ? $title : (string) ( $args['mark_word'] ?? __( 'A note on this day', 'rooster-lms' ) );
+						if ( '' !== (string) ( $mark['href'] ?? '' ) ) {
+							$links .= '<a class="rooster-admin-timeline__mark is-' . $mtone . '" href="' . esc_url( (string) $mark['href'] ) . '" title="' . esc_attr( $title ) . '">' . Icons::svg( self::mark_icon( $mtone ), 12 ) . '<span class="screen-reader-text">' . esc_html( $title ) . '</span></a>';
+							continue;
+						}
+						$shared[] = $title;
+						$grave    = array(
+							'destructive' => 3,
+							'warning'     => 2,
+						);
+						$tone     = ( $grave[ $mtone ] ?? 1 ) > ( $grave[ $tone ] ?? ( '' === $tone ? 0 : 1 ) ) ? $mtone : $tone;
+					}
+					$cell .= '<span class="rooster-admin-timeline__marks">' . ( array() !== $shared ? '<span class="rooster-admin-timeline__mark is-' . $tone . '" title="' . esc_attr( implode( '; ', $shared ) ) . '" aria-hidden="true">' . Icons::svg( self::mark_icon( $tone ), 12 ) . '</span>' : '' ) . $links . '</span>';
+					$said  = array_merge( $said, $shared );
+				}
+				$body .= '<td class="rooster-admin-timeline__cell' . $marked[ $day ] . '">' . $cell . ( array() !== $said ? '<span class="screen-reader-text">' . esc_html( implode( '; ', $said ) ) . '</span>' : '' ) . '</td>';
+			}
+			$body .= '</tr>';
+		}
+		$html .= '<div class="rooster-admin-timeline__scroll" tabindex="0" role="region" aria-labelledby="' . esc_attr( $id ) . '-caption"><table class="rooster-admin-timeline__table"><caption class="screen-reader-text" id="' . esc_attr( $id ) . '-caption">' . esc_html( $caption ) . '</caption>'
+			. '<thead>' . $head . '</thead><tbody>' . $body . '</tbody></table></div>';
+		if ( ! array_key_exists( 'legend', $args ) || ! empty( $args['legend'] ) ) {
+			$items = '';
+			foreach ( array_merge( array_keys( self::TIMELINE_STATES ), self::TONES ) as $tone ) {
+				if ( isset( $used[ $tone ] ) && '' !== (string) ( $words[ $tone ] ?? '' ) ) {
+					$items .= '<li><span class="rooster-admin-timeline__swatch is-' . ( self::TIMELINE_STATES[ $tone ] ?? $tone ) . ( 'draft' === $tone ? ' is-draft' : '' ) . '" aria-hidden="true"></span>' . esc_html( (string) $words[ $tone ] ) . '</li>';
+				}
+			}
+			if ( $part ) {
+				$items .= '<li><span class="rooster-admin-timeline__swatch is-part" aria-hidden="true"></span>' . esc_html__( 'Part of a day', 'rooster-lms' ) . '</li>';
+			}
+			if ( $signs ) {
+				$items .= '<li><span class="rooster-admin-timeline__mark is-warning" aria-hidden="true">' . Icons::svg( 'triangle-alert', 12 ) . '</span>' . esc_html( (string) ( $args['mark_word'] ?? __( 'A note on this day', 'rooster-lms' ) ) ) . '</li>';
+			}
+			if ( isset( $days[ $today ] ) ) {
+				$items .= '<li><span class="rooster-admin-timeline__swatch is-today" aria-hidden="true"></span>' . esc_html__( 'Today', 'rooster-lms' ) . '</li>';
+			}
+			if ( '' !== $items ) {
+				/* translators: %s: the timeline's caption. */
+				$html .= '<ul class="rooster-admin-chart__legend rooster-admin-timeline__legend" aria-label="' . esc_attr( sprintf( __( 'Legend of %s', 'rooster-lms' ), $caption ) ) . '">' . $items . '</ul>';
+			}
+		}
+		return $html . '</div>';
+	}
+
+	private static function timeline_time( string $value, bool $end ): ?int {
+		if ( 1 !== preg_match( '/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/', trim( $value ), $m ) ) {
+			return null;
+		}
+		$timed = isset( $m[4] ) && '' !== $m[4];
+		if ( ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) || ( $timed && ( (int) $m[4] > 23 || (int) $m[5] > 59 ) ) ) {
+			return null;
+		}
+		$ts = gmmktime( $timed ? (int) $m[4] : 0, $timed ? (int) $m[5] : 0, isset( $m[6] ) && '' !== $m[6] ? (int) $m[6] : 0, (int) $m[2], (int) $m[3], (int) $m[1] );
+		return $timed || ! $end ? $ts : $ts + DAY_IN_SECONDS;
+	}
+
+	private static function mark_icon( string $tone ): string {
+		return in_array( $tone, array( 'warning', 'destructive' ), true ) ? 'triangle-alert' : 'info';
 	}
 }

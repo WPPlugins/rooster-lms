@@ -189,6 +189,202 @@ final class Fields {
 		return $html . '</span>';
 	}
 
+	public static function calendar( string $id, string $name, $value = array(
+		'from' => '',
+		'to'   => '',
+	), array $opts = array() ): string {
+		$single   = 'single' === ( $opts['mode'] ?? 'range' );
+		$time     = ! empty( $opts['time'] );
+		$months   = in_array( (int) ( $opts['months'] ?? 0 ), array( 1, 2 ), true ) ? (int) $opts['months'] : ( $single ? 1 : 2 );
+		$label    = (string) ( $opts['label'] ?? '' );
+		$by       = array_key_exists( 'labelledby', $opts ) ? (string) $opts['labelledby'] : $id . '-label';
+		$any      = (string) ( $opts['any'] ?? __( 'Not set', 'rooster-lms' ) );
+		$required = ! empty( $opts['required'] );
+		$disabled = ! empty( $opts['disabled'] );
+		$open     = ! $single && (bool) ( $opts['open'] ?? true );
+		$presets  = Filters::presets_of( is_array( $opts['presets'] ?? null ) ? $opts['presets'] : array(), $single ? 'single' : 'range' );
+		$ymd      = static fn( $v ): string => is_string( $v ) && 1 === preg_match( '/^\d{4}-\d{2}-\d{2}$/', $v ) ? $v : '';
+		$hm       = static fn( $v ): string => is_string( $v ) && 1 === preg_match( '/^\d{2}:\d{2}$/', $v ) ? $v : '';
+		$whose    = '' !== $label ? $label : __( 'Date', 'rooster-lms' );
+		$conf     = array(
+			'today'       => Filters::today_ymd(),
+			'week'        => max( 0, min( 6, (int) get_option( 'start_of_week', 1 ) ) ),
+			'presets'     => array_keys( $presets ),
+			'words'       => array( 'any' => $any ) + Filters::calendar_words(),
+			'mode'        => $single ? 'single' : 'range',
+			'months'      => $months,
+			'time'        => $time,
+			'open'        => $open,
+			'field'       => true,
+			'defaultTime' => $hm( $opts['default_time'] ?? '' ),
+		);
+		$side     = '';
+		foreach ( $presets as $preset => $words ) {
+			$side .= '<button type="button" class="rooster-admin-fc__preset" data-ra-fc-preset="' . esc_attr( (string) $preset ) . '" aria-pressed="false">' . esc_html( $words ) . '</button>';
+		}
+		$nav    = static fn( string $words, string $dir ): string => Ui::button(
+			$words,
+			array(
+				'variant'   => 'ghost',
+				'size'      => 'sm',
+				'icon'      => 'chevron-right',
+				'icon_only' => true,
+				'class'     => 'rooster-admin-fc__nav is-' . ( '-1' === $dir ? 'prev' : 'next' ),
+				'attrs'     => array( 'data-ra-fc-nav' => $dir ),
+			)
+		);
+		$small  = static fn( string $words, array $attrs ): string => Ui::button(
+			$words,
+			array(
+				'variant' => 'ghost',
+				'size'    => 'sm',
+				'attrs'   => $attrs + array( 'hidden' => true ),
+			)
+		);
+		$after  = '';
+		$typing = '';
+		if ( $single ) {
+			$raw    = is_string( $value ) ? trim( $value ) : '';
+			$day    = $ymd( substr( $raw, 0, 10 ) );
+			$at     = '' !== $day ? $hm( trim( substr( $raw, 10 ) ) ) : '';
+			$typing = Ui::input(
+				$name,
+				'' !== $day ? $day . ( '' !== $at ? ' ' . $at : '' ) : '',
+				array(
+					'id'          => $id . '-day',
+					'type'        => $time ? 'text' : 'date',
+					'short'       => $time,
+					'required'    => $required,
+					'disabled'    => $disabled,
+					'pattern'     => $time ? '\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?' : '',
+					'placeholder' => $time ? 'YYYY-MM-DD HH:MM' : '',
+					'aria-label'  => $whose,
+					'attrs'       => array( 'data-ra-range' => 'day' ),
+				)
+			);
+			if ( $time ) {
+				$after = Ui::input(
+					'',
+					$at,
+					array(
+						'id'         => $id . '-time',
+						'type'       => 'time',
+						'disabled'   => $disabled,
+						/* translators: %s: a date field's name ("Ends, time"). */
+						'aria-label' => sprintf( __( '%s, time', 'rooster-lms' ), $whose ),
+						'attrs'      => array(
+							'data-ra-fc-time' => 'day',
+							'hidden'          => true,
+						),
+					)
+				);
+			}
+		} else {
+			$range  = is_array( $value ) ? $value : array();
+			$names  = array(
+				'from' => (string) ( $opts['from_name'] ?? $name . '[from]' ),
+				'to'   => (string) ( $opts['to_name'] ?? $name . '[to]' ),
+			);
+			$part   = static function ( string $end, string $sub ) use ( $id, $names, $range, $ymd, $required, $disabled, $open ): array {
+				return array(
+					'label'   => $sub,
+					'id'      => $id . '-' . $end,
+					'control' => Ui::input(
+						$names[ $end ],
+						$ymd( $range[ $end ] ?? '' ),
+						array(
+							'id'       => $id . '-' . $end,
+							'type'     => 'date',
+							'required' => $required && ( 'from' === $end || ! $open ),
+							'disabled' => $disabled,
+							'attrs'    => array( 'data-ra-range' => $end ),
+						)
+					),
+				);
+			};
+			$typing = self::compound(
+				array( $part( 'from', __( 'From', 'rooster-lms' ) ), $part( 'to', __( 'To', 'rooster-lms' ) ) ),
+				array(
+					'label'  => $whose,
+					'joiner' => '–',
+				)
+			);
+			if ( $open ) {
+				$typing .= $small( __( 'No end date', 'rooster-lms' ), array( 'data-ra-fc-open' => 'end' ) ) . $small( __( 'No start date', 'rooster-lms' ), array( 'data-ra-fc-open' => 'start' ) );
+			}
+			if ( $time ) {
+				$times = array(
+					/* translators: %s: a date range's name ("Runs, start time"). */
+					'from' => sprintf( __( '%s, start time', 'rooster-lms' ), $whose ),
+					/* translators: %s: a date range's name ("Runs, end time"). */
+					'to'   => sprintf( __( '%s, end time', 'rooster-lms' ), $whose ),
+				);
+				foreach ( $times as $end => $words ) {
+					$after .= Ui::input(
+						(string) ( $opts[ $end . '_time_name' ] ?? $name . '[' . $end . '_time]' ),
+						$hm( $range[ $end . '_time' ] ?? '' ),
+						array(
+							'id'         => $id . '-' . $end . '-time',
+							'type'       => 'time',
+							'disabled'   => $disabled,
+							'aria-label' => $words,
+							'attrs'      => array( 'data-ra-fc-time' => $end ),
+						)
+					);
+				}
+			}
+		}
+		$button = array(
+			'type'            => 'button',
+			'class'           => 'rooster-admin-fc__button',
+			'id'              => $id,
+			'aria-haspopup'   => 'dialog',
+			'aria-expanded'   => 'false',
+			'aria-controls'   => $id . '-pop',
+			'aria-labelledby' => '' !== $by ? $by . ' ' . $id . '-text' : null,
+			'aria-invalid'    => ! empty( $opts['invalid'] ) ? 'true' : null,
+			'disabled'        => $disabled,
+			'hidden'          => true,
+		);
+		$shown = $any;
+		if ( $disabled ) {
+			$button['hidden'] = false;
+			$after            = '';
+			unset( $button['aria-haspopup'], $button['aria-expanded'], $button['aria-controls'] );
+			$words            = Filters::calendar_words();
+			if ( $single ) {
+				$raw   = is_string( $value ) ? trim( $value ) : '';
+				$day   = $ymd( substr( $raw, 0, 10 ) );
+				$shown = '' !== $day ? trim( Filters::date_words( $day ) . ' ' . ( $time ? $hm( trim( substr( $raw, 10 ) ) ) : '' ) ) : $any;
+			} else {
+				$range = is_array( $value ) ? $value : array();
+				$end   = static fn( string $key ): string => '' !== $ymd( $range[ $key ] ?? '' ) ? trim( Filters::date_words( (string) $range[ $key ] ) . ' ' . ( $time ? $hm( $range[ $key . '_time' ] ?? '' ) : '' ) ) : '';
+				$from  = $end( 'from' );
+				$to    = $end( 'to' );
+				$shown = '' !== $from && '' !== $to ? $from . ' – ' . $to : ( '' !== $from ? sprintf( $words['from'], $from ) : ( '' !== $to ? sprintf( $words['to'], $to ) : $any ) );
+			}
+		}
+		wp_enqueue_script( Filters::HANDLE );
+		wp_enqueue_style( Filters::HANDLE );
+		$box = Ui::merge_attrs(
+			array(
+				'class'           => 'rooster-admin-fc is-calendar is-field' . ( $single ? ' is-single' : '' ) . ( $time ? ' has-time' : '' ),
+				'data-ra-fc'      => 'calendar',
+				'data-ra-fc-conf' => (string) wp_json_encode( $conf ),
+			),
+			$opts['attrs'] ?? null
+		);
+		return '<div' . Ui::attrs( $box ) . '>'
+			. '<span class="rooster-admin-fc__line"><button' . Ui::attrs( array_filter( $button, static fn( $v ): bool => null !== $v && false !== $v ) ) . '>'
+			. Icons::svg( 'calendar-range', 16, 'rooster-admin-fc__icon' ) . ( '' === $by && '' !== $label ? '<span class="screen-reader-text">' . esc_html( $label ) . ': </span>' : '' )
+			. '<span class="rooster-admin-fc__text" id="' . esc_attr( $id ) . '-text" data-ra-fc-text="">' . esc_html( $shown ) . '</span></button>' . $after . '</span>'
+			. ( $disabled ? '</div>' : '<div class="rooster-admin-fc__pop" id="' . esc_attr( $id ) . '-pop" role="group" aria-label="' . esc_attr( $whose ) . '" data-ra-fc-pop="">'
+			. ( '' !== $side ? '<div class="rooster-admin-fc__side" role="group" aria-label="' . esc_attr__( 'Presets', 'rooster-lms' ) . '" data-ra-fc-presets="" hidden>' . $side . '</div>' : '' )
+			. '<div class="rooster-admin-fc__months' . ( 1 === $months ? ' is-one' : '' ) . '" data-ra-fc-months="" hidden><div class="rooster-admin-fc__head">' . $nav( __( 'Previous month', 'rooster-lms' ), '-1' ) . $nav( __( 'Next month', 'rooster-lms' ), '1' ) . '</div></div>'
+			. '<div class="rooster-admin-fc__foot">' . $typing . ( $required ? '' : $small( __( 'Clear', 'rooster-lms' ), array( 'data-ra-fc-clear' => '' ) ) ) . '</div></div>'
+			. '<span class="screen-reader-text" data-ra-fc-said="" aria-live="polite"></span></div>' );
+	}
+
 	public static function compound( array $parts, array $opts = array() ): string {
 		$row    = (string) ( $opts['label'] ?? '' );
 		$joiner = (string) ( $opts['joiner'] ?? '' );

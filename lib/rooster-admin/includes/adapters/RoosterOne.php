@@ -307,6 +307,7 @@ final class RoosterOne {
 			'available'    => $available,
 			'badge'        => $available ? '' : 'Pro',
 			'parent'       => 'page' !== $kind ? self::id_of_row( (string) ( $row['page'] ?? '' ) ) : '',
+			'owns'         => is_array( $row['owns'] ?? null ) ? $row['owns'] : array(),
 		);
 	}
 

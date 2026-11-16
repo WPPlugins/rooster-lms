@@ -3,6 +3,71 @@
 	@apply w-[min(46rem,calc(100vw-32px))] overflow-hidden;
 }
 
+/* 0.92.0 (CONTRACT §8.8): the picker, and a kit dialog with `sheet`, on the sheet recipe: one height whatever the list
+   holds (the same at every keystroke and when nothing is found), the head, the search and the foot fixed, the body
+   alone scrolling; a phone's whole screen. A dialog that wraps its parts in a form (Ui::dialog()'s `form`) lays the form
+   out the same way. Displayed as a column only while open: a closed dialog stays out of the page. */
+.rooster-admin-dialog.rooster-admin-picker,
+.rooster-admin-dialog.rooster-admin-dialog--kit.is-sheet {
+	@apply ra-sheet;
+
+	@variant open {
+		display: flex;
+	}
+}
+
+:is(
+		.rooster-admin-dialog.rooster-admin-picker,
+		.rooster-admin-dialog--kit.is-sheet,
+		.rooster-admin-dialog--kit.is-sheet > form
+	)
+	> * {
+	flex: none;
+}
+
+.rooster-admin-dialog--kit.is-sheet > form {
+	@apply flex min-h-0 flex-auto flex-col;
+}
+
+:is(
+		.rooster-admin-dialog.rooster-admin-picker,
+		.rooster-admin-dialog--kit.is-sheet,
+		.rooster-admin-dialog--kit.is-sheet > form
+	)
+	> .rooster-admin-dialog__body {
+	@apply ra-sheet-body;
+}
+
+@media (width <= 600px) {
+	.rooster-admin-dialog.rooster-admin-dialog--kit:is(.rooster-admin-picker, .is-sheet) {
+		@apply ra-sheet-phone;
+	}
+}
+
+/* The head's count line ("300 items", "3 of 300 shown") and the line the body shows when the search finds nothing: in
+   the body, which keeps its height. */
+.rooster-admin-picker__sub {
+	@apply mt-0.5 mb-0 text-xs text-secondary-foreground;
+}
+
+.rooster-admin-picker__none {
+	@apply m-0 px-3 py-6 text-center text-sm text-secondary-foreground;
+}
+
+.rooster-admin-picker__none[hidden] {
+	display: none;
+}
+
+/* A command palette's search: the field across the dialog, a size up. */
+.rooster-admin-picker__search .rooster-admin-input {
+	@apply min-h-10 w-full max-w-none;
+}
+
+/* A chosen row is tinted, so the chosen read at a glance down a long list. */
+.rooster-admin-picker__row:has(> .rooster-admin-picker__check input:checked) {
+	background: var(--ra-primary-soft);
+}
+
 .rooster-admin-picker__search {
 	@apply ra-picker-search;
 }
