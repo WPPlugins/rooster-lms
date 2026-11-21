@@ -1,0 +1,188 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * Prospectus (Aurenne A, variation 2; UI\Design): the persons grid as the designer's teachers (`.p-fac`): a section
+ * under an ink rule; the name in the heading serif, the role and the headline as one small line, the summary, the
+ * "more" link underlined. Square portraits (the archive's template: square, 4:5, start-aligned) sit beside the text on
+ * a phone and fill their column from 600 px. Handle rooster-lms-prospectus-persons, enqueued by UI\Design::decorate().
+ */
+
+.rooster-lms-persons.is-design-prospectus {
+	margin-block-start: var(--wp--preset--spacing--8);
+	padding-top: var(--wp--preset--spacing--5);
+	border-top: 1px solid var(--wp--preset--color--fg);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__title {
+	margin: 0 0 var(--wp--preset--spacing--6);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--3-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--heading);
+	letter-spacing: var(--wp--custom--rooster--tracking--tight);
+}
+
+/* The head (intro): the heading, its words beside it from 1024 px (the designer's `.p-head`: seven columns of twelve,
+ * the words from the ninth), under it before. */
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__head {
+	display: grid;
+	gap: var(--wp--preset--spacing--3);
+	margin-bottom: var(--wp--preset--spacing--6);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__head .rooster-lms-persons__title {
+	margin: 0;
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__intro {
+	max-width: 46ch;
+	margin: 0;
+}
+
+/* "5 courses": the underlined words of the page's other text links. */
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__courses {
+	margin: 0;
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__courses > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__courses > a:hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__list {
+	gap: var(--rl-persons-gap-row, var(--wp--preset--spacing--7)) var(--rl-persons-gap-col, var(--wp--preset--spacing--5));
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__card {
+	gap: var(--wp--preset--spacing--4);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__body {
+	gap: 0;
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__heading {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--2-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--heading);
+	letter-spacing: var(--wp--custom--rooster--tracking--tight);
+}
+
+.rooster-lms-persons.is-design-prospectus a.rooster-lms-persons__name:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+/* The role badges and the headline: one small muted line under the name (the role names as words). */
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__roles {
+	gap: 0;
+	margin: var(--wp--preset--spacing--1) 0 0;
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__role {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 400;
+	white-space: normal;
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__role:not(:last-child)::after {
+	content: ",\00a0";
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__headline {
+	margin-top: var(--wp--preset--spacing--1);
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 400;
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__summary {
+	max-width: 40ch;
+	margin: var(--wp--preset--spacing--3) 0 var(--wp--preset--spacing--1);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__more > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__more > a:hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* Square portraits: 7rem beside the text on a phone; from 600 px a plate as wide as its column, the text under it. */
+.rooster-lms-persons.is-design-prospectus.rooster-lms-persons--shape-square .rooster-lms-persons__card {
+	flex-direction: row;
+	align-items: flex-start;
+}
+
+.rooster-lms-persons.is-design-prospectus.rooster-lms-persons--shape-square .rooster-lms-persons__photo {
+	width: 7rem;
+	border-radius: var(--wp--custom--rooster--shape--media);
+	background: var(--wp--preset--color--subtle);
+}
+
+.rooster-lms-persons.is-design-prospectus.rooster-lms-persons--shape-square .rooster-lms-persons__body {
+	flex: 1 1 auto;
+}
+
+@media (min-width: 600px) {
+	.rooster-lms-persons.is-design-prospectus.rooster-lms-persons--shape-square:not(.rooster-lms-persons--side, .rooster-lms-persons--list, .rooster-lms-persons--compact) .rooster-lms-persons__card {
+		flex-direction: column;
+	}
+
+	.rooster-lms-persons.is-design-prospectus.rooster-lms-persons--shape-square:not(.rooster-lms-persons--side, .rooster-lms-persons--list, .rooster-lms-persons--compact) :is(.rooster-lms-persons__photo-link, .rooster-lms-persons__photo-frame, .rooster-lms-persons__photo) {
+		width: 100%;
+	}
+}
+
+@media (min-width: 1024px) {
+	.rooster-lms-persons.is-design-prospectus {
+		margin-block-start: var(--wp--preset--spacing--9);
+	}
+
+	.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__title {
+		margin-bottom: var(--wp--preset--spacing--7);
+	}
+
+	.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__head {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--wp--preset--spacing--5);
+		align-items: baseline;
+		margin-bottom: var(--wp--preset--spacing--7);
+	}
+
+	.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__head .rooster-lms-persons__title {
+		grid-column: 1 / span 7;
+	}
+
+	.rooster-lms-persons.is-design-prospectus .rooster-lms-persons__intro {
+		grid-column: 9 / -1;
+	}
+}

@@ -13,7 +13,7 @@ final class Request {
 
 	private const PRIVATE_ARGS = array( 'rl_search', 'rooster_lms_nonce' );
 
-	public const SORTS = array( 'newest', 'oldest', 'title', 'popularity', 'category', 'featured', 'rating', 'arranged' );
+	public const SORTS = array( 'newest', 'oldest', 'title', 'popularity', 'category', 'featured', 'rating', 'arranged', 'code' );
 
 	private const PAGE_ARGS = array( 'lang', 'page_id', 'p', 'preview', 'preview_id', 'preview_nonce' );
 
@@ -67,6 +67,9 @@ final class Request {
 		'rl_rating',
 		'rl_instructor',
 		'rl_badge',
+		'rl_lang',
+		'rl_length',
+		'rl_density',
 		'rl_plan',
 		'search',
 		'sort',

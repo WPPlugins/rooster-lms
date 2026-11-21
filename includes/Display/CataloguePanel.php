@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class CataloguePanel {
 
-	public const ARGS = array( 'rl_cat', 'rl_level', 'rl_avail', 'rl_delivery', 'rl_month', 'rl_city', 'rl_price', 'rl_rating', 'rl_instructor', 'rl_badge', 'rl_page', 'availability', 'category', 'subcategory', 'terms', 'level', 'levels', 'is_lms_filter', 'current_page' );
+	public const ARGS = array( 'rl_cat', 'rl_level', 'rl_avail', 'rl_delivery', 'rl_month', 'rl_city', 'rl_price', 'rl_rating', 'rl_instructor', 'rl_badge', 'rl_lang', 'rl_length', 'rl_page', 'availability', 'category', 'subcategory', 'terms', 'level', 'levels', 'is_lms_filter', 'current_page' );
 
 	public const PANEL_KEYS = array(
 		'level'  => 'levels',
@@ -35,7 +35,11 @@ final class CataloguePanel {
 		'rating'     => 'rl_rating',
 		'instructor' => 'rl_instructor',
 		'badge'      => 'rl_badge',
+		'language'   => 'rl_lang',
+		'duration'   => 'rl_length',
 	);
+
+	private static string $shape = 'panel';
 
 	public const VIEW_ARG = 'rl_view';
 
@@ -124,19 +128,13 @@ final class CataloguePanel {
 			'instructor'   => __( 'Instructor', 'rooster-lms' ),
 			'badge'        => __( 'Badge', 'rooster-lms' ),
 			'availability' => __( 'Availability', 'rooster-lms' ),
+			'language'     => __( 'Language', 'rooster-lms' ),
+			'duration'     => __( 'Duration', 'rooster-lms' ),
 		);
 	}
 
 	public static function panel( CataloguePage $result, int $scope, array $picked, array $levels, string $availability, array $groups, string $lang, array $chosen, string $layout ): string {
-		$body = '';
-		foreach ( array_keys( array_filter( $groups ) ) as $key ) {
-			$body .= match ( $key ) {
-				'category' => self::category_group( $result, $scope, $picked, $lang ),
-				'levels' => self::level_group( $result, $levels ),
-				'availability' => self::availability_group( $result, $availability ),
-				default => in_array( $key, CatalogueGroups::SLUGS, true ) ? self::other_group( $key, (array) ( $result->groups[ $key ] ?? array() ), $chosen[ $key ] ?? array(), (array) ( $result->groups[ $key . '_names' ] ?? array() ) ) : '',
-			};
-		}
+		$body  = self::groups( $result, $scope, $picked, $levels, $availability, $groups, $lang, $chosen );
 		$state = Dock::panel_state( Dock::NAV );
 		$html  = '<aside ' . Dock::panel_attributes( Dock::NAV, 'rooster-lms-catalogue-panel' ) . ' aria-label="' . esc_attr__( 'Filters', 'rooster-lms' ) . '"' . Markup::ui_attr( 'course-filters' ) . '>'
 			. Dock::head( __( 'Filters', 'rooster-lms' ), $layout, $state['folded'] );
@@ -150,6 +148,48 @@ final class CataloguePanel {
 				. '</div></form>';
 		}
 		return $html . '</aside>';
+	}
+
+	private static function groups( CataloguePage $result, int $scope, array $picked, array $levels, string $availability, array $groups, string $lang, array $chosen ): string {
+		$body = '';
+		foreach ( array_keys( array_filter( $groups ) ) as $key ) {
+			$body .= match ( $key ) {
+				'category' => self::category_group( $result, $scope, $picked, $lang ),
+				'levels' => self::level_group( $result, $levels ),
+				'availability' => self::availability_group( $result, $availability ),
+				default => in_array( $key, CatalogueGroups::SLUGS, true ) ? self::other_group( $key, (array) ( $result->groups[ $key ] ?? array() ), $chosen[ $key ] ?? array(), (array) ( $result->groups[ $key . '_names' ] ?? array() ) ) : '',
+			};
+		}
+		return $body;
+	}
+
+	public static function key( CataloguePage $result, int $scope, array $picked, array $levels, string $availability, array $groups, string $lang, array $chosen, bool $phone, string $results ): string {
+		self::$shape = 'key';
+		try {
+			$body = self::groups( $result, $scope, $picked, $levels, $availability, $groups, $lang, $chosen );
+		} finally {
+			self::$shape = 'panel';
+		}
+		$n = count( $picked ) + count( $levels ) + ( '' !== $availability ? 1 : 0 ) + array_sum( array_map( static fn( $v ): int => is_array( $v ) ? count( $v ) : ( empty( $v ) ? 0 : 1 ), $chosen ) );
+		if ( '' === $body && 0 === $n ) {
+			return '';
+		}
+		$clear = $n > 0 ? '<a class="rooster-lms-catalogue-filters__reset" href="' . esc_url( Request::url( array(), self::ARGS ) ) . '">' . esc_html__( 'Clear the filters', 'rooster-lms' ) . '</a>' : '';
+		$go    = $phone && '' !== $results
+			/* translators: %s: number of courses. */
+			? '<a class="rooster-lms-catalogue-key__go" href="#' . esc_attr( $results ) . '">' . esc_html( sprintf( _n( 'Show %s course', 'Show %s courses', $result->total, 'rooster-lms' ), Format::number( $result->total ) ) ) . '</a>'
+			: '';
+		$form  = '<form class="rooster-lms-catalogue-filters rooster-lms-catalogue-key__form" method="get" action="' . esc_url( Request::base() ) . '" aria-label="' . esc_attr__( 'Filter the courses', 'rooster-lms' ) . '">'
+			. Markup::hidden_args( self::ARGS ) . self::hidden_lists( self::ARGS ) . $body
+			. ( '' !== $clear . $go ? '<div class="rooster-lms-catalogue-filters__actions">' . $clear . $go . '</div>' : '' )
+			. '<noscript><button type="submit" class="rooster-lms-button wp-element-button">' . esc_html__( 'Show results', 'rooster-lms' ) . '</button></noscript></form>';
+		$ui    = Markup::ui_attr( 'course-filters' );
+		if ( $phone ) {
+			/* translators: %s: number of filters chosen. */
+			$label = $n > 0 ? sprintf( __( 'Filters (%s)', 'rooster-lms' ), Format::number( $n ) ) : __( 'Filters', 'rooster-lms' );
+			return '<details class="rooster-lms-catalogue-key is-folded"' . $ui . '><summary class="rooster-lms-catalogue-key__toggle">' . esc_html( $label ) . '</summary>' . $form . '</details>';
+		}
+		return '<div class="rooster-lms-catalogue-key"' . $ui . '>' . $form . '</div>';
 	}
 
 	public static function hidden_lists( array $skip ): string {
@@ -166,6 +206,10 @@ final class CataloguePanel {
 	}
 
 	private static function group( string $slug, string $title, string $items ): string {
+		if ( 'key' === self::$shape ) {
+			return '<fieldset class="rooster-lms-catalogue-key__group" data-group="' . esc_attr( $slug ) . '"><legend class="rooster-lms-catalogue-key__title">' . esc_html( $title ) . '</legend>'
+				. '<ul class="rooster-lms-catalogue-filters__options">' . $items . '</ul></fieldset>';
+		}
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
 		return '<details class="rooster-lms-catalogue-filters__group rooster-lms-acc" data-group="' . esc_attr( $slug ) . '" open>'
 			. '<summary class="rooster-lms-catalogue-filters__title">' . esc_html( $title ) . '</summary>'
@@ -257,7 +301,8 @@ final class CataloguePanel {
 			$n     = (int) ( $counts[ $value ] ?? 0 );
 			$on    = 'rating' === $slug ? (string) $chosen === $value : in_array( $value, (array) $chosen, true );
 			if ( $n > 0 || $on ) {
-				$items .= self::option( 'rating' === $slug ? 'radio' : 'checkbox', $name, $value, $on, $label, $n, ' data-' . esc_attr( $slug ) . '="' . esc_attr( $value ) . '" data-count="' . esc_attr( (string) $n ) . '"' );
+				$own    = 'language' === $slug ? Markup::lang_attr( $value, \RoosterLMS\I18n\Names::display_language() ) : '';
+				$items .= self::option( 'rating' === $slug ? 'radio' : 'checkbox', $name, $value, $on, $label, $n, ' data-' . esc_attr( $slug ) . '="' . esc_attr( $value ) . '" data-count="' . esc_attr( (string) $n ) . '"' . $own );
 			}
 		}
 		if ( '' === $items ) {
@@ -326,6 +371,21 @@ final class CataloguePanel {
 					}
 					uasort( $out, static fn( string $a, string $b ): int => \RoosterLMS\I18n\Collate::compare( $a, $b ) );
 				}
+				break;
+			case 'language':
+				$default = \RoosterLMS\I18n\Providers::current()->default_language();
+				$codes   = CatalogueGroups::languages( array_merge( array_map( 'strval', array_keys( $counts ) ), array_map( 'strval', (array) $chosen ) ) );
+				usort( $codes, static fn( string $a, string $b ): int => array( $a !== $default, \RoosterLMS\I18n\Names::native_name( $a ) ) <=> array( $b !== $default, \RoosterLMS\I18n\Names::native_name( $b ) ) );
+				foreach ( $codes as $code ) {
+					$out[ $code ] = \RoosterLMS\I18n\Names::native_name( $code );
+				}
+				break;
+			case 'duration':
+				$out = array(
+					'short'  => __( 'Under 3 hours', 'rooster-lms' ),
+					'medium' => __( '3 to 8 hours', 'rooster-lms' ),
+					'long'   => __( 'Over 8 hours', 'rooster-lms' ),
+				);
 				break;
 			case 'badge':
 				$missing = array_diff( array_map( 'intval', (array) $chosen ), array_map( 'intval', array_keys( $names ) ) );

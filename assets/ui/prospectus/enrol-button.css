@@ -1,0 +1,64 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The enrol block in the Prospectus design: the course page's fees column (the prototype's .p-fees__price and
+ * .p-fees__cta) and the gate under a locked lesson or a free preview (.pl-gate__buy). The price large in the text ink
+ * (a sale's price first in the accent's text ink, the old one struck through, smaller and muted), the one filled
+ * button, the second action an underlined word; a finished course says so in the success ink, no pill. The block
+ * answers to its own width: in a side column the actions take its width, in a wide one (a lesson's text) they stand
+ * in the prototype's 15rem buy column. Handle rooster-lms-prospectus-enrol-button (UI\Design).
+ */
+
+/* One action a line, as the prototype's fees column and gate (the standard look puts a state line beside the button). */
+.rooster-lms-enrol-button.is-design-prospectus {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--2);
+	container: rl-p-enrol / inline-size;
+}
+
+.rooster-lms-enrol-button.is-design-prospectus > .rooster-lms-buy {
+	gap: var(--wp--preset--spacing--3);
+}
+
+.rooster-lms-enrol-button.is-design-prospectus .rooster-lms-buy__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--wp--preset--spacing--2);
+	font-size: var(--wp--preset--font-size--2-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--snug, var(--wp--custom--rooster--leading--heading));
+	font-variant-numeric: lining-nums;
+}
+
+.rooster-lms-enrol-button.is-design-prospectus .rooster-lms-buy__price ins {
+	order: -1;
+	color: var(--wp--preset--color--accent-text);
+	text-decoration: none;
+}
+
+.rooster-lms-enrol-button.is-design-prospectus .rooster-lms-buy__price del {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--md);
+	font-weight: 400;
+	text-decoration-thickness: 1px;
+}
+
+/* «Already bought it? Log in» stays the outline button in the skin's outline paint (the owner, 11 Nov 2026, over the
+   prototype's text link): no rule here. */
+
+.rooster-lms-enrol-button.is-design-prospectus .rooster-lms-done {
+	padding: 0;
+	background: none;
+	color: var(--wp--preset--color--success);
+	line-height: inherit;
+}
+
+/* A wide block (the gate in a lesson's text): the price and the button in the prototype's 15rem buy column. */
+@container rl-p-enrol (min-width: 40rem) {
+
+	.rooster-lms-enrol-button.is-design-prospectus > :is(.wp-element-button, .is-disabled, .rooster-lms-buy) {
+		max-width: 15rem;
+	}
+}

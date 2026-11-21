@@ -7,6 +7,42 @@
 	margin: 0 0 var(--rl-space-4, 16px);
 }
 
+// The head with an introduction, a link or a picture (20 Nov 2026): the words,
+// then the picture beside them from 1024 px; a design may draw it its own way.
+.rooster-lms-events__head {
+	display: grid;
+	gap: var(--rl-space-4, 16px);
+	margin: 0 0 var(--rl-space-5, 24px);
+
+	@media (min-width: 1024px) {
+		&.has-photo {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: start;
+		}
+	}
+}
+
+.rooster-lms-events__intro {
+	margin: 0 0 var(--rl-space-2, 8px);
+	max-width: 46ch;
+}
+
+.rooster-lms-events__more-link {
+	margin: 0;
+}
+
+.rooster-lms-events__photo {
+	margin: 0;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+}
+
 // The filter bar as the library's (2 Nov 2026, the owner on the demo): one
 // line, bottom-aligned, each label over its control, the controls 12rem (a
 // phone's column), Show and Clear buttons at the controls' height.

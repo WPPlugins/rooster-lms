@@ -1,0 +1,160 @@
+@use "../shared/layout";
+
+// The learning path (the Academy's prospectus, 20 Nov 2026), standard look: the photograph beside the text on a wide
+// block (above it on a narrow one), the steps numbered (the number drawn as a word the list's order repeats), the price
+// and the button on one
+// line under a rule. The Prospectus design draws it as the designer's path (assets/ui/prospectus/).
+.rooster-lms-learning-path {
+	display: grid;
+	gap: var(--rl-space-5);
+	align-items: start;
+	margin: 0 0 var(--rl-space-6);
+	container: rl-path / inline-size;
+}
+
+.rooster-lms-learning-path__image {
+	position: relative;
+	margin: 0;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-muted);
+
+	img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.rooster-lms-learning-path__title {
+	margin: 0;
+}
+
+.rooster-lms-learning-path__lead,
+.rooster-lms-learning-path__notes p {
+	max-width: 62ch;
+	margin: var(--rl-space-3) 0 0;
+}
+
+.rooster-lms-learning-path__steps {
+	margin: var(--rl-space-5) 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-learning-path__step {
+	display: grid;
+	grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+	gap: 0 var(--rl-space-3);
+	align-items: start;
+	padding-block: var(--rl-space-3);
+	border-bottom: 1px solid var(--rl-border);
+}
+
+.rooster-lms-learning-path__number {
+	font-size: 1.75em;
+	font-weight: 600;
+	line-height: 1.1;
+	font-variant-numeric: lining-nums;
+}
+
+.rooster-lms-learning-path__name {
+	margin: 0;
+	font-size: 1.125em;
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+}
+
+.rooster-lms-learning-path__meta {
+	margin: var(--rl-space-1) 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-learning-path__state {
+	margin: 0;
+	font-weight: 600;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.rooster-lms-learning-path__done {
+	display: inline-flex;
+	gap: var(--rl-space-1);
+	align-items: center;
+	color: var(--rl-success-fg, currentColor);
+}
+
+.rooster-lms-learning-path__icon {
+	display: inline-flex;
+}
+
+.rooster-lms-learning-path__buy {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-4) var(--rl-space-5);
+	align-items: center;
+	justify-content: space-between;
+	margin-top: var(--rl-space-5);
+	padding-top: var(--rl-space-4);
+	border-top: 1px solid var(--rl-border);
+}
+
+.rooster-lms-learning-path__amount {
+	margin: 0;
+	font-size: 1.5em;
+	font-weight: 600;
+
+	s {
+		margin-inline-start: var(--rl-space-2);
+		color: var(--rl-muted-fg);
+		font-size: 0.75em;
+		font-weight: 400;
+	}
+}
+
+.rooster-lms-learning-path__saving,
+.rooster-lms-learning-path__count {
+	margin: var(--rl-space-1) 0 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-learning-path__progress {
+	flex: 1 1 12rem;
+	max-width: 20rem;
+}
+
+// A narrow block (a phone, a side column): the step's state under its name.
+@container rl-path (max-width: 36rem) {
+
+	.rooster-lms-learning-path .rooster-lms-learning-path__step {
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+	}
+
+	.rooster-lms-learning-path .rooster-lms-learning-path__state {
+		grid-column: 2;
+		margin-top: var(--rl-space-1);
+		text-align: start;
+	}
+}
+
+// A wide screen: the photograph at the start, the text beside it.
+@media (min-width: 1024px) {
+
+	.rooster-lms-learning-path:has(> .rooster-lms-learning-path__image) {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: var(--rl-space-6);
+	}
+}

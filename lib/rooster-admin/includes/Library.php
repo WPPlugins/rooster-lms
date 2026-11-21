@@ -6,11 +6,13 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.100.0';
+	public const VERSION = '0.101.0';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
 	public const VIEW_HANDLE = 'rooster-admin-view';
+
+	public const ENGINE_WHERE_A_TABLE_IS = '0.101.0';
 
 	private static string $dir = '';
 
@@ -239,7 +241,9 @@ final class Library {
 			wp_add_inline_script( self::HANDLE, $data, 'before' );
 		}
 		wp_add_inline_script( self::HANDLE, 'var roosterAdminChrome = ' . wp_json_encode( Chrome::script_data( $registry ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
-		wp_enqueue_script( 'rooster-admin-table' );
+		if ( self::engine_everywhere() ) {
+			wp_enqueue_script( 'rooster-admin-table' );
+		}
 		wp_enqueue_script(
 			'rooster-admin-select',
 			self::asset( 'assets/select' . self::suffix() . '.js' ),
@@ -250,6 +254,28 @@ final class Library {
 				'strategy'  => 'defer',
 			)
 		);
+	}
+
+	public static function engine_everywhere(): bool {
+		foreach ( array( 'rooster_admin_candidates', 'rooster_admin_copies' ) as $list ) {
+			foreach ( is_array( $GLOBALS[ $list ] ?? null ) ? $GLOBALS[ $list ] : array() as $copy ) {
+				$version = is_array( $copy ) ? (string) ( $copy[0] ?? '' ) : (string) $copy;
+				if ( 1 === preg_match( '/^\d+\.\d+\.\d+/', $version ) && version_compare( $version, self::ENGINE_WHERE_A_TABLE_IS, '<' ) ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	public static function table_engine(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		if ( null !== self::$registry ) {
+			self::register_assets();
+		}
+		wp_enqueue_script( 'rooster-admin-table' );
 	}
 
 	private static function register_assets(): void {
@@ -290,7 +316,7 @@ final class Library {
 		wp_register_script(
 			'rooster-admin-table-twin',
 			self::asset( 'assets/table-twin' . self::suffix() . '.js' ),
-			array( self::HANDLE ),
+			array( self::HANDLE, 'rooster-admin-table' ),
 			self::VERSION,
 			array(
 				'in_footer' => true,

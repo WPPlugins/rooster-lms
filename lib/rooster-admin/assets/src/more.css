@@ -22,6 +22,13 @@
 	@apply decoration-2;
 }
 
+/* 0.100.1: a step a product's script flagged (roosterAdmin.wizard.flag()): its number gives way to an exclamation
+   mark, in the destructive tone (the mark is the sign, the colour only its tone); its words are in the step for a
+   screen reader. The current step, flagged, shows the mark too. */
+.rooster-admin-steps__step.is-flagged .rooster-admin-steps__num {
+	@apply border-destructive bg-background text-destructive-foreground;
+}
+
 /* ── A stat tile's tip (Ui::stat()'s `tip`): the toggletip after the label, on its line ── */
 .rooster-admin-stat__head > .rooster-admin-tipbtn {
 	@apply -my-1 ms-0 size-5;

@@ -946,6 +946,16 @@
 					) {
 						window.roosterLmsTable.init( holder );
 					}
+					// Under the admin chrome the list is the admin library's table (kit=1), drawn after the page:
+					// its scroll region, columns and the rest are the library's engine's to wire, as on a page that
+					// printed it (CONTRACT §8.2 "A table drawn later"; Panel::enqueue() declares the engine).
+					if (
+						kit &&
+						window.roosterAdminTable &&
+						window.roosterAdminTable.enhance
+					) {
+						window.roosterAdminTable.enhance( holder );
+					}
 				} )
 				.catch( function ( e ) {
 					report.textContent = ( e && e.message ) || t.failed;

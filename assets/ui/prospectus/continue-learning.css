@@ -1,0 +1,111 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * Continue learning in the Prospectus design (Aurenne's Academy, direction A; the prototype's .p-cont, "the learner's
+ * place: one line, like a ribbon in a book"): a band in the subtle paper under the header with a hairline under it,
+ * the sentence, the thin progress line in the second accent with its figures under it, the one filled button of the
+ * screen and an underlined word. Across the page (align full) its content stands in the header's row; in a column it
+ * keeps the column. Handle rooster-lms-prospectus-continue-learning, enqueued by UI\Design where the block renders in
+ * Prospectus.
+ */
+
+/* The band first in a composed page's main group (UI\DesignTemplates::archive()): the group's block gap under the header
+   goes, so the band touches the header as in the prototype. Only where the band renders: a guest's page, which has no
+   band, keeps its gap and nothing moves. */
+.wp-site-blocks > .rooster-lms-template:has(> .rooster-lms-continue-learning.is-design-prospectus:first-child) {
+	margin-block-start: 0;
+}
+
+.rooster-lms-continue-learning.is-design-prospectus {
+	margin-block: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	background: var(--wp--preset--color--subtle);
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__in {
+	gap: var(--wp--preset--spacing--3);
+	padding: var(--wp--preset--spacing--4);
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+}
+
+/* Across the page: the content in the header's row (the wide size, the site's side padding). */
+.rooster-lms-continue-learning.is-design-prospectus.alignfull .rooster-lms-continue-learning__in {
+	box-sizing: content-box;
+	max-width: var(--wp--style--global--wide-size);
+	margin-inline: auto;
+	padding-inline: var(--wp--style--root--padding-left, var(--wp--custom--rooster--container-gutter)) var(--wp--style--root--padding-right, var(--wp--custom--rooster--container-gutter));
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__text {
+	max-width: 62ch;
+	font-size: var(--wp--preset--font-size--md);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__text a {
+	color: var(--wp--preset--color--fg);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__text a:hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* The prototype's .prog: a hairline in the second accent on the rule's colour, the figures in one small line. */
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__bar {
+	height: 3px;
+	border-radius: var(--wp--custom--rooster--radius--pill);
+	background: var(--wp--preset--color--line);
+	color: var(--wp--preset--color--accent-2);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__bar::-webkit-progress-bar {
+	background: var(--wp--preset--color--line);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__bar::-webkit-progress-value {
+	background: var(--wp--preset--color--accent-2);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__bar::-moz-progress-bar {
+	background: var(--wp--preset--color--accent-2);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__figures {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--xs);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__figures b {
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__actions {
+	gap: var(--wp--preset--spacing--2) var(--wp--preset--spacing--5);
+}
+
+/* The second action is a word, underlined (the prototype's .p-link). */
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__link {
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	text-decoration-thickness: 1px;
+}
+
+.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__link:hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* A wide band (the prototype at 1024 px): the sentence, a 200 px progress column, the actions, in one row. */
+@container rl-continue (min-width: 60rem) {
+
+	.rooster-lms-continue-learning.is-design-prospectus .rooster-lms-continue-learning__in {
+		grid-template-columns: minmax(0, 1fr) 12.5rem auto;
+		gap: var(--wp--preset--spacing--7);
+		padding-block: var(--wp--preset--spacing--3);
+	}
+}

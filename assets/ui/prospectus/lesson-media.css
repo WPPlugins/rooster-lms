@@ -1,0 +1,57 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The lesson's player in the Prospectus design (the prototype's .player): the frame in the media shape; under it the
+ * media's progress as the page's thin line in the second accent, its sentence small and muted; Download an underlined
+ * word (one filled button a screen: the lesson's is Mark as complete). The locked plate (.player--locked) is not drawn
+ * here: the block prints nothing for a lesson the viewer may not open. Handle rooster-lms-prospectus-lesson-media
+ * (UI\Design).
+ */
+
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__frame {
+	border-radius: var(--wp--custom--rooster--shape--media);
+}
+
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__status {
+	gap: var(--wp--preset--spacing--2);
+}
+
+/* The line keeps the required share's mark visible across it. */
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__bar {
+	height: 3px;
+	overflow: visible;
+}
+
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__bar .rooster-lms-progress__fill {
+	background: var(--wp--preset--color--accent-2);
+}
+
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__text {
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+/* Download: the outline button drawn as an underlined word (the theme's outline paint is 0,4,1 and 0,6,1 on hover). */
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__download > .rooster-lms-button.rooster-lms-button--outline:not(.is-disabled) {
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__download > .rooster-lms-button.rooster-lms-button--outline:not(.is-disabled):is(:hover, :active) {
+	background: none;
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* The kit's ring is a box shadow, taken off above: the prototype's ring instead. */
+.rooster-lms-lesson-media.is-design-prospectus .rooster-lms-lesson-media__download > .rooster-lms-button.rooster-lms-button--outline:focus-visible {
+	outline: 2px solid var(--wp--preset--color--fg);
+	outline-offset: 3px;
+}

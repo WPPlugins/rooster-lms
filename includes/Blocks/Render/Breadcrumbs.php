@@ -27,6 +27,8 @@ final class Breadcrumbs {
 			'postId'      => isset( $attributes['postId'] ) && is_numeric( $attributes['postId'] ) ? max( 0, (int) $attributes['postId'] ) : 0,
 			'taxonomy'    => isset( $attributes['taxonomy'] ) && is_string( $attributes['taxonomy'] ) ? sanitize_key( $attributes['taxonomy'] ) : '',
 			'termId'      => isset( $attributes['termId'] ) && is_numeric( $attributes['termId'] ) ? max( 0, (int) $attributes['termId'] ) : 0,
+			'homeLabel'   => isset( $attributes['homeLabel'] ) && is_string( $attributes['homeLabel'] ) ? trim( sanitize_text_field( $attributes['homeLabel'] ) ) : '',
+			'homeUrl'     => isset( $attributes['homeUrl'] ) && is_string( $attributes['homeUrl'] ) ? esc_url_raw( trim( $attributes['homeUrl'] ) ) : '',
 		);
 	}
 
@@ -37,6 +39,12 @@ final class Breadcrumbs {
 		$crumbs     = $named ? self::named_crumbs( $attributes ) : self::crumbs( $block );
 		if ( array() === $crumbs ) {
 			return '';
+		}
+		foreach ( $crumbs as $i => $crumb ) {
+			if ( 'home' === $crumb['kind'] ) {
+				$crumbs[ $i ]['label'] = '' !== $attributes['homeLabel'] ? $attributes['homeLabel'] : $crumb['label'];
+				$crumbs[ $i ]['url']   = '' !== $attributes['homeUrl'] ? $attributes['homeUrl'] : $crumb['url'];
+			}
 		}
 		$last      = count( $crumbs ) - 1;
 		$items     = '';

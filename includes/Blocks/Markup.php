@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 final class Markup {
 
 	public static function wrapper( string $name, ?\WP_Block $block, array $extra = array() ): string {
+		$extra = \RoosterLMS\UI\Design::decorate( $name, $extra );
 		$class = 'rooster-lms rooster-lms-' . $name . ( isset( $extra['class'] ) ? ' ' . $extra['class'] : '' );
 		unset( $extra['class'] );
 		$extra = array_map( 'strval', $extra + array( 'data-rooster-ui' => self::ui( $name ) ) );

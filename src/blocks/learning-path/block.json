@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/learning-path",
+	"version": "0.1.0",
+	"title": "Learning path",
+	"category": "rooster-lms",
+	"icon": "editor-ol",
+	"description": "A set of courses taken in order and sold as one: the path's photograph, name and words, its courses as numbered steps with their level, lessons, length and price (or the learner's progress), the certificate check, and one price for the set beside the sum of its courses. A path is a one-off plan for individuals with two or more courses (Rooster LMS → Plans).",
+	"keywords": [
+		"path",
+		"learning path",
+		"programme",
+		"bundle",
+		"plan",
+		"courses",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"plan": {
+			"type": "number",
+			"default": 0
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 2
+		},
+		"buttonLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"showImage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showVerify": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button", "rooster-lms-ui-notice", "rooster-lms-ui-progress" ]
+}

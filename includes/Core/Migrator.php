@@ -347,6 +347,7 @@ final class Migrator {
 				}
 				Services::points_repo()->forget();
 			},
+			50 => static function (): void {},
 			14 => static function (): void {
 			},
 		);

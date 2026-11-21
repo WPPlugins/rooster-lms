@@ -39,6 +39,7 @@ final class Templates {
 		}
 		self::$registered = true;
 		add_action( 'init', array( $this, 'register_block_templates' ), 20 );
+		add_filter( 'get_block_templates', array( $this, 'design_templates' ), 10, 3 );
 		add_filter( 'template_include', array( $this, 'template_include' ), 20, 1 );
 		add_filter( 'body_class', array( $this, 'body_class' ), 10, 1 );
 		add_filter( 'posts_pre_query', array( $this, 'archive_pre_query' ), 10, 2 );
@@ -247,6 +248,29 @@ final class Templates {
 		}
 	}
 
+	public function design_templates( $templates, $query = array(), $type = 'wp_template' ) {
+		if ( 'wp_template' !== $type || ! is_array( $templates ) ) {
+			return $templates;
+		}
+		foreach ( $templates as $i => $template ) {
+			$slug = $template instanceof \WP_Block_Template ? (string) $template->slug : '';
+			if ( ! in_array( $slug, self::NAMES, true ) || 'custom' === $template->source ) {
+				continue;
+			}
+			$design = \RoosterLMS\UI\Design::template( $slug );
+			if ( '' === $design || ! is_file( ROOSTER_LMS_DIR . 'templates/block/' . $design . '/' . $slug . '.php' ) ) {
+				continue;
+			}
+			$markup = self::read( $slug );
+			if ( '' !== $markup && $markup !== $template->content ) {
+				$copy            = clone $template;
+				$copy->content   = $markup;
+				$templates[ $i ] = $copy;
+			}
+		}
+		return $templates;
+	}
+
 	public static function labels(): array {
 		return array(
 			'single-rooster_course'            => array( __( 'Single course', 'rooster-lms' ), __( 'Displays a course with its outline and enrol button.', 'rooster-lms' ) ),
@@ -362,6 +386,14 @@ final class Templates {
 	public static function read( string $name ): string {
 		if ( ! in_array( $name, self::NAMES, true ) ) {
 			return '';
+		}
+		$design = \RoosterLMS\UI\Design::template( $name );
+		$own    = '' !== $design ? ROOSTER_LMS_DIR . 'templates/block/' . $design . '/' . $name . '.php' : '';
+		if ( '' !== $own && is_file( $own ) ) {
+			$markup = include $own;
+			if ( is_string( $markup ) && '' !== $markup ) {
+				return $markup;
+			}
 		}
 		$file = ROOSTER_LMS_DIR . 'templates/block/' . $name . '.html';
 		if ( ! is_file( $file ) ) {

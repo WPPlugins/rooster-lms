@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl } from '@wordpress/components';
+import { PanelBody, TextControl, ToggleControl } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 import ItemSelect from '../shared/item-select';
 import metadata from './block.json';
@@ -33,7 +33,8 @@ function Placeholder() {
 }
 
 export default function Edit( { attributes, setAttributes, context } ) {
-	const { showHome, showArchive, showCurrent } = attributes;
+	const { showHome, showArchive, showCurrent, homeLabel, homeUrl } =
+		attributes;
 	const postId = context && context.postId ? context.postId : 0;
 	// Owner 2 Nov 2026: the path to a named post or term, on any page.
 	const named = attributes.postId > 0 || attributes.termId > 0;
@@ -60,6 +61,37 @@ export default function Edit( { attributes, setAttributes, context } ) {
 							setAttributes( { showHome: value } )
 						}
 					/>
+					{ showHome && (
+						<>
+							<TextControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __( 'Home link text', 'rooster-lms' ) }
+								help={ __(
+									'Empty: “Home”. For example “Academy”.',
+									'rooster-lms'
+								) }
+								value={ homeLabel }
+								onChange={ ( value ) =>
+									setAttributes( { homeLabel: value } )
+								}
+							/>
+							<TextControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								type="url"
+								label={ __( 'Home link address', 'rooster-lms' ) }
+								help={ __(
+									'Empty: the site’s home page.',
+									'rooster-lms'
+								) }
+								value={ homeUrl }
+								onChange={ ( value ) =>
+									setAttributes( { homeUrl: value } )
+								}
+							/>
+						</>
+					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __( 'Show the courses page', 'rooster-lms' ) }

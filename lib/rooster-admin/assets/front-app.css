@@ -2440,6 +2440,12 @@ button.rooster-admin-table__action {
   align-items: center;
   gap: calc(var(--ra-spacing) * 2);
 }
+.rooster-admin-card__head	> :is(.rooster-admin-card__tools, .rooster-admin-card__dismiss)	~ :is(.rooster-admin-card__dismiss, .rooster-admin-pinbtn) {
+  margin-inline-start: 0px;
+}
+.rooster-admin-card__head:has(> .rooster-admin-card__tools) {
+  justify-content: flex-end;
+}
 .rooster-admin-card__footer {
   display: flex;
   flex-wrap: wrap;
@@ -3861,6 +3867,11 @@ a.rooster-admin-change__link {
 }
 .rooster-admin-steps__link:hover .rooster-admin-steps__label {
   text-decoration-thickness: 2px;
+}
+.rooster-admin-steps__step.is-flagged .rooster-admin-steps__num {
+  border-color: var(--ra-destructive);
+  background-color: var(--ra-background);
+  color: var(--ra-destructive-foreground);
 }
 .rooster-admin-stat__head > .rooster-admin-tipbtn {
   margin-block: calc(var(--ra-spacing) * -1);

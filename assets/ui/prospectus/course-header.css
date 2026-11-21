@@ -1,0 +1,44 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The course's facts under its title in the Prospectus design (the head line of the prototype's title page, .p-meta):
+ * one line of small muted text, a dot before every item after the first (so no line ends on a dot), each item kept
+ * whole; the badge and Featured as words in the accent's text ink (.p-flag), never a pill. Handle
+ * rooster-lms-prospectus-course-header (UI\Design).
+ */
+
+.rooster-lms-course-header.is-design-prospectus .rooster-lms-course-facts {
+	align-items: baseline;
+	gap: 0 var(--wp--preset--spacing--1);
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+	line-height: var(--wp--custom--rooster--leading--body);
+}
+
+.rooster-lms-course-header.is-design-prospectus .rooster-lms-course-facts > li {
+	white-space: nowrap;
+}
+
+.rooster-lms-course-header.is-design-prospectus .rooster-lms-course-facts > li + li::before {
+	content: "\00b7\00a0";
+	content: "\00b7\00a0" / "";
+}
+
+.rooster-lms-course-header.is-design-prospectus .rooster-lms-course-facts__value {
+	font-weight: 400;
+}
+
+.rooster-lms-course-header.is-design-prospectus .rooster-lms-course-badge {
+	padding: 0;
+	background: none;
+	color: var(--wp--preset--color--accent-text);
+	font-size: inherit;
+	font-weight: 500;
+	line-height: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.rooster-lms-course-header.is-design-prospectus .rooster-lms-rating {
+	font-size: inherit;
+}

@@ -68,7 +68,7 @@ final class Chrome {
 			'review'    => 'https://wordpress.org/support/plugin/rooster-lms/reviews/#new-post',
 			'product'   => StatusRows::PRODUCT_URL,
 			'directory' => 'https://wordpress.org/plugins/rooster-lms/',
-			'pro'       => StatusRows::PRODUCT_URL,
+			'pro'       => StatusRows::PRO_URL,
 		);
 	}
 

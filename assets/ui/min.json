@@ -111,9 +111,9 @@
 			"twin_sha256": "ee03c275e3a03467d2bd23e4a93eb92dd93f2f8abd78ef43e80d6f9cc7edfc3b"
 		},
 		"assets/ui/invitations.js": {
-			"sha256": "673671a773696030a609f2b77373c1c6ec22831c61b9cfb52d8a4dfcbfd3d2c7",
+			"sha256": "ed1c9fad3fd4cb6f6e98655b1d106830a1cac9b6b6f279ce2b2b839039b32b21",
 			"twin": "assets/ui/invitations.min.js",
-			"twin_sha256": "abf42025ecc536a5288327e57b896a5e734d559363965259ad7858fb96cca60c"
+			"twin_sha256": "30d17e82ae2dfb1affff85a9b440ce83eff8b3aa735287a8b16e50e773d4db43"
 		},
 		"assets/ui/kinds.css": {
 			"sha256": "811fb17de7e4732decb73d0a46727ee62b76ea3ceff71ca3d56bd8b6ad193f5e",
@@ -259,6 +259,96 @@
 			"sha256": "88bb92d663d0ae1b42a96e448f333892a08ce9386e7b5279cb0bf9ed5d5b32db",
 			"twin": "assets/ui/portal.min.css",
 			"twin_sha256": "bdd2d1e8ecd1bb3626f70437bcbaed662593c8111a644969614e43aaea3a4ded"
+		},
+		"assets/ui/prospectus/account-page.css": {
+			"sha256": "41791a405373b915891e613276ed43877b186513ff44f5c7f84753242e59c013",
+			"twin": "assets/ui/prospectus/account-page.min.css",
+			"twin_sha256": "aaf32e8f56866f924d44bf915de73328207104924cfaa8736d9a66fd16fe0e96"
+		},
+		"assets/ui/prospectus/breadcrumbs.css": {
+			"sha256": "9b66f9c8b7e23da1c18522f23a9431b52459f3b6adc1d57fb8f39da0f5678efa",
+			"twin": "assets/ui/prospectus/breadcrumbs.min.css",
+			"twin_sha256": "b7bc13fa9d30731e8cd52de61f8902449cddbc5c02f30dba84e11290105ad758"
+		},
+		"assets/ui/prospectus/catalogue-masthead.css": {
+			"sha256": "a9e76f175ee7df298a11b9b1518a14fd6374d9123166b777e4cb3d6725627df0",
+			"twin": "assets/ui/prospectus/catalogue-masthead.min.css",
+			"twin_sha256": "13aad4bc2a53df9cc46244fa2f179043d1286cc40a015348a988653d91060dd3"
+		},
+		"assets/ui/prospectus/continue-learning.css": {
+			"sha256": "8fabf9c02f8d9e6ac298a10f3749ffafd592f84ea9a22d20d8f38bb67c7703f8",
+			"twin": "assets/ui/prospectus/continue-learning.min.css",
+			"twin_sha256": "f5e4d4e1cd72942c6a88d5cd9cbc5de303affcc210203f54573699e2cf1fcb6d"
+		},
+		"assets/ui/prospectus/course-details.css": {
+			"sha256": "212c864602bba085f4f50b91ec595868b40be2283448294352afeaae4dbef13a",
+			"twin": "assets/ui/prospectus/course-details.min.css",
+			"twin_sha256": "bd0c7ccd84ee7867e8b75fe38c3a9fcda51b6e4a3244566c75ca4f846d9b33fd"
+		},
+		"assets/ui/prospectus/course-grid.css": {
+			"sha256": "5807110c22a5df69945c7aeaa9af9b73f69e60c89452e60eddfa0832865a7985",
+			"twin": "assets/ui/prospectus/course-grid.min.css",
+			"twin_sha256": "cf0d1416e6e06c7e3bc60a47331e5982314a6fdd1013ba57425f8c17b6121fd9"
+		},
+		"assets/ui/prospectus/course-header.css": {
+			"sha256": "f8d1c3dad5bd1b3f612d6cc5c3ecba054386186ee186e534c8aaf2cd5344b6dd",
+			"twin": "assets/ui/prospectus/course-header.min.css",
+			"twin_sha256": "17ca89fe1c5ab75d9555bf714cdfd1800940a0d3f770bb822436998e7a152091"
+		},
+		"assets/ui/prospectus/course-outline.css": {
+			"sha256": "88740059182da78595ce5b94afe1ee10fb8641761215cf91b9dda46c885dccca",
+			"twin": "assets/ui/prospectus/course-outline.min.css",
+			"twin_sha256": "20f6bd2f202793719e71ff2913cfb841c59342876d87cebd2cb14e6ce9f134b3"
+		},
+		"assets/ui/prospectus/enrol-button.css": {
+			"sha256": "e6a0028ca2032299531ddeb82b9697658b95df073851d3389cff91d855f868d5",
+			"twin": "assets/ui/prospectus/enrol-button.min.css",
+			"twin_sha256": "1ea699277ea1ce3cecdb32abae9ccc08015f628425c3248f1cf58e14c8499c18"
+		},
+		"assets/ui/prospectus/events.css": {
+			"sha256": "0d6e06a03c8ebccbed715a59c5fa1a5a80fb3aad54af5dd0512de0049fbafd39",
+			"twin": "assets/ui/prospectus/events.min.css",
+			"twin_sha256": "474b0d711c637cd3e6e6f98c5fcf3d2b43b659b19950301071a877dd54daa634"
+		},
+		"assets/ui/prospectus/learning-path.css": {
+			"sha256": "83ea62833bf52f62fcb051a9422a829418997556894949049b845f7f9a590e17",
+			"twin": "assets/ui/prospectus/learning-path.min.css",
+			"twin_sha256": "00e50f99a1794df11ae3fbd823dbce5343aae5f0bf4d5db49d49a7ca881bfe0a"
+		},
+		"assets/ui/prospectus/lesson-media.css": {
+			"sha256": "2e771932bcc217e23f02a35fd5b1000a6b89f51d167363e0f2ad0b130a996f10",
+			"twin": "assets/ui/prospectus/lesson-media.min.css",
+			"twin_sha256": "6b67f59205ff40bf8833ce1dfb103056c70bf252cad77c0253d1c3bdff0a0ffe"
+		},
+		"assets/ui/prospectus/live-sessions.css": {
+			"sha256": "858c02c76513ad5f0a001a6509dd4cf8515e8db160a1d467811a825687dff41f",
+			"twin": "assets/ui/prospectus/live-sessions.min.css",
+			"twin_sha256": "9242a028bd480f7bbae3c90df3c779579e604108d075067d40f8695c6d7dc7ea"
+		},
+		"assets/ui/prospectus/mark-complete.css": {
+			"sha256": "01f2ca934b275aee9bc8505e34daae74bf1a1bf1672a8b9bb75918840513c136",
+			"twin": "assets/ui/prospectus/mark-complete.min.css",
+			"twin_sha256": "2b8fd477f714cef01a427ec50dbc1fc3450111ac29c88ff26aa90da4aba6ab27"
+		},
+		"assets/ui/prospectus/my-certificates.css": {
+			"sha256": "4390a9b1244237699bcd25a6f750e8388a1c18a6074e16781410ce018ebc46b7",
+			"twin": "assets/ui/prospectus/my-certificates.min.css",
+			"twin_sha256": "6d2c0c1f192d844678043a0102ee17a97e05d097344ddafcca77eddf63b7f31b"
+		},
+		"assets/ui/prospectus/my-courses.css": {
+			"sha256": "a7223829677c4db77c198583ec64fc692afa04b628c26567385dfc0fc28aec54",
+			"twin": "assets/ui/prospectus/my-courses.min.css",
+			"twin_sha256": "388c666b32ac80af7cb4520cfa8e9fd09e5bac51ec4f6a9176cdce9605427e15"
+		},
+		"assets/ui/prospectus/persons.css": {
+			"sha256": "9d86f627bf14b7e01013b0b922d2608dd2013bac73a89f021aff26e93d14e923",
+			"twin": "assets/ui/prospectus/persons.min.css",
+			"twin_sha256": "19865fde080404aea6ddc53f56f2b813165257e97cdc7201d77178d8ad807ded"
+		},
+		"assets/ui/prospectus/progress-bar.css": {
+			"sha256": "15869e9d3861d3bb35c331a5bf809c147855b58e804a99d11b0d995bfc42d51f",
+			"twin": "assets/ui/prospectus/progress-bar.min.css",
+			"twin_sha256": "2daec6f63f218f54a69f63767cb7ca14f1936fbfee12dab18c4d55e3d9613a22"
 		},
 		"assets/ui/qr-decode.js": {
 			"sha256": "dd6bb862a284c143721628c25ed2eafb97b2c328239a44a36f158db839cb15f2",

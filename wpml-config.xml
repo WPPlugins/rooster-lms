@@ -83,6 +83,8 @@
 		</gutenberg-block>
 		<gutenberg-block type="rooster-lms/events" translate="1">
 			<key name="heading" />
+			<key name="intro" />
+			<key name="linkText" />
 		</gutenberg-block>
 		<!--
 			PE (PERSONS-PLAN §2.2, §4): the persons blocks' texts. IDs (persons, committees, types, roles, specialities,
@@ -92,6 +94,7 @@
 			<key name="heading" />
 			<key name="readMoreText" />
 			<key name="emptyText" />
+			<key name="intro" />
 		</gutenberg-block>
 		<gutenberg-block type="rooster-lms/person-groups" translate="1">
 			<key name="heading" />
@@ -132,7 +135,29 @@
 		<gutenberg-block type="rooster-lms/points-leaderboard" translate="1">
 			<key name="heading" />
 		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/breadcrumbs" translate="1">
+			<key name="homeLabel" />
+		</gutenberg-block>
+		<gutenberg-block type="rooster-lms/learning-path" translate="1">
+			<key name="buttonLabel" />
+		</gutenberg-block>
 	</gutenberg-blocks>
+	<!--
+		The catalogue masthead's words (Blocks\Render\CatalogueMasthead, the Academy's prospectus): one option of the
+		site, translated in WPML's String Translation like the site's title.
+	-->
+	<admin-texts>
+		<key name="rooster_lms_catalogue_masthead">
+			<key name="title" />
+			<key name="lead" />
+			<key name="facts">
+				<key name="*">
+					<key name="label" />
+					<key name="text" />
+				</key>
+			</key>
+		</key>
+	</admin-texts>
 	<!--
 		The texts editors type into our Elementor widgets (A4b), offered by WPML's translation editor. Menus are
 		translated as menus (the menu widget shows the chosen menu's translation); pages chosen in the widgets
@@ -165,6 +190,16 @@
 				<field type="Menu: name for screen readers" editor_type="LINE">menuLabel</field>
 			</fields>
 		</widget>
+		<widget name="rooster-lms-breadcrumbs">
+			<fields>
+				<field type="Course breadcrumbs: home link text" editor_type="LINE">homeLabel</field>
+			</fields>
+		</widget>
+		<widget name="rooster-lms-learning-path">
+			<fields>
+				<field type="Learning path: button text" editor_type="LINE">buttonLabel</field>
+			</fields>
+		</widget>
 		<widget name="rooster-lms-plans">
 			<fields>
 				<field type="Plans grid: heading" editor_type="LINE">heading</field>
@@ -176,6 +211,7 @@
 				<field type="Persons: heading" editor_type="LINE">heading</field>
 				<field type="Persons: read more text" editor_type="LINE">readMoreText</field>
 				<field type="Persons: empty text" editor_type="LINE">emptyText</field>
+				<field type="Persons: introduction" editor_type="AREA">intro</field>
 			</fields>
 		</widget>
 		<widget name="rooster-lms-person-groups">

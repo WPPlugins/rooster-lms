@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/continue-learning",
+	"version": "0.1.0",
+	"title": "Continue learning",
+	"category": "rooster-lms",
+	"icon": "controls-forward",
+	"description": "One line for a signed-in learner: the course they opened last, how far they are, the next lesson with its length, and a button that resumes it. Prints nothing for a guest or a learner with no course in progress.",
+	"keywords": [
+		"resume",
+		"next lesson",
+		"progress",
+		"learner",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		},
+		"showProgress": {
+			"type": "boolean",
+			"default": true
+		},
+		"showMyCourses": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base", "rooster-lms-ui-button" ]
+}

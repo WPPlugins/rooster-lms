@@ -9,6 +9,8 @@
  * Without this script the page stays complete: times in the session's zone, links and forms that work.
  */
 import {
+	cellTime,
+	city,
 	countWords,
 	localTime,
 	matches,
@@ -37,6 +39,32 @@ function rewriteTimes() {
 			return;
 		}
 		el.setAttribute( 'data-rl-ev-done', '' );
+		// Prospectus's timetable: the day, or the time from start to end, in the visitor's zone; the session's own
+		// day or time with its city in the title.
+		const kind = el.getAttribute( 'data-rl-ev-format' );
+		if ( kind ) {
+			const host = el.closest( '[data-rl-ev-range]' );
+			const tz = el.getAttribute( 'data-tz' ) || 'UTC';
+			const cell = cellTime(
+				el.getAttribute( 'datetime' ),
+				el.getAttribute( 'data-end' ),
+				tz,
+				zone,
+				kind,
+				lang,
+				host ? host.getAttribute( 'data-rl-ev-range' ) : ''
+			);
+			if ( cell ) {
+				el.setAttribute(
+					'title',
+					labels( el )
+						.at.replace( '%1$s', cell.there )
+						.replace( '%2$s', city( tz ) )
+				);
+				el.textContent = cell.text;
+			}
+			return;
+		}
 		const short = el.hasAttribute( 'data-rl-ev-short' );
 		const out = localTime(
 			el.getAttribute( 'datetime' ),

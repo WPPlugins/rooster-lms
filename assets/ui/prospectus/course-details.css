@@ -1,0 +1,51 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The course's details in the Prospectus design (the particulars of the prototype's side column, .p-dl): a ruled
+ * definition list, a hairline above every row and under the last; the label small and muted on the 6.5rem track (the
+ * first track of every table on these pages), the value in the text ink and weight; the row's icon in the ink before
+ * the label, as the column's other lists (.p-marks--ink). The heading a small label in the body face, as the side
+ * column's other headings. Handle rooster-lms-prospectus-course-details (UI\Design).
+ */
+
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-section__title {
+	margin: 0 0 var(--wp--preset--spacing--2);
+	padding: 0;
+	border-bottom: 0;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--body);
+	letter-spacing: normal;
+}
+
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-course-details__list {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-course-details__row {
+	display: grid;
+	grid-template-columns: 18px 6.5rem minmax(0, 1fr);
+	align-items: baseline;
+	gap: 0 var(--wp--preset--spacing--3);
+	padding: var(--wp--preset--spacing--3) 0;
+}
+
+/* The side column's first row loses its rule in the standard look; here every row has one. */
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-course-details__row:first-child {
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-course-details__icon {
+	align-self: center;
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-course-details__label {
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.rooster-lms-course-details.is-design-prospectus .rooster-lms-course-details__value {
+	font-weight: 400;
+	text-align: start;
+}

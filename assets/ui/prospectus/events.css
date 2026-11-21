@@ -1,0 +1,484 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * Prospectus (UI\Design): the events as the designer's timetable (courses-p, `.p-tt`; 20 Nov 2026). The list view is
+ * the timetable (Cards::table_open(), Cards::row()): a band of its own ground across the page, the head (the heading,
+ * the introduction and its link at the start, the picture at the end from 1024 px), then a real table of the sessions:
+ * stacked rows on a phone (the day and the time first), three columns from 768 px, the eight columns under their heads
+ * from 1100 px. Grid and calendar views: type and colours only. Handle rooster-lms-prospectus-events.
+ */
+
+.rooster-lms-events.is-design-prospectus {
+	margin-block-start: var(--wp--preset--spacing--8);
+	padding-top: var(--wp--preset--spacing--5);
+	border-top: 1px solid var(--wp--preset--color--fg);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__heading {
+	margin: 0 0 var(--wp--preset--spacing--6);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--3-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--heading);
+	letter-spacing: var(--wp--custom--rooster--tracking--tight);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__filters {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--wp--preset--spacing--3) var(--wp--preset--spacing--4);
+	margin-bottom: var(--wp--preset--spacing--5);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__filters label {
+	width: auto;
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__filter-actions {
+	grid-column: 1 / -1;
+}
+
+/* Every view: the title in the heading serif, how it happens as a plain line, the actions as underlined words. */
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--snug, var(--wp--custom--rooster--leading--heading));
+	letter-spacing: 0;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__kind {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 400;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__date b {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 500;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__seats {
+	font-weight: 400;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__seats.is-low {
+	color: var(--wp--preset--color--accent-text);
+	font-weight: 500;
+}
+
+.rooster-lms-events.is-design-prospectus :is(.rooster-lms-events__cta-link, .rooster-lms-calmenu__link, .rooster-lms-pager a, .rooster-lms-events__more-link a) {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	height: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+	cursor: pointer;
+}
+
+.rooster-lms-events.is-design-prospectus :is(.rooster-lms-events__cta-link, .rooster-lms-calmenu__link, .rooster-lms-pager a, .rooster-lms-events__more-link a):hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* The calendar link quieter than the one action; the pager's current page plain text. */
+.rooster-lms-events.is-design-prospectus :is(.rooster-lms-calmenu__link, .rooster-lms-pager [aria-current]) {
+	border-color: transparent;
+	background: none;
+	color: var(--wp--preset--color--muted);
+	font-weight: 400;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-pager ul {
+	gap: 0 var(--wp--preset--spacing--5);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__none {
+	margin: 0;
+	padding-block: var(--wp--preset--spacing--6);
+	border-bottom: 1px solid var(--wp--preset--color--fg);
+	color: var(--wp--preset--color--muted);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__month caption {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--2-xl);
+	font-weight: 500;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__month th {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-calendar {
+	--fc-classic-today: var(--wp--preset--color--subtle);
+	--fc-classic-highlight: var(--wp--preset--color--subtle);
+}
+
+/*
+ * The timetable's band: its own ground (the subtle colour) across the whole width of the page, painted by a border
+ * image whose outset reaches the window's sides (ink only: it moves nothing and scrolls nothing), the rule left out.
+ */
+.rooster-lms-events.is-design-prospectus.rooster-lms-events--timetable {
+	padding-block: var(--wp--preset--spacing--8);
+	border-top: 0;
+	border-image: conic-gradient(var(--wp--preset--color--subtle) 0 0) fill 0 / 0 / 0 100vw;
+}
+
+/* The head: the words, then the picture (3:2); from 1024 px the words on the first half, the picture (16:9) at the end. */
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__head {
+	display: grid;
+	gap: var(--wp--preset--spacing--5);
+	margin: 0;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__head .rooster-lms-events__heading {
+	margin: 0;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__intro {
+	max-width: 46ch;
+	margin: var(--wp--preset--spacing--3) 0 0;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__more-link {
+	margin: var(--wp--preset--spacing--2) 0 0;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__photo {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--wp--custom--rooster--shape--media);
+	background: var(--wp--preset--color--line);
+	aspect-ratio: 3 / 2;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__photo img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 30% 50%;
+	aspect-ratio: auto;
+}
+
+/* The table: stacked rows on a phone (the day and the time, the session, the room, the teacher, then the seats, the
+ * fee and the action), the columns' heads for a screen reader only. */
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__table {
+	display: block;
+	width: 100%;
+	margin: var(--wp--preset--spacing--6) 0 0;
+	border: 0;
+	border-collapse: collapse;
+	font-size: var(--wp--preset--font-size--sm);
+	font-variant-numeric: tabular-nums lining-nums;
+	text-align: start;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__table thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__table tbody {
+	display: block;
+	border-top: 1px solid var(--wp--preset--color--fg);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas: "day day time" "what what what" "room room room" "who who who" "seats fee act";
+	gap: var(--wp--preset--spacing--1) var(--wp--preset--spacing--3);
+	align-items: baseline;
+	padding-block: var(--wp--preset--spacing--4);
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__row[hidden] {
+	display: none;
+}
+
+/* Every cell's reset, at the cells' own weight (:where), so each cell's rule below wins by its place alone. */
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__table :where(td, th) {
+	padding: 0;
+	border: 0;
+	background: none;
+	font-weight: 400;
+	text-align: start;
+	vertical-align: baseline;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__day {
+	grid-area: day;
+	font-weight: 500;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__time {
+	grid-area: time;
+	text-align: end;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__what {
+	grid-area: what;
+	padding-block: var(--wp--preset--spacing--1);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--snug, 1.2);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__what a {
+	color: var(--wp--preset--color--fg);
+	text-decoration: none;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__what a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__note {
+	display: block;
+	margin-top: var(--wp--preset--spacing--1);
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 400;
+	line-height: var(--wp--custom--rooster--leading--body);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__room {
+	grid-area: room;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__who {
+	grid-area: who;
+	color: var(--wp--preset--color--muted);
+}
+
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__row .rooster-lms-events__seats {
+	grid-area: seats;
+	margin: 0;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__row .rooster-lms-events__seats.is-full {
+	color: var(--wp--preset--color--muted);
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__fee {
+	grid-area: fee;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__fee del {
+	margin-inline-end: var(--wp--preset--spacing--1);
+	color: var(--wp--preset--color--muted);
+	font-weight: 400;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__fee ins {
+	text-decoration: none;
+}
+
+/* The action: one text link, at the row's end; a waiting list or a notice opens under it, as wide as it needs, over
+ * the row's empty room before it (flex-end lets it reach back). */
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act {
+	grid-area: act;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: end;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act .rooster-lms-events__notify > summary {
+	list-style: none;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act :is(.rooster-lms-events__cta-link, summary) {
+	white-space: nowrap;
+}
+
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act .rooster-lms-events__notify > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act .rooster-lms-events__notify {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act .rooster-lms-events__notify-form {
+	width: max-content;
+	max-width: min(24rem, calc(100vw - 2 * var(--wp--style--root--padding-left, 1rem)));
+	margin-top: var(--wp--preset--spacing--2);
+	padding: var(--wp--preset--spacing--4);
+	border: 1px solid var(--wp--preset--color--line);
+	background: var(--wp--preset--color--bg);
+	text-align: start;
+}
+
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__act > .rooster-lms-notice {
+	margin: 0 0 var(--wp--preset--spacing--2);
+	text-align: start;
+}
+
+@media (min-width: 768px) {
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__row {
+		grid-template-columns: 7.5rem minmax(0, 1fr) 11rem;
+		grid-template-areas: "day what seats" "time room fee" ". who act";
+		column-gap: var(--wp--preset--spacing--5);
+		align-items: start;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__time {
+		text-align: start;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__what {
+		padding-top: 0;
+	}
+
+	.rooster-lms-events.is-design-prospectus :is(.rooster-lms-events__day, .rooster-lms-events__row .rooster-lms-events__seats) {
+		align-self: start;
+		padding-top: 0.45em;
+	}
+
+	.rooster-lms-events.is-design-prospectus :is(.rooster-lms-events__row .rooster-lms-events__seats, .rooster-lms-events__fee) {
+		justify-self: end;
+		text-align: end;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__act {
+		margin-top: calc(-1 * var(--wp--preset--spacing--3));
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__filters {
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__filter-actions {
+		grid-column: auto;
+		align-self: end;
+	}
+}
+
+@media (min-width: 1024px) {
+	.rooster-lms-events.is-design-prospectus {
+		margin-block-start: var(--wp--preset--spacing--9);
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__heading {
+		margin-bottom: var(--wp--preset--spacing--7);
+	}
+
+	.rooster-lms-events.is-design-prospectus.rooster-lms-events--timetable {
+		padding-block: var(--wp--preset--spacing--9);
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__head {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__head-text {
+		grid-column: 1 / span 6;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__head:not(.has-photo) .rooster-lms-events__head-text {
+		grid-column: 1 / -1;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__intro {
+		margin-top: var(--wp--preset--spacing--4);
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__photo {
+		grid-column: 8 / -1;
+		aspect-ratio: 16 / 9;
+	}
+}
+
+/* From 1100 px the table's eight columns under their heads (the designer's tracks: day, session, time, room, teacher,
+ * seats, fee, action). */
+@media (min-width: 1100px) {
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table {
+		margin-top: var(--wp--preset--spacing--7);
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table thead {
+		position: static;
+		display: block;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table :is(thead tr, tbody tr) {
+		display: grid;
+		grid-template-columns: 6.5rem minmax(0, 1fr) 9.5rem 7.5rem 7.5rem 5.25rem 5.25rem 8.5rem;
+		grid-template-areas: none;
+		column-gap: var(--wp--preset--spacing--4);
+		align-items: baseline;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table thead th {
+		padding-block: var(--wp--preset--spacing--3);
+		color: var(--wp--preset--color--muted);
+		font-size: var(--wp--preset--font-size--xs);
+		font-weight: 500;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table :is(.rooster-lms-events__col--fee, .rooster-lms-events__col--act) {
+		text-align: end;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table .rooster-lms-events__row > :is(td, th) {
+		grid-area: auto;
+		align-self: baseline;
+		justify-self: stretch;
+		margin: 0;
+		padding-top: 0;
+		text-align: start;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table tbody :is(.rooster-lms-events__fee, .rooster-lms-events__act) {
+		text-align: end;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__act {
+		align-self: baseline;
+		margin-top: 0;
+	}
+
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__time {
+		white-space: nowrap;
+	}
+}

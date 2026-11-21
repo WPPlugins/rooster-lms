@@ -506,6 +506,7 @@ final class Ui {
 	}
 
 	public static function rows( array $columns, array $rows, array $opts = array() ): string {
+		Library::table_engine();
 		return self::table_rows( array_values( $columns ), $rows, ! empty( $opts['selectable'] ), ! empty( $opts['details'] ), self::move_conf( $opts['move'] ?? null ), ! empty( $opts['cards'] ) );
 	}
 
@@ -1771,6 +1772,7 @@ final class Ui {
 		if ( $live && ! $far && ! $grid && ! isset( $opts['rows_template'] ) ) {
 			$opts['rows_template'] = true;
 		}
+		Library::table_engine();
 		if ( $live ) {
 			wp_enqueue_script( 'rooster-admin-table-local' );
 		}
@@ -2293,13 +2295,14 @@ final class Ui {
 		$html    = '<ol class="rooster-admin-steps" aria-label="' . esc_attr( (string) ( $opts['label'] ?? __( 'Steps', 'rooster-lms' ) ) ) . '">';
 		$n       = 0;
 		$buttons = ! empty( $opts['buttons'] );
+		$reached = $buttons ? max( 0, (int) ( $opts['reached'] ?? 0 ) ) : 0;
 		foreach ( $steps as $step ) {
 			++$n;
 			$label = is_array( $step ) ? (string) ( $step['label'] ?? '' ) : (string) $step;
 			$url   = is_array( $step ) && $n < $current ? (string) ( $step['url'] ?? '' ) : '';
 			$state = $n < $current ? 'is-done' : ( $n === $current ? 'is-current' : '' );
 			$inner = '<span class="rooster-admin-steps__num" aria-hidden="true">' . ( $n < $current ? Icons::ui( 'check', 12 ) : esc_html( (string) $n ) ) . '</span><span class="rooster-admin-steps__label">' . esc_html( $label ) . '</span>';
-			if ( $buttons && $n < $current ) {
+			if ( $buttons && $n !== $current && ( $n < $current || $n <= $reached ) ) {
 				$inner = '<button type="button" class="rooster-admin-steps__link" data-ra-wizard-to="' . $n . '">' . $inner . '</button>';
 			} elseif ( '' !== $url ) {
 				$inner = '<a class="rooster-admin-steps__link" href="' . esc_url( $url ) . '">' . $inner . '</a>';
@@ -2745,6 +2748,7 @@ final class Ui {
 	public static function wizard( string $id, array $steps, int $current, array $opts = array() ): string {
 		$count   = count( $steps );
 		$current = max( 1, min( $current, max( 1, $count ) ) );
+		$reached = isset( $opts['reached'] ) ? max( $current, min( (int) $opts['reached'], max( 1, $count ) ) ) : 0;
 		$next    = (string) ( $opts['next'] ?? __( 'Next', 'rooster-lms' ) );
 		$finish  = (string) ( $opts['finish'] ?? __( 'Finish', 'rooster-lms' ) );
 		$footer  = ! empty( $opts['footer'] );
@@ -2754,12 +2758,14 @@ final class Ui {
 		}
 		$html = '<div' . self::attrs(
 			array(
-				'class'                 => 'rooster-admin-wizard',
-				'id'                    => $id,
-				'data-ra-wizard'        => (string) $current,
-				'data-ra-wizard-next'   => $next,
-				'data-ra-wizard-finish' => $finish,
-				'data-ra-wizard-submit' => ! empty( $opts['submit'] ) ? '' : null,
+				'class'                  => 'rooster-admin-wizard',
+				'id'                     => $id,
+				'data-ra-wizard'         => (string) $current,
+				'data-ra-wizard-reached' => $reached > 0 ? (string) $reached : null,
+				'data-ra-wizard-problem' => $reached > 0 ? (string) ( $opts['problem'] ?? __( 'This step has a problem', 'rooster-lms' ) ) : null,
+				'data-ra-wizard-next'    => $next,
+				'data-ra-wizard-finish'  => $finish,
+				'data-ra-wizard-submit'  => ! empty( $opts['submit'] ) ? '' : null,
 			)
 		) . '>' . self::steps(
 			$labels,
@@ -2767,6 +2773,7 @@ final class Ui {
 			array(
 				'label'   => (string) ( $opts['label'] ?? __( 'Steps', 'rooster-lms' ) ),
 				'buttons' => true,
+				'reached' => $reached,
 			)
 		) . '<div class="rooster-admin-wizard__panels">';
 		$n    = 0;

@@ -42,6 +42,9 @@ final class BlockRegistry {
 		'live-session'            => Render\LiveSession::class,
 		'live-sessions'           => Render\LiveSessions::class,
 		'live-lesson'             => \RoosterLMS\Live\Lesson\LessonView::class,
+		'catalogue-masthead'      => Render\CatalogueMasthead::class,
+		'learning-path'           => Render\LearningPath::class,
+		'continue-learning'       => Render\ContinueLearning::class,
 	);
 
 	public const ON_DEMAND_MODULES = array( 'enrol-button', 'mark-complete', 'org-progress', 'org-members', 'org-matrix', 'org-job-roles', 'org-locations', 'org-branding', 'org-registration-fields', 'org-enroller', 'org-catalogue', 'quiz', 'grading-queue', 'org-assessments', 'feedback' );
@@ -59,6 +62,7 @@ final class BlockRegistry {
 		add_filter( 'block_categories_all', array( $this, 'category' ), 10, 1 );
 		( new LanguageUrls() )->register();
 		( new LiveContent() )->register();
+		Render\CatalogueMasthead::register();
 	}
 
 	public function register_blocks(): void {

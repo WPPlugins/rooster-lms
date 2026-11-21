@@ -46,8 +46,8 @@ final class ControlMap {
 		'order'   => array( 'orderBy', 'showFormer', 'showCount' ),
 		'layout'  => array( 'layout', 'columns', 'columnsTablet', 'columnsPhone', 'gap', 'centerLastRow', 'cardLayout', 'stackBelow', 'verticalAlign', 'cardStyle', 'textAlign', 'equalHeights' ),
 		'photo'   => array( 'showPhoto', 'photoShape', 'photoSize', 'photoRatio', 'photoRadius', 'photoBorderWidth', 'photoBorderStyle', 'photoBorderColor', 'photoShadow', 'photoHover', 'placeholder', 'imageSize', 'linkPhoto' ),
-		'fields'  => array( 'nameTag', 'showHonorific', 'showRole', 'showHeadline', 'showSummary', 'summaryWords', 'showLinks', 'showSpecialities', 'showOrganisation', 'showCommittees', 'committeesShown', 'committeesPlace', 'detailsOnHover', 'roleColor', 'linkToPage', 'readMoreText', 'emptyText' ),
-		'heading' => array( 'showHeading', 'heading', 'headingLevel' ),
+		'fields'  => array( 'nameTag', 'showHonorific', 'showRole', 'showHeadline', 'showSummary', 'summaryWords', 'showLinks', 'showSpecialities', 'showOrganisation', 'showCommittees', 'committeesShown', 'committeesPlace', 'detailsOnHover', 'roleColor', 'linkToPage', 'readMoreText', 'showCourses', 'emptyText' ),
+		'heading' => array( 'showHeading', 'heading', 'headingLevel', 'intro' ),
 	);
 
 	public const PERSONS_SECTION_ORDER = array(
@@ -114,6 +114,17 @@ final class ControlMap {
 			'max' => 4,
 		),
 		'plans.highlightPlan'             => array(
+			'min' => 0,
+		),
+		'catalogue-masthead.headingLevel' => array(
+			'min' => 1,
+			'max' => 3,
+		),
+		'learning-path.headingLevel'      => array(
+			'min' => 2,
+			'max' => 4,
+		),
+		'learning-path.plan'              => array(
 			'min' => 0,
 		),
 		'persons:columns'                 => array(
@@ -208,8 +219,16 @@ final class ControlMap {
 			'showCurrent'           => __( 'Show the current page', 'rooster-lms' ),
 			'breadcrumbs.postId'    => __( 'Show the path to', 'rooster-lms' ),
 			'events.applyOnChange' => __( 'Apply each choice at once (no Show button)', 'rooster-lms' ),
+			'events.intro'          => __( 'Introduction under the heading', 'rooster-lms' ),
+			'events.linkText'       => __( 'Link text under the introduction', 'rooster-lms' ),
+			'events.linkUrl'        => __( 'Link address', 'rooster-lms' ),
+			'events.imageId'        => __( 'Picture beside the heading', 'rooster-lms' ),
+			'persons.intro'         => __( 'Introduction beside the heading', 'rooster-lms' ),
+			'persons.showCourses'   => __( 'Show how many courses each teaches', 'rooster-lms' ),
 			'breadcrumbs.termId'    => __( 'Or the path to a term', 'rooster-lms' ),
 			'breadcrumbs.taxonomy'  => __( 'Taxonomy of the term', 'rooster-lms' ),
+			'homeLabel'             => __( 'Home link text (empty: “Home”)', 'rooster-lms' ),
+			'homeUrl'               => __( 'Home link address (empty: the site’s home page)', 'rooster-lms' ),
 			'singleCourseLink'      => __( 'Link straight to a single course', 'rooster-lms' ),
 			'showLessonCount'       => __( 'Show the number of lessons', 'rooster-lms' ),
 			'levelTargets'          => __( 'Level target pages', 'rooster-lms' ),
@@ -310,6 +329,15 @@ final class ControlMap {
 			'filtersLayout'         => __( 'Filters', 'rooster-lms' ),
 			'top'                   => __( 'Above the courses', 'rooster-lms' ),
 			'side'                  => __( 'Beside the courses', 'rooster-lms' ),
+			'course-grid.code'             => __( 'By course code', 'rooster-lms' ),
+			'course-grid.showPager'        => __( 'Show the pages', 'rooster-lms' ),
+			'course-grid.intro'            => __( 'Paragraph beside the heading', 'rooster-lms' ),
+			'course-grid.filterGroups'     => __( 'Filter groups above the courses (Prospectus: the key, in this order)', 'rooster-lms' ),
+			'course-grid.listDensity'      => __( 'List density', 'rooster-lms' ),
+			'course-grid.detailed'         => __( 'Detailed', 'rooster-lms' ),
+			'course-grid.compact'          => __( 'Compact', 'rooster-lms' ),
+			'course-grid.showLessonGroups' => __( 'Show the lead course’s lesson groups', 'rooster-lms' ),
+			'course-grid.leadCourse'       => __( 'The first course as the lead (Prospectus)', 'rooster-lms' ),
 			'sessionId'             => __( 'Session ID (0: the page lesson’s sessions)', 'rooster-lms' ),
 			'experience'            => __( 'eRoom meetings', 'rooster-lms' ),
 			'scope'                 => __( 'Sessions', 'rooster-lms' ),
@@ -427,7 +455,27 @@ final class ControlMap {
 			'showHistory'                  => __( 'Show the history', 'rooster-lms' ),
 			'my-points.perPage'            => __( 'Rows per page', 'rooster-lms' ),
 			'points-leaderboard.limit'     => __( 'Learners', 'rooster-lms' ),
-		) + self::persons_labels();
+		) + self::persons_labels() + self::prospectus_labels() + self::continue_learning_labels();
+	}
+
+	public static function continue_learning_labels(): array {
+		return array(
+			'continue-learning.coursePost'   => __( 'Course (none: the one the learner opened last)', 'rooster-lms' ),
+			'continue-learning.showProgress' => __( 'Show the progress line', 'rooster-lms' ),
+			'showMyCourses'                  => __( 'Show the My courses link', 'rooster-lms' ),
+		);
+	}
+
+	public static function prospectus_labels(): array {
+		return array(
+			'catalogue-masthead.headingLevel' => __( 'Title heading level (1: the page’s main heading)', 'rooster-lms' ),
+			'showLead'                        => __( 'Show the lead', 'rooster-lms' ),
+			'showFacts'                       => __( 'Show the facts', 'rooster-lms' ),
+			'catalogue-masthead.showImage'    => __( 'Show the photograph', 'rooster-lms' ),
+			'learning-path.plan'              => __( 'Path (plan ID; 0: the first one-off plan for individuals with two or more courses)', 'rooster-lms' ),
+			'learning-path.showImage'         => __( 'Show the photograph', 'rooster-lms' ),
+			'showVerify'                      => __( 'Link the certificate check', 'rooster-lms' ),
+		);
 	}
 
 	public static function persons_labels(): array {
@@ -638,7 +686,13 @@ final class ControlMap {
 			);
 		}
 		$out['*.orgId']        = array( 'source' => 'org' );
-		$out['*.apparentRoot'] = array(
+		$out['course-grid.filterGroups'] = array(
+			'multiple' => true,
+			'out'      => 'array',
+			'options'  => \RoosterLMS\Display\CataloguePanel::titles(),
+		);
+		$out['course-grid.intro']        = array( 'type' => 'textarea' );
+		$out['*.apparentRoot']           = array(
 			'source'   => 'apparent_root',
 			'sanitize' => static fn( $value ): string => \RoosterLMS\Orgs\ApparentRoot::format( \RoosterLMS\Orgs\ApparentRoot::parse( $value ) ),
 		);
@@ -670,6 +724,12 @@ final class ControlMap {
 			);
 		}
 		$out['person.person'] = array( 'source' => 'person' );
+		$out['events.intro']   = array( 'type' => 'textarea' );
+		$out['events.imageId'] = array(
+			'source' => 'image',
+			'zero'   => __( 'None', 'rooster-lms' ),
+		);
+		$out['persons.intro']  = array( 'type' => 'textarea' );
 		$out['breadcrumbs.postId']   = array( 'source' => 'item' );
 		$out['breadcrumbs.termId']   = array( 'source' => 'any_term' );
 		$out['breadcrumbs.taxonomy'] = array( 'source' => 'taxonomy' );
@@ -737,7 +797,33 @@ final class ControlMap {
 			'item'              => static fn(): ?array => self::items(),
 			'any_term'          => static fn(): ?array => self::any_terms(),
 			'taxonomy'          => static fn(): array => self::taxonomies(),
+			'image'             => static fn(): ?array => self::images(),
 		);
+	}
+
+	private static function images(): ?array {
+		$images = get_posts(
+			array(
+				'post_type'              => 'attachment',
+				'post_status'            => 'inherit',
+				'post_mime_type'         => 'image',
+				'posts_per_page'         => self::MAX_POSTS + 1,
+				'orderby'                => 'date',
+				'order'                  => 'DESC',
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			)
+		);
+		if ( count( $images ) > self::MAX_POSTS ) {
+			return null;
+		}
+		$out = array();
+		foreach ( $images as $image ) {
+			$title                      = trim( wp_strip_all_tags( (string) $image->post_title ) );
+			$out[ (string) $image->ID ] = '' !== $title ? $title : (string) wp_basename( (string) get_attached_file( (int) $image->ID ) );
+		}
+		return $out;
 	}
 
 	private static function items(): ?array {

@@ -1,0 +1,164 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/* Live sessions in Prospectus (account-p): ruled rows, the date in words, actions as underlined words; one column,
+   three from 36rem of list width (live.css's container). */
+
+.rooster-lms-live-sessions.is-design-prospectus {
+	--rl-p-ul: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live-list {
+	gap: 0 var(--wp--preset--spacing--6);
+	border-top: 1px solid var(--wp--preset--color--fg);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live-list .rooster-lms-live__row {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--2) var(--wp--preset--spacing--4);
+	padding: var(--wp--preset--spacing--4) 0;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--rooster--shape--card);
+	background: none;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--md);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live-list .rooster-lms-live__row > .rooster-lms-live__actions {
+	grid-column: 1;
+	gap: var(--wp--preset--spacing--1) var(--wp--preset--spacing--4);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__tile {
+	flex-direction: row-reverse; /* The day, then the month. */
+	justify-content: flex-end;
+	gap: var(--wp--preset--spacing--1);
+	width: auto;
+	height: auto;
+	background: none;
+	color: var(--wp--preset--color--fg);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--snug, var(--wp--custom--rooster--leading--heading));
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__tile > span {
+	font-size: inherit;
+	font-weight: inherit;
+	text-transform: none;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__row .rooster-lms-live__title {
+	font-weight: 500;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__title a {
+	color: var(--wp--preset--color--fg);
+	text-decoration: none;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__title a:hover {
+	text-decoration: underline 1px;
+	text-underline-offset: var(--rl-p-ul);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__when {
+	font-weight: 400;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus :is(.rooster-lms-live__status, .rooster-lms-live__sub, .rooster-lms-live__repeat, .rooster-lms-live__opens, .rooster-lms-live__eyebrow, .rooster-lms-badge) {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-badge {
+	display: inline;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__provider::before {
+	content: "\00b7\00a0";
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__opens {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+/* Join and Directions; Join muted while the room is closed. */
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__actions .rooster-lms-button.rooster-lms-button--sm:is(.rooster-lms-button--primary, .rooster-lms-button--outline) {
+	height: auto;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	opacity: 1;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+	text-decoration: underline 1px;
+	text-underline-offset: var(--rl-p-ul);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__actions .rooster-lms-button.rooster-lms-button--sm:is(.rooster-lms-button--primary, .rooster-lms-button--outline):is(:hover, :active) {
+	background: none;
+	color: var(--wp--preset--color--accent-text);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__actions .rooster-lms-button.rooster-lms-button--sm:is(.rooster-lms-button--primary, .rooster-lms-button--outline):focus-visible {
+	outline: 2px solid var(--wp--preset--color--fg);
+	outline-offset: 3px;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__actions .rooster-lms-button.rooster-lms-button--sm.rooster-lms-button--primary.is-disabled {
+	color: var(--wp--preset--color--muted);
+	text-decoration: none;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__card {
+	border: 0;
+	border-top: 1px solid var(--wp--preset--color--fg);
+	background: none;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__card > .rooster-lms-card__body {
+	padding: var(--wp--preset--spacing--4) 0 0;
+}
+
+.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live__card .rooster-lms-live__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--2-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--heading);
+}
+
+.rooster-lms-live-sessions.is-design-prospectus > .rooster-lms-notice:only-child {
+	padding: var(--wp--preset--spacing--4) 0;
+	border: 0;
+	border-block: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--rooster--shape--card);
+	background: none;
+	box-shadow: none;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--md);
+}
+
+@container rooster-live-list (min-width: 36rem) {
+
+	.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live-list--list .rooster-lms-live__row {
+		grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+		align-items: center;
+	}
+
+	.rooster-lms-live-sessions.is-design-prospectus .rooster-lms-live-list--list .rooster-lms-live__row > .rooster-lms-live__actions {
+		grid-column: 3;
+		justify-content: flex-end;
+		max-width: 12rem;
+		text-align: end;
+	}
+}

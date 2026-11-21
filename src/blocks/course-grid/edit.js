@@ -1,15 +1,38 @@
 import { __, _x, sprintf } from '@wordpress/i18n';
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
+	CheckboxControl,
 	PanelBody,
 	RangeControl,
 	SelectControl,
+	TextareaControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
 import TermSelect from '../shared/term-select';
 import metadata from './block.json';
+
+/**
+ * The filter groups a key above the courses may show (filterGroups; the Prospectus design draws them as columns), in
+ * their order.
+ *
+ * @return {Array<{value: string, label: string}>} Groups.
+ */
+const keyGroups = () => [
+	{ value: 'category', label: __( 'Category', 'rooster-lms' ) },
+	{ value: 'levels', label: __( 'Level', 'rooster-lms' ) },
+	{ value: 'format', label: __( 'Format', 'rooster-lms' ) },
+	{ value: 'date', label: __( 'Date', 'rooster-lms' ) },
+	{ value: 'location', label: __( 'Location', 'rooster-lms' ) },
+	{ value: 'price', label: __( 'Price', 'rooster-lms' ) },
+	{ value: 'rating', label: __( 'Rating', 'rooster-lms' ) },
+	{ value: 'instructor', label: __( 'Instructor', 'rooster-lms' ) },
+	{ value: 'badge', label: __( 'Badge', 'rooster-lms' ) },
+	{ value: 'availability', label: __( 'Availability', 'rooster-lms' ) },
+	{ value: 'language', label: __( 'Language', 'rooster-lms' ) },
+	{ value: 'duration', label: __( 'Duration', 'rooster-lms' ) },
+];
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -39,7 +62,14 @@ export default function Edit( { attributes, setAttributes } ) {
 		showViewSwitch,
 		showCategory,
 		showSummary,
+		showPager,
+		intro,
+		filterGroups,
+		listDensity,
+		showLessonGroups,
+		leadCourse,
 	} = attributes;
+	const groups = Array.isArray( filterGroups ) ? filterGroups : [];
 	return (
 		<>
 			<InspectorControls>
@@ -67,6 +97,19 @@ export default function Edit( { attributes, setAttributes } ) {
 							}
 						/>
 					) }
+					<TextareaControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Paragraph beside the heading',
+							'rooster-lms'
+						) }
+						help={ __(
+							'A sentence or two about the list; empty: none.',
+							'rooster-lms'
+						) }
+						value={ intro }
+						onChange={ ( value ) => setAttributes( { intro: value } ) }
+					/>
 					<TermSelect
 						taxonomy="rooster_course_category"
 						label={ __( 'Category', 'rooster-lms' ) }
@@ -240,6 +283,11 @@ export default function Edit( { attributes, setAttributes } ) {
 								value: 'arranged',
 								label: __( 'By category order', 'rooster-lms' ),
 							},
+							{
+								// The Academy's prospectus: by department, then by course code.
+								value: 'code',
+								label: __( 'By course code', 'rooster-lms' ),
+							},
 						] }
 						onChange={ ( value ) =>
 							setAttributes( { orderBy: value } )
@@ -382,6 +430,41 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { filtersLayout: value } )
 						}
 					/>
+					{ showFilters && 'top' === filtersLayout && (
+						<fieldset className="rooster-lms-inspector-group">
+							<legend>
+								{ __(
+									'Filter groups above the courses',
+									'rooster-lms'
+								) }
+							</legend>
+							<p className="components-base-control__help">
+								{ __(
+									'In the Prospectus design the filters above the courses are a key of these groups, in this order; none ticked: the groups of Settings, Catalogue filters.',
+									'rooster-lms'
+								) }
+							</p>
+							{ keyGroups().map( ( group ) => (
+								<CheckboxControl
+									__nextHasNoMarginBottom
+									key={ group.value }
+									label={ group.label }
+									checked={ groups.includes( group.value ) }
+									onChange={ ( on ) =>
+										setAttributes( {
+											filterGroups: keyGroups()
+												.map( ( g ) => g.value )
+												.filter( ( g ) =>
+													g === group.value
+														? on
+														: groups.includes( g )
+												),
+										} )
+									}
+								/>
+							) ) }
+						</fieldset>
+					) }
 					<SelectControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -401,10 +484,39 @@ export default function Edit( { attributes, setAttributes } ) {
 							setAttributes( { view: value } )
 						}
 					/>
+					{ 'list' === view && (
+						<SelectControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'List density', 'rooster-lms' ) }
+							help={ __(
+								'In the Prospectus design: every fact of a course, or one line a course.',
+								'rooster-lms'
+							) }
+							value={ listDensity }
+							options={ [
+								{
+									value: 'detailed',
+									label: __( 'Detailed', 'rooster-lms' ),
+								},
+								{
+									value: 'compact',
+									label: __( 'Compact', 'rooster-lms' ),
+								},
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { listDensity: value } )
+							}
+						/>
+					) }
 					<ToggleControl
 						__nextHasNoMarginBottom
 						label={ __(
 							'Let visitors switch between grid and list',
+							'rooster-lms'
+						) }
+						help={ __(
+							'In the Prospectus design: between the detailed and the compact list.',
 							'rooster-lms'
 						) }
 						checked={ showViewSwitch }
@@ -429,6 +541,45 @@ export default function Edit( { attributes, setAttributes } ) {
 						checked={ showSummary }
 						onChange={ ( value ) =>
 							setAttributes( { showSummary: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'Show the pages', 'rooster-lms' ) }
+						help={ __(
+							'Off: only the first page of courses (a chosen selection).',
+							'rooster-lms'
+						) }
+						checked={ showPager }
+						onChange={ ( value ) =>
+							setAttributes( { showPager: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __( 'The first course as the lead', 'rooster-lms' ) }
+						help={ __(
+							'In the Prospectus design: the first course large, two thirds wide, the others beside it, and no pages (the Lead style does the same).',
+							'rooster-lms'
+						) }
+						checked={ leadCourse }
+						onChange={ ( value ) =>
+							setAttributes( { leadCourse: value } )
+						}
+					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Show the lead course’s lesson groups',
+							'rooster-lms'
+						) }
+						help={ __(
+							'With the Lead style in the Prospectus design: the course’s sections with their lessons, beside its summary.',
+							'rooster-lms'
+						) }
+						checked={ showLessonGroups }
+						onChange={ ( value ) =>
+							setAttributes( { showLessonGroups: value } )
 						}
 					/>
 				</PanelBody>

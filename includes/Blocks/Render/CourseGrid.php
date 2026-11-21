@@ -16,6 +16,7 @@ use RoosterLMS\Content\CatalogueQuery;
 use RoosterLMS\Core\Settings;
 use RoosterLMS\Display\Catalogue;
 use RoosterLMS\Display\CataloguePanel;
+use RoosterLMS\Display\CatalogueProspectus;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Enrolment\EnrolmentStatus;
 use RoosterLMS\I18n\Format;
@@ -34,7 +35,9 @@ final class CourseGrid {
 
 	public const MODULE = 'rooster-lms-course-grid-view-script-module';
 
-	private const ORDERS = array( 'newest', 'oldest', 'title', 'category', 'popularity', 'featured', 'rating', 'arranged' );
+	private const ORDERS = array( 'newest', 'oldest', 'title', 'category', 'popularity', 'featured', 'rating', 'arranged', 'code' );
+
+	public const KEY_GROUPS = array( 'category', 'levels', 'format', 'date', 'location', 'price', 'rating', 'instructor', 'badge', 'availability', 'language', 'duration' );
 
 	public const CARD_STYLES = array( 'classic', 'overlay', 'feature' );
 
@@ -67,11 +70,32 @@ final class CourseGrid {
 			'showViewSwitch'       => ! isset( $attributes['showViewSwitch'] ) || (bool) $attributes['showViewSwitch'],
 			'showCategory'         => ! isset( $attributes['showCategory'] ) || (bool) $attributes['showCategory'],
 			'showSummary'          => ! isset( $attributes['showSummary'] ) || (bool) $attributes['showSummary'],
+			'showPager'            => ! isset( $attributes['showPager'] ) || (bool) $attributes['showPager'],
+			'intro'                => isset( $attributes['intro'] ) && is_string( $attributes['intro'] ) ? sanitize_textarea_field( $attributes['intro'] ) : '',
+			'filterGroups'         => self::filter_groups( $attributes['filterGroups'] ?? array() ),
+			'listDensity'          => isset( $attributes['listDensity'] ) && 'compact' === $attributes['listDensity'] ? 'compact' : 'detailed',
+			'showLessonGroups'     => ! isset( $attributes['showLessonGroups'] ) || (bool) $attributes['showLessonGroups'],
+			'leadCourse'           => ! empty( $attributes['leadCourse'] ),
+			'lead'                 => ! empty( $attributes['leadCourse'] ) || ( isset( $attributes['className'] ) && is_string( $attributes['className'] ) && 1 === preg_match( '/(^|\s)is-style-lead(\s|$)/', $attributes['className'] ) ),
 		);
+	}
+
+	public static function filter_groups( $groups ): array {
+		$out = array();
+		foreach ( is_array( $groups ) ? $groups : ( is_string( $groups ) ? explode( ',', $groups ) : array() ) as $group ) {
+			$group = is_string( $group ) ? trim( $group ) : $group;
+			$group = is_string( $group ) ? sanitize_key( $group ) : '';
+			$group = CataloguePanel::PANEL_KEYS[ $group ] ?? $group;
+			if ( in_array( $group, self::KEY_GROUPS, true ) && ! in_array( $group, $out, true ) ) {
+				$out[] = $group;
+			}
+		}
+		return $out;
 	}
 
 	public static function render( array $attributes, string $content = '', ?\WP_Block $block = null ): string {
 		unset( $content );
+		$prospectus = 'prospectus' === \RoosterLMS\UI\Design::block( 'course-grid' );
 		$attributes = self::attributes( $attributes );
 		$user_id    = get_current_user_id();
 		$style      = '--rooster-lms-columns:' . $attributes['columns'];
@@ -99,6 +123,8 @@ final class CourseGrid {
 		$current  = null;
 		$carousel = 'carousel' === $attributes['layout'];
 		$panel     = 'side' === $attributes['filtersLayout'] && $attributes['showFilters'] && ! $carousel && $related <= 0;
+		$key       = $prospectus && ! $panel && $attributes['showFilters'] && ! $carousel && $related <= 0;
+		$grouped   = $panel || $key;
 		$p_cats    = array();
 		$p_levels  = array();
 		$p_avail   = '';
@@ -108,9 +134,9 @@ final class CourseGrid {
 			'availability' => false,
 		);
 		$chosen    = array();
-		if ( $panel ) {
+		if ( $grouped ) {
 			$repo->tree( CategoryTaxonomy::COURSE );
-			$groups    = self::panel_groups( $attributes['showLevels'] );
+			$groups    = $key && array() !== $attributes['filterGroups'] ? self::key_groups( $attributes['filterGroups'] ) : self::panel_groups( $attributes['showLevels'] );
 			$p_cats    = CataloguePanel::picked_categories( $own );
 			$p_levels  = $groups['levels'] ? Catalogue::picked_levels() : array();
 			$p_avail   = $groups['availability'] ? Request::availability() : '';
@@ -136,14 +162,14 @@ final class CourseGrid {
 			$order = Request::sort();
 		}
 		$page = $related > 0 || $carousel ? 1 : Request::page();
-		$s1 = $related <= 0 && $attributes['showFilters'] && ! $panel ? \RoosterLMS\S1b\Catalogue::from_request() : array(
+		$s1 = $related <= 0 && $attributes['showFilters'] && ! $grouped ? \RoosterLMS\S1b\Catalogue::from_request() : array(
 			'delivery' => $chosen['format'] ?? '',
 			'month'    => $chosen['date'] ?? '',
 			'city'     => $chosen['location'] ?? '',
 		);
 		$search = $related <= 0 && ( $attributes['showFilters'] || $attributes['showSearch'] ) ? Request::search() : '';
-		$levels    = $panel ? $groups['levels'] : $related <= 0 && $attributes['showFilters'] && ( $attributes['showLevels'] || in_array( 'level', (array) Settings::get( 'catalogue_filters' ), true ) );
-		$level     = $levels && ! $panel ? Catalogue::picked_level() : 0;
+		$levels    = $grouped ? (bool) $groups['levels'] : $related <= 0 && $attributes['showFilters'] && ( $attributes['showLevels'] || in_array( 'level', (array) Settings::get( 'catalogue_filters' ), true ) );
+		$level     = $levels && ! $grouped ? Catalogue::picked_level() : 0;
 		$effective = CataloguePanel::effective( $p_cats );
 		$result    = Services::course_catalogue()->page(
 			$user_id,
@@ -172,20 +198,28 @@ final class CourseGrid {
 				(int) ( $chosen['rating'] ?? 0 ),
 				$chosen['instructor'] ?? array(),
 				$chosen['badge'] ?? array(),
-				array_keys( array_filter( array_intersect_key( $groups, array_flip( \RoosterLMS\Content\CatalogueGroups::SLUGS ) ) ) )
+				array_keys( array_filter( array_intersect_key( $groups, array_flip( \RoosterLMS\Content\CatalogueGroups::SLUGS ) ) ) ),
+				$chosen['language'] ?? array(),
+				$chosen['duration'] ?? array()
 			)
 		);
 		$extra     = array(
 			'style'      => $style,
 			'data-order' => $result->order,
 		);
-		$catalogue = ! $carousel && $related <= 0 && ( $panel || $attributes['showSearch'] || $attributes['showSort'] );
+		$catalogue = ! $carousel && $related <= 0 && ( $panel || $key || $attributes['showSearch'] || $attributes['showSort'] );
 		$switch    = $catalogue && $attributes['showViewSwitch'];
-		$view      = $carousel ? 'grid' : ( $switch ? CataloguePanel::view( $attributes['view'] ) : $attributes['view'] );
+		$view      = $carousel ? 'grid' : ( $switch && ! $prospectus ? CataloguePanel::view( $attributes['view'] ) : $attributes['view'] );
+		$index     = $prospectus && 'list' === $view && ! $carousel;
+		$plates    = $prospectus && 'grid' === $view && ! $carousel;
+		$density   = $index ? ( $switch ? CatalogueProspectus::density( $attributes['listDensity'] ) : $attributes['listDensity'] ) : '';
+		$list_id   = $index ? wp_unique_id( 'rooster-lms-index-' ) : '';
 		$dock      = $panel ? \RoosterLMS\UI\Dock::attributes( \RoosterLMS\UI\Dock::NAV ) : array();
 		$facets    = '';
 		if ( $panel ) {
 			$facets = CataloguePanel::panel( $result, $own, $p_cats, $p_levels, $p_avail, $groups, $lang, $chosen, $dock['data-rl-dock-layout'] );
+		} elseif ( $key ) {
+			$facets = CataloguePanel::key( $result, $own, $p_cats, $p_levels, $p_avail, $groups, $lang, $chosen, function_exists( 'rooster_device_class' ) && 'mobile' === rooster_device_class(), $list_id );
 		} elseif ( $attributes['showFilters'] ) {
 			$facets = self::facets( $result, $current, $lang ) . ( $levels ? Catalogue::level_facet( $result, $level ) : '' ) . \RoosterLMS\S1b\Catalogue::form( $s1 );
 		}
@@ -201,6 +235,12 @@ final class CourseGrid {
 		}
 		if ( 'list' === $view && ! $side ) {
 			$classes[] = 'is-view-list';
+		}
+		if ( $index ) {
+			$classes[] = 'is-index';
+		}
+		if ( $attributes['leadCourse'] && ! $carousel ) {
+			$classes[] = 'is-style-lead';
 		}
 		if ( 'classic' !== $attributes['cardStyle'] ) {
 			$classes[] = 'is-card-' . $attributes['cardStyle'];
@@ -245,7 +285,12 @@ final class CourseGrid {
 		if ( $related > 0 ) {
 			$rows = array_slice( array_values( array_filter( $rows, static fn( $row ): bool => $row->course_id !== $related ) ), 0, $attributes['perPage'] );
 		}
-		$end = ( $attributes['showSort'] ? self::sort_form( $order, $category > 0 ) : '' ) . ( $switch ? CataloguePanel::view_switch( $view, $attributes['view'] ) : '' );
+		$end = ( $attributes['showSort'] ? self::sort_form( $order, $category > 0, $prospectus ) : '' );
+		if ( $prospectus ) {
+			$end .= ( $switch && $index ? CatalogueProspectus::density_switch( $density, $attributes['listDensity'] ) : '' ) . ( $catalogue ? CatalogueProspectus::count( $result->total ) : '' );
+		} elseif ( $switch ) {
+			$end .= CataloguePanel::view_switch( $view, $attributes['view'] );
+		}
 		if ( $side ) {
 			$panel_id = wp_unique_id( 'rooster-lms-filters-' );
 			$facets   = (string) preg_replace( '#^<aside\b([^>]*)>#', '<aside$1 id="' . esc_attr( $panel_id ) . '">', $facets, 1 );
@@ -258,21 +303,29 @@ final class CourseGrid {
 						: __( 'Filters', 'rooster-lms' )
 				) . '</a>' . $end;
 		}
-		$start   = $attributes['showSearch'] ? self::search_form( $search ) : '';
-		$toolbar = '' === $start . $end ? '' : '<div class="rooster-lms-catalogue-toolbar">' . $start . ( '' !== $end ? '<div class="rooster-lms-catalogue-toolbar__end">' . $end . '</div>' : '' ) . '</div>';
+		$start   = $attributes['showSearch'] ? self::search_form( $search, $prospectus ) : '';
+		$toolbar = '' === $start . $end ? '' : '<div class="rooster-lms-catalogue-toolbar">' . $start . ( '' !== $end ? ( $prospectus ? $end : '<div class="rooster-lms-catalogue-toolbar__end">' . $end . '</div>' ) : '' ) . '</div>';
 		if ( '' !== $toolbar ) {
 			Assets::enqueue_front();
 		}
-		$open  = $side
-			? '<div ' . $wrapper . '>' . $facets . '<div class="rooster-lms-course-grid__main' . ( 'list' === $view ? ' is-view-list' : '' ) . '"' . ( $live ? ' data-wp-interactive="' . self::STORE . '" data-wp-router-region="' . esc_attr( $region ) . '-main"' : '' ) . '>' . $toolbar
-			: '<div ' . $wrapper . '>' . $toolbar . $facets;
+		$title = $attributes['showHeading'] ? ( '' !== $attributes['heading'] ? $attributes['heading'] : ( $related > 0 ? __( 'Related courses', 'rooster-lms' ) : '' ) ) : '';
+		$head  = ( '' !== $title ? '<h2 class="rooster-lms-course-grid__heading">' . esc_html( $title ) . '</h2>' : '' )
+			. ( '' !== $attributes['intro'] ? '<p class="rooster-lms-course-grid__intro">' . esc_html( $attributes['intro'] ) . '</p>' : '' );
+		if ( $side ) {
+			$open = '<div ' . $wrapper . '>' . $facets . '<div class="rooster-lms-course-grid__main' . ( 'list' === $view ? ' is-view-list' : '' ) . '"' . ( $live ? ' data-wp-interactive="' . self::STORE . '" data-wp-router-region="' . esc_attr( $region ) . '-main"' : '' ) . '>' . $toolbar;
+		} elseif ( $prospectus ) {
+			$open = '<div ' . $wrapper . '>' . ( '' !== $head ? '<div class="rooster-lms-course-grid__head">' . $head . '</div>' : '' ) . $facets . $toolbar;
+			$head = '';
+		} else {
+			$open = '<div ' . $wrapper . '>' . $toolbar . $facets;
+		}
 		$close = $side ? EarlyScripts::after( '</div></div>', self::FILTERS_SCRIPT ) : '</div>';
 		if ( array() === $rows && $related > 0 ) {
 			return \RoosterLMS\Display\View::editor_empty( 'course-grid', $block, __( 'No related courses.', 'rooster-lms' ) );
 		}
-		if ( $attributes['showHeading'] ) {
-			$title = '' !== $attributes['heading'] ? $attributes['heading'] : ( $related > 0 ? __( 'Related courses', 'rooster-lms' ) : '' );
-			$open .= '' !== $title ? '<h2 class="rooster-lms-course-grid__heading">' . esc_html( $title ) . '</h2>' : '';
+		$open .= $head;
+		if ( array() === $rows && $index && $catalogue ) {
+			return $open . CatalogueProspectus::empty_state( $search, (int) $attributes['headingLevel'] ) . $close;
 		}
 		if ( array() === $rows ) {
 			$none = '' !== $search
@@ -294,7 +347,12 @@ final class CourseGrid {
 		}
 		$n          = PathMarkup::instance();
 		$cards      = '';
-		$principals = $attributes['showInstructor'] ? self::principals( $rows ) : array();
+		$principals = $attributes['showInstructor'] && ! $index && ! $plates ? self::principals( $rows, ! $prospectus ) : array();
+		$teachers   = $attributes['showInstructor'] && ( $index || $plates ) ? CatalogueProspectus::teachers( $rows ) : array();
+		$facts      = $index || $plates ? CatalogueProspectus::facts( $rows ) : array();
+		$depts      = $index && 'code' === $result->order ? CatalogueProspectus::departments( $rows, $lang ) : array();
+		$lead_parts = $plates && $attributes['lead'] && $attributes['showLessonGroups'] && isset( $rows[0] ) && 1 === $page ? CatalogueProspectus::sections( (int) $rows[0]->course_id ) : array();
+		$last_dept  = -1;
 		$badges = \RoosterLMS\S1b\Catalogue::badges( array_map( static fn( $row ): int => (int) $row->course_id, $rows ) );
 		$labels = $attributes['showBadges'] ? Catalogue::badge_labels( $rows ) : array();
 		$classic = 'classic' === $attributes['cardStyle'] && ! $carousel;
@@ -309,8 +367,9 @@ final class CourseGrid {
 			Assets::enqueue_front();
 		}
 		$listing = 'list' === $view;
-		$prices  = $classic || $listing ? CataloguePanel::prices( $rows ) : array();
-		$bylines = $listing ? CataloguePanel::bylines( $rows ) : array();
+		$index   = $listing && $prospectus;
+		$prices  = $classic || $listing || $plates ? CataloguePanel::prices( $rows ) : array();
+		$bylines = $listing && ! $index ? CataloguePanel::bylines( $rows ) : array();
 		$scoped = $attributes['showProgress'] ? Services::progress_repo()->scoped()->for_learner( $user_id, array_map( static fn( $row ): int => (int) $row->course_id, array_filter( $rows, static fn( $row ): bool => EnrolmentStatus::ACTIVE === $row->enrolment_status && null !== $row->progress_status ) ) ) : array();
 		$first_row = 'related' !== $attributes['show'] && CardImage::lead() ? ( $listing ? 1 : $attributes['columns'] ) : 0;
 		$at        = 0;
@@ -330,8 +389,10 @@ final class CourseGrid {
 			if ( null !== $row->learners ) {
 				$attrs .= ' data-learners="' . esc_attr( (string) $row->learners ) . '"';
 			}
-			$image = null === $row->thumbnail_id ? '' : '<a class="rooster-lms-card__image" href="' . esc_url( $row->url ) . '" tabindex="-1" aria-hidden="true">'
+			$lead  = $plates && $attributes['lead'] && 0 === $at && 1 === $page;
+			$image = $index || $plates || null === $row->thumbnail_id ? '' : '<a class="rooster-lms-card__image" href="' . esc_url( $row->url ) . '" tabindex="-1" aria-hidden="true">'
 				. CardImage::html( $row->thumbnail_id, 'medium_large', $at, $first_row ) . '</a>';
+			$picture = $plates && null !== $row->thumbnail_id ? CardImage::html( $row->thumbnail_id, $lead ? 'large' : 'medium_large', $at, $first_row ) : '';
 			++$at;
 			$category = $attributes['showCategory'] && 'feature' !== $attributes['cardStyle'] ? CataloguePanel::category( $row ) : '';
 			$title    = '<h' . (int) $attributes['headingLevel'] . ' class="rooster-lms-card__title"><a href="' . esc_url( $row->url ) . '"' . $desc . '>' . esc_html( $row->title ) . '</a></h' . (int) $attributes['headingLevel'] . '>';
@@ -344,7 +405,22 @@ final class CourseGrid {
 			$bar = $attributes['showProgress'] && $enrolled && ( ! isset( $scoped[ $row->course_id ] ) || $scoped[ $row->course_id ]->counts() )
 				? Markup::bar( isset( $scoped[ $row->course_id ] ) ? $scoped[ $row->course_id ]->percent() : $row->percent )
 				: '';
-			if ( $listing ) {
+			if ( $index ) {
+				if ( array() !== $depts || 'code' === $result->order ) {
+					$dept = $depts[ $row->course_id ] ?? array(
+						'id'   => 0,
+						'name' => __( 'Other courses', 'rooster-lms' ),
+						'lang' => '',
+					);
+					if ( $dept['id'] !== $last_dept && ( $dept['id'] > 0 || $last_dept > 0 ) ) {
+						$cards .= CatalogueProspectus::department_row( $dept, $row->code, $lang );
+					}
+					$last_dept = $dept['id'];
+				}
+				$card = CatalogueProspectus::row( $row, $title, $teachers[ $row->course_id ] ?? '', CatalogueProspectus::flags( $row, $labels, $attributes['showBadges'] ) . $lock, $facts[ $row->course_id ] ?? array(), $level_l, CatalogueProspectus::access( $row, $prices ), $bar, $attributes['showWishlist'] ? Catalogue::heart( $row ) : '' );
+			} elseif ( $plates ) {
+				$card = CatalogueProspectus::plate( $row, $title, $picture, $teachers[ $row->course_id ] ?? '', $facts[ $row->course_id ] ?? array(), $lead, $lead ? $lead_parts : array(), CatalogueProspectus::access( $row, $prices ), $bar, CatalogueProspectus::flags( $row, $labels, $attributes['showBadges'] ) . $lock );
+			} elseif ( $listing ) {
 				$card = '<div class="rooster-lms-card__media">' . $image
 					. '<p class="rooster-lms-card__preview"><a class="rooster-lms-button rooster-lms-button--primary wp-element-button" href="' . esc_url( $row->url ) . '">' . esc_html__( 'Preview this course', 'rooster-lms' ) . '</a></p></div>'
 					. '<div class="rooster-lms-card__body">' . $category . $title . $pills . $rating . $meta . $excerpt . $learners . $bar . $lock
@@ -360,7 +436,8 @@ final class CourseGrid {
 					. ( $classic ? CataloguePanel::footer( $row, $access ) : '' )
 					. ( $summary ? CataloguePanel::summary( $row, $meta, $access, $attributes['showWishlist'] ) : '' );
 			}
-			$cards .= '<li class="rooster-lms-card"' . $attrs . ( '' !== $lock ? ' data-locked="true"' : '' ) . '>' . $card . '</li>';
+			$kind   = $index ? ' rooster-lms-index__row' : ( $plates ? ' rooster-lms-plate' . ( $lead ? ' rooster-lms-plate--lead' : '' ) : '' );
+			$cards .= '<li class="rooster-lms-card' . $kind . '"' . $attrs . ( '' !== $lock ? ' data-locked="true"' : '' ) . '>' . $card . '</li>';
 		}
 		if ( $carousel ) {
 			Assets::enqueue_front();
@@ -372,11 +449,13 @@ final class CourseGrid {
 				. '<button type="button" class="rooster-lms-carousel__next" aria-controls="' . esc_attr( $list ) . '"><span aria-hidden="true">&rsaquo;</span><span class="screen-reader-text">' . esc_html__( 'Next courses', 'rooster-lms' ) . '</span></button>'
 				. '</div><ul class="rooster-lms-course-grid__list rooster-lms-course-grid__list--carousel" id="' . esc_attr( $list ) . '" tabindex="0" aria-label="' . esc_attr__( 'Courses', 'rooster-lms' ) . '">' . $cards . '</ul>' . $close;
 		}
-		return $open . '<ul class="rooster-lms-course-grid__list"' . ( $summary ? ' data-rl-summaries' : '' ) . ( $live ? ' data-wp-class--is-busy="state.busy"' : '' ) . '>' . $cards . '</ul>'
-			. ( $related > 0 ? '' : Markup::pager( $page, $result->pages ) ) . $close;
+		$list = '<ul class="rooster-lms-course-grid__list"' . ( $summary ? ' data-rl-summaries' : '' ) . ( $live ? ' data-wp-class--is-busy="state.busy"' : '' )
+			. ( $index ? ' id="' . esc_attr( $list_id ) . '" data-density="' . esc_attr( $density ) . '"' : '' ) . '>' . $cards . '</ul>';
+		$pager = $related > 0 || ! $attributes['showPager'] || ( $plates && $attributes['lead'] ) ? '' : ( $index ? CatalogueProspectus::more( count( $rows ), $result->total, $page, $result->pages ) : Markup::pager( $page, $result->pages ) );
+		return $open . ( $index ? '<div class="rooster-lms-index__body">' . CatalogueProspectus::columns() . $list . '</div>' : $list ) . $pager . $close;
 	}
 
-	private static function principals( array $rows ): array {
+	private static function principals( array $rows, bool $picture = true ): array {
 		$ids = array();
 		foreach ( $rows as $row ) {
 			$ids[] = (int) $row->course_id;
@@ -395,7 +474,7 @@ final class CourseGrid {
 		foreach ( $staff as $course_id => $list ) {
 			$user = get_userdata( (int) $list[0] );
 			if ( $user instanceof \WP_User ) {
-				$out[ (int) $course_id ] = '<p class="rooster-lms-card__instructor">' . \RoosterLMS\Persons\Render\StaffLine::picture( $user->ID, 24, 'rooster-lms-card__avatar', $profiles )
+				$out[ (int) $course_id ] = '<p class="rooster-lms-card__instructor">' . ( $picture ? \RoosterLMS\Persons\Render\StaffLine::picture( $user->ID, 24, 'rooster-lms-card__avatar', $profiles ) : '' )
 					. '<span>' . \RoosterLMS\Persons\Render\StaffLine::name( $user, $profiles ) . '</span></p>';
 			}
 		}
@@ -442,7 +521,7 @@ final class CourseGrid {
 		return '<nav class="rooster-lms-facets" aria-label="' . esc_attr__( 'Categories', 'rooster-lms' ) . '"><ul>' . $items . '</ul></nav>';
 	}
 
-	private static function search_form( string $search ): string {
+	private static function search_form( string $search, bool $prospectus = false ): string {
 		$id     = wp_unique_id( 'rooster-lms-archive-search-' );
 		$hidden = '';
 		foreach ( Request::view_args() as $key => $value ) {
@@ -452,6 +531,13 @@ final class CourseGrid {
 			$hidden .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 		}
 		$hidden .= CataloguePanel::hidden_lists( array( 'rl_page' ) );
+		if ( $prospectus ) {
+			$clear = '' !== $search ? '<a class="rooster-lms-archive-search__clear rooster-lms-catalogue-reset" href="' . esc_url( Request::url( array(), array( 'search', 'rl_page' ) ) ) . '">' . esc_html__( 'Clear', 'rooster-lms' ) . '<span class="screen-reader-text"> ' . esc_html__( 'the search', 'rooster-lms' ) . '</span></a>' : '';
+			return '<form class="rooster-lms-archive-search" role="search" method="get" action="' . esc_url( Request::base() ) . '" aria-label="' . esc_attr__( 'Search courses', 'rooster-lms' ) . '">' . $hidden
+				. '<label class="rooster-lms-archive-search__label" for="' . esc_attr( $id ) . '">' . esc_html__( 'Search', 'rooster-lms' ) . '</label>'
+				. '<input class="rooster-lms-input" type="search" id="' . esc_attr( $id ) . '" name="search" maxlength="100" value="' . esc_attr( $search ) . '" placeholder="' . esc_attr__( 'A course or a code', 'rooster-lms' ) . '" autocomplete="off" enterkeyhint="search">'
+				. $clear . '</form>';
+		}
 		$clear = '';
 		if ( '' !== $search ) {
 			$clear = '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-archive-search__clear" href="' . esc_url( Request::url( array(), array( 'search', 'rl_page' ) ) ) . '">'
@@ -469,7 +555,7 @@ final class CourseGrid {
 			. '</form>';
 	}
 
-	private static function sort_form( string $order, bool $has_category ): string {
+	private static function sort_form( string $order, bool $has_category, bool $codes = false ): string {
 		$options = array(
 			'newest'     => __( 'Newest first', 'rooster-lms' ),
 			'oldest'     => __( 'Oldest first', 'rooster-lms' ),
@@ -485,6 +571,9 @@ final class CourseGrid {
 		}
 		if ( 'arranged' === $order ) {
 			$options = array( 'arranged' => __( 'By category order', 'rooster-lms' ) ) + $options;
+		}
+		if ( $codes || 'code' === $order ) {
+			$options = array( 'code' => __( 'Course code', 'rooster-lms' ) ) + $options;
 		}
 		$id     = wp_unique_id( 'rooster-lms-sort-' );
 		$hidden = '';
@@ -520,6 +609,14 @@ final class CourseGrid {
 		return $out;
 	}
 
+	private static function key_groups( array $names ): array {
+		$out = array_fill_keys( $names, true );
+		return $out + array(
+			'levels'       => false,
+			'availability' => false,
+		);
+	}
+
 	private static function chosen( array $groups ): array {
 		$out = array();
 		if ( ! empty( $groups['format'] ) ) {
@@ -543,6 +640,12 @@ final class CourseGrid {
 		}
 		if ( ! empty( $groups['badge'] ) ) {
 			$out['badge'] = Request::ints( 'rl_badge' );
+		}
+		if ( ! empty( $groups['language'] ) ) {
+			$out['language'] = \RoosterLMS\Content\CatalogueGroups::languages( Request::texts( 'rl_lang' ) );
+		}
+		if ( ! empty( $groups['duration'] ) ) {
+			$out['duration'] = \RoosterLMS\Content\CatalogueGroups::lengths( Request::keys( 'rl_length' ) );
 		}
 		return $out;
 	}

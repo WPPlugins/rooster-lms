@@ -69,10 +69,20 @@ final class Query {
 		'types'      => array(),
 	);
 
+	private array $course_counts = array();
+
 	public function __construct( string $lang = '', string $today = '' ) {
 		$this->lang       = '' !== $lang ? $lang : Names::display_language();
 		$this->is_default = Names::default_language() === $this->lang;
 		$this->today      = '' !== $today ? $today : Clock::site_today();
+	}
+
+	public function load_course_counts( array $ids ): void {
+		$this->course_counts = \RoosterLMS\Persons\CourseTeachers::counts( $ids ) + $this->course_counts;
+	}
+
+	public function course_count( int $id ): int {
+		return $this->course_counts[ $id ] ?? 0;
 	}
 
 	public static function source( array $a, string $block ): string {

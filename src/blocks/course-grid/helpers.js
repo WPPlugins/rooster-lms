@@ -7,9 +7,13 @@
 export const FORMS =
 	'.rooster-lms-archive-search, .rooster-lms-sort, .rooster-lms-catalogue-filters, .rooster-lms-course-grid__s1-filters';
 
-/** Where a link changes the results: the grid / list switch, the pages, the category pills, the panel ("Reset all"). */
+/**
+ * Where a link changes the results: the grid / list switch (Prospectus's density switch), the pages, the category pills,
+ * the panel ("Reset all"), and Prospectus's resets (.rooster-lms-catalogue-reset: "Clear the search and filters" of
+ * its empty result, "Clear" of its search).
+ */
 export const LINKS =
-	'.rooster-lms-view-switch, .rooster-lms-pager, .rooster-lms-facets, .rooster-lms-catalogue-filters';
+	'.rooster-lms-view-switch, .rooster-lms-pager, .rooster-lms-facets, .rooster-lms-catalogue-filters, .rooster-lms-catalogue-reset';
 
 /**
  * Whether an address is this page with other arguments (the only navigations done in place).

@@ -6,7 +6,7 @@
 	"title": "Course grid",
 	"category": "rooster-lms",
 	"icon": "grid-view",
-	"description": "Courses the visitor can see, optionally from one category, with category filters, sorting and progress.",
+	"description": "Courses the visitor can see, optionally from one category, as cards or a list, with filters, a search, sorting and progress. In the Prospectus design: plates (a lead course with its lesson groups) or an index (course codes, a key of filters, departments).",
 	"keywords": [
 		"courses",
 		"catalogue",
@@ -54,7 +54,8 @@
 				"popularity",
 				"featured",
 				"rating",
-				"arranged"
+				"arranged",
+				"code"
 			],
 			"default": "newest"
 		},
@@ -159,6 +160,51 @@
 		"showSummary": {
 			"type": "boolean",
 			"default": true
+		},
+		"showPager": {
+			"type": "boolean",
+			"default": true
+		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"filterGroups": {
+			"type": "array",
+			"items": {
+				"type": "string",
+				"enum": [
+					"category",
+					"levels",
+					"format",
+					"date",
+					"location",
+					"price",
+					"rating",
+					"instructor",
+					"badge",
+					"availability",
+					"language",
+					"duration"
+				]
+			},
+			"default": []
+		},
+		"listDensity": {
+			"type": "string",
+			"enum": [
+				"detailed",
+				"compact"
+			],
+			"default": "detailed"
+		},
+		"showLessonGroups": {
+			"type": "boolean",
+			"default": true
+		},
+		"leadCourse": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/catalogue-masthead",
+  "version": "0.1.0",
+  "title": "Catalogue masthead",
+  "category": "rooster-lms",
+  "icon": "cover-image",
+  "description": "The course catalogue's cover: its title as the page's main heading, a lead paragraph, the term's facts (dates, enrolment, languages, places) and a wide photograph. The words and the photograph are the site's: edit them here and every catalogue masthead shows them. On a course category's page it shows that category.",
+  "keywords": [
+    "masthead",
+    "cover",
+    "catalogue",
+    "courses",
+    "term",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "headingLevel": {
+      "type": "number",
+      "default": 1
+    },
+    "showLead": {
+      "type": "boolean",
+      "default": true
+    },
+    "showFacts": {
+      "type": "boolean",
+      "default": true
+    },
+    "showImage": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base"
+  ]
+}

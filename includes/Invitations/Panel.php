@@ -37,6 +37,9 @@ final class Panel {
 	public static function enqueue(): void {
 		wp_enqueue_script( self::SCRIPT, plugins_url( 'assets/ui/invitations.js', ROOSTER_LMS_FILE ), array( Assets::ask() ), ROOSTER_LMS_VERSION, true );
 		Assets::enqueue_table( 'rest' );
+		if ( \RoosterLMS\UI\Ui::chrome() && function_exists( 'rooster_admin_table_assets' ) ) {
+			rooster_admin_table_assets();
+		}
 	}
 
 	public static function html( int $course_id, int $unit_id, bool $admin, array $opts = array() ): string {

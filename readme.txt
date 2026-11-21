@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,17 +135,19 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * Account `[rooster_lms_account]` (`section`)
 * Account menu `[rooster_lms_account_menu]`
 * Assignment `[rooster_lms_assignment]`
+* Catalogue masthead `[rooster_lms_catalogue_masthead]` (`heading_level`, 1 by default: the page's main heading; `show_lead`, `show_facts`, `show_image`): the course catalogue's cover, its title, lead, facts (the term's dates, enrolment, languages, places) and photograph, the site's own words edited in the block; on a course category's page that category's name, description and picture
 * Category grid `[rooster_lms_categories]`
 * Category list `[rooster_lms_category_list]`
 * Certificate verification `[rooster_lms_certificate_verify]`
 * Coming soon `[rooster_lms_coming_soon]`
 * Committees `[rooster_lms_person_groups]`
-* Course breadcrumbs `[rooster_lms_breadcrumbs]` (`post`, or `term` and `taxonomy`: the path to any post, product, page or term)
+* Continue learning `[rooster_lms_continue_learning]` (`course`, `progress`, `my_courses`): for a signed-in learner, the course opened last, the next lesson and a Resume button; nothing for a guest
+* Course breadcrumbs `[rooster_lms_breadcrumbs]` (`post`, or `term` and `taxonomy`: the path to any post, product, page or term; `home_label` and `home_url`: the first step's words and address, e.g. Academy)
 * Course details `[rooster_lms_course_details]`
 * Course facts `[rooster_lms_course_header]`
 * Course feedback `[rooster_lms_feedback]`
 * Course files `[rooster_lms_course_files]`
-* Course grid `[rooster_lms_courses]` (`category`, `subcategories`, `filters`, `sort`, `levels`, `show="saved"`)
+* Course grid `[rooster_lms_courses]` (`category`, `subcategories`, `filters`, `sort`, `levels`, `show="saved"`, `orderby="code"`, `view`, `search`, `filters_layout`, `filter_groups="category,levels,format,price,language,duration"`, `density="compact"`, `pager`, `intro`, `lead`, `lesson_groups`); in the Prospectus design its grid is plates (a lead course with its lesson groups) and its list an index of courses with their codes, a key of filters and departments
 * Course intro video `[rooster_lms_course_intro]`
 * Course meta `[rooster_lms_course_meta]`
 * Course outline `[rooster_lms_course_outline]`
@@ -160,6 +162,7 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * FAQ `[rooster_lms_faq]`
 * Grading queue `[rooster_lms_grading_queue]`
 * Interactive content (H5P) `[rooster_lms_h5p]` (`content`, `counts_for_completion`)
+* Learning path `[rooster_lms_learning_path]` (`plan`, a plan ID, 0: the first one-off plan for individuals with two or more courses; `button_label`, `heading_level`, `show_image`, `show_verify`): the plan's courses as numbered steps (code, level, lessons, length, and the price or the learner's progress), the path's text and photograph, the certificate check, and the plan's price beside the sum of its courses with its button
 * Lesson media `[rooster_lms_lesson_media]`
 * Lesson Q&A `[rooster_lms_lesson_qa]`
 * Live lesson `[rooster_lms_live_lesson]`
@@ -185,14 +188,14 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * Organisation registration fields `[rooster_lms_org_registration_fields]`
 * Organisation structure `[rooster_lms_org_structure]`; "Organisation structure (previous block)" and `[rooster_lms_org_locations]` are its former name, kept for existing pages
 * Person `[rooster_lms_person]`
-* Persons `[rooster_lms_persons]`
+* Persons `[rooster_lms_persons]` (`intro`, words beside the heading; `show_courses`, how many courses each person teaches, linked to their page)
 * Plans grid `[rooster_lms_plans]`
 * Points leaderboard `[rooster_lms_leaderboard]`
 * Question: inside a quiz, or on any other page as a practice question with Check (block only)
 * Quiz `[rooster_lms_quiz]`
 * Registration form `[rooster_lms_register]` (`form`)
 * Stimulus: a case that the quiz questions after it refer to (block only)
-* Upcoming events `[rooster_lms_events]` (`view` grid, list or calendar; `apply_on_change` filters as each choice is made; with Add to calendar and the feed `/rooster-lms/events.ics`)
+* Upcoming events `[rooster_lms_events]` (`view` grid, list or calendar; `apply_on_change` filters as each choice is made; `intro`, `link_text`, `link_url` and `image_id` for words, a link and a picture beside the heading; with Add to calendar and the feed `/rooster-lms/events.ics`; in the Prospectus design the list is a timetable: day, session, time, room, teacher, seats, fee and one action)
 * Upcoming live sessions `[rooster_lms_live_sessions]` (`scope`; `mode=series`, the next lesson of a series)
 
 `[lms_company_portal]`, `[om_latest_conference]` and eRoom's `[stm_*]` shortcodes are compatibility aliases, registered only after migrating from LMS Registration Manager / Student Enroller / eRoom, and never while that plugin is active.
@@ -397,6 +400,12 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.2.2 =
+* New: the blocks Catalogue masthead, Learning path and Continue learning, each with its shortcode and Elementor widget.
+* New: a course code and length; the course grid sorts by code, searches codes and filters by language and duration.
+* Improved: the events and persons blocks take an introduction, a link and a picture; the breadcrumbs take your own home link.
+* Improved: the Greek translation is complete. The shared admin library is updated to 0.101.0.
+
 = 2.2.1 =
 * Improved: a direct link to a Rooster LMS admin screen opens its menu and marks the screen in it.
 * Improved: the admin filters that pick several values offer "Select all shown" and "Clear" under their search box, each chosen value has its own remove button, and long lists are searched on the server as you type.
@@ -481,6 +490,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.2 =
+New catalogue blocks and a course code and length. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.2.1 =
 Admin improvements: menus that follow direct links, filters with "Select all shown" and "Clear". Update Rooster LMS and Rooster LMS Pro together.

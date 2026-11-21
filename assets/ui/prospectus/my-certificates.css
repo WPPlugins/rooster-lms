@@ -1,0 +1,143 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/* My certificates in Prospectus (account-p, "Certificates", and its tables): ruled rows under an ink rule, no frame,
+   the course in the serif, the status a coloured word, "View and print" an underlined word. */
+
+.rooster-lms-my-certificates.is-design-prospectus {
+	--rl-p-ul: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table {
+	border: 0;
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table :is(th, td) {
+	padding-block: var(--wp--preset--spacing--3);
+	padding-inline: 0 var(--wp--preset--spacing--3);
+	border-bottom: 0;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table :is(th, td):last-child {
+	padding-inline-end: 0;
+	text-align: end;
+}
+
+/* The rules are drawn on the rows: ink under the head, hairlines between. */
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table tr {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table thead tr {
+	border-bottom-color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table tr:hover {
+	background: none;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__table thead th {
+	padding-block: 0 var(--wp--preset--spacing--2);
+	background: none;
+	color: var(--wp--preset--color--muted);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus tbody th {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--snug, var(--wp--custom--rooster--leading--heading));
+}
+
+.rooster-lms-my-certificates.is-design-prospectus tbody th a {
+	color: var(--wp--preset--color--fg);
+	text-decoration: none;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus tbody th a:hover,
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__print {
+	text-decoration: underline 1px;
+	text-underline-offset: var(--rl-p-ul);
+}
+
+/* The kind (Attendance …) and the expiry: muted words, the kind after a middle dot. */
+.rooster-lms-my-certificates.is-design-prospectus :is(.rooster-lms-certificates__kind, .rooster-lms-certificates__expires) {
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--sm);
+	font-weight: 500;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__kind::before {
+	content: "\00b7\00a0";
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__code {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-family: var(--wp--preset--font-family--body);
+	font-size: inherit;
+	font-variant-numeric: tabular-nums lining-nums;
+	letter-spacing: 0;
+}
+
+/* The status: a word in its colour (the word says it, not the colour). */
+.rooster-lms-my-certificates.is-design-prospectus td .rooster-lms-certificates__status {
+	padding: 0;
+	background: none;
+	color: var(--wp--preset--color--success);
+	font-size: var(--wp--preset--font-size--sm);
+	line-height: inherit;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus td .rooster-lms-certificates__status.is-expired {
+	color: var(--wp--preset--color--warning-ink);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus td .rooster-lms-certificates__status.is-revoked {
+	color: var(--wp--preset--color--danger);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__print {
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-certificates__print:hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* None yet, no more: hairlines above and below, no box. */
+.rooster-lms-my-certificates.is-design-prospectus :is(.rooster-lms-empty, .rooster-lms-notice) {
+	padding: var(--wp--preset--spacing--4) 0;
+	border: 0;
+	border-block: 1px solid var(--wp--preset--color--line);
+	background: none;
+	box-shadow: none;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--md);
+	text-align: start;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus > .rooster-lms-notice:only-child {
+	border-radius: var(--wp--custom--rooster--shape--card);
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-empty__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+}
+
+.rooster-lms-my-certificates.is-design-prospectus .rooster-lms-empty__text {
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--md);
+}

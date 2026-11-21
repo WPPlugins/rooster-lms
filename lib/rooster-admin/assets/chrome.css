@@ -4105,6 +4105,12 @@ button.rooster-admin-table__action {
   align-items: center;
   gap: calc(var(--ra-spacing) * 2);
 }
+.rooster-admin-card__head	> :is(.rooster-admin-card__tools, .rooster-admin-card__dismiss)	~ :is(.rooster-admin-card__dismiss, .rooster-admin-pinbtn) {
+  margin-inline-start: 0px;
+}
+.rooster-admin-card__head:has(> .rooster-admin-card__tools) {
+  justify-content: flex-end;
+}
 .rooster-admin-card__footer {
   display: flex;
   flex-wrap: wrap;
@@ -5965,6 +5971,12 @@ a.rooster-admin-change__link {
   margin-inline-start: 0px;
   margin-inline-end: auto;
 }
+.rooster-admin-card__title + .rooster-admin-tipbtn:has(+ .rooster-admin-card__meta) {
+  margin-inline-end: 0px;
+}
+.rooster-admin-card__title + .rooster-admin-tipbtn + .rooster-admin-card__meta {
+  margin-inline-end: auto;
+}
 .rooster-admin-pagehead__title + .rooster-admin-tipbtn {
   margin-inline-start: 0px;
 }
@@ -6070,6 +6082,11 @@ a.rooster-admin-change__link {
 .rooster-admin-steps__link:hover .rooster-admin-steps__label {
   text-decoration-thickness: 2px;
 }
+.rooster-admin-steps__step.is-flagged .rooster-admin-steps__num {
+  border-color: var(--ra-destructive);
+  background-color: var(--ra-background);
+  color: var(--ra-destructive-foreground);
+}
 .rooster-admin-stat__head > .rooster-admin-tipbtn {
   margin-block: calc(var(--ra-spacing) * -1);
   margin-inline-start: 0px;
@@ -6165,11 +6182,11 @@ body.rooster-admin-has-chrome :where(h1, h2, h3, h4, h5, h6):where(.rooster-admi
     color: var(--ra-foreground);
   }
 }
-:is(.rooster-admin-has-chrome #wpbody-content a:not([class*="rooster-admin-"], [class*="rooster-lms-"], [class*="aieo-"], :where(.rooster-admin-storefront) a), .rooster-admin-has-chrome #wpfooter a):where(.rooster-admin-dark, .rooster-admin-dark *) {
+:is(.rooster-admin-has-chrome #wpbody-content a:not([class*="rooster-admin-"], [class*="rooster-lms-"], [class*="aieo-"], [class*="rooster-calendar"], :where(.rooster-admin-storefront) a), .rooster-admin-has-chrome #wpfooter a):where(.rooster-admin-dark, .rooster-admin-dark *) {
   color: var(--ra-link);
 }
 @media (prefers-color-scheme: dark) {
-  :is(.rooster-admin-has-chrome #wpbody-content a:not([class*="rooster-admin-"], [class*="rooster-lms-"], [class*="aieo-"], :where(.rooster-admin-storefront) a), .rooster-admin-has-chrome #wpfooter a):where(.rooster-admin-scheme-auto, .rooster-admin-scheme-auto *) {
+  :is(.rooster-admin-has-chrome #wpbody-content a:not([class*="rooster-admin-"], [class*="rooster-lms-"], [class*="aieo-"], [class*="rooster-calendar"], :where(.rooster-admin-storefront) a), .rooster-admin-has-chrome #wpfooter a):where(.rooster-admin-scheme-auto, .rooster-admin-scheme-auto *) {
     color: var(--ra-link);
   }
 }

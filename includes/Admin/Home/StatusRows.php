@@ -117,7 +117,9 @@ final class StatusRows {
 		);
 	}
 
-	public const PRODUCT_URL = 'https://rooster.systems/get-rooster-lms';
+	public const PRODUCT_URL = 'https://rooster.systems/get-rooster-lms/';
+
+	public const PRO_URL = 'https://rooster.systems/get-rooster-lms-pro/';
 
 	public const CONVERTER_URL = 'https://rooster.systems/scorm-to-cmi5-converter/';
 
@@ -140,7 +142,7 @@ final class StatusRows {
 					'sites' => __( 'unlimited sites', 'rooster-lms' ),
 				),
 			),
-			'pricing_url'   => self::PRODUCT_URL,
+			'pricing_url'   => self::PRO_URL,
 			'converter_url' => self::CONVERTER_URL,
 			'downloads_url' => Addons::default_downloads_url(),
 		);

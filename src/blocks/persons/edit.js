@@ -232,10 +232,11 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 				<LayoutPanel { ...props } carousel />
 				<PhotoPanel { ...props } />
-				<FieldsPanel { ...props } carousel />
+				<FieldsPanel { ...props } carousel courses />
 				<HeadingPanel
 					{ ...props }
 					fallback={ __( 'Persons', 'rooster-lms' ) }
+					intro
 				/>
 			</InspectorControls>
 			<div { ...useBlockProps() }>

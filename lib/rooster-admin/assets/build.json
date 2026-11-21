@@ -1,11 +1,11 @@
 {
-	"version": "0.100.0",
-	"built": "2026-11-16T08:45:34.308Z",
+	"version": "0.101.0",
+	"built": "2026-11-17T10:55:35.901Z",
 	"tailwind": "4.3.3",
 	"esbuild": "0.28.2",
 	"sources": {
 		"assets/board.js": "4064129c07e46175690d8e9dd84fe6361d67a9027610486a9ac11a0d7b4494a6",
-		"assets/chrome.js": "2d933c120d8b0a16071ebdfda5d039dabdddc6c54a29d2a5eb5395ed460b977a",
+		"assets/chrome.js": "f728eae778cfa084794893f117523d78aadeb0182792ff373157b7ab00db75ca",
 		"assets/fields.js": "f8bc970d02ef8207b7f8650884b2fc704be3159a66a8db0cf4d2a9f1b6290323",
 		"assets/filters.js": "77781dd1a0f5e82ffac5be56bf79f1dada176583d5cb3b3ace3d7e923de93e6e",
 		"assets/front.js": "712194b443caf8cb92d3d31b3adbda5eb4920d74152be2980d860d0590c9e719",
@@ -34,7 +34,7 @@
 		"assets/src/chrome/narrow-fields.css": "981a7729668f25d66a8bca85e0a06c009a5a719e25cc953565060eb63fd69aca",
 		"assets/src/chrome/narrow-rest.css": "b57e6191e8e259c930e3f275e6144eb02ff8efe3aaf2617ee9faa1e8e5fdcda4",
 		"assets/src/chrome/narrow.css": "fcdc5fbfe23d7fd206445c18337ec0d6bd0edd68553cff62f4ac2cfb9c4e265a",
-		"assets/src/chrome/page.css": "4c85ee4a9545e924ca6fb96d937e008040bccfb24421f6e4e06d882d09340f5a",
+		"assets/src/chrome/page.css": "f7fe62fc99fee7d9eb2e00e28e9fca69aa6ac101b16bf08922f17e66529bdc0b",
 		"assets/src/chrome/palette.css": "0594d5088b9aa64991927f788312cbdeea3c6bd35fde8609e49d06b1bcaa7d2f",
 		"assets/src/chrome/settings-controls.css": "67492661c44ee5bbc214227a8f3e35828af07df06178930e594e853bb602f461",
 		"assets/src/chrome/settings.css": "f55056c4af64f050032a11fd380c474257891f7f85ddc8ac58ec02e994419854",
@@ -46,7 +46,7 @@
 		"assets/src/front-select.css": "6b08e549be97563c35f8e3d83fe2dfdcb63255713bbb1c45febe6a871e69aa63",
 		"assets/src/front-tokens.css": "098eca4db568c960524a40625356a54e9d3eec47a4b744695aedf103e589baf9",
 		"assets/src/front-windows.css": "828687354063d4d1f59b9546e74007b9a83eea2c8c9c163d6c65313d9f4b4937",
-		"assets/src/guidance.css": "a7af60732176d36f8a0dba63a41c2a1ec7bcafb187df90ad08a6c81ed4a3bea9",
+		"assets/src/guidance.css": "5263c5c5284429631b7bb5aaa673e32958151bc33edaa8402bfd6bf7a7b8d150",
 		"assets/src/kit.css": "40e40c249452fc15b07bda7ca71b05a73a18a79c67d1531336e54c0222dd7e05",
 		"assets/src/kit/badges.css": "4bff2985e4c6bb5bef6cf836dce19c0d757f4d82d937a42fc8e203f11397f721",
 		"assets/src/kit/buttons.css": "66358103bc8c8f62d362d0fe64c2a328f87cc367546a53b146a84edc1d87881c",
@@ -67,13 +67,13 @@
 		"assets/src/kit/stars.css": "8f7407c8459be275cc025a7ad8acfb7c20a1b289846793e41613162315a693d2",
 		"assets/src/kit/stats.css": "5bebb575a8782189c4e56357efa718fa6dbce4f4159949308ee634b4b7af30f9",
 		"assets/src/kit/table-cards.css": "4044d847a900cd58afa4a928af759c9a591ae16f8647c259e6224d5d43d567c5",
-		"assets/src/kit/table-more.css": "513f12c9f846f3a41a7c0ef766ab91a7e800a7f4f88fa40edaa9a94ab57ce4c9",
+		"assets/src/kit/table-more.css": "52942a468f00e1b406f76c53678f655ee0db9d220ec61a341ac290df43dcebd9",
 		"assets/src/kit/table-wide.css": "dc95e5470cd2d296f8b7b79cb617a9d01bb44d784087611879133e3276341405",
 		"assets/src/kit/table.css": "e6f2c498113e41524abeca097490553a872f20bf1fa9fec3c21acd1702d677d3",
 		"assets/src/kit/tabs.css": "db86521f1caf797a7f3643dd18e41774c7f3ea40afd71d0eba0e971896691cee",
 		"assets/src/kit/toasts.css": "8b4af9f9c952a8a18e0cb454d27dd93c48e457332428e4e4e41eeb8828b71335",
 		"assets/src/kit/windows.css": "1577d2f4997ad0e920fbe87b43eaccaf403f6c45ab0c1768a87ad4520ed19070",
-		"assets/src/more.css": "10ed3459ee2ace859850418df377bc866b6c5cd098d50599204316dd692bd660",
+		"assets/src/more.css": "a9be4f9c221c0094b5fde8c0a1ff58042b6d5d7f9b9e22f130d25b455c22d3c0",
 		"assets/src/picker.css": "3c1bb08b03532718632787bd909d2bc0e98e6f770d6103dc8f1084dba7ce48f4",
 		"assets/src/row-menu.css": "50bea3f684dd75a9eb96978c22e0956a4d934c5c18f6ddba884fdd224622ada2",
 		"assets/src/states.css": "8088092f3e57d16a4eb087c78d2e3dabe8cab7fe90d66cba6044800d35667650",
@@ -95,14 +95,14 @@
 	},
 	"outputs": {
 		"assets/chrome.css": {
-			"bytes": 310662,
-			"gzip": 34046,
-			"sha256": "bd90dc173dc2a078ccb2e8c5b5b9f34925b1a00028caff8698cf55d8ba719d7c"
+			"bytes": 311410,
+			"gzip": 34154,
+			"sha256": "e0df346cd4737613109d1b0c9bdf492b07c2d2725b8c9ab4b4e040a0de843623"
 		},
 		"assets/chrome.min.css": {
-			"bytes": 281735,
-			"gzip": 32757,
-			"sha256": "558b717b2954124332d4bd23dc19d007c0d7a0c0a588783a08f982a3e5b7a206"
+			"bytes": 282411,
+			"gzip": 32869,
+			"sha256": "381256014855ca375e6d184cb993aab728b91b3b10cd91c75a326c40c1ec66bb"
 		},
 		"assets/filters.css": {
 			"bytes": 15487,
@@ -155,14 +155,14 @@
 			"sha256": "e311b413c5042bce37027c984cb77434a66f2c266bd1c165f2ca598f79936831"
 		},
 		"assets/front-app.css": {
-			"bytes": 158461,
-			"gzip": 17910,
-			"sha256": "63a3bc08f54c0a99fd1b41ef4b904cc5fe24c4e3569382f48738ff32b6cc0e99"
+			"bytes": 158927,
+			"gzip": 17998,
+			"sha256": "dd7913446c2fd46e0770a0754bdb439c6eea73bfdf323328aa5bd870d94f3b15"
 		},
 		"assets/front-app.min.css": {
-			"bytes": 145203,
-			"gzip": 17054,
-			"sha256": "282dab854b21539371b8c4d32354987e3ff1a83fea7e0e1adab11da2f894eb6e"
+			"bytes": 145628,
+			"gzip": 17123,
+			"sha256": "2cd81e52f4ee429952a9f2fffb30d0b20e55a2eeca9f066d66bfa28de13356d2"
 		},
 		"assets/front-board.css": {
 			"bytes": 14099,
@@ -215,14 +215,14 @@
 			"sha256": "94312a05fd106625e271a7b370650708eacb530871df799fa14d1de026e90bbb"
 		},
 		"assets/chrome.js": {
-			"bytes": 76486,
-			"gzip": 21726,
-			"sha256": "2d933c120d8b0a16071ebdfda5d039dabdddc6c54a29d2a5eb5395ed460b977a"
+			"bytes": 79961,
+			"gzip": 22755,
+			"sha256": "f728eae778cfa084794893f117523d78aadeb0182792ff373157b7ab00db75ca"
 		},
 		"assets/chrome.min.js": {
-			"bytes": 37766,
-			"gzip": 12159,
-			"sha256": "6c715f7dea47ebfdad8fc9473d2d2e18017d3861517b56b895ceb353a62ae5c5"
+			"bytes": 38883,
+			"gzip": 12505,
+			"sha256": "f7460ff5e6a69e508bc279d5e545aab08037bd91fe9c3d3c8e0aec3480f81917"
 		},
 		"assets/view.js": {
 			"bytes": 4281,

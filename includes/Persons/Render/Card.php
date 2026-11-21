@@ -102,6 +102,14 @@ final class Card {
 		if ( ! empty( $a['showLinks'] ) ) {
 			$body .= self::links( $person->links, $full, false, false, $base );
 		}
+		$courses = ! empty( $a['showCourses'] ) ? $q->course_count( $person->id ) : 0;
+		if ( $courses > 0 ) {
+			/* translators: %s: how many courses a teacher teaches. */
+			$count = sprintf( _n( '%s course', '%s courses', $courses, 'rooster-lms' ), \RoosterLMS\I18n\Format::number( $courses ) );
+			$body .= '<p class="' . esc_attr( $base . '__courses' ) . '">' . ( '' !== $url
+				? '<a href="' . esc_url( $url ) . '" aria-hidden="true" tabindex="-1">' . esc_html( $count ) . '</a><span class="screen-reader-text">' . esc_html( $count ) . '</span>'
+				: esc_html( $count ) ) . '</p>';
+		}
 		$more = (string) ( $a['readMoreText'] ?? '' );
 		if ( '' !== $more && '' !== $url ) {
 			$body .= '<p class="' . esc_attr( $base . '__more' ) . '"><a href="' . esc_url( $url ) . '" aria-hidden="true" tabindex="-1">' . esc_html( $more ) . '</a></p>';

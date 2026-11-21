@@ -29,6 +29,10 @@ final class CourseDetails {
 
 	public const TEMPLATE_MAX = 64;
 
+	public const CODE_MAX = 32;
+
+	public const LENGTH_MAX = 60000;
+
 	private array $texts = array();
 
 	private array $points = array();
@@ -91,6 +95,12 @@ final class CourseDetails {
 		}
 		if ( array_key_exists( 'coming_soon_flags', $patch ) ) {
 			$set['coming_soon_flags'] = max( 0, min( 63, (int) $patch['coming_soon_flags'] ) );
+		}
+		if ( array_key_exists( 'code', $patch ) ) {
+			$set['code'] = self::code( (string) $patch['code'] );
+		}
+		if ( array_key_exists( 'length_minutes', $patch ) ) {
+			$set['length_minutes'] = max( 0, min( self::LENGTH_MAX, (int) $patch['length_minutes'] ) );
 		}
 		if ( array_key_exists( 'page_template', $patch ) ) {
 			$set['page_template'] = PageTemplates::clean( (string) $patch['page_template'] );
@@ -202,6 +212,10 @@ final class CourseDetails {
 			}
 		);
 		unset( $this->texts[ $course_id ] );
+	}
+
+	public static function code( string $code ): string {
+		return trim( mb_substr( trim( sanitize_text_field( $code ) ), 0, self::CODE_MAX ) );
 	}
 
 	public static function subtitle( string $text ): string {
@@ -341,6 +355,8 @@ final class CourseDetails {
 			'badge_from'           => $course->badge_from,
 			'badge_until'          => $course->badge_until,
 			'is_featured'          => $course->is_featured,
+			'code'                 => $course->code,
+			'length_minutes'       => $course->length_minutes,
 			'duration_label'       => $labels['duration_label'] ?? '',
 			'video_duration_label' => $labels['video_duration_label'] ?? '',
 			'coming_soon'          => array(

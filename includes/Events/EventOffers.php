@@ -32,10 +32,8 @@ final class EventOffers {
 		}
 		$ids   = array_keys( $courses );
 		$rows  = Db::rows(
-
-				'SELECT /* outside-tx */ * FROM %i WHERE state = %d AND target_type IN (%d, %d, %d) AND target_id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY target_id, target_type, variation_id DESC, id',
-				array_merge( array( Db::table( 'offers' ), OfferState::ACTIVE->value, OfferTarget::COURSE->value, OfferTarget::SECTIONS->value, OfferTarget::LESSON->value ), $ids )
-
+			'SELECT /* outside-tx */ * FROM %i WHERE state = %d AND target_type IN (%d, %d, %d) AND target_id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY target_id, target_type, variation_id DESC, id',
+			array_merge( array( Db::table( 'offers' ), OfferState::ACTIVE->value, OfferTarget::COURSE->value, OfferTarget::SECTIONS->value, OfferTarget::LESSON->value ), $ids )
 		);
 		$lines = array();
 		foreach ( $rows as $row ) {
@@ -125,6 +123,11 @@ final class EventOffers {
 			'price'    => number_format( (float) wc_get_price_to_display( $product ), wc_get_price_decimals(), '.', '' ),
 			'currency' => (string) get_woocommerce_currency(),
 		);
+	}
+
+	public function price_html( Event $e ): string {
+		$product = $this->product( $e->course_id );
+		return null === $product ? '' : wp_kses_post( $product->get_price_html() );
 	}
 
 	private function product( int $course_id ): ?\WC_Product {

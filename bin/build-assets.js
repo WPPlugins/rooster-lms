@@ -18,7 +18,8 @@
  * shipped (deploy.py runs `npm run build` before bin/build-zip.py); the readable sources ship next to it.
  *
  * The twins (the owner, 30 Oct 2026, after PageSpeed's "Minify JavaScript" on ui/dock.js): every script and stylesheet
- * of assets/ui and assets/ui/kit gets a minified file beside it (dock.js → dock.min.js, terser; button.css →
+ * of assets/ui, assets/ui/kit and assets/ui/prospectus (a design's sheets, UI\Design) gets a minified file beside it
+ * (dock.js → dock.min.js, terser; button.css →
  * button.min.css, cssnano as above), which UI\Assets::min() loads unless SCRIPT_DEBUG asks for the sources. Unlike the
  * bundle the twins are committed, so a deployment of one commit carries them; assets/ui/min.json ({ files: { source:
  * { sha256, twin, twin_sha256 } }, version: 1 }, keys sorted) lets UI\MinTwinsTest fail on a source changed without
@@ -88,7 +89,7 @@ const CHROME_SOURCES = SOURCES.filter(
 );
 
 /** The folders whose scripts and stylesheets get a minified twin beside them (not their subfolders). */
-const TWIN_DIRS = [ 'assets/ui', 'assets/ui/kit' ];
+const TWIN_DIRS = [ 'assets/ui', 'assets/ui/kit', 'assets/ui/prospectus' ];
 
 /** The twins' manifest (UI\MinTwinsTest). */
 const TWINS_MANIFEST = 'assets/ui/min.json';

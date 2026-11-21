@@ -147,6 +147,7 @@ final class Guidance {
 	}
 
 	public static function columns( string $table, array $columns, array $opts = array() ): string {
+		Library::table_engine();
 		$shown   = array_map( 'strval', (array) ( $opts['shown'] ?? array_column( $columns, 'key' ) ) );
 		$default = array_map( 'strval', (array) ( $opts['default'] ?? $shown ) );
 		$offset  = isset( $opts['offset'] ) ? max( 0, (int) $opts['offset'] ) : ( ! empty( $opts['selectable'] ) ? 1 : 0 );

@@ -48,6 +48,10 @@ final class Events {
 			'phoneLayout'   => 'stack' === ( $attributes['phoneLayout'] ?? '' ) ? 'stack' : 'swipe',
 			'showPager'     => $bool( 'showPager', true ),
 			'heading'       => $text( 'heading' ),
+			'intro'         => isset( $attributes['intro'] ) && is_scalar( $attributes['intro'] ) ? trim( sanitize_textarea_field( (string) $attributes['intro'] ) ) : '',
+			'linkText'      => $text( 'linkText' ),
+			'linkUrl'       => isset( $attributes['linkUrl'] ) && is_scalar( $attributes['linkUrl'] ) ? esc_url_raw( trim( (string) $attributes['linkUrl'] ) ) : '',
+			'imageId'       => max( 0, (int) ( $attributes['imageId'] ?? 0 ) ),
 			'showHeading'   => $bool( 'showHeading', true ),
 			'headingLevel'  => max( 2, min( 4, (int) ( $attributes['headingLevel'] ?? 2 ) ) ),
 			'group'         => 'series' === ( $attributes['group'] ?? '' ) ? 'series' : 'occurrence',
@@ -62,8 +66,9 @@ final class Events {
 
 	public static function render( array $attributes, string $content = '', ?\WP_Block $block = null ): string {
 		unset( $content );
-		$a    = self::attributes( $attributes );
-		$user = get_current_user_id();
+		$a = self::attributes( $attributes );
+		$a['design'] = \RoosterLMS\UI\Design::block( self::NAME );
+		$user        = get_current_user_id();
 		if ( $user > 0 ) {
 			Interactivity::no_page_cache();
 		}
@@ -96,19 +101,21 @@ final class Events {
 		}
 		$posts  = EventPosts::of( $events );
 		$offers = new EventOffers( $events );
-		$extra  = array(
+		$table = 'prospectus' === $a['design'] && 'list' === $a['view'];
+		$extra = array(
 			'data-view'        => $a['view'],
 			'data-group'       => $a['group'],
-			'class'            => 'rooster-lms-events--' . $a['view'] . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] ? ' rooster-lms-events--stack' : '' ),
+			'class'            => 'rooster-lms-events--' . $a['view'] . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' ),
 			'data-rl-ev-yours' => __( 'Your time', 'rooster-lms' ),
 			/* translators: 1: time in the lesson's zone, 2: the city of that zone (e.g. "18:00 in Athens"). */
 			'data-rl-ev-at'    => __( '%1$s in %2$s', 'rooster-lms' ),
 		);
-		$html   = '<div ' . Markup::wrapper( self::NAME, $block, $extra ) . ' data-rl-events>';
-		if ( $a['showHeading'] ) {
-			$level = (int) $a['headingLevel'];
-			$html .= '<h' . $level . ' class="rooster-lms-events__heading">' . esc_html( '' !== $a['heading'] ? $a['heading'] : self::default_heading() ) . '</h' . $level . '>';
+		if ( $table ) {
+			/* translators: 1: a session's start time, 2: its end time (e.g. "18:00 to 19:00"). */
+			$extra['data-rl-ev-range'] = __( '%1$s to %2$s', 'rooster-lms' );
 		}
+		$heading = $a['showHeading'] && $table ? wp_unique_id( 'rl-ev-h-' ) : '';
+		$html    = '<div ' . Markup::wrapper( self::NAME, $block, $extra ) . ' data-rl-events>' . self::head( $a, $heading );
 		if ( $filters ) {
 			$html .= Cards::filters( $q, $a, Facets::choices(), $now, null !== $local );
 		}
@@ -119,16 +126,17 @@ final class Events {
 			$html .= '<p class="rooster-lms-events__none">' . esc_html__( 'No live lessons are coming up.', 'rooster-lms' ) . '</p>';
 		} else {
 			$return = Request::url( array(), array( 'rl_ev_notify', 'rl_ev_o' ) );
-			$html  .= '<ul class="rooster-lms-events__list" role="list">';
-			$shown  = 0;
+			$teachers = $table ? \RoosterLMS\Persons\CourseTeachers::of_courses( array_map( static fn( Event $e ): int => $e->course_id, $events ) ) : array();
+			$html    .= $table ? Cards::table_open( $heading ) : '<ul class="rooster-lms-events__list" role="list">';
+			$shown    = 0;
 			foreach ( $events as $e ) {
 				$post   = $posts[ $e->id() ] ?? array();
-				$cta    = Cta::choose( $e, $post, $user, $offers, $now, (string) $a['ctaStyle'], $return );
+				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table ? 'link' : (string) $a['ctaStyle'], $return, $table );
 				$facet  = null === $local ? null : ( $local['cards'][ $e->id() ] ?? null );
-				$html  .= Cards::card( $e, $post, $cta, $a, $user, $facet );
+				$html  .= $table ? Cards::row( $e, $post, $cta, $a, $offers, $teachers[ $e->course_id ] ?? array(), $facet ) : Cards::card( $e, $post, $cta, $a, $user, $facet );
 				$shown += null === $facet || empty( $facet['hidden'] ) ? 1 : 0;
 			}
-			$html .= '</ul>';
+			$html .= $table ? '</tbody></table>' : '</ul>';
 			if ( null !== $local ) {
 				$one = __( '1 live lesson', 'rooster-lms' );
 				/* translators: %d: how many live lessons the filters show (2 or more). */
@@ -147,6 +155,34 @@ final class Events {
 		}
 		JsonLd::queue( $events, $posts, $prices );
 		return $html . '</div>';
+	}
+
+	private static function head( array $a, string $id ): string {
+		$heading = '';
+		if ( $a['showHeading'] ) {
+			$level   = (int) $a['headingLevel'];
+			$heading = '<h' . $level . ' class="rooster-lms-events__heading"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '>' . esc_html( '' !== $a['heading'] ? $a['heading'] : self::default_heading() ) . '</h' . $level . '>';
+		}
+		$text = '' !== $a['intro'] ? '<p class="rooster-lms-events__intro">' . nl2br( esc_html( (string) $a['intro'] ), false ) . '</p>' : '';
+		if ( '' !== $a['linkText'] && '' !== $a['linkUrl'] ) {
+			$text .= '<p class="rooster-lms-events__more-link"><a href="' . esc_url( (string) $a['linkUrl'] ) . '">' . esc_html( (string) $a['linkText'] ) . '</a></p>';
+		}
+		$image = $a['imageId'] > 0 ? (string) wp_get_attachment_image(
+			(int) $a['imageId'],
+			'large',
+			false,
+			array(
+				'class'    => 'rooster-lms-events__photo-img',
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+				'sizes'    => '(min-width: 1024px) 40vw, 92vw',
+			)
+		) : '';
+		if ( '' === $text && '' === $image ) {
+			return $heading;
+		}
+		return '<div class="rooster-lms-events__head' . ( '' !== $image ? ' has-photo' : '' ) . '"><div class="rooster-lms-events__head-text">' . $heading . $text . '</div>'
+			. ( '' !== $image ? '<figure class="rooster-lms-events__photo">' . $image . '</figure>' : '' ) . '</div>';
 	}
 
 	private static function local( array $a, EventQuery $q, array $events, bool $next, int $user, \DateTimeImmutable $now, string $who ): array {
@@ -194,6 +230,10 @@ final class Events {
 			'phone_layout'    => 'phoneLayout',
 			'show_pager'      => 'showPager',
 			'heading'         => 'heading',
+			'intro'           => 'intro',
+			'link_text'       => 'linkText',
+			'link_url'        => 'linkUrl',
+			'image_id'        => 'imageId',
 			'show_heading'    => 'showHeading',
 			'heading_level'   => 'headingLevel',
 			'group'           => 'group',
@@ -207,7 +247,7 @@ final class Events {
 				continue;
 			}
 			$value = sanitize_text_field( (string) $atts[ $key ] );
-			if ( in_array( $attr, array( 'count', 'trainer', 'months', 'headingLevel' ), true ) ) {
+			if ( in_array( $attr, array( 'count', 'trainer', 'months', 'headingLevel', 'imageId' ), true ) ) {
 				$attrs[ $attr ] = (int) $value;
 			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showHeading', 'showPager' ), true ) ) {
 				$attrs[ $attr ] = (bool) filter_var( $value, FILTER_VALIDATE_BOOLEAN );

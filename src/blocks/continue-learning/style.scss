@@ -1,0 +1,103 @@
+/* stylelint-disable no-descending-specificity -- scoped components. */
+
+// Continue learning in the standard design: one card with the sentence, the
+// progress line and the actions; side by side when the block is wide enough
+// (its own width decides, so a side column and a page's width both work). The
+// Prospectus design draws it as a band (assets/ui/prospectus/continue-learning.css).
+.rooster-lms-continue-learning {
+	container: rl-continue / inline-size;
+	margin: 0 0 var(--rl-space-5, 24px);
+}
+
+.rooster-lms-continue-learning__in {
+	display: grid;
+	gap: var(--rl-space-3, 12px);
+	padding: var(--rl-space-4, 16px);
+	border: 1px solid var(--rl-border);
+	border-radius: var(--rl-radius-lg);
+	background: var(--rl-card);
+	color: var(--rl-card-fg);
+}
+
+.rooster-lms-continue-learning__text {
+	max-width: 62ch;
+	margin: 0;
+}
+
+.rooster-lms-continue-learning__progress {
+	display: grid;
+	gap: var(--rl-space-2, 8px);
+	min-width: 0;
+}
+
+// The native progress element: the track and its fill from the kit's tokens.
+.rooster-lms-continue-learning__bar {
+	display: block;
+	width: 100%;
+	height: 8px;
+	border: 0;
+	border-radius: var(--rl-radius-pill);
+	background: var(--rl-track);
+	color: var(--rl-primary);
+	overflow: hidden;
+	appearance: none;
+
+	&::-webkit-progress-bar {
+		background: var(--rl-track);
+	}
+
+	&::-webkit-progress-value {
+		border-radius: var(--rl-radius-pill);
+		background: var(--rl-primary);
+	}
+
+	&::-moz-progress-bar {
+		border-radius: var(--rl-radius-pill);
+		background: var(--rl-primary);
+	}
+}
+
+.rooster-lms-continue-learning__figures {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--rl-space-3, 12px);
+	margin: 0;
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-xs);
+	font-variant-numeric: tabular-nums lining-nums;
+
+	b {
+		color: var(--rl-card-fg);
+		font-weight: 500;
+	}
+}
+
+.rooster-lms-continue-learning__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	margin: 0;
+}
+
+.rooster-lms-continue-learning__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@container rl-continue (min-width: 48rem) {
+
+	.rooster-lms-continue-learning__in {
+		grid-template-columns: minmax(0, 1fr) 12.5rem auto;
+		align-items: center;
+		gap: var(--rl-space-5, 24px);
+	}
+
+	.rooster-lms-continue-learning__actions {
+		flex-wrap: nowrap;
+	}
+}

@@ -1,0 +1,182 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * Prospectus (Aurenne A, variation 2; UI\Design): the learning path as the designer's path (courses-p's `.p-path`), a
+ * section under an ink rule: the photograph, the name in the heading serif, the lead; the steps as numbered rows under
+ * an ink rule (the number in the heading serif, the course's name, its facts in one muted line, the price or the
+ * learner's state at the row's end), the notes with the certificate check as an underlined word, the price for the set
+ * with the sum struck through and the saving in fine print, the one filled button. From 1024 px the photograph over
+ * the first six of the page's twelve columns and the text from the eighth. Handle rooster-lms-prospectus-learning-path.
+ */
+
+.rooster-lms-learning-path.is-design-prospectus {
+	gap: var(--wp--preset--spacing--6);
+	margin-block: var(--wp--preset--spacing--8) 0;
+	padding-top: var(--wp--preset--spacing--5);
+	border-top: 1px solid var(--wp--preset--color--fg);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__image {
+	border-radius: var(--wp--custom--rooster--shape--media);
+	background: var(--wp--preset--color--subtle);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__photo {
+	max-width: none;
+	object-position: 45% 50%;
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__title {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--3-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--heading);
+	letter-spacing: var(--wp--custom--rooster--tracking--tight);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__lead,
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__notes p {
+	max-width: 58ch;
+	margin: var(--wp--preset--spacing--4) 0 0;
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__notes a {
+	display: inline-block;
+	color: var(--wp--preset--color--fg);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__notes a:hover {
+	color: var(--wp--preset--color--accent-text);
+}
+
+/* The steps: rows under an ink rule, hairlines between them. */
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__steps {
+	margin-top: var(--wp--preset--spacing--6);
+	border-top-color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__step {
+	grid-template-columns: 3rem minmax(0, 1fr);
+	gap: 0 var(--wp--preset--spacing--3);
+	padding-block: var(--wp--preset--spacing--3);
+	border-bottom-color: var(--wp--preset--color--line);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__number {
+	grid-row: 1 / span 2;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--3-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--display, var(--wp--custom--rooster--leading--heading));
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__name {
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--heading);
+	letter-spacing: 0;
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__name a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__name a:hover {
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__meta {
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__state {
+	grid-column: 2;
+	margin: var(--wp--preset--spacing--1) 0 0;
+	font-size: var(--wp--preset--font-size--md);
+	font-weight: 500;
+	text-align: start;
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__done {
+	color: var(--wp--preset--color--success);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+/* The set's price and the one button under an ink rule. */
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__buy {
+	gap: var(--wp--preset--spacing--4) var(--wp--preset--spacing--6);
+	margin-top: var(--wp--preset--spacing--6);
+	padding-top: var(--wp--preset--spacing--5);
+	border-top-color: var(--wp--preset--color--fg);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__amount {
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+	white-space: nowrap;
+	font-variant-numeric: lining-nums;
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__amount s {
+	margin-inline-start: var(--wp--preset--spacing--1);
+	color: var(--wp--preset--color--muted);
+	font-size: inherit;
+	font-weight: 400;
+	text-decoration-thickness: 1px;
+}
+
+.rooster-lms-learning-path.is-design-prospectus :is(.rooster-lms-learning-path__saving, .rooster-lms-learning-path__count) {
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--xs);
+}
+
+.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__cta {
+	min-height: 48px;
+}
+
+/* A block wider than a phone: the state at the row's end, on the name's line. */
+@container rl-path (min-width: 37.5rem) {
+
+	.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__step {
+		grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+	}
+
+	.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__number {
+		grid-row: auto;
+	}
+
+	.rooster-lms-learning-path.is-design-prospectus .rooster-lms-learning-path__state {
+		grid-column: 3;
+		margin-top: 0;
+		padding-top: 0.6em;
+		text-align: end;
+	}
+}
+
+@media (min-width: 1024px) {
+
+	.rooster-lms-learning-path.is-design-prospectus:has(> .rooster-lms-learning-path__image) {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--5);
+	}
+
+	.rooster-lms-learning-path.is-design-prospectus > .rooster-lms-learning-path__image {
+		grid-column: 1 / span 6;
+	}
+
+	.rooster-lms-learning-path.is-design-prospectus > .rooster-lms-learning-path__image + .rooster-lms-learning-path__body {
+		grid-column: 8 / -1;
+	}
+}

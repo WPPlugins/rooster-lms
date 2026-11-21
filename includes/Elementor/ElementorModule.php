@@ -54,6 +54,9 @@ final class ElementorModule {
 		'course-coming-soon'      => 'eicon-countdown',
 		'my-points'               => 'eicon-number-field',
 		'points-leaderboard'      => 'eicon-table',
+		'catalogue-masthead'      => 'eicon-header',
+		'learning-path'           => 'eicon-flow',
+		'continue-learning'       => 'eicon-arrow-right',
 	);
 
 	public const TABLE_BLOCKS = array( 'org-members', 'org-progress', 'org-quiz-results', 'org-catalogue', 'org-dashboard', 'org-locations', 'org-structure', 'org-matrix', 'my-certificates', 'grading-queue', 'org-portal', 'org-assessments', 'my-points', 'points-leaderboard' );

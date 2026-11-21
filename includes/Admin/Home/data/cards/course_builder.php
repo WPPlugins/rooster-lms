@@ -40,7 +40,7 @@ return array(
 			'arg'      => 'section',
 			'title'    => __( 'Main', 'rooster-lms' ),
 			'desc'     => __( 'The course name and its address, excerpt, image, categories, level, badge, featured, durations and intro video', 'rooster-lms' ),
-			'keywords' => 'name title slug excerpt image categories level badge featured duration intro video όνομα εικόνα κατηγορίες επίπεδο σήμα',
+			'keywords' => 'name title slug excerpt image categories level badge featured code course code length minutes duration intro video όνομα εικόνα κατηγορίες επίπεδο σήμα κωδικός μαθήματος διάρκεια λεπτά',
 			'docs'     => 'author-guide/settings-main',
 		),
 		'settings.texts'         => array(

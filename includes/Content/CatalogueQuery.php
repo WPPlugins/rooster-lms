@@ -31,7 +31,9 @@ final class CatalogueQuery {
 		public readonly int $rating = 0,
 		public readonly array $instructors = array(),
 		public readonly array $badges = array(),
-		public readonly array $count = array()
+		public readonly array $count = array(),
+		public readonly array $languages = array(),
+		public readonly array $lengths = array()
 	) {}
 
 	public function deliveries(): array {

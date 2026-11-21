@@ -55,10 +55,10 @@ final class Notify {
 		add_action( 'template_redirect', array( self::class, 'confirm_route' ), 0 );
 	}
 
-	public static function form( Event $e, string $title, int $user_id, string $back, string $style = 'button' ): string {
+	public static function form( Event $e, string $title, int $user_id, string $back, string $style = 'button', string $label = '' ): string {
 		$id      = 'rl-ev-notify-' . $e->id();
 		$summary = 'link' === $style ? 'rooster-lms-events__cta-link' : 'rooster-lms-button rooster-lms-button--outline rooster-lms-button--sm';
-		$html    = '<details class="rooster-lms-events__notify"><summary class="' . esc_attr( $summary ) . '">' . esc_html__( 'Notify me', 'rooster-lms' ) . '</summary>'
+		$html = '<details class="rooster-lms-events__notify"><summary class="' . esc_attr( $summary ) . '">' . esc_html( '' !== $label ? $label : __( 'Notify me', 'rooster-lms' ) ) . '</summary>'
 			. '<form method="post" action="' . esc_url( add_query_arg( self::FIELD_OCCURRENCE, $e->id(), admin_url( 'admin-post.php' ) ) ) . '" class="rooster-lms-events__notify-form">'
 			. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />'
 			. '<input type="hidden" name="' . esc_attr( self::FIELD_OCCURRENCE ) . '" value="' . esc_attr( (string) $e->id() ) . '" />'

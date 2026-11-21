@@ -134,6 +134,22 @@
 			"type": "string",
 			"default": ""
 		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"linkText": {
+			"type": "string",
+			"default": ""
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number",
+			"default": 0
+		},
 		"showHeading": {
 			"type": "boolean",
 			"default": true

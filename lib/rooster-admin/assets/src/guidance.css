@@ -35,6 +35,18 @@
 	@apply ms-0 me-auto;
 }
 
+/* 0.100.3: a card's meta (Ui::card_open()'s `meta`, a badge such as an offer's "#60") stands beside the title's tip,
+   as it stands beside a title without one. The tip's free space after it pushed the meta that follows into the middle
+   of the head, or to its end (the offer wizard's "Offer in six steps", 16 Nov 2026); the tip gives that space to the
+   meta, so what comes after (the tools, the pin) keeps the head's end. */
+.rooster-admin-card__title + .rooster-admin-tipbtn:has(+ .rooster-admin-card__meta) {
+	@apply me-0;
+}
+
+.rooster-admin-card__title + .rooster-admin-tipbtn + .rooster-admin-card__meta {
+	@apply me-auto;
+}
+
 .rooster-admin-pagehead__title + .rooster-admin-tipbtn {
 	@apply ms-0; /* the version and the actions keep their places after it */
 }

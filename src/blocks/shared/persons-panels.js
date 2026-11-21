@@ -10,6 +10,7 @@ import {
 	PanelBody,
 	RangeControl,
 	SelectControl,
+	TextareaControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
@@ -620,12 +621,23 @@ export function PhotoPanel( props ) {
  * @param {boolean} [props.single] The person block (no roles, organisation or committees on its card).
  */
 export function FieldsPanel( props ) {
-	const { single } = props;
+	const { single, courses } = props;
 	return (
 		<PanelBody
 			title={ __( 'Fields', 'rooster-lms' ) }
 			initialOpen={ false }
 		>
+			{ courses && (
+				<Toggle
+					{ ...props }
+					name="showCourses"
+					label={ __( 'Show how many courses each teaches', 'rooster-lms' ) }
+					help={ __(
+						'“5 courses”, linked to the person’s page, which lists them. Courses every visitor may see are counted.',
+						'rooster-lms'
+					) }
+				/>
+			) }
 			<Toggle
 				{ ...props }
 				name="showHonorific"
@@ -799,7 +811,7 @@ export function FieldsPanel( props ) {
  * @param {string} [props.levelHelp]  The level's help.
  */
 export function HeadingPanel( props ) {
-	const { attributes, fallback, levelLabel, levelHelp } = props;
+	const { attributes, fallback, levelLabel, levelHelp, intro } = props;
 	return (
 		<PanelBody
 			title={ __( 'Heading', 'rooster-lms' ) }
@@ -830,6 +842,20 @@ export function HeadingPanel( props ) {
 				min={ 2 }
 				max={ 6 }
 			/>
+			{ intro && (
+				<TextareaControl
+					__nextHasNoMarginBottom
+					label={ __( 'Introduction', 'rooster-lms' ) }
+					help={ __(
+						'A few words beside the heading (under it on a phone). Empty: none.',
+						'rooster-lms'
+					) }
+					value={ attributes.intro || '' }
+					onChange={ ( value ) =>
+						props.setAttributes( { intro: value } )
+					}
+				/>
+			) }
 		</PanelBody>
 	);
 }

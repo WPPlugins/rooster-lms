@@ -34,8 +34,10 @@ body.rooster-admin-has-chrome :where(h1, h2, h3, h4, h5, h6) {
 
 /* stylelint-disable selector-max-specificity -- core's ids (both selectors: the footer's was left out of the disable
    from 0.97.1 to 0.98.0); the chrome's and the products' own links (their component classes) keep their recipes (0.45.2:
-   the LMS's view pills turned link blue in the dark scheme), and a storefront preview its shop's (0.98.0) */
-.rooster-admin-has-chrome #wpbody-content a:not([class*="rooster-admin-"], [class*="rooster-lms-"], [class*="aieo-"], :where(.rooster-admin-storefront) a),
+   the LMS's view pills turned link blue in the dark scheme; 0.100.4: the calendar package's too, whose details' "Open",
+   a link drawn as its primary button, read link blue on its own accent, 1.03 to 1), and a storefront preview its
+   shop's (0.98.0) */
+.rooster-admin-has-chrome #wpbody-content a:not([class*="rooster-admin-"], [class*="rooster-lms-"], [class*="aieo-"], [class*="rooster-calendar"], :where(.rooster-admin-storefront) a),
 .rooster-admin-has-chrome #wpfooter a /* 0.97.1: the footer's links too (core's #2271b1 on the dark canvas was 3.85:1) */ {
 	@variant dark {
 		@apply text-link;

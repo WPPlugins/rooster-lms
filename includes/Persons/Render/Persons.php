@@ -74,6 +74,9 @@ final class Persons {
 		$page  = min( $page, $pages );
 		$shown = array_slice( $entries, ( $page - 1 ) * $per, $per );
 		$q->load( $shown, $a );
+		if ( ! empty( $a['showCourses'] ) ) {
+			$q->load_course_counts( array_map( static fn( array $e ): int => $e['person']->id, $shown ) );
+		}
 		$html = self::title( $a );
 		if ( ! empty( $a['showCount'] ) ) {
 			$html .= '<p class="rooster-lms-persons__count">' . esc_html( Sections::count_text( $total ) ) . '</p>';
@@ -113,10 +116,12 @@ final class Persons {
 	}
 
 	private static function title( array $a ): string {
-		if ( empty( $a['showHeading'] ) ) {
-			return '';
+		$intro = (string) ( $a['intro'] ?? '' );
+		$title = empty( $a['showHeading'] ) ? '' : Sections::heading( (int) $a['headingLevel'], '' !== $a['heading'] ? (string) $a['heading'] : __( 'Persons', 'rooster-lms' ), 'rooster-lms-persons__title' );
+		if ( '' === $intro ) {
+			return $title;
 		}
-		return Sections::heading( (int) $a['headingLevel'], '' !== $a['heading'] ? (string) $a['heading'] : __( 'Persons', 'rooster-lms' ), 'rooster-lms-persons__title' );
+		return '<div class="rooster-lms-persons__head">' . $title . '<p class="rooster-lms-persons__intro">' . esc_html( $intro ) . '</p></div>';
 	}
 
 	public static function wrapper( array $a, array $attributes, ?\WP_Block $block ): string {

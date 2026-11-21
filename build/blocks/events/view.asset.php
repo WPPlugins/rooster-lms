@@ -5,6 +5,6 @@
 			'import' => 'dynamic'
 		)
 	),
-	'version' => '1ffe307ac0810538bbf6',
+	'version' => 'b6c2a5d91ef8dfb5dc5a',
 	'type' => 'module'
 );

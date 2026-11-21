@@ -377,6 +377,14 @@
 			"type": "number",
 			"default": 2
 		},
+		"intro": {
+			"type": "string",
+			"default": ""
+		},
+		"showCourses": {
+			"type": "boolean",
+			"default": false
+		},
 		"align": {
 			"type": "string",
 			"default": "wide"

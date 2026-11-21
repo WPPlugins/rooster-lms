@@ -133,6 +133,69 @@ export function localTime(
 }
 
 /**
+ * A timetable cell's time in the visitor's zone (Prospectus's timetable, 20 Nov 2026): the day ("Thu, 19 Nov") or the
+ * time from start to end ("18:00 to 19:00", the words from the block's range label). Null keeps the server's text: an
+ * unknown zone, or the same wall time in the session's zone.
+ *
+ * @param {string} iso         UTC start (datetime attribute).
+ * @param {string} endIso      UTC end (data-end; the range only).
+ * @param {string} sessionZone The session's IANA zone.
+ * @param {string} visitorZone The visitor's IANA zone ('' = unknown).
+ * @param {string} kind        'day' or 'range'.
+ * @param {string} locale      Locale.
+ * @param {string} range       The range's words ('%1$s to %2$s').
+ * @return {{text: string, there: string}|null} The visitor's text and the session's own.
+ */
+export function cellTime(
+	iso,
+	endIso,
+	sessionZone,
+	visitorZone,
+	kind,
+	locale,
+	range
+) {
+	const start = new Date( iso );
+	const end = new Date( endIso || iso );
+	if (
+		Number.isNaN( start.getTime() ) ||
+		Number.isNaN( end.getTime() ) ||
+		! visitorZone
+	) {
+		return null;
+	}
+	const words = range || '%1$s to %2$s';
+	const write = ( zone ) => {
+		try {
+			if ( 'day' === kind ) {
+				return new Intl.DateTimeFormat( locale || undefined, {
+					weekday: 'short',
+					day: 'numeric',
+					month: 'short',
+					timeZone: zone,
+				} ).format( start );
+			}
+			const time = new Intl.DateTimeFormat( locale || undefined, {
+				hour: 'numeric',
+				minute: '2-digit',
+				timeZone: zone,
+			} );
+			return words
+				.replace( '%1$s', time.format( start ) )
+				.replace( '%2$s', time.format( end ) );
+		} catch ( e ) {
+			return '';
+		}
+	};
+	const text = write( visitorZone );
+	if ( ! text || visitorZone === sessionZone ) {
+		return null;
+	}
+	const there = write( sessionZone );
+	return there === text ? null : { text, there };
+}
+
+/**
  * The calendar's arrow keys: the next day cell's index, or -1 to stay.
  *
  * @param {number} index   Current cell (0-based, among the day cells).

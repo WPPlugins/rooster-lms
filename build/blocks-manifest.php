@@ -130,7 +130,7 @@ return array(
 		'title' => 'Course breadcrumbs',
 		'category' => 'rooster-lms',
 		'icon' => 'arrow-right-alt2',
-		'description' => 'The path to the current course, lesson or category, or to any post, product, page or term you pick: home, courses, categories.',
+		'description' => 'The path to the current course, lesson or category, or to any post, product, page or term you pick: home, courses, categories. The first step\'s words and address can be your own (e.g. Academy).',
 		'keywords' => array(
 			'breadcrumbs',
 			'navigation',
@@ -161,11 +161,64 @@ return array(
 			'termId' => array(
 				'type' => 'number',
 				'default' => 0
+			),
+			'homeLabel' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'homeUrl' => array(
+				'type' => 'string',
+				'default' => ''
 			)
 		),
 		'usesContext' => array(
 			'postId',
 			'postType'
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'file:./style-index.css',
+			'rooster-lms-ui-base'
+		)
+	),
+	'catalogue-masthead' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'rooster-lms/catalogue-masthead',
+		'version' => '0.1.0',
+		'title' => 'Catalogue masthead',
+		'category' => 'rooster-lms',
+		'icon' => 'cover-image',
+		'description' => 'The course catalogue\'s cover: its title as the page\'s main heading, a lead paragraph, the term\'s facts (dates, enrolment, languages, places) and a wide photograph. The words and the photograph are the site\'s: edit them here and every catalogue masthead shows them. On a course category\'s page it shows that category.',
+		'keywords' => array(
+			'masthead',
+			'cover',
+			'catalogue',
+			'courses',
+			'term',
+			'lms'
+		),
+		'textdomain' => 'rooster-lms',
+		'attributes' => array(
+			'headingLevel' => array(
+				'type' => 'number',
+				'default' => 1
+			),
+			'showLead' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'showFacts' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'showImage' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
 		),
 		'supports' => array(
 			'html' => false
@@ -397,6 +450,51 @@ return array(
 			'rooster-lms-ui-base',
 			'rooster-lms-ui-button',
 			'rooster-lms-ui-form'
+		)
+	),
+	'continue-learning' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'rooster-lms/continue-learning',
+		'version' => '0.1.0',
+		'title' => 'Continue learning',
+		'category' => 'rooster-lms',
+		'icon' => 'controls-forward',
+		'description' => 'One line for a signed-in learner: the course they opened last, how far they are, the next lesson with its length, and a button that resumes it. Prints nothing for a guest or a learner with no course in progress.',
+		'keywords' => array(
+			'resume',
+			'next lesson',
+			'progress',
+			'learner',
+			'lms'
+		),
+		'textdomain' => 'rooster-lms',
+		'attributes' => array(
+			'coursePost' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'showProgress' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'showMyCourses' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'wide',
+				'full'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'file:./style-index.css',
+			'rooster-lms-ui-base',
+			'rooster-lms-ui-button'
 		)
 	),
 	'course-actions' => array(
@@ -664,7 +762,7 @@ return array(
 		'title' => 'Course grid',
 		'category' => 'rooster-lms',
 		'icon' => 'grid-view',
-		'description' => 'Courses the visitor can see, optionally from one category, with category filters, sorting and progress.',
+		'description' => 'Courses the visitor can see, optionally from one category, as cards or a list, with filters, a search, sorting and progress. In the Prospectus design: plates (a lead course with its lesson groups) or an index (course codes, a key of filters, departments).',
 		'keywords' => array(
 			'courses',
 			'catalogue',
@@ -712,7 +810,8 @@ return array(
 					'popularity',
 					'featured',
 					'rating',
-					'arranged'
+					'arranged',
+					'code'
 				),
 				'default' => 'newest'
 			),
@@ -817,6 +916,53 @@ return array(
 			'showSummary' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'showPager' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'intro' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'filterGroups' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'string',
+					'enum' => array(
+						'category',
+						'levels',
+						'format',
+						'date',
+						'location',
+						'price',
+						'rating',
+						'instructor',
+						'badge',
+						'availability',
+						'language',
+						'duration'
+					)
+				),
+				'default' => array(
+
+				)
+			),
+			'listDensity' => array(
+				'type' => 'string',
+				'enum' => array(
+					'detailed',
+					'compact'
+				),
+				'default' => 'detailed'
+			),
+			'showLessonGroups' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'leadCourse' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
 		),
 		'supports' => array(
@@ -1598,6 +1744,22 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'intro' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'linkUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'imageId' => array(
+				'type' => 'number',
+				'default' => 0
+			),
 			'showHeading' => array(
 				'type' => 'boolean',
 				'default' => true
@@ -1870,6 +2032,59 @@ return array(
 		),
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css'
+	),
+	'learning-path' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'rooster-lms/learning-path',
+		'version' => '0.1.0',
+		'title' => 'Learning path',
+		'category' => 'rooster-lms',
+		'icon' => 'editor-ol',
+		'description' => 'A set of courses taken in order and sold as one: the path\'s photograph, name and words, its courses as numbered steps with their level, lessons, length and price (or the learner\'s progress), the certificate check, and one price for the set beside the sum of its courses. A path is a one-off plan for individuals with two or more courses (Rooster LMS → Plans).',
+		'keywords' => array(
+			'path',
+			'learning path',
+			'programme',
+			'bundle',
+			'plan',
+			'courses',
+			'lms'
+		),
+		'textdomain' => 'rooster-lms',
+		'attributes' => array(
+			'plan' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'headingLevel' => array(
+				'type' => 'number',
+				'default' => 2
+			),
+			'buttonLabel' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'showImage' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'showVerify' => array(
+				'type' => 'boolean',
+				'default' => true
+			)
+		),
+		'supports' => array(
+			'html' => false
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'file:./style-index.css',
+			'rooster-lms-ui-base',
+			'rooster-lms-ui-button',
+			'rooster-lms-ui-notice',
+			'rooster-lms-ui-progress'
+		)
 	),
 	'lesson-media' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
@@ -4164,6 +4379,14 @@ return array(
 			'headingLevel' => array(
 				'type' => 'number',
 				'default' => 2
+			),
+			'intro' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'showCourses' => array(
+				'type' => 'boolean',
+				'default' => false
 			),
 			'align' => array(
 				'type' => 'string',

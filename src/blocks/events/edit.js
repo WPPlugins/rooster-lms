@@ -1,10 +1,17 @@
 import { __ } from '@wordpress/i18n';
-import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
+	InspectorControls,
+	MediaUpload,
+	MediaUploadCheck,
+	useBlockProps,
+} from '@wordpress/block-editor';
+import {
+	Button,
 	CheckboxControl,
 	PanelBody,
 	RangeControl,
 	SelectControl,
+	TextareaControl,
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
@@ -47,6 +54,10 @@ export default function Edit( { attributes, setAttributes } ) {
 		phoneLayout,
 		showPager,
 		heading,
+		intro,
+		linkText,
+		linkUrl,
+		imageId,
 		showHeading,
 		headingLevel,
 		calendarViews,
@@ -370,6 +381,81 @@ export default function Edit( { attributes, setAttributes } ) {
 							}
 						/>
 					) }
+				</PanelBody>
+				<PanelBody
+					title={ __( 'Introduction, link and picture', 'rooster-lms' ) }
+					initialOpen={ false }
+				>
+					<TextareaControl
+						__nextHasNoMarginBottom
+						label={ __( 'Introduction', 'rooster-lms' ) }
+						help={ __(
+							'A few words under the heading. Empty: none.',
+							'rooster-lms'
+						) }
+						value={ intro }
+						onChange={ set( 'intro' ) }
+					/>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Link text', 'rooster-lms' ) }
+						help={ __(
+							'A link under the introduction, for example “All dates of the term”. Shown with an address.',
+							'rooster-lms'
+						) }
+						value={ linkText }
+						onChange={ set( 'linkText' ) }
+					/>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						type="url"
+						label={ __( 'Link address', 'rooster-lms' ) }
+						value={ linkUrl }
+						onChange={ set( 'linkUrl' ) }
+					/>
+					<MediaUploadCheck>
+						<MediaUpload
+							allowedTypes={ [ 'image' ] }
+							value={ imageId }
+							onSelect={ ( media ) =>
+								setAttributes( { imageId: media?.id || 0 } )
+							}
+							render={ ( { open } ) => (
+								<p>
+									<Button
+										variant="secondary"
+										onClick={ open }
+									>
+										{ imageId
+											? __(
+													'Replace the picture',
+													'rooster-lms'
+											  )
+											: __(
+													'Choose a picture',
+													'rooster-lms'
+											  ) }
+									</Button>{ ' ' }
+									{ imageId > 0 && (
+										<Button
+											variant="link"
+											isDestructive
+											onClick={ () =>
+												setAttributes( { imageId: 0 } )
+											}
+										>
+											{ __(
+												'Remove the picture',
+												'rooster-lms'
+											) }
+										</Button>
+									) }
+								</p>
+							) }
+						/>
+					</MediaUploadCheck>
 				</PanelBody>
 			</InspectorControls>
 			<div { ...useBlockProps() }>

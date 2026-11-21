@@ -76,6 +76,20 @@ final class CourseCatalogue {
 				ObjectType::COURSE->value
 			) );
 		}
+		if ( 'code' === $order ) {
+			$join = $join->add( SqlPart::of(
+				' LEFT JOIN ( SELECT co.object_id AS course_id, MIN( CAST(dr.tree_rank AS UNSIGNED) ) AS dept_rank
+					FROM %i co JOIN %i dc ON dc.id = co.category_id AND dc.state = 1
+					JOIN %i dp ON dp.descendant_id = co.category_id
+					JOIN %i dr ON dr.id = dp.ancestor_id AND dr.parent_id = 0 AND dr.state = 1
+					WHERE co.object_type = %d GROUP BY co.object_id ) d ON d.course_id = c.id',
+				Db::table( 'category_objects' ),
+				Db::table( 'categories' ),
+				Db::table( 'category_paths' ),
+				Db::table( 'categories' ),
+				ObjectType::COURSE->value
+			) );
+		}
 		$join = $join->add( SqlPart::of( ' LEFT JOIN %i cs ON cs.course_id = c.id LEFT JOIN %i cb ON cb.id = c.badge_id AND cb.state = 1', Db::table( 'course_stats' ), Db::table( 'course_badges' ) ) );
 		if ( $user_id > 0 ) {
 			$join = $join->add( SqlPart::of( ' LEFT JOIN %i wl ON wl.user_id = %d AND wl.course_id = c.id', Db::table( 'wishlists' ), $user_id ) );
@@ -106,6 +120,7 @@ final class CourseCatalogue {
 		$order_by = match ( $order ) {
 			'manual' => SqlPart::of( 'ORDER BY k.sort_key ASC, c.id DESC' ),
 			'arranged' => SqlPart::of( 'ORDER BY k.sort_key IS NULL, k.sort_key ASC, c.id DESC' ),
+			'code' => SqlPart::of( "ORDER BY d.dept_rank IS NULL, d.dept_rank ASC, c.code = '', c.code ASC, c.id DESC" ),
 			'title' => $lang === $default ? SqlPart::of( 'ORDER BY COALESCE(pl.post_title, ph.post_title, ' )->add( self::any_post_sql( 'post_title' ) )->add( ') ASC, c.id DESC' ) : SqlPart::of( 'ORDER BY COALESCE(pl.post_title, pd.post_title, ph.post_title, ' )->add( self::any_post_sql( 'post_title' ) )->add( ') ASC, c.id DESC' ),
 			'popularity' => SqlPart::of( 'ORDER BY COALESCE(cs.learners, 0) DESC, c.id DESC' ),
 			'oldest' => SqlPart::of( 'ORDER BY c.id ASC' ),
@@ -113,7 +128,7 @@ final class CourseCatalogue {
 			'rating' => SqlPart::of( 'ORDER BY COALESCE(cs.rating_avg, 0) DESC, COALESCE(cs.rating_count, 0) DESC, c.id DESC' ),
 			default => SqlPart::of( 'ORDER BY c.id DESC' ),
 		};
-		$select = SqlPart::of( 'SELECT c.id, c.state AS rl_state, c.prereq_count, ' )->add( $post )->add( ' AS post_id' . ( $with_stats ? ', cs.learners' : '' ) . ', c.level_id, c.is_featured, c.badge_from, c.badge_until, cs.rating_avg, cs.rating_count, cb.id AS badge_id, cb.slug AS badge_slug, cb.label AS badge_label, cb.color AS badge_color, cb.icon AS badge_icon' . ', c.duration_label, ' )->add( $soon )->add( ' AS soon, ' )->add( self::lessons_sql() )->add( ' AS lessons, ' )->add( self::category_name_sql( $lang, $default ) )->add( ' AS cat_name' . ', c.enrol_policy, ' )->add( self::offer_sql() )->add( ' AS offer_product' . ( $user_id > 0 ? ', wl.course_id AS saved' : '' ) . ' ' );
+		$select = SqlPart::of( 'SELECT c.id, c.state AS rl_state, c.prereq_count, ' )->add( $post )->add( ' AS post_id' . ( $with_stats ? ', cs.learners' : '' ) . ', c.level_id, c.is_featured, c.badge_from, c.badge_until, cs.rating_avg, cs.rating_count, cb.id AS badge_id, cb.slug AS badge_slug, cb.label AS badge_label, cb.color AS badge_color, cb.icon AS badge_icon' . ', c.duration_label, c.code, ' )->add( $soon )->add( ' AS soon, ' )->add( self::lessons_sql() )->add( ' AS lessons, ' )->add( self::category_name_sql( $lang, $default ) )->add( ' AS cat_name' . ', c.enrol_policy, ' )->add( self::offer_sql() )->add( ' AS offer_product' . ( $user_id > 0 ? ', wl.course_id AS saved' : '' ) . ' ' );
 		$rows_from = $from;
 		if ( $user_id > 0 ) {
 			$select = $select->add( ', me.course_id AS e_course, me.status AS e_status, mp.status AS p_status, mp.percent AS p_percent ' );
@@ -243,7 +258,8 @@ final class CourseCatalogue {
 				(int) ( $row['enrol_policy'] ?? 0 ),
 				(int) ( $row['offer_product'] ?? 0 ),
 				$post instanceof \WP_Post ? (int) $post->post_author : 0,
-				ObjectState::ARCHIVED->value === (int) ( $row['rl_state'] ?? 0 )
+				ObjectState::ARCHIVED->value === (int) ( $row['rl_state'] ?? 0 ),
+				(string) ( $row['code'] ?? '' )
 			);
 		}
 		return new CataloguePage( $out, $total, (int) ceil( $total / $per_page ), $facets, $category, $order, $levels, $availability, $groups );
@@ -381,7 +397,7 @@ final class CourseCatalogue {
 		foreach ( $words as $word ) {
 			$like    = '%' . $wpdb->esc_like( $word ) . '%';
 			$slug    = '%' . $wpdb->esc_like( strtolower( rawurlencode( $word ) ) ) . '%';
-			$parts[] = SqlPart::of( '( ps.post_title LIKE %s OR ps.post_excerpt LIKE %s OR ps.post_content LIKE %s OR ps.post_name LIKE %s )', $like, $like, $like, $slug );
+			$parts[] = SqlPart::of( '( ps.post_title LIKE %s OR ps.post_excerpt LIKE %s OR ps.post_content LIKE %s OR ps.post_name LIKE %s OR c.code LIKE %s )', $like, $like, $like, $slug, $like );
 		}
 		if ( $any || Settings::get( 'search_all_languages' ) ) {
 			return SqlPart::of(
@@ -414,7 +430,7 @@ final class CourseCatalogue {
 		if ( 'arranged' === $orderby ) {
 			return null !== $category ? CourseOrder::MANUAL->slug() : 'arranged';
 		}
-		return in_array( $orderby, array( 'title', 'newest', 'oldest', 'popularity', 'featured', 'rating' ), true ) ? $orderby : 'newest';
+		return in_array( $orderby, array( 'title', 'newest', 'oldest', 'popularity', 'featured', 'rating', 'code' ), true ) ? $orderby : 'newest';
 	}
 
 	private static function badge_now( array $row, string $now ): ?array {

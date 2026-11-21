@@ -1,0 +1,155 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * The lesson's bar in the Prospectus design (the prototype's .pl-done--row and .p-lnav): Mark as complete as a row of
+ * its own between two rules (the word Completed in the success ink once done); then Previous and Next as two rows under
+ * an ink rule, the title in the heading serif, the way it leads under it (at the row's end from 782 px), the arrow in
+ * the margin track (--rl-p-m, the prototype's --p-m). Handle rooster-lms-prospectus-mark-complete (UI\Design).
+ */
+
+.rooster-lms-mark-complete.is-design-prospectus {
+	--rl-p-m: 3rem;
+	--rl-p-mgap: var(--wp--preset--spacing--3);
+	margin-block: var(--wp--preset--spacing--7);
+}
+
+/* The tick's row: the block alone, or the bar's middle, set first. */
+.rooster-lms-mark-complete.is-design-prospectus:not(.has-nav),
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__middle:not(:empty) {
+	padding-block: var(--wp--preset--spacing--4);
+	border-block: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	padding: 0;
+	border-top: 0;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__middle {
+	grid-column: 1;
+	order: -1;
+	justify-content: flex-start;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__middle:not(:empty) {
+	margin-block-end: var(--wp--preset--spacing--7);
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-mark-complete__guard {
+	flex-flow: row wrap;
+	align-items: center;
+	gap: var(--wp--preset--spacing--2) var(--wp--preset--spacing--5);
+	text-align: start;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-mark-complete__why {
+	margin: 0;
+}
+
+/* Done: the button reads Completed in the success ink, its size kept. */
+.rooster-lms-mark-complete.is-design-prospectus[data-state="done"] .rooster-lms-button.wp-element-button:disabled {
+	outline: 1px solid var(--wp--preset--color--success);
+	outline-offset: -1px;
+	background: none;
+	color: var(--wp--preset--color--success);
+	opacity: 1;
+}
+
+/* Previous and Next: a row each, the first under the ink rule. */
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__side {
+	display: block;
+	text-align: start;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__side:not(:empty) {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__side--prev:not(:empty),
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__side--prev:empty ~ .rooster-lms-lesson-nav__side--next:not(:empty) {
+	border-top: 1px solid var(--wp--preset--color--fg);
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__step {
+	display: grid;
+	grid-template-columns: var(--rl-p-m) minmax(0, 1fr);
+	align-items: start;
+	gap: 0 var(--rl-p-mgap);
+	width: 100%;
+	min-height: 64px;
+	padding-block: var(--wp--preset--spacing--4);
+	color: var(--wp--preset--color--fg);
+	font-weight: 400;
+}
+
+/* The arrow in the margin track, on the title's first line. */
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__arrow {
+	order: -1;
+	align-items: center;
+	height: calc(var(--wp--preset--font-size--xl) * var(--wp--custom--rooster--leading--snug, var(--wp--custom--rooster--leading--heading)));
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__text {
+	display: grid;
+	gap: var(--wp--preset--spacing--1);
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__title {
+	overflow: visible;
+	color: inherit;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--snug, var(--wp--custom--rooster--leading--heading));
+	white-space: normal;
+	text-wrap: balance;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__label {
+	order: 1;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__step:any-link:is(:hover, :focus-visible) .rooster-lms-lesson-nav__label {
+	text-decoration: none;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__step:any-link:is(:hover, :focus-visible) .rooster-lms-lesson-nav__title {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.24em);
+}
+
+/* A closed step: muted at full strength, its reason under the title. */
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__step[aria-disabled="true"] {
+	color: var(--wp--preset--color--muted);
+	opacity: 1;
+}
+
+.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__why {
+	margin: 0;
+	padding: 0 0 var(--wp--preset--spacing--4) calc(var(--rl-p-m) + var(--rl-p-mgap));
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+@media (min-width: 782px) {
+
+	.rooster-lms-mark-complete.is-design-prospectus {
+		--rl-p-m: 6.5rem;
+		--rl-p-mgap: var(--wp--preset--spacing--4);
+	}
+
+	.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__text {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--wp--preset--spacing--5);
+	}
+
+	.rooster-lms-mark-complete.is-design-prospectus .rooster-lms-lesson-nav__label {
+		flex: none;
+	}
+}

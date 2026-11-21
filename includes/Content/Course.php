@@ -38,7 +38,9 @@ final class Course {
 		public readonly int $grade_scale_id = 0,
 		public readonly int $meeting_links = 0,
 		public readonly int $qa_private = 0,
-		public readonly ?string $archived_at = null
+		public readonly ?string $archived_at = null,
+		public readonly string $code = '',
+		public readonly int $length_minutes = 0
 	) {}
 
 	public static function from_row( array $row ): self {
@@ -74,7 +76,9 @@ final class Course {
 			(int) ( $row['grade_scale_id'] ?? 0 ),
 			(int) ( $row['meeting_links'] ?? 0 ),
 			(int) ( $row['qa_private'] ?? 0 ),
-			isset( $row['archived_at'] ) ? (string) $row['archived_at'] : null
+			isset( $row['archived_at'] ) ? (string) $row['archived_at'] : null,
+			(string) ( $row['code'] ?? '' ),
+			(int) ( $row['length_minutes'] ?? 0 )
 		);
 	}
 

@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Schema {
 
-	public const VERSION = 49;
+	public const VERSION = 50;
 
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -92,6 +92,8 @@ grade_scale_id bigint(20) unsigned DEFAULT NULL,
 meeting_links tinyint(3) unsigned NOT NULL DEFAULT 0,
 qa_private tinyint(3) unsigned NOT NULL DEFAULT 0,
 archived_at datetime DEFAULT NULL,
+code varchar(32) NOT NULL DEFAULT '',
+length_minutes int(10) unsigned NOT NULL DEFAULT 0,
 PRIMARY KEY  (id),
 UNIQUE KEY home_post (home_post_id),
 KEY catalogue (state,visibility),

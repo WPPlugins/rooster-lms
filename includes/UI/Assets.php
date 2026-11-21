@@ -192,7 +192,7 @@ final class Assets {
 	}
 
 	public static function min( string $rel ): string {
-		if ( ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! preg_match( '#^(assets/ui/(?:kit/)?[\w-]+)\.(js|css)$#', $rel, $parts ) ) {
+		if ( ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! preg_match( '#^(assets/ui/(?:kit/|prospectus/)?[\w-]+)\.(js|css)$#', $rel, $parts ) ) {
 			return $rel;
 		}
 		$twin = $parts[1] . '.min.' . $parts[2];
@@ -714,8 +714,21 @@ final class Assets {
 		wp_enqueue_script( self::MATRIX );
 	}
 
+	public const ADMIN_ENGINE = 'rooster-admin-table';
+
+	private static function with_admin_engine( string $handle ): void {
+		if ( ! is_admin() || ! Ui::chrome() || ! wp_script_is( self::ADMIN_ENGINE, 'registered' ) ) {
+			return;
+		}
+		$script = wp_scripts()->query( $handle, 'registered' );
+		if ( $script && ! in_array( self::ADMIN_ENGINE, $script->deps, true ) ) {
+			$script->deps[] = self::ADMIN_ENGINE;
+		}
+	}
+
 	public static function enqueue_tree_table(): void {
 		self::ensure_registered();
+		self::with_admin_engine( self::TREE_TABLE );
 		wp_enqueue_style( self::TREE_TABLE );
 		wp_enqueue_script( self::TREE_TABLE );
 	}
@@ -883,6 +896,7 @@ final class Assets {
 
 	public static function enqueue_table_search(): void {
 		self::ensure_registered();
+		self::with_admin_engine( self::TABLE_SEARCH );
 		if ( ! is_admin() ) {
 			$lib = dirname( ROOSTER_LMS_FILE ) . '/lib/rooster-admin';
 			require_once $lib . '/table-engine.php';

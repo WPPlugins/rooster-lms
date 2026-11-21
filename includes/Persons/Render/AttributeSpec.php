@@ -72,6 +72,8 @@ final class AttributeSpec {
 			'heading'           => array( 'string', '', 'text', null, null, 190 ),
 			'showHeading'       => array( 'boolean', false, 'bool', null, null, null ),
 			'headingLevel'      => array( 'number', 2, 'int', null, 2, 6 ),
+			'intro'             => array( 'string', '', 'text', null, null, 400 ),
+			'showCourses'       => array( 'boolean', false, 'bool', null, null, null ),
 			'align'             => array( 'string', 'wide', 'plain', null, null, null ),
 		),
 		'person-groups' => array(

@@ -29,11 +29,12 @@ final class Cards {
 		$html = '<li class="rooster-lms-events__item" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '"' . $filter . '>'
 			. '<article class="' . esc_attr( $classes ) . '">';
 		$date = self::date_tile( $e );
-		if ( is_array( $image ) && '' !== (string) ( $image['src'] ?? '' ) ) {
+		$plain = 'prospectus' === ( $a['design'] ?? '' ) && 'list' === ( $a['view'] ?? '' );
+		if ( ! $plain && is_array( $image ) && '' !== (string) ( $image['src'] ?? '' ) ) {
 			$html .= '<figure class="rooster-lms-events__media"><img class="rooster-lms-events__image" src="' . esc_url( (string) $image['src'] ) . '" alt="' . esc_attr( (string) $image['alt'] ) . '"'
 				. ( (int) $image['width'] > 0 ? ' width="' . esc_attr( (string) (int) $image['width'] ) . '" height="' . esc_attr( (string) (int) $image['height'] ) . '"' : '' )
 				. ' loading="lazy" decoding="async" />' . $date . '</figure>';
-			$date = '';
+			$date  = '';
 		}
 		$html  .= '<div class="rooster-lms-card__body">' . $date
 			. '<p class="rooster-lms-events__kind">' . self::kind( $e ) . '</p>'
@@ -67,6 +68,92 @@ final class Cards {
 			. '<div class="rooster-lms-events__actions">' . $cta_html . ' ' . self::calendar_menu( $e, $post, $user ) . ' ' . self::subscribe_menu( $e, $post, $user ) . '</div>'
 			. '</div></article></li>';
 		return $html;
+	}
+
+	public static function table_open( string $heading ): string {
+		$heads = array(
+			'day'   => __( 'Day', 'rooster-lms' ),
+			'what'  => __( 'Session', 'rooster-lms' ),
+			'time'  => __( 'Time', 'rooster-lms' ),
+			'room'  => __( 'Room', 'rooster-lms' ),
+			'who'   => __( 'Teacher', 'rooster-lms' ),
+			'seats' => __( 'Seats', 'rooster-lms' ),
+			'fee'   => __( 'Fee', 'rooster-lms' ),
+		);
+		$html  = '<table class="rooster-lms-events__table"' . ( '' !== $heading ? ' aria-labelledby="' . esc_attr( $heading ) . '"' : '' ) . '><thead><tr>';
+		foreach ( $heads as $key => $text ) {
+			$html .= '<th scope="col" class="rooster-lms-events__col rooster-lms-events__col--' . esc_attr( $key ) . '">' . esc_html( $text ) . '</th>';
+		}
+		return $html . '<th scope="col" class="rooster-lms-events__col rooster-lms-events__col--act"><span class="screen-reader-text">' . esc_html__( 'Action', 'rooster-lms' ) . '</span></th></tr></thead><tbody>';
+	}
+
+	public static function row( Event $e, array $post, array $cta, array $a, EventOffers $offers, array $teachers, ?array $facet = null ): string {
+		$title  = (string) ( $post['title'] ?? '' );
+		$url    = (string) ( $post['url'] ?? '' );
+		$course = (string) ( $post['course_title'] ?? '' );
+		$start  = $e->occurrence->start();
+		$ts     = $start->getTimestamp();
+		$zone   = $e->zone();
+		$attrs  = ' data-tz="' . esc_attr( $zone->getName() ) . '" data-rl-ev-time title="' . esc_attr( LiveMarkup::city( $zone->getName() ) ) . '"';
+		$utc    = static fn( \DateTimeImmutable $d ): string => gmdate( 'Y-m-d\TH:i:s\Z', $d->getTimestamp() );
+		$time   = (string) get_option( 'time_format', 'H:i' );
+		$filter = '';
+		if ( null !== $facet ) {
+			$filter = ' data-f-category="' . esc_attr( implode( ' ', array_map( 'intval', (array) $facet['category'] ) ) ) . '" data-f-trainer="' . esc_attr( implode( ' ', array_map( 'intval', (array) $facet['trainer'] ) ) ) . '"'
+				. ' data-f-city="' . esc_attr( (string) $facet['city'] ) . '" data-f-month="' . esc_attr( (string) $facet['month'] ) . '"' . ( empty( $facet['hidden'] ) ? '' : ' hidden' );
+		}
+		$html = '<tr class="rooster-lms-events__item rooster-lms-events__row" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '"' . $filter . '>'
+			. '<td class="rooster-lms-events__day"><time datetime="' . esc_attr( $utc( $start ) ) . '" data-rl-ev-format="day"' . $attrs . '>' . esc_html( (string) wp_date( __( 'D j M', 'rooster-lms' ), $ts, $zone ) ) . '</time></td>'
+			. '<th scope="row" class="rooster-lms-events__what">' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) )
+			. ( '' !== $course && $course !== $title ? '<small class="rooster-lms-events__note">' . esc_html( $course ) . '</small>' : '' ) . '</th>'
+			. '<td class="rooster-lms-events__time"><time datetime="' . esc_attr( $utc( $start ) ) . '" data-end="' . esc_attr( $utc( $e->occurrence->end() ) ) . '" data-rl-ev-format="range"' . $attrs . '>'
+			/* translators: 1: a session's start time, 2: its end time (e.g. "18:00 to 19:00"). */
+			. esc_html( sprintf( __( '%1$s to %2$s', 'rooster-lms' ), (string) wp_date( $time, $ts, $zone ), (string) wp_date( $time, $e->occurrence->end()->getTimestamp(), $zone ) ) ) . '</time></td>'
+			. '<td class="rooster-lms-events__room">' . esc_html( self::room( $e ) ) . '</td>'
+			. '<td class="rooster-lms-events__who">' . esc_html( implode( ', ', array_column( $teachers, 'name' ) ) ) . '</td>'
+			. self::seats_cell( $e, ! empty( $a['showPlaces'] ) )
+			. '<td class="rooster-lms-events__fee">' . ( ! empty( $a['showPrice'] ) ? self::fee( $e, $offers ) : '' ) . '</td>'
+			. '<td class="rooster-lms-events__act">' . Notify::notice( $e->id(), $e->course_id ) . $cta['html'] . '</td>'
+			. '</tr>';
+		return $html;
+	}
+
+	public static function room( Event $e ): string {
+		$venue = '';
+		if ( null !== $e->venue ) {
+			$name  = trim( (string) $e->venue['name'] );
+			$city  = trim( (string) $e->venue['city'] );
+			$venue = '' === $name ? $city : ( '' !== $city && false === stripos( $name, $city ) ? $name . ', ' . $city : $name );
+		}
+		if ( Delivery::ONLINE === $e->delivery() || '' === $venue ) {
+			return __( 'Online', 'rooster-lms' );
+		}
+		/* translators: %s: the venue, e.g. "Studio 1, Athens". */
+		return Delivery::HYBRID === $e->delivery() ? sprintf( __( 'Online and %s', 'rooster-lms' ), $venue ) : $venue;
+	}
+
+	private static function seats_cell( Event $e, bool $show ): string {
+		$left = $show ? $e->places_left : null;
+		if ( null === $left ) {
+			return '<td class="rooster-lms-events__seats"></td>';
+		}
+		if ( $left <= 0 ) {
+			$cap = null !== $e->capacity && $e->capacity > 0 ? $e->capacity : 0;
+			/* translators: 1: the places taken, 2: the course's places (e.g. "Full, 16 of 16"). */
+			$text = $cap > 0 ? sprintf( __( 'Full, %1$s of %2$s', 'rooster-lms' ), Format::number( $cap ), Format::number( $cap ) ) : __( 'Full', 'rooster-lms' );
+			return '<td class="rooster-lms-events__seats is-full">' . esc_html( $text ) . '</td>';
+		}
+		/* translators: %s: seats left. */
+		$text = sprintf( _n( '%s seat left', '%s seats left', $left, 'rooster-lms' ), Format::number( $left ) );
+		return '<td class="rooster-lms-events__seats' . ( $left <= 5 ? ' is-low' : '' ) . '">' . esc_html( $text ) . '</td>';
+	}
+
+	private static function fee( Event $e, EventOffers $offers ): string {
+		$price = $offers->price_html( $e );
+		if ( '' !== $price ) {
+			return $price;
+		}
+		return \RoosterLMS\Content\EnrolPolicy::OPEN === $e->enrol_policy ? esc_html__( 'Free', 'rooster-lms' ) : '';
 	}
 
 	public static function kind( Event $e ): string {

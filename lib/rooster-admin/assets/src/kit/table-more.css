@@ -147,6 +147,23 @@ button.rooster-admin-table__action {
 	@apply ms-auto flex flex-wrap items-center gap-2;
 }
 
+/* 0.100.2: what follows at the head's end (the dismiss button, the pin) stands beside what is there before it. Each
+   of the three takes the free space before it (an auto margin), which is right for whichever comes first; beside a
+   title that keeps its words' width (the explanation's tip after it, guidance.css) all of them shared that space, and
+   the tools stood two thirds along the head, far from the pin (the owner, 16 Nov 2026, on Rooster One's Calendar:
+   "The new offer button seems to be in a random position"). One of them that the tools push onto a line of its own
+   (wide tools in a narrow card) still stands at that line's end: a line that holds no auto margin and nothing that
+   grows is packed at the head's end. The title's line always holds one or the other, so nothing else moves. */
+.rooster-admin-card__head
+	> :is(.rooster-admin-card__tools, .rooster-admin-card__dismiss)
+	~ :is(.rooster-admin-card__dismiss, .rooster-admin-pinbtn) {
+	@apply ms-0;
+}
+
+.rooster-admin-card__head:has(> .rooster-admin-card__tools) {
+	@apply justify-end;
+}
+
 .rooster-admin-card__footer {
 	@apply ra-card-foot;
 }

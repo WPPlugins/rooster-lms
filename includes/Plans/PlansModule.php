@@ -59,7 +59,7 @@ final class PlansModule {
 				'has_archive'         => false,
 				'rewrite'             => false,
 				'query_var'           => false,
-				'supports'            => array( 'title', 'editor', 'excerpt', 'revisions' ),
+				'supports'            => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
 				'capability_type'     => array( 'rooster_plan', 'rooster_plans' ),
 				'map_meta_cap'        => true,
 				'delete_with_user'    => false,

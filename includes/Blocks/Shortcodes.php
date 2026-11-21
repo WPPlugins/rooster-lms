@@ -24,6 +24,15 @@ final class Shortcodes {
 				'rating'        => array( 'showRating', 'bool' ),
 				'wishlist'      => array( 'showWishlist', 'bool' ),
 				'levels'        => array( 'showLevels', 'bool' ),
+				'view'           => array( 'view', 'key' ),
+				'search'         => array( 'showSearch', 'bool' ),
+				'filters_layout' => array( 'filtersLayout', 'key' ),
+				'filter_groups'  => array( 'filterGroups', 'text' ),
+				'density'        => array( 'listDensity', 'key' ),
+				'pager'          => array( 'showPager', 'bool' ),
+				'intro'          => array( 'intro', 'text' ),
+				'lead'           => array( 'leadCourse', 'bool' ),
+				'lesson_groups'  => array( 'showLessonGroups', 'bool' ),
 			),
 		),
 		'rooster_lms_course_outline'          => array(
@@ -106,6 +115,8 @@ final class Shortcodes {
 				'post'         => array( 'postId', 'int' ),
 				'taxonomy'     => array( 'taxonomy', 'key' ),
 				'term'         => array( 'termId', 'int' ),
+				'home_label'   => array( 'homeLabel', 'text' ),
+				'home_url'     => array( 'homeUrl', 'text' ),
 			),
 		),
 		'rooster_lms_org_portal'              => array(
@@ -191,6 +202,33 @@ final class Shortcodes {
 			),
 		),
 		'rooster_lms_live_roster'             => array( 'live-roster', array( 'org' => array( 'orgId', 'int' ) ) ),
+		'rooster_lms_catalogue_masthead'      => array(
+			'catalogue-masthead',
+			array(
+				'heading_level' => array( 'headingLevel', 'int' ),
+				'show_lead'     => array( 'showLead', 'bool' ),
+				'show_facts'    => array( 'showFacts', 'bool' ),
+				'show_image'    => array( 'showImage', 'bool' ),
+			),
+		),
+		'rooster_lms_learning_path'           => array(
+			'learning-path',
+			array(
+				'plan'          => array( 'plan', 'int' ),
+				'heading_level' => array( 'headingLevel', 'int' ),
+				'button_label'  => array( 'buttonLabel', 'text' ),
+				'show_image'    => array( 'showImage', 'bool' ),
+				'show_verify'   => array( 'showVerify', 'bool' ),
+			),
+		),
+		'rooster_lms_continue_learning'       => array(
+			'continue-learning',
+			array(
+				'course'     => array( 'coursePost', 'int' ),
+				'progress'   => array( 'showProgress', 'bool' ),
+				'my_courses' => array( 'showMyCourses', 'bool' ),
+			),
+		),
 	);
 
 	public const LIVE_NEXT = 'rooster_lms_live_next';

@@ -1,0 +1,129 @@
+/* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
+
+/**
+ * Prospectus (Aurenne A, variation 2; UI\Design): the catalogue masthead as the designer's cover (courses-p's `.p-mast`):
+ * the title at the display size, the lead in the text ink, the photograph in a 3:2 frame and the facts as a plain list
+ * under hairlines (text size, the names muted). From 1024 px the page's twelve columns: the title over seven, the lead
+ * from the ninth to the end on the title's foot; the facts over the first three on the photograph's foot, the
+ * photograph from the fourth to the end at 2:1. The frame keeps its space: the first paint is the final one. No space
+ * under it: the next section's rule brings its own (the prototype's cover and sections share one gap). Handle
+ * rooster-lms-prospectus-catalogue-masthead, enqueued by UI\Design::decorate().
+ */
+
+.rooster-lms-catalogue-masthead.is-design-prospectus {
+	display: grid;
+	gap: var(--wp--preset--spacing--5);
+	margin: 0;
+	padding-block: var(--wp--preset--spacing--3) 0;
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: var(--wp--preset--font-size--5-xl);
+	font-weight: 500;
+	line-height: var(--wp--custom--rooster--leading--display, var(--wp--custom--rooster--leading--heading));
+	letter-spacing: var(--wp--custom--rooster--tracking--tight);
+	text-wrap: balance;
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__lead {
+	max-width: 52ch;
+	margin: 0;
+	color: var(--wp--preset--color--fg);
+	font-size: var(--wp--preset--font-size--lg);
+	line-height: var(--wp--custom--rooster--leading--body);
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__image {
+	position: relative;
+	margin: 0;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+	border-radius: var(--wp--custom--rooster--shape--media);
+	background: var(--wp--preset--color--subtle);
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__photo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: 50% 62%;
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__facts {
+	display: block;
+	margin: 0;
+	padding: 0;
+	border-top: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	font-size: var(--wp--preset--font-size--sm);
+	line-height: var(--wp--custom--rooster--leading--body);
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__fact {
+	display: grid;
+	grid-template-columns: 6.5rem minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--3);
+	padding-block: var(--wp--preset--spacing--3);
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__fact dt {
+	color: var(--wp--preset--color--muted);
+}
+
+.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__fact dd {
+	margin: 0;
+}
+
+@media (min-width: 1024px) {
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--6) var(--wp--preset--spacing--5);
+		padding-block: var(--wp--preset--spacing--4) 0;
+	}
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__title {
+		grid-column: 1 / span 7;
+	}
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__lead {
+		grid-column: 9 / -1;
+		align-self: end;
+		padding-bottom: var(--wp--preset--spacing--2);
+	}
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__image {
+		grid-row: 2;
+		grid-column: 4 / -1;
+		aspect-ratio: 2 / 1;
+	}
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__facts {
+		grid-row: 2;
+		grid-column: 1 / span 3;
+		align-self: end;
+	}
+
+	/* Without a photograph the facts take the row's width, a column each. */
+	.rooster-lms-catalogue-masthead.is-design-prospectus:not(.has-image) .rooster-lms-catalogue-masthead__facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+		grid-column: 1 / -1;
+		column-gap: var(--wp--preset--spacing--5);
+	}
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__fact {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+
+	.rooster-lms-catalogue-masthead.is-design-prospectus .rooster-lms-catalogue-masthead__fact dt {
+		font-size: var(--wp--preset--font-size--xs);
+	}
+}

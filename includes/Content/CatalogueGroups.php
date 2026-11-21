@@ -14,7 +14,13 @@ defined( 'ABSPATH' ) || exit;
 
 final class CatalogueGroups {
 
-	public const SLUGS = array( 'format', 'date', 'location', 'price', 'rating', 'instructor', 'badge' );
+	public const SLUGS = array( 'format', 'date', 'location', 'price', 'rating', 'instructor', 'badge', 'language', 'duration' );
+
+	public const LENGTHS = array(
+		'short'  => array( 1, 179 ),
+		'medium' => array( 180, 480 ),
+		'long'   => array( 481, 4294967295 ),
+	);
 
 	public const PRICES = array( 'paid', 'free', 'members' );
 
@@ -29,11 +35,13 @@ final class CatalogueGroups {
 			'rating'     => self::rating_sql( $q->rating ),
 			'instructor' => self::instructor_sql( $q->instructors ),
 			'badge'      => self::badge_sql( $q->badges, $now ),
+			'language'   => self::language_sql( self::languages( $q->languages ) ),
+			'duration'   => self::duration_sql( self::lengths( $q->lengths ) ),
 		);
 	}
 
 	public static function chosen( CatalogueQuery $q ): bool {
-		return array() !== $q->deliveries() || array() !== $q->months() || array() !== $q->cities() || array() !== self::prices( $q->prices ) || $q->rating > 0 || array() !== self::ids( $q->instructors ) || array() !== self::ids( $q->badges );
+		return array() !== $q->deliveries() || array() !== $q->months() || array() !== $q->cities() || array() !== self::prices( $q->prices ) || $q->rating > 0 || array() !== self::ids( $q->instructors ) || array() !== self::ids( $q->badges ) || array() !== self::languages( $q->languages ) || array() !== self::lengths( $q->lengths );
 	}
 
 	public static function counts( array $slugs, SqlPart $from, string $now ): array {
@@ -70,6 +78,12 @@ final class CatalogueGroups {
 						$sums[] = SqlPart::of( 'SUM( COALESCE( cs.rating_avg, 0 ) >= %d )', $stars );
 					}
 					break;
+				case 'duration':
+					foreach ( self::LENGTHS as $band => $range ) {
+						$keys[] = array( $slug, $band );
+						$sums[] = SqlPart::of( 'SUM( c.length_minutes BETWEEN %d AND %d )', $range[0], $range[1] );
+					}
+					break;
 			}
 		}
 		$badge = in_array( 'badge', $slugs, true );
@@ -95,6 +109,10 @@ final class CatalogueGroups {
 		if ( in_array( 'instructor', $slugs, true ) ) {
 			$parts[] = SqlPart::of( "SELECT 'i' AS kind, " . $key( 'st.user_id' ) . ' AS k, COUNT(DISTINCT st.course_id) AS n' . $zeros . ' FROM %i st WHERE st.role IN ( %d, %d ) AND st.course_id IN ( SELECT c.id ', Db::table( 'course_staff' ), StaffRole::PRINCIPAL->value, StaffRole::INSTRUCTOR->value )
 				->add( $from )->add( ' ) GROUP BY st.user_id' );
+		}
+		if ( in_array( 'language', $slugs, true ) ) {
+			$parts[] = SqlPart::of( "SELECT 'g' AS kind, " . $key( 'lp.lang' ) . ' AS k, COUNT(DISTINCT lp.object_id) AS n' . $zeros . ' FROM %i lp JOIN %i lpp ON lpp.ID = lp.post_id AND lpp.post_status = %s WHERE lp.object_type = %d AND lp.lang <> %s AND lp.object_id IN ( SELECT c.id ', Db::table( 'object_posts' ), $wpdb->posts, 'publish', ObjectType::COURSE->value, '' )
+				->add( $from )->add( ' ) GROUP BY lp.lang' );
 		}
 		if ( in_array( 'location', $slugs, true ) ) {
 			$parts[] = SqlPart::of( "SELECT 'l' AS kind, " . $key( 'v.city' ) . ' AS k, COUNT(DISTINCT x.id) AS n' . $zeros . ' FROM ( SELECT c.id, c.venue_id ' )->add( $from )->add(
@@ -133,6 +151,9 @@ final class CatalogueGroups {
 					break;
 				case 'l':
 					$out['location'][ (string) $row['k'] ] = $n;
+					break;
+				case 'g':
+					$out['language'][ (string) $row['k'] ] = $n;
 					break;
 			}
 		}
@@ -246,6 +267,43 @@ final class CatalogueGroups {
 
 	private static function shown_sql( string $now ): SqlPart {
 		return SqlPart::of( ' AND ( c.badge_from IS NULL OR c.badge_from <= %s ) AND ( c.badge_until IS NULL OR c.badge_until > %s )', $now, $now );
+	}
+
+	private static function language_sql( array $langs ): SqlPart {
+		if ( array() === $langs ) {
+			return SqlPart::of( '' );
+		}
+		global $wpdb;
+		return SqlPart::of(
+			' AND EXISTS ( SELECT 1 FROM %i flp JOIN %i flpp ON flpp.ID = flp.post_id AND flpp.post_status = %s WHERE flp.object_type = %d AND flp.object_id = c.id AND flp.lang IN (' . implode( ',', array_fill( 0, count( $langs ), '%s' ) ) . ') )',
+			array_merge( array( Db::table( 'object_posts' ), $wpdb->posts, 'publish', ObjectType::COURSE->value ), $langs )
+		);
+	}
+
+	private static function duration_sql( array $bands ): SqlPart {
+		if ( array() === $bands ) {
+			return SqlPart::of( '' );
+		}
+		$any = array();
+		foreach ( $bands as $band ) {
+			$any[] = SqlPart::of( 'c.length_minutes BETWEEN %d AND %d', self::LENGTHS[ $band ][0], self::LENGTHS[ $band ][1] );
+		}
+		return SqlPart::of( ' AND ( ' )->add( SqlPart::join( ' OR ', $any ) )->add( ' )' );
+	}
+
+	public static function languages( array $values ): array {
+		$out = array();
+		foreach ( $values as $value ) {
+			$value = strtolower( trim( (string) $value ) );
+			if ( 1 === preg_match( '/^[a-z]{2,3}(-[a-z0-9]{2,8})?$/', $value ) && strlen( $value ) <= 12 ) {
+				$out[ $value ] = true;
+			}
+		}
+		return array_keys( $out );
+	}
+
+	public static function lengths( array $values ): array {
+		return array_values( array_intersect( array_keys( self::LENGTHS ), array_map( 'strval', $values ) ) );
 	}
 
 	private static function prices( array $values ): array {

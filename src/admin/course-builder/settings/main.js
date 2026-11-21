@@ -7,7 +7,7 @@
  */
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { TextArea, TextInput, ToggleField } from '../../kit/fields';
+import { NumberInput, TextArea, TextInput, ToggleField } from '../../kit/fields';
 import { MultiSelectField, SelectField } from '../../kit/select-field';
 import { MediaPicker } from '../../kit/media';
 import { DateTimeField } from '../../kit/datetime';
@@ -308,6 +308,8 @@ export default function Main( { api, data } ) {
 			}
 			[
 				'is_featured',
+				'code',
+				'length_minutes',
 				'duration_label',
 				'video_duration_label',
 				'badge_from',
@@ -623,6 +625,49 @@ export default function Main( { api, data } ) {
 						}
 					/>
 					<TextInput
+						label={ __( 'Course code', 'rooster-lms' ) }
+						name="code"
+						lang={ api.lang }
+						maxLength={ 32 }
+						placeholder={ __( 'e.g. N-102', 'rooster-lms' ) }
+						help={ __(
+							'Shown before the title in the course index and sorted by in its "Course code" order. The same in every language.',
+							'rooster-lms'
+						) }
+						value={ d.code || '' }
+						onCommit={ ( v ) =>
+							detail(
+								'code',
+								'code',
+								__( 'Change the course code', 'rooster-lms' ),
+								v,
+								d.code || ''
+							)
+						}
+					/>
+					<NumberInput
+						label={ __( 'Length in minutes', 'rooster-lms' ) }
+						name="length_minutes"
+						lang={ api.lang }
+						min={ 0 }
+						max={ 60000 }
+						unit={ __( 'minutes', 'rooster-lms' ) }
+						help={ __(
+							'The whole course, for the catalogue’s Duration filter (under 3 hours, 3 to 8 hours, over 8 hours). 0: not given.',
+							'rooster-lms'
+						) }
+						value={ d.length_minutes || 0 }
+						onCommit={ ( v ) =>
+							detail(
+								'length_minutes',
+								'length_minutes',
+								__( 'Change the course length', 'rooster-lms' ),
+								v || 0,
+								d.length_minutes || 0
+							)
+						}
+					/>
+					<TextInput
 						label={ __( 'Duration', 'rooster-lms' ) }
 						name="duration_label"
 						lang={ api.lang }
@@ -674,7 +719,7 @@ export default function Main( { api, data } ) {
 					{ other && (
 						<p className="rl-cb-muted">
 							{ __(
-								'Categories, level, badge and the intro video are the same in every language.',
+								'Categories, level, badge, code, length and the intro video are the same in every language.',
 								'rooster-lms'
 							) }
 						</p>

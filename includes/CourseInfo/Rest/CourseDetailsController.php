@@ -86,6 +86,8 @@ final class CourseDetailsController extends Controller {
 						),
 						'qa_mode'              => Args::optional_integer( __( 'Lesson Q&A of the course: 0 the site default, 1 off, 2 open, 3 first post held, 4 every post held, 5 instructor-led.', 'rooster-lms' ), 0, \RoosterLMS\CourseBuilder\Settings\CourseModes::QA_MAX ),
 						'reviews_mode'         => Args::optional_integer( __( 'Reviews of the course: 0 the site default, 1 off, 2 on.', 'rooster-lms' ), 0, 2 ),
+						'code'                 => $string( __( 'Course code (the same in every language; empty = none).', 'rooster-lms' ), \RoosterLMS\CourseInfo\CourseDetails::CODE_MAX ),
+						'length_minutes'       => Args::optional_integer( __( 'Length of the course in minutes (0 = not given).', 'rooster-lms' ), 0, \RoosterLMS\CourseInfo\CourseDetails::LENGTH_MAX ),
 						'duration_label'       => $string( __( 'Stated duration.', 'rooster-lms' ), 100 ),
 						'video_duration_label' => $string( __( 'Stated video duration.', 'rooster-lms' ), 100 ),
 						'texts'                => array(
@@ -195,12 +197,12 @@ final class CourseDetailsController extends Controller {
 				}
 				$actor = Actor::admin( $user );
 				$patch = array();
-				foreach ( array( 'level_id', 'badge_id', 'qa_mode', 'reviews_mode' ) as $key ) {
+				foreach ( array( 'level_id', 'badge_id', 'qa_mode', 'reviews_mode', 'length_minutes' ) as $key ) {
 					if ( $request->has_param( $key ) ) {
 						$patch[ $key ] = self::int( $request, $key );
 					}
 				}
-				foreach ( array( 'badge_from', 'badge_until', 'page_template', 'duration_label', 'video_duration_label' ) as $key ) {
+				foreach ( array( 'badge_from', 'badge_until', 'page_template', 'duration_label', 'video_duration_label', 'code' ) as $key ) {
 					if ( $request->has_param( $key ) ) {
 						$patch[ $key ] = self::str( $request, $key );
 					}

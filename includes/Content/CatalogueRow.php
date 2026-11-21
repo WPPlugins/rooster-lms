@@ -31,6 +31,7 @@ final class CatalogueRow {
 		public readonly int $enrol_policy = 0,
 		public readonly int $offer_product = 0,
 		public readonly int $author_id = 0,
-		public readonly bool $archived = false
+		public readonly bool $archived = false,
+		public readonly string $code = ''
 	) {}
 }
