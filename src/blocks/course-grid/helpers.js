@@ -16,6 +16,45 @@ export const LINKS =
 	'.rooster-lms-view-switch, .rooster-lms-pager, .rooster-lms-facets, .rooster-lms-catalogue-filters, .rooster-lms-catalogue-reset';
 
 /**
+ * The sentence filters' form (filtersLayout `sentence`, Display\CatalogueSentence): its action is the catalogue, for
+ * pages without the script module; with it, a choice shows its courses here (sentenceUrl()).
+ */
+export const SENTENCE = '.rooster-lms-sentence';
+
+/**
+ * The address of this page with the sentence's choices (its selects; an empty one, "anything", left out) in place of
+ * the ones it had, the paging dropped, the page's other arguments kept: the address its form shows the courses at in
+ * place. '' when the form is not the sentence.
+ *
+ * @param {HTMLFormElement} form The form.
+ * @param {Location}        loc  The page's location.
+ * @return {string} Address, or ''.
+ */
+export function sentenceUrl( form, loc ) {
+	if ( ! form || 'FORM' !== form.tagName || ! form.matches( SENTENCE ) ) {
+		return '';
+	}
+	const url = new URL( loc.href );
+	const names = new Set( [ 'rl_page' ] );
+	Array.from( form.elements ).forEach( ( el ) => {
+		if ( el.name ) {
+			names.add( el.name );
+		}
+	} );
+	names.forEach( ( name ) => {
+		url.searchParams.delete( name );
+		url.searchParams.delete( name + '[]' );
+	} );
+	for ( const [ key, value ] of new FormData( form ) ) {
+		if ( 'string' === typeof value && '' !== value ) {
+			url.searchParams.append( key, value );
+		}
+	}
+	url.hash = '';
+	return url.href;
+}
+
+/**
  * Whether an address is this page with other arguments (the only navigations done in place).
  *
  * @param {URL}      url The address.

@@ -1,0 +1,63 @@
+// The certificate preview (the function sweep's G, 22 Nov 2026; Hilma's «A certificate at the end»): a course's
+// certificate of completion as a specimen. A sheet on the page's ground in the text's colour, the theme's card corners,
+// its words centred: the academy in small spaced capitals, «Certificate of completion» in the heading face, a short
+// rule, the course with its facts, «Your name here» in the heading face. Tokens only; a look's sheet may add its own
+// ornaments (data-rooster-ui="rooster-lms/certificate-preview").
+.rooster-lms-certificate-preview {
+	margin: 0;
+}
+
+.rooster-lms-certificate-preview__sheet {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.875rem;
+	padding: 2.125rem var(--wp--preset--spacing--5, 1.5rem);
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--fg, currentColor) 18%, transparent);
+	border-radius: var(--wp--custom--rooster--shape--card, var(--rl-radius-lg, 10px));
+	background: var(--wp--preset--color--bg, var(--rl-card, Canvas));
+	color: var(--wp--preset--color--fg, var(--rl-card-fg, CanvasText));
+	text-align: center;
+
+	p {
+		margin: 0;
+	}
+}
+
+.rooster-lms-certificate-preview__academy {
+	font-size: var(--wp--preset--font-size--xs, 0.8125rem);
+	letter-spacing: var(--wp--custom--rooster--tracking--wide, 0.08em);
+	text-transform: uppercase;
+}
+
+.rooster-lms-certificate-preview__title {
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	font-size: var(--wp--preset--font-size--2-xl, 2rem);
+	font-style: italic;
+	line-height: 1.1;
+}
+
+.rooster-lms-certificate-preview__rule {
+	display: block;
+	inline-size: 3.75rem;
+	block-size: 1px;
+	background: currentColor;
+}
+
+.rooster-lms-certificate-preview__course {
+	font-size: var(--wp--preset--font-size--sm, 0.9375rem);
+	line-height: 1.5;
+}
+
+.rooster-lms-certificate-preview__name {
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	font-size: var(--wp--preset--font-size--xl, 1.375rem);
+	font-style: normal;
+}
+
+@media (forced-colors: active) {
+	.rooster-lms-certificate-preview__rule {
+		background: CanvasText;
+	}
+}

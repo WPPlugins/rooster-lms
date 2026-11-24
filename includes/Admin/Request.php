@@ -59,6 +59,16 @@ final class Request {
 		return isset( $_GET['trid'] ) || isset( $_GET['from_post'] ) || isset( $_GET['new_lang'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a multilingual plugin's presence-only, read-only argument (see the docblock).
 	}
 
+	public static function query_local_url( string $key ): string {
+		$raw = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? esc_url_raw( wp_unslash( $_GET[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a read-only argument (see the docblock).
+		return '' !== $raw ? (string) wp_validate_redirect( $raw, '' ) : '';
+	}
+
+	public static function query_link_text( string $key, int $max = 200 ): string {
+		$raw = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? wp_unslash( $_GET[ $key ] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a read-only argument (see the docblock).
+		return mb_substr( sanitize_text_field( rawurldecode( $raw ) ), 0, $max );
+	}
+
 	public static function int( string $key ): int {
 		$raw = self::raw( $key );
 		return null === $raw ? 0 : absint( $raw );

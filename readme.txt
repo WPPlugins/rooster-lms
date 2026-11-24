@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.2.2
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -142,6 +142,7 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * Coming soon `[rooster_lms_coming_soon]`
 * Committees `[rooster_lms_person_groups]`
 * Continue learning `[rooster_lms_continue_learning]` (`course`, `progress`, `my_courses`): for a signed-in learner, the course opened last, the next lesson and a Resume button; nothing for a guest
+* Certificate preview `[rooster_lms_certificate_preview]` (`course`): a course's certificate of completion as a sample, with the academy, the course's sections, lessons and length, and «Your name here»; nothing for a course that gives no certificate
 * Course breadcrumbs `[rooster_lms_breadcrumbs]` (`post`, or `term` and `taxonomy`: the path to any post, product, page or term; `home_label` and `home_url`: the first step's words and address, e.g. Academy)
 * Course details `[rooster_lms_course_details]`
 * Course facts `[rooster_lms_course_header]`
@@ -159,6 +160,7 @@ The blocks are in the Rooster LMS category of the block inserter and, with Eleme
 * Course text `[rooster_lms_course_text]`
 * Course wishlist and share `[rooster_lms_course_actions]`
 * Enrol button `[rooster_lms_enrol_button]`
+* Enrol form `[rooster_lms_enrol_form]` (`course`, the course chosen first; 0: the page's course, else the first of the list): the course, the name for the certificate, the e-mail address and the terms; the shop's checkout for a paid course, a free enrolment for a free one
 * FAQ `[rooster_lms_faq]`
 * Grading queue `[rooster_lms_grading_queue]`
 * Interactive content (H5P) `[rooster_lms_h5p]` (`content`, `counts_for_completion`)
@@ -400,6 +402,11 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.3.0 =
+* New: the course grid's sentence filters, plain card and row frame; the events block's row; the persons block's lead and board layouts; the blocks Enrol form and Certificate preview; the course outline's lesson rows.
+* Improved: every sign-in and lost-password link leads to the Rooster LMS account page; the account menu counts new Inbox items; buttons and notices follow your site's look.
+* Improved: the Greek translation is complete. The shared admin library is updated to 0.102.0.
+
 = 2.2.2 =
 * New: the blocks Catalogue masthead, Learning path and Continue learning, each with its shortcode and Elementor widget.
 * New: a course code and length; the course grid sorts by code, searches codes and filters by language and duration.
@@ -490,6 +497,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.3.0 =
+New course grid filters and layouts, an enrol form and the complete Greek translation. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.2.2 =
 New catalogue blocks and a course code and length. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.

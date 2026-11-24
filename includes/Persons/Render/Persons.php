@@ -16,7 +16,27 @@ final class Persons {
 	public const SHORTCODE = 'rooster_lms_persons';
 
 	public static function attributes( array $attributes ): array {
-		return Attributes::normalize( self::NAME, $attributes );
+		$a = Attributes::normalize( self::NAME, $attributes );
+		if ( 'board' === $a['layout'] ) {
+			$a = array_merge(
+				$a,
+				array(
+					'showPhoto'        => false,
+					'showRole'         => true,
+					'showHeadline'     => false,
+					'showSummary'      => false,
+					'showLinks'        => false,
+					'showSpecialities' => false,
+					'showOrganisation' => false,
+					'showCommittees'   => false,
+					'showCourses'      => false,
+					'detailsOnHover'   => false,
+					'readMoreText'     => '',
+					'linkPhoto'        => false,
+				)
+			);
+		}
+		return $a;
 	}
 
 	public static function render( array $attributes, string $content = '', ?\WP_Block $block = null ): string {

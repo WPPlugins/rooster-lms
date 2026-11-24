@@ -48,9 +48,14 @@ final class EventPosts {
 				'url'          => '' !== $url ? $url : $course_url,
 				'course_url'   => $course_url,
 				'image'        => self::image( $unit ) ?? self::image( $course ),
+				'excerpt'      => self::excerpt( $unit ) ?: self::excerpt( $course ),
 			);
 		}
 		return $out;
+	}
+
+	private static function excerpt( ?array $row ): string {
+		return null === $row ? '' : trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) ( $row['post_excerpt'] ?? '' ) ) ) );
 	}
 
 	private static function read( array $courses, array $units, string $lang ): array {

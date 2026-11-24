@@ -5,6 +5,7 @@
 		'wp-block-editor',
 		'wp-blocks',
 		'wp-components',
+		'wp-core-data',
 		'wp-data',
 		'wp-date',
 		'wp-element',
@@ -12,5 +13,5 @@
 		'wp-i18n',
 		'wp-plugins'
 	),
-	'version' => '9a9f5ac6a6db0a0c000a'
+	'version' => 'd502bea93ef08df1466b'
 );

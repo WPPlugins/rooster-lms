@@ -76,6 +76,13 @@ final class AttemptsController extends Controller {
 						),
 						'answers'  => Args::answers(),
 						'lang'     => Args::lang(),
+						'try'      => array(
+							'description' => __( 'Which try this check is (1 = the first), for a question block that gives tries.', 'rooster-lms' ),
+							'type'        => 'integer',
+							'minimum'     => 1,
+							'maximum'     => 100,
+							'default'     => 1,
+						),
 					),
 				),
 			)
@@ -275,12 +282,16 @@ final class AttemptsController extends Controller {
 					$response->header( 'Cache-Control', 'no-store' );
 					return $response;
 				}
-				$question = Practice::in_post( self::int( $request, 'post' ), (string) $request->get_param( 'question' ) );
-				if ( null === $question ) {
+				$item = Practice::item( self::int( $request, 'post' ), (string) $request->get_param( 'question' ) );
+				if ( null === $item ) {
 					return Errors::not_found();
 				}
-				$answers = $request->get_param( 'answers' );
-				$answers = is_array( $answers ) ? $answers : array();
+				$question = $item['question'];
+				$answers  = $request->get_param( 'answers' );
+				$answers  = is_array( $answers ) ? $answers : array();
+				if ( Practice::REVIEW !== Practice::presentation( $item['attrs'], $question ) ) {
+					return self::no_store( Practice::check_tries( $question, $answers[ $question->uuid ] ?? array(), Practice::tries( $item['attrs'] ), max( 1, self::int( $request, 'try' ) ) ) );
+				}
 				return self::no_store( Practice::check( $question, $answers[ $question->uuid ] ?? array() ) );
 			}
 		);

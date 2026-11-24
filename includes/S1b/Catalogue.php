@@ -51,7 +51,7 @@ final class Catalogue {
 		return array( $start->setTimezone( $utc )->format( 'Y-m-d H:i:s' ), $start->modify( '+1 month' )->setTimezone( $utc )->format( 'Y-m-d H:i:s' ) );
 	}
 
-	public static function badges( array $course_ids ): array {
+	public static function facts( array $course_ids ): array {
 		$course_ids = array_values( array_unique( array_filter( array_map( 'intval', $course_ids ), static fn( int $id ): bool => $id > 0 ) ) );
 		if ( array() === $course_ids ) {
 			return array();
@@ -61,22 +61,39 @@ final class Catalogue {
 			return array();
 		}
 		$rows = Db::rows(
-
-				'SELECT c.id, c.delivery, c.capacity, v.city, cs.learners FROM %i c LEFT JOIN %i v ON v.id = c.venue_id LEFT JOIN %i cs ON cs.course_id = c.id WHERE c.id IN (' . implode( ',', array_fill( 0, count( $course_ids ), '%d' ) ) . ') AND ( c.delivery <> %d OR c.capacity > 0 )',
-				array_merge( array( Db::table( 'courses' ), Db::table( 'venues' ), Db::table( 'course_stats' ) ), $course_ids, array( Delivery::SELF_PACED->value ) )
-
+			'SELECT c.id, c.delivery, c.capacity, v.city, cs.learners FROM %i c LEFT JOIN %i v ON v.id = c.venue_id LEFT JOIN %i cs ON cs.course_id = c.id WHERE c.id IN (' . implode( ',', array_fill( 0, count( $course_ids ), '%d' ) ) . ') AND ( c.delivery <> %d OR c.capacity > 0 )',
+			array_merge( array( Db::table( 'courses' ), Db::table( 'venues' ), Db::table( 'course_stats' ) ), $course_ids, array( Delivery::SELF_PACED->value ) )
 		);
 		$out  = array();
 		foreach ( $rows as $row ) {
-			$capacity = (int) $row['capacity'];
-			$html     = CourseFront::badges(
-				Delivery::tryFrom( (int) $row['delivery'] ) ?? Delivery::SELF_PACED,
-				(string) ( $row['city'] ?? '' ),
-				$capacity > 0 ? max( 0, $capacity - (int) ( $row['learners'] ?? 0 ) ) : null
+			$capacity                = (int) $row['capacity'];
+			$out[ (int) $row['id'] ] = array(
+				'delivery' => Delivery::tryFrom( (int) $row['delivery'] ) ?? Delivery::SELF_PACED,
+				'city'     => (string) ( $row['city'] ?? '' ),
+				'left'     => $capacity > 0 ? max( 0, $capacity - (int) ( $row['learners'] ?? 0 ) ) : null,
 			);
+		}
+		return $out;
+	}
+
+	public static function badges( array $facts, bool $delivery = true ): array {
+		$out = array();
+		foreach ( $facts as $id => $f ) {
+			$html = CourseFront::badges( $delivery ? $f['delivery'] : Delivery::SELF_PACED, $f['city'], $f['left'] );
 			if ( '' !== $html ) {
 				\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::SCHEDULE );
-				$out[ (int) $row['id'] ] = '<p class="rooster-lms-card__badges">' . $html . '</p>';
+				$out[ (int) $id ] = '<p class="rooster-lms-card__badges">' . $html . '</p>';
+			}
+		}
+		return $out;
+	}
+
+	public static function delivery( array $facts ): array {
+		$out = array();
+		foreach ( $facts as $id => $f ) {
+			$words = CourseFront::delivery_words( $f['delivery'], $f['city'] );
+			if ( '' !== $words ) {
+				$out[ (int) $id ] = $words;
 			}
 		}
 		return $out;

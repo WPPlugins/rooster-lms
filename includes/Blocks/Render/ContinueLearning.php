@@ -93,6 +93,33 @@ final class ContinueLearning {
 			. $html . '</div></section>';
 	}
 
+	public static function where( int $user_id ): ?array {
+		if ( $user_id <= 0 ) {
+			return null;
+		}
+		$lang      = Switcher::current();
+		$course_id = self::course( $user_id, 0, $lang );
+		$snapshot  = $course_id > 0 ? Learner::snapshot( $user_id, $course_id ) : null;
+		if ( null === $snapshot || ProgressStatus::COMPLETED === $snapshot->status ) {
+			return null;
+		}
+		$scope = Services::progress_repo()->scoped()->one( $user_id, $course_id );
+		if ( null !== $scope && ! $scope->counts() ) {
+			return null;
+		}
+		$total = max( 0, $snapshot->items_total );
+		return array(
+			'course_id' => $course_id,
+			'title'     => (string) ( Services::posts()->titles( ObjectType::COURSE, array( $course_id ), $lang )[ $course_id ]['title'] ?? '' ),
+			'url'       => Urls::course_url( $course_id, $lang ),
+			'next'      => self::next( $user_id, $course_id, $lang, false ),
+			'done'      => min( $snapshot->items_done, $total ),
+			'total'     => null === $scope ? $total : 0,
+			'percent'   => null === $scope ? $snapshot->percent : $scope->percent(),
+			'scoped'    => null !== $scope,
+		);
+	}
+
 	private static function course( int $user_id, int $course_post, string $lang ): int {
 		if ( $course_post > 0 ) {
 			$course_id = Services::courses()->resolve_post( $course_post );
@@ -110,7 +137,7 @@ final class ContinueLearning {
 		return 0;
 	}
 
-	private static function next( int $user_id, int $course_id, string $lang ): ?array {
+	private static function next( int $user_id, int $course_id, string $lang, bool $length = true ): ?array {
 		$outline   = Learner::outline( $course_id );
 		$decisions = Services::gate()->open_items( $user_id, $outline );
 		$statuses  = Learner::item_statuses( $user_id, $course_id );
@@ -133,9 +160,9 @@ final class ContinueLearning {
 			return null;
 		}
 		$post_id = (int) ( Services::posts()->for_objects( ObjectType::UNIT, array( $found->unit_id ), $lang )[ $found->unit_id ] ?? 0 );
-		$unit    = Services::unit_repo()->lesson_fields( array( $found->unit_id ) )[ $found->unit_id ] ?? null;
+		$unit    = $length ? Services::unit_repo()->lesson_fields( array( $found->unit_id ) )[ $found->unit_id ] ?? null : null;
 		$seconds = null === $unit ? 0 : (int) $unit->duration_sec;
-		if ( $seconds <= 0 ) {
+		if ( $length && $seconds <= 0 ) {
 			$media   = Services::media_repo()->for_owner( MediaOwner::UNIT, $found->unit_id, MediaRole::PRIMARY );
 			$seconds = null === $media ? 0 : (int) $media->duration_sec;
 		}

@@ -10,6 +10,16 @@
 	display: none;
 }
 
+/* A fieldset takes its column (the browser's minimum is its content's: a page 432 px wide at 390, 23 Nov 2026). */
+
+:where(.rooster-lms, .rooster-lms-admin) fieldset {
+	min-inline-size: 0;
+}
+
+:where(.rooster-lms, .rooster-lms-admin) fieldset :where(input, select, textarea) {
+	max-inline-size: 100%;
+}
+
 /* Visually hidden text, for themes that define no `.screen-reader-text`. */
 
 :is(.rooster-lms, .rooster-lms-admin) .screen-reader-text {
@@ -31,27 +41,27 @@
    rules such as ".entry-content ul { padding-left: 20px }" (a client theme indented the archive's filter pills). */
 
 :is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]),
-body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) {
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-umenu__group) > :is(ul, ol) {
 	margin-inline-start: 0;
 	padding-inline-start: 0;
 	list-style: none;
 }
 
 :is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]) > li,
-body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) > li {
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-umenu__group) > :is(ul, ol) > li {
 	margin-inline-start: 0;
 	list-style: none;
 	background-image: none;
 }
 
 :is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]) > li::marker,
-body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) > li::marker {
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-umenu__group) > :is(ul, ol) > li::marker {
 	content: none;
 }
 
 /* The course points draw their own check or bullet (points.css; the review of 28 Oct 2026 found them blank). */
 :is(.rooster-lms, .rooster-lms-admin) :is(ul, ol):is([class*="rooster-lms-"], [role="list"], [role="listbox"]):not(.rooster-lms-points) > li:not(.rooster-lms-breadcrumbs__item)::before,
-body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-account__menu) > :is(ul, ol) > li::before {
+body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .rooster-lms-umenu__group) > :is(ul, ol) > li::before {
 	content: none;
 	display: none;
 }

@@ -23,6 +23,12 @@
 	@apply ra-dialog-footer;
 }
 
+/* 0.102.0 (CONTRACT §8.14, Ui::dialog()'s footer_start): what sits at the footer's start, before its actions (Rooster One
+   Pro's «Revert to bundled»); the actions stay at the end. */
+.rooster-admin-dialog__start {
+	@apply me-auto flex items-center gap-2;
+}
+
 /* The brand bar's dialogs (0.20.0): the feedback dialog and the welcome, on the dialog recipe. */
 .rooster-admin-dialog__x {
 	@apply ra-dialog-x;

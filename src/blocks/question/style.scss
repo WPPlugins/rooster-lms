@@ -1,0 +1,146 @@
+// The practice question's word bank (Blocks\QuestionBank; the multi-look demo's Hilma, 21 Nov 2026, looks-fidelity/hilma
+// SPEC 3.3): a centred stack; the kicker; the sentence in the theme's heading face, upright, 3xl, line height 1.35, its
+// gaps italic in the accent's text colour with a dashed underline (an empty gap three em spaces wide, a short one
+// two); the words as chips on the palette's lightest colour with a hairline of the text colour (a used word dimmed);
+// «Check» (the theme's button) and the status line; the help line small and muted. Every colour is a theme token, so
+// it follows the section's ground and the night scheme. Loaded only where a word bank renders; the released practice
+// item and the gaps with tries keep the quiz's sheet.
+.rooster-lms-practice.is-bank {
+	text-align: center;
+
+	.rooster-lms-bank,
+	.rooster-lms-bank__question {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--wp--preset--spacing--5, 1.5rem);
+		margin: 0;
+	}
+
+	.rooster-lms-bank__question {
+		min-width: 0;
+		width: 100%;
+		padding: 0;
+		border: 0;
+	}
+
+	.rooster-lms-bank__kicker {
+		float: none;
+		width: 100%;
+		margin: 0 0 var(--wp--preset--spacing--5, 1.5rem);
+		padding: 0;
+		font-size: var(--wp--preset--font-size--sm, 0.875rem);
+		letter-spacing: var(--wp--custom--rooster--tracking--wide, 0.04em);
+		text-transform: uppercase;
+	}
+
+	.rooster-lms-bank__sentence {
+		margin: 0;
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: var(--wp--preset--font-size--3-xl, 2.75rem);
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1.35;
+		text-wrap: balance;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.rooster-lms-bank__gap,
+	.rooster-lms-bank__input {
+		display: inline;
+		margin: 0;
+		padding: 0 var(--wp--preset--spacing--2, 0.5rem);
+		border: 0;
+		border-bottom: 2px dashed var(--wp--preset--color--accent-text, currentColor);
+		border-radius: 0;
+		background: transparent;
+		color: var(--wp--preset--color--accent-text, currentColor);
+		font: inherit;
+		font-style: italic;
+		line-height: inherit;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.rooster-lms-bank__gap[aria-disabled="true"] {
+		cursor: default;
+	}
+
+	// A gap and the punctuation that touches it share a line.
+	.rooster-lms-bank__slot {
+		white-space: nowrap;
+	}
+
+	// A gap with a numeric answer keeps its text box, drawn as a gap.
+	.rooster-lms-bank__input {
+		width: 4em;
+		max-width: none;
+		height: auto;
+		text-align: center;
+		vertical-align: baseline;
+		cursor: text;
+	}
+
+	.rooster-lms-bank__words {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--wp--preset--spacing--2, 0.5rem);
+	}
+
+	.rooster-lms-bank__word {
+		margin: 0;
+		padding: var(--wp--preset--spacing--2, 0.5rem) var(--wp--preset--spacing--4, 1rem);
+		border: 1px solid var(--wp--preset--color--fg, currentColor);
+		border-radius: var(--wp--custom--rooster--shape--chip, 999px);
+		background: var(--wp--preset--color--neutral-50, var(--wp--preset--color--bg, Canvas));
+		color: var(--wp--preset--color--fg, currentColor);
+		font: inherit;
+		font-size: var(--wp--preset--font-size--sm, 0.875rem);
+		line-height: 1.3;
+		cursor: pointer;
+
+		&:disabled,
+		&[aria-disabled="true"] {
+			cursor: default;
+		}
+
+		&:not(:disabled):hover {
+			background: color-mix(in srgb, var(--wp--preset--color--fg, currentColor) 8%, var(--wp--preset--color--neutral-50, var(--wp--preset--color--bg, Canvas)));
+		}
+
+		&.is-used {
+			opacity: 0.35;
+		}
+	}
+
+	.rooster-lms-bank__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--wp--preset--spacing--4, 1rem);
+		font-size: var(--wp--preset--font-size--sm, 0.875rem);
+
+		.wp-element-button {
+			margin: 0;
+		}
+
+		.wp-element-button[aria-disabled="true"] {
+			cursor: default;
+		}
+	}
+
+	.rooster-lms-bank__status {
+		margin: 0;
+	}
+
+	.rooster-lms-bank__help {
+		margin: 0;
+		color: var(--wp--preset--color--muted, currentColor);
+		font-size: var(--wp--preset--font-size--sm, 0.875rem);
+	}
+}

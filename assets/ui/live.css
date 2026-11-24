@@ -261,3 +261,32 @@
 .rooster-lms-live__opens[hidden] {
 	display: none;
 }
+
+/* ── The next live class as a chip (presentation "chip", LiveSession::chip(); the multi-look demo's Raw, 22 Nov 2026):
+   one line, square, a 3 px border in the text colour on the subtle ground, 800 at the md size, its figures tabular so
+   the seconds do not shake it. Tokens only; a look's sheet may restyle it. ── */
+
+.rooster-lms-live-chip {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: var(--rl-space-3) var(--rl-space-4);
+	border: 3px solid var(--wp--preset--color--fg, var(--rl-foreground));
+	border-radius: 0;
+	background: var(--wp--preset--color--subtle, var(--rl-muted));
+	color: var(--wp--preset--color--fg, var(--rl-foreground));
+	font-size: var(--wp--preset--font-size--md, var(--rl-text-base));
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+	text-decoration: none;
+}
+
+a.rooster-lms-live-chip:is(:hover, :focus-visible) .rooster-lms-live-chip__words {
+	text-decoration: underline;
+}
+
+.rooster-lms-live-chip[hidden] {
+	display: none;
+}

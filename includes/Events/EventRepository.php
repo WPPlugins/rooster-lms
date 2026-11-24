@@ -51,7 +51,7 @@ final class EventRepository {
 			. ' s.join_before_min, s.orgs_only, s.options, s.state, s.created_by, s.created_at, s.updated_at, s.venue_id, s.delivery, s.capacity,'
 			. ' o.id AS o_id, o.starts_at AS o_starts_at, o.ends_at AS o_ends_at, o.state AS o_state, o.phase AS o_phase,'
 			. ' c.visibility AS c_visibility, c.enrol_policy AS c_policy, c.capacity AS c_capacity, cst.learners AS c_learners,'
-			. ' vn.id AS v_id, vn.name AS v_name, vn.address AS v_address, vn.city AS v_city, vn.country AS v_country, vn.map_url AS v_map' );
+			. ' vn.id AS v_id, vn.name AS v_name, vn.address AS v_address, vn.city AS v_city, vn.country AS v_country, vn.map_url AS v_map, vn.store_id AS v_store' );
 		$select = $select->add( SqlPart::of( ', ' )->add( $user_id > 0 ? SqlPart::of( '( CASE WHEN ' )->add( Services::live_visibility()->sql_for_user( $user_id, 's' ) )->add( ' THEN 1 ELSE 0 END )' ) : SqlPart::of( '0' ) )->add( ' AS may_join' ) );
 		$select = $select->add( SqlPart::of( ', ( CASE WHEN ' )->add( $user_id > 0 ? self::orgs_sql( $user_id ) : SqlPart::of( 's.orgs_only = 0' ) )->add( ' THEN 1 ELSE 0 END ) AS open_to_viewer' ) );
 		$select = $select->add( SqlPart::of( ', ' )->add( $user_id > 0 && ! $feed ? self::rsvp_sql( $user_id ) : SqlPart::of( "''" ) )->add( ' AS rsvp' ) );
@@ -120,6 +120,9 @@ final class EventRepository {
 		}
 		if ( '' !== $q->city ) {
 			$parts[] = SqlPart::of( 'vn.city = %s', $q->city );
+		}
+		if ( $q->store > 0 ) {
+			$parts[] = SqlPart::of( 'vn.store_id = %d', $q->store );
 		}
 		if ( $q->trainer > 0 ) {
 			$parts[] = SqlPart::of( 'EXISTS ( SELECT 1 FROM %i stf WHERE stf.course_id = s.course_id AND stf.user_id = %d )', Db::table( 'course_staff' ), $q->trainer );
@@ -223,6 +226,7 @@ final class EventRepository {
 				'city'    => (string) $row['v_city'],
 				'country' => (string) $row['v_country'],
 				'map_url' => (string) $row['v_map'],
+				'store'   => (int) ( $row['v_store'] ?? 0 ),
 			);
 		}
 		$more = array();

@@ -88,23 +88,20 @@ final class CourseFront {
 		return $html . '</section>';
 	}
 
+	public static function delivery_words( Delivery $delivery, string $city ): string {
+		return match ( $delivery ) {
+			Delivery::ONLINE => __( 'Live online', 'rooster-lms' ),
+			/* translators: %s: city. */
+			Delivery::IN_PERSON => '' !== $city ? sprintf( __( 'In person · %s', 'rooster-lms' ), $city ) : __( 'In person', 'rooster-lms' ),
+			/* translators: %s: city. */
+			Delivery::HYBRID => '' !== $city ? sprintf( __( 'Hybrid · %s', 'rooster-lms' ), $city ) : __( 'Hybrid', 'rooster-lms' ),
+			default => '',
+		};
+	}
+
 	public static function badges( Delivery $delivery, string $city, ?int $left ): string {
-		$out = '';
-		switch ( $delivery ) {
-			case Delivery::ONLINE:
-				$out .= Ui::badge( __( 'Live online', 'rooster-lms' ), 'info sm' );
-				break;
-			case Delivery::IN_PERSON:
-				/* translators: %s: city. */
-				$out .= Ui::badge( '' !== $city ? sprintf( __( 'In person · %s', 'rooster-lms' ), $city ) : __( 'In person', 'rooster-lms' ), 'primary sm' );
-				break;
-			case Delivery::HYBRID:
-				/* translators: %s: city. */
-				$out .= Ui::badge( '' !== $city ? sprintf( __( 'Hybrid · %s', 'rooster-lms' ), $city ) : __( 'Hybrid', 'rooster-lms' ), 'primary sm' );
-				break;
-			default:
-				break;
-		}
+		$words = self::delivery_words( $delivery, $city );
+		$out   = '' !== $words ? Ui::badge( $words, Delivery::ONLINE === $delivery ? 'info sm' : 'primary sm' ) : '';
 		if ( null !== $left ) {
 			$out .= ( '' !== $out ? ' ' : '' ) . ( $left <= 0
 				? Ui::badge( __( 'Full', 'rooster-lms' ), 'destructive sm' )

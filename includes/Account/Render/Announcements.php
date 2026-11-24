@@ -8,6 +8,7 @@ use RoosterLMS\Account\AnnouncementRepository;
 use RoosterLMS\Blocks\Markup;
 use RoosterLMS\Blocks\Request;
 use RoosterLMS\Content\ObjectType;
+use RoosterLMS\Core\Clock;
 use RoosterLMS\Core\Settings;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Format;
@@ -23,6 +24,8 @@ final class Announcements {
 
 	public const PAGE_ARG = 'rl_mine_page';
 
+	public const NEW_DAYS = 30;
+
 	private static array $memo = array();
 
 	private static function for_learner( AccountViewer $viewer ): array {
@@ -37,11 +40,29 @@ final class Announcements {
 	}
 
 	public static function learner( AccountViewer $viewer ): string {
+		\RoosterLMS\Admin\Home\Prefs::set( $viewer->id(), \RoosterLMS\Admin\Home\Prefs::ANNOUNCEMENTS_SEEN, Clock::now() );
 		$list = self::for_learner( $viewer );
 		if ( array() === $list ) {
 			return Ui::empty_state( __( 'No announcements.', 'rooster-lms' ), __( 'News from your instructors and your organisation appears here.', 'rooster-lms' ) );
 		}
 		return self::items( $list, false );
+	}
+
+	public static function new_count( AccountViewer $viewer ): int {
+		if ( self::opened_now( $viewer ) ) {
+			return 0;
+		}
+		$window = gmdate( 'Y-m-d H:i:s', Clock::timestamp() - self::NEW_DAYS * DAY_IN_SECONDS );
+		$seen   = \RoosterLMS\Admin\Home\Prefs::get( $viewer->id(), \RoosterLMS\Admin\Home\Prefs::ANNOUNCEMENTS_SEEN, '' );
+		$seen   = is_string( $seen ) ? $seen : '';
+		return AnnouncementRepository::count_new_for_learner( $viewer->id(), 1 === preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $seen ) ? max( $seen, $window ) : $window );
+	}
+
+	private static function opened_now( AccountViewer $viewer ): bool {
+		if ( ! \RoosterLMS\Account\AccountUrls::is_account_request() || 'announcements' !== Request::key( \RoosterLMS\Account\AccountUrls::SECTION_ARG ) ) {
+			return false;
+		}
+		return \RoosterLMS\Account\AccountMode::LEARNER === ( \RoosterLMS\Account\AccountMode::tryFrom( Request::key( \RoosterLMS\Account\AccountUrls::MODE_ARG ) ) ?? $viewer->mode() );
 	}
 
 	public static function latest( AccountViewer $viewer, int $count ): string {

@@ -291,7 +291,7 @@ final class SignInLink {
 			. '<form method="post" action="' . esc_url( self::ask_url( $to ) ) . '">' . wp_nonce_field( self::NONCE, '_wpnonce', false, false )
 			. '<label for="rl-signin-email">' . esc_html__( 'E-mail address', 'rooster-lms' ) . '</label><input type="email" id="rl-signin-email" name="' . esc_attr( self::EMAIL ) . '" required autocomplete="email" style="width:100%;padding:8px;margin:0 0 12px;box-sizing:border-box" />'
 			. '<button type="submit" class="rl-rsvp__btn">' . esc_html__( 'E-mail me a sign-in link', 'rooster-lms' ) . '</button></form>'
-			. '<p class="rl-rsvp__hint"><a href="' . esc_url( wp_login_url( self::destination( $to ) ) ) . '">' . esc_html__( 'Log in with a password instead', 'rooster-lms' ) . '</a></p>';
+			. '<p class="rl-rsvp__hint"><a href="' . esc_url( \RoosterLMS\Account\AccountUrls::login_url( self::destination( $to ) ) ) . '">' . esc_html__( 'Log in with a password instead', 'rooster-lms' ) . '</a></p>';
 	}
 
 	private static function page( string $body, string $referrer = 'no-referrer' ): void {

@@ -1,6 +1,6 @@
 {
 	"file": "admin.bundle.min.css",
-	"hash": "e1a1160697fe1134",
+	"hash": "ed9d44d638d23c3b",
 	"sources": [
 		{
 			"bytes": 7908,
@@ -8,14 +8,14 @@
 			"sha256": "b03491ff307d6210e997dc2dc35eb55f00c247bb916a360ed44d104f65370b45"
 		},
 		{
-			"bytes": 3081,
+			"bytes": 3381,
 			"path": "assets/ui/kit/base.css",
-			"sha256": "5c426b3198d8be47ddf5455727e52896d001d7b02570aca375e4246172228dd4"
+			"sha256": "8548a8b702a4b8f4fdc9896ec59f4333e5b5e1e16e82cd3e7642e679f3a38f80"
 		},
 		{
-			"bytes": 5354,
+			"bytes": 5028,
 			"path": "assets/ui/kit/button.css",
-			"sha256": "87ddca89b8f133116a0edc3900f457bfd9e6c2ed3d500f51fb50ad9d80900ffa"
+			"sha256": "a4fb72d2511ab38f235208cc1aabf72caa3c537d9d7559e472ebcf72a38f52de"
 		},
 		{
 			"bytes": 3182,

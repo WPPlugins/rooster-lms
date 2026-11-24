@@ -64,7 +64,7 @@ final class IcsRoute {
 			'filename' => '',
 		);
 		if ( $user_id <= 0 ) {
-			$out['redirect'] = wp_login_url( add_query_arg( array( self::VAR => $session_id ), home_url( '/' ) ) );
+			$out['redirect'] = \RoosterLMS\Account\AccountUrls::login_url( add_query_arg( array( self::VAR => $session_id ), home_url( '/' ) ) );
 			$out['status']   = 302;
 			return $out;
 		}

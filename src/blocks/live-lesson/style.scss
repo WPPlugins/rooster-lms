@@ -117,10 +117,14 @@
 
 	.rooster-lms-live-lesson__form {
 
+		// A fieldset's own minimum is its content's (the browser's min-inline-size: min-content): the file field and the
+		// select pushed the form 33 px past its card at 390 and the page scrolled sideways (rooster-admin-dc, 23 Nov
+		// 2026). The form takes its column; each control fits it.
 		fieldset {
 			display: flex;
 			flex-direction: column;
 			gap: var(--rl-space-2, 8px);
+			min-width: 0;
 			margin: 0;
 			padding: var(--rl-space-3, 12px);
 			border: 1px dashed var(--rl-border, #e2e8f0);
@@ -136,7 +140,15 @@
 			display: flex;
 			flex-direction: column;
 			gap: var(--rl-space-1, 4px);
+			min-width: 0;
 			font-size: var(--rl-text-sm, 14px);
+		}
+
+		input,
+		select,
+		.rooster-lms-button {
+			min-width: 0;
+			max-width: 100%;
 		}
 
 		.rooster-lms-live-lesson__check {

@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Schema {
 
-	public const VERSION = 50;
+	public const VERSION = 51;
 
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -385,6 +385,7 @@ consent_at datetime DEFAULT NULL,
 created_by bigint(20) unsigned NOT NULL DEFAULT 0,
 created_at datetime NOT NULL,
 updated_at datetime NOT NULL,
+photo_focus tinyint(3) unsigned NOT NULL DEFAULT 50,
 PRIMARY KEY  (id),
 UNIQUE KEY slug (slug),
 UNIQUE KEY user_id (user_id),
@@ -1141,8 +1142,10 @@ org_location_id bigint(20) unsigned DEFAULT NULL,
 state tinyint(3) unsigned NOT NULL DEFAULT 1,
 created_at datetime NOT NULL,
 updated_at datetime NOT NULL,
+store_id bigint(20) unsigned NOT NULL DEFAULT 0,
 PRIMARY KEY  (id),
-KEY by_state (state,city)",
+KEY by_state (state,city),
+KEY by_store (store_id,state)",
 
 			'unit_materials'       => "id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 unit_id bigint(20) unsigned NOT NULL,

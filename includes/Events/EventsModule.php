@@ -18,6 +18,7 @@ final class EventsModule {
 		}
 		self::$registered = true;
 		add_action( 'init', array( self::class, 'register_block' ), 20 );
+		add_action( 'init', array( \RoosterLMS\Blocks\Render\StoreEvents::class, 'register' ), 20 );
 		add_action( 'init', array( self::class, 'add_shortcode' ) );
 		add_filter( 'rooster_lms_elementor_blocks', array( self::class, 'elementor_blocks' ) );
 		( new Feed() )->register();

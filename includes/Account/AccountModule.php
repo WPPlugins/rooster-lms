@@ -17,6 +17,7 @@ final class AccountModule {
 		}
 		self::$registered = true;
 		LoginPost::register();
+		PasswordReset::register();
 		add_action( 'template_redirect', array( self::class, 'remember_mode' ), 5 );
 		add_action( 'deleted_user', array( AnnouncementService::class, 'forget_author' ), 20, 1 );
 		add_filter( 'wp_privacy_personal_data_exporters', array( self::class, 'exporters' ) );

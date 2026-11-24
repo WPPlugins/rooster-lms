@@ -1,0 +1,53 @@
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+.rooster-admin-tabpanels > .rooster-admin-tabs.is-panels {
+  margin-bottom: calc(var(--ra-spacing) * 4);
+}
+.rooster-admin-tabpanels.is-sub > .rooster-admin-tabs.is-panels {
+  margin-top: 0px;
+  margin-bottom: calc(var(--ra-spacing) * 3);
+}
+.rooster-admin-tabs__marker {
+  display: inline-block;
+  width: calc(var(--ra-spacing) * 2);
+  height: calc(var(--ra-spacing) * 2);
+  flex-shrink: 0;
+  border-radius: calc(infinity * 1px);
+  background: var(--ra-mono);
+}
+.rooster-admin-tabs__marker.is-destructive {
+  background: var(--ra-destructive);
+}
+.rooster-admin-tabs__marker.is-warning {
+  background: var(--ra-warning);
+}
+.rooster-admin-tabs__marker.is-success {
+  background: var(--ra-success);
+}
+.rooster-admin-tabs__marker.is-info, .rooster-admin-tabs__marker.is-primary {
+  background: var(--ra-primary);
+}
+.rooster-admin-tabpanels__panel {
+  border-radius: var(--ra-radius-sm);
+  &:focus-visible {
+    outline-style: var(--tw-outline-style);
+    outline-width: 2px;
+    outline-offset: 2px;
+    outline-color: var(--ra-accent);
+  }
+}
+.rooster-admin-tabpanels__panel[hidden] {
+  display: none;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-outline-style: solid;
+    }
+  }
+}

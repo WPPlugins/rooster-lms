@@ -175,7 +175,7 @@ final class LessonView {
 					'zone'     => $s->timezone,
 					'ics'      => LiveData::ics_url( $s ),
 				),
-				'sm',
+				'',
 				true
 			) . ' ';
 		}
@@ -416,7 +416,7 @@ final class LessonView {
 		}
 		if ( $user <= 0 ) {
 			$here = add_query_arg( Links::CHECKIN, rawurlencode( $token ), Links::session( $s ) );
-			return '<section class="rooster-lms-card rooster-lms-live-lesson__checkin"><div class="rooster-lms-card__body">' . Ui::button( __( 'Log in to check in', 'rooster-lms' ), 'primary', array( 'href' => wp_login_url( $here ) ) )
+			return '<section class="rooster-lms-card rooster-lms-live-lesson__checkin"><div class="rooster-lms-card__body">' . Ui::button( __( 'Log in to check in', 'rooster-lms' ), 'primary', array( 'href' => \RoosterLMS\Account\AccountUrls::login_url( $here ) ) )
 				. ' ' . Ui::button( __( 'E-mail me a sign-in link', 'rooster-lms' ), 'outline', array( 'href' => \RoosterLMS\Live\MaterialQr\SignInLink::ask_url( 'c.' . $token ) ) ) . '</div></section>';
 		}
 		if ( ! $join ) {

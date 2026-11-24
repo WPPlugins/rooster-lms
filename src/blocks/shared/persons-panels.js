@@ -314,12 +314,23 @@ export function LayoutPanel( props ) {
 					[ 'grid', __( 'Grid', 'rooster-lms' ) ],
 					[ 'list', __( 'List', 'rooster-lms' ) ],
 					[ 'compact', __( 'Compact', 'rooster-lms' ) ],
-					// The persons block's slider (owner 2026-10-19).
+					// The persons block's slider (owner 2026-10-19), its lead and its list of roles (L4, 23 Nov 2026).
 					...( props.carousel
 						? [
 								[
 									'carousel',
 									__( 'Carousel (slides)', 'rooster-lms' ),
+								],
+								[
+									'lead',
+									__(
+										'Lead (the first person large)',
+										'rooster-lms'
+									),
+								],
+								[
+									'board',
+									__( 'Roles without photos', 'rooster-lms' ),
 								],
 						  ]
 						: [] ),

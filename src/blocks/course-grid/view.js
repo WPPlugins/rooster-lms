@@ -8,7 +8,7 @@
  * Without this module every control is a plain GET form or link and works as before.
  */
 import { store, getElement, withSyncEvent } from '@wordpress/interactivity';
-import { formUrl, intentUrl, linkUrl } from './helpers';
+import { formUrl, intentUrl, linkUrl, sentenceUrl } from './helpers';
 
 /** How long the pointer rests on a control before its page is fetched ahead (a sweep across the panel fetches none). */
 const DWELL_MS = 90;
@@ -60,9 +60,29 @@ const { state, actions } = store( 'rooster-lms/catalogue', {
 			event.preventDefault();
 			yield actions.go( href, null );
 		} ),
-		change: withSyncEvent( ( event ) => {
+		change: withSyncEvent( function* ( event ) {
 			const field = event.target;
 			const form = field && field.form;
+			// The sentence filters: a choice shows its courses here (the form's own action, the catalogue, is for
+			// pages without this module); the focus stays on the select the visitor changed (FB6).
+			const here = sentenceUrl( form, window.location );
+			if ( here ) {
+				const { ref } = getElement();
+				const name = field.name;
+				yield actions.go( here, null );
+				if (
+					ref &&
+					ref.ownerDocument.activeElement === ref.ownerDocument.body
+				) {
+					const again = ref.querySelector(
+						'.rooster-lms-sentence select[name="' + name + '"]'
+					);
+					if ( again ) {
+						again.focus();
+					}
+				}
+				return;
+			}
 			if ( ! form || 'function' !== typeof form.requestSubmit ) {
 				return;
 			}
@@ -112,7 +132,17 @@ const { state, actions } = store( 'rooster-lms/catalogue', {
 			}
 			event.preventDefault();
 			const { ref } = getElement();
+			// «Show every course» of the sentence's empty state: then the focus goes to the sentence's first select.
+			const reset = event.target.closest( '.rooster-lms-sentence__none' );
 			yield actions.go( href, ref );
+			if ( reset && ref ) {
+				const first = ref.querySelector(
+					'.rooster-lms-sentence select'
+				);
+				if ( first ) {
+					first.focus();
+				}
+			}
 		} ),
 	},
 	callbacks: {

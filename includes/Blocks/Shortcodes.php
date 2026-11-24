@@ -229,6 +229,18 @@ final class Shortcodes {
 				'my_courses' => array( 'showMyCourses', 'bool' ),
 			),
 		),
+		'rooster_lms_certificate_preview'     => array(
+			'certificate-preview',
+			array(
+				'course' => array( 'coursePost', 'int' ),
+			),
+		),
+		'rooster_lms_enrol_form'              => array(
+			'enrol-form',
+			array(
+				'course' => array( 'coursePost', 'int' ),
+			),
+		),
 	);
 
 	public const LIVE_NEXT = 'rooster_lms_live_next';

@@ -94,7 +94,7 @@ final class Claim {
 
 	private static function paragraph( int $user_id, string $lang ): string {
 		$link = self::link( $user_id );
-		$lost = wp_lostpassword_url();
+		$lost = \RoosterLMS\Account\PasswordReset::lost_url();
 		$html = '' === $link ? '' : '<div style="padding:16px 24px;font-size:14px;line-height:1.6;border-top:1px solid #eeeeee;">'
 			. '<p style="margin:0 0 8px;">' . esc_html__( 'Your bookings now live in your account on this site. Set a password to open it:', 'rooster-lms' ) . '</p>'
 			. '<p style="margin:0 0 8px;"><a href="' . esc_url( $link ) . '">' . esc_html__( 'Claim your account', 'rooster-lms' ) . '</a></p>'

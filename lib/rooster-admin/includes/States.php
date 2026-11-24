@@ -76,6 +76,7 @@ final class States {
 			/* translators: %s: how many fields (several). */
 			'checkMany' => __( 'Check %s fields', 'rooster-lms' ),
 			'fixToSave' => __( 'Fix these to save the card.', 'rooster-lms' ),
+			'fixToSaveForm' => __( 'Fix these to save.', 'rooster-lms' ),
 			'jobFailed' => __( 'Could not finish', 'rooster-lms' ),
 			'notRun'    => __( 'Not run yet', 'rooster-lms' ),
 			'numNone'   => __( 'Enter a number.', 'rooster-lms' ),

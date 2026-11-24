@@ -33,7 +33,8 @@ final class CatalogueQuery {
 		public readonly array $badges = array(),
 		public readonly array $count = array(),
 		public readonly array $languages = array(),
-		public readonly array $lengths = array()
+		public readonly array $lengths = array(),
+		public readonly array $course_ids = array()
 	) {}
 
 	public function deliveries(): array {

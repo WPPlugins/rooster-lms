@@ -222,7 +222,7 @@ final class ListingGuard {
 			esc_html( $title ),
 			array(
 				'response'  => 403,
-				'link_url'  => esc_url( is_user_logged_in() ? home_url( '/' ) : wp_login_url( (string) get_permalink( $post ) ) ),
+				'link_url'  => esc_url( is_user_logged_in() ? home_url( '/' ) : \RoosterLMS\Account\AccountUrls::login_url( (string) get_permalink( $post ) ) ),
 				'link_text' => is_user_logged_in() ? esc_html__( 'Back to the home page', 'rooster-lms' ) : esc_html__( 'Log in', 'rooster-lms' ),
 			)
 		);

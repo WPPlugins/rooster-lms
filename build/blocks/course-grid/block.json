@@ -36,7 +36,8 @@
       "enum": [
         "classic",
         "overlay",
-        "feature"
+        "feature",
+        "plain"
       ],
       "default": "classic"
     },
@@ -101,7 +102,8 @@
       "type": "string",
       "enum": [
         "top",
-        "side"
+        "side",
+        "sentence"
       ],
       "default": "top"
     },
@@ -205,6 +207,95 @@
     "leadCourse": {
       "type": "boolean",
       "default": false
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "default": []
+    },
+    "kickers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "kickerAccent": {
+      "type": "string",
+      "enum": [
+        "",
+        "ends"
+      ],
+      "default": ""
+    },
+    "kickerLang": {
+      "type": "string",
+      "default": ""
+    },
+    "metaPlace": {
+      "type": "string",
+      "enum": [
+        "",
+        "after",
+        "inline",
+        "end"
+      ],
+      "default": ""
+    },
+    "showStart": {
+      "type": "boolean",
+      "default": true
+    },
+    "cardFrame": {
+      "type": "string",
+      "enum": [
+        "",
+        "ruled",
+        "row"
+      ],
+      "default": ""
+    },
+    "showMetaLine": {
+      "type": "boolean",
+      "default": false
+    },
+    "priceInFoot": {
+      "type": "boolean",
+      "default": false
+    },
+    "catalogueUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "priceUpTo": {
+      "type": "number",
+      "default": 0
+    },
+    "rowPicture": {
+      "type": "boolean",
+      "default": false
+    },
+    "showTeachers": {
+      "type": "boolean",
+      "default": false
+    },
+    "rowColumns": {
+      "type": "boolean",
+      "default": false
+    },
+    "actionByAccess": {
+      "type": "boolean",
+      "default": false
+    },
+    "plainCategory": {
+      "type": "boolean",
+      "default": false
+    },
+    "plainCategoryFrom": {
+      "type": "string",
+      "default": ""
     }
   },
   "supports": {

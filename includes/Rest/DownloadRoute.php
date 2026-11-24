@@ -75,7 +75,7 @@ final class DownloadRoute {
 		}
 		if ( $user <= 0 ) {
 			$out['status']   = 302;
-			$out['redirect'] = wp_login_url( (string) wp_get_referer() );
+			$out['redirect'] = \RoosterLMS\Account\AccountUrls::login_url( (string) wp_get_referer() );
 			return $out;
 		}
 		if ( ! wp_verify_nonce( $nonce, self::NONCE . $key ) ) {

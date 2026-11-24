@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class VenueService {
 
-	public const FIELDS = array( 'name', 'address', 'city', 'country', 'map_url', 'capacity', 'timezone', 'org_location_id' );
+	public const FIELDS = array( 'name', 'address', 'city', 'country', 'map_url', 'capacity', 'timezone', 'org_location_id', 'store_id' );
 
 	public function create( array $data, Actor $actor ): Venue {
 		Authorize::site_admin( $actor );
@@ -24,7 +24,7 @@ final class VenueService {
 		$id = (int) Transaction::run(
 			static function () use ( $v ): int {
 			$now = Transaction::now();
-				Db::query( 'INSERT INTO %i (name, address, city, country, map_url, capacity, timezone, state, created_at, updated_at) VALUES (%s, %s, %s, %s, %s, %d, %s, %d, %s, %s)', Db::table( 'venues' ), $v['name'], $v['address'], $v['city'], $v['country'], $v['map_url'], $v['capacity'], $v['timezone'], Venue::ACTIVE, $now, $now );
+				Db::query( 'INSERT INTO %i (name, address, city, country, map_url, capacity, timezone, state, created_at, updated_at, store_id) VALUES (%s, %s, %s, %s, %s, %d, %s, %d, %s, %s, %d)', Db::table( 'venues' ), $v['name'], $v['address'], $v['city'], $v['country'], $v['map_url'], $v['capacity'], $v['timezone'], Venue::ACTIVE, $now, $now, $v['store_id'] );
 				$id = Db::insert_id();
 				if ( $v['org_location_id'] > 0 ) {
 					Db::query( 'UPDATE %i SET org_location_id = %d WHERE id = %d', Db::table( 'venues' ), $v['org_location_id'], $id );
@@ -33,6 +33,7 @@ final class VenueService {
 			}
 		);
 		Services::venue_repo()->forget();
+		Stores::forget();
 		Services::strings()->register( TextObject::VENUE, $id, $v['name'], 'name' );
 		Services::strings()->register( TextObject::VENUE, $id, $v['address'], 'address' );
 		return Services::venue_repo()->get( $id );
@@ -50,7 +51,7 @@ final class VenueService {
 			if ( null === Db::row( 'SELECT id FROM %i WHERE id = %d FOR UPDATE', Db::table( 'venues' ), $id ) ) {
 					DomainError::raise( ErrorCode::NOT_FOUND );
 				}
-				Db::query( 'UPDATE %i SET name = %s, address = %s, city = %s, country = %s, map_url = %s, capacity = %d, timezone = %s, updated_at = %s WHERE id = %d', Db::table( 'venues' ), $v['name'], $v['address'], $v['city'], $v['country'], $v['map_url'], $v['capacity'], $v['timezone'], Transaction::now(), $id );
+				Db::query( 'UPDATE %i SET name = %s, address = %s, city = %s, country = %s, map_url = %s, capacity = %d, timezone = %s, store_id = %d, updated_at = %s WHERE id = %d', Db::table( 'venues' ), $v['name'], $v['address'], $v['city'], $v['country'], $v['map_url'], $v['capacity'], $v['timezone'], $v['store_id'], Transaction::now(), $id );
 				if ( $v['org_location_id'] > 0 ) {
 					Db::query( 'UPDATE %i SET org_location_id = %d WHERE id = %d', Db::table( 'venues' ), $v['org_location_id'], $id );
 				} else {
@@ -59,6 +60,7 @@ final class VenueService {
 			}
 		);
 		Services::venue_repo()->forget();
+		Stores::forget();
 		Services::strings()->register( TextObject::VENUE, $id, $v['name'], 'name', $old->name );
 		Services::strings()->register( TextObject::VENUE, $id, $v['address'], 'address', $old->address );
 		return Services::venue_repo()->get( $id );
@@ -75,6 +77,7 @@ final class VenueService {
 			}
 		);
 		Services::venue_repo()->forget();
+		Stores::forget();
 		return Services::venue_repo()->get( $id );
 	}
 
@@ -118,6 +121,7 @@ final class VenueService {
 			}
 		);
 		Services::venue_repo()->forget();
+		Stores::forget();
 	}
 
 	public static function hold( int $id ): bool {
@@ -134,6 +138,7 @@ final class VenueService {
 			'capacity'        => (int) ( $data['capacity'] ?? $old?->capacity ?? 0 ),
 			'timezone'        => trim( (string) ( $data['timezone'] ?? $old?->timezone ?? '' ) ),
 			'org_location_id' => (int) ( $data['org_location_id'] ?? $old?->org_location_id ?? 0 ),
+			'store_id'        => (int) ( $data['store_id'] ?? $old?->store_id ?? 0 ),
 		);
 		if ( '' === $v['name'] || mb_strlen( $v['name'] ) > 190 ) {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'name' ) );
@@ -159,6 +164,10 @@ final class VenueService {
 		if ( $v['org_location_id'] < 0 || ( $v['org_location_id'] > 0 && null === Services::location_repo()->get( $v['org_location_id'] ) ) ) {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'location' ) );
 		}
+		if ( $v['store_id'] < 0 || ( $v['store_id'] > 0 && $v['store_id'] !== ( $old?->store_id ?? 0 ) && null === Stores::get( $v['store_id'] ) ) ) {
+			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'store' ) );
+		}
+		$v['store_id'] = $v['store_id'] > 0 && $v['store_id'] !== ( $old?->store_id ?? 0 ) ? Stores::canonical( $v['store_id'] ) : $v['store_id'];
 		return $v;
 	}
 }

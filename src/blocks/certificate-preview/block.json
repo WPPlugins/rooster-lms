@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rooster-lms/certificate-preview",
+	"version": "0.1.0",
+	"title": "Certificate preview",
+	"category": "rooster-lms",
+	"icon": "awards",
+	"description": "A course's certificate of completion as a specimen: the academy, the course with its sections, lessons and length, and «Your name here» where the learner's name goes. Prints nothing for a course that gives no certificate.",
+	"keywords": [
+		"certificate",
+		"sample",
+		"course",
+		"lms"
+	],
+	"textdomain": "rooster-lms",
+	"attributes": {
+		"coursePost": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "file:./style-index.css", "rooster-lms-ui-base" ]
+}

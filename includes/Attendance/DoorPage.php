@@ -67,7 +67,7 @@ final class DoorPage {
 		$url  = DoorRoute::door_url( $occurrence_id );
 		$html = '<ol class="rl-door__steps rooster-lms-door-steps">'
 			/* translators: %s: the site's login address. */
-			. '<li>' . esc_html( sprintf( __( 'Log in on your phone at %s, or scan the staff code below: it opens this date\'s door page after you log in.', 'rooster-lms' ), wp_login_url() ) ) . '</li>'
+			. '<li>' . esc_html( sprintf( __( 'Log in on your phone at %s, or scan the staff code below: it opens this date\'s door page after you log in.', 'rooster-lms' ), \RoosterLMS\Account\AccountUrls::login_url() ) ) . '</li>'
 			. '<li>' . esc_html__( 'On the door page, tap "Start the camera" and allow the camera.', 'rooster-lms' ) . '</li>'
 			. '<li>' . esc_html__( 'Scan each ticket. Green: the person is in. Amber: already checked in (nothing is counted twice). Red: read the reason on the screen.', 'rooster-lms' ) . '</li>'
 			. '<li>' . esc_html__( 'No phone or no ticket: search the name and check the person in by hand.', 'rooster-lms' ) . '</li>'

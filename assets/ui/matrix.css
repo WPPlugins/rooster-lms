@@ -271,16 +271,12 @@
 	text-align: center;
 }
 
+/* A role's name whole, wrapping, never clamped (rooster-admin-d1, 22 Nov 2026: no clamp cuts words a visitor reads). */
 .rooster-lms-matrix .rooster-lms-matrix__role-name {
-	display: -webkit-box;
-	overflow: hidden;
 	color: var(--rl-foreground);
 	line-height: 1.3;
 	white-space: normal;
 	overflow-wrap: anywhere;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
-	line-clamp: 3;
 }
 
 .rooster-lms-matrix .rooster-lms-matrix__col-tools {

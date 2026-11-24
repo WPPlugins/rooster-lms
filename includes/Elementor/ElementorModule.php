@@ -57,6 +57,8 @@ final class ElementorModule {
 		'catalogue-masthead'      => 'eicon-header',
 		'learning-path'           => 'eicon-flow',
 		'continue-learning'       => 'eicon-arrow-right',
+		'certificate-preview'     => 'eicon-document-file',
+		'enrol-form'              => 'eicon-form-horizontal',
 	);
 
 	public const TABLE_BLOCKS = array( 'org-members', 'org-progress', 'org-quiz-results', 'org-catalogue', 'org-dashboard', 'org-locations', 'org-structure', 'org-matrix', 'my-certificates', 'grading-queue', 'org-portal', 'org-assessments', 'my-points', 'points-leaderboard' );

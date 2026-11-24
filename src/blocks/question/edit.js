@@ -28,6 +28,8 @@ import {
 	TextareaControl,
 	ToggleControl,
 } from '@wordpress/components';
+import { parse } from '@wordpress/blocks';
+import { store as coreStore } from '@wordpress/core-data';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
 import {
@@ -61,6 +63,7 @@ import MediaPanel from './media-panel';
 import H5PPanel from './h5p-panel';
 import { ZoneEditor } from '../shared/zone-editor';
 import { MarkEditor } from '../shared/mark-editor';
+import PostSelect from '../shared/post-select';
 
 const NAME = 'rooster-lms/question';
 
@@ -744,6 +747,211 @@ function BlockNotices( { impact, problem, todo, pending, survey, onDone } ) {
 	);
 }
 
+/**
+ * The question blocks of a quiz post, for the page's "a question from a quiz" (the multi-look demo's Hilma, 21 Nov
+ * 2026): [{value: uuid, label: "n. text"}] in the quiz's order, or null while the quiz is not chosen or its content
+ * cannot be read (an author who may not edit quizzes types the UUID instead).
+ *
+ * @param {number} quizPost Quiz post ID (0 = none).
+ * @return {Array<{value: string, label: string}>|null} Options.
+ */
+function useQuizQuestions( quizPost ) {
+	const raw = useSelect(
+		( select ) => {
+			if ( ! quizPost ) {
+				return null;
+			}
+			const record = select( coreStore ).getEntityRecord(
+				'postType',
+				'rooster_quiz',
+				quizPost,
+				{ context: 'edit' }
+			);
+			return record &&
+				record.content &&
+				typeof record.content.raw === 'string'
+				? record.content.raw
+				: null;
+		},
+		[ quizPost ]
+	);
+	if ( raw === null ) {
+		return null;
+	}
+	const out = [];
+	const walk = ( blocks ) =>
+		( blocks || [] ).forEach( ( block ) => {
+			if ( block.name === NAME && isUuid( block.attributes.uuid ) ) {
+				const text = String( block.attributes.text || '' )
+					.replace( /\[\[\d{1,3}\]\]/g, '…' )
+					.replace( /<[^>]*>/g, '' )
+					.trim();
+				out.push( {
+					value: block.attributes.uuid,
+					label: `${ out.length + 1 }. ${
+						text.length > 70 ? text.slice( 0, 69 ) + '…' : text
+					}`,
+				} );
+			}
+			walk( block.innerBlocks );
+		} );
+	try {
+		walk( parse( raw ) );
+	} catch ( e ) {
+		return null;
+	}
+	return out;
+}
+
+/**
+ * On a page (never in a quiz; the multi-look demo's Hilma, 21 Nov 2026): a question of a quiz in place of the block's
+ * own, with its course and place above it; the tries; for a gaps question the word bank and its words in the author's
+ * order.
+ *
+ * @param {Object}     props
+ * @param {Object}     props.attributes    Attributes.
+ * @param {Function}   props.setAttributes Setter.
+ * @param {Array|null} props.questions     useQuizQuestions().
+ */
+function PagePanel( { attributes, setAttributes, questions } ) {
+	const { quizPost, quizQuestion, kicker, tries, bankWords, qtype } =
+		attributes;
+	const embedded = quizPost > 0;
+	const words = attributes.gapWords === 'bank' ? 'bank' : 'select';
+	return (
+		<PanelBody title={ __( 'On a page', 'rooster-lms' ) }>
+			<p>
+				{ __(
+					'How this practice question works on a page. In a quiz these settings do nothing.',
+					'rooster-lms'
+				) }
+			</p>
+			<PostSelect
+				postType="rooster_quiz"
+				label={ __( 'Show a question from a quiz', 'rooster-lms' ) }
+				emptyLabel={ __(
+					'None: this block’s own question',
+					'rooster-lms'
+				) }
+				value={ quizPost }
+				onChange={ ( id ) =>
+					setAttributes( { quizPost: id, quizQuestion: '' } )
+				}
+			/>
+			{ embedded && questions && (
+				<SelectControl
+					__nextHasNoMarginBottom
+					__next40pxDefaultSize
+					label={ __( 'The question', 'rooster-lms' ) }
+					value={ quizQuestion || '' }
+					options={ [
+						{
+							value: '',
+							label: __( 'Choose a question…', 'rooster-lms' ),
+						},
+						...questions,
+					] }
+					onChange={ ( value ) =>
+						setAttributes( { quizQuestion: value } )
+					}
+				/>
+			) }
+			{ embedded && ! questions && (
+				<TextControl
+					__nextHasNoMarginBottom
+					__next40pxDefaultSize
+					label={ __( 'The question’s UUID', 'rooster-lms' ) }
+					value={ quizQuestion || '' }
+					onChange={ ( value ) =>
+						setAttributes( { quizQuestion: value.trim() } )
+					}
+				/>
+			) }
+			{ embedded && (
+				<ToggleControl
+					__nextHasNoMarginBottom
+					label={ __(
+						'Show the course and the question’s place above it',
+						'rooster-lms'
+					) }
+					help={ __(
+						'For example “Hair science · Question 2 of 5”.',
+						'rooster-lms'
+					) }
+					checked={ !! kicker }
+					onChange={ ( value ) => setAttributes( { kicker: value } ) }
+				/>
+			) }
+			{ ( qtype === 'gaps' || embedded ) && (
+				<>
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						type="number"
+						min={ 0 }
+						max={ 20 }
+						label={ __( 'Tries', 'rooster-lms' ) }
+						help={ __(
+							'Fill-the-gaps questions: how many checks a visitor has. After a wrong one the gaps empty; after the last, the answer is shown. 0: as many as they like, and the answer is never shown.',
+							'rooster-lms'
+						) }
+						value={ String( tries || 0 ) }
+						onChange={ ( value ) =>
+							setAttributes( {
+								tries: Math.max(
+									0,
+									Math.min( 20, parseInt( value, 10 ) || 0 )
+								),
+							} )
+						}
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'The words', 'rooster-lms' ) }
+						value={ words }
+						options={ [
+							{
+								value: 'select',
+								label: __(
+									'A drop-down list in each gap',
+									'rooster-lms'
+								),
+							},
+							{
+								value: 'bank',
+								label: __(
+									'A word bank under the sentence',
+									'rooster-lms'
+								),
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { gapWords: value } )
+						}
+					/>
+					{ words === 'bank' && (
+						<LinesControl
+							label={ __(
+								'The bank’s words, in order',
+								'rooster-lms'
+							) }
+							help={ __(
+								'One per line, in the order the bank shows them; wrong words too. Empty: the question’s words in alphabetical order. A gap’s answer you leave out is added after them.',
+								'rooster-lms'
+							) }
+							value={ bankWords || [] }
+							onChange={ ( next ) =>
+								setAttributes( { bankWords: next } )
+							}
+						/>
+					) }
+				</>
+			) }
+		</PanelBody>
+	);
+}
+
 export default function Edit( { attributes, setAttributes, clientId } ) {
 	const {
 		uuid,
@@ -892,10 +1100,54 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		partialValue = 'no';
 	}
 	const todo = questionTodo( attributes, { survey } );
+	const questions = useQuizQuestions( attributes.quizPost || 0 );
+	const blockProps = useBlockProps();
+	const pagePanel =
+		postType !== 'rooster_quiz' ? (
+			<PagePanel
+				attributes={ attributes }
+				setAttributes={ setAttributes }
+				questions={ questions }
+			/>
+		) : null;
+
+	if ( pagePanel && attributes.quizPost > 0 ) {
+		// A question of a quiz: the quiz's question shows on the page, not this block's own.
+		const chosen = ( questions || [] ).find(
+			( q ) => q.value === attributes.quizQuestion
+		);
+		return (
+			<>
+				<InspectorControls>{ pagePanel }</InspectorControls>
+				<div { ...blockProps }>
+					<Notice
+						status="info"
+						isDismissible={ false }
+						className="rooster-lms-question__problem"
+					>
+						{ chosen
+							? sprintf(
+									/* translators: %s: the chosen question, "n. its text". */
+									__(
+										'This block shows a question of a quiz as a practice question, checked against the quiz’s answer key: %s',
+										'rooster-lms'
+									),
+									chosen.label
+							  )
+							: __(
+									'Choose the quiz’s question in the block settings (On a page).',
+									'rooster-lms'
+							  ) }
+					</Notice>
+				</div>
+			</>
+		);
+	}
 
 	return (
 		<>
 			<InspectorControls>
+				{ pagePanel }
 				<PanelBody title={ __( 'Question', 'rooster-lms' ) }>
 					{ translation && <p>{ translationText() }</p> }
 					<ChangeType
@@ -1332,7 +1584,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					/>
 				) }
 			</InspectorControls>
-			<div { ...useBlockProps() }>
+			<div { ...blockProps }>
 				{ postType && postType !== 'rooster_quiz' && (
 					<Notice
 						status="info"

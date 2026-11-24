@@ -30,6 +30,15 @@ final class Icons {
 		'admin'        => 'M3 4h18v12H3zM8 20h8M12 16v4',
 		'organisation' => 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6',
 		'calendar'     => 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z',
+		'bell'         => 'M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0',
+		'mail'         => 'M3 5h18v14H3zM3 7l9 6 9-6',
+		'star'         => 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+		'bookmark'     => 'M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z',
+		'sliders'      => 'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4',
+		'presentation' => 'M2 3h20M21 3v11a2 2 0 01-2 2H5a2 2 0 01-2-2V3M7 21l5-5 5 5',
+		'layers'       => 'M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5',
+		'file'         => 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M16 13H8M16 17H8',
+		'close'        => 'M18 6L6 18M6 6l12 12',
 	);
 
 	public static function svg( string $name, string $css = '' ): string {

@@ -185,7 +185,7 @@ final class Tokens {
 		'--rl-warning'             => 'var(--wp--preset--color--warning,#facc15)',
 		'--rl-destructive'         => 'var(--wp--preset--color--danger,#dc2626)',
 		'--rl-tone-success'        => 'var(--wp--preset--color--success,#166534)',
-		'--rl-tone-warning'        => 'var(--wp--preset--color--warning,#a16207)',
+		'--rl-tone-warning'        => 'var(--wp--preset--color--warning-ink,var(--wp--preset--color--warning,#a16207))',
 		'--rl-tone-danger'         => 'var(--wp--preset--color--danger,#b91c1c)',
 		'--rl-tone-info'           => 'var(--wp--preset--color--accent,#6d28d9)',
 		'--rl-tone-success-fill'   => 'var(--wp--preset--color--success,#22c55e)',

@@ -40,4 +40,5 @@ enum TextObject: int {
 	case GRADE_SCALE  = 33;
 	case GRADE_BAND   = 34;
 	case SKILL = 35;
+	case APPOINTMENT_TYPE = 36;
 }

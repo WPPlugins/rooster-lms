@@ -15,6 +15,7 @@ use RoosterLMS\Domain\Services;
 use RoosterLMS\I18n\Language;
 use RoosterLMS\I18n\Providers;
 use RoosterLMS\I18n\Switcher;
+use RoosterLMS\I18n\Words;
 use RoosterLMS\Routing\Urls;
 
 defined( 'ABSPATH' ) || exit;
@@ -314,7 +315,7 @@ final class CategoryGrid {
 		}
 		$html .= $count;
 		if ( $attributes['showDescription'] && '' !== trim( $node->description ) ) {
-			$html .= '<p class="rooster-lms-category-tile__description">' . esc_html( wp_trim_words( wp_strip_all_tags( $node->description ), 25 ) ) . '</p>';
+			$html .= '<p class="rooster-lms-category-tile__description">' . esc_html( Words::whole_sentences( wp_strip_all_tags( $node->description ), 25 ) ) . '</p>';
 		}
 		$html .= self::nested( $nested, 2, $view );
 		if ( $spotlight ) {

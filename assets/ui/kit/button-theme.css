@@ -9,15 +9,29 @@
    html[data-rooster-design="theme"]) every Rooster LMS button takes the theme's button paint: primary = the theme's
    button element, secondary and outline = the theme's outline variation (its colours, border, shape, type and hover);
    our size and icon variants keep their own padding. The theme's rules for .wp-element-button apply as well where our
-   markup carries that class. Ghost buttons stay quiet text buttons. */
+   markup carries that class. Ghost buttons stay quiet text buttons. A secondary or outline button that also carries
+   .wp-element-button is drawn as an outline. */
 
-html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .wp-element-button):not(.rooster-lms-button--ghost) {
+/* The primary from the theme's button tokens (C2@2: theme.json's button element), at rest, under the pointer and
+   pressed, so a section that sets its own (the theme's footer band, the course page's call to action: the palette
+   turned over) sets ours too (the theme's brief of 24 Nov 2026: on Risto, whose accent is its ink, «Buy now» in the
+   ink band showed only its words). */
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .wp-element-button):not(.rooster-lms-button--ghost, .rooster-lms-button--secondary, .rooster-lms-button--outline) {
 	border: 0;
 	border-radius: var(--wp--custom--rooster--shape--button, var(--rl-shape-button));
-	background: var(--wp--preset--color--accent, var(--rl-primary));
-	color: var(--wp--preset--color--on-accent, var(--wp--preset--color--bg, var(--rl-primary-fg)));
+	background: var(--wp--custom--rooster--button--background, var(--wp--preset--color--accent, var(--rl-primary)));
+	color: var(--wp--custom--rooster--button--text, var(--wp--preset--color--on-accent, var(--rl-primary-fg)));
 	font-size: var(--wp--preset--font-size--sm, inherit);
 	font-weight: 600;
+}
+
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .wp-element-button):not(.rooster-lms-button--ghost, .rooster-lms-button--secondary, .rooster-lms-button--outline, .is-disabled, [disabled]):hover {
+	background: color-mix(in srgb, var(--wp--custom--rooster--button--background, var(--wp--preset--color--accent, var(--rl-primary))) 85%, var(--wp--custom--rooster--button--away, var(--wp--preset--color--fg, var(--rl-foreground))));
+	color: var(--wp--custom--rooster--button--text, var(--wp--preset--color--on-accent, var(--rl-primary-fg)));
+}
+
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .wp-element-button):not(.rooster-lms-button--ghost, .rooster-lms-button--secondary, .rooster-lms-button--outline, .is-disabled, [disabled]):active {
+	background: color-mix(in srgb, var(--wp--custom--rooster--button--background, var(--wp--preset--color--accent, var(--rl-primary))) 70%, var(--wp--custom--rooster--button--away, var(--wp--preset--color--fg, var(--rl-foreground))));
 }
 
 /* A live session's Join stays the session's main action while it waits for the room to open (the theme's brief of
@@ -28,7 +42,7 @@ html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button--primary.is-d
 }
 
 html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--secondary, .rooster-lms-button--outline) {
-	border: 1px solid var(--wp--preset--color--fg, var(--rl-foreground));
+	border: 1px solid var(--wp--custom--rooster--button--outline, var(--wp--preset--color--fg, var(--rl-foreground)));
 	border-radius: var(--wp--custom--rooster--shape--button, var(--rl-shape-button));
 	background: transparent;
 	color: var(--wp--preset--color--fg, var(--rl-foreground));
@@ -36,7 +50,7 @@ html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-l
 	font-weight: 600;
 }
 
-html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .rooster-lms-button--secondary, .rooster-lms-button--outline, .wp-element-button):not(.rooster-lms-button--ghost, .is-disabled, [disabled]):is(:hover, :active) {
+html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--secondary, .rooster-lms-button--outline):not(.rooster-lms-button--ghost, .is-disabled, [disabled]):is(:hover, :active) {
 	border-color: var(--wp--preset--color--fg, var(--rl-foreground));
 	background: var(--wp--preset--color--fg, var(--rl-foreground));
 	color: var(--wp--preset--color--bg, var(--rl-background));
@@ -45,13 +59,13 @@ html[data-rooster-design="theme"] .rooster-lms .rooster-lms-button:is(.rooster-l
 /* A band with its own background and text colour (the course page's call to action: the page's ink, its colour as the
    text; 11 Nov 2026, «Already bought it? Log in» drawn ink on ink there): secondary and outline take the band's text
    colour for their words and border, as the theme's outline button does on a band; a hover turns to the page's colours,
-   so no button sinks into an ink band. */
+   so no button sinks into an ink band. The primary keeps the button tokens there: the band sets them. */
 html[data-rooster-design="theme"] .has-background.has-text-color .rooster-lms .rooster-lms-button:is(.rooster-lms-button--secondary, .rooster-lms-button--outline) {
 	border-color: currentcolor;
 	color: inherit;
 }
 
-html[data-rooster-design="theme"] .has-background.has-text-color .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary, .rooster-lms-button--secondary, .rooster-lms-button--outline, .wp-element-button):not(.rooster-lms-button--ghost, .is-disabled, [disabled]):is(:hover, :active) {
+html[data-rooster-design="theme"] .has-background.has-text-color .rooster-lms .rooster-lms-button:is(.rooster-lms-button--secondary, .rooster-lms-button--outline):not(.rooster-lms-button--ghost, .is-disabled, [disabled]):is(:hover, :active) {
 	border-color: var(--wp--preset--color--bg, var(--rl-background));
 	background: var(--wp--preset--color--bg, var(--rl-background));
 	color: var(--wp--preset--color--fg, var(--rl-foreground));

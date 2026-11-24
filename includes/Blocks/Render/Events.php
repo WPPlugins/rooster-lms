@@ -57,6 +57,9 @@ final class Events {
 			'group'         => 'series' === ( $attributes['group'] ?? '' ) ? 'series' : 'occurrence',
 			'calendarViews' => $views,
 			'calendarView'  => ShowcaseCalendar::view( $attributes['calendarView'] ?? null, $views ),
+			'cardStyle'     => 'plain' === ( $attributes['cardStyle'] ?? '' ) ? 'plain' : '',
+			'cardFrame'     => in_array( $attributes['cardFrame'] ?? '', array( 'paper', 'row' ), true ) ? (string) $attributes['cardFrame'] : '',
+			'joinDays'      => $bool( 'joinDays', false ),
 		);
 	}
 
@@ -101,11 +104,14 @@ final class Events {
 		}
 		$posts  = EventPosts::of( $events );
 		$offers = new EventOffers( $events );
-		$table = 'prospectus' === $a['design'] && 'list' === $a['view'];
+		$table = 'prospectus' === $a['design'] && 'list' === $a['view'] && 'plain' !== $a['cardStyle'];
+		$plain = 'plain' === $a['cardStyle'] && ! $table && 'calendar' !== $a['view'];
+		$line  = $plain && 'row' === $a['cardFrame'];
 		$extra = array(
 			'data-view'        => $a['view'],
 			'data-group'       => $a['group'],
-			'class'            => 'rooster-lms-events--' . $a['view'] . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' ),
+			'class'            => 'rooster-lms-events--' . $a['view'] . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' )
+				. ( $plain ? ' is-card-plain' . ( '' !== $a['cardFrame'] ? ' is-frame-' . $a['cardFrame'] : '' ) : '' ),
 			'data-rl-ev-yours' => __( 'Your time', 'rooster-lms' ),
 			/* translators: 1: time in the lesson's zone, 2: the city of that zone (e.g. "18:00 in Athens"). */
 			'data-rl-ev-at'    => __( '%1$s in %2$s', 'rooster-lms' ),
@@ -126,14 +132,29 @@ final class Events {
 			$html .= '<p class="rooster-lms-events__none">' . esc_html__( 'No live lessons are coming up.', 'rooster-lms' ) . '</p>';
 		} else {
 			$return = Request::url( array(), array( 'rl_ev_notify', 'rl_ev_o' ) );
-			$teachers = $table ? \RoosterLMS\Persons\CourseTeachers::of_courses( array_map( static fn( Event $e ): int => $e->course_id, $events ) ) : array();
-			$html    .= $table ? Cards::table_open( $heading ) : '<ul class="rooster-lms-events__list" role="list">';
-			$shown    = 0;
+			$teachers = $table || $line ? \RoosterLMS\Persons\CourseTeachers::of_courses( array_map( static fn( Event $e ): int => $e->course_id, $events ) ) : array();
+			$runs  = $plain && $a['joinDays'] && 'occurrence' === $a['group'] ? Cards::day_runs( $events ) : array();
+			$cards = array();
 			foreach ( $events as $e ) {
-				$post   = $posts[ $e->id() ] ?? array();
-				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table ? 'link' : (string) $a['ctaStyle'], $return, $table );
+				if ( ! isset( $runs[ $e->id() ] ) || array() !== $runs[ $e->id() ] ) {
+					$cards[] = $e;
+				}
+			}
+			$html .= $table ? Cards::table_open( $heading ) : ( $plain && ! $line
+				? '<ul class="rooster-lms-events__list is-counted" role="list" style="' . esc_attr( \RoosterLMS\Blocks\Render\CourseGrid::card_columns( count( $cards ) ) ) . '">'
+				: '<ul class="rooster-lms-events__list" role="list">' );
+			$shown = 0;
+			foreach ( $cards as $e ) {
+				$post = $posts[ $e->id() ] ?? array();
+				$run  = $runs[ $e->id() ] ?? array();
+				if ( count( $run ) > 1 ) {
+					$post['title'] = '' !== (string) ( $post['course_title'] ?? '' ) ? (string) $post['course_title'] : (string) ( $post['title'] ?? '' );
+					$post['url']   = '' !== (string) ( $post['course_url'] ?? '' ) ? (string) $post['course_url'] : (string) ( $post['url'] ?? '' );
+				}
+				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table || $line ? 'link' : (string) $a['ctaStyle'], $return, $table || $line, $line );
 				$facet  = null === $local ? null : ( $local['cards'][ $e->id() ] ?? null );
-				$html  .= $table ? Cards::row( $e, $post, $cta, $a, $offers, $teachers[ $e->course_id ] ?? array(), $facet ) : Cards::card( $e, $post, $cta, $a, $user, $facet );
+				$html  .= $table ? Cards::row( $e, $post, $cta, $a, $offers, $teachers[ $e->course_id ] ?? array(), $facet )
+					: Cards::card( $e, $post, $cta, $a, $user, $facet, $run, $line ? ( $teachers[ $e->course_id ] ?? array() ) : array(), $line ? $offers : null );
 				$shown += null === $facet || empty( $facet['hidden'] ) ? 1 : 0;
 			}
 			$html .= $table ? '</tbody></table>' : '</ul>';
@@ -239,6 +260,9 @@ final class Events {
 			'group'           => 'group',
 			'calendar_views'  => 'calendarViews',
 			'calendar_view'   => 'calendarView',
+			'card_style'      => 'cardStyle',
+			'card_frame'      => 'cardFrame',
+			'join_days'       => 'joinDays',
 		);
 		$atts  = shortcode_atts( array_fill_keys( array_keys( $map ), null ), is_array( $atts ) ? $atts : array(), self::SHORTCODE );
 		$attrs = array();
@@ -249,7 +273,7 @@ final class Events {
 			$value = sanitize_text_field( (string) $atts[ $key ] );
 			if ( in_array( $attr, array( 'count', 'trainer', 'months', 'headingLevel', 'imageId' ), true ) ) {
 				$attrs[ $attr ] = (int) $value;
-			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showHeading', 'showPager' ), true ) ) {
+			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showHeading', 'showPager', 'joinDays' ), true ) ) {
 				$attrs[ $attr ] = (bool) filter_var( $value, FILTER_VALIDATE_BOOLEAN );
 			} else {
 				$attrs[ $attr ] = $value;

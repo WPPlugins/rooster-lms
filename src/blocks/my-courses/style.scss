@@ -64,14 +64,6 @@
 	font-size: var(--rl-text-sm, 13px);
 }
 
-.rooster-lms-my-courses__lock {
-	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
-	border-inline-start: 3px solid var(--rl-warning, #facc15);
-	border-radius: var(--rl-radius-sm, 0.25rem);
-	background: var(--rl-warning-soft, #fef9c3);
-	color: var(--rl-warning-soft-fg, #854d0e);
-}
-
 // Owner 2026-10-19 (4c-1): the collapsed "Past courses" group under the active list.
 .rooster-lms-my-courses__past {
 	margin-top: var(--rl-space-5, 24px);

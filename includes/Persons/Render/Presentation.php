@@ -27,7 +27,8 @@ final class Presentation {
 		if ( isset( $a['layout'] ) && 'grid' !== $a['layout'] ) {
 			$classes[] = $base . '--' . $a['layout'];
 		}
-		if ( isset( $a['cardLayout'] ) && 'side' === $a['cardLayout'] ) {
+		$own = in_array( $a['layout'] ?? '', array( 'lead', 'board' ), true );
+		if ( ! $own && isset( $a['cardLayout'] ) && 'side' === $a['cardLayout'] ) {
 			$classes[] = $base . '--side';
 			$classes[] = $base . '--stack-' . (int) ( $a['stackBelow'] ?? 768 );
 		}
@@ -39,7 +40,7 @@ final class Presentation {
 		if ( ! empty( $a['equalHeights'] ) ) {
 			$classes[] = $base . '--equal';
 		}
-		if ( ! empty( $a['centerLastRow'] ) ) {
+		if ( ! $own && ! empty( $a['centerLastRow'] ) ) {
 			$classes[] = $base . '--center-last';
 		}
 		if ( isset( $a['gap'] ) && 'm' !== $a['gap'] ) {
@@ -65,6 +66,12 @@ final class Presentation {
 		) as $key => [ $default_value, $name ] ) {
 			if ( isset( $a[ $key ] ) && $default_value !== (int) $a[ $key ] ) {
 				$vars[ '--rl-persons-' . $name ] = (string) (int) $a[ $key ];
+			}
+		}
+		if ( 'lead' === ( $a['layout'] ?? '' ) ) {
+			$span = (int) ceil( max( 1, (int) ( $a['columns'] ?? 2 ) ) / 2 );
+			if ( 2 !== $span ) {
+				$vars['--rl-persons-lead-span'] = (string) $span;
 			}
 		}
 		if ( isset( $a['photoSize'] ) ) {
@@ -183,18 +190,26 @@ final class Presentation {
 		if ( 'none' === ( $a['photoShape'] ?? 'circle' ) ) {
 			return '';
 		}
-		$px  = self::photo_px( (string) ( $a['photoSize'] ?? 'm' ) );
+		$px    = self::photo_px( (string) ( $a['photoSize'] ?? 'm' ) );
+		$size  = self::image_size( $a, $px );
+		$sizes = $px . 'px';
+		if ( 'lead' === ( $a['layout'] ?? '' ) ) {
+			$lead  = ! empty( $a['@lead'] );
+			$px    = $lead ? 640 : 320;
+			$size  = '' !== (string) ( $a['imageSize'] ?? '' ) ? $size : ( $lead ? 'large' : 'medium_large' );
+			$sizes = $lead ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 600px) 50vw, 100vw';
+		}
 		$img = '';
 		if ( null !== $person->photo_id ) {
 			$img = (string) wp_get_attachment_image(
 				$person->photo_id,
-				self::image_size( $a, $px ),
+				$size,
 				false,
 				array(
 					'alt'     => '',
 					'class'   => $base . '__img',
 					'loading' => 'lazy',
-					'sizes'   => $px . 'px',
+					'sizes'   => $sizes,
 				)
 			);
 		}

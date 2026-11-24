@@ -414,6 +414,45 @@ return array(
 			'rooster-lms-ui-notice'
 		)
 	),
+	'certificate-preview' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'rooster-lms/certificate-preview',
+		'version' => '0.1.0',
+		'title' => 'Certificate preview',
+		'category' => 'rooster-lms',
+		'icon' => 'awards',
+		'description' => 'A course\'s certificate of completion as a specimen: the academy, the course with its sections, lessons and length, and «Your name here» where the learner\'s name goes. Prints nothing for a course that gives no certificate.',
+		'keywords' => array(
+			'certificate',
+			'sample',
+			'course',
+			'lms'
+		),
+		'textdomain' => 'rooster-lms',
+		'attributes' => array(
+			'coursePost' => array(
+				'type' => 'number',
+				'default' => 0
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType'
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'wide',
+				'full'
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'style' => array(
+			'file:./style-index.css',
+			'rooster-lms-ui-base'
+		)
+	),
 	'certificate-verify' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -792,7 +831,8 @@ return array(
 				'enum' => array(
 					'classic',
 					'overlay',
-					'feature'
+					'feature',
+					'plain'
 				),
 				'default' => 'classic'
 			),
@@ -857,7 +897,8 @@ return array(
 				'type' => 'string',
 				'enum' => array(
 					'top',
-					'side'
+					'side',
+					'sentence'
 				),
 				'default' => 'top'
 			),
@@ -963,6 +1004,99 @@ return array(
 			'leadCourse' => array(
 				'type' => 'boolean',
 				'default' => false
+			),
+			'courses' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'integer'
+				),
+				'default' => array(
+
+				)
+			),
+			'kickers' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'string'
+				),
+				'default' => array(
+
+				)
+			),
+			'kickerAccent' => array(
+				'type' => 'string',
+				'enum' => array(
+					'',
+					'ends'
+				),
+				'default' => ''
+			),
+			'kickerLang' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'metaPlace' => array(
+				'type' => 'string',
+				'enum' => array(
+					'',
+					'after',
+					'inline',
+					'end'
+				),
+				'default' => ''
+			),
+			'showStart' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'cardFrame' => array(
+				'type' => 'string',
+				'enum' => array(
+					'',
+					'ruled',
+					'row'
+				),
+				'default' => ''
+			),
+			'showMetaLine' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'priceInFoot' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'catalogueUrl' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'priceUpTo' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'rowPicture' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'showTeachers' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'rowColumns' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'actionByAccess' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'plainCategory' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'plainCategoryFrom' => array(
+				'type' => 'string',
+				'default' => ''
 			)
 		),
 		'supports' => array(
@@ -1216,6 +1350,26 @@ return array(
 			'showInstructors' => array(
 				'type' => 'boolean',
 				'default' => false
+			),
+			'numbered' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'showDurations' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'showIcons' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'showSectionCounts' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'openFirst' => array(
+				'type' => 'number',
+				'default' => -1
 			)
 		),
 		'usesContext' => array(
@@ -1608,6 +1762,69 @@ return array(
 		),
 		'viewScriptModule' => 'file:./view.js'
 	),
+	'enrol-form' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'rooster-lms/enrol-form',
+		'version' => '1.0.0',
+		'title' => 'Enrol form',
+		'category' => 'rooster-lms',
+		'icon' => 'welcome-write-blog',
+		'description' => 'An enrol form for the academy: the course chosen in the form or by the link that led there, the name for the certificate, the e-mail address and the terms; the shop\'s checkout for a paid course, a free enrolment for a free one.',
+		'keywords' => array(
+			'enrol',
+			'enroll',
+			'register',
+			'checkout',
+			'course',
+			'lms'
+		),
+		'textdomain' => 'rooster-lms',
+		'attributes' => array(
+			'courses' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'integer'
+				),
+				'default' => array(
+
+				)
+			),
+			'coursePost' => array(
+				'type' => 'number',
+				'default' => 0
+			)
+		),
+		'usesContext' => array(
+			'postId',
+			'postType'
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'link' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			)
+		),
+		'editorScript' => 'file:./index.js',
+		'viewScriptModule' => 'file:./view.js',
+		'style' => array(
+			'file:./style-index.css',
+			'rooster-lms-ui-base',
+			'rooster-lms-ui-button',
+			'rooster-lms-ui-form',
+			'rooster-lms-ui-notice'
+		)
+	),
 	'events' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -1735,6 +1952,27 @@ return array(
 					'stack'
 				),
 				'default' => 'swipe'
+			),
+			'cardStyle' => array(
+				'type' => 'string',
+				'enum' => array(
+					'',
+					'plain'
+				),
+				'default' => ''
+			),
+			'cardFrame' => array(
+				'type' => 'string',
+				'enum' => array(
+					'',
+					'paper',
+					'row'
+				),
+				'default' => ''
+			),
+			'joinDays' => array(
+				'type' => 'boolean',
+				'default' => false
 			),
 			'showPager' => array(
 				'type' => 'boolean',
@@ -2227,11 +2465,11 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'rooster-lms/live-session',
-		'version' => '0.6.0',
+		'version' => '0.7.0',
 		'title' => 'Live session',
 		'category' => 'rooster-lms',
 		'icon' => 'video-alt2',
-		'description' => 'One live session with its time in the meeting\'s zone and the viewer\'s, a countdown and the Join button; or the viewer\'s next live session.',
+		'description' => 'One live session with its time in the meeting\'s zone and the viewer\'s, a countdown and the Join button; or the viewer\'s next live session; or, as a one-line chip, the academy\'s next public live class.',
 		'keywords' => array(
 			'live',
 			'zoom',
@@ -2252,6 +2490,22 @@ return array(
 					'next'
 				),
 				'default' => 'session'
+			),
+			'scope' => array(
+				'type' => 'string',
+				'enum' => array(
+					'mine',
+					'public'
+				),
+				'default' => 'mine'
+			),
+			'presentation' => array(
+				'type' => 'string',
+				'enum' => array(
+					'card',
+					'chip'
+				),
+				'default' => 'card'
 			),
 			'coursePost' => array(
 				'type' => 'number',
@@ -4130,7 +4384,9 @@ return array(
 					'grid',
 					'list',
 					'compact',
-					'carousel'
+					'carousel',
+					'lead',
+					'board'
 				),
 				'default' => 'grid'
 			),
@@ -4694,7 +4950,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'rooster-lms/question',
-		'version' => '0.6.0',
+		'version' => '0.7.0',
 		'title' => 'Question',
 		'category' => 'rooster-lms',
 		'icon' => 'editor-help',
@@ -5017,6 +5273,39 @@ return array(
 				'default' => array(
 
 				)
+			),
+			'tries' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'gapWords' => array(
+				'type' => 'string',
+				'enum' => array(
+					'select',
+					'bank'
+				),
+				'default' => 'select'
+			),
+			'bankWords' => array(
+				'type' => 'array',
+				'default' => array(
+
+				),
+				'items' => array(
+					'type' => 'string'
+				)
+			),
+			'quizPost' => array(
+				'type' => 'number',
+				'default' => 0
+			),
+			'quizQuestion' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'kicker' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
 		),
 		'supports' => array(
@@ -5026,7 +5315,8 @@ return array(
 			'className' => false
 		),
 		'editorScript' => 'file:./index.js',
-		'editorStyle' => 'file:./index.css'
+		'editorStyle' => 'file:./index.css',
+		'viewScriptModule' => 'file:./view.js'
 	),
 	'quiz' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',

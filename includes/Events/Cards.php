@@ -14,20 +14,28 @@ defined( 'ABSPATH' ) || exit;
 
 final class Cards {
 
-	public static function card( Event $e, array $post, array $cta, array $a, int $user, ?array $facet = null ): string {
+	public static function card( Event $e, array $post, array $cta, array $a, int $user, ?array $facet = null, array $run = array(), array $teachers = array(), ?EventOffers $offers = null ): string {
 		$level   = max( 3, min( 6, (int) ( $a['headingLevel'] ?? 2 ) + 1 ) );
 		$title   = (string) ( $post['title'] ?? '' );
 		$url     = (string) ( $post['url'] ?? '' );
 		$name    = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
 		$image   = $post['image'] ?? null;
 		$classes = 'rooster-lms-card rooster-lms-events__card' . ( empty( $a['showPrice'] ) ? ' is-no-price' : '' );
-		$filter  = '';
+		$plain_card = 'plain' === ( $a['cardStyle'] ?? '' );
+		if ( $plain_card && '' !== $url ) {
+			$classes .= ' is-linked';
+		}
+		$filter = '';
 		if ( null !== $facet ) {
 			$filter = ' data-f-category="' . esc_attr( implode( ' ', array_map( 'intval', (array) $facet['category'] ) ) ) . '" data-f-trainer="' . esc_attr( implode( ' ', array_map( 'intval', (array) $facet['trainer'] ) ) ) . '"'
 				. ' data-f-city="' . esc_attr( (string) $facet['city'] ) . '" data-f-month="' . esc_attr( (string) $facet['month'] ) . '"' . ( empty( $facet['hidden'] ) ? '' : ' hidden' );
 		}
 		$html = '<li class="rooster-lms-events__item" id="rl-ev-' . esc_attr( (string) $e->id() ) . '" data-occurrence="' . esc_attr( (string) $e->id() ) . '" data-delivery="' . esc_attr( $e->delivery()->slug() ) . '" data-cta="' . esc_attr( $cta['kind'] ) . '"' . $filter . '>'
 			. '<article class="' . esc_attr( $classes ) . '">';
+		if ( $plain_card ) {
+			$body = 'row' === ( $a['cardFrame'] ?? '' ) ? self::row_body( $e, $cta, $a, $level, $name, $run, $teachers, $offers ) : self::plain_body( $e, $cta, $a, $level, $name, $run );
+			return $html . $body . '</article></li>';
+		}
 		$date = self::date_tile( $e );
 		$plain = 'prospectus' === ( $a['design'] ?? '' ) && 'list' === ( $a['view'] ?? '' );
 		if ( ! $plain && is_array( $image ) && '' !== (string) ( $image['src'] ?? '' ) ) {
@@ -68,6 +76,138 @@ final class Cards {
 			. '<div class="rooster-lms-events__actions">' . $cta_html . ' ' . self::calendar_menu( $e, $post, $user ) . ' ' . self::subscribe_menu( $e, $post, $user ) . '</div>'
 			. '</div></article></li>';
 		return $html;
+	}
+
+	private static function plain_body( Event $e, array $cta, array $a, int $level, string $name, array $run = array() ): string {
+		$price = '';
+		if ( ! empty( $a['showPrice'] ) && 'buy' === $cta['kind'] && 1 === preg_match( '#<p class="rooster-lms-buy__price">(.*?)</p>#s', (string) $cta['html'], $m ) ) {
+			$price = '<p class="rooster-lms-events__price">' . $m[1] . '</p>';
+		}
+		return '<p class="rooster-lms-events__when">' . ( count( $run ) > 1 ? self::days( $run ) : self::time( $e, $e->occurrence->start(), true ) ) . '</p>'
+			. '<h' . $level . ' class="rooster-lms-events__title">' . $name . '</h' . $level . '>'
+			. '<p class="rooster-lms-events__meta">' . self::kind( $e ) . ' · ' . esc_html( LiveMarkup::duration( $e->session->duration_min ) ) . '</p>'
+			. $price;
+	}
+
+	private static function row_body( Event $e, array $cta, array $a, int $level, string $name, array $run, array $teachers, ?EventOffers $offers ): string {
+		$line = self::line( $e, $a, $teachers, $offers );
+		return '<p class="rooster-lms-events__when">' . ( count( $run ) > 1 ? self::days( $run ) : self::time( $e, $e->occurrence->start(), true ) ) . '</p>'
+			. '<h' . $level . ' class="rooster-lms-events__title">' . $name . '</h' . $level . '>'
+			. ( '' !== $line ? '<p class="rooster-lms-events__meta">' . $line . '</p>' : '' )
+			. '<p class="rooster-lms-events__delivery">' . self::icon( Delivery::ONLINE === $e->delivery() ? 'monitor' : 'map-pin' ) . '<span>' . esc_html( self::place( $e ) ) . '</span></p>'
+			. '<div class="rooster-lms-events__action">' . Notify::notice( $e->id(), $e->course_id ) . $cta['html'] . '</div>';
+	}
+
+	private static function line( Event $e, array $a, array $teachers, ?EventOffers $offers ): string {
+		$names = array_values( array_filter( array_map( static fn( array $t ): string => trim( (string) $t['name'] ), $teachers ) ) );
+		$out   = array() === $names ? '' : '<span class="rooster-lms-events__teachers">' . esc_html( wp_sprintf( '%l', $names ) ) . '.</span>';
+		$price = ! empty( $a['showPrice'] ) && null !== $offers ? self::fee( $e, $offers ) : '';
+		$left  = ! empty( $a['showPlaces'] ) ? $e->places_left : null;
+		if ( '' === $price && null === $left ) {
+			return $out;
+		}
+		$places = '';
+		if ( null !== $left ) {
+			$cap = null !== $e->capacity && $e->capacity > 0 ? $e->capacity : 0;
+			if ( '' !== $price ) {
+				if ( $left > 0 ) {
+					/* translators: %s: number of places left, after the price in a sentence ("100,00 €, 34 places left."). */
+					$text = sprintf( _nx( '%s place left', '%s places left', $left, 'after the price in a sentence', 'rooster-lms' ), Format::number( $left ) );
+				} elseif ( $cap > 0 ) {
+					/* translators: %s: the course's places, all taken, after the price in a sentence ("140,00 €, all 8 places taken."). */
+					$text = sprintf( _nx( 'the %s place taken', 'all %s places taken', $cap, 'after the price in a sentence', 'rooster-lms' ), Format::number( $cap ) );
+				} else {
+					$text = _x( 'no places left', 'after the price in a sentence', 'rooster-lms' );
+				}
+			} else {
+				/* translators: %s: number of places left. */
+				$text = $left > 0 ? sprintf( _n( '%s place left', '%s places left', $left, 'rooster-lms' ), Format::number( $left ) ) : __( 'Full', 'rooster-lms' );
+			}
+			$places = '<span class="rooster-lms-events__places' . ( $left <= 0 ? ' is-full' : ( $left <= 5 ? ' is-low' : '' ) ) . '">' . esc_html( $text ) . '</span>';
+		}
+		$terms = '' !== $price && '' !== $places ? $price . ', ' . $places : $price . $places;
+		return ( '' !== $out ? $out . ' ' : '' ) . '<span class="rooster-lms-events__terms">' . $terms . '.</span>';
+	}
+
+	public static function place( Event $e ): string {
+		if ( Delivery::ONLINE === $e->delivery() ) {
+			return __( 'Online, live', 'rooster-lms' );
+		}
+		$city = null === $e->venue ? '' : trim( (string) $e->venue['city'] );
+		$name = null === $e->venue ? '' : trim( (string) $e->venue['name'] );
+		if ( Delivery::HYBRID === $e->delivery() ) {
+			/* translators: %s: the venue, e.g. "Studio 1, Athens". */
+			return '' !== $city ? sprintf( __( 'Online and %s', 'rooster-lms' ), $city ) : __( 'Hybrid', 'rooster-lms' );
+		}
+		return '' !== $city ? $city : ( '' !== $name ? $name : __( 'In person', 'rooster-lms' ) );
+	}
+
+	private static function icon( string $slug ): string {
+		if ( ! function_exists( 'rooster_icon' ) || ! \RoosterLMS\UI\Theme::declares( 'C11' ) ) {
+			return '';
+		}
+		$icon = (string) rooster_icon(
+			$slug,
+			array(
+				'width'  => 24,
+				'height' => 24,
+			)
+		);
+		return '' === $icon ? '' : '<span class="rooster-lms-events__icon" aria-hidden="true">' . $icon . '</span>';
+	}
+
+	public static function day_runs( array $events ): array {
+		$open = array();
+		$runs = array();
+		foreach ( $events as $e ) {
+			$day = $e->occurrence->start()->setTimezone( $e->zone() )->format( 'Y-m-d' );
+			$was = $open[ $e->course_id ] ?? null;
+			if ( null !== $was && ( $day === $was[1] || ( new \DateTimeImmutable( $was[1] ) )->modify( '+1 day' )->format( 'Y-m-d' ) === $day ) ) {
+				$runs[ $was[0] ][]        = $e;
+				$runs[ $e->id() ]         = array();
+				$open[ $e->course_id ][1] = $day;
+				continue;
+			}
+			$runs[ $e->id() ]      = array( $e );
+			$open[ $e->course_id ] = array( $e->id(), $day );
+		}
+		$out = array();
+		foreach ( $runs as $id => $run ) {
+			if ( 1 !== count( $run ) ) {
+				$out[ $id ] = $run;
+			}
+		}
+		return $out;
+	}
+
+	private static function days( array $run ): string {
+		$stamps = array();
+		foreach ( $run as $e ) {
+			$key = $e->occurrence->start()->setTimezone( $e->zone() )->format( 'Y-m-d' );
+			if ( ! isset( $stamps[ $key ] ) ) {
+				$stamps[ $key ] = array( $e->occurrence->start()->getTimestamp(), $e->zone() );
+			}
+		}
+		$keys  = array_keys( $stamps );
+		$year  = (string) wp_date( 'Y', \RoosterLMS\Core\Clock::timestamp(), $run[0]->zone() );
+		$items = array();
+		foreach ( $keys as $i => $key ) {
+			list( $ts, $zone ) = $stamps[ $key ];
+			$next              = $keys[ $i + 1 ] ?? '';
+			$last              = '' === $next;
+			if ( ! $last && substr( $next, 0, 7 ) === substr( $key, 0, 7 ) ) {
+				/* translators: PHP date format of a day in a run of days, before a later day of the same month, e.g. "Sat 5" (of "Sat 5 and Sun 6 Dec"). */
+				$format = __( 'D j', 'rooster-lms' );
+			} elseif ( $last && substr( $key, 0, 4 ) !== $year ) {
+				/* translators: PHP date format of a live session's day, e.g. "Tue 14 Oct". */
+				$format = __( 'D j M Y', 'rooster-lms' );
+			} else {
+				/* translators: PHP date format of a live session's day, e.g. "Tue 14 Oct". */
+				$format = __( 'D j M', 'rooster-lms' );
+			}
+			$items[] = '<time datetime="' . esc_attr( $key ) . '">' . esc_html( (string) wp_date( $format, $ts, $zone ) ) . '</time>';
+		}
+		return wp_sprintf( '%l', $items );
 	}
 
 	public static function table_open( string $heading ): string {

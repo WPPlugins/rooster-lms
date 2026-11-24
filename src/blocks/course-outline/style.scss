@@ -121,20 +121,57 @@
 		color: var(--rl-info-soft-fg, #1e40af);
 	}
 
+	// Locked: the look's subtle ground and muted text (the lock line's tokens, shared/_lock.scss).
 	.rooster-lms-outline__flag.is-locked {
-		color: var(--rl-muted-fg, #71717a);
+		background: var(--wp--preset--color--subtle, var(--rl-muted));
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
 	}
 
 	.rooster-lms-outline__reason {
 		display: block;
 		flex-basis: 100%;
 		margin: var(--rl-space-1, 4px) 0 0;
-		color: var(--rl-muted-fg, #71717a);
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
 		font-size: var(--rl-text-xs, 12px);
 	}
 
 	.rooster-lms-outline__prerequisites {
 		margin: 0 0 var(--rl-space-3, 12px);
+	}
+
+	// The academy's lesson rows (numbered, showDurations, showIcons, showSectionCounts; Risto's lessons, 23 Nov 2026):
+	// the row's last part holds its number, its length and its icon. In the outline's own row the number stands
+	// before the title, the length and the icon at the end; a look's columns place each by its class.
+	.rooster-lms-outline__meta {
+		display: contents;
+	}
+
+	.rooster-lms-outline__no {
+		order: -1;
+		min-width: 1.5rem;
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rooster-lms-outline__length {
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
+		font-size: var(--rl-text-xs, 12px);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.rooster-lms-outline__icon {
+		display: inline-flex;
+		flex: 0 0 auto;
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
+	}
+
+	.rooster-lms-outline__count {
+		margin-inline-start: var(--rl-space-2, 8px);
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
+		font-size: var(--rl-text-sm, 13px);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
 	}
 }
 

@@ -1,6 +1,6 @@
 /* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
-.rooster-lms-account__menu[hidden],
-.rooster-lms-account__menu.rooster-lms-account__mega[hidden] {
+/* The account menu's panel stays closed until its sheet (front-account-open.css) comes on the first intent. */
+.rooster-lms-umenu[hidden] {
 	display: none;
 }
 
@@ -101,17 +101,14 @@
 	height: calc(var(--rl-icon-size, 50px) * 0.4);
 }
 
+/* The greeting whole, never clamped (rooster-admin-d1, 22 Nov 2026: no clamp cuts words a visitor reads). */
 :not(.rooster-action) > .rooster-lms-account__greeting {
-	display: -webkit-box;
 	min-width: 0;
-	overflow: hidden;
 	font-size: 0.875rem;
 	font-weight: 600;
 	line-height: 1.25;
 	white-space: normal;
 	overflow-wrap: anywhere;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
 }
 
 .rooster-lms-account__caret {

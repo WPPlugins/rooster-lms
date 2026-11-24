@@ -428,7 +428,8 @@ final class Fields {
 		$id       = (string) ( $opts['id'] ?? sanitize_html_class( str_replace( array( '[', ']' ), '-', $name ) ) . '-media' );
 		$multiple = false !== ( $opts['multiple'] ?? true );
 		$label    = (string) ( $opts['label'] ?? __( 'Chosen files', 'rooster-lms' ) );
-		$field    = $multiple ? $name . '[]' : $name;
+		$defs     = self::row_fields( $opts['fields'] ?? array() );
+		$field    = array() !== $defs ? $name : ( $multiple ? $name . '[]' : $name );
 		$rows     = '';
 		$count    = 0;
 		foreach ( $items as $item ) {
@@ -440,7 +441,8 @@ final class Fields {
 			$src   = (string) ( $item['src'] ?? ( is_numeric( $aid ) ? (string) wp_get_attachment_image_url( (int) $aid, 'thumbnail' ) : '' ) );
 			$title = (string) ( $item['label'] ?? ( is_numeric( $aid ) ? get_the_title( (int) $aid ) : '' ) );
 			$title = '' !== $title ? $title : $aid;
-			$rows .= self::media_row( $aid, $title, $src, (string) ( $item['note'] ?? '' ), $field );
+			$own   = array() !== $defs ? array( $id, $multiple ? $name . '[' . $count . ']' : $name, 'm' . $count, $item, $defs ) : array();
+			$rows .= self::media_row( $aid, $title, $src, (string) ( $item['note'] ?? '' ), $field, $own );
 			++$count;
 		}
 		$empty  = (string) ( $opts['empty'] ?? __( 'Nothing chosen yet.', 'rooster-lms' ) );
@@ -459,20 +461,25 @@ final class Fields {
 		}
 		wp_enqueue_script( 'rooster-admin-board' );
 		wp_enqueue_script( 'rooster-admin-fields' );
+		if ( array() !== $defs ) {
+			Library::part( 'repeater' );
+		}
 		return '<div' . Ui::attrs(
 			array(
-				'class'         => 'rooster-admin-media',
-				'id'            => $id,
-				'data-ra-order' => $id,
-				'data-ra-media' => $multiple ? 'multiple' : 'single',
-				'data-ra-name'  => $field,
-				'data-ra-type'  => (string) ( $opts['type'] ?? 'image' ),
-				'data-ra-title' => (string) ( $opts['title'] ?? $label ),
-				'data-ra-words' => (string) wp_json_encode( $words ),
+				'class'          => 'rooster-admin-media' . ( array() !== $defs ? ' has-fields' : '' ),
+				'id'             => $id,
+				'data-ra-order'  => $id,
+				'data-ra-media'  => $multiple ? 'multiple' : 'single',
+				'data-ra-name'   => $field,
+				'data-ra-fields' => array() !== $defs ? '' : null,
+				'data-ra-type'   => (string) ( $opts['type'] ?? 'image' ),
+				'data-ra-title'  => (string) ( $opts['title'] ?? $label ),
+				'data-ra-words'  => (string) wp_json_encode( $words ),
 			)
-		) . '><ol class="rooster-admin-media__list" aria-label="' . esc_attr( $label ) . '" data-ra-axis="x">' . $rows
+		) . '><ol class="rooster-admin-media__list" aria-label="' . esc_attr( $label ) . '"' . ( array() !== $defs ? '' : ' data-ra-axis="x"' ) . '>' . $rows
 			. '<li class="rooster-admin-media__empty"' . ( $count > 0 ? ' hidden' : '' ) . ' data-ra-media-empty="">' . esc_html( $empty ) . '</li></ol>'
-			. '<template data-ra-media-row="">' . self::media_row( '', '', '', '', $field ) . '</template>'
+			. '<template data-ra-media-row="">' . self::media_row( '', '', '', '', $field, array() !== $defs ? array( $id, $multiple ? $name . '[__i__]' : $name, '__row__', array(), $defs ) : array() ) . '</template>'
+			. self::icon_templates( $defs )
 			. Ui::button(
 				$button,
 				array(
@@ -487,13 +494,21 @@ final class Fields {
 			) . '</div>';
 	}
 
-	private static function media_row( string $aid, string $title, string $src, string $note, string $field ): string {
+	private static function media_row( string $aid, string $title, string $src, string $note, string $field, array $own = array() ): string {
 		/* translators: %s: a file's title. */
-		$move = sprintf( __( 'Move "%s": drag it, use the arrow keys, or press Enter for the Move menu', 'rooster-lms' ), $title );
+		$move   = sprintf( __( 'Move "%s": drag it, use the arrow keys, or press Enter for the Move menu', 'rooster-lms' ), $title );
+		$label  = '<span class="rooster-admin-media__label"><span class="rooster-admin-media__title">' . esc_html( $title ) . '</span>' . ( '' !== $note ? '<small class="rooster-admin-media__note">' . esc_html( $note ) . '</small>' : '' ) . '</span>';
+		$hidden = '<input type="hidden" name="' . esc_attr( $field ) . '" value="' . esc_attr( $aid ) . '" />';
+		if ( array() !== $own ) {
+			list( $list, $prefix, $key, $values, $defs ) = $own;
+			$label  = '<div class="rooster-admin-media__body">' . $label . '<fieldset class="rooster-admin-media__fields"><legend class="screen-reader-text" data-ra-media-legend="">' . esc_html( $title ) . '</legend>'
+				. self::row_controls( $list, $prefix, $key, is_array( $values ) ? $values : array(), $defs ) . '</fieldset></div>';
+			$hidden = '<input type="hidden" name="' . esc_attr( $prefix . '[id]' ) . '" value="' . esc_attr( $aid ) . '" data-ra-field="id" />';
+		}
 		return '<li class="rooster-admin-media__item" data-ra-item="' . esc_attr( $aid ) . '">'
 			. self::item_grip( $move )
 			. ( '' !== $src ? '<img class="rooster-admin-media__thumb" src="' . esc_url( $src ) . '" alt="" />' : '<span class="rooster-admin-media__thumb is-empty" aria-hidden="true">' . Icons::svg( 'image', 18 ) . '</span>' )
-			. '<span class="rooster-admin-media__label"><span class="rooster-admin-media__title">' . esc_html( $title ) . '</span>' . ( '' !== $note ? '<small class="rooster-admin-media__note">' . esc_html( $note ) . '</small>' : '' ) . '</span>'
+			. $label
 			. Ui::button(
 				/* translators: %s: a file's title. */
 				sprintf( __( 'Remove %s', 'rooster-lms' ), $title ),
@@ -505,7 +520,7 @@ final class Fields {
 					'attrs'     => array( 'data-ra-media-remove' => '' ),
 				)
 			)
-			. '<input type="hidden" name="' . esc_attr( $field ) . '" value="' . esc_attr( $aid ) . '" /></li>';
+			. $hidden . '</li>';
 	}
 
 	public static function item_grip( string $label ): string {
@@ -602,6 +617,263 @@ final class Fields {
 			. ( '' !== $foot ? '<div class="rooster-admin-olist__foot">' . $foot . '</div>' : '' ) . '</div>' . $dialog;
 	}
 
+	public const ROW_TYPES = array( 'text', 'textarea', 'number', 'select', 'icon' );
+
+	public static function repeater( string $name, array $rows, array $opts = array() ): string {
+		$id    = (string) ( $opts['id'] ?? sanitize_html_class( str_replace( array( '[', ']' ), '-', $name ) ) . '-repeater' );
+		$label = (string) ( $opts['label'] ?? __( 'Rows', 'rooster-lms' ) );
+		/* translators: %d: a row's number. */
+		$item  = (string) ( $opts['item'] ?? __( 'Row %d', 'rooster-lms' ) );
+		$defs  = self::row_fields( $opts['fields'] ?? array() );
+		$max   = max( 0, (int) ( $opts['max'] ?? 0 ) );
+		$html  = '';
+		$count = 0;
+		foreach ( array_values( $rows ) as $row ) {
+			if ( ! is_array( $row ) || ( $max > 0 && $count >= $max ) ) {
+				continue;
+			}
+			$html .= self::repeater_row( $id, $name, (string) $count, 'r' . $count, self::numbered( $item, $count + 1 ), $row, $defs );
+			++$count;
+		}
+		$full   = $max > 0 && $count >= $max;
+		$reason = $id . '-full';
+		$words  = array(
+			'item'    => $item,
+			/* translators: %s: a row's title. */
+			'grip'    => __( 'Move "%s": drag it, use the arrow keys, or press Enter for the Move menu', 'rooster-lms' ),
+			/* translators: %s: a row's title. */
+			'remove'  => __( 'Remove %s', 'rooster-lms' ),
+			/* translators: %s: what was added. */
+			'added'   => __( 'Added %s', 'rooster-lms' ),
+			/* translators: %s: what was removed. */
+			'removed' => __( 'Removed %s', 'rooster-lms' ),
+		);
+		$noun  = is_array( $opts['noun'] ?? null ) && array() !== $opts['noun'] ? array_values( array_map( 'strval', $opts['noun'] ) ) : array( __( 'item', 'rooster-lms' ), __( 'items', 'rooster-lms' ) );
+		/* translators: 1: how many at most, 2: what they are ("steps"). */
+		$limit = sprintf( __( 'Up to %1$d %2$s', 'rooster-lms' ), $max, 1 === $max ? $noun[0] : ( $noun[1] ?? $noun[0] ) );
+		$attrs  = array(
+			'data-ra-repeater-add' => '',
+			'aria-controls'        => $id,
+		);
+		if ( $full ) {
+			$attrs['aria-describedby'] = $reason;
+		}
+		wp_enqueue_script( 'rooster-admin-board' );
+		wp_enqueue_script( 'rooster-admin-fields' );
+		Library::part( 'repeater' );
+		return '<div' . Ui::attrs(
+			array(
+				'class'            => trim( 'rooster-admin-repeater ' . (string) ( $opts['class'] ?? '' ) ),
+				'id'               => $id,
+				'data-ra-order'    => $id,
+				'data-ra-repeater' => '',
+				'data-ra-name'     => $name,
+				'data-ra-max'      => $max > 0 ? (string) $max : null,
+				'data-ra-words'    => (string) wp_json_encode( $words ),
+			)
+		) . '><ol class="rooster-admin-repeater__list" aria-label="' . esc_attr( $label ) . '">' . $html
+			. '<li class="rooster-admin-repeater__empty"' . ( $count > 0 ? ' hidden' : '' ) . ' data-ra-repeater-empty="">' . esc_html( (string) ( $opts['empty'] ?? __( 'No rows yet.', 'rooster-lms' ) ) ) . '</li></ol>'
+			. '<template data-ra-repeater-row="">' . self::repeater_row( $id, $name, '__i__', '__row__', self::numbered( $item, 0 ), array(), $defs ) . '</template>'
+			. self::icon_templates( $defs )
+			. '<div class="rooster-admin-repeater__foot">'
+			. Ui::button(
+				(string) ( $opts['add'] ?? __( 'Add a row', 'rooster-lms' ) ),
+				array(
+					'size'     => 'sm',
+					'icon'     => 'plus',
+					'disabled' => $full,
+					'attrs'    => $attrs,
+				)
+			)
+			. '<span class="rooster-admin-reason" id="' . esc_attr( $reason ) . '" data-ra-repeater-full=""' . ( $full ? '' : ' hidden' ) . '>' . esc_html( $limit ) . '</span>'
+			. '<span class="screen-reader-text" role="status" aria-live="polite" data-ra-repeater-live=""></span></div></div>';
+	}
+
+	public static function repeater_rows( $posted, array $fields, array $opts = array() ): array {
+		$defs  = self::row_fields( $fields );
+		$media = ! empty( $opts['media'] );
+		$max   = max( 0, (int) ( $opts['max'] ?? 0 ) );
+		$out   = array();
+		foreach ( is_array( $posted ) ? $posted : array() as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			$clean  = array();
+			$filled = false;
+			if ( $media ) {
+				$aid = is_scalar( $row['id'] ?? null ) ? trim( (string) $row['id'] ) : '';
+				if ( '' === $aid ) {
+					continue;
+				}
+				$clean['id'] = ctype_digit( $aid ) ? (int) $aid : sanitize_text_field( $aid );
+				$filled      = true;
+			}
+			foreach ( $defs as $key => $def ) {
+				$clean[ $key ] = self::row_value( $def, $row[ $key ] ?? '' );
+				$filled        = $filled || '' !== $clean[ $key ];
+			}
+			if ( $filled ) {
+				$out[] = $clean;
+			}
+			if ( $max > 0 && count( $out ) >= $max ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
+	private static function row_fields( $fields ): array {
+		$out = array();
+		foreach ( is_array( $fields ) ? $fields : array() as $field ) {
+			$key = is_array( $field ) ? sanitize_key( (string) ( $field['key'] ?? '' ) ) : '';
+			if ( '' === $key || 'id' === $key ) {
+				continue;
+			}
+			$type        = (string) ( $field['type'] ?? 'text' );
+			$type        = in_array( $type, self::ROW_TYPES, true ) ? $type : 'text';
+			$out[ $key ] = array(
+				'key'  => $key,
+				'type' => $type,
+			) + $field + array( 'label' => $key );
+		}
+		return $out;
+	}
+
+	private static function row_value( array $def, $value ) {
+		$value = is_scalar( $value ) ? (string) $value : '';
+		switch ( $def['type'] ) {
+			case 'textarea':
+				return sanitize_textarea_field( $value );
+			case 'number':
+				$value = trim( $value );
+				if ( '' === $value || ! is_numeric( $value ) ) {
+					return '';
+				}
+				$number = (float) $value;
+				if ( isset( $def['min'] ) && is_numeric( $def['min'] ) ) {
+					$number = max( (float) $def['min'], $number );
+				}
+				if ( isset( $def['max'] ) && is_numeric( $def['max'] ) ) {
+					$number = min( (float) $def['max'], $number );
+				}
+				$step = (string) ( $def['step'] ?? '1' );
+				return ( 'any' !== $step && floor( (float) $step ) === (float) $step ) ? (int) round( $number ) : $number;
+			case 'select':
+			case 'icon':
+				return array_key_exists( $value, self::row_options( $def ) ) ? $value : '';
+			default:
+				return sanitize_text_field( $value );
+		}
+	}
+
+	private static function row_options( array $def ): array {
+		$options = array();
+		foreach ( is_array( $def['options'] ?? null ) ? $def['options'] : array() as $value => $text ) {
+			$options[ (string) $value ] = (string) $text;
+		}
+		if ( 'icon' === $def['type'] && empty( $def['required'] ) && ! array_key_exists( '', $options ) ) {
+			$options = array( '' => (string) ( $def['none'] ?? __( 'No icon', 'rooster-lms' ) ) ) + $options;
+		}
+		return $options;
+	}
+
+	private static function numbered( string $pattern, int $n ): string {
+		return str_replace( '%d', (string) $n, $pattern );
+	}
+
+	private static function repeater_row( string $list, string $name, string $index, string $key, string $title, array $row, array $defs ): string {
+		/* translators: %s: a row's title. */
+		$remove = sprintf( __( 'Remove %s', 'rooster-lms' ), $title );
+		return '<li class="rooster-admin-repeater__row" data-ra-item="' . esc_attr( $key ) . '">'
+			/* translators: %s: a row's title. */
+			. self::item_grip( sprintf( __( 'Move "%s": drag it, use the arrow keys, or press Enter for the Move menu', 'rooster-lms' ), $title ) )
+			. '<fieldset class="rooster-admin-repeater__set"><legend class="rooster-admin-repeater__title" data-ra-repeater-title="">' . esc_html( $title ) . '</legend>'
+			. '<div class="rooster-admin-repeater__fields">' . self::row_controls( $list, $name . '[' . $index . ']', $key, $row, $defs ) . '</div></fieldset>'
+			. Ui::button(
+				$remove,
+				array(
+					'variant'   => 'ghost',
+					'size'      => 'sm',
+					'icon'      => 'trash-2',
+					'icon_only' => true,
+					'attrs'     => array( 'data-ra-repeater-remove' => '' ),
+				)
+			) . '</li>';
+	}
+
+	private static function row_controls( string $list, string $prefix, string $key, array $row, array $defs ): string {
+		$html = '';
+		foreach ( $defs as $field => $def ) {
+			$id      = $list . '-' . $key . '-' . $field;
+			$name    = $prefix . '[' . $field . ']';
+			$value   = array_key_exists( $field, $row ) ? $row[ $field ] : ( $def['default'] ?? '' );
+			$value   = is_scalar( $value ) ? (string) $value : '';
+			$width   = in_array( $def['width'] ?? '', array( 'xs', 'short', 'medium' ), true ) ? (string) $def['width'] : '';
+			$base    = array(
+				'id'       => $id,
+				'required' => ! empty( $def['required'] ),
+				'attrs'    => array( 'data-ra-field' => $field ),
+			);
+			$wide    = ! empty( $def['wide'] ) || 'textarea' === $def['type'];
+			switch ( $def['type'] ) {
+				case 'textarea':
+					$control = Ui::textarea( $name, $value, $base + array( 'rows' => (int) ( $def['rows'] ?? 2 ), 'placeholder' => (string) ( $def['placeholder'] ?? '' ) ) );
+					break;
+				case 'number':
+					$control = Ui::input(
+						$name,
+						$value,
+						$base + array(
+							'type'        => 'number',
+							( '' !== $width ? $width : 'xs' ) => true,
+							'min'         => (string) ( $def['min'] ?? '' ),
+							'max'         => (string) ( $def['max'] ?? '' ),
+							'step'        => (string) ( $def['step'] ?? '' ),
+							'unit'        => (string) ( $def['unit'] ?? '' ),
+							'placeholder' => (string) ( $def['placeholder'] ?? '' ),
+						)
+					);
+					break;
+				case 'select':
+					$control = Ui::select( $name, self::row_options( $def ), $value, $base + ( '' !== $width ? array( $width => true ) : array() ) );
+					break;
+				case 'icon':
+					$base['attrs'] += array( 'data-ra-icon-select' => '' );
+					$control        = '<span class="rooster-admin-iconfield"><span class="rooster-admin-iconfield__preview" data-ra-icon-preview="">' . self::icon_of( $def, $value ) . '</span>'
+						. Ui::select( $name, self::row_options( $def ), $value, $base + ( '' !== $width ? array( $width => true ) : array() ) ) . '</span>';
+					break;
+				default:
+					$control = Ui::input( $name, $value, $base + array( ( '' !== $width ? $width : 'medium' ) => true, 'placeholder' => (string) ( $def['placeholder'] ?? '' ) ) );
+			}
+			$html .= '<div class="rooster-admin-repeater__field' . ( $wide ? ' is-wide' : '' ) . '"><label class="rooster-admin-repeater__label" for="' . esc_attr( $id ) . '">' . esc_html( (string) $def['label'] ) . '</label>' . $control . '</div>';
+		}
+		return $html;
+	}
+
+	private static function icon_of( array $def, string $value ): string {
+		if ( '' === $value ) {
+			return '';
+		}
+		$own = is_array( $def['icons'] ?? null ) ? $def['icons'] : array();
+		return array_key_exists( $value, $own ) ? (string) $own[ $value ] : Icons::svg( $value, 18 );
+	}
+
+	private static function icon_templates( array $defs ): string {
+		$html = '';
+		foreach ( $defs as $field => $def ) {
+			if ( 'icon' !== $def['type'] ) {
+				continue;
+			}
+			$html .= '<template data-ra-icons="' . esc_attr( $field ) . '">';
+			foreach ( array_keys( self::row_options( $def ) ) as $value ) {
+				$svg   = self::icon_of( $def, (string) $value );
+				$html .= '' !== $svg ? '<span data-ra-icon-of="' . esc_attr( (string) $value ) . '">' . $svg . '</span>' : '';
+			}
+			$html .= '</template>';
+		}
+		return $html;
+	}
+
 	public static function change_row( string $value_html, array $opts = array() ): string {
 		$title = (string) ( $opts['title'] ?? '' );
 		$url   = (string) ( $opts['url'] ?? '' );
@@ -678,5 +950,77 @@ final class Fields {
 					),
 				)
 			) . '</span>';
+	}
+
+	public static function chips( string $name, array $values, array $opts = array() ): string {
+		Library::part( 'chips' );
+		$tidy    = static fn( $v ): string => trim( (string) preg_replace( '/\s+/u', ' ', (string) $v ) );
+		$base    = (string) preg_replace( '/\[\]$/', '', $name );
+		$id      = (string) ( $opts['id'] ?? preg_replace( '/[^A-Za-z0-9_-]+/', '-', $base ) );
+		$list    = array_values( array_filter( array_map( $tidy, $values ), static fn( string $v ): bool => '' !== $v ) );
+		$max     = max( 0, (int) ( $opts['max'] ?? 0 ) );
+		$given   = is_array( $opts['noun'] ?? null ) && array() !== $opts['noun'];
+		$noun    = $given ? array_values( array_map( 'strval', $opts['noun'] ) ) : array( __( 'item', 'rooster-lms' ), __( 'items', 'rooster-lms' ) );
+		$full    = $max > 0 && count( $list ) >= $max;
+		$off     = ! empty( $opts['disabled'] );
+		/* translators: 1: the most chips allowed, 2: what they are, in the plural ("keywords"). */
+		$reason  = $off ? (string) ( $opts['reason'] ?? '' ) : ( $full ? sprintf( __( 'Up to %1$d %2$s', 'rooster-lms' ), $max, $noun[1] ?? $noun[0] ) : '' );
+		$suggest = array_values( array_filter( array_map( $tidy, is_array( $opts['suggestions'] ?? null ) ? $opts['suggestions'] : array() ), static fn( string $v ): bool => '' !== $v ) );
+		$sep     = (string) ( $opts['separator'] ?? ',' );
+		$json    = static fn( array $v ): string => (string) wp_json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+		$label   = (string) ( $opts['label'] ?? '' );
+		$field   = Ui::merge_attrs(
+			array(
+				'class'                   => 'rooster-admin-chips' . ( ! empty( $opts['invalid'] ) ? ' is-invalid' : '' ),
+				'data-ra-chips'           => '',
+				'data-ra-chips-max'       => $max > 0 ? (string) $max : null,
+				'data-ra-chips-off'       => $off ? '' : null,
+				'data-ra-chips-unique'    => false === ( $opts['unique'] ?? true ) ? '0' : null,
+				'data-ra-chips-separator' => '' !== $sep && ',' !== $sep ? $sep : null,
+				'data-ra-chips-noun'      => $given ? $json( $noun ) : null,
+				'data-ra-chips-suggest'   => array() !== $suggest ? $json( $suggest ) : null,
+			),
+			$opts['attrs'] ?? null
+		);
+		$chips   = '';
+		foreach ( $list as $value ) {
+			/* translators: %s: the value a chip holds. */
+			$chips .= '<li class="rooster-admin-combo__chip" data-ra-chip="' . esc_attr( $value ) . '"><span class="rooster-admin-combo__chip-text">' . esc_html( $value ) . '</span><button type="button" class="rooster-admin-combo__chip-remove" tabindex="-1" aria-label="' . esc_attr( sprintf( __( 'Remove %s', 'rooster-lms' ), $value ) ) . '">' . Icons::svg( 'x', 12 ) . '</button></li>';
+		}
+		$described = implode( ' ', array_filter( array( ! empty( $opts['invalid'] ) ? $id . '-error' : '', ! empty( $opts['help'] ) ? $id . '-help' : '', $id . '-count', '' !== $reason ? $id . '-reason' : '' ) ) );
+		$input     = array(
+			'type'             => 'text',
+			'class'            => 'rooster-admin-chips__input',
+			'id'               => $id,
+			'autocomplete'     => 'off',
+			'spellcheck'       => 'false',
+			'placeholder'      => '' !== (string) ( $opts['placeholder'] ?? '' ) ? (string) $opts['placeholder'] : null,
+			'aria-label'       => '' !== $label && empty( $opts['labelled'] ) ? $label : null,
+			'aria-describedby' => $described,
+			'aria-invalid'     => ! empty( $opts['invalid'] ) ? 'true' : null,
+			'required'         => ! empty( $opts['required'] ) && array() === $list ? true : null,
+			'disabled'         => $off || $full ? true : null,
+		);
+		if ( array() !== $suggest ) {
+			$input += array(
+				'role'              => 'combobox',
+				'aria-autocomplete' => 'list',
+				'aria-expanded'     => 'false',
+				'aria-controls'     => $id . '-list',
+				'aria-haspopup'     => 'listbox',
+			);
+		}
+		$store = '';
+		foreach ( $list as $value ) {
+			$store .= '<option value="' . esc_attr( $value ) . '" selected>' . esc_html( $value ) . '</option>';
+		}
+		$n = count( $list );
+		return '<div' . Ui::attrs( $field ) . '><div class="rooster-admin-chips__box"><ul class="rooster-admin-combo__chips rooster-admin-chips__list"' . ( '' !== $label ? ' aria-label="' . esc_attr( $label ) . '"' : '' ) . '>' . $chips . '</ul>'
+			. '<input' . Ui::attrs( $input ) . ' /></div>'
+			. '<select class="rooster-admin-chips__store" name="' . esc_attr( $base . '[]' ) . '" id="' . esc_attr( $id . '-store' ) . '" multiple hidden tabindex="-1" aria-hidden="true"' . ( '' !== $label ? ' aria-label="' . esc_attr( $label ) . '"' : '' ) . '>' . $store . '</select>'
+			. '<p class="rooster-admin-chips__count" id="' . esc_attr( $id . '-count' ) . '">' . esc_html( $n . ' ' . ( 1 === $n ? $noun[0] : ( $noun[1] ?? $noun[0] ) ) ) . '</p>'
+			. ( '' !== $reason ? '<p class="rooster-admin-reason is-essential" id="' . esc_attr( $id . '-reason' ) . '"' . ( $off ? '' : ' data-ra-chips-full' ) . '>' . esc_html( $reason ) . '</p>' : '' )
+			. ( array() !== $suggest ? '<ul class="rooster-admin-combo__list rooster-admin-chips__suggest" id="' . esc_attr( $id . '-list' ) . '" role="listbox" hidden></ul>' : '' )
+			. '</div>';
 	}
 }

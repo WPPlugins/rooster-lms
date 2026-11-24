@@ -219,7 +219,7 @@ final class FrontRoutes {
 		}
 		if ( $user_id <= 0 ) {
 			$out['status']   = 302;
-			$out['redirect'] = wp_login_url( add_query_arg( Links::GO, $token, home_url( '/' ) ) );
+			$out['redirect'] = \RoosterLMS\Account\AccountUrls::login_url( add_query_arg( Links::GO, $token, home_url( '/' ) ) );
 			return $out;
 		}
 		$session = Services::live_session_repo()->get( $parsed['session'] );
@@ -283,7 +283,7 @@ final class FrontRoutes {
 	private static function login( array $out ): array {
 		$back            = (string) wp_get_referer();
 		$out['status']   = 302;
-		$out['redirect'] = wp_login_url( '' !== $back ? $back : home_url( '/' ) );
+		$out['redirect'] = \RoosterLMS\Account\AccountUrls::login_url( '' !== $back ? $back : home_url( '/' ) );
 		return $out;
 	}
 }

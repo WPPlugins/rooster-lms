@@ -76,7 +76,7 @@ final class DoorRoute {
 
 	public static function door( int $occurrence_id, int $user_id ): array {
 		if ( $user_id <= 0 ) {
-			return self::response( 302, '', wp_login_url( self::door_url( $occurrence_id ) ) );
+			return self::response( 302, '', \RoosterLMS\Account\AccountUrls::login_url( self::door_url( $occurrence_id ) ) );
 		}
 		try {
 			list( $o, $s, $scope ) = DoorCheckin::context( $occurrence_id, $user_id );

@@ -201,6 +201,46 @@ final class Ui {
 		return $html . '</ul></nav>';
 	}
 
+	public static function tab_panels( array $tabs, string $active, array $opts = array() ): string {
+		Library::part( 'tab-panels' );
+		$list   = array_values( array_filter( $tabs, static fn( $t ): bool => is_array( $t ) && '' !== (string) ( $t['label'] ?? '' ) ) );
+		$ids    = array_map( static fn( array $t ): string => (string) ( $t['id'] ?? sanitize_title( (string) $t['label'] ) ), $list );
+		$chosen = in_array( $active, $ids, true ) ? $active : (string) ( $ids[0] ?? '' );
+		$prefix = (string) ( $opts['id'] ?? wp_unique_id( 'rooster-admin-tabs-' ) );
+		$sub    = ! empty( $opts['sub'] );
+		$attrs  = self::merge_attrs(
+			array(
+				'class'             => 'rooster-admin-tabpanels' . ( $sub ? ' is-sub' : '' ) . ( '' !== (string) ( $opts['class'] ?? '' ) ? ' ' . (string) $opts['class'] : '' ),
+				'id'                => $prefix,
+				'data-ra-tabpanels' => '',
+			),
+			is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array()
+		);
+		$html   = '<div' . self::attrs( $attrs ) . '><div class="rooster-admin-tabs is-panels' . ( $sub ? ' rooster-admin-tabs--sub' : '' ) . '">'
+			. '<ul class="rooster-admin-tabs__list" role="tablist"' . ( '' !== (string) ( $opts['label'] ?? '' ) ? ' aria-label="' . esc_attr( (string) $opts['label'] ) . '"' : '' ) . '>';
+		foreach ( $list as $i => $tab ) {
+			$id    = $ids[ $i ];
+			$on    = $id === $chosen;
+			$html .= '<li class="rooster-admin-tabs__item" role="presentation"><button type="button" class="rooster-admin-tabs__link' . ( $on ? ' is-current' : '' ) . '" role="tab" id="' . esc_attr( $prefix . '-tab-' . $id ) . '" aria-controls="' . esc_attr( $prefix . '-panel-' . $id ) . '" aria-selected="' . ( $on ? 'true' : 'false' ) . '" tabindex="' . ( $on ? '0' : '-1' ) . '" data-ra-tab="' . esc_attr( $id ) . '">'
+				. ( '' !== (string) ( $tab['icon'] ?? '' ) ? Icons::svg( (string) $tab['icon'], 15 ) : '' )
+				. '<span>' . esc_html( (string) $tab['label'] ) . '</span>'
+				. ( isset( $tab['count'] ) && null !== $tab['count'] ? '<span class="rooster-admin-tabs__count">' . esc_html( (string) number_format_i18n( (float) $tab['count'] ) ) . '</span>' : '' )
+				. ( '' !== (string) ( $tab['marker'] ?? '' ) ? self::tab_marker( (string) $tab['marker'], (string) ( $tab['marker_label'] ?? '' ) ) : '' )
+				. '</button></li>';
+		}
+		$html .= '</ul></div>';
+		foreach ( $list as $i => $tab ) {
+			$id    = $ids[ $i ];
+			$html .= '<div class="rooster-admin-tabpanels__panel" role="tabpanel" id="' . esc_attr( $prefix . '-panel-' . $id ) . '" aria-labelledby="' . esc_attr( $prefix . '-tab-' . $id ) . '" tabindex="0"' . ( $id !== $chosen ? ' hidden' : '' ) . '>' . (string) ( $tab['panel'] ?? '' ) . '</div>';
+		}
+		return $html . '</div>';
+	}
+
+	private static function tab_marker( string $tone, string $label ): string {
+		$tone = in_array( $tone, array( 'primary', 'success', 'warning', 'destructive', 'info', 'mono' ), true ) ? $tone : 'mono';
+		return '<span class="rooster-admin-tabs__marker is-' . esc_attr( $tone ) . '" data-ra-marker=""><span class="screen-reader-text">, ' . esc_html( '' !== $label ? $label : __( 'needs attention', 'rooster-lms' ) ) . '</span></span>';
+	}
+
 	public static function field_row( array $field ): string {
 		$id     = (string) ( $field['id'] ?? '' );
 		$label  = (string) ( $field['label'] ?? '' );
@@ -1217,6 +1257,9 @@ final class Ui {
 			) . '</label><input type="text" class="rooster-admin-input" id="' . esc_attr( $id ) . '-word" data-ra-confirm-word="' . esc_attr( $word ) . '" autocomplete="off" /></p>';
 		}
 		$html .= '</div><div class="rooster-admin-dialog__footer">';
+		if ( '' !== (string) ( $opts['footer_start'] ?? '' ) ) {
+			$html .= '<div class="rooster-admin-dialog__start">' . (string) $opts['footer_start'] . '</div>';
+		}
 		if ( isset( $opts['footer'] ) ) {
 			return $html . (string) $opts['footer'] . '</div>' . ( $form ? '</form>' : '' ) . '</dialog>';
 		}

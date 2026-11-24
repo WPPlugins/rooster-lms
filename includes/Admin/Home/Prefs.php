@@ -44,7 +44,9 @@ final class Prefs {
 
 	public const RECENT = 'recent';
 
-	public const SERVER_KEYS = array( self::RECENT );
+	public const ANNOUNCEMENTS_SEEN = 'announcements_seen';
+
+	public const SERVER_KEYS = array( self::RECENT, self::ANNOUNCEMENTS_SEEN );
 
 	public const MAX_BYTES = 4096;
 

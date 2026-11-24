@@ -42,8 +42,8 @@ final class Mails {
 				$body    = self::hello( (string) $user->first_name )
 					/* translators: %s: site name. */
 					. self::para( sprintf( __( 'Someone, probably you, tried to register at %s with this e-mail address. You already have an account, so no new one was created.', 'rooster-lms' ), $site ) )
-					. self::button( wp_login_url(), __( 'Log in', 'rooster-lms' ) )
-					. self::para( __( 'Forgot your password? Choose a new one here:', 'rooster-lms' ) . ' <a href="' . esc_url( wp_lostpassword_url() ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a>' )
+					. self::button( \RoosterLMS\Account\AccountUrls::login_url(), __( 'Log in', 'rooster-lms' ) )
+					. self::para( __( 'Forgot your password? Choose a new one here:', 'rooster-lms' ) . ' <a href="' . esc_url( \RoosterLMS\Account\PasswordReset::lost_url() ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a>' )
 					. self::para( __( 'If this was not you, ignore this message.', 'rooster-lms' ), true );
 				return self::send( (string) $user->user_email, $subject, $body, $lang );
 			}

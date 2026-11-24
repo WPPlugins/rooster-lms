@@ -8702,6 +8702,12 @@ body.rooster-admin-has-chrome :where(h1, h2, h3, h4, h5, h6):where(.rooster-admi
   padding-top: calc(var(--ra-spacing) * 2);
   padding-bottom: calc(var(--ra-spacing) * 4);
 }
+.rooster-admin-dialog__start {
+  margin-inline-end: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--ra-spacing) * 2);
+}
 .rooster-admin-dialog__x {
   position: absolute;
   inset-inline-end: calc(var(--ra-spacing) * 3);

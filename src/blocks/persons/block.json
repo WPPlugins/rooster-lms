@@ -127,7 +127,9 @@
 				"grid",
 				"list",
 				"compact",
-				"carousel"
+				"carousel",
+				"lead",
+				"board"
 			],
 			"default": "grid"
 		},

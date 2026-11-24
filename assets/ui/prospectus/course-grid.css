@@ -151,7 +151,10 @@
 }
 
 /* ---------- The plates (the grid view) ---------- */
-.rooster-lms-course-grid.is-design-prospectus:not(.is-view-list) .rooster-lms-course-grid__list {
+/* A counted list (a chosen selection or plain cards in equal rows: CourseGrid::card_columns()) keeps its own columns:
+   the plates' columns are the catalogue's (the multi-look demo's Sebastian, Wolfgang and Miles on the academy's pages,
+   22 Nov 2026). */
+.rooster-lms-course-grid.is-design-prospectus:not(.is-view-list) .rooster-lms-course-grid__list:not(.is-counted) {
 	grid-template-columns: minmax(0, 1fr);
 	gap: var(--wp--preset--spacing--7);
 }
@@ -838,7 +841,7 @@
 }
 
 @media (min-width: 600px) {
-	.rooster-lms-course-grid.is-design-prospectus:not(.is-view-list):not(.is-style-lead) .rooster-lms-course-grid__list {
+	.rooster-lms-course-grid.is-design-prospectus:not(.is-view-list):not(.is-style-lead) .rooster-lms-course-grid__list:not(.is-counted) {
 		grid-template-columns: repeat(min(var(--rooster-lms-columns, 3), 2), minmax(0, 1fr));
 		gap: var(--wp--preset--spacing--7) var(--wp--preset--spacing--5);
 	}

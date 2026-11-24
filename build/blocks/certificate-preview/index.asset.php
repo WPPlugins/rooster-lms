@@ -1,0 +1,13 @@
+<?php return array(
+	'dependencies' => array(
+		'react-jsx-runtime',
+		'wp-block-editor',
+		'wp-blocks',
+		'wp-components',
+		'wp-core-data',
+		'wp-data',
+		'wp-i18n',
+		'wp-server-side-render'
+	),
+	'version' => '5df3c5e05bd76d1273e8'
+);

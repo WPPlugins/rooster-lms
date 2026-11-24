@@ -90,7 +90,7 @@ final class RegisterBlock {
 				return $open . $html . self::resend_form( $form ) . '</div>';
 			}
 			if ( in_array( $status, array( 'exists', 'created_login' ), true ) ) {
-				return $open . $html . '<p><a class="rooster-lms-button wp-element-button" href="' . esc_url( wp_login_url( AccountUrls::has_page() ? AccountUrls::url() : '' ) ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p></div>';
+				return $open . $html . '<p><a class="rooster-lms-button wp-element-button" href="' . esc_url( AccountUrls::login_url() ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p></div>';
 			}
 		}
 		self::enqueue();
@@ -172,7 +172,7 @@ final class RegisterBlock {
 		}
 		$extra = apply_filters( 'rooster_lms_registration_extra_fields', '', $form, $variant );
 		$captcha = apply_filters( 'rooster_lms_registration_captcha', '', $form );
-		$login   = wp_login_url( AccountUrls::has_page() ? AccountUrls::url() : '' );
+		$login   = AccountUrls::login_url();
 		return '<form class="rooster-lms-register__form rooster-lms-stack" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-rl-register="form" data-rest="' . esc_url( rest_url( 'rooster-lms/v1/register' ) ) . '" data-form="' . esc_attr( (string) $form->id ) . '"'
 			. ' novalidate data-rl-required="' . esc_attr__( 'Fill in this field.', 'rooster-lms' ) . '">'
 			. self::hidden( $form, $variant )

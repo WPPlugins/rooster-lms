@@ -3,7 +3,7 @@
  * Plugin Name:       Rooster LMS
  * Plugin URI:        https://rooster.systems/get-rooster-lms
  * Description:       A learning management system for several autonomous organisations on one site: courses, lessons, quizzes, organisations, managers, enrolment and reports.
- * Version:           2.2.2
+ * Version:           2.3.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            Oxford Metadata
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROOSTER_LMS_VERSION', '2.2.2' );
+define( 'ROOSTER_LMS_VERSION', '2.3.0' );
 define( 'ROOSTER_LMS_FILE', __FILE__ );
 define( 'ROOSTER_LMS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ROOSTER_LMS_MIN_PHP', '8.1' );

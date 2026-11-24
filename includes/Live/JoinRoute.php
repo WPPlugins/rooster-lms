@@ -134,7 +134,7 @@ final class JoinRoute {
 		if ( $user_id <= 0 ) {
 			$return = add_query_arg( array( self::VAR => $session_id ) + ( $occurrence_id > 0 ? array( self::OCCURRENCE_VAR => $occurrence_id ) : array() ), home_url( '/' ) );
 			return array(
-				'url'      => wp_login_url( $return ),
+				'url'      => \RoosterLMS\Account\AccountUrls::login_url( $return ),
 				'external' => false,
 				'notice'   => 'login',
 			);

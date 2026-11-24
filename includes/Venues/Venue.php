@@ -20,7 +20,8 @@ final class Venue {
 		public readonly int $capacity,
 		public readonly string $timezone,
 		public readonly int $org_location_id,
-		public readonly int $state
+		public readonly int $state,
+		public readonly int $store_id = 0
 	) {}
 
 	public static function from_row( array $r ): self {
@@ -34,7 +35,8 @@ final class Venue {
 			(int) $r['capacity'],
 			(string) $r['timezone'],
 			(int) ( $r['org_location_id'] ?? 0 ),
-			(int) $r['state']
+			(int) $r['state'],
+			(int) ( $r['store_id'] ?? 0 )
 		);
 	}
 

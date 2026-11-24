@@ -83,6 +83,7 @@ class PersonService {
 						'headline'    => $names['headline'],
 						'name_key'    => self::name_key( $names['family_name'], $names['given_name'] ),
 						'photo_id'    => ( $v['photo_id'] ?? 0 ) > 0 ? (int) $v['photo_id'] : null,
+						'photo_focus' => (int) ( $v['photo_focus'] ?? 50 ),
 						'links'       => (string) ( $v['links'] ?? '' ),
 						'email'       => $v['email'] ?? null,
 						'flags'       => (int) ( $v['flags'] ?? PersonFlags::DEFAULT ),
@@ -188,6 +189,7 @@ class PersonService {
 							'org_id' => (int) $cur->org_id,
 							'user_id' => (int) $cur->user_id,
 							'photo_id' => (int) $cur->photo_id,
+							'photo_focus' => $cur->photo_focus,
 							'links' => SocialKind::encode( $cur->links ),
 							'email' => $cur->email,
 							'flags' => $cur->flags,
@@ -468,6 +470,13 @@ class PersonService {
 				}
 			}
 			$v['photo_id'] = $photo;
+		}
+		if ( $has( 'photo_focus' ) ) {
+			$focus = $data['photo_focus'];
+			if ( ! is_numeric( $focus ) || (float) $focus !== floor( (float) $focus ) || (int) $focus < 0 || (int) $focus > 100 ) {
+				DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'photo_focus' ) );
+			}
+			$v['photo_focus'] = (int) $focus;
 		}
 		if ( $has( 'links' ) ) {
 			$v['links'] = SocialKind::encode( $data['links'] );

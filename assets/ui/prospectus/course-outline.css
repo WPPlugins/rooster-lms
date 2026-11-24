@@ -95,6 +95,14 @@
 	background: var(--wp--preset--color--subtle);
 }
 
+/* In the theme's lesson dock (a column of its own, no card padding to bleed into) the ground stays inside the column:
+   no pull, the text on its line (rooster-theme-bb's reading-panel agent, 23 Nov 2026: the words sat 12 px out and
+   «Preview» ran 12 px past the content edge, 1332 against 1320 at 1440). */
+.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-course-outline.is-design-prospectus .rooster-lms-outline__items > .rooster-lms-outline__item.is-current {
+	margin-inline: 0;
+	padding-inline: var(--wp--preset--spacing--3);
+}
+
 /* States as words, never pills; a date (results, a live session) under the title. */
 .rooster-lms-course-outline.is-design-prospectus :is(.rooster-lms-outline__flag, .rooster-lms-more__item .rooster-lms-badge) {
 	min-height: 0;

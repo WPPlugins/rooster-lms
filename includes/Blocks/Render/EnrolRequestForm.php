@@ -88,7 +88,7 @@ final class EnrolRequestForm {
 
 	public static function guest(): void {
 		$back = wp_get_referer();
-		wp_safe_redirect( wp_login_url( is_string( $back ) && '' !== $back ? $back : home_url( '/' ) ) );
+		wp_safe_redirect( \RoosterLMS\Account\AccountUrls::login_url( is_string( $back ) && '' !== $back ? $back : home_url( '/' ) ) );
 		exit;
 	}
 

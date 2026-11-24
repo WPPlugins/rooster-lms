@@ -59,7 +59,7 @@ final class Markup {
 	public static function login_prompt( string $message ): string {
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_NOTICE );
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_BUTTON );
-		return '<p class="rooster-lms-login rooster-lms-notice">' . esc_html( $message ) . ' <a class="rooster-lms-button rooster-lms-button--primary rooster-lms-button--sm rooster-lms-login__action" href="' . esc_url( wp_login_url( Request::url() ) ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>';
+		return '<p class="rooster-lms-login rooster-lms-notice">' . esc_html( $message ) . ' <a class="rooster-lms-button rooster-lms-button--primary rooster-lms-button--sm rooster-lms-login__action" href="' . esc_url( \RoosterLMS\Account\AccountUrls::login_url( Request::url() ) ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>';
 	}
 
 	public const TONES = array( 'success', 'warning', 'destructive', 'info' );

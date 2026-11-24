@@ -41,7 +41,7 @@ final class BuyButton {
 			$buy = '<p class="rooster-lms-unavailable">' . esc_html__( 'This course is not on sale at the moment.', 'rooster-lms' ) . '</p>';
 		}
 		if ( 'guest' === (string) $state ) {
-			$buy .= '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-buy__login" href="' . esc_url( wp_login_url( BlocksRequest::url() ) ) . '">' . esc_html__( 'Already bought it? Log in', 'rooster-lms' ) . '</a>';
+			$buy .= '<a class="rooster-lms-button rooster-lms-button--outline rooster-lms-buy__login" href="' . esc_url( \RoosterLMS\Account\AccountUrls::login_url( BlocksRequest::url() ) ) . '">' . esc_html__( 'Already bought it? Log in', 'rooster-lms' ) . '</a>';
 		}
 		return $buy;
 	}

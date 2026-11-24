@@ -32,12 +32,19 @@ final class Card {
 		}
 		$honorific = ! empty( $a['showHonorific'] ) && '' !== $name['honorific'] ? '<span class="' . esc_attr( $base . '__honorific' ) . '">' . esc_html( $name['honorific'] ) . '</span> ' : '';
 		$label     = $honorific . esc_html( $full );
-		$tag       = Presentation::name_tag( (string) ( $a['nameTag'] ?? 'auto' ), $nearest );
-		$name_html = '' !== $url
+		$roles_only = 'board' === ( $a['layout'] ?? '' );
+		$name_tag   = (string) ( $a['nameTag'] ?? 'auto' );
+		$tag        = $roles_only && 'auto' === $name_tag ? 'p' : Presentation::name_tag( $name_tag, $nearest );
+		$name_html  = '' !== $url
 			? '<a class="' . esc_attr( $base . '__name' ) . '" href="' . esc_url( $url ) . '"' . $lang . '>' . $label . '</a>'
 			: '<span class="' . esc_attr( $base . '__name' ) . '"' . $lang . '>' . $label . '</span>';
-		$body      = '<' . $tag . ' class="' . esc_attr( $base . '__heading' ) . '">' . $name_html . '</' . $tag . '>';
-		if ( ! empty( $a['showRole'] ) ) {
+		$body       = '<' . $tag . ' class="' . esc_attr( $base . '__heading' ) . '">' . $name_html . '</' . $tag . '>';
+		if ( $roles_only && ! empty( $a['showRole'] ) ) {
+			$roles = $q->badges( $entry['links'] );
+			if ( array() !== $roles ) {
+				$body = '<p class="' . esc_attr( $base . '__role-line' ) . '">' . esc_html( implode( ' · ', $roles ) ) . '</p>' . $body;
+			}
+		} elseif ( ! empty( $a['showRole'] ) ) {
 			$badges = $q->badges( $entry['links'] );
 			if ( array() !== $badges ) {
 				$items = '';
@@ -114,7 +121,7 @@ final class Card {
 		if ( '' !== $more && '' !== $url ) {
 			$body .= '<p class="' . esc_attr( $base . '__more' ) . '"><a href="' . esc_url( $url ) . '" aria-hidden="true" tabindex="-1">' . esc_html( $more ) . '</a></p>';
 		}
-		$class = $base . '__card' . ( $entry['former'] ? ' ' . $base . '__card--former' : '' ) . ( '' === $photo ? ' ' . $base . '__card--no-photo' : '' );
+		$class = $base . '__card' . ( ! empty( $a['@lead'] ) ? ' ' . $base . '__card--lead' : '' ) . ( $entry['former'] ? ' ' . $base . '__card--former' : '' ) . ( '' === $photo ? ' ' . $base . '__card--no-photo' : '' );
 		$tip   = '';
 		if ( array() !== $pop ) {
 			$text   = implode( "\n", $pop );

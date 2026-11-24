@@ -226,6 +226,14 @@ final class VenuesPage {
 			$zones .= '<option value="' . esc_attr( $tz ) . '"' . selected( $tz, $zone, false ) . '>' . esc_html( $tz ) . '</option>';
 		}
 		$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'Time zone', 'rooster-lms' ), '<select id="rooster-lms-venue-timezone" name="timezone">' . $zones . '</select>', __( 'For your own reference: each session keeps the time zone set in its own form.', 'rooster-lms' ), array( 'for' => 'rooster-lms-venue-timezone' ) );
+		if ( \RoosterLMS\Venues\Stores::available() ) {
+			$store = null === $venue ? 0 : $venue->store_id;
+			$shops = '<option value="0">' . esc_html__( 'None', 'rooster-lms' ) . '</option>';
+			foreach ( \RoosterLMS\Venues\Stores::all() as $shop ) {
+				$shops .= '<option value="' . esc_attr( (string) $shop['id'] ) . '"' . selected( $shop['id'], $store, false ) . '>' . esc_html( $shop['name'] ) . '</option>';
+			}
+			$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'Shop', 'rooster-lms' ), '<select id="rooster-lms-venue-store" name="store_id">' . $shops . '</select>', __( 'The Rooster One shop this venue is. The shop\'s page lists the events here and the appointments of the people who work here.', 'rooster-lms' ), array( 'for' => 'rooster-lms-venue-store' ) );
+		}
 		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
 		echo '</form>';
 		Card::footer();
@@ -476,6 +484,9 @@ final class VenuesPage {
 		}
 		$out['country']  = strtoupper( (string) $out['country'] );
 		$out['timezone'] = Request::posted_text( 'timezone', 64 );
+		if ( Request::posted_has( 'store_id' ) ) {
+			$out['store_id'] = max( 0, Request::posted_int( 'store_id' ) );
+		}
 		return $out;
 	}
 }

@@ -45,22 +45,23 @@
 	margin-inline-end: 0.5em;
 }
 
+/* The step to take: its "Start here" badge marks it, no stripe and no box (the lock line's rule, the owner, 23 Nov
+   2026: the look's tokens only, no colour of its own here; Blocks\LockLineTest). */
 .rooster-lms-path__node.is-next,
 .rooster-lms-why__item.is-next {
-	padding: 0.25em 0.5em;
-	border-inline-start: 3px solid var(--rl-primary, #3b82f6);
-	border-radius: var(--rl-radius-sm, 0.25rem);
-	background: var(--rl-primary-soft, #dbeafe);
+	padding: 0;
+	border: 0;
+	background: none;
 }
 
 .rooster-lms-path__badge {
 	display: inline-block;
 	margin-inline-end: 0.25em;
 	padding: 0 0.4em;
-	border-radius: var(--rl-radius-md, 0.375rem);
-	background: var(--rl-secondary, #f4f4f5);
-	color: var(--rl-secondary-fg, #18181b);
-	font-size: var(--rl-text-xs, 12px);
+	border-radius: var(--wp--custom--rooster--shape--badge, var(--rl-radius-md));
+	background: var(--wp--preset--color--bg, var(--rl-card));
+	color: var(--wp--preset--color--fg, var(--rl-card-fg));
+	font-size: var(--wp--preset--font-size--xs, var(--rl-text-xs));
 	font-weight: 500;
 }
 
@@ -86,5 +87,5 @@
 
 .rooster-lms-why__more > summary:focus-visible {
 	outline: none;
-	box-shadow: var(--rl-focus, 0 0 0 3px rgba(161, 161, 170, 0.3));
+	box-shadow: var(--rl-focus, 0 0 0 3px color-mix(in srgb, currentcolor 30%, transparent));
 }

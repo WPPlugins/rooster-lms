@@ -51,6 +51,7 @@ final class Strings {
 		33 => array( 'name', 'Rooster LMS: grade scales', 'grade-scale' ),
 		34 => array( 'label', 'Rooster LMS: grades', 'grade' ),
 		35 => array( 'name', 'Rooster LMS: skills', 'skill' ),
+		36 => array( 'name', 'Rooster LMS: appointment types', 'appointment-type' ),
 	);
 
 	public const PLUGIN_FIELDS = array(
@@ -64,6 +65,7 @@ final class Strings {
 		20 => array( 'name', 'html' ),
 		26 => array( 'question', 'answer' ),
 		28 => array( 'about', 'notice', 'coming_soon', 'certificate_info', 'access_devices', 'duration_label', 'video_duration_label', 'external_button', 'subtitle' ),
+		36 => array( 'name', 'description' ),
 	);
 
 	public const MIGRATED_OPTION = 'rooster_lms_strings_migrated';
@@ -73,6 +75,7 @@ final class Strings {
 	private const TEXT_FIELDS = array(
 		'email_footer' => 2000,
 		'body'         => 5000,
+		'description'  => 5000,
 	);
 
 	private const LONG_FIELDS = array(
@@ -631,7 +634,8 @@ final class Strings {
 		} catch ( \RoosterLMS\Data\DbError $e ) {
 			unset( $e );
 		}
-		return $out;
+		$more = apply_filters( 'rooster_lms_translatable_texts', $out );
+		return is_array( $more ) ? $more : $out;
 	}
 
 	public function register_all(): void {

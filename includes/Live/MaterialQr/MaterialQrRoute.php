@@ -68,7 +68,7 @@ final class MaterialQrRoute {
 				'status'   => 200,
 				'redirect' => '',
 				'html'     => '<h1>' . esc_html__( 'Open the material', 'rooster-lms' ) . '</h1><p>' . esc_html__( 'Sign in to see the material of this event. Attendees who sign in during the session are also marked present.', 'rooster-lms' ) . '</p>'
-					. '<p><a class="rl-rsvp__btn" href="' . esc_url( wp_login_url( $here ) ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a> '
+					. '<p><a class="rl-rsvp__btn" href="' . esc_url( \RoosterLMS\Account\AccountUrls::login_url( $here ) ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a> '
 					. '<a class="rl-rsvp__btn rl-rsvp__btn--maybe" href="' . esc_url( SignInLink::ask_url( 'm.' . $code ) ) . '">' . esc_html__( 'E-mail me a sign-in link', 'rooster-lms' ) . '</a></p>'
 					. '<p class="rl-rsvp__hint"><a href="' . esc_url( $scan['url'] ) . '">' . esc_html__( 'Continue without signing in', 'rooster-lms' ) . '</a></p>',
 			);

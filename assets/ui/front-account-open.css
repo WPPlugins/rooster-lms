@@ -1,249 +1,666 @@
 /* stylelint-disable @stylistic/max-line-length, no-descending-specificity -- plain CSS without a build step. */
-.rooster-lms-account__menu {
-	position: absolute;
-	top: calc(100% + 8px);
-	inset-inline-end: 0;
-	z-index: 1000;
-	min-width: 220px;
-	padding: 8px 0;
-	border: 1px solid var(--rl-border);
-	border-radius: var(--rl-shape-panel);
-	background: var(--rl-background);
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
-}
 
-.rooster-lms-account__menu[hidden] {
-	display: none;
-}
+/* The account menu (Account\AccountMenu, the designer's menu-p): the look's tokens only (the theme's through the --rl-*
+   tokens of contract C2); the literal numbers are layout. The group heads keep the h2/h3 elements' own face. */
 
-.rooster-lms-account__name {
-	margin: 0;
-	padding: 6px 16px 10px;
-	border-bottom: 1px solid var(--rl-border);
-	color: var(--rl-foreground);
-	font-weight: 600;
-}
-
-.rooster-lms-account__menu ul {
-	margin: 0;
-	padding: 4px 0 0;
-	list-style: none;
-}
-
-.rooster-lms-account__link {
-	display: block;
-	padding: 9px 16px;
-	color: var(--rl-foreground);
-	font-size: var(--rl-text-sm);
-	text-decoration: none;
-}
-
-.rooster-lms-account__link:hover,
-.rooster-lms-account__link:focus-visible {
-	outline: none;
-	background: var(--rl-accent);
-	color: var(--rl-primary-text, var(--rl-primary));
-}
-
-.rooster-lms-account__link--logout {
-	color: var(--rl-destructive);
-}
-
-/* Under the theme's design authority (its brief of 28 Oct 2026, item 4), as its navigation: the accent's text shade
-   with an accent underline 2 px thick, 0.4em under the text (the staff panel keeps its own). */
-html[data-rooster-design="theme"] .rooster-lms-account__link:not(.rooster-lms-account__panel--staff *):is(:hover, :focus-visible) {
-	text-decoration: underline;
-	text-decoration-color: var(--rl-primary);
-	text-decoration-thickness: 2px;
-	text-underline-offset: 0.4em;
-}
-
-.rooster-lms-account__menu.rooster-lms-account__mega {
-	display: flex;
-	align-items: stretch;
-	width: max-content;
-	min-width: 280px;
-	max-width: min(760px, calc(100vw - 24px));
-	padding: 0;
-	overflow: hidden;
-}
-
-.rooster-lms-account__menu.rooster-lms-account__mega[hidden] {
-	display: none;
-}
-
-.rooster-lms-account__panel {
+.rooster-lms-umenu {
+	--rl-um-fg: var(--rl-foreground);
+	--rl-um-muted: var(--rl-muted-fg);
+	--rl-um-line: var(--rl-border);
+	--rl-um-tint: var(--rl-muted);
+	--rl-um-ornament: var(--wp--preset--color--ornament, var(--rl-primary));
+	--rl-um-s1: var(--wp--preset--spacing--1, var(--rl-space-1));
+	--rl-um-s2: var(--wp--preset--spacing--2, var(--rl-space-2));
+	--rl-um-s3: var(--wp--preset--spacing--3, var(--rl-space-3));
+	--rl-um-s4: var(--wp--preset--spacing--4, var(--rl-space-4));
+	--rl-um-s5: var(--wp--preset--spacing--5, var(--rl-space-5));
+	--rl-um-s6: var(--wp--preset--spacing--6, var(--rl-space-6));
+	--rl-um-xs: var(--wp--preset--font-size--xs, var(--rl-text-xs));
+	--rl-um-sm: var(--wp--preset--font-size--sm, var(--rl-text-sm));
+	--rl-um-md: var(--wp--preset--font-size--md, 1rem);
+	--rl-um-lg: var(--wp--preset--font-size--lg, 1.125rem);
+	--rl-um-xl: var(--wp--preset--font-size--xl, 1.375rem);
+	--rl-um-2xl: var(--wp--preset--font-size--2-xl, 1.75rem);
+	--rl-um-snug: var(--wp--custom--rooster--leading--snug, 1.35);
+	--rl-um-fast: var(--wp--custom--rooster--motion--fast, 120ms);
+	--rl-um-row: 36px;
+	--rl-um-pad: var(--rl-um-s6);
 	box-sizing: border-box;
-	min-width: 0;
-	padding: 18px 20px;
-}
-
-.rooster-lms-account__panel--learn {
-	flex: 1 1 auto;
-	background: var(--rl-background);
-}
-
-.rooster-lms-account__panel--staff {
-	flex: 0 0 210px;
-	background: var(--rl-account-accent, var(--rl-icon-bg, var(--e-global-color-primary, var(--rl-primary))));
-	color: var(--rl-account-accent-fg, var(--rl-primary-fg, #fff)); 
-}
-
-.rooster-lms-account__panel-head {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 12px;
-	align-items: baseline;
-	justify-content: space-between;
-	margin: 0 0 10px;
-	padding: 0;
-	border: 0;
-}
-
-.rooster-lms-account__panel--staff .rooster-lms-account__panel-head + ul + .rooster-lms-account__panel-head {
-	margin-top: 16px;
-}
-
-.rooster-lms-account__panel-title {
-	color: var(--rl-muted-fg);
-	font-size: 0.6875rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-.rooster-lms-account__panel--staff .rooster-lms-account__panel-title {
-	color: inherit;
-	opacity: 0.8;
-}
-
-.rooster-lms-account__mega .rooster-lms-account__name {
-	padding: 0;
-	border: 0;
-	color: var(--rl-foreground);
-	font-size: var(--rl-text-sm);
-}
-
-.rooster-lms-account__menu ul.rooster-lms-account__links {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 2px 16px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.rooster-lms-account__menu ul.rooster-lms-account__links--cols {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.rooster-lms-account__links li {
-	margin: 0;
-}
-
-.rooster-lms-account__mega .rooster-lms-account__link {
-	display: flex;
-	gap: 8px;
-	align-items: baseline;
-	padding: 7px 8px;
-	border-radius: var(--rl-radius-md);
+	color: var(--rl-um-fg);
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: var(--rl-um-sm);
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: normal;
+	line-height: var(--rl-um-snug);
+	text-align: start;
+	text-transform: none;
 	white-space: normal;
+}
+
+.rooster-lms-umenu *,
+.rooster-lms-umenu *::before,
+.rooster-lms-umenu *::after {
+	box-sizing: border-box;
+}
+
+@media (pointer: coarse) {
+
+	.rooster-lms-umenu {
+		--rl-um-row: 48px;
+	}
+}
+
+/* ---- The panel (a computer) ---- */
+
+.rooster-lms-umenu--panel {
+	--rl-um-main: min(456px, calc(100vw - 32px));
+	--rl-um-side: 264px;
+	position: absolute;
+	top: var(--rl-umenu-top, calc(100% + 8px));
+	right: var(--rl-umenu-end, 0);
+	z-index: calc(var(--wp--custom--rooster--z--header, 100) + 1);
+	display: grid;
+	grid-template-columns: var(--rl-um-main);
+	grid-template-rows: auto 1fr auto auto;
+	width: max-content;
+	max-width: calc(100vw - 32px);
+	max-height: var(--rl-umenu-room, calc(100dvh - 96px));
+	margin: 0;
+	padding: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--rl-um-line);
+	border-top-color: var(--rl-um-ornament);
+	border-radius: 0; /* Square, as the designer drew it: a page folded out of the header. */
+	background: var(--rl-background);
+	box-shadow: var(--wp--custom--rooster--shadow--lg, var(--rl-shadow-md));
+}
+
+.rooster-lms-umenu--panel[hidden] {
+	display: none;
+}
+
+.rooster-lms-umenu--panel.rooster-lms-umenu--staff {
+	grid-template-columns: var(--rl-um-main) var(--rl-um-side);
+}
+
+.rooster-lms-umenu--panel > .rooster-lms-umenu__head {
+	grid-row: 1;
+	grid-column: 1;
+}
+
+.rooster-lms-umenu--panel > .rooster-lms-umenu__learn {
+	grid-row: 2;
+	grid-column: 1;
+}
+
+.rooster-lms-umenu--panel > .rooster-lms-umenu__resume {
+	grid-row: 3;
+	grid-column: 1;
+}
+
+.rooster-lms-umenu--panel > .rooster-lms-umenu__foot {
+	grid-row: 4;
+	grid-column: 1;
+}
+
+/* The head: the name in the heading face, the roles under it. */
+
+.rooster-lms-umenu__head {
+	display: flex;
+	min-height: 120px; /* The head on both sides, so their rules meet in one line. */
+	gap: var(--rl-um-s3);
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: var(--rl-um-pad) var(--rl-um-pad) var(--rl-um-s5);
+	border-bottom: 1px solid var(--rl-um-line);
+}
+
+.rooster-lms-umenu__who {
+	display: grid;
+	gap: var(--rl-um-s1);
+	min-width: 0;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__name,
+.rooster-lms-umenu .rooster-lms-umenu__area-head {
+	margin: 0;
+	padding: 0;
+	color: var(--rl-um-fg);
+	font-size: var(--rl-um-2xl);
+	line-height: var(--rl-um-snug);
+	text-transform: none;
 	overflow-wrap: anywhere;
 }
 
-.rooster-lms-account__mega .rooster-lms-account__link .rooster-lms-account-icon {
-	display: block;
+.rooster-lms-umenu--heads-label .rooster-lms-umenu__name,
+.rooster-lms-umenu--heads-label .rooster-lms-umenu__area-head {
+	font-size: var(--rl-um-xl);
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__roles {
+	margin: 0;
+	color: var(--rl-um-muted);
+	font-size: var(--rl-um-xs);
+	line-height: var(--rl-um-snug);
+}
+
+/* The learner's side: Learning on the left, Inbox and Activity on the right. */
+
+.rooster-lms-umenu__learn {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--rl-um-s5);
+	align-content: start;
+	padding: var(--rl-um-s5) var(--rl-um-pad);
+}
+
+.rooster-lms-umenu__learn > :only-child {
+	grid-column: 1 / -1;
+}
+
+.rooster-lms-umenu__pair {
+	display: grid;
+	gap: var(--rl-um-s5);
+	align-content: start;
+}
+
+.rooster-lms-umenu__group {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+/* Group heads: `display` the heading face's italic, `label` small in its weight (AccountMenu::heads()). */
+
+.rooster-lms-umenu .rooster-lms-umenu__h {
+	margin: 0 0 var(--rl-um-s1);
+	padding: 0;
+	color: var(--rl-um-fg);
+	font-size: var(--rl-um-sm);
+	line-height: var(--rl-um-row);
+	text-transform: none;
+}
+
+.rooster-lms-umenu--heads-display .rooster-lms-umenu__h {
+	color: var(--rl-um-muted);
+	font-size: var(--rl-um-xl);
+	font-style: italic;
+}
+
+/* The rows: one line each, the whole row is the link. */
+
+.rooster-lms-umenu .rooster-lms-umenu__list {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__list > li {
+	margin: 0;
+	padding: 0;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__link {
 	position: relative;
-	top: calc((18px - 0.7em) / 2);
-	top: calc((18px - 1cap) / 2);
-	flex: 0 0 auto;
-	align-self: baseline;
+	display: flex;
+	gap: var(--rl-um-s3);
+	align-items: center;
+	min-height: var(--rl-um-row);
+	margin: 0 calc(-1 * var(--rl-um-s2));
+	padding: 0 var(--rl-um-s2);
+	border: 0;
+	background: none;
+	color: var(--rl-um-fg);
+	font-size: var(--rl-um-sm);
+	font-weight: 400;
+	line-height: var(--rl-um-snug);
+	text-decoration: none;
+	transition: background-color var(--rl-um-fast) ease-out;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__glyph {
+	flex: none;
 	width: 18px;
 	height: 18px;
-	
-	margin-top: calc(0.7em - 18px);
-	margin-top: calc(1cap - 18px);
-	color: var(--rl-muted-fg);
+	color: var(--rl-um-muted);
+	transition: color var(--rl-um-fast) ease-out;
+	--rooster-icon-line: var(--rooster-icon-15);
 }
 
-.rooster-lms-account__panel--staff .rooster-lms-account__link {
-	color: inherit;
+.rooster-lms-umenu svg.rooster-lms-umenu__glyph {
+	stroke-width: 1.5;
 }
 
-.rooster-lms-account__panel--staff .rooster-lms-account__link .rooster-lms-account-icon {
-	color: inherit;
-	opacity: 0.85;
+.rooster-lms-umenu__label {
+	flex: 1 1 auto;
+	min-width: 0;
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.25em);
 }
 
-.rooster-lms-account__panel--staff .rooster-lms-account__link:hover,
-.rooster-lms-account__panel--staff .rooster-lms-account__link:focus-visible {
-	background: rgba(255, 255, 255, 0.16);
-	color: inherit;
+@media (hover: hover) {
+
+	.rooster-lms-umenu .rooster-lms-umenu__link:hover {
+		background: var(--rl-um-tint);
+		color: var(--rl-um-fg);
+	}
+
+	.rooster-lms-umenu .rooster-lms-umenu__link:hover .rooster-lms-umenu__glyph {
+		color: var(--rl-um-fg);
+	}
+
+	.rooster-lms-umenu .rooster-lms-umenu__link:hover .rooster-lms-umenu__label {
+		text-decoration-line: underline;
+		text-decoration-color: var(--rl-um-ornament);
+	}
 }
 
-.rooster-lms-account__mega .rooster-lms-account__link:focus-visible {
-	box-shadow: 0 0 0 2px currentcolor;
+/* The page shown: the header links' underline, said as aria-current. */
+.rooster-lms-umenu .rooster-lms-umenu__link[aria-current="page"] .rooster-lms-umenu__label {
+	text-decoration-line: underline;
+	text-decoration-color: var(--rl-um-ornament);
+	text-decoration-thickness: 2px;
 }
 
-.rooster-lms-account__count {
-	min-width: 18px;
-	padding: 0 6px;
-	border-radius: var(--rl-shape-chip);
-	background: var(--rl-destructive);
-	color: #fff;
-	font-size: 0.6875rem;
+.rooster-lms-umenu .rooster-lms-umenu__link[aria-current="page"] .rooster-lms-umenu__glyph {
+	color: var(--rl-um-fg);
+}
+
+.rooster-lms-umenu :focus-visible {
+	outline: 2px solid var(--rl-um-fg);
+	outline-offset: -2px;
+}
+
+/* Counts: quiet numerals at the end of the row; the filled badge only for what waits on someone. */
+
+.rooster-lms-umenu__count {
+	flex: none;
+	margin-inline-start: auto;
+	color: var(--rl-um-muted);
+	font-size: var(--rl-um-xs);
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rooster-lms-umenu__badge {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	min-width: 22px;
+	height: 22px;
+	margin-inline-start: auto;
+	padding: 0 var(--rl-um-s1);
+	border-radius: var(--wp--custom--rooster--header--badge--shape, var(--rl-shape-chip));
+	background: var(--wp--custom--rooster--badge--background, var(--wp--preset--color--accent-2, var(--rl-primary)));
+	color: var(--wp--custom--rooster--badge--color, var(--wp--preset--color--on-accent-2, var(--rl-primary-fg)));
+	font-size: var(--rl-um-xs);
+	font-variant-numeric: tabular-nums lining-nums;
 	font-weight: 600;
-	line-height: 18px;
-	text-align: center;
+	line-height: 1;
 }
 
-.rooster-lms-account__divider {
-	height: 0;
-	margin: 12px 0 8px;
-	border: 0;
-	border-top: 1px solid var(--rl-border);
-	background: none;
+/* «Where you stopped»: one link back into the lesson, at the foot of the learner's side. */
+
+.rooster-lms-umenu .rooster-lms-umenu__resume {
+	display: grid;
+	gap: 2px;
+	margin: 0 var(--rl-um-pad);
+	padding: var(--rl-um-s4) 0;
+	border-top: 1px solid var(--rl-um-line);
+	color: var(--rl-um-fg);
+	text-decoration: none;
 }
 
-.rooster-lms-account__logout-row {
-	display: flex;
-	justify-content: flex-start;
+.rooster-lms-umenu__resume-kicker,
+.rooster-lms-umenu__resume-figures {
+	color: var(--rl-um-muted);
+	font-size: var(--rl-um-xs);
+}
+
+.rooster-lms-umenu__resume-title {
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	font-size: var(--rl-um-xl);
+	font-stretch: var(--wp--custom--rooster--stretch--heading, normal);
+	font-weight: 500;
+	letter-spacing: var(--wp--custom--rooster--tracking--tight, normal);
+	line-height: var(--rl-um-snug);
+	text-decoration-thickness: 1px;
+	text-underline-offset: var(--wp--custom--rooster--link--underline-offset, 0.25em);
+}
+
+.rooster-lms-umenu--heads-label .rooster-lms-umenu__resume-title {
+	font-size: var(--rl-um-lg);
+	font-weight: 600;
+}
+
+.rooster-lms-umenu__resume-lesson {
+	font-size: var(--rl-um-sm);
+}
+
+.rooster-lms-umenu__resume-progress {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--rl-um-s3);
+	align-items: center;
+	margin-top: var(--rl-um-s2);
+}
+
+.rooster-lms-umenu__resume-figures {
+	font-variant-numeric: tabular-nums lining-nums;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__bar {
+	display: block;
+	width: 100%;
+	height: 2px;
 	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: var(--rl-um-line);
+	color: var(--rl-um-ornament);
+	appearance: none;
 }
 
-.rooster-lms-account__logout-row .rooster-lms-account__link--logout .rooster-lms-account-icon {
-	color: var(--rl-destructive);
+.rooster-lms-umenu .rooster-lms-umenu__bar::-webkit-progress-bar {
+	background: var(--rl-um-line);
 }
 
-/* Under the theme's design authority signing out is not destructive (its brief of 28 Oct 2026, item 10): the accent's
-   text shade, icon included. */
-html[data-rooster-design="theme"] :is(.rooster-lms-account__link--logout, .rooster-lms-account__logout-row .rooster-lms-account__link--logout .rooster-lms-account-icon) {
-	color: var(--rl-primary-text, var(--rl-primary));
+.rooster-lms-umenu .rooster-lms-umenu__bar::-webkit-progress-value {
+	background: var(--rl-um-ornament);
 }
 
-@media (max-width: 767px) {
-	.rooster-lms-account__menu,
-	.rooster-lms-account__menu.rooster-lms-account__mega {
-		position: fixed;
-		top: var(--rl-account-top, 64px);
-		inset-inline: 12px;
-		width: auto;
-		min-width: 0;
-		max-width: none;
-		max-height: calc(100dvh - var(--rl-account-top, 64px) - 12px);
-		overflow-y: auto;
+.rooster-lms-umenu .rooster-lms-umenu__bar::-moz-progress-bar {
+	background: var(--rl-um-ornament);
+}
+
+@media (hover: hover) {
+
+	.rooster-lms-umenu .rooster-lms-umenu__resume:hover .rooster-lms-umenu__resume-title {
+		text-decoration-line: underline;
+		text-decoration-color: var(--rl-um-ornament);
+	}
+}
+
+/* The foot: Settings and Log out on one hairline. */
+
+.rooster-lms-umenu__foot {
+	display: flex;
+	gap: var(--rl-um-s4);
+	justify-content: space-between;
+	margin: 0 var(--rl-um-pad);
+	padding: var(--rl-um-s3) 0 var(--rl-um-s5);
+	border-top: 1px solid var(--rl-um-line);
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__foot .rooster-lms-umenu__label {
+	flex: none;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__out {
+	margin-inline-start: auto;
+	color: var(--rl-um-muted);
+}
+
+/* The teacher's side on the tinted ground (the Elementor widget's "Instructor panel colour", where set). */
+
+.rooster-lms-umenu__side {
+	--rl-um-fg: var(--rl-account-accent-fg, var(--rl-foreground));
+	--rl-um-muted: var(--rl-account-accent-fg, var(--rl-muted-fg));
+	display: grid;
+	grid-row: 1 / -1;
+	grid-column: 2;
+	grid-template-rows: subgrid;
+	min-width: 0;
+	border-inline-start: 1px solid var(--rl-um-line);
+	background: var(--rl-account-accent, var(--rl-um-tint));
+	color: var(--rl-um-fg);
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__area-head {
+	grid-row: 1;
+	padding: var(--rl-um-pad) var(--rl-um-pad) var(--rl-um-s5);
+	border-bottom: 1px solid var(--rl-um-line);
+}
+
+.rooster-lms-umenu__side-body {
+	display: grid;
+	grid-row: 2 / -1;
+	align-content: start;
+	padding: var(--rl-um-s4) var(--rl-um-pad) var(--rl-um-s5);
+}
+
+@media (hover: hover) {
+
+	.rooster-lms-umenu .rooster-lms-umenu__side .rooster-lms-umenu__link:hover {
+		background: color-mix(in srgb, var(--rl-um-fg) 6%, transparent);
+	}
+}
+
+.rooster-lms-umenu__side .rooster-lms-umenu__group + .rooster-lms-umenu__group {
+	margin-top: var(--rl-um-s3);
+	padding-top: var(--rl-um-s2);
+	border-top: 1px solid var(--rl-um-line);
+}
+
+/* A narrow window: the two sides stack inside the panel rather than leave the screen. */
+@media (max-width: 799px) {
+
+	.rooster-lms-umenu--panel.rooster-lms-umenu--staff {
+		grid-template-columns: var(--rl-um-main);
+		grid-template-rows: auto auto auto auto auto;
 	}
 
-	.rooster-lms-account__menu.rooster-lms-account__mega {
-		flex-direction: column;
+	.rooster-lms-umenu--panel.rooster-lms-umenu--staff > .rooster-lms-umenu__side {
+		grid-row: 4;
+		grid-column: 1;
+		grid-template-rows: auto auto;
+		border-inline-start: 0;
+		border-top: 1px solid var(--rl-um-line);
 	}
 
-	.rooster-lms-account__panel--staff {
-		flex: 0 0 auto;
+	.rooster-lms-umenu--panel.rooster-lms-umenu--staff > .rooster-lms-umenu__foot {
+		grid-row: 5;
 	}
 
-	.rooster-lms-account__menu ul.rooster-lms-account__links--cols {
-		grid-template-columns: minmax(0, 1fr);
+	.rooster-lms-umenu--panel .rooster-lms-umenu__side .rooster-lms-umenu__area-head,
+	.rooster-lms-umenu--panel .rooster-lms-umenu__side-body {
+		grid-row: auto;
+	}
+}
+
+/* ---- The sheet (a phone): a modal dialog over the whole screen ---- */
+
+.rooster-lms-umenu--sheet {
+	--rl-um-row: 48px;
+	--rl-um-pad: var(--rl-um-s5);
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	border-radius: 0;
+	background: var(--rl-background);
+	box-shadow: none;
+}
+
+.rooster-lms-umenu--sheet::backdrop {
+	background: transparent;
+}
+
+html:has(.rooster-lms-umenu--sheet[open]) {
+	overflow: hidden;
+}
+
+.rooster-lms-umenu__in {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto auto auto 1fr auto;
+	min-height: 100%;
+}
+
+.rooster-lms-umenu--sheet .rooster-lms-umenu__head {
+	align-items: center;
+	padding: var(--rl-um-s4) var(--rl-um-s4) var(--rl-um-s4) var(--rl-um-pad);
+	border-bottom: 0;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__close {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	min-width: 0;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--rl-shape-button);
+	background: none;
+	box-shadow: none;
+	color: var(--rl-um-fg);
+	cursor: pointer;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__close .rooster-lms-umenu__glyph {
+	width: 24px;
+	height: 24px;
+	color: inherit;
+}
+
+.rooster-lms-umenu--sheet .rooster-lms-umenu__resume {
+	margin: 0 var(--rl-um-pad) var(--rl-um-s3);
+	padding: var(--rl-um-s4);
+	border: 1px solid var(--rl-um-line);
+	background: var(--rl-um-tint);
+}
+
+/* One tab per area the person has. */
+
+.rooster-lms-umenu__tabs {
+	display: flex;
+	gap: var(--rl-um-s5);
+	padding: 0 var(--rl-um-pad);
+	overflow-x: auto;
+	border-bottom: 1px solid var(--rl-um-line);
+	scrollbar-width: none;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__tab {
+	position: relative;
+	display: inline-flex;
+	flex: none;
+	gap: var(--rl-um-s2);
+	align-items: center;
+	min-width: 0;
+	min-height: 48px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--rl-um-muted);
+	font: inherit;
+	font-size: var(--rl-um-sm);
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.rooster-lms-umenu .rooster-lms-umenu__tab[aria-selected="true"] {
+	color: var(--rl-um-fg);
+}
+
+.rooster-lms-umenu__tab[aria-selected="true"]::after {
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	left: 0;
+	height: 2px;
+	background: var(--rl-um-ornament);
+	content: "";
+}
+
+.rooster-lms-umenu__tab .rooster-lms-umenu__label {
+	flex: none;
+}
+
+.rooster-lms-umenu__tab .rooster-lms-umenu__badge {
+	margin-inline-start: 0;
+}
+
+.rooster-lms-umenu__area {
+	display: grid;
+	gap: var(--rl-um-s3);
+	align-content: start;
+	padding: var(--rl-um-s3) var(--rl-um-pad) var(--rl-um-s5);
+}
+
+.rooster-lms-umenu__area[hidden] {
+	display: none;
+}
+
+/* The rows on a phone: full width, a hairline between them. */
+
+.rooster-lms-umenu--sheet .rooster-lms-umenu__list > li + li {
+	border-top: 1px solid var(--rl-um-line);
+}
+
+.rooster-lms-umenu--sheet .rooster-lms-umenu__link,
+.rooster-lms-umenu--sheet .rooster-lms-umenu__foot .rooster-lms-umenu__link {
+	margin: 0;
+	padding: 0;
+	font-size: var(--rl-um-md);
+}
+
+.rooster-lms-umenu--sheet .rooster-lms-umenu__glyph {
+	width: 20px;
+	height: 20px;
+}
+
+/* Settings and Log out pinned at the foot. */
+.rooster-lms-umenu--sheet .rooster-lms-umenu__foot {
+	position: sticky;
+	bottom: 0;
+	margin: 0;
+	padding: var(--rl-um-s2) var(--rl-um-pad) calc(var(--rl-um-s2) + env(safe-area-inset-bottom));
+	background: var(--rl-background);
+}
+
+/* Opening: a short fall from the header, a rise on a phone; nothing when motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+
+	.rooster-lms-umenu--panel:not([hidden]) {
+		animation: rooster-lms-umenu-in var(--wp--custom--rooster--motion--base, 200ms) var(--wp--custom--rooster--motion--ease, ease-out);
+	}
+
+	.rooster-lms-umenu--sheet[open] {
+		animation: rooster-lms-umenu-up var(--wp--custom--rooster--motion--base, 200ms) var(--wp--custom--rooster--motion--ease, ease-out);
+	}
+}
+
+@keyframes rooster-lms-umenu-in {
+
+	from {
+		opacity: 0;
+		translate: 0 -6px;
+	}
+}
+
+@keyframes rooster-lms-umenu-up {
+
+	from {
+		opacity: 0;
+		translate: 0 16px;
 	}
 }
 

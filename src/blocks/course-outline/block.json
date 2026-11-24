@@ -33,6 +33,26 @@
 		"showInstructors": {
 			"type": "boolean",
 			"default": false
+		},
+		"numbered": {
+			"type": "boolean",
+			"default": false
+		},
+		"showDurations": {
+			"type": "boolean",
+			"default": false
+		},
+		"showIcons": {
+			"type": "boolean",
+			"default": false
+		},
+		"showSectionCounts": {
+			"type": "boolean",
+			"default": false
+		},
+		"openFirst": {
+			"type": "number",
+			"default": -1
 		}
 	},
 	"usesContext": [

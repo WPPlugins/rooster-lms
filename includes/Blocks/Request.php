@@ -265,6 +265,14 @@ final class Request {
 		return max( 1, $page > 0 ? $page : self::int( 'current_page' ) );
 	}
 
+	public static function local_url( string $key ): string {
+		return \RoosterLMS\Admin\Request::query_local_url( $key );
+	}
+
+	public static function link_text( string $key, int $max = 200 ): string {
+		return \RoosterLMS\Admin\Request::query_link_text( $key, $max );
+	}
+
 	public static function text( string $key, int $max = 100 ): string {
 		$raw = self::get( $key );
 		$raw = is_scalar( $raw ) ? trim( sanitize_text_field( (string) $raw ) ) : '';

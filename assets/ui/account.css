@@ -470,6 +470,25 @@ html[data-rooster-design="theme"] :is(.rooster-lms-account-page__link--logout, .
 	font-size: var(--rl-text-sm);
 }
 
+/* The password reset's views (Account\PasswordReset): the hint above a form, a field's refusal under it (the kit's
+ * field error), its field's border in the destructive tone. */
+.rooster-lms-account-page__hint {
+	margin: 0 0 var(--rl-space-4);
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm);
+}
+
+.rooster-lms-account-page__login .rooster-lms-field__error {
+	display: block;
+	margin: 6px 0 0;
+	color: var(--rl-destructive);
+	font-size: var(--rl-text-xs);
+}
+
+.rooster-lms-account-page__login input[aria-invalid="true"] {
+	border-color: var(--rl-destructive);
+}
+
 /* ── Charts (Account\Charts: plain SVG, no script; their rules: assets/ui/charts.css) ── */
 
 .rooster-lms-account-page__charts {

@@ -86,12 +86,14 @@
 		flex-basis: 100%;
 	}
 
+	// How to unlock the course: the lock line's page recipe (shared/_lock.scss), a soft ground of the look's subtle
+	// colour and its control corners, no line and no colour of its own (Blocks\LockLineTest).
 	.rooster-lms-path {
 		flex-basis: 100%;
 		padding: var(--rl-space-4, 16px);
-		border: 1px solid var(--rl-border, #ececee);
-		border-radius: var(--rl-radius-lg, 0.5rem);
-		background: var(--rl-card, #fff);
+		border: 0;
+		border-radius: var(--wp--custom--rooster--shape--control, var(--rl-radius-md));
+		background: var(--wp--preset--color--subtle, var(--rl-muted));
 	}
 
 	button[aria-busy="true"] {

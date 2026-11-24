@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "rooster-lms/enrol-form",
+  "version": "1.0.0",
+  "title": "Enrol form",
+  "category": "rooster-lms",
+  "icon": "welcome-write-blog",
+  "description": "An enrol form for the academy: the course chosen in the form or by the link that led there, the name for the certificate, the e-mail address and the terms; the shop's checkout for a paid course, a free enrolment for a free one.",
+  "keywords": [
+    "enrol",
+    "enroll",
+    "register",
+    "checkout",
+    "course",
+    "lms"
+  ],
+  "textdomain": "rooster-lms",
+  "attributes": {
+    "courses": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "default": []
+    },
+    "coursePost": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": true,
+      "link": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "viewScriptModule": "file:./view.js",
+  "style": [
+    "file:./style-index.css",
+    "rooster-lms-ui-base",
+    "rooster-lms-ui-button",
+    "rooster-lms-ui-form",
+    "rooster-lms-ui-notice"
+  ]
+}

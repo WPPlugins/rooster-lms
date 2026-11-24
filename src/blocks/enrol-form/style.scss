@@ -1,0 +1,138 @@
+@use "../shared/layout";
+
+// The enrol form (L5, 23 Nov 2026; the designer's academy-b register box): the kit's field recipe (labels above,
+// fields as wide as the form, 16 px on the phone), «To pay» under a hairline, the button the form's full width. The
+// box around it (its ground, padding, corners) is the page's: a Group, or the block's colour and spacing supports.
+// Tokens only; a look's sheet may add its own (data-rooster-ui="rooster-lms/enrol-form").
+.rooster-lms-enrol-form {
+	position: relative;
+
+	.rooster-lms-enrol-form__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--rl-space-4, 16px);
+		margin: 0;
+	}
+
+	.rooster-lms-field {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+	}
+
+	.rooster-lms-input,
+	.rooster-lms-select {
+		width: 100%;
+	}
+
+	.rooster-lms-field__help {
+		margin: 6px 0 0;
+	}
+
+	.rooster-lms-field__error:not([hidden]) {
+		display: block;
+	}
+
+	.rooster-lms-enrol-form__terms .rooster-lms-check {
+		align-items: flex-start;
+		min-height: 24px;
+	}
+
+	.rooster-lms-enrol-form__terms .rooster-lms-check input {
+		margin-block-start: 0.125rem;
+	}
+
+	// The honeypot: out of sight and out of the accessibility tree (aria-hidden), never display:none (bots skip it).
+	.rooster-lms-enrol-form__hp {
+		position: absolute;
+		inset-inline-start: -10000px;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+	}
+
+	.rooster-lms-enrol-form__total {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+		margin: 0;
+		padding-block-start: var(--rl-space-3, 12px);
+		border-block-start: 1px solid var(--rl-border);
+	}
+
+	.rooster-lms-enrol-form__amount {
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rooster-lms-notice {
+		margin: 0;
+	}
+
+	.rooster-lms-enrol-form__actions {
+		margin: 0;
+	}
+
+	.rooster-lms-enrol-form__submit {
+		width: 100%;
+		min-height: var(--rl-control-h-lg, 44px);
+		padding-inline: var(--rl-space-5, 24px);
+		font-size: var(--rl-text-base, 1rem);
+	}
+
+	.rooster-lms-enrol-form__paid,
+	.rooster-lms-enrol-form__free {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--rl-space-2, 8px);
+	}
+
+	// The chosen course decides the words: the paid ones with their arrow, or «Enrol free» (the form's data-free, set by
+	// the server for the first paint and by the script when the course changes).
+	.rooster-lms-enrol-form__form[data-free="1"] .rooster-lms-enrol-form__paid,
+	.rooster-lms-enrol-form__form:not([data-free="1"]) .rooster-lms-enrol-form__free {
+		display: none;
+	}
+
+	.rooster-lms-enrol-form__arrow {
+		display: inline-flex;
+		flex: none;
+		width: 20px;
+		height: 20px;
+
+		svg,
+		.rooster-icon {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	.rooster-lms-enrol-form__sent {
+		margin: 0;
+	}
+
+	.rooster-lms-enrol-form__sent-title {
+		margin: 0 0 var(--rl-space-2, 8px);
+		font-size: 1.25em;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.rooster-lms-enrol-form__sent-text {
+		margin: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.rooster-lms-enrol-form .rooster-lms-enrol-form__arrow {
+		transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.rooster-lms-enrol-form .rooster-lms-enrol-form__submit:hover .rooster-lms-enrol-form__arrow {
+		transform: translateX(4px);
+	}
+}

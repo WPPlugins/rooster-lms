@@ -43,7 +43,8 @@ final class EventQuery {
 		public readonly int $course_id = 0,
 		public readonly int $unit_id = 0,
 		public readonly int $occurrence = 0,
-		public readonly int $filter_term = 0
+		public readonly int $filter_term = 0,
+		public readonly int $store = 0
 	) {}
 
 	public function with( array $fields ): self {

@@ -732,3 +732,102 @@
 	outline: 2px solid var(--rl-ring, #a1a1aa);
 	outline-offset: 2px;
 }
+
+/* ── Lead (L4, 23 Nov 2026; the academy's teachers) ─────────────────────
+   The first person large: on a computer half the row (the block's columns
+   halved, rounded up: --rl-persons-lead-span, 2) across two rows, the
+   portrait filling its cell, at least 420 px tall; below 1024 px across the
+   whole row at 4:3. The others' portraits fill their columns at 4:5 (or the
+   block's photoRatio). A circle becomes the media corner. */
+
+.rooster-lms-persons--lead .rooster-lms-persons__photo,
+.rooster-lms-persons--lead .rooster-lms-persons__photo-link,
+.rooster-lms-persons--lead .rooster-lms-persons__photo-frame {
+	width: 100%;
+}
+
+:where(.rooster-lms-persons--lead) .rooster-lms-persons__photo {
+	aspect-ratio: 4 / 5;
+}
+
+.rooster-lms-persons--lead:not(.rooster-lms-persons--shape-rounded, .rooster-lms-persons--shape-square) .rooster-lms-persons__photo,
+.rooster-lms-persons--lead:not(.rooster-lms-persons--shape-rounded, .rooster-lms-persons--shape-square) .rooster-lms-persons__photo-link {
+	border-radius: var(--rl-shape-media);
+}
+
+.rooster-lms-persons--lead .rooster-lms-persons__card--lead {
+	grid-column: 1 / -1;
+}
+
+.rooster-lms-persons--lead .rooster-lms-persons__card--lead .rooster-lms-persons__photo {
+	aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 1024px) {
+
+	.rooster-lms-persons--lead .rooster-lms-persons__card--lead {
+		grid-column: span var(--rl-persons-lead-span, 2);
+		grid-row: span 2;
+	}
+
+	.rooster-lms-persons--lead .rooster-lms-persons__card--lead .rooster-lms-persons__photo-link,
+	.rooster-lms-persons--lead .rooster-lms-persons__card--lead .rooster-lms-persons__photo-frame {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+	}
+
+	.rooster-lms-persons--lead .rooster-lms-persons__card--lead .rooster-lms-persons__photo {
+		position: relative;
+		flex: 1 1 auto;
+		min-height: 420px;
+		aspect-ratio: auto;
+	}
+
+	.rooster-lms-persons--lead .rooster-lms-persons__card--lead .rooster-lms-persons__img {
+		position: absolute;
+		inset: 0;
+	}
+}
+
+/* ── Board (L4): a list of roles without photos (a programme board) ─────
+   Each line the person's role (small, muted) over the name (600), a
+   hairline under each, an ink rule under the block's heading; the lines
+   meet (no row gap unless the block's spacing sets one). */
+
+.rooster-lms-persons--board .rooster-lms-persons__list {
+	row-gap: var(--rl-persons-gap-row, 0);
+}
+
+.rooster-lms-persons--board .rooster-lms-persons__card {
+	align-items: flex-start;
+	gap: 0;
+	padding-block: var(--rl-space-3);
+	border-block-end: 1px solid var(--rl-border);
+	text-align: start;
+}
+
+.rooster-lms-persons--board .rooster-lms-persons__body {
+	align-items: flex-start;
+	gap: 2px;
+}
+
+.rooster-lms-persons--board .rooster-lms-persons__title {
+	margin-block-end: 0;
+	padding-block-end: var(--rl-space-2);
+	border-block-end: 1px solid currentcolor;
+}
+
+.rooster-lms-persons--board .rooster-lms-persons__role-line {
+	margin: 0;
+	font-size: 0.875em;
+}
+
+:where(.rooster-lms-persons--board) .rooster-lms-persons__role-line {
+	color: color-mix(in srgb, currentcolor 78%, transparent);
+}
+
+.rooster-lms-persons--board .rooster-lms-persons__heading {
+	font-size: 1em;
+	font-weight: 600;
+}

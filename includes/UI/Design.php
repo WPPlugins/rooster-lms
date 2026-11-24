@@ -38,7 +38,6 @@ final class Design {
 		'account-page'       => 'account',
 		'catalogue-masthead' => 'courses',
 		'continue-learning'  => 'courses',
-		'course-grid'        => 'courses',
 		'events'             => 'events',
 		'learning-path'      => 'courses',
 		'live-sessions'      => 'account',
@@ -59,7 +58,10 @@ final class Design {
 		'rooster-lms/my-courses'      => 'account',
 		'rooster-lms/my-certificates' => 'account',
 		'rooster-lms/events'          => 'events',
-		'rooster-lms/course-grid'     => 'courses',
+	);
+
+	private const OUR_PAGES = array(
+		'course-grid' => true,
 	);
 
 	private static ?string $kind = null;
@@ -102,6 +104,9 @@ final class Design {
 
 	public static function block( string $name ): string {
 		$kind = self::page_kind();
+		if ( isset( self::OUR_PAGES[ $name ] ) ) {
+			return in_array( $kind, self::TEMPLATES, true ) ? self::of( $kind ) : '';
+		}
 		return self::of( '' !== $kind ? $kind : ( self::HOME[ $name ] ?? '' ) );
 	}
 

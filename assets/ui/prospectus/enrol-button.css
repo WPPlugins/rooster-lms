@@ -55,10 +55,12 @@
 	line-height: inherit;
 }
 
-/* A wide block (the gate in a lesson's text): the price and the button in the prototype's 15rem buy column. */
+/* A wide block (the gate in a lesson's text): the price and the buttons in the prototype's 15rem buy column, «Log in»
+   too (an outline button since 11 Nov 2026, without .wp-element-button: it took the whole width; the theme's brief of
+   24 Nov 2026). */
 @container rl-p-enrol (min-width: 40rem) {
 
-	.rooster-lms-enrol-button.is-design-prospectus > :is(.wp-element-button, .is-disabled, .rooster-lms-buy) {
+	.rooster-lms-enrol-button.is-design-prospectus > :is(.wp-element-button, .rooster-lms-button, .is-disabled, .rooster-lms-buy) {
 		max-width: 15rem;
 	}
 }

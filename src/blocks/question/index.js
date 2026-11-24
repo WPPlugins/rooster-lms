@@ -8,6 +8,7 @@ import metadata from './block.json';
 import Edit from './edit';
 import { startQuizImpact } from './impact';
 import './editor.scss';
+import './style.scss'; // The word bank's sheet (build/blocks/question/style-index.css), enqueued by Blocks\QuestionBank only.
 
 register( metadata, Edit );
 startQuizImpact();

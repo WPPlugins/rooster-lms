@@ -68,6 +68,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		listDensity,
 		showLessonGroups,
 		leadCourse,
+		catalogueUrl,
+		priceUpTo,
 	} = attributes;
 	const groups = Array.isArray( filterGroups ) ? filterGroups : [];
 	return (
@@ -225,6 +227,13 @@ export default function Edit( { attributes, setAttributes } ) {
 								value: 'feature',
 								label: __(
 									'Picture beside the text, with a button',
+									'rooster-lms'
+								),
+							},
+							{
+								value: 'plain',
+								label: __(
+									'Text only: lessons, title, excerpt and price',
 									'rooster-lms'
 								),
 							},
@@ -425,11 +434,53 @@ export default function Edit( { attributes, setAttributes } ) {
 									'rooster-lms'
 								),
 							},
+							{
+								value: 'sentence',
+								label: __(
+									'In one sentence above the courses',
+									'rooster-lms'
+								),
+							},
 						] }
 						onChange={ ( value ) =>
 							setAttributes( { filtersLayout: value } )
 						}
 					/>
+					{ showFilters && 'sentence' === filtersLayout && (
+						<>
+							<TextControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __(
+									'The catalogue’s address',
+									'rooster-lms'
+								) }
+								help={ __(
+									'Without scripts the sentence opens it with the choices made. A path from the site’s root, or empty for the course archive.',
+									'rooster-lms'
+								) }
+								value={ catalogueUrl }
+								onChange={ ( value ) =>
+									setAttributes( { catalogueUrl: value } )
+								}
+							/>
+							<RangeControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __(
+									'A price choice «up to» (0: none)',
+									'rooster-lms'
+								) }
+								value={ priceUpTo }
+								min={ 0 }
+								max={ 1000 }
+								step={ 5 }
+								onChange={ ( value ) =>
+									setAttributes( { priceUpTo: value || 0 } )
+								}
+							/>
+						</>
+					) }
 					{ showFilters && 'top' === filtersLayout && (
 						<fieldset className="rooster-lms-inspector-group">
 							<legend>

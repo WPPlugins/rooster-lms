@@ -235,6 +235,13 @@ final class PersonPage {
 			? __( 'No photo: the linked account\'s avatar is shown instead.', 'rooster-lms' )
 			: __( 'A square photo works best: the blocks crop it to a circle or a rounded square.', 'rooster-lms' );
 		$html   .= ( null !== $person && null !== $person->user_id && 0 === $photo ? '<p class="rooster-lms-muted">' . esc_html( $note ) . '</p>' : Ui::guidance( $note, array( 'question' => __( 'Which photo works best?', 'rooster-lms' ) ) ) ) . '</div>';
+		$focus = null === $person ? 50 : $person->photo_focus;
+		$html .= Fields::field(
+			__( 'Focal point', 'rooster-lms' ),
+			'rl-person-photo-focus',
+			'<input type="number" id="rl-person-photo-focus" name="photo_focus" value="' . esc_attr( (string) $focus ) . '" min="0" max="100" step="1" class="small-text" aria-describedby="rl-person-photo-focus-help" /> %',
+			__( 'Where the person stands in the photo, from 0 (left edge) to 100 (right edge). A narrow crop keeps this point in view.', 'rooster-lms' )
+		);
 		return $html . Card::close_html();
 	}
 
@@ -734,6 +741,9 @@ final class PersonPage {
 		}
 		if ( Request::posted_has( 'photo_id' ) ) {
 			$data['photo_id'] = max( 0, Request::posted_int( 'photo_id' ) );
+		}
+		if ( Request::posted_has( 'photo_focus' ) ) {
+			$data['photo_focus'] = max( 0, min( 100, Request::posted_int( 'photo_focus' ) ) );
 		}
 		if ( Request::posted_flag( 'social_present' ) ) {
 			$data['links'] = self::posted_social_links();

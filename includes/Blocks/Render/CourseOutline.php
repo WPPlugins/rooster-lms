@@ -13,8 +13,11 @@ use RoosterLMS\Blocks\PathMarkup;
 use RoosterLMS\Content\CatalogueQuery;
 use RoosterLMS\Content\CatalogueRow;
 use RoosterLMS\Content\Item;
+use RoosterLMS\Content\LessonKind;
 use RoosterLMS\Content\ObjectType;
 use RoosterLMS\Content\PostTypes;
+use RoosterLMS\Content\Unit;
+use RoosterLMS\Content\UnitType;
 use RoosterLMS\Content\UnlockCondition;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Enrolment\AccessDecision;
@@ -24,6 +27,8 @@ use RoosterLMS\Feedback\FeedbackRepository;
 use RoosterLMS\Live\Occurrence;
 use RoosterLMS\Live\Schedule;
 use RoosterLMS\Live\Session;
+use RoosterLMS\Media\MediaOwner;
+use RoosterLMS\Media\MediaRole;
 use RoosterLMS\I18n\Format;
 use RoosterLMS\I18n\Switcher;
 use RoosterLMS\Progress\ProgressRepository;
@@ -38,11 +43,16 @@ final class CourseOutline {
 
 	public static function attributes( array $attributes ): array {
 		return array(
-			'coursePost'       => isset( $attributes['coursePost'] ) ? max( 0, (int) $attributes['coursePost'] ) : 0,
-			'showProgress'     => ! isset( $attributes['showProgress'] ) || (bool) $attributes['showProgress'],
-			'showInstructors'  => ! empty( $attributes['showInstructors'] ),
-			'showMoreCourses'  => ! isset( $attributes['showMoreCourses'] ) || (bool) $attributes['showMoreCourses'],
-			'moreCoursesCount' => max( 1, min( 12, isset( $attributes['moreCoursesCount'] ) ? (int) $attributes['moreCoursesCount'] : 5 ) ),
+			'coursePost'        => isset( $attributes['coursePost'] ) ? max( 0, (int) $attributes['coursePost'] ) : 0,
+			'showProgress'      => ! isset( $attributes['showProgress'] ) || (bool) $attributes['showProgress'],
+			'showInstructors'   => ! empty( $attributes['showInstructors'] ),
+			'showMoreCourses'   => ! isset( $attributes['showMoreCourses'] ) || (bool) $attributes['showMoreCourses'],
+			'moreCoursesCount'  => max( 1, min( 12, isset( $attributes['moreCoursesCount'] ) ? (int) $attributes['moreCoursesCount'] : 5 ) ),
+			'numbered'          => ! empty( $attributes['numbered'] ),
+			'showDurations'     => ! empty( $attributes['showDurations'] ),
+			'showIcons'         => ! empty( $attributes['showIcons'] ),
+			'showSectionCounts' => ! empty( $attributes['showSectionCounts'] ),
+			'openFirst'         => isset( $attributes['openFirst'] ) && is_numeric( $attributes['openFirst'] ) ? max( -1, min( 99, (int) $attributes['openFirst'] ) ) : -1,
 		);
 	}
 
@@ -72,18 +82,25 @@ final class CourseOutline {
 		$rate = self::rate_links( $user_id, $course_id, $lang );
 		$live = self::live_flags( $user_id, $outline->items, $decisions );
 
-		$lists = '';
-		$loose = self::items( $user_id, $outline->items_in( null ), $course_id, $lang, $decisions, $statuses, $posts, $current, $href, $releases, $live );
+		$rows   = self::row_facts( $attributes, $unit_ids );
+		$number = 0;
+		$lists  = '';
+		$loose  = self::items( $user_id, $outline->items_in( null ), $course_id, $lang, $decisions, $statuses, $posts, $current, $href, $releases, $live, $rows, $number );
 		if ( '' !== $loose ) {
 			$lists .= '<ol class="rooster-lms-outline__items">' . $loose . '</ol>';
 		}
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_ACCORDION );
+		$index = 0;
 		foreach ( $outline->sections as $section ) {
-			$items  = self::items( $user_id, $outline->items_in( $section->id ), $course_id, $lang, $decisions, $statuses, $posts, $current, $href, $releases, $live );
-			$lists .= '<details class="rooster-lms-outline__section rooster-lms-acc" open><summary>' . esc_html( $section->title ) . '</summary>'
+			$in    = $outline->items_in( $section->id );
+			$items = self::items( $user_id, $in, $course_id, $lang, $decisions, $statuses, $posts, $current, $href, $releases, $live, $rows, $number );
+			$open   = -1 === $attributes['openFirst'] || $index < $attributes['openFirst'] || ( $current > 0 && in_array( $current, array_map( static fn( Item $item ): int => $item->id, $in ), true ) );
+			$count  = $attributes['showSectionCounts'] ? self::section_count( $in, $posts, $rows ) : '';
+			$lists .= '<details class="rooster-lms-outline__section rooster-lms-acc"' . ( $open ? ' open' : '' ) . '><summary>' . esc_html( $section->title ) . $count . '</summary>'
 				. ( '' !== $items ? '<ol class="rooster-lms-outline__items">' . $items . '</ol>' : '' )
 				. ( $rate[ $section->id ] ?? '' )
 				. '</details>';
+			++$index;
 		}
 		if ( '' === $lists ) {
 			$lists = Markup::notice( __( 'This course has no lessons yet.', 'rooster-lms' ) );
@@ -177,7 +194,7 @@ final class CourseOutline {
 			. '</section>';
 	}
 
-	private static function items( int $user_id, array $items, int $course_id, string $lang, array $decisions, array $statuses, array $posts, int $current, string $href, array $releases = array(), array $live = array() ): string {
+	private static function items( int $user_id, array $items, int $course_id, string $lang, array $decisions, array $statuses, array $posts, int $current, string $href, array $releases = array(), array $live = array(), ?array $rows = null, int &$number = 0 ): string {
 		$html  = '';
 		$shown = array();
 		foreach ( $items as $item ) {
@@ -202,19 +219,21 @@ final class CourseOutline {
 			$why_id   = 'rooster-lms-why-' . $course_id . '-' . $item->id;
 			$flags    = '';
 			$describe = '';
+			$glyph = null !== $rows && $rows['icons'] ? self::glyph( $done ? 'completed' : ( $allowed ? 'open' : 'locked' ), $rows['units'][ $item->unit_id ] ?? null ) : '';
+			$free  = false;
 			if ( $done ) {
-				$flags .= '<span class="rooster-lms-outline__flag is-completed">' . esc_html__( 'Completed', 'rooster-lms' ) . '</span>';
+				$flags .= '' !== $glyph ? '' : '<span class="rooster-lms-outline__flag is-completed">' . esc_html__( 'Completed', 'rooster-lms' ) . '</span>';
 			} elseif ( $allowed && ProgressStatus::IN_PROGRESS === ( $statuses[ $item->id ] ?? null ) ) {
 				$flags .= '<span class="rooster-lms-outline__flag is-in-progress">' . esc_html__( 'In progress', 'rooster-lms' ) . '</span>';
 			} elseif ( ! $allowed ) {
 				$reason = $decision->reason ?? null;
 				if ( null !== $reason && Locks::is_lock( $reason ) ) {
-					$flags   .= '<span class="rooster-lms-outline__flag is-locked" data-reason="' . esc_attr( $reason->value ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span>' . esc_html__( 'Locked', 'rooster-lms' ) . '</span>'
+					$flags   .= ( '' !== $glyph ? '' : '<span class="rooster-lms-outline__flag is-locked" data-reason="' . esc_attr( $reason->value ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span>' . esc_html__( 'Locked', 'rooster-lms' ) . '</span>' )
 						. self::reason( $user_id, $item, $reason, $lang, $why_id, $href );
 					$describe = $why_id;
 				} elseif ( AccessReason::NOT_LAUNCHED === $reason ) {
 					$flags .= '<span class="rooster-lms-outline__flag is-locked" data-reason="' . esc_attr( $reason->value ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span>' . esc_html( Locks::launch_reason( $course_id ) ) . '</span>';
-				} else {
+				} elseif ( '' === $glyph ) {
 					$flags .= '<span class="rooster-lms-outline__flag is-locked">' . esc_html__( 'Locked', 'rooster-lms' ) . '</span>';
 				}
 				if ( AccessReason::NOT_IN_SCOPE === $reason ) {
@@ -225,7 +244,8 @@ final class CourseOutline {
 					. self::reason( $user_id, $item, $decision->lock, $lang, $why_id, $href );
 				$describe = $why_id;
 			} elseif ( $item->is_preview && ! Learner::is_enrolled( $user_id, $course_id ) ) {
-				$flags .= '<span class="rooster-lms-outline__flag is-preview">' . esc_html__( 'Preview', 'rooster-lms' ) . '</span>';
+				$free   = null !== $rows && $rows['durations'];
+				$flags .= $free ? '' : '<span class="rooster-lms-outline__flag is-preview">' . esc_html__( 'Preview', 'rooster-lms' ) . '</span>';
 			}
 			if ( isset( $releases[ $item->id ] ) ) {
 				$flags .= '<span class="rooster-lms-outline__flag is-awaiting" data-release="' . esc_attr( $releases[ $item->id ] ) . '">' . esc_html(
@@ -245,11 +265,123 @@ final class CourseOutline {
 			} else {
 				$label = '<span class="rooster-lms-outline__title">' . $title . '</span>';
 			}
+			$meta = '';
+			if ( null !== $rows ) {
+				++$number;
+				$meta = self::meta( $item, $rows, $number, $free, $glyph );
+			}
 			$html .= '<li class="rooster-lms-outline__item is-' . esc_attr( $state ) . ( $done ? ' is-done' : '' ) . '"'
 				. ' data-item="' . esc_attr( (string) $item->id ) . '" data-state="' . esc_attr( $state ) . '">'
-				. $label . $flags . '</li>';
+				. $label . $flags . $meta . '</li>';
 		}
 		return $html;
+	}
+
+	private static function row_facts( array $attributes, array $unit_ids ): ?array {
+		if ( ! $attributes['numbered'] && ! $attributes['showDurations'] && ! $attributes['showIcons'] && ! $attributes['showSectionCounts'] ) {
+			return null;
+		}
+		$lengths = $attributes['showDurations'] || $attributes['showSectionCounts'];
+		$units   = array() !== $unit_ids && ( $lengths || $attributes['showIcons'] ) ? Services::unit_repo()->lesson_fields( $unit_ids ) : array();
+		$seconds = array();
+		if ( $lengths ) {
+			$without = array();
+			foreach ( $unit_ids as $unit_id ) {
+				$own = isset( $units[ $unit_id ] ) ? (int) $units[ $unit_id ]->duration_sec : 0;
+				if ( $own > 0 ) {
+					$seconds[ $unit_id ] = $own;
+				} else {
+					$without[] = $unit_id;
+				}
+			}
+			foreach ( array() === $without ? array() : Services::media_repo()->for_owners( MediaOwner::UNIT, $without, MediaRole::PRIMARY ) as $unit_id => $media ) {
+				if ( (int) $media->duration_sec > 0 ) {
+					$seconds[ (int) $unit_id ] = (int) $media->duration_sec;
+				}
+			}
+		}
+		return array(
+			'numbered'  => $attributes['numbered'],
+			'durations' => $attributes['showDurations'],
+			'icons'     => $attributes['showIcons'],
+			'units'     => $units,
+			'seconds'   => $seconds,
+		);
+	}
+
+	private static function meta( Item $item, array $rows, int $number, bool $free, string $glyph ): string {
+		$parts = $rows['numbered'] ? '<span class="rooster-lms-outline__no" aria-hidden="true">' . esc_html( Format::number( $number ) ) . '</span>' : '';
+		if ( $rows['durations'] ) {
+			$seconds = (int) ( $rows['seconds'][ $item->unit_id ] ?? 0 );
+			$length  = $seconds > 0 ? LiveMarkup::duration( max( 1, (int) round( $seconds / 60 ) ) ) : '';
+			/* translators: 1: "Free" (a lesson open without the course), 2: the lesson's length, e.g. "34 min". */
+			$text   = $free ? ( '' !== $length ? sprintf( __( '%1$s, %2$s', 'rooster-lms' ), __( 'Free', 'rooster-lms' ), $length ) : __( 'Free', 'rooster-lms' ) ) : $length;
+			$parts .= '' !== $text ? '<span class="rooster-lms-outline__length' . ( $free ? ' is-free' : '' ) . '">' . esc_html( $text ) . '</span>' : '';
+		}
+		$parts .= $glyph;
+		return '' === $parts ? '' : '<span class="rooster-lms-outline__meta">' . $parts . '</span>';
+	}
+
+	private static function glyph( string $state, ?Unit $unit ): string {
+		if ( ! function_exists( 'rooster_icon' ) || ! \RoosterLMS\UI\Theme::declares( 'C11' ) ) {
+			return '';
+		}
+		$label = '';
+		if ( 'locked' === $state ) {
+			list( $slug, $label ) = array( 'lock', __( 'Locked', 'rooster-lms' ) );
+		} elseif ( 'completed' === $state ) {
+			list( $slug, $label ) = array( 'circle-check', __( 'Completed', 'rooster-lms' ) );
+		} else {
+			$slug = match ( null === $unit ? UnitType::LESSON : $unit->type ) {
+				UnitType::ASSIGNMENT => 'pen-tool',
+				UnitType::QUIZ => 'list-checks',
+				UnitType::H5P => 'puzzle',
+				UnitType::PACKAGE => 'package',
+				UnitType::LIVE => 'video',
+				UnitType::EXTERNAL => 'external-link',
+				default => match ( null === $unit ? null : $unit->lesson_kind ) {
+					LessonKind::VIDEO => 'play',
+					LessonKind::AUDIO => 'headphones',
+					LessonKind::PDF => 'file-text',
+					default => 'book-open',
+				},
+			};
+		}
+		$icon = (string) rooster_icon(
+			$slug,
+			array(
+				'width'  => 20,
+				'height' => 20,
+			)
+		);
+		if ( '' === $icon ) {
+			return '';
+		}
+		return '' !== $label
+			? '<span class="rooster-lms-outline__icon is-' . esc_attr( $state ) . '" role="img" aria-label="' . esc_attr( $label ) . '">' . $icon . '</span>'
+			: '<span class="rooster-lms-outline__icon" aria-hidden="true">' . $icon . '</span>';
+	}
+
+	private static function section_count( array $items, array $posts, ?array $rows ): string {
+		$count   = 0;
+		$seconds = 0;
+		foreach ( $items as $item ) {
+			if ( ( $posts[ $item->unit_id ] ?? 0 ) <= 0 ) {
+				continue;
+			}
+			++$count;
+			$seconds += (int) ( $rows['seconds'][ $item->unit_id ] ?? 0 );
+		}
+		if ( 0 === $count ) {
+			return '';
+		}
+		/* translators: %s: number of lessons. */
+		$text = sprintf( _n( '%s lesson', '%s lessons', $count, 'rooster-lms' ), Format::number( $count ) );
+		if ( $seconds > 0 ) {
+			/* translators: 1: a section's lessons, e.g. "3 lessons", 2: their length, e.g. "1 h 50 min". */
+			$text = sprintf( __( '%1$s, %2$s', 'rooster-lms' ), $text, LiveMarkup::duration( max( 1, (int) round( $seconds / 60 ) ) ) );
+		}
+		return '<span class="rooster-lms-outline__count">' . esc_html( $text ) . '</span>';
 	}
 
 	private static function buy_button( int $course_id, Item $item, int $user_id, array &$shown ): string {
@@ -364,7 +496,7 @@ final class CourseOutline {
 			return PathMarkup::compact( $path, $lang, 'outline', 'rooster-lms-why-' . $course_id, '', $copy );
 		}
 		$missing = Locks::prerequisites_html( $user_id, $course_id, $lang );
-		return '' === $missing ? '' : '<p class="rooster-lms-notice rooster-lms-outline__prerequisites" data-reason="locked_prerequisite" id="' . esc_attr( 'rooster-lms-why-' . $course_id ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span> ' . $missing . '</p>';
+		return '' === $missing ? '' : '<p class="rooster-lms-outline__prerequisites" data-reason="locked_prerequisite" id="' . esc_attr( 'rooster-lms-why-' . $course_id ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Locked:', 'rooster-lms' ) . ' </span>' . $missing . '</p>';
 	}
 
 	private static function reason( int $user_id, Item $item, AccessReason $reason, string $lang, string $id, string $href ): string {

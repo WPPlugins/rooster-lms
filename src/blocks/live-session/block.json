@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "rooster-lms/live-session",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"title": "Live session",
 	"category": "rooster-lms",
 	"icon": "video-alt2",
-	"description": "One live session with its time in the meeting's zone and the viewer's, a countdown and the Join button; or the viewer's next live session.",
+	"description": "One live session with its time in the meeting's zone and the viewer's, a countdown and the Join button; or the viewer's next live session; or, as a one-line chip, the academy's next public live class.",
 	"keywords": [
 		"live",
 		"zoom",
@@ -27,6 +27,22 @@
 				"next"
 			],
 			"default": "session"
+		},
+		"scope": {
+			"type": "string",
+			"enum": [
+				"mine",
+				"public"
+			],
+			"default": "mine"
+		},
+		"presentation": {
+			"type": "string",
+			"enum": [
+				"card",
+				"chip"
+			],
+			"default": "card"
 		},
 		"coursePost": {
 			"type": "number",

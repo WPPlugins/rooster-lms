@@ -537,3 +537,209 @@
 		white-space: normal;
 	}
 }
+
+// The plain card (cardStyle `plain`; the multi-look demo's Ian, 22 Nov 2026): text only: the date line in the theme's
+// mono face, the title in the heading face in capitals, how and how long, the price at the foot; the whole card the link
+// (its title's link covers it, the focus ring on the card). In equal rows (CourseGrid::card_columns(): all in one row
+// while each card keeps 13.75rem, else the largest divisor of their number, never one alone), on every width: the
+// grid's phone swipe gives way to them. A count under its minimum is pushed out by an addend of factor 1,000,000, as the
+// course grid's (at 1000 a fraction of a pixel short let a count of its own through; rooster-tools-60, 22 Nov 2026).
+.rooster-lms-events.is-card-plain .rooster-lms-events__list.is-counted {
+	--rl-cards-min: 13.75rem;
+	--rl-cards-gap: var(--wp--preset--spacing--4, 16px);
+	// The first track's minimum: five or more ask --rl-cards-min1 (card_columns()), the rest the grid's own.
+	--rl-cards-m1: var(--rl-cards-min1, var(--rl-cards-min));
+	--rl-cards-w1: calc((100% - (var(--rl-cards-c1) - 1) * var(--rl-cards-gap)) / var(--rl-cards-c1));
+	--rl-cards-w2: calc((100% - (var(--rl-cards-c2) - 1) * var(--rl-cards-gap)) / var(--rl-cards-c2));
+	--rl-cards-w3: calc((100% - (var(--rl-cards-c3) - 1) * var(--rl-cards-gap)) / var(--rl-cards-c3));
+	grid-template-columns: repeat(auto-fill, minmax(min(
+		var(--rl-cards-w1) + clamp(0px, (var(--rl-cards-m1) - var(--rl-cards-w1)) * 1000000, 100000px) - 0.1px,
+		var(--rl-cards-w2) + clamp(0px, (var(--rl-cards-min) - var(--rl-cards-w2)) * 1000000, 100000px) - 0.1px,
+		var(--rl-cards-w3) + clamp(0px, (var(--rl-cards-min) - var(--rl-cards-w3)) * 1000000, 100000px) - 0.1px,
+		100% - 0.1px
+	), 1fr));
+	grid-auto-flow: row;
+	grid-auto-columns: auto;
+	gap: var(--rl-cards-gap);
+	> * {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+	overflow: visible;
+	scroll-snap-type: none;
+}
+.rooster-lms-events.is-card-plain .rooster-lms-events__item {
+	max-width: none;
+}
+.rooster-lms-events.is-card-plain .rooster-lms-events__card {
+	position: relative;
+	gap: 0.5rem;
+	padding: 1rem;
+
+	.rooster-lms-events__when,
+	.rooster-lms-events__meta {
+		margin: 0;
+		font-family: var(--wp--preset--font-family--mono, ui-monospace, monospace);
+		font-size: var(--wp--preset--font-size--xs, 0.75rem);
+	}
+
+	.rooster-lms-events__title {
+		margin: 0;
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: var(--wp--preset--font-size--xl, 1.5rem);
+		font-weight: 700;
+		line-height: 1.05;
+		text-transform: uppercase;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+
+	.rooster-lms-events__price {
+		margin: auto 0 0;
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: var(--wp--preset--font-size--lg, 1.125rem);
+		font-weight: 700;
+	}
+}
+.rooster-lms-events.is-card-plain .rooster-lms-events__card.is-linked {
+	.rooster-lms-events__title a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.rooster-lms-events__title a:focus-visible {
+		outline: none;
+	}
+
+	&:has(.rooster-lms-events__title a:focus-visible) {
+		outline: 2px solid var(--wp--preset--color--accent, currentColor);
+		outline-offset: 2px;
+	}
+}
+
+// The paper frame (`cardFrame` paper): a sheet of the look's paper (--rooster-paper, else the browser's page colour)
+// in a 2 px line of the text colour, square; under the pointer inverted (the text colour's ground, the page's words), at
+// once. The cards 1.125rem apart.
+.rooster-lms-events.is-card-plain.is-frame-paper .rooster-lms-events__list.is-counted {
+	--rl-cards-gap: 1.125rem;
+}
+.rooster-lms-events.is-card-plain.is-frame-paper .rooster-lms-events__card {
+	border: 2px solid var(--wp--preset--color--fg, CanvasText);
+	border-radius: 0;
+	background: var(--rooster-paper, Canvas);
+	box-shadow: none;
+	color: var(--wp--preset--color--fg, CanvasText);
+	transition: none;
+
+	&:hover {
+		background: var(--wp--preset--color--fg, CanvasText);
+		color: var(--wp--preset--color--bg, Canvas);
+	}
+
+	&:hover * {
+		color: inherit;
+	}
+}
+
+// The row frame (`cardFrame` row with the plain card; Risto's next dates, the designer's academy-b, 23 Nov 2026): one
+// event a line, the lines one under another whatever the view, a rule of the line colour under each. Its parts in four
+// columns: the date (or a course's days, `joinDays`), the title over its line of words (the teachers, the price and the
+// places), where it happens with its icon, and the action as a text link at the end, above the title's link that covers
+// the line. On a phone the date over the words, then the place and the action. A look's rows (the theme's Ruled rows)
+// draw over these: the parts are classes of their own.
+.rooster-lms-events.is-frame-row .rooster-lms-events__list {
+	grid-template-columns: minmax(0, 1fr);
+	grid-auto-flow: row;
+	grid-auto-columns: auto;
+	gap: 0;
+	overflow: visible;
+	scroll-snap-type: none;
+}
+.rooster-lms-events.is-frame-row .rooster-lms-events__card {
+	display: grid;
+	grid-template-columns: 9rem minmax(0, 1fr) auto auto;
+	column-gap: var(--wp--preset--spacing--4, 1rem);
+	row-gap: var(--wp--preset--spacing--1, 0.25rem);
+	align-items: baseline;
+	padding: var(--wp--preset--spacing--4, 1rem) 0;
+	border: 0;
+	border-block-end: 1px solid var(--wp--preset--color--line, color-mix(in srgb, currentColor 18%, transparent));
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+
+	> * {
+		grid-column: 2;
+		margin: 0;
+	}
+
+	> .rooster-lms-events__when {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		font-variant-numeric: tabular-nums;
+	}
+
+	> .rooster-lms-events__title {
+		grid-row: 1;
+	}
+
+	> .rooster-lms-events__meta {
+		grid-row: 2;
+		color: var(--wp--preset--color--muted, var(--rl-muted-fg));
+	}
+
+	> .rooster-lms-events__delivery {
+		display: inline-flex;
+		grid-column: 3;
+		grid-row: 1 / span 2;
+		align-items: center;
+		gap: var(--wp--preset--spacing--2, 0.5rem);
+	}
+
+	> .rooster-lms-events__action {
+		position: relative;
+		z-index: 1;
+		grid-column: 4;
+		grid-row: 1 / span 2;
+		justify-self: end;
+		white-space: nowrap;
+	}
+
+	// The waiting list's form, open, takes the line's width under it.
+	> .rooster-lms-events__action:has(> .rooster-lms-events__notify[open]) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		justify-self: stretch;
+		white-space: normal;
+	}
+}
+.rooster-lms-events__icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+@media (max-width: 781px) {
+
+	.rooster-lms-events.is-frame-row .rooster-lms-events__card {
+		grid-template-columns: minmax(0, 1fr) auto;
+
+		> :is(.rooster-lms-events__when, .rooster-lms-events__title, .rooster-lms-events__meta) {
+			grid-column: 1 / -1;
+			grid-row: auto;
+		}
+
+		> .rooster-lms-events__delivery {
+			grid-column: 1;
+			grid-row: auto;
+		}
+
+		> .rooster-lms-events__action {
+			grid-column: 2;
+			grid-row: auto;
+		}
+	}
+}

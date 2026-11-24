@@ -24,6 +24,8 @@ final class CatalogueGroups {
 
 	public const PRICES = array( 'paid', 'free', 'members' );
 
+	public const UP_TO = 'upto-';
+
 	public const RATINGS = array( 4, 3, 2, 1 );
 
 	public static function where( CatalogueQuery $q, string $now ): array {
@@ -227,6 +229,11 @@ final class CatalogueGroups {
 		}
 		$any = array();
 		foreach ( $values as $value ) {
+			$cap = self::up_to( $value );
+			if ( null !== $cap ) {
+				$any[] = self::up_to_sql( $cap );
+				continue;
+			}
 			$any[] = match ( $value ) {
 				'paid' => self::sold_sql(),
 				'free' => SqlPart::of( '( NOT ' )->add( self::sold_sql() )->add( SqlPart::of( ' AND c.enrol_policy = %d )', EnrolPolicy::OPEN->value ) ),
@@ -234,6 +241,24 @@ final class CatalogueGroups {
 			};
 		}
 		return SqlPart::of( ' AND ( ' )->add( SqlPart::join( ' OR ', $any ) )->add( ' )' );
+	}
+
+	private static function up_to_sql( int $cap ): SqlPart {
+		$free = SqlPart::of( '( NOT ' )->add( self::sold_sql() )->add( SqlPart::of( ' AND c.enrol_policy = %d )', EnrolPolicy::OPEN->value ) );
+		if ( ! function_exists( 'WC' ) ) {
+			return $free;
+		}
+		global $wpdb;
+		return SqlPart::of( '( ' )->add( $free )->add(
+			SqlPart::of(
+				' OR EXISTS ( SELECT 1 FROM %i su JOIN %i pl ON pl.product_id = IF( su.variation_id > 0, su.variation_id, su.product_id ) WHERE su.target_type = %d AND su.target_id = c.id AND su.state = %d AND pl.min_price <= %d ) )',
+				Db::table( 'offers' ),
+				$wpdb->prefix . 'wc_product_meta_lookup',
+				OfferTarget::COURSE->value,
+				OfferState::ACTIVE->value,
+				$cap
+			)
+		);
 	}
 
 	private static function sold_sql(): SqlPart {
@@ -307,7 +332,17 @@ final class CatalogueGroups {
 	}
 
 	private static function prices( array $values ): array {
-		return array_values( array_intersect( self::PRICES, array_map( 'strval', $values ) ) );
+		return self::price_values( $values );
+	}
+
+	public static function price_values( array $values ): array {
+		$values = array_map( 'strval', array_filter( $values, 'is_scalar' ) );
+		$limits = array_values( array_unique( array_filter( $values, static fn( string $v ): bool => null !== self::up_to( $v ) ) ) );
+		return array_merge( array_values( array_intersect( self::PRICES, $values ) ), $limits );
+	}
+
+	public static function up_to( string $value ): ?int {
+		return 1 === preg_match( '/^' . preg_quote( self::UP_TO, '/' ) . '(\d{1,7})$/', $value, $m ) ? (int) $m[1] : null;
 	}
 
 	private static function ids( array $ids ): array {

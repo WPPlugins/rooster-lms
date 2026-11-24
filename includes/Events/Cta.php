@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Cta {
 
-	public static function choose( Event $e, array $post, int $user_id, EventOffers $offers, \DateTimeImmutable $now, string $style, string $back, bool $row = false ): array {
+	public static function choose( Event $e, array $post, int $user_id, EventOffers $offers, \DateTimeImmutable $now, string $style, string $back, bool $row = false, bool $short = false ): array {
 		$page  = (string) ( $post['url'] ?? '' );
 		$title = $row ? (string) ( $post['title'] ?? '' ) : '';
 		$state = $e->occurrence->live_state( $e->session->join_before_min, $now );
@@ -29,14 +29,15 @@ final class Cta {
 		if ( '' !== $rsvp ) {
 			return self::out( 'rsvp', self::link( __( 'Your RSVP', 'rooster-lms' ), $rsvp, 'primary', $style, $title ) );
 		}
-		$buy  = $e->open ? $offers->button( $e, $user_id ) : '';
-		$wait = $row && 0 === $e->places_left ? __( 'Join the waiting list', 'rooster-lms' ) : '';
+		$buy   = $e->open ? $offers->button( $e, $user_id ) : '';
+		$queue = $short ? __( 'Waiting list', 'rooster-lms' ) : __( 'Join the waiting list', 'rooster-lms' );
+		$wait  = $row && 0 === $e->places_left ? $queue : '';
 		if ( '' !== $buy && $row ) {
 			$href = self::href( $buy );
 			if ( '' !== $href ) {
 				return self::out( 'buy', self::link( __( 'Book a place', 'rooster-lms' ), $href, 'primary', 'link', $title ) );
 			}
-			$wait = __( 'Join the waiting list', 'rooster-lms' );
+			$wait = $queue;
 		} elseif ( '' !== $buy ) {
 			return self::out( 'buy', wp_kses_post( $buy ) );
 		}

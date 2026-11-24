@@ -140,7 +140,7 @@ final class GuestClaim {
 				return $html . '<p>' . esc_html(
 					/* translators: %d: number of orders. */
 					sprintf( _n( 'Done: %d order was added to your account.', 'Done: %d orders were added to your account.', $attached, 'rooster-lms' ), $attached )
-				) . '</p><p><a href="' . esc_url( wp_login_url() ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>';
+				) . '</p><p><a href="' . esc_url( \RoosterLMS\Account\AccountUrls::login_url() ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>';
 		}
 	}
 

@@ -12,7 +12,10 @@ use RoosterLMS\Data\SqlPart;
 use RoosterLMS\Data\Transaction;
 use RoosterLMS\Domain\Services;
 use RoosterLMS\Enrolment\EnrolmentStatus;
+use RoosterLMS\I18n\Names;
 use RoosterLMS\I18n\Providers;
+use RoosterLMS\I18n\TextObject;
+use RoosterLMS\I18n\Words;
 use RoosterLMS\I18n\Switcher;
 use RoosterLMS\Progress\ProgressStatus;
 
@@ -101,6 +104,10 @@ final class CourseCatalogue {
 		$now    = Transaction::now();
 		$soon   = self::upcoming_sql( $now );
 		$where = $listed->add( $q->enrolled_only ? SqlPart::of( ' AND ' )->add( $visibility->enrolled_sql( $viewer, SqlPart::of( '%i', 'c' ) ) ) : SqlPart::of( '' ) )->add( ( $q->saved_only ? ' AND wl.course_id IS NOT NULL' : '' ) )->add( self::search_sql( $search, $lang, $default ) );
+		$chosen = array_values( array_unique( array_filter( array_map( 'intval', $q->course_ids ), static fn( int $id ): bool => $id > 0 ) ) );
+		if ( array() !== $chosen ) {
+			$where = $where->add( SqlPart::of( ' AND c.id IN (' . implode( ',', array_fill( 0, count( $chosen ), '%d' ) ) . ')', $chosen ) );
+		}
 		$scope = $base->add( $where );
 		$parts    = CatalogueGroups::where( $q, $now );
 		$f_groups = SqlPart::join( '', array_values( $parts ) );
@@ -114,7 +121,7 @@ final class CourseCatalogue {
 		};
 		$no_level = $scope->add( $f_cat )->add( $f_avail )->add( $f_groups );
 		$from     = $no_level->add( $f_level );
-		$by_facets = $q->enrolled_only || $q->saved_only || array() !== $level_ids || '' !== $q->availability || array() !== $search || CatalogueGroups::chosen( $q );
+		$by_facets = $q->enrolled_only || $q->saved_only || array() !== $level_ids || '' !== $q->availability || array() !== $search || CatalogueGroups::chosen( $q ) || array() !== $chosen;
 		$by_rows   = $by_facets || ! $f_cat->is_empty();
 		$post     = $lang === $default ? SqlPart::of( 'COALESCE(pl.ID, ph.ID, ' )->add( self::any_post_sql( 'ID' ) )->add( ')' ) : SqlPart::of( 'COALESCE(pl.ID, pd.ID, ph.ID, ' )->add( self::any_post_sql( 'ID' ) )->add( ')' );
 		$order_by = match ( $order ) {
@@ -128,6 +135,9 @@ final class CourseCatalogue {
 			'rating' => SqlPart::of( 'ORDER BY COALESCE(cs.rating_avg, 0) DESC, COALESCE(cs.rating_count, 0) DESC, c.id DESC' ),
 			default => SqlPart::of( 'ORDER BY c.id DESC' ),
 		};
+		if ( array() !== $chosen ) {
+			$order_by = SqlPart::of( 'ORDER BY FIELD(c.id, ' . implode( ',', array_fill( 0, count( $chosen ), '%d' ) ) . ')', $chosen );
+		}
 		$select = SqlPart::of( 'SELECT c.id, c.state AS rl_state, c.prereq_count, ' )->add( $post )->add( ' AS post_id' . ( $with_stats ? ', cs.learners' : '' ) . ', c.level_id, c.is_featured, c.badge_from, c.badge_until, cs.rating_avg, cs.rating_count, cb.id AS badge_id, cb.slug AS badge_slug, cb.label AS badge_label, cb.color AS badge_color, cb.icon AS badge_icon' . ', c.duration_label, c.code, ' )->add( $soon )->add( ' AS soon, ' )->add( self::lessons_sql() )->add( ' AS lessons, ' )->add( self::category_name_sql( $lang, $default ) )->add( ' AS cat_name' . ', c.enrol_policy, ' )->add( self::offer_sql() )->add( ' AS offer_product' . ( $user_id > 0 ? ', wl.course_id AS saved' : '' ) . ' ' );
 		$rows_from = $from;
 		if ( $user_id > 0 ) {
@@ -226,6 +236,15 @@ final class CourseCatalogue {
 		if ( array() !== $thumbs ) {
 			_prime_post_caches( $thumbs, false, true );
 		}
+		$lengths = array();
+		foreach ( $rows as $row ) {
+			if ( '' !== (string) ( $row['duration_label'] ?? '' ) ) {
+				$lengths[ (int) $row['id'] ] = array( 'duration_label' => (string) $row['duration_label'] );
+			}
+		}
+		if ( array() !== $lengths ) {
+			$lengths = Services::strings()->get_many_fields( TextObject::COURSE, $lengths, Names::display_language() );
+		}
 		$out = array();
 		foreach ( $rows as $row ) {
 			$course_id = (int) $row['id'];
@@ -252,7 +271,7 @@ final class CourseCatalogue {
 				(int) ( $row['rating_count'] ?? 0 ),
 				$user_id > 0 ? null !== ( $row['saved'] ?? null ) : null,
 				null === ( $row['cat_name'] ?? null ) ? '' : wp_specialchars_decode( (string) $row['cat_name'], ENT_QUOTES ),
-				(string) ( $row['duration_label'] ?? '' ),
+				(string) ( $lengths[ $course_id ]['duration_label'] ?? ( $row['duration_label'] ?? '' ) ),
 				(int) ( $row['lessons'] ?? 0 ),
 				1 === (int) ( $row['soon'] ?? 0 ),
 				(int) ( $row['enrol_policy'] ?? 0 ),
@@ -538,6 +557,6 @@ final class CourseCatalogue {
 		if ( '' !== trim( $post->post_excerpt ) ) {
 			return wp_strip_all_tags( $post->post_excerpt );
 		}
-		return wp_trim_words( wp_strip_all_tags( excerpt_remove_blocks( strip_shortcodes( $post->post_content ) ) ), 30 );
+		return Words::whole_sentences( wp_strip_all_tags( excerpt_remove_blocks( strip_shortcodes( $post->post_content ) ) ), 30 );
 	}
 }

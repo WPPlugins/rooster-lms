@@ -31,10 +31,25 @@ final class AccountInvitations {
 			30,
 			static fn(): bool => InvitationService::used(),
 			self::render( ... ),
-			null,
+			self::awaiting( ... ),
 			'megaphone'
 		);
 		return $sections;
+	}
+
+	public static function awaiting( AccountViewer $viewer ): int {
+		$now = Clock::now();
+		$n   = 0;
+		foreach ( InvitationRepository::for_user( $viewer->id() ) as $row ) {
+			if ( RsvpAnswer::NONE->value !== (int) $row['answer'] || array() === RsvpAnswer::offered( (int) $row['rsvp'] ) ) {
+				continue;
+			}
+			$closes = RsvpService::closes_at_row( $row );
+			if ( '' === $closes || $closes >= $now ) {
+				++$n;
+			}
+		}
+		return $n;
 	}
 
 	public static function render( AccountViewer $viewer ): string {

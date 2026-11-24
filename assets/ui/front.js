@@ -538,6 +538,207 @@
 	// ── Account ────────────────────────────────────────────────────────────
 
 	/**
+	 * Moves the focus through links with the arrows (down and up wrap), Home and End.
+	 *
+	 * @param {Event}     event Keydown.
+	 * @param {Element[]} links The links, in order.
+	 * @return {boolean} Whether the key moved the focus.
+	 */
+	function arrowLinks( event, links ) {
+		const at = links.indexOf( root.document.activeElement );
+		let next = -1;
+		if ( event.key === 'ArrowDown' ) {
+			next = at < 0 ? 0 : ( at + 1 ) % links.length;
+		} else if ( event.key === 'ArrowUp' ) {
+			next = at <= 0 ? links.length - 1 : at - 1;
+		} else if ( event.key === 'Home' ) {
+			next = 0;
+		} else if ( event.key === 'End' ) {
+			next = links.length - 1;
+		}
+		if ( next < 0 || ! links[ next ] ) {
+			return false;
+		}
+		event.preventDefault();
+		links[ next ].focus();
+		return true;
+	}
+
+	/**
+	 * The account menu's panel (a computer; Account\AccountMenu): it hangs from the header's lower edge, its end at the
+	 * button's, measured on opening (nothing on page load). The button says aria-expanded; Escape closes and the focus
+	 * goes back to the button; a click outside closes; the arrows move through every link.
+	 *
+	 * @param {Element} el     The widget.
+	 * @param {Element} button The button.
+	 * @param {Element} menu   The panel.
+	 * @return {Object} Controls for tests.
+	 */
+	function initPanel( el, button, menu ) {
+		function place() {
+			const box = el.getBoundingClientRect();
+			const cap = button.getBoundingClientRect();
+			const header =
+				button.closest( '.rooster-header' ) ||
+				button.closest( 'header, [role="banner"]' );
+			const edge = header
+				? header.getBoundingClientRect().bottom
+				: cap.bottom + 8;
+			let end = Math.round( box.right - cap.right );
+			menu.style.setProperty(
+				'--rl-umenu-top',
+				Math.round( edge - box.top ) + 'px'
+			);
+			menu.style.setProperty( '--rl-umenu-end', end + 'px' );
+			menu.style.setProperty(
+				'--rl-umenu-room',
+				Math.max( 240, Math.round( root.innerHeight - edge - 16 ) ) +
+					'px'
+			);
+			// Inside the window: a panel wider than the room before the button moves toward the end (16 px margins).
+			const left = menu.getBoundingClientRect().left;
+			if ( left < 16 ) {
+				end -= Math.ceil( 16 - left );
+				menu.style.setProperty( '--rl-umenu-end', end + 'px' );
+			}
+		}
+		const setOpen = ( open, focusButton ) => {
+			menu.hidden = ! open;
+			button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+			if ( open ) {
+				place();
+				const first = menu.querySelector( 'a[href]' );
+				if ( first ) {
+					first.focus();
+				}
+			} else if ( focusButton ) {
+				button.focus();
+			}
+		};
+		button.addEventListener( 'click', () => setOpen( menu.hidden, false ) );
+		el.addEventListener( 'keydown', ( event ) => {
+			if ( menu.hidden ) {
+				return;
+			}
+			if ( event.key === 'Escape' ) {
+				setOpen( false, true );
+				return;
+			}
+			arrowLinks(
+				event,
+				Array.prototype.slice.call( menu.querySelectorAll( 'a[href]' ) )
+			);
+		} );
+		onOutsideClick( el, () => {
+			if ( ! menu.hidden ) {
+				setOpen( false, false );
+			}
+		} );
+		return {
+			open: () => setOpen( true ),
+			close: () => setOpen( false ),
+		};
+	}
+
+	/**
+	 * The account menu's sheet (a phone): a modal dialog (FB5): the focus moves inside on opening and stays there,
+	 * Escape and the Close button close it, the focus returns to the button. Its tabs (one per area) follow the tab
+	 * pattern: a click or the arrows choose, the chosen area shows.
+	 *
+	 * @param {Element}           button The button.
+	 * @param {HTMLDialogElement} menu   The sheet.
+	 * @return {Object} Controls for tests.
+	 */
+	function initSheet( button, menu ) {
+		const tabs = Array.prototype.slice.call(
+			menu.querySelectorAll( '[role="tab"]' )
+		);
+		function choose( tab, focus ) {
+			tabs.forEach( ( one ) => {
+				const on = one === tab;
+				one.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+				one.tabIndex = on ? 0 : -1;
+				const area = root.document.getElementById(
+					one.getAttribute( 'aria-controls' )
+				);
+				if ( area ) {
+					area.hidden = ! on;
+				}
+			} );
+			if ( focus ) {
+				tab.focus();
+			}
+		}
+		function open() {
+			if ( menu.open ) {
+				return;
+			}
+			if ( typeof menu.showModal === 'function' ) {
+				menu.showModal();
+			} else {
+				menu.setAttribute( 'open', '' );
+			}
+			button.setAttribute( 'aria-expanded', 'true' );
+		}
+		function done() {
+			button.setAttribute( 'aria-expanded', 'false' );
+			button.focus();
+		}
+		function close() {
+			if ( typeof menu.close === 'function' ) {
+				menu.close();
+			} else {
+				menu.removeAttribute( 'open' );
+				done();
+			}
+		}
+		button.addEventListener( 'click', () =>
+			menu.open ? close() : open()
+		);
+		menu.addEventListener( 'close', done );
+		menu.addEventListener( 'click', ( event ) => {
+			const target = event.target;
+			if ( ! target || ! target.closest ) {
+				return;
+			}
+			if ( target.closest( '[data-rl-close]' ) ) {
+				close();
+				return;
+			}
+			const tab = target.closest( '[role="tab"]' );
+			if ( tab ) {
+				choose( tab, false );
+			}
+		} );
+		menu.addEventListener( 'keydown', ( event ) => {
+			const at = tabs.indexOf( root.document.activeElement );
+			if ( at >= 0 ) {
+				const step = { ArrowRight: 1, ArrowLeft: -1 }[ event.key ];
+				let next = -1;
+				if ( step ) {
+					next = ( at + step + tabs.length ) % tabs.length;
+				} else if ( event.key === 'Home' ) {
+					next = 0;
+				} else if ( event.key === 'End' ) {
+					next = tabs.length - 1;
+				}
+				if ( next >= 0 ) {
+					event.preventDefault();
+					choose( tabs[ next ], true );
+				}
+				return;
+			}
+			const links = Array.prototype.slice
+				.call( menu.querySelectorAll( 'a[href]' ) )
+				.filter( ( a ) => ! a.closest( '[hidden]' ) );
+			if ( links.indexOf( root.document.activeElement ) >= 0 ) {
+				arrowLinks( event, links );
+			}
+		} );
+		return { open, close, choose };
+	}
+
+	/**
 	 * Sets up one account widget.
 	 *
 	 * @param {Element} el The widget (data-rl-account).
@@ -546,66 +747,13 @@
 	function initAccount( el ) {
 		const button = el.querySelector( '.rooster-lms-account__button' );
 		if ( el.getAttribute( 'data-rl-account' ) === 'member' ) {
-			const menu = el.querySelector( '.rooster-lms-account__menu' );
-			const setOpen = ( open, focusButton ) => {
-				if ( open ) {
-					// Phones place the panel against the viewport, under the button (front-account-open.css).
-					menu.style.setProperty(
-						'--rl-account-top',
-						Math.round( button.getBoundingClientRect().bottom + 8 ) + 'px'
-					);
-				}
-				menu.hidden = ! open;
-				button.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-				if ( open ) {
-					const first = menu.querySelector( 'a' );
-					if ( first ) {
-						first.focus();
-					}
-				} else if ( focusButton ) {
-					button.focus();
-				}
-			};
-			button.addEventListener( 'click', () =>
-				setOpen( menu.hidden, false )
-			);
-			el.addEventListener( 'keydown', ( event ) => {
-				if ( menu.hidden ) {
-					return;
-				}
-				if ( event.key === 'Escape' ) {
-					setOpen( false, true );
-					return;
-				}
-				// The dropdown's links (A5-D11): arrows move through every panel, Home and End jump.
-				const links = Array.prototype.slice.call(
-					menu.querySelectorAll( 'a[href]' )
-				);
-				const at = links.indexOf( root.document.activeElement );
-				let next = -1;
-				if ( event.key === 'ArrowDown' ) {
-					next = at < 0 ? 0 : ( at + 1 ) % links.length;
-				} else if ( event.key === 'ArrowUp' ) {
-					next = at <= 0 ? links.length - 1 : at - 1;
-				} else if ( event.key === 'Home' ) {
-					next = 0;
-				} else if ( event.key === 'End' ) {
-					next = links.length - 1;
-				}
-				if ( next >= 0 && links[ next ] ) {
-					event.preventDefault();
-					links[ next ].focus();
-				}
-			} );
-			onOutsideClick( el, () => {
-				if ( ! menu.hidden ) {
-					setOpen( false, false );
-				}
-			} );
-			return {
-				open: () => setOpen( true ),
-				close: () => setOpen( false ),
-			};
+			const menu = el.querySelector( '[data-rl-umenu]' );
+			if ( ! button || ! menu ) {
+				return {};
+			}
+			return menu.getAttribute( 'data-rl-umenu' ) === 'sheet'
+				? initSheet( button, menu )
+				: initPanel( el, button, menu );
 		}
 		const dialog =
 			el.querySelector( 'dialog[data-rl-dialog="login"]' ) ||

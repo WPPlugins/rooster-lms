@@ -115,7 +115,7 @@ final class EnrolButton {
 		);
 		switch ( $state ) {
 			case 'guest':
-				$body = '<a class="rooster-lms-button wp-element-button" href="' . esc_url( wp_login_url( Request::url() ) ) . '">'
+				$body = '<a class="rooster-lms-button wp-element-button" href="' . esc_url( \RoosterLMS\Account\AccountUrls::login_url( Request::url() ) ) . '">'
 					. esc_html( self::label( $attributes['enrolLabel'], __( 'Log in to enrol', 'rooster-lms' ) ) ) . '</a>'
 					. PathMarkup::guest( $course_id );
 				break;
@@ -186,7 +186,7 @@ final class EnrolButton {
 		$path = Services::prerequisite_paths()->for_course( $user_id, $course_id, $lang );
 		if ( ! PathMarkup::has_full( $path ) ) {
 			$text = Locks::prerequisites_html( $user_id, $course_id, $lang );
-			return '<p class="rooster-lms-prerequisite"><span class="rooster-lms-lock" aria-hidden="true"></span> '
+			return '<p class="rooster-lms-prerequisite"><span class="rooster-lms-lock" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Locked:', 'rooster-lms' ) . ' </span>'
 				. ( '' !== $text ? $text : esc_html__( 'Complete the required courses first.', 'rooster-lms' ) ) . '</p>';
 		}
 		$label = Learner::is_enrolled( $user_id, $course_id )
@@ -194,19 +194,19 @@ final class EnrolButton {
 			: self::label( (string) $attributes['enrolLabel'], __( 'Enrol now', 'rooster-lms' ) );
 		if ( PathMarkup::rendered( $course_id ) ) {
 			$id = PathMarkup::note_id( $course_id );
-			return self::disabled( $label, $id ) . '<p class="rooster-lms-prerequisite" id="' . esc_attr( $id ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span> '
+			return self::disabled( $label, $id ) . '<p class="rooster-lms-prerequisite" id="' . esc_attr( $id ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Locked:', 'rooster-lms' ) . ' </span>'
 				. PathMarkup::sentence( $path ) . ' <a class="rooster-lms-why__link" href="#' . esc_attr( 'rooster-lms-path-' . $course_id ) . '">' . esc_html__( 'How to unlock this course', 'rooster-lms' ) . '</a></p>';
 		}
 		return self::disabled( $label, 'rooster-lms-path-' . $course_id . '-summary' ) . PathMarkup::full( $path, $lang );
 	}
 
 	private static function disabled( string $label, string $describedby ): string {
-		return '<button type="button" class="rooster-lms-button is-disabled" aria-disabled="true" aria-describedby="' . esc_attr( $describedby ) . '">' . esc_html( $label ) . '</button>';
+		return '<button type="button" class="rooster-lms-button wp-element-button is-disabled" aria-disabled="true" aria-describedby="' . esc_attr( $describedby ) . '">' . esc_html( $label ) . '</button>';
 	}
 
 	private static function link( string $url, string $label ): string {
 		if ( '' === $url ) {
-			return '<span class="rooster-lms-button is-disabled">' . esc_html( $label ) . '</span>';
+			return '<span class="rooster-lms-button wp-element-button is-disabled">' . esc_html( $label ) . '</span>';
 		}
 		return '<a class="rooster-lms-button wp-element-button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 	}

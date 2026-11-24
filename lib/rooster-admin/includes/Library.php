@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.101.0';
+	public const VERSION = '0.103.1';
 
 	public const HANDLE = 'rooster-admin-chrome';
 
@@ -448,6 +448,22 @@ final class Library {
 				'strategy'  => 'defer',
 			)
 		);
+		foreach ( array( 'tab-panels' => array( self::HANDLE ), 'chips' => array( self::HANDLE ), 'schema-form' => array( self::HANDLE, 'rooster-admin-tab-panels', 'rooster-admin-chips' ), 'repeater' => array( self::HANDLE ) ) as $part => $deps ) {
+			wp_register_style( 'rooster-admin-' . $part, self::asset( 'assets/' . $part . self::suffix() . '.css' ), array( self::HANDLE ), self::VERSION );
+			wp_register_script(
+				'rooster-admin-' . $part,
+				self::asset( 'assets/' . $part . self::suffix() . '.js' ),
+				$deps,
+				self::VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
+		wp_add_inline_script( 'rooster-admin-tab-panels', 'window.roosterAdminTabsL10n = ' . wp_json_encode( array( 'attention' => __( 'needs attention', 'rooster-lms' ) ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		wp_add_inline_script( 'rooster-admin-chips', 'window.roosterAdminChipsL10n = ' . wp_json_encode( self::chips_words(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+		wp_add_inline_script( 'rooster-admin-schema-form', 'window.roosterAdminSchemaFormL10n = ' . wp_json_encode( self::schema_form_words(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
 		require_once dirname( __DIR__ ) . '/table-engine.php';
 		wp_add_inline_script( 'rooster-admin-table-edit', 'window.roosterTableEditLabels = ' . wp_json_encode( rooster_table_edit_labels() ) . ';', 'before' );
 		wp_add_inline_script( Filters::HANDLE, 'window.roosterTableFiltersConf = ' . wp_json_encode( rooster_table_filters_conf() ) . ';', 'before' );
@@ -498,6 +514,58 @@ final class Library {
 			self::$board_words = true;
 			wp_add_inline_script( 'rooster-admin-board', 'window.roosterAdminBoardWords = ' . wp_json_encode( Chrome::board_words() ) . ';', 'before' );
 		}
+	}
+
+	public static function part( string $part ): void {
+		if ( ! in_array( $part, array( 'tab-panels', 'chips', 'schema-form', 'repeater' ), true ) || ! self::island_style() ) {
+			return;
+		}
+		wp_enqueue_script( 'rooster-admin-' . $part );
+		wp_enqueue_style( 'rooster-admin-' . $part );
+	}
+
+	public static function schema_form_assets( array $icons = array() ): void {
+		if ( ! self::island_style() ) {
+			return;
+		}
+		States::enqueue();
+		foreach ( array( 'tab-panels', 'chips', 'schema-form' ) as $part ) {
+			self::part( $part );
+		}
+		Icons::need( array_merge( array( 'chevron-down', 'x', 'circle-alert', 'braces' ), $icons ) );
+	}
+
+	public static function chips_words(): array {
+		return array(
+			/* translators: %s: the value a chip holds. */
+			'remove'  => __( 'Remove %s', 'rooster-lms' ),
+			/* translators: %s: the values added, joined by commas. */
+			'added'   => __( 'Added %s', 'rooster-lms' ),
+			/* translators: %s: the value removed. */
+			'removed' => __( 'Removed %s', 'rooster-lms' ),
+			/* translators: %s: the value that is already a chip. */
+			'already' => __( 'Already in the list: %s', 'rooster-lms' ),
+			/* translators: 1: the most chips allowed, 2: what they are, in the plural ("keywords"). */
+			'upTo'    => __( 'Up to %1$d %2$s', 'rooster-lms' ),
+			'item'    => __( 'item', 'rooster-lms' ),
+			'items'   => __( 'items', 'rooster-lms' ),
+		);
+	}
+
+	public static function schema_form_words(): array {
+		return array(
+			'none'         => __( '—', 'rooster-lms' ),
+			/* translators: %d: an item's place in its list, from 1. */
+			'item'         => __( 'item %d', 'rooster-lms' ),
+			'hasError'     => __( 'has an error', 'rooster-lms' ),
+			/* translators: %s: the parser's message. */
+			'notJson'      => __( 'Not valid JSON: %s', 'rooster-lms' ),
+			'unsaved'      => __( 'Unsaved', 'rooster-lms' ),
+			'discardTitle' => __( 'Discard the changes?', 'rooster-lms' ),
+			'discardBody'  => __( 'The changes you made are not saved.', 'rooster-lms' ),
+			'discard'      => __( 'Discard changes', 'rooster-lms' ),
+			'keep'         => __( 'Keep editing', 'rooster-lms' ),
+		);
 	}
 
 	public static function picker_assets(): void {

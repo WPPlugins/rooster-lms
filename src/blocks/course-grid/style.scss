@@ -59,14 +59,13 @@
 	}
 }
 
+// The course's text whole, in every card: never clamped at a number of lines (rooster-admin-d1, 22 Nov 2026: «use the
+// course's short description, never a cut excerpt»; the owner's rule, no ellipsis mid-sentence). The server keeps it
+// short by whole sentences (Words::whole_sentences()).
 .rooster-lms-card__excerpt {
-	display: -webkit-box;
 	margin: 0;
-	overflow: hidden;
 	color: var(--rl-muted-fg, #71717a);
 	font-size: var(--rl-text-sm, 13px);
-	-webkit-line-clamp: 3;
-	-webkit-box-orient: vertical;
 }
 
 .rooster-lms-card__learners {
@@ -75,13 +74,12 @@
 	font-size: var(--rl-text-xs, 12px);
 }
 
+// The lock line's look is the shared recipe (shared/_lock.scss); here its place: at the card's foot, above the
+// whole-card link.
 .rooster-lms-card__lock {
+	position: relative;
+	z-index: 1;
 	margin-top: auto;
-	padding: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
-	border-inline-start: 3px solid var(--rl-warning, #facc15);
-	border-radius: var(--rl-radius-sm, 0.25rem);
-	background: var(--rl-warning-soft, #fef9c3);
-	color: var(--rl-warning-soft-fg, #854d0e);
 }
 
 // The pills start at the grid's left edge: two classes outrank theme list
@@ -511,14 +509,10 @@
 	}
 
 	.rooster-lms-card__summary-text {
-		display: -webkit-box;
 		margin: 0;
-		overflow: hidden;
 		color: var(--rl-muted-fg, #71717a);
 		font-size: var(--rl-text-sm, 14px);
 		line-height: 1.5;
-		-webkit-line-clamp: 4;
-		-webkit-box-orient: vertical;
 	}
 
 	.rooster-lms-card__summary-cta {
@@ -948,7 +942,7 @@
 	padding: var(--rl-space-5, 20px);
 	border: 0;
 	background: var(--rl-card-overlay-bg, #1e2a52);
-	color: #fff;
+	color: var(--rl-card-overlay-ink, #fff);
 	isolation: isolate;
 	--rl-shade: var(--rl-card-overlay-shade, rgb(12 22 48 / 92%));
 
@@ -982,7 +976,7 @@
 
 		a,
 		a:visited {
-			color: #fff;
+			color: var(--rl-card-overlay-ink, #fff);
 		}
 	}
 
@@ -991,11 +985,7 @@
 	.rooster-lms-card__learners,
 	.rooster-lms-card__instructor
 ) {
-		color: rgb(255 255 255 / 82%);
-	}
-
-	.rooster-lms-card__excerpt {
-		-webkit-line-clamp: 2;
+		color: color-mix(in srgb, var(--rl-card-overlay-ink, #fff) 82%, transparent);
 	}
 }
 
@@ -1034,13 +1024,7 @@
 		line-height: 1.25;
 	}
 
-	// A grid item is blockified: the excerpt's `display: -webkit-box` becomes a block whose row is sized by the
-	// clamp alone, so its text ran under the progress bar (owner 2026-10-19, the academy's home slider). The whole
-	// excerpt shows here (the slide has the room); the clamp stays on the grid cards.
 	.rooster-lms-card__excerpt {
-		display: block;
-		overflow: visible;
-		-webkit-line-clamp: unset;
 		font-size: var(--rl-text-base, 15px);
 		line-height: 1.5;
 	}
@@ -1134,5 +1118,514 @@
 
 	.rooster-lms-course-grid.has-filters-toggle:not(.is-filters-open) > .rooster-lms-catalogue-panel:not(:target) {
 		display: none;
+	}
+}
+
+// Plain cards (cardStyle `plain`; the multi-look demo's Hilma, 21 Nov 2026, the designer's course cards): text only,
+// on a faint ground of the palette's lightest colour over the section, a hairline of the text colour, the theme's card
+// corners; the meta line, the title upright in the heading face, the excerpt, and the price with «Start course» at the
+// foot. The grid as many as fit at 230 px.
+.rooster-lms-course-grid.is-card-plain .rooster-lms-course-grid__list {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.375rem), 1fr));
+	gap: var(--wp--preset--spacing--4, 16px);
+}
+.rooster-lms-course-grid.is-card-plain .rooster-lms-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	padding: 1.375rem;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--fg, currentColor) 18%, transparent);
+	border-radius: var(--wp--custom--rooster--shape--card, var(--rl-radius-lg, 10px));
+	background: color-mix(in srgb, var(--wp--preset--color--neutral-50, var(--wp--preset--color--bg, Canvas)) 55%, transparent);
+	box-shadow: none;
+	color: var(--wp--preset--color--fg, currentColor);
+
+	.rooster-lms-card__meta-line {
+		margin: 0;
+		color: var(--wp--preset--color--muted, currentColor);
+		font-size: var(--wp--preset--font-size--xs, 0.8125rem);
+	}
+
+	.rooster-lms-card__title {
+		margin: 0;
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: var(--wp--preset--font-size--xl, 1.625rem);
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1.1;
+
+		a {
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+
+	.rooster-lms-card__excerpt {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--sm, 0.90625rem);
+		line-height: 1.5;
+	}
+
+	.rooster-lms-card__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		margin-top: auto;
+		padding-top: 0.5rem;
+		font-size: var(--wp--preset--font-size--sm, 0.9375rem);
+	}
+
+	.rooster-lms-card__price {
+		font-weight: 600;
+	}
+
+	.rooster-lms-card__start {
+		color: inherit;
+		font-weight: 500;
+		text-decoration: underline;
+	}
+}
+
+// The plain card's options (the multi-look demo's Sebastian, 22 Nov 2026), each off by default so Hilma's card stays as
+// it is: the kicker above the title (the theme's mono face, small spaced capitals; the first and the last in the accent
+// with `kickerAccent` ends), the meta line after the title (italic, the text's colour), a course that opens later saying
+// so, the whole card a link where «Start course» is left out (its title's link covers it, the focus ring on the card).
+.rooster-lms-course-grid.is-card-plain .rooster-lms-card {
+	.rooster-lms-card__kicker {
+		margin: 0;
+		color: var(--wp--preset--color--fg, currentColor);
+		font-family: var(--wp--preset--font-family--mono, ui-monospace, monospace);
+		font-size: var(--wp--preset--font-size--xs, 0.75rem);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.rooster-lms-card__kicker.is-accent {
+		color: var(--wp--preset--color--accent-text, currentColor);
+	}
+
+	.rooster-lms-card__soon {
+		margin: 0;
+		color: var(--wp--preset--color--accent-text, currentColor);
+		font-size: var(--wp--preset--font-size--xs, 0.8125rem);
+	}
+}
+.rooster-lms-course-grid.is-card-plain.is-meta-after .rooster-lms-card .rooster-lms-card__meta-line {
+	color: var(--wp--preset--color--fg, currentColor);
+	font-size: var(--wp--preset--font-size--md, 1rem);
+	font-style: italic;
+}
+
+// `metaPlace` end (Corridor, 24 Nov 2026): the length and the certificate after the excerpt, in the words' colour, at the
+// card's foot with the price and the action under it (the look draws the rest).
+.rooster-lms-course-grid.is-card-plain.is-meta-end .rooster-lms-card .rooster-lms-card__meta-end {
+	margin-top: auto;
+	color: var(--wp--preset--color--fg, currentColor);
+	font-size: var(--wp--preset--font-size--sm, 0.875rem);
+}
+.rooster-lms-course-grid.is-card-plain.is-meta-end .rooster-lms-card .rooster-lms-card__meta-end + .rooster-lms-card__foot {
+	margin-top: 0;
+}
+.rooster-lms-course-grid.is-card-plain .rooster-lms-card.is-linked {
+	position: relative;
+
+	.rooster-lms-card__title a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.rooster-lms-card__title a:focus-visible {
+		outline: none;
+	}
+
+	&:has(.rooster-lms-card__title a:focus-visible) {
+		outline: 2px solid var(--wp--preset--color--accent, currentColor);
+		outline-offset: 2px;
+	}
+}
+
+// Equal rows (CourseGrid::card_columns(); Rooster One's counted grid): all in one row while each card keeps its
+// minimum, else the largest divisor of their number that keeps the rows equal, else one a row: five are five or one,
+// never four and one. A count whose track is under the minimum is pushed out of the min() by a large addend (its factor 1,000,000: at 1000 a
+// count a fraction of a pixel short was pushed out by too little and auto-fill made a count of its own, five as 2 + 2 + 1
+// in a 1–2 px band under a threshold; rooster-tools-60, 22 Nov 2026). Five or
+// more try one row at --rl-cards-min1 (card_columns(): --rl-cards-min-many, 10.625rem, about 170 px; rooster-admin-d1,
+// 22 Nov 2026, Sebastian's courses and Ian's events at 1024: five in a row, not one a row).
+.rooster-lms-course-grid:is(.is-card-plain, .is-card-overlay) .rooster-lms-course-grid__list.is-counted {
+	--rl-cards-min: 14.375rem;
+	--rl-cards-gap: var(--wp--preset--spacing--4, 16px);
+	// The first track's minimum: five or more ask --rl-cards-min1 (card_columns()), the rest the grid's own.
+	--rl-cards-m1: var(--rl-cards-min1, var(--rl-cards-min));
+	--rl-cards-w1: calc((100% - (var(--rl-cards-c1) - 1) * var(--rl-cards-gap)) / var(--rl-cards-c1));
+	--rl-cards-w2: calc((100% - (var(--rl-cards-c2) - 1) * var(--rl-cards-gap)) / var(--rl-cards-c2));
+	--rl-cards-w3: calc((100% - (var(--rl-cards-c3) - 1) * var(--rl-cards-gap)) / var(--rl-cards-c3));
+	grid-template-columns: repeat(auto-fill, minmax(min(
+		var(--rl-cards-w1) + clamp(0px, (var(--rl-cards-m1) - var(--rl-cards-w1)) * 1000000, 100000px) - 0.1px,
+		var(--rl-cards-w2) + clamp(0px, (var(--rl-cards-min) - var(--rl-cards-w2)) * 1000000, 100000px) - 0.1px,
+		var(--rl-cards-w3) + clamp(0px, (var(--rl-cards-min) - var(--rl-cards-w3)) * 1000000, 100000px) - 0.1px,
+		100% - 0.1px
+	), 1fr));
+	gap: var(--rl-cards-gap);
+}
+
+// A counted card is as wide as its track, never its words' width (a grid item's min-width is its content's otherwise),
+// and its words break where they must; the meta line wraps inside its card in every card style, its separators free to
+// break (rooster-admin-d1, 22 Nov 2026, Miles's tile at 1024: «1 lesson · 2 days, 10:00 to 17:00 · In person · Oxford
+// · 100,00 €» 46 px wider than its tile; a look may size the line to fit-content).
+.rooster-lms-course-grid .rooster-lms-course-grid__list.is-counted > .rooster-lms-card {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+.rooster-lms-course-grid .rooster-lms-card__meta-line {
+	max-inline-size: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+// `metaPlace` inline (Keith's row, 22 Nov 2026): the meta on the title's line after its link, in the body's words and
+// the muted colour whatever the title's type, wrapping with the title.
+.rooster-lms-course-grid .rooster-lms-card__meta-inline {
+	color: var(--wp--preset--color--muted, currentColor);
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: var(--wp--preset--font-size--sm, 0.875rem);
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: normal;
+	text-transform: none;
+	overflow-wrap: anywhere;
+}
+
+// The ruled frame (`cardFrame` ruled, Sebastian's row): no box (border, ground, corners), a rule of the line colour at
+// each card's end (the last too), the cards side by side with no gap; the title larger and upright, the price at the
+// foot; under the pointer the ground turns subtle and the words take the accent (the kicker keeps its colour), at once.
+.rooster-lms-course-grid.is-card-plain.is-frame-ruled .rooster-lms-course-grid__list.is-counted {
+	--rl-cards-min: 12.5rem;
+	--rl-cards-gap: 0px;
+}
+
+// Overlay tiles as a chosen selection (Miles's five): 12.5rem each at least.
+.rooster-lms-course-grid.is-card-overlay .rooster-lms-course-grid__list.is-counted {
+	--rl-cards-min: 12.5rem;
+}
+.rooster-lms-course-grid.is-card-plain.is-frame-ruled .rooster-lms-card {
+	padding: 1.375rem 1.125rem;
+	border: 0;
+	border-inline-end: 1px solid var(--wp--preset--color--line, color-mix(in srgb, currentColor 18%, transparent));
+	border-radius: 0;
+	background: none;
+	transition: none;
+
+	.rooster-lms-card__title {
+		font-size: var(--wp--preset--font-size--xl, 1.5rem);
+		font-style: normal;
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	.rooster-lms-card__price {
+		font-size: var(--wp--preset--font-size--lg, 1.125rem);
+		font-weight: 400;
+	}
+
+	&:hover {
+		background: var(--wp--preset--color--subtle, color-mix(in srgb, currentColor 6%, transparent));
+		color: var(--wp--preset--color--accent-text, currentColor);
+	}
+
+	&:hover .rooster-lms-card__kicker:not(.is-accent) {
+		color: var(--wp--preset--color--fg, currentColor);
+	}
+
+	&:hover .rooster-lms-card__meta-line {
+		color: inherit;
+	}
+}
+
+// Miles's tiles (the multi-look demo, 22 Nov 2026): the overlay card's words in --rl-card-overlay-ink (white unless a
+// look sets darker words on a light tile, above), its meta line at the foot («n lessons · length · price»: showMetaLine),
+// and the whole tile one link where «Start course» is left out (showStart false): the title's link covers the tile, the
+// heart and the other controls over it.
+.rooster-lms-course-grid.is-card-overlay .rooster-lms-card {
+	.rooster-lms-card__meta-line {
+		margin: 0;
+		color: color-mix(in srgb, var(--rl-card-overlay-ink, #fff) 82%, transparent);
+		font-size: var(--wp--preset--font-size--sm, 0.875rem);
+	}
+}
+.rooster-lms-course-grid.is-card-overlay .rooster-lms-card.is-linked {
+	.rooster-lms-card__title a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.rooster-lms-card__title a:focus-visible {
+		outline: none;
+	}
+
+	&:has(.rooster-lms-card__title a:focus-visible) {
+		outline: 2px solid var(--wp--preset--color--accent, currentColor);
+		outline-offset: 2px;
+	}
+
+	:is(button, .rooster-lms-heart, .rooster-lms-card__pills a, .rooster-lms-path a) {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+// The row frame (`cardFrame` row; Wolfgang's opus list, 22 Nov 2026): one course a line in one column, no gap: the
+// kicker in the first column (the heading face, as written), the title over its meta line in the second (the meta small
+// and muted, upright), the price at the line's end; a rule of the line colour under each line, the last too; no box.
+// The whole line the link (showStart false); under the pointer and the focus its words take the accent, at once. A
+// phone keeps the three columns (a long title wraps in its own).
+.rooster-lms-course-grid.is-card-plain.is-frame-row .rooster-lms-course-grid__list,
+.rooster-lms-course-grid.is-card-plain.is-frame-row .rooster-lms-course-grid__list.is-counted {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+}
+.rooster-lms-course-grid.is-card-plain.is-frame-row .rooster-lms-card {
+	display: grid;
+	grid-template-columns: 5.625rem minmax(0, 1fr) auto;
+	column-gap: 1rem;
+	row-gap: 0;
+	align-items: baseline;
+	padding: 1rem 0;
+	border: 0;
+	border-block-end: 1px solid var(--wp--preset--color--line, color-mix(in srgb, currentColor 18%, transparent));
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	transition: none;
+
+	> * {
+		grid-column: 2;
+	}
+
+	.rooster-lms-card__kicker {
+		grid-column: 1;
+		grid-row: 1 / span 4;
+		color: var(--wp--preset--color--fg, currentColor);
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: 1.25rem;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	.rooster-lms-card__title {
+		grid-row: 1;
+	}
+
+	.rooster-lms-card__excerpt {
+		display: none;
+	}
+
+	.rooster-lms-card__foot {
+		grid-column: 3;
+		grid-row: 1 / span 4;
+		justify-content: flex-end;
+		margin: 0;
+		padding: 0;
+	}
+
+	.rooster-lms-card__price {
+		font-family: var(--wp--preset--font-family--heading, inherit);
+		font-size: var(--wp--preset--font-size--md, 1rem);
+		font-weight: inherit;
+	}
+
+	&:is(:hover, :focus-within) {
+		color: var(--wp--preset--color--accent-text, currentColor);
+	}
+
+	&:is(:hover, :focus-within) :is(.rooster-lms-card__kicker, .rooster-lms-card__meta-line) {
+		color: inherit;
+	}
+}
+.rooster-lms-course-grid.is-card-plain.is-frame-row.is-meta-after .rooster-lms-card .rooster-lms-card__meta-line {
+	color: var(--wp--preset--color--muted, currentColor);
+	font-size: var(--wp--preset--font-size--sm, 0.875rem);
+	font-style: normal;
+}
+
+// The meta line wraps in its own column and never touches the price, whatever the look's column gap: Ruled rows with
+// their meta column put it beside the price (Bruce at 1440, gap 0: M-05's «… 10:00 to 17:00 …» ran into «100,00 €»,
+// rooster-admin-d1, 23 Nov 2026). Under the title (the three columns, a phone) the end's room only wraps it sooner.
+.rooster-lms-course-grid.is-card-plain.is-frame-row .rooster-lms-card .rooster-lms-card__meta-line {
+	min-inline-size: 0;
+	padding-inline-end: var(--wp--preset--spacing--3, 0.75rem);
+}
+
+// The sentence filters (filtersLayout `sentence`; Risto LMS's SPEC §7 L1, 23 Nov 2026; Display\CatalogueSentence): one
+// sentence in the heading face whose answers are selects drawn as words, the server's own controls (FE-F5): the accent's
+// text colour, a 2 px rule of their colour under the whole answer, 4 px under the pointer, each as wide as its answer
+// where the browser sizes a field to its content (field-sizing; elsewhere as wide as its longest answer). Then the count
+// in words, at 600, 2rem over the list. A look may set --rl-sentence-size, --rl-sentence-weight, --rl-sentence-leading.
+.rooster-lms-course-grid .rooster-lms-sentence {
+	margin: 0;
+}
+.rooster-lms-course-grid .rooster-lms-sentence__words {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	font-size: var(--rl-sentence-size, var(--wp--preset--font-size--3xl, 2.25rem));
+	font-weight: var(--rl-sentence-weight, 500);
+	line-height: var(--rl-sentence-leading, 1.32);
+	letter-spacing: var(--wp--custom--rooster--tracking--tight, normal);
+	text-wrap: pretty;
+}
+.rooster-lms-course-grid .rooster-lms-sentence__select {
+	appearance: none;
+	box-sizing: border-box;
+	max-inline-size: 100%;
+	min-block-size: 44px;
+	margin: 0;
+	padding: 0 2px;
+	border: 0;
+	border-radius: 0;
+	background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+	color: var(--wp--preset--color--accent-text, currentColor);
+	font: inherit;
+	letter-spacing: inherit;
+	vertical-align: baseline;
+	cursor: pointer;
+	field-sizing: content;
+
+	&:hover {
+		background-size: 100% 4px;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+
+	option {
+		background-color: var(--wp--preset--color--bg, Canvas);
+		color: var(--wp--preset--color--fg, CanvasText);
+		font-family: var(--wp--preset--font-family--body, inherit);
+		font-size: var(--wp--preset--font-size--md, 1rem);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition: background-size 160ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+}
+.rooster-lms-course-grid .rooster-lms-sentence__go {
+	margin: var(--wp--preset--spacing--4, 1rem) 0 0;
+}
+.rooster-lms-course-grid .rooster-lms-sentence__count {
+	margin: var(--wp--preset--spacing--6, 2rem) 0 var(--wp--preset--spacing--3, 0.75rem);
+	font-weight: 600;
+}
+.rooster-lms-course-grid .rooster-lms-sentence__none {
+	margin-block-start: var(--wp--preset--spacing--6, 2rem);
+}
+
+// The row frame in full (L2; Display\CourseRow), each part its own option: the course's picture at the line's start, 4:3
+// at 112 px (96 px below 1024 px, 80 px at 600 px and below) with the theme's media corners, zooming to 1.1 under the
+// pointer (without reduced motion); the title and the teachers one group in the words' column, the teachers small and
+// muted under the title; the delivery (its 24 px icon) and the length as the meta line's two cells, 11rem and 9rem. On a
+// row 1024 px wide or more the cells take a column of their own between the words and the price; a theme's Ruled rows
+// place the row's parts themselves (with their meta column, the cells' column is theirs).
+.rooster-lms-course-grid.is-card-plain.is-frame-row {
+	--rl-row-picture: 7rem;
+
+	@media (max-width: 1023px) {
+		--rl-row-picture: 6rem;
+	}
+
+	@media (max-width: 600px) {
+		--rl-row-picture: 5rem;
+	}
+}
+.rooster-lms-course-grid.is-card-plain.is-frame-row.has-row-picture .rooster-lms-card {
+	grid-template-columns: var(--rl-row-picture) minmax(0, 1fr) auto;
+
+	.rooster-lms-card__kicker {
+		grid-column: 2;
+		grid-row: auto;
+	}
+}
+.rooster-lms-course-grid.is-card-plain.has-row-picture:not(.is-view-list) .rooster-lms-card {
+	.rooster-lms-card__media {
+		grid-column: 1;
+		grid-row: 1 / span 4;
+		align-self: center;
+		inline-size: var(--rl-row-picture, 7rem);
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border-radius: var(--wp--custom--rooster--shape--media, var(--rl-shape-media, 0));
+		background: var(--wp--preset--color--subtle, color-mix(in srgb, currentColor 6%, transparent));
+
+		img {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+			object-fit: cover;
+		}
+	}
+}
+.rooster-lms-course-grid.is-card-plain .rooster-lms-card__words {
+	min-inline-size: 0;
+}
+.rooster-lms-course-grid.is-card-plain .rooster-lms-card .rooster-lms-card__teachers {
+	display: block;
+	margin: 0;
+	color: var(--wp--preset--color--muted, currentColor);
+	font-size: var(--wp--preset--font-size--sm, 0.875rem);
+	line-height: 1.4;
+}
+.rooster-lms-course-grid.is-card-plain .rooster-lms-card__words > .rooster-lms-card__teachers {
+	margin-block-start: var(--wp--preset--spacing--1, 0.25rem);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.rooster-lms-course-grid.is-card-plain.has-row-picture:not(.is-view-list) .rooster-lms-card {
+		.rooster-lms-card__media img {
+			transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+
+		&:hover .rooster-lms-card__media img {
+			transform: scale(1.1);
+		}
+	}
+}
+.rooster-lms-course-grid .rooster-lms-card__cells {
+	display: grid;
+	grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+	column-gap: var(--wp--preset--spacing--5, 1.5rem);
+	align-items: center;
+	font-variant-numeric: tabular-nums;
+}
+.rooster-lms-course-grid.is-card-plain.is-frame-row .rooster-lms-card .rooster-lms-card__meta-line.rooster-lms-card__cells {
+	padding-inline-end: 0;
+}
+.rooster-lms-course-grid .rooster-lms-card__delivery {
+	display: inline-flex;
+	gap: var(--wp--preset--spacing--2, 0.5rem);
+	align-items: center;
+	min-inline-size: 0;
+}
+.rooster-lms-course-grid .rooster-lms-card__delivery-icon {
+	display: inline-flex;
+	flex: none;
+}
+@media (min-width: 1024px) {
+	.rooster-lms-course-grid.is-card-plain.is-frame-row.has-row-columns:not(.rooster-ruled-rows) .rooster-lms-card {
+		grid-template-columns: 5.625rem minmax(0, 1fr) calc(20rem + var(--wp--preset--spacing--5, 1.5rem)) auto;
+
+		.rooster-lms-card__cells {
+			grid-column: 3;
+			grid-row: 1 / span 4;
+		}
+
+		.rooster-lms-card__foot {
+			grid-column: 4;
+		}
+	}
+	.rooster-lms-course-grid.is-card-plain.is-frame-row.has-row-columns.has-row-picture:not(.rooster-ruled-rows) .rooster-lms-card {
+		grid-template-columns: var(--rl-row-picture) minmax(0, 1fr) calc(20rem + var(--wp--preset--spacing--5, 1.5rem)) auto;
 	}
 }

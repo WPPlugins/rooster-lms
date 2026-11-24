@@ -47,7 +47,7 @@ final class AccountLinks {
 		$here  = Request::url();
 		$links = array();
 		if ( get_current_user_id() <= 0 ) {
-			$links[] = array( wp_login_url( $here ), self::text( $settings, 'loginLabel', __( 'Log in', 'rooster-lms' ) ), 'login' );
+			$links[] = array( \RoosterLMS\Account\AccountUrls::login_url( $here ), self::text( $settings, 'loginLabel', __( 'Log in', 'rooster-lms' ) ), 'login' );
 			if ( get_option( 'users_can_register' ) ) {
 				$links[] = array( \RoosterLMS\Registration\Front\Urls::register_url(), self::text( $settings, 'registerLabel', __( 'Register', 'rooster-lms' ) ), 'register' );
 			}
@@ -129,15 +129,16 @@ final class AccountLinks {
 		$label = self::text( $settings, 'accountLabel', __( 'My account', 'rooster-lms' ) );
 		/* translators: %s: the member's first name. */
 		$greeting = sprintf( __( 'Hey, %s', 'rooster-lms' ), $viewer->first_name() );
-		$menu     = '<div class="rooster-lms-account__menu rooster-lms-account__mega" id="' . esc_attr( $id ) . '-menu" hidden>'
-			. AccountMenu::panels( $viewer, $settings, $id ) . '</div></div>';
+		$phone = AccountMenu::phone();
+		$menu  = AccountMenu::render( $viewer, $settings, $id, $phone ) . '</div>';
+		$opens = ' aria-expanded="false" aria-controls="' . esc_attr( $id ) . '-menu"' . ( $phone ? ' aria-haspopup="dialog"' : '' );
 		if ( $action ) {
 			return '<div class="rooster-lms rooster-lms-account rooster-lms-account--member" data-rl-account="member">'
-				. '<button type="button" class="rooster-lms-account__button' . self::action_class() . '" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '-menu">'
+				. '<button type="button" class="rooster-lms-account__button' . self::action_class() . '"' . $opens . '>'
 				. self::action_inner( $viewer->first_name(), 'user-check' ) . '</button>' . $menu;
 		}
 		return '<div class="rooster-lms rooster-lms-account rooster-lms-account--member" data-rl-account="member">'
-			. '<button type="button" class="rooster-lms-account__button rooster-lms-account__pill" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '-menu">'
+			. '<button type="button" class="rooster-lms-account__button rooster-lms-account__pill"' . $opens . '>'
 			. '<span class="rooster-lms-account__pill-icon">' . CourseSearch::icon( 'user' ) . '</span>'
 			. '<span class="rooster-lms-account__greeting' . ( $show_label ? '' : ' screen-reader-text' ) . '">' . esc_html( $greeting ) . '</span>'
 			. '<span class="rooster-lms-account__caret" aria-hidden="true"></span>'
@@ -179,7 +180,7 @@ final class AccountLinks {
 			. '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="' . esc_attr( $id ) . '-pwd">' . esc_html__( 'Password', 'rooster-lms' ) . '</label>'
 			. '<input class="rooster-lms-input" type="password" name="pwd" id="' . esc_attr( $id ) . '-pwd" autocomplete="current-password" required></p>'
 			. '<p class="rooster-lms-account__row"><label><input type="checkbox" name="rememberme" value="forever"> ' . esc_html__( 'Remember me', 'rooster-lms' ) . '</label>'
-			. '<a class="rooster-lms-account__lost" href="' . esc_url( wp_lostpassword_url( $here ) ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a></p>'
+			. '<a class="rooster-lms-account__lost" href="' . esc_url( \RoosterLMS\Account\PasswordReset::lost_url( $here ) ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a></p>'
 			. '<input type="hidden" name="redirect_to" value="' . esc_url( $here ) . '">'
 			. '<p><button type="submit" name="wp-submit" class="rooster-lms-button rooster-lms-button--primary rooster-lms-account__submit">' . esc_html( $title ) . '</button></p>'
 			. $register

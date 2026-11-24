@@ -59,6 +59,19 @@ final class AccountUrls {
 		return array() === $query ? $base : add_query_arg( urlencode_deep( $query ), $base );
 	}
 
+	public static function login_url( string $back = '' ): string {
+		$base = self::page_url();
+		if ( '' === $base ) {
+			return wp_login_url( $back );
+		}
+		$same = untrailingslashit( (string) strtok( $back, '#' ) ) === untrailingslashit( $base );
+		return '' !== $back && ! $same ? add_query_arg( 'redirect_to', rawurlencode( $back ), $base ) : $base;
+	}
+
+	public static function requested_back(): string {
+		return \RoosterLMS\Blocks\Request::local_url( 'redirect_to' );
+	}
+
 	public static function logout_url(): string {
 		$base = self::page_url();
 		return wp_logout_url( '' !== $base ? $base : home_url( '/' ) );

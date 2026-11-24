@@ -45,9 +45,11 @@ final class BlockRegistry {
 		'catalogue-masthead'      => Render\CatalogueMasthead::class,
 		'learning-path'           => Render\LearningPath::class,
 		'continue-learning'       => Render\ContinueLearning::class,
+		'certificate-preview'     => Render\CertificatePreview::class,
+		'enrol-form'              => Render\EnrolForm::class,
 	);
 
-	public const ON_DEMAND_MODULES = array( 'enrol-button', 'mark-complete', 'org-progress', 'org-members', 'org-matrix', 'org-job-roles', 'org-locations', 'org-branding', 'org-registration-fields', 'org-enroller', 'org-catalogue', 'quiz', 'grading-queue', 'org-assessments', 'feedback' );
+	public const ON_DEMAND_MODULES = array( 'enrol-button', 'mark-complete', 'org-progress', 'org-members', 'org-matrix', 'org-job-roles', 'org-locations', 'org-branding', 'org-registration-fields', 'org-enroller', 'org-catalogue', 'quiz', 'grading-queue', 'org-assessments', 'feedback', 'question' );
 
 	private static array $modules = array();
 
@@ -63,6 +65,7 @@ final class BlockRegistry {
 		( new LanguageUrls() )->register();
 		( new LiveContent() )->register();
 		Render\CatalogueMasthead::register();
+		\RoosterLMS\Enrolment\EnrolFormPost::register();
 	}
 
 	public function register_blocks(): void {

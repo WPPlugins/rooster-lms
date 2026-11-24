@@ -126,6 +126,9 @@
 			],
 			"default": "swipe"
 		},
+		"cardStyle": { "type": "string", "enum": [ "", "plain" ], "default": "" },
+		"cardFrame": { "type": "string", "enum": [ "", "paper", "row" ], "default": "" },
+		"joinDays": { "type": "boolean", "default": false },
 		"showPager": {
 			"type": "boolean",
 			"default": true

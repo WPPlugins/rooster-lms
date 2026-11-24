@@ -131,8 +131,9 @@ body:not(.rooster-lms-theme-buttons) .rooster-lms .rooster-lms-button.wp-element
 }
 
 /* Disabled: half opacity, `not-allowed`, still focusable and hoverable so its description can be read; markup
-   prevents the click. The `is-disabled` call to action (a locked course's "Start course") keeps the size and the
-   primary paint of the enabled one, 40 px, instead of shrinking to a small unstyled box. */
+   prevents the click. Only that: a disabled button keeps its own variant and size (the markup's classes, as the enabled
+   one's: a locked course's "Start course" carries the enabled link's), so a waiting Join stays the height of the row's
+   other buttons (the owner, 23 Nov 2026: «its height does not follow the other buttons»). */
 
 :is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button.is-disabled,
 :is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button[aria-disabled="true"],
@@ -140,22 +141,6 @@ body:not(.rooster-lms-theme-buttons) .rooster-lms .rooster-lms-button.wp-element
 	opacity: 0.5;
 	filter: none;
 	cursor: not-allowed;
-}
-
-:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button.is-disabled {
-	min-height: var(--rl-control-h-lg);
-	height: var(--rl-control-h-lg);
-	padding: 0 16px;
-	background: var(--rl-primary);
-	color: var(--rl-primary-fg);
-	font-size: var(--rl-text-base);
-}
-
-:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-button--sm.is-disabled {
-	min-height: var(--rl-control-h-sm);
-	height: var(--rl-control-h-sm);
-	padding: 0 10px;
-	font-size: var(--rl-text-xs);
 }
 
 /* The front-end review of 28 Oct 2026 (FB12): a button waiting on the server shows it at once, over the disabled look. */

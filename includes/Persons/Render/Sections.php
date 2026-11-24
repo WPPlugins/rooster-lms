@@ -22,8 +22,10 @@ final class Sections {
 
 	public static function cards( array $entries, Query $q, array $a, int $nearest ): string {
 		$items = '';
+		$lead = 'lead' === ( $a['layout'] ?? '' );
 		foreach ( $entries as $entry ) {
-			$items .= Card::html( $entry, $q, $a, $nearest );
+			$items .= Card::html( $entry, $q, $lead ? array( '@lead' => true ) + $a : $a, $nearest );
+			$lead   = false;
 		}
 		return '<ul class="rooster-lms-persons__list" role="list">' . $items . '</ul>';
 	}

@@ -125,6 +125,24 @@ if ( ! function_exists( 'rooster_admin_picker_assets' ) ) {
 	}
 }
 
+if ( ! function_exists( 'rooster_admin_schema_form_assets' ) ) {
+	function rooster_admin_schema_form_assets( array $icons = array() ): void {
+		\Rooster\Admin\Library::schema_form_assets( $icons );
+	}
+}
+
+if ( ! function_exists( 'rooster_admin_chips' ) ) {
+	function rooster_admin_chips( string $name, array $values, array $opts = array() ): string {
+		return \Rooster\Admin\Fields::chips( $name, $values, $opts );
+	}
+}
+
+if ( ! function_exists( 'rooster_admin_tab_panels' ) ) {
+	function rooster_admin_tab_panels( array $tabs, string $active, array $opts = array() ): string {
+		return \Rooster\Admin\Ui::tab_panels( $tabs, $active, $opts );
+	}
+}
+
 if ( ! function_exists( 'rooster_admin_card' ) ) {
 	function rooster_admin_card( string $id, string $title, string $body, array $opts = array() ): string {
 		$footer = isset( $opts['footer'] ) && '' !== (string) $opts['footer'] ? rooster_admin_card_footer_html( is_array( $opts['footer_opts'] ?? null ) ? $opts['footer_opts'] : array() ) . (string) $opts['footer'] : '';
@@ -336,6 +354,16 @@ if ( ! function_exists( 'rooster_admin_compound' ) ) {
 if ( ! function_exists( 'rooster_admin_media_picker' ) ) {
 	function rooster_admin_media_picker( string $name, array $items, array $opts = array() ): string {
 		return \Rooster\Admin\Fields::media_picker( $name, $items, $opts );
+	}
+}
+if ( ! function_exists( 'rooster_admin_repeater' ) ) {
+	function rooster_admin_repeater( string $name, array $rows, array $opts = array() ): string {
+		return \Rooster\Admin\Fields::repeater( $name, $rows, $opts );
+	}
+}
+if ( ! function_exists( 'rooster_admin_repeater_rows' ) ) {
+	function rooster_admin_repeater_rows( $posted, array $fields, array $opts = array() ): array {
+		return \Rooster\Admin\Fields::repeater_rows( $posted, $fields, $opts );
 	}
 }
 if ( ! function_exists( 'rooster_admin_ordered_list' ) ) {

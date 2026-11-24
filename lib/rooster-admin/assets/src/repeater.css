@@ -1,0 +1,91 @@
+/*
+ * The repeater (0.103.0, Fields::repeater(); CONTRACT §8.15): compiled on its own (assets/repeater.css) and loaded with
+ * assets/repeater.js by the builder that prints a repeater or a media picker with its files' own fields, so the common
+ * path pays nothing. Rows a person adds, removes and moves, each a group of labelled fields under its numbered title;
+ * as wide as its rows need, never the card's.
+ */
+
+@reference "./chrome.css";
+
+.rooster-admin-repeater {
+	@apply flex max-w-184 flex-col items-start gap-2.5;
+}
+
+.rooster-admin-repeater__list {
+	@apply m-0 flex w-full list-none flex-col gap-2 p-0;
+}
+
+.rooster-admin-repeater__row {
+	@apply m-0 flex items-start gap-2.5 rounded-md border border-border bg-card py-2 ps-2 pe-1.5;
+}
+
+.rooster-admin-repeater__set {
+	@apply m-0 min-w-0 flex-auto border-0 p-0;
+}
+
+.rooster-admin-repeater__title {
+	@apply mb-1.5 p-0 text-xs font-medium text-secondary-foreground;
+}
+
+.rooster-admin-repeater__fields {
+	@apply flex flex-wrap items-end gap-x-3 gap-y-2;
+}
+
+.rooster-admin-repeater__field {
+	@apply flex min-w-0 flex-col gap-1;
+}
+
+.rooster-admin-repeater__field.is-wide {
+	@apply basis-full;
+}
+
+.rooster-admin .rooster-admin-repeater__field.is-wide > .rooster-admin-textarea,
+.rooster-admin .rooster-admin-repeater__field.is-wide > .rooster-admin-input {
+	@apply w-full max-w-full;
+}
+
+.rooster-admin-repeater__label {
+	@apply text-xs font-medium text-foreground;
+}
+
+.rooster-admin-repeater__empty {
+	@apply m-0 text-sm text-secondary-foreground;
+}
+
+.rooster-admin-repeater__foot {
+	@apply flex flex-wrap items-center gap-3;
+}
+
+/* An icon field: the chosen icon beside its select. */
+.rooster-admin-iconfield {
+	@apply inline-flex items-center gap-2;
+}
+
+.rooster-admin-iconfield__preview {
+	@apply inline-grid size-8 flex-none place-items-center rounded-sm bg-muted text-foreground;
+}
+
+/* A media picker whose files carry their own fields (0.103.0): one file a row, its fields under its title. */
+.rooster-admin-media.has-fields {
+	@apply w-full max-w-184;
+}
+
+.rooster-admin-media.has-fields .rooster-admin-media__list {
+	@apply w-full flex-col;
+}
+
+.rooster-admin-media.has-fields .rooster-admin-media__item {
+	@apply flex w-full items-start gap-2.5 py-2 ps-2 pe-1.5;
+}
+
+.rooster-admin-media.has-fields .rooster-admin-media__thumb {
+	@apply h-14 max-w-20;
+}
+
+.rooster-admin-media__body {
+	@apply flex min-w-0 flex-auto flex-col gap-1.5;
+}
+
+.rooster-admin-media__fields {
+	@apply m-0 flex min-w-0 flex-wrap items-end gap-x-3 gap-y-2 border-0 p-0;
+}

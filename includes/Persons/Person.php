@@ -27,6 +27,7 @@ final class Person {
 		public readonly int $created_by,
 		public readonly string $created_at,
 		public readonly string $updated_at,
+		public readonly int $photo_focus = 50,
 	) {}
 
 	public static function from_row( array $row ): self {
@@ -49,6 +50,7 @@ final class Person {
 			(int) ( $row['created_by'] ?? 0 ),
 			(string) ( $row['created_at'] ?? '' ),
 			(string) ( $row['updated_at'] ?? '' ),
+			max( 0, min( 100, (int) ( $row['photo_focus'] ?? 50 ) ) ),
 		);
 	}
 
@@ -92,6 +94,7 @@ final class Person {
 			'org_id'      => $this->org_id,
 			'user_id'     => $this->user_id,
 			'photo_id'    => $this->photo_id,
+			'photo_focus' => $this->photo_focus,
 			'links'       => $this->links,
 			'has_page'    => $this->has_page(),
 			'noindex'     => $this->noindex(),

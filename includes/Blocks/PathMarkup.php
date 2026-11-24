@@ -108,7 +108,7 @@ final class PathMarkup {
 			/* translators: %s: the title of the course (or lesson) to start with, as a link. */
 			$sentence .= ' ' . sprintf( esc_html__( 'Start here: %s.', 'rooster-lms' ), self::course_link( $next, $lang ) );
 		}
-		$html = '<p class="rooster-lms-notice rooster-lms-outline__prerequisites" data-reason="locked_prerequisite" id="' . esc_attr( $id_base ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span> ' . $sentence;
+		$html = '<p class="rooster-lms-outline__prerequisites" data-reason="locked_prerequisite" id="' . esc_attr( $id_base ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Locked:', 'rooster-lms' ) . ' </span>' . $sentence;
 		$n    = count( $path->nodes );
 		if ( 0 === $n ) {
 			return $html . '</p>';
@@ -325,26 +325,51 @@ final class PathMarkup {
 	private static function lock_line( PrereqPath $path, string $lang, string $css, string $id_base, string $url ): string {
 		$summary = $path->summary();
 		$first   = $summary->first;
+		$opens   = '<span class="screen-reader-text">' . esc_html__( 'Locked: opens', 'rooster-lms' ) . ' </span>';
 		if ( $summary->cycle ) {
-			$text = esc_html__( "Locked — can't be unlocked right now. Please tell your manager.", 'rooster-lms' );
+			$prefix = '<span class="screen-reader-text">' . esc_html__( 'Locked:', 'rooster-lms' ) . ' </span>';
+			$text   = esc_html__( "Can't be unlocked right now. Please tell your manager.", 'rooster-lms' );
 		} elseif ( null === $first || $first->hidden ) {
-			$text = esc_html__( "Locked — you need a course you don't have access to yet. Ask your manager.", 'rooster-lms' );
-		} elseif ( PrereqRule::PERCENT === $first->rule ) {
-			/* translators: 1: a percentage, 2: a course title (a link). */
-			$text = sprintf( esc_html__( 'Locked — first reach %1$s in %2$s', 'rooster-lms' ), esc_html( Format::percent( $first->min_percent ) ), self::course_link( $first, $lang ) );
+			$prefix = '<span class="screen-reader-text">' . esc_html__( 'Locked:', 'rooster-lms' ) . ' </span>';
+			$text   = esc_html__( "You need a course you don't have access to yet. Ask your manager.", 'rooster-lms' );
 		} else {
-			/* translators: %s: a course title (a link). */
-			$text = sprintf( esc_html__( 'Locked — first complete %s', 'rooster-lms' ), self::course_link( $first, $lang ) );
-		}
-		if ( $summary->more > 0 ) {
-			$url = '' !== $url ? $url : Urls::course_url( $path->course_id, $lang );
-			if ( '' !== $url ) {
-				/* translators: %s: number of further courses to complete. */
-				$label = sprintf( _n( '+%s more course', '+%s more courses', $summary->more, 'rooster-lms' ), Format::number( $summary->more ) );
-				$text .= ' <a class="rooster-lms-path__more-link" href="' . esc_url( $url . '#rooster-lms-path-' . $path->course_id ) . '">' . esc_html( $label ) . '</a>';
+			$prefix = $opens;
+			$rest   = self::lock_rest( $path, $first, $summary->more, $lang, $url );
+			if ( PrereqRule::PERCENT === $first->rule ) {
+				$text = '' === $rest
+					/* translators: 1: a percentage, 2: a course title (a link). */
+					? sprintf( esc_html__( 'After reaching %1$s in %2$s', 'rooster-lms' ), esc_html( Format::percent( $first->min_percent ) ), self::course_link( $first, $lang ) )
+					/* translators: 1: a percentage, 2: a course title (a link), 3: another course title or "2 more courses" (a link). */
+					: sprintf( esc_html__( 'After reaching %1$s in %2$s and %3$s', 'rooster-lms' ), esc_html( Format::percent( $first->min_percent ) ), self::course_link( $first, $lang ), $rest );
+			} else {
+				$text = '' === $rest
+					/* translators: %s: a course title (a link). */
+					? sprintf( esc_html__( 'After %s', 'rooster-lms' ), self::course_link( $first, $lang ) )
+					/* translators: 1: a course title (a link), 2: another course title or "2 more courses" (a link). */
+					: sprintf( esc_html__( 'After %1$s and %2$s', 'rooster-lms' ), self::course_link( $first, $lang ), $rest );
 			}
 		}
-		return '<p class="' . esc_attr( $css ) . '" id="' . esc_attr( $id_base ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span> ' . $text . '</p>';
+		return '<p class="' . esc_attr( $css ) . '" id="' . esc_attr( $id_base ) . '"><span class="rooster-lms-lock" aria-hidden="true"></span>' . $prefix . $text . '</p>';
+	}
+
+	private static function lock_rest( PrereqPath $path, PathNode $first, int $more, string $lang, string $url ): string {
+		if ( $more <= 0 ) {
+			return '';
+		}
+		if ( 1 === $more ) {
+			foreach ( $path->nodes as $node ) {
+				if ( ! $node->met && $node->course_id !== $first->course_id ) {
+					if ( ! $node->hidden && PrereqRule::COMPLETED === $node->rule ) {
+						return self::course_link( $node, $lang );
+					}
+					break;
+				}
+			}
+		}
+		$url = '' !== $url ? $url : Urls::course_url( $path->course_id, $lang );
+		/* translators: %s: number of further courses to complete. */
+		$label = sprintf( _n( '%s more course', '%s more courses', $more, 'rooster-lms' ), Format::number( $more ) );
+		return '' === $url ? esc_html( $label ) : '<a class="rooster-lms-path__more-link" href="' . esc_url( $url . '#rooster-lms-path-' . $path->course_id ) . '">' . esc_html( $label ) . '</a>';
 	}
 
 	private static function course_link( PathNode $node, string $lang ): string {

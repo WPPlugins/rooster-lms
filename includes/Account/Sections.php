@@ -113,7 +113,7 @@ final class Sections {
 			new Section( 'dashboard', __( 'Dashboard', 'rooster-lms' ), 'main', 'learner', 10, $everyone, LearnerDashboard::render( ... ), null, 'home' ),
 			new Section( 'courses', __( 'My courses', 'rooster-lms' ), 'main', 'learner', 20, $everyone, static fn( AccountViewer $v ): string => Embed::block( 'my-courses', array( 'perPage' => 12 ) + ( OrgChoice::shows( $v ) ? array( 'showOrgs' => true ) : array() ) ), null, 'book' ),
 			new Section( 'calendar', __( 'My calendar', 'rooster-lms' ), 'main', 'learner', 25, static fn( AccountViewer $v ): bool => $v->enrolments > 0 || $v->member, Calendar::learner( ... ), null, 'calendar' ),
-			new Section( 'announcements', __( 'Announcements', 'rooster-lms' ), 'communication', 'learner', 10, static fn( AccountViewer $v ): bool => $v->member || $v->enrolments > 0, Announcements::learner( ... ), null, 'megaphone' ),
+			new Section( 'announcements', __( 'Announcements', 'rooster-lms' ), 'communication', 'learner', 10, static fn( AccountViewer $v ): bool => $v->member || $v->enrolments > 0, Announcements::learner( ... ), Announcements::new_count( ... ), 'megaphone' ),
 			new Section( 'certificates', __( 'My certificates', 'rooster-lms' ), 'progress', 'learner', 10, $everyone, static fn(): string => Embed::block( 'my-certificates' ), null, 'award' ),
 			new Section( 'quizzes', __( 'My quizzes', 'rooster-lms' ), 'progress', 'learner', 20, static fn( AccountViewer $v ): bool => $v->has_attempts, Quizzes::render( ... ), null, 'quiz' ),
 			new Section( 'dashboard', __( 'Dashboard', 'rooster-lms' ), 'main', 'staff', 10, $everyone, StaffDashboard::render( ... ), null, 'home' ),

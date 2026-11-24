@@ -28,7 +28,7 @@ final class AttributeSpec {
 			'showFormer'        => array( 'string', 'no', 'enum', array( 'no', 'section', 'mixed' ), null, null ),
 			'showCount'         => array( 'boolean', false, 'bool', null, null, null ),
 			'perPage'           => array( 'number', 0, 'int', null, 0, 500 ),
-			'layout'            => array( 'string', 'grid', 'enum', array( 'grid', 'list', 'compact', 'carousel' ), null, null ),
+			'layout'            => array( 'string', 'grid', 'enum', array( 'grid', 'list', 'compact', 'carousel', 'lead', 'board' ), null, null ),
 			'columns'           => array( 'number', 2, 'int', null, 1, 6 ),
 			'columnsTablet'     => array( 'number', 2, 'int', null, 1, 6 ),
 			'columnsPhone'      => array( 'number', 1, 'int', null, 1, 3 ),
