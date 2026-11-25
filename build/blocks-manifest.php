@@ -1937,6 +1937,52 @@ return array(
 				'type' => 'boolean',
 				'default' => true
 			),
+			'showImage' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'showKind' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'showLabels' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'showMoreDates' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'showBar' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'showCalendar' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'showCourse' => array(
+				'type' => array(
+					'boolean',
+					'null'
+				)
+			),
+			'ctaText' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'ctaStyle' => array(
 				'type' => 'string',
 				'enum' => array(
@@ -1957,7 +2003,8 @@ return array(
 				'type' => 'string',
 				'enum' => array(
 					'',
-					'plain'
+					'plain',
+					'rows'
 				),
 				'default' => ''
 			),

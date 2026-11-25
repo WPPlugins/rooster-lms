@@ -229,6 +229,8 @@ final class ControlMap {
 			'events.imageId'        => __( 'Picture beside the heading', 'rooster-lms' ),
 			'events.cardStyle'      => __( 'Card style', 'rooster-lms' ),
 			'events.plain'          => __( 'Plain: the date, the title, how and how long, the price; the whole card the link', 'rooster-lms' ),
+			'events.rows'           => __( 'Rows: the date, the title, the price, the action', 'rooster-lms' ),
+			'events.ctaText'        => __( 'The booking button’s words', 'rooster-lms' ),
 			'events.cardFrame'      => __( 'Card frame', 'rooster-lms' ),
 			'events.paper'          => __( 'Paper: a white card in a line, inverted under the pointer', 'rooster-lms' ),
 			'events.row'            => __( 'Row: the date, the title over its teachers, price and places, the place, the action', 'rooster-lms' ),

@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -402,6 +402,12 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.4.0 =
+* New: the events block can show its courses as rows, with a switch for each extra (price, places, picture, button text); a course sold only within an admission programme shows the programme's Apply link.
+* New: the booking block can show its days as tiles and its services as tiles, as an option; without it the block looks as before.
+* Improved: the events and booking blocks hold their layout in narrow containers and on phones; a translated page finds its offers' products and prices.
+* Improved: colours follow the section a block stands in.
+
 = 2.3.0 =
 * New: the course grid's sentence filters, plain card and row frame; the events block's row; the persons block's lead and board layouts; the blocks Enrol form and Certificate preview; the course outline's lesson rows.
 * Improved: every sign-in and lost-password link leads to the Rooster LMS account page; the account menu counts new Inbox items; buttons and notices follow your site's look.
@@ -497,6 +503,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+New options for the events and booking blocks. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.3.0 =
 New course grid filters and layouts, an enrol form and the complete Greek translation. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.

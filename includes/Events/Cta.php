@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Cta {
 
-	public static function choose( Event $e, array $post, int $user_id, EventOffers $offers, \DateTimeImmutable $now, string $style, string $back, bool $row = false, bool $short = false ): array {
+	public static function choose( Event $e, array $post, int $user_id, EventOffers $offers, \DateTimeImmutable $now, string $style, string $back, bool $row = false, bool $short = false, string $label = '', bool $queue = true ): array {
 		$page  = (string) ( $post['url'] ?? '' );
 		$title = $row ? (string) ( $post['title'] ?? '' ) : '';
 		$state = $e->occurrence->live_state( $e->session->join_before_min, $now );
@@ -29,20 +29,28 @@ final class Cta {
 		if ( '' !== $rsvp ) {
 			return self::out( 'rsvp', self::link( __( 'Your RSVP', 'rooster-lms' ), $rsvp, 'primary', $style, $title ) );
 		}
+		$apply = $offers->apply( $e );
+		if ( null !== $apply ) {
+			return array(
+				'kind'  => 'apply',
+				'html'  => self::link( $apply['label'], $apply['url'], 'primary', $style, $title ),
+				'label' => $apply['label'],
+			);
+		}
 		$buy   = $e->open ? $offers->button( $e, $user_id ) : '';
-		$queue = $short ? __( 'Waiting list', 'rooster-lms' ) : __( 'Join the waiting list', 'rooster-lms' );
-		$wait  = $row && 0 === $e->places_left ? $queue : '';
+		$words = ! $queue ? '' : ( $short ? __( 'Waiting list', 'rooster-lms' ) : __( 'Join the waiting list', 'rooster-lms' ) );
+		$wait  = $row && 0 === $e->places_left ? $words : '';
 		if ( '' !== $buy && $row ) {
 			$href = self::href( $buy );
 			if ( '' !== $href ) {
-				return self::out( 'buy', self::link( __( 'Book a place', 'rooster-lms' ), $href, 'primary', 'link', $title ) );
+				return self::out( 'buy', self::link( '' !== $label ? $label : __( 'Book a place', 'rooster-lms' ), $href, 'primary', $style, $title ) );
 			}
-			$wait = $queue;
+			$wait = $words;
 		} elseif ( '' !== $buy ) {
 			return self::out( 'buy', wp_kses_post( $buy ) );
 		}
 		if ( $e->open && EnrolPolicy::OPEN === $e->enrol_policy && '' !== (string) ( $post['course_url'] ?? '' ) && 0 !== $e->places_left ) {
-			return self::out( 'enrol', self::link( __( 'Enrol free', 'rooster-lms' ), (string) $post['course_url'], 'primary', $style, $title ) );
+			return self::out( 'enrol', self::link( '' !== $label ? $label : __( 'Enrol free', 'rooster-lms' ), (string) $post['course_url'], 'primary', $style, $title ) );
 		}
 		return self::out( 'notify', Notify::form( $e, (string) ( $post['title'] ?? '' ), $user_id, $back, $style, $wait ) );
 	}
@@ -72,15 +80,15 @@ final class Cta {
 			$more = '' !== $context ? '<span class="screen-reader-text">, ' . esc_html( $context ) . '</span>' : '';
 			return '<a class="rooster-lms-events__cta-link" href="' . esc_url( $url ) . '" rel="nofollow">' . esc_html( $label ) . $more . '</a>';
 		}
-		return Ui::button(
-			$label,
-			$variant,
-			array(
-				'href' => $url,
-				'rel'  => 'nofollow',
-				'size' => 'sm',
-			)
+		$attrs = array(
+			'href' => $url,
+			'rel'  => 'nofollow',
+			'size' => 'sm',
 		);
+		if ( '' !== $context ) {
+			$attrs['aria-label'] = $label . ', ' . $context;
+		}
+		return Ui::button( $label, $variant, $attrs );
 	}
 
 	private static function out( string $kind, string $html ): array {

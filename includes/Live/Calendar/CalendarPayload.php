@@ -30,7 +30,7 @@ final class CalendarPayload {
 
 	public const FORBIDDEN_KEYS = array( 'join_url', 'host_url', 'host', 'stream_url', 'stream', 'studio_url', 'password', 'passcode' );
 
-	public const CTA_KINDS = array( 'join', 'lesson', 'rsvp', 'buy', 'enrol', 'notify' );
+	public const CTA_KINDS = array( 'join', 'lesson', 'rsvp', 'buy', 'enrol', 'notify', 'apply' );
 
 	public static function build( CalendarQuery $query, string $lang, \DateTimeImmutable $now ): array {
 		$result = $query->rows();
@@ -184,12 +184,12 @@ final class CalendarPayload {
 			if ( '' === $url ) {
 				$url = (string) ( 'buy' === $kind || 'enrol' === $kind ? ( $post['course_url'] ?? '' ) : $page );
 			}
-			$out[ $o_id ] = '' !== $url ? self::cta( $kind, $url ) : null;
+			$out[ $o_id ] = '' !== $url ? self::cta( $kind, $url, (string) ( $choice['label'] ?? '' ) ) : null;
 		}
 		return $out;
 	}
 
-	public static function cta( string $kind, string $url ): array {
+	public static function cta( string $kind, string $url, string $label = '' ): array {
 		$labels = array(
 			'join'   => __( 'Join', 'rooster-lms' ),
 			'lesson' => __( 'Open the lesson', 'rooster-lms' ),
@@ -200,7 +200,7 @@ final class CalendarPayload {
 		);
 		return array(
 			'kind'  => $kind,
-			'label' => (string) ( $labels[ $kind ] ?? $kind ),
+			'label' => '' !== $label ? $label : (string) ( $labels[ $kind ] ?? $kind ),
 			'url'   => $url,
 		);
 	}

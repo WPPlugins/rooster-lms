@@ -50,6 +50,15 @@ export default function Edit( { attributes, setAttributes } ) {
 		applyOnChange,
 		showPrice,
 		showPlaces,
+		showImage,
+		showKind,
+		showLabels,
+		showMoreDates,
+		showBar,
+		showCalendar,
+		showCourse,
+		cardStyle,
+		ctaText,
 		ctaStyle,
 		phoneLayout,
 		showPager,
@@ -292,6 +301,91 @@ export default function Edit( { attributes, setAttributes } ) {
 						label={ __( 'Show the places left', 'rooster-lms' ) }
 						checked={ showPlaces }
 						onChange={ set( 'showPlaces' ) }
+					/>
+					<SelectControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'Card style', 'rooster-lms' ) }
+						value={ cardStyle || '' }
+						options={ [
+							{
+								value: '',
+								label: __( 'Card', 'rooster-lms' ),
+							},
+							{
+								value: 'plain',
+								label: __( 'Plain', 'rooster-lms' ),
+							},
+							{
+								value: 'rows',
+								label: __(
+									'Rows: the date, the title, the price, the action',
+									'rooster-lms'
+								),
+							},
+						] }
+						onChange={ set( 'cardStyle' ) }
+					/>
+					{ /* The extras: unset, a card shows them and a row does not (Events::attributes()). */ }
+					{ [
+						[
+							'showImage',
+							showImage,
+							__( 'Show the lesson’s picture', 'rooster-lms' ),
+						],
+						[
+							'showKind',
+							showKind,
+							__( 'Show how it happens', 'rooster-lms' ),
+						],
+						[
+							'showLabels',
+							showLabels,
+							__( 'Show the When and Where labels', 'rooster-lms' ),
+						],
+						[
+							'showMoreDates',
+							showMoreDates,
+							__( 'Show the further dates', 'rooster-lms' ),
+						],
+						[
+							'showBar',
+							showBar,
+							__( 'Show the places’ bar', 'rooster-lms' ),
+						],
+						[
+							'showCalendar',
+							showCalendar,
+							__( 'Show the calendar links', 'rooster-lms' ),
+						],
+						[
+							'showCourse',
+							showCourse,
+							__( 'Show the course’s name', 'rooster-lms' ),
+						],
+					].map( ( [ key, value, label ] ) => (
+						<ToggleControl
+							key={ key }
+							__nextHasNoMarginBottom
+							label={ label }
+							checked={
+								typeof value === 'boolean'
+									? value
+									: 'rows' !== cardStyle
+							}
+							onChange={ set( key ) }
+						/>
+					) ) }
+					<TextControl
+						__nextHasNoMarginBottom
+						__next40pxDefaultSize
+						label={ __( 'The booking button’s words', 'rooster-lms' ) }
+						help={ __(
+							'Empty: the block’s own («Book a place», «Enrol free»).',
+							'rooster-lms'
+						) }
+						value={ ctaText || '' }
+						onChange={ set( 'ctaText' ) }
 					/>
 					<SelectControl
 						__nextHasNoMarginBottom

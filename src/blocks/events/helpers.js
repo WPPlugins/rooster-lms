@@ -175,6 +175,13 @@ export function cellTime(
 					timeZone: zone,
 				} ).format( start );
 			}
+			// The row's line of facts: the day's name alone («Tuesday»).
+			if ( 'weekday' === kind ) {
+				return new Intl.DateTimeFormat( locale || undefined, {
+					weekday: 'long',
+					timeZone: zone,
+				} ).format( start );
+			}
 			const time = new Intl.DateTimeFormat( locale || undefined, {
 				hour: 'numeric',
 				minute: '2-digit',

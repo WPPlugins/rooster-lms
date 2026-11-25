@@ -18,6 +18,8 @@ final class EventOffers {
 
 	private array $places = array();
 
+	private array $apply = array();
+
 	private ?string $checkout = null;
 	private array $buttons = array();
 
@@ -30,7 +32,18 @@ final class EventOffers {
 		if ( array() === $courses ) {
 			return;
 		}
-		$ids   = array_keys( $courses );
+		$ids = array_keys( $courses );
+		$apply = apply_filters( 'rooster_lms_programme_courses', array(), $ids );
+		foreach ( is_array( $apply ) ? $apply : array() as $course => $to ) {
+			$url   = is_array( $to ) ? esc_url_raw( trim( (string) ( $to['url'] ?? '' ) ) ) : '';
+			$label = is_array( $to ) ? trim( wp_strip_all_tags( (string) ( $to['label'] ?? '' ) ) ) : '';
+			if ( (int) $course > 0 && '' !== $url ) {
+				$this->apply[ (int) $course ] = array(
+					'url'   => $url,
+					'label' => '' !== $label ? $label : _x( 'Apply', 'to a programme', 'rooster-lms' ),
+				);
+			}
+		}
 		$rows  = Db::rows(
 			'SELECT /* outside-tx */ * FROM %i WHERE state = %d AND target_type IN (%d, %d, %d) AND target_id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY target_id, target_type, variation_id DESC, id',
 			array_merge( array( Db::table( 'offers' ), OfferState::ACTIVE->value, OfferTarget::COURSE->value, OfferTarget::SECTIONS->value, OfferTarget::LESSON->value ), $ids )
@@ -44,22 +57,20 @@ final class EventOffers {
 			}
 		}
 		$lines = array_values( array_unique( $lines ) );
-		if ( array() === $lines || ! function_exists( 'wc_get_products' ) ) {
+		if ( array() === $lines || ! function_exists( 'wc_get_product' ) ) {
 			return;
 		}
-		$products = wc_get_products(
-			array(
-				'include' => $lines,
-				'type'    => array_merge( array_keys( wc_get_product_types() ), array( 'variation' ) ),
-				'status'  => array( 'publish', 'private' ),
-				'limit'   => count( $lines ),
-			)
-		);
-		foreach ( is_array( $products ) ? $products : array() as $product ) {
-			if ( $product instanceof \WC_Product ) {
+		_prime_post_caches( $lines );
+		foreach ( $lines as $id ) {
+			$product = wc_get_product( $id );
+			if ( $product instanceof \WC_Product && in_array( $product->get_status(), array( 'publish', 'private' ), true ) ) {
 				$this->products[ (int) $product->get_id() ] = $product;
 			}
 		}
+	}
+
+	public function apply( Event $e ): ?array {
+		return $this->apply[ $e->course_id ] ?? null;
 	}
 
 	public function has_offer( Event $e ): bool {
@@ -131,7 +142,7 @@ final class EventOffers {
 	}
 
 	private function product( int $course_id ): ?\WC_Product {
-		if ( array() === $this->products ) {
+		if ( array() === $this->products || isset( $this->apply[ $course_id ] ) ) {
 			return null;
 		}
 		foreach ( $this->offers[ $course_id ] ?? array() as $offer ) {

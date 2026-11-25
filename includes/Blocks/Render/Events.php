@@ -31,6 +31,8 @@ final class Events {
 		$text = static fn( string $key ): string => isset( $attributes[ $key ] ) && is_scalar( $attributes[ $key ] ) ? trim( sanitize_text_field( (string) $attributes[ $key ] ) ) : '';
 		$bool = static fn( string $key, bool $default_value ): bool => isset( $attributes[ $key ] ) ? (bool) filter_var( $attributes[ $key ], FILTER_VALIDATE_BOOLEAN ) : $default_value;
 		$views = ShowcaseCalendar::views( $attributes['calendarViews'] ?? null );
+		$style = in_array( $attributes['cardStyle'] ?? '', array( 'plain', 'rows' ), true ) ? (string) $attributes['cardStyle'] : '';
+		$extra = static fn( string $key ): bool => $bool( $key, 'rows' !== $style );
 		return array(
 			'view'          => in_array( $view, array( 'list', 'grid', 'calendar' ), true ) ? $view : 'grid',
 			'count'         => max( 1, min( EventQuery::MAX_PER_PAGE, (int) ( $attributes['count'] ?? 9 ) ) ),
@@ -44,6 +46,14 @@ final class Events {
 			'applyOnChange' => $bool( 'applyOnChange', false ),
 			'showPrice'     => $bool( 'showPrice', true ),
 			'showPlaces'    => $bool( 'showPlaces', true ),
+			'showImage'     => $extra( 'showImage' ),
+			'showKind'      => $extra( 'showKind' ),
+			'showLabels'    => $extra( 'showLabels' ),
+			'showMoreDates' => $extra( 'showMoreDates' ),
+			'showBar'       => $extra( 'showBar' ),
+			'showCalendar'  => $extra( 'showCalendar' ),
+			'showCourse'    => $extra( 'showCourse' ),
+			'ctaText'       => $text( 'ctaText' ),
 			'ctaStyle'      => 'link' === ( $attributes['ctaStyle'] ?? '' ) ? 'link' : 'button',
 			'phoneLayout'   => 'stack' === ( $attributes['phoneLayout'] ?? '' ) ? 'stack' : 'swipe',
 			'showPager'     => $bool( 'showPager', true ),
@@ -57,7 +67,7 @@ final class Events {
 			'group'         => 'series' === ( $attributes['group'] ?? '' ) ? 'series' : 'occurrence',
 			'calendarViews' => $views,
 			'calendarView'  => ShowcaseCalendar::view( $attributes['calendarView'] ?? null, $views ),
-			'cardStyle'     => 'plain' === ( $attributes['cardStyle'] ?? '' ) ? 'plain' : '',
+			'cardStyle'     => $style,
 			'cardFrame'     => in_array( $attributes['cardFrame'] ?? '', array( 'paper', 'row' ), true ) ? (string) $attributes['cardFrame'] : '',
 			'joinDays'      => $bool( 'joinDays', false ),
 		);
@@ -104,19 +114,20 @@ final class Events {
 		}
 		$posts  = EventPosts::of( $events );
 		$offers = new EventOffers( $events );
-		$table = 'prospectus' === $a['design'] && 'list' === $a['view'] && 'plain' !== $a['cardStyle'];
+		$table = 'prospectus' === $a['design'] && 'list' === $a['view'] && '' === $a['cardStyle'];
 		$plain = 'plain' === $a['cardStyle'] && ! $table && 'calendar' !== $a['view'];
-		$line  = $plain && 'row' === $a['cardFrame'];
+		$line = $plain && 'row' === $a['cardFrame'];
+		$rows  = 'rows' === $a['cardStyle'] && 'calendar' !== $a['view'];
 		$extra = array(
 			'data-view'        => $a['view'],
 			'data-group'       => $a['group'],
-			'class'            => 'rooster-lms-events--' . $a['view'] . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' )
-				. ( $plain ? ' is-card-plain' . ( '' !== $a['cardFrame'] ? ' is-frame-' . $a['cardFrame'] : '' ) : '' ),
+			'class'            => 'rooster-lms-events--' . ( $rows ? 'list' : $a['view'] ) . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] && ! $rows ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' )
+				. ( $plain ? ' is-card-plain' . ( '' !== $a['cardFrame'] ? ' is-frame-' . $a['cardFrame'] : '' ) : '' ) . ( $rows ? ' is-card-rows' : '' ),
 			'data-rl-ev-yours' => __( 'Your time', 'rooster-lms' ),
 			/* translators: 1: time in the lesson's zone, 2: the city of that zone (e.g. "18:00 in Athens"). */
 			'data-rl-ev-at'    => __( '%1$s in %2$s', 'rooster-lms' ),
 		);
-		if ( $table ) {
+		if ( $table || $rows ) {
 			/* translators: 1: a session's start time, 2: its end time (e.g. "18:00 to 19:00"). */
 			$extra['data-rl-ev-range'] = __( '%1$s to %2$s', 'rooster-lms' );
 		}
@@ -142,7 +153,7 @@ final class Events {
 			}
 			$html .= $table ? Cards::table_open( $heading ) : ( $plain && ! $line
 				? '<ul class="rooster-lms-events__list is-counted" role="list" style="' . esc_attr( \RoosterLMS\Blocks\Render\CourseGrid::card_columns( count( $cards ) ) ) . '">'
-				: '<ul class="rooster-lms-events__list" role="list">' );
+				: '<ul class="rooster-lms-events__list' . ( $rows ? ' is-rows' : '' ) . '" role="list">' );
 			$shown = 0;
 			foreach ( $cards as $e ) {
 				$post = $posts[ $e->id() ] ?? array();
@@ -151,10 +162,10 @@ final class Events {
 					$post['title'] = '' !== (string) ( $post['course_title'] ?? '' ) ? (string) $post['course_title'] : (string) ( $post['title'] ?? '' );
 					$post['url']   = '' !== (string) ( $post['course_url'] ?? '' ) ? (string) $post['course_url'] : (string) ( $post['url'] ?? '' );
 				}
-				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table || $line ? 'link' : (string) $a['ctaStyle'], $return, $table || $line, $line );
+				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table || $line ? 'link' : (string) $a['ctaStyle'], $return, $table || $line || $rows, $line, $rows ? (string) $a['ctaText'] : '', ! $rows );
 				$facet  = null === $local ? null : ( $local['cards'][ $e->id() ] ?? null );
 				$html  .= $table ? Cards::row( $e, $post, $cta, $a, $offers, $teachers[ $e->course_id ] ?? array(), $facet )
-					: Cards::card( $e, $post, $cta, $a, $user, $facet, $run, $line ? ( $teachers[ $e->course_id ] ?? array() ) : array(), $line ? $offers : null );
+					: Cards::card( $e, $post, $cta, $a, $user, $facet, $run, $line ? ( $teachers[ $e->course_id ] ?? array() ) : array(), $offers );
 				$shown += null === $facet || empty( $facet['hidden'] ) ? 1 : 0;
 			}
 			$html .= $table ? '</tbody></table>' : '</ul>';
@@ -247,6 +258,14 @@ final class Events {
 			'apply_on_change' => 'applyOnChange',
 			'show_price'      => 'showPrice',
 			'show_places'     => 'showPlaces',
+			'show_image'      => 'showImage',
+			'show_kind'       => 'showKind',
+			'show_labels'     => 'showLabels',
+			'show_more_dates' => 'showMoreDates',
+			'show_bar'        => 'showBar',
+			'show_calendar'   => 'showCalendar',
+			'show_course'     => 'showCourse',
+			'cta_text'        => 'ctaText',
 			'cta_style'       => 'ctaStyle',
 			'phone_layout'    => 'phoneLayout',
 			'show_pager'      => 'showPager',
@@ -273,7 +292,7 @@ final class Events {
 			$value = sanitize_text_field( (string) $atts[ $key ] );
 			if ( in_array( $attr, array( 'count', 'trainer', 'months', 'headingLevel', 'imageId' ), true ) ) {
 				$attrs[ $attr ] = (int) $value;
-			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showHeading', 'showPager', 'joinDays' ), true ) ) {
+			} elseif ( in_array( $attr, array( 'showFilters', 'showPrice', 'showPlaces', 'showImage', 'showKind', 'showLabels', 'showMoreDates', 'showBar', 'showCalendar', 'showCourse', 'showHeading', 'showPager', 'joinDays' ), true ) ) {
 				$attrs[ $attr ] = (bool) filter_var( $value, FILTER_VALIDATE_BOOLEAN );
 			} else {
 				$attrs[ $attr ] = $value;

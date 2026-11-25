@@ -3,6 +3,17 @@
 // The upcoming events showcase (LS2-D19) on the Rooster One tokens: cards in a
 // list or a grid, the filters bar, the month calendar (a table that collapses
 // to a list of the days with events on narrow screens).
+
+// The block answers to its own width, not the screen's (the owner, 25 Nov 2026:
+// «display first time right»; Piero's list kept its picture column in a narrow
+// one): a size container, never narrower than a phone's column where a
+// container sizes it by its content (a size container has no width of its
+// own). The block named twice: the shared .rooster-lms { min-width: 0 }.
+.rooster-lms.rooster-lms-events {
+	container: rl-events / inline-size;
+	min-inline-size: min(100%, 18rem);
+}
+
 .rooster-lms-events__heading {
 	margin: 0 0 var(--rl-space-4, 16px);
 }
@@ -14,7 +25,7 @@
 	gap: var(--rl-space-4, 16px);
 	margin: 0 0 var(--rl-space-5, 24px);
 
-	@media (min-width: 1024px) {
+	@container rl-events (min-width: 1024px) {
 		&.has-photo {
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			align-items: start;
@@ -79,7 +90,7 @@
 	}
 }
 
-@media (max-width: 600px) {
+@container rl-events (max-width: 600px) {
 
 	.rooster-lms-events__filters label {
 		width: 100%;
@@ -142,11 +153,15 @@
 	height: 100%;
 	overflow: visible;
 
+	// The text takes the card's room and no more: a flex item's floor is its
+	// content's (the notify form's field, a long place or title) unless set.
 	.rooster-lms-card__body {
 		display: flex;
 		flex: 1;
 		flex-direction: column;
 		gap: var(--rl-space-2, 8px);
+		min-inline-size: 0;
+		overflow-wrap: break-word;
 	}
 
 	&.is-no-price .rooster-lms-buy__price {
@@ -212,19 +227,33 @@
 	align-self: flex-start;
 }
 
+// A list's row: the picture (or, without one, the date) as its first column at
+// its own height, never the row's (the date fell to the foot of a stretched
+// column, under an empty space: Piero, 25 Nov 2026); one above the other where
+// the block itself is narrow, whatever the screen.
 .rooster-lms-events--list .rooster-lms-events__card {
 	flex-direction: row;
 
-	@media (max-width: 600px) {
-		flex-direction: column;
-	}
-
 	.rooster-lms-events__media {
 		flex: 0 0 auto;
+		align-self: flex-start;
 		width: 220px;
 		max-width: 40%;
+	}
 
-		@media (max-width: 600px) {
+	> .rooster-lms-events__date {
+		flex: none;
+		align-self: flex-start;
+		margin: var(--rl-space-4) 0 0 var(--rl-space-4);
+	}
+}
+
+@container rl-events (max-width: 600px) {
+
+	.rooster-lms-events--list .rooster-lms-events__card {
+		flex-direction: column;
+
+		.rooster-lms-events__media {
 			width: 100%;
 			max-width: none;
 		}
@@ -263,7 +292,7 @@
 }
 
 .rooster-lms-events__title {
-	font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+	font-size: clamp(1.25rem, 1.1rem + 0.5cqi, 1.5rem);
 	line-height: 1.2;
 	text-wrap: balance;
 
@@ -295,6 +324,11 @@
 	dd {
 		margin: 0;
 		overflow-wrap: anywhere;
+	}
+
+	// The labels off (showLabels): one column, the labels a screen reader's.
+	&.is-unlabelled {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -374,6 +408,25 @@
 	align-items: center;
 	margin-top: auto;
 	padding-top: var(--rl-space-3);
+
+	// Each action on its own line where two do not fit, its words wrapping
+	// where one does not.
+	> * {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+	}
+}
+
+// The calendar's menus open in the flow where the block is narrow, as they do
+// on a phone (schedule.css): a list beside its link ran past a 280 px column.
+@container rl-events (max-width: 600px) {
+
+	.rooster-lms-events__actions .rooster-lms-calmenu__list {
+		position: static;
+		width: auto;
+		min-width: 0;
+		max-inline-size: 100%;
+	}
 }
 
 // The calendar menus as text links (CalendarLinks, variant link): underlined,
@@ -496,9 +549,9 @@
 	}
 }
 
-// Narrow screens (390 px phones): the calendar becomes a list of the days that
-// have events.
-@media (max-width: 600px) {
+// A narrow block (a phone, a side column): the calendar becomes a list of the
+// days that have events.
+@container rl-events (max-width: 600px) {
 
 	.rooster-lms-events__month {
 		display: block;
@@ -722,7 +775,7 @@
 	flex: 0 0 auto;
 }
 
-@media (max-width: 781px) {
+@container rl-events (max-width: 781px) {
 
 	.rooster-lms-events.is-frame-row .rooster-lms-events__card {
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -741,5 +794,202 @@
 			grid-column: 2;
 			grid-row: auto;
 		}
+	}
+}
+
+// The row (cardStyle `rows`; the academy's masterclasses, the designer's rows,
+// 25 Nov 2026, the owner: «this lovely perfectly aligned minimal layout»): one
+// event a line under a thin rule, its four parts in columns every line of the
+// list shares (a subgrid), so the dates, the titles, the prices and the actions
+// line up whatever a title's length: the date, the title over its line of
+// facts, the price over the places, the action. The date is a plain tile the
+// look dresses; the block draws no ornament. The places' colour is the look's
+// (--rl-events-seats). Where the block is narrow: the date beside the title,
+// the price and the action under the title; narrower still, one under another.
+.rooster-lms-events.is-card-rows .rooster-lms-events__list {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto auto;
+	grid-auto-columns: auto;
+	grid-auto-flow: row;
+	column-gap: var(--rl-space-5, 24px);
+	row-gap: 0;
+	overflow: visible;
+	scroll-snap-type: none;
+}
+
+.rooster-lms-events.is-card-rows .rooster-lms-events__item {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	max-width: none;
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+.rooster-lms-events.is-card-rows .rooster-lms-events__card {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: center;
+	height: auto;
+	padding: var(--rl-space-5, 24px) 0;
+	border: 0;
+	border-block-start: 1px solid var(--rl-border);
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+
+	> * {
+		min-inline-size: 0;
+		margin: 0;
+	}
+}
+
+.rooster-lms-events__lead {
+	position: relative;
+	grid-column: 1;
+	align-self: center;
+
+	.rooster-lms-events__image {
+		width: 8rem;
+		border-radius: var(--rl-shape-media);
+	}
+
+	// On the picture, the date takes its lower corner.
+	.rooster-lms-events__image + .rooster-lms-events__date {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: 0;
+	}
+}
+
+.rooster-lms-events__text {
+	display: grid;
+	grid-column: 2;
+	gap: var(--rl-space-1, 4px);
+	overflow-wrap: break-word;
+
+	> * {
+		margin: 0;
+	}
+}
+
+.rooster-lms-events.is-card-rows .rooster-lms-events__meta {
+	color: var(--rl-muted-fg);
+	font-size: var(--rl-text-sm, 0.875rem);
+}
+
+.rooster-lms-events__deal {
+	display: grid;
+	grid-column: 3;
+	justify-items: end;
+	gap: 2px;
+	text-align: end;
+
+	> * {
+		margin: 0;
+	}
+
+	.rooster-lms-events__price {
+		font-weight: 600;
+	}
+}
+
+// The places in one short line: the look's colour (the designer's red), the
+// muted ink without one, whatever is left.
+.rooster-lms-events.is-card-rows .rooster-lms-events__deal .rooster-lms-events__seats {
+	display: block;
+	margin: 0;
+	color: var(--rl-events-seats, var(--rl-muted-fg));
+	font-size: var(--rl-text-xs, 0.75rem);
+}
+
+.rooster-lms-events.is-card-rows .rooster-lms-events__action {
+	display: flex;
+	flex-wrap: wrap;
+	grid-column: 4;
+	gap: var(--rl-space-2, 8px) var(--rl-space-3, 12px);
+	align-items: center;
+	justify-content: flex-end;
+	justify-self: end;
+
+	> * {
+		max-inline-size: 100%;
+	}
+
+	// The waiting list's form, open, takes the line's width under it.
+	&:has(> .rooster-lms-events__notify[open]) {
+		grid-column: 1 / -1;
+		justify-self: stretch;
+	}
+}
+
+@container rl-events (max-width: 640px) {
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__list {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: var(--rl-space-4, 16px);
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__card {
+		row-gap: var(--rl-space-3, 12px);
+		align-items: start;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__lead {
+		grid-row: 1 / span 2;
+		align-self: start;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__text {
+		grid-column: 2 / -1;
+		grid-row: 1;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__deal {
+		grid-column: 2;
+		grid-row: 2;
+		align-self: center;
+		justify-items: start;
+		text-align: start;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__action {
+		grid-column: 3;
+		grid-row: 2;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__action:has(> .rooster-lms-events__notify[open]) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+}
+
+@container rl-events (max-width: 400px) {
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__list {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__lead {
+		grid-row: 1;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__text {
+		grid-column: 2;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__deal {
+		grid-column: 2;
+	}
+
+	.rooster-lms-events.is-card-rows .rooster-lms-events__action {
+		grid-column: 2;
+		grid-row: 3;
+		justify-content: flex-start;
+		justify-self: start;
 	}
 }

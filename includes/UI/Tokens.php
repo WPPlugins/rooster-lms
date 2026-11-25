@@ -142,7 +142,7 @@ final class Tokens {
 		return $mapping . ( '' === $mapping ? ':root' : self::C2_SELECTOR ) . '{' . rtrim( $css, ';' ) . '}';
 	}
 
-	public const C2_SELECTOR = ':root,html[data-rooster-scheme="dark"]';
+	public const C2_SELECTOR = ':root,html[data-rooster-scheme="dark"],.rooster-lms';
 
 	public const C2_PRESETS = array(
 		'--rl-background'        => 'bg',

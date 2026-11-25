@@ -4,8 +4,10 @@
  * Prospectus (UI\Design): the events as the designer's timetable (courses-p, `.p-tt`; 20 Nov 2026). The list view is
  * the timetable (Cards::table_open(), Cards::row()): a band of its own ground across the page, the head (the heading,
  * the introduction and its link at the start, the picture at the end from 1024 px), then a real table of the sessions:
- * stacked rows on a phone (the day and the time first), three columns from 768 px, the eight columns under their heads
- * from 1100 px. Grid and calendar views: type and colours only. Handle rooster-lms-prospectus-events.
+ * stacked rows where the block is narrow (the day and the time first), three columns where it is 768 px wide, the eight
+ * columns under their heads where it is 1100 px wide: the block's own width, never the screen's (a 720 px column on a
+ * computer squeezed the eight columns, the session a word a line over the time; the owner, 25 Nov 2026). The block's own
+ * spacing stays the screen's (a container query styles what is inside it). Grid and calendar views: type and colours only. Handle rooster-lms-prospectus-events.
  */
 
 .rooster-lms-events.is-design-prospectus {
@@ -335,8 +337,9 @@
 }
 
 .rooster-lms-events.is-design-prospectus .rooster-lms-events__act .rooster-lms-events__notify-form {
+	box-sizing: border-box;
 	width: max-content;
-	max-width: min(24rem, calc(100vw - 2 * var(--wp--style--root--padding-left, 1rem)));
+	max-width: min(24rem, 100cqi);
 	margin-top: var(--wp--preset--spacing--2);
 	padding: var(--wp--preset--spacing--4);
 	border: 1px solid var(--wp--preset--color--line);
@@ -344,12 +347,19 @@
 	text-align: start;
 }
 
+/* «Notify me» open: the form takes the row's width, under it (on a phone the action's column grew with the form, past
+   the block; 25 Nov 2026), as the row frame's does. */
+.rooster-lms-events.is-design-prospectus .rooster-lms-events__row .rooster-lms-events__act:has(> .rooster-lms-events__notify[open]) {
+	grid-column: 1 / -1;
+	grid-row: auto;
+}
+
 .rooster-lms-events.is-design-prospectus .rooster-lms-events__act > .rooster-lms-notice {
 	margin: 0 0 var(--wp--preset--spacing--2);
 	text-align: start;
 }
 
-@media (min-width: 768px) {
+@container rl-events (min-width: 768px) {
 	.rooster-lms-events.is-design-prospectus .rooster-lms-events__row {
 		grid-template-columns: 7.5rem minmax(0, 1fr) 11rem;
 		grid-template-areas: "day what seats" "time room fee" ". who act";
@@ -394,12 +404,14 @@
 		margin-block-start: var(--wp--preset--spacing--9);
 	}
 
-	.rooster-lms-events.is-design-prospectus .rooster-lms-events__heading {
-		margin-bottom: var(--wp--preset--spacing--7);
-	}
-
 	.rooster-lms-events.is-design-prospectus.rooster-lms-events--timetable {
 		padding-block: var(--wp--preset--spacing--9);
+	}
+}
+
+@container rl-events (min-width: 1024px) {
+	.rooster-lms-events.is-design-prospectus .rooster-lms-events__heading {
+		margin-bottom: var(--wp--preset--spacing--7);
 	}
 
 	.rooster-lms-events.is-design-prospectus .rooster-lms-events__head {
@@ -426,7 +438,7 @@
 
 /* From 1100 px the table's eight columns under their heads (the designer's tracks: day, session, time, room, teacher,
  * seats, fee, action). */
-@media (min-width: 1100px) {
+@container rl-events (min-width: 1100px) {
 	.rooster-lms-events.is-design-prospectus .rooster-lms-events__table {
 		margin-top: var(--wp--preset--spacing--7);
 	}

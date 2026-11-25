@@ -155,6 +155,7 @@ final class ShowcaseCalendar {
 			'buy'    => __( 'Buy now', 'rooster-lms' ),
 			'enrol'  => __( 'Enrol free', 'rooster-lms' ),
 			'notify' => __( 'Notify me', 'rooster-lms' ),
+			'apply'  => (string) ( $choice['label'] ?? '' ),
 		);
 		return array(
 			'kind'  => $kind,

@@ -311,9 +311,9 @@
 			"twin_sha256": "372f5c939504ae4dba52cb6744523187e797102111b9a8b0540abc0787b13456"
 		},
 		"assets/ui/prospectus/events.css": {
-			"sha256": "0d6e06a03c8ebccbed715a59c5fa1a5a80fb3aad54af5dd0512de0049fbafd39",
+			"sha256": "99fcca2027dc2bcf8e888eb0574688ccfa9136f0a29eae8328b35d6068485d33",
 			"twin": "assets/ui/prospectus/events.min.css",
-			"twin_sha256": "474b0d711c637cd3e6e6f98c5fcf3d2b43b659b19950301071a877dd54daa634"
+			"twin_sha256": "14abb361aba61e524f501bf7f003bba5d4426ed59894e10b6088de09b00adf92"
 		},
 		"assets/ui/prospectus/learning-path.css": {
 			"sha256": "83ea62833bf52f62fcb051a9422a829418997556894949049b845f7f9a590e17",

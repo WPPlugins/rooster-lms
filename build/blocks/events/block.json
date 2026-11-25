@@ -110,6 +110,52 @@
       "type": "boolean",
       "default": true
     },
+    "showImage": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showKind": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showLabels": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showMoreDates": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showBar": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showCalendar": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "showCourse": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "ctaText": {
+      "type": "string",
+      "default": ""
+    },
     "ctaStyle": {
       "type": "string",
       "enum": [
@@ -130,7 +176,8 @@
       "type": "string",
       "enum": [
         "",
-        "plain"
+        "plain",
+        "rows"
       ],
       "default": ""
     },
