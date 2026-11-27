@@ -310,7 +310,14 @@ final class SkillsPage {
 		$checks = '';
 		foreach ( $items as $item ) {
 			$id      = (int) $item['id'];
-			$checks .= '<label class="rooster-lms-check" data-rl-skills-prereq="' . esc_attr( (string) $id ) . '"><input type="checkbox" name="prereq_ids[]" value="' . esc_attr( (string) $id ) . '" /> ' . esc_html( (string) $item['path'] ) . '</label>';
+			$checks .= \RoosterLMS\UI\Ui::check(
+				'<input type="checkbox" name="prereq_ids[]" value="' . esc_attr( (string) $id ) . '" />',
+				esc_html( (string) $item['path'] ),
+				array(
+					'markup' => 'lms',
+					'attrs'  => array( 'data-rl-skills-prereq' => (string) $id ),
+				)
+			);
 		}
 		$prereqs = '<p class="rooster-lms-skills__hint">' . esc_html__( 'The skills a learner should master first. A skill that already depends on this one cannot be chosen.', 'rooster-lms' ) . '</p>'
 			. '<div class="rooster-lms-skills__checks">' . $checks . '</div><p class="rooster-lms-skills__error" role="alert" data-rl-skills-error hidden></p>';

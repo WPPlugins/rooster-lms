@@ -302,8 +302,10 @@
 	background: var(--rl-muted, #f1f5f9);
 }
 
+/* The share of the star's reviews: the markup carries it as --rl-reviews-share (no declaration in a style attribute, so a look's sheet can restyle the bar). */
 .rooster-lms-reviews__bar-fill {
 	display: block;
+	width: var(--rl-reviews-share, 0%);
 	height: 100%;
 	background: var(--rl-star-filled, var(--wp--preset--color--warning-ink, var(--rl-star-ink)));
 }

@@ -1089,6 +1089,7 @@
 		list.addEventListener( 'scroll', update, { passive: true } );
 		root.addEventListener( 'resize', update );
 		el.classList.add( 'is-ready' );
+		el.setAttribute( 'data-ready', '' );
 		update();
 		return { update, move };
 	}
@@ -1287,6 +1288,7 @@
 					return;
 				}
 				el.setAttribute( 'data-rl-ready', '' );
+				el.setAttribute( 'data-ready', '' );
 				setup( el );
 			} );
 		} );

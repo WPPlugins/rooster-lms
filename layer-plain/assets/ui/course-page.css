@@ -1,0 +1,15 @@
+/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
+ * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
+ * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
+ * The course tabs and the meta labels that are links, against WordPress's links (0,0,1; :hover 0,1,0); the course dock's first part against the flow layout's spacing (0,1,0).
+ * The course intro's picture against the block library's figure margin (0,0,0).
+ */
+a.rooster-lms-course-tabs__tab{color:revert-layer;text-decoration:revert-layer}
+a.rooster-lms-course-meta__label{color:revert-layer;text-decoration:revert-layer}
+body :where(.rooster-lms-dock[data-rl-dock=course][data-rl-dock-mode=fixed]>.rooster-lms-dock__panel)>.rooster-lms-dock__head+*{margin-block-start:revert-layer}
+.rooster-lms-course-intro__image{margin:revert-layer}
+/* Found on the replica of the looks (the shipping pair's pages, eight looks, 27 Nov 2026; meet.cjs): each selector is
+ * the Rooster LMS rule's own inside :where(), weighed by `body` and `:not(._)` (a class no element carries, so it
+ * excludes nothing): (0,1,1), or (0,1,2) with `html` where WordPress's rule weighs (0,1,1). */
+body :where(.rooster-lms-course-tabs__tab:focus-visible):not(._){outline-width:revert-layer}
+body :where(.rooster-lms-course-grid__heading):not(._){font-size:revert-layer;line-height:revert-layer}

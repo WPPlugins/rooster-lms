@@ -279,8 +279,12 @@ export default function Edit( { attributes, setAttributes } ) {
 								key={ index }
 								className="rooster-lms-catalogue-masthead__fact"
 							>
-								<dt>{ fact.label }</dt>
-								<dd>{ fact.text }</dd>
+								<dt className="rooster-lms-catalogue-masthead__fact-label">
+									{ fact.label }
+								</dt>
+								<dd className="rooster-lms-catalogue-masthead__fact-text">
+									{ fact.text }
+								</dd>
 							</div>
 						) ) }
 					</dl>

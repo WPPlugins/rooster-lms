@@ -460,11 +460,11 @@ final class CataloguePanel {
 	}
 
 	public static function footer( CatalogueRow $row, string $access ): string {
-		$duration = '' === $row->duration ? '' : '<span class="rooster-lms-card__duration">' . self::icon( 'clock' ) . '<span>' . esc_html( $row->duration ) . '</span></span>';
+		$duration = '' === $row->duration ? '' : '<span class="rooster-lms-card__duration">' . self::icon( 'clock' ) . '<span class="rooster-lms-card__duration-text">' . esc_html( $row->duration ) . '</span></span>';
 		if ( '' === $duration && '' === $access ) {
 			return '';
 		}
-		return '<div class="rooster-lms-card__footer">' . ( '' !== $duration ? $duration : '<span></span>' ) . $access . '</div>';
+		return '<div class="rooster-lms-card__footer">' . ( '' !== $duration ? $duration : '<span class="rooster-lms-card__footer-gap"></span>' ) . $access . '</div>';
 	}
 
 	public static function list_footer( string $save, string $access, string $byline ): string {
@@ -477,14 +477,14 @@ final class CataloguePanel {
 	public static function meta( CatalogueRow $row, array $levels ): string {
 		$parts = '';
 		if ( $row->level_id > 0 && isset( $levels[ $row->level_id ] ) ) {
-			$parts .= '<li class="rooster-lms-card__meta-level">' . self::icon( 'bars' ) . '<span>' . esc_html( $levels[ $row->level_id ] ) . '</span></li>';
+			$parts .= '<li class="rooster-lms-card__meta-level">' . self::icon( 'bars' ) . '<span class="rooster-lms-card__meta-text">' . esc_html( $levels[ $row->level_id ] ) . '</span></li>';
 		}
 		if ( $row->lessons > 0 ) {
 			/* translators: %s: number of lessons. */
-			$parts .= '<li class="rooster-lms-card__meta-lessons">' . self::icon( 'lessons' ) . '<span>' . esc_html( sprintf( _n( '%s lesson', '%s lessons', $row->lessons, 'rooster-lms' ), Format::number( $row->lessons ) ) ) . '</span></li>';
+			$parts .= '<li class="rooster-lms-card__meta-lessons">' . self::icon( 'lessons' ) . '<span class="rooster-lms-card__meta-text">' . esc_html( sprintf( _n( '%s lesson', '%s lessons', $row->lessons, 'rooster-lms' ), Format::number( $row->lessons ) ) ) . '</span></li>';
 		}
 		if ( '' !== $row->duration ) {
-			$parts .= '<li class="rooster-lms-card__meta-duration">' . self::icon( 'clock' ) . '<span>' . esc_html( $row->duration ) . '</span></li>';
+			$parts .= '<li class="rooster-lms-card__meta-duration">' . self::icon( 'clock' ) . '<span class="rooster-lms-card__meta-text">' . esc_html( $row->duration ) . '</span></li>';
 		}
 		return '' === $parts ? '' : '<ul class="rooster-lms-card__meta">' . $parts . '</ul>';
 	}
@@ -493,11 +493,11 @@ final class CataloguePanel {
 		$save = $hearts ? self::save( $row, true ) : '';
 		return '<div class="rooster-lms-card__summary" aria-hidden="true">'
 			. self::category( $row )
-			. '<p class="rooster-lms-card__summary-title"><a href="' . esc_url( $row->url ) . '" tabindex="-1">' . esc_html( $row->title ) . '</a></p>'
+			. '<p class="rooster-lms-card__summary-title"><a class="rooster-lms-card__summary-link" href="' . esc_url( $row->url ) . '" tabindex="-1">' . esc_html( $row->title ) . '</a></p>'
 			. ( '' !== $row->excerpt ? '<p class="rooster-lms-card__summary-text">' . esc_html( $row->excerpt ) . '</p>' : '' )
 			. $meta
 			. '<p class="rooster-lms-card__summary-cta"><a class="rooster-lms-button rooster-lms-button--primary wp-element-button" href="' . esc_url( $row->url ) . '" tabindex="-1">' . esc_html__( 'Preview this course', 'rooster-lms' ) . '</a></p>'
-			. ( '' !== $save || '' !== $access ? '<div class="rooster-lms-card__summary-foot">' . ( '' !== $save ? $save : '<span></span>' ) . $access . '</div>' : '' )
+			. ( '' !== $save || '' !== $access ? '<div class="rooster-lms-card__summary-foot">' . ( '' !== $save ? $save : '<span class="rooster-lms-card__footer-gap"></span>' ) . $access . '</div>' : '' )
 			. '</div>';
 	}
 
@@ -547,7 +547,7 @@ final class CataloguePanel {
 		if ( null === $kind ) {
 			return '';
 		}
-		return '<span class="rooster-lms-access rooster-lms-access--' . esc_attr( $kind[0] ) . '" data-access="' . esc_attr( $kind[0] ) . '">' . self::icon( 'badge' ) . '<span>' . esc_html( $kind[1] ) . '</span></span>';
+		return '<span class="rooster-lms-access rooster-lms-access--' . esc_attr( $kind[0] ) . '" data-access="' . esc_attr( $kind[0] ) . '">' . self::icon( 'badge' ) . '<span class="rooster-lms-access__text">' . esc_html( $kind[1] ) . '</span></span>';
 	}
 
 	public static function bylines( array $rows ): array {
@@ -581,7 +581,7 @@ final class CataloguePanel {
 						'alt'   => '',
 					)
 				) : '';
-				$out[ $course_id ] = '<span class="rooster-lms-card__byline" data-byline="organisation">' . $logo . '<span>' . esc_html( (string) $org['name'] ) . '</span></span>';
+				$out[ $course_id ] = '<span class="rooster-lms-card__byline" data-byline="organisation">' . $logo . '<span class="rooster-lms-card__byline-name">' . esc_html( (string) $org['name'] ) . '</span></span>';
 			}
 		}
 		$rest = array_values( array_diff( $ids, array_keys( $out ) ) );
@@ -607,7 +607,7 @@ final class CataloguePanel {
 			$user = get_userdata( $user_id );
 			if ( $user instanceof \WP_User ) {
 				$out[ $course_id ] = '<span class="rooster-lms-card__byline" data-byline="instructor">' . \RoosterLMS\Persons\Render\StaffLine::picture( $user_id, 24, 'rooster-lms-card__avatar', $profiles )
-					. '<span>' . \RoosterLMS\Persons\Render\StaffLine::name( $user, $profiles ) . '</span></span>';
+					. '<span class="rooster-lms-card__byline-name">' . \RoosterLMS\Persons\Render\StaffLine::name( $user, $profiles ) . '</span></span>';
 			}
 		}
 		return $out;

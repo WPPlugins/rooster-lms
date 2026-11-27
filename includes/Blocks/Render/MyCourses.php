@@ -112,7 +112,7 @@ final class MyCourses {
 				$meta .= self::offering_meta( $gate->offering_of( $user_id, $row->course_id ) );
 				$bar   = null === $row->scope ? Markup::bar( $row->percent ) : ( $row->scope->counts() ? Markup::bar( $row->scope->percent() ) . '<p class="rooster-lms-progress__note">' . esc_html( ScopedView::note() ) . '</p>' : '' );
 				$rows .= '<li class="rooster-lms-my-courses__item" data-course="' . esc_attr( (string) $row->course_id ) . '"'
-					. ' data-status="' . esc_attr( $row->status->slug() ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"'
+					. ' data-status="' . esc_attr( \RoosterLMS\UI\States::word( $row->status->slug() ) ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"'
 					. ( null === $row->scope ? '' : ' data-scope-percent="' . esc_attr( (string) $row->scope->percent() ) . '"' ) . '>'
 					. '<h3 class="rooster-lms-my-courses__title">' . $title . '</h3>'
 					. $bar

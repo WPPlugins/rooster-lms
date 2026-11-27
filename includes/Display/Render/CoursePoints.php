@@ -60,7 +60,7 @@ final class CoursePoints {
 		}
 		$items = '';
 		foreach ( $list as $text ) {
-			$items .= '<li>' . esc_html( $text ) . '</li>';
+			$items .= '<li class="rooster-lms-points__item">' . esc_html( $text ) . '</li>';
 		}
 		$class = 'rooster-lms-points rooster-lms-points--' . $a['kind'] . ( 2 === $a['columns'] ? ' rooster-lms-points--2' : '' );
 		return View::section( self::NAME, $block, $a, self::default_heading( $a['kind'] ), '<ul class="' . esc_attr( $class ) . '">' . $items . '</ul>', array( 'data-kind' => $a['kind'] ) );

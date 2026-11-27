@@ -93,7 +93,7 @@ final class QuizMarkup {
 		}
 		$html = '';
 		foreach ( $items as $key => $text ) {
-			$html .= '<li data-intro="' . esc_attr( $key ) . '">' . esc_html( $text ) . '</li>';
+			$html .= '<li class="rooster-lms-quiz__intro-item" data-intro="' . esc_attr( $key ) . '">' . esc_html( $text ) . '</li>';
 		}
 		return '<ul class="rooster-lms-quiz__intro">' . $html . '</ul>';
 	}
@@ -137,7 +137,7 @@ final class QuizMarkup {
 			}
 			$body = self::image( (int) ( $q->meta['image'] ?? 0 ), 'question' ) . self::media( (int) ( $q->meta['media'] ?? 0 ) ) . $body;
 			if ( isset( $q->meta['hint'] ) && '' !== (string) $q->meta['hint'] ) {
-				$body .= '<details class="rooster-lms-quiz__hint-box"><summary>' . esc_html__( 'Hint', 'rooster-lms' ) . '</summary><div class="rooster-lms-quiz__hint-text">' . wp_kses_post( (string) $q->meta['hint'] ) . '</div></details>';
+				$body .= '<details class="rooster-lms-quiz__hint-box"><summary class="rooster-lms-quiz__hint-toggle">' . esc_html__( 'Hint', 'rooster-lms' ) . '</summary><div class="rooster-lms-quiz__hint-text">' . wp_kses_post( (string) $q->meta['hint'] ) . '</div></details>';
 			}
 			$required = ! empty( $q->meta['required'] ) ? ' <span class="rooster-lms-quiz__required">' . esc_html__( '(required)', 'rooster-lms' ) . '</span>' : '';
 			$caption  = $heading
@@ -173,7 +173,7 @@ final class QuizMarkup {
 				$multi = QuestionType::MULTIPLE === $q->type;
 				$body .= '<div class="rooster-lms-quiz__text">' . $q->text . '</div><ul class="rooster-lms-quiz__options">';
 				foreach ( $q->options as $o ) {
-					$body .= '<li><label><input type="' . ( $multi ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $multi ? $name . '[]' : $name ) . '" value="' . esc_attr( $o->uuid ) . '"' . checked( in_array( $o->uuid, $chosen, true ), true, false ) . disabled( $read_only, true, false ) . '> '
+					$body .= '<li class="rooster-lms-quiz__option"><label class="rooster-lms-quiz__choice"><input class="rooster-lms-quiz__check" type="' . ( $multi ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $multi ? $name . '[]' : $name ) . '" value="' . esc_attr( $o->uuid ) . '"' . checked( in_array( $o->uuid, $chosen, true ), true, false ) . disabled( $read_only, true, false ) . '> '
 						. self::image( $o->image, 'option' ) . '<span class="rooster-lms-quiz__label">' . $o->label . '</span></label></li>';
 				}
 				$body .= '</ul>';
@@ -186,13 +186,13 @@ final class QuizMarkup {
 				if ( ! empty( $q->meta['numeric'] ) ) {
 					$body .= self::numeric( $q, $name, $read_only, is_string( $value['t'] ?? null ) ? $value['t'] : '', $prefix );
 				} else {
-					$body .= '<p><label><span class="screen-reader-text">' . esc_html__( 'Your answer', 'rooster-lms' ) . '</span>'
+					$body .= '<p class="rooster-lms-quiz__answer"><label class="rooster-lms-quiz__answer-label"><span class="screen-reader-text">' . esc_html__( 'Your answer', 'rooster-lms' ) . '</span>'
 						. '<input type="text" class="rooster-lms-quiz__short" name="' . esc_attr( $name . '[t]' ) . '" maxlength="' . esc_attr( (string) AttemptService::TEXT_MAX ) . '" autocomplete="off"' . ( is_string( $value['t'] ?? null ) ? ' value="' . esc_attr( $value['t'] ) . '"' : '' ) . disabled( $read_only, true, false ) . '></label></p>';
 				}
 				break;
 			case QuestionType::ESSAY:
 				$body .= '<div class="rooster-lms-quiz__text">' . $q->text . '</div>'
-					. '<p><label><span class="screen-reader-text">' . esc_html__( 'Your answer', 'rooster-lms' ) . '</span>'
+					. '<p class="rooster-lms-quiz__answer"><label class="rooster-lms-quiz__answer-label"><span class="screen-reader-text">' . esc_html__( 'Your answer', 'rooster-lms' ) . '</span>'
 					. '<textarea class="rooster-lms-quiz__essay" name="' . esc_attr( $name . '[t]' ) . '" rows="8" maxlength="' . esc_attr( (string) AttemptService::ESSAY_MAX ) . '"' . disabled( $read_only, true, false ) . '>' . ( is_string( $value['t'] ?? null ) ? esc_textarea( $value['t'] ) : '' ) . '</textarea></label></p>';
 				break;
 			case QuestionType::RATING:
@@ -222,7 +222,7 @@ final class QuizMarkup {
 				if ( $read_only ) {
 					$body .= '<ol class="rooster-lms-quiz__order">';
 					foreach ( $entries as $entry ) {
-						$body .= '<li>' . esc_html( $entry['label'] ) . '</li>';
+						$body .= '<li class="rooster-lms-quiz__order-entry">' . esc_html( $entry['label'] ) . '</li>';
 					}
 					$body .= '</ol>';
 				} else {
@@ -245,7 +245,7 @@ final class QuizMarkup {
 						Format::number( $n + 1 )
 					);
 					if ( $t->image > 0 ) {
-						$gallery .= '<li>' . self::image( $t->image, 'target' ) . '<span class="rooster-lms-quiz__label">' . esc_html( $names[ $t->uuid ] ) . '</span></li>';
+						$gallery .= '<li class="rooster-lms-quiz__target">' . self::image( $t->image, 'target' ) . '<span class="rooster-lms-quiz__label">' . esc_html( $names[ $t->uuid ] ) . '</span></li>';
 					}
 				}
 				foreach ( $q->options as $o ) {
@@ -255,8 +255,8 @@ final class QuizMarkup {
 					foreach ( $q->targets as $t ) {
 						$choices .= '<option value="' . esc_attr( $t->uuid ) . '"' . selected( $picked, $t->uuid, false ) . '>' . esc_html( $names[ $t->uuid ] ) . '</option>';
 					}
-					$body .= '<dt><label for="' . esc_attr( $id ) . '">' . self::image( $o->image, 'option' ) . $o->label . '</label></dt>'
-						. '<dd><select class="rooster-lms-select" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[m][' . $o->uuid . ']' ) . '"' . disabled( $read_only, true, false ) . '>' . $choices . '</select></dd>';
+					$body .= '<dt class="rooster-lms-quiz__match-item"><label class="rooster-lms-quiz__match-label" for="' . esc_attr( $id ) . '">' . self::image( $o->image, 'option' ) . $o->label . '</label></dt>'
+						. '<dd class="rooster-lms-quiz__match-choice"><select class="rooster-lms-select" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[m][' . $o->uuid . ']' ) . '"' . disabled( $read_only, true, false ) . '>' . $choices . '</select></dd>';
 				}
 				$body .= '</dl>' . ( '' !== $gallery ? '<ol class="rooster-lms-quiz__targets">' . $gallery . '</ol>' : '' );
 				break;
@@ -294,7 +294,7 @@ final class QuizMarkup {
 			. '<input type="number" id="' . esc_attr( $id ) . '" class="rooster-lms-input rooster-lms-quiz__number" name="' . esc_attr( $name . '[t]' ) . '" inputmode="decimal"' . ( '' === $range ? ' step="any"' : $range ) . ( '' !== $saved ? ' value="' . esc_attr( $saved ) . '"' : '' ) . disabled( $read_only, true, false ) . '>'
 			. ( '' !== $unit ? ' <span class="rooster-lms-quiz__unit">' . esc_html( $unit ) . '</span>' : '' ) . '</p>';
 		if ( null !== $slider ) {
-			$html .= '<p class="rooster-lms-quiz__slider"><input type="range" aria-label="' . esc_attr__( 'Choose a value', 'rooster-lms' ) . '"' . $range . ' value="' . esc_attr( '' !== $saved ? $saved : (string) $slider['min'] ) . '" data-rl-for="' . esc_attr( $id ) . '" data-wp-on--input="actions.slide"' . disabled( $read_only, true, false ) . '>'
+			$html .= '<p class="rooster-lms-quiz__slider"><input class="rooster-lms-quiz__range" type="range" aria-label="' . esc_attr__( 'Choose a value', 'rooster-lms' ) . '"' . $range . ' value="' . esc_attr( '' !== $saved ? $saved : (string) $slider['min'] ) . '" data-rl-for="' . esc_attr( $id ) . '" data-wp-on--input="actions.slide"' . disabled( $read_only, true, false ) . '>'
 				. '<span class="rooster-lms-quiz__slider-range" aria-hidden="true">' . esc_html( (string) $slider['min'] ) . ' – ' . esc_html( (string) $slider['max'] ) . ( '' !== $unit ? ' ' . esc_html( $unit ) : '' ) . '</span></p>';
 		}
 		return $html;
@@ -362,7 +362,7 @@ final class QuizMarkup {
 		$note = QuizMode::SURVEY === $a->mode
 			? '<p class="rooster-lms-quiz__recorded">' . esc_html__( 'Thank you: your answers have been recorded.', 'rooster-lms' ) . '</p>'
 			: '';
-		return '<section class="rooster-lms-quiz__result" data-attempt="' . esc_attr( (string) $a->id ) . '" data-status="' . esc_attr( $a->status->slug() ) . '" data-result="' . esc_attr( $a->result->slug() ) . '" data-mode="' . esc_attr( $a->mode->slug() ) . '"' . Markup::ui_attr( 'quiz/result' ) . '>'
+		return '<section class="rooster-lms-quiz__result" data-attempt="' . esc_attr( (string) $a->id ) . '" data-status="' . esc_attr( \RoosterLMS\UI\States::word( $a->status->slug() ) ) . '" data-result="' . esc_attr( $a->result->slug() ) . '" data-mode="' . esc_attr( $a->mode->slug() ) . '"' . Markup::ui_attr( 'quiz/result' ) . '>'
 			. '<h3 class="rooster-lms-quiz__result-title">' . esc_html( $title ) . ( '' !== $date ? ' <span class="rooster-lms-quiz__date">' . esc_html( $date ) . '</span>' : '' ) . '</h3>'
 			. $note . $review . '</section>';
 	}
@@ -445,7 +445,7 @@ final class QuizMarkup {
 		$high = (string) ( $q->meta['high'] ?? '' );
 		return '<div class="rooster-lms-likert__head" aria-hidden="true"><span class="rooster-lms-likert__corner"></span>'
 			. '<span class="rooster-lms-likert__scale"><span class="rooster-lms-likert__points">' . $points . '</span>'
-			. ( '' !== $low || '' !== $high ? '<span class="rooster-lms-likert__ends"><span>' . $low . '</span><span>' . $high . '</span></span>' : '' )
+			. ( '' !== $low || '' !== $high ? '<span class="rooster-lms-likert__ends"><span class="rooster-lms-likert__end is-low">' . $low . '</span><span class="rooster-lms-likert__end is-high">' . $high . '</span></span>' : '' )
 			. '</span></div>';
 	}
 
@@ -466,7 +466,7 @@ final class QuizMarkup {
 			} elseif ( $n === $max && '' !== $high ) {
 				$end = '<span class="screen-reader-text">: ' . $high . '</span>';
 			}
-			$html .= '<li><label class="rooster-lms-rating__point"><input type="radio" name="' . esc_attr( $name . '[r]' ) . '" value="' . esc_attr( (string) $n ) . '"' . checked( $value, $n, false ) . disabled( $read_only, true, false ) . '>'
+			$html .= '<li class="rooster-lms-rating__item"><label class="rooster-lms-rating__point"><input class="rooster-lms-rating__radio" type="radio" name="' . esc_attr( $name . '[r]' ) . '" value="' . esc_attr( (string) $n ) . '"' . checked( $value, $n, false ) . disabled( $read_only, true, false ) . '>'
 				. '<span class="rooster-lms-rating__number">' . esc_html( Format::number( $n ) ) . '</span>' . $end . '</label></li>';
 		}
 		$html .= '</ul>';

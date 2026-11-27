@@ -31,8 +31,8 @@ final class Events {
 		$text = static fn( string $key ): string => isset( $attributes[ $key ] ) && is_scalar( $attributes[ $key ] ) ? trim( sanitize_text_field( (string) $attributes[ $key ] ) ) : '';
 		$bool = static fn( string $key, bool $default_value ): bool => isset( $attributes[ $key ] ) ? (bool) filter_var( $attributes[ $key ], FILTER_VALIDATE_BOOLEAN ) : $default_value;
 		$views = ShowcaseCalendar::views( $attributes['calendarViews'] ?? null );
-		$style = in_array( $attributes['cardStyle'] ?? '', array( 'plain', 'rows' ), true ) ? (string) $attributes['cardStyle'] : '';
-		$extra = static fn( string $key ): bool => $bool( $key, 'rows' !== $style );
+		$style = in_array( $attributes['cardStyle'] ?? '', array( 'plain', 'rows', 'accordion' ), true ) ? (string) $attributes['cardStyle'] : '';
+		$extra = static fn( string $key ): bool => $bool( $key, ! in_array( $style, array( 'rows', 'accordion' ), true ) );
 		return array(
 			'view'          => in_array( $view, array( 'list', 'grid', 'calendar' ), true ) ? $view : 'grid',
 			'count'         => max( 1, min( EventQuery::MAX_PER_PAGE, (int) ( $attributes['count'] ?? 9 ) ) ),
@@ -117,22 +117,23 @@ final class Events {
 		$table = 'prospectus' === $a['design'] && 'list' === $a['view'] && '' === $a['cardStyle'];
 		$plain = 'plain' === $a['cardStyle'] && ! $table && 'calendar' !== $a['view'];
 		$line = $plain && 'row' === $a['cardFrame'];
-		$rows  = 'rows' === $a['cardStyle'] && 'calendar' !== $a['view'];
+		$rows = 'rows' === $a['cardStyle'] && 'calendar' !== $a['view'];
+		$fold  = 'accordion' === $a['cardStyle'] && 'calendar' !== $a['view'];
 		$extra = array(
 			'data-view'        => $a['view'],
 			'data-group'       => $a['group'],
-			'class'            => 'rooster-lms-events--' . ( $rows ? 'list' : $a['view'] ) . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] && ! $rows ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' )
-				. ( $plain ? ' is-card-plain' . ( '' !== $a['cardFrame'] ? ' is-frame-' . $a['cardFrame'] : '' ) : '' ) . ( $rows ? ' is-card-rows' : '' ),
+			'class'            => 'rooster-lms-events--' . ( $rows || $fold ? 'list' : $a['view'] ) . ( 'grid' === $a['view'] && 'stack' === $a['phoneLayout'] && ! $rows && ! $fold ? ' rooster-lms-events--stack' : '' ) . ( $table ? ' rooster-lms-events--timetable' : '' )
+				. ( $plain ? ' is-card-plain' . ( '' !== $a['cardFrame'] ? ' is-frame-' . $a['cardFrame'] : '' ) : '' ) . ( $rows ? ' is-card-rows' : '' ) . ( $fold ? ' is-card-accordion' : '' ),
 			'data-rl-ev-yours' => __( 'Your time', 'rooster-lms' ),
 			/* translators: 1: time in the lesson's zone, 2: the city of that zone (e.g. "18:00 in Athens"). */
 			'data-rl-ev-at'    => __( '%1$s in %2$s', 'rooster-lms' ),
 		);
-		if ( $table || $rows ) {
+		if ( $table || $rows || $fold ) {
 			/* translators: 1: a session's start time, 2: its end time (e.g. "18:00 to 19:00"). */
 			$extra['data-rl-ev-range'] = __( '%1$s to %2$s', 'rooster-lms' );
 		}
 		$heading = $a['showHeading'] && $table ? wp_unique_id( 'rl-ev-h-' ) : '';
-		$html    = '<div ' . Markup::wrapper( self::NAME, $block, $extra ) . ' data-rl-events>' . self::head( $a, $heading );
+		$html = '<div ' . Markup::wrapper( self::NAME, $block, $extra ) . ' data-rl-events><div class="rooster-lms-events__inner">' . self::head( $a, $heading );
 		if ( $filters ) {
 			$html .= Cards::filters( $q, $a, Facets::choices(), $now, null !== $local );
 		}
@@ -153,8 +154,10 @@ final class Events {
 			}
 			$html .= $table ? Cards::table_open( $heading ) : ( $plain && ! $line
 				? '<ul class="rooster-lms-events__list is-counted" role="list" style="' . esc_attr( \RoosterLMS\Blocks\Render\CourseGrid::card_columns( count( $cards ) ) ) . '">'
-				: '<ul class="rooster-lms-events__list' . ( $rows ? ' is-rows' : '' ) . '" role="list">' );
+				: '<ul class="rooster-lms-events__list' . ( $rows ? ' is-rows' : '' ) . ( $fold ? ' is-accordion' : '' ) . '" role="list">' );
 			$shown = 0;
+			$group  = $fold ? wp_unique_id( 'rl-ev-fold-' ) : '';
+			$opened = false;
 			foreach ( $cards as $e ) {
 				$post = $posts[ $e->id() ] ?? array();
 				$run  = $runs[ $e->id() ] ?? array();
@@ -162,10 +165,12 @@ final class Events {
 					$post['title'] = '' !== (string) ( $post['course_title'] ?? '' ) ? (string) $post['course_title'] : (string) ( $post['title'] ?? '' );
 					$post['url']   = '' !== (string) ( $post['course_url'] ?? '' ) ? (string) $post['course_url'] : (string) ( $post['url'] ?? '' );
 				}
-				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table || $line ? 'link' : (string) $a['ctaStyle'], $return, $table || $line || $rows, $line, $rows ? (string) $a['ctaText'] : '', ! $rows );
+				$cta    = Cta::choose( $e, $post, $user, $offers, $now, $table || $line ? 'link' : (string) $a['ctaStyle'], $return, $table || $line || $rows || $fold, $line, $rows || $fold ? (string) $a['ctaText'] : '', ! $rows && ! $fold );
 				$facet  = null === $local ? null : ( $local['cards'][ $e->id() ] ?? null );
+				$open   = $fold && ! $opened && ( null === $facet || empty( $facet['hidden'] ) );
+				$opened = $opened || $open;
 				$html  .= $table ? Cards::row( $e, $post, $cta, $a, $offers, $teachers[ $e->course_id ] ?? array(), $facet )
-					: Cards::card( $e, $post, $cta, $a, $user, $facet, $run, $line ? ( $teachers[ $e->course_id ] ?? array() ) : array(), $offers );
+					: Cards::card( $e, $post, $cta, $a, $user, $facet, $run, $line ? ( $teachers[ $e->course_id ] ?? array() ) : array(), $offers, $group, $open );
 				$shown += null === $facet || empty( $facet['hidden'] ) ? 1 : 0;
 			}
 			$html .= $table ? '</tbody></table>' : '</ul>';
@@ -186,7 +191,7 @@ final class Events {
 			}
 		}
 		JsonLd::queue( $events, $posts, $prices );
-		return $html . '</div>';
+		return $html . '</div></div>';
 	}
 
 	private static function head( array $a, string $id ): string {

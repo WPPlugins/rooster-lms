@@ -36,8 +36,7 @@ final class OrgJobRoles {
 		$list = '';
 		foreach ( $registry as $role ) {
 			$on    = in_array( $role->id, $active, true );
-			$list .= '<li data-job-role="' . esc_attr( (string) $role->id ) . '"><label class="rooster-lms-check"><input type="checkbox" name="job_role_ids" value="' . esc_attr( (string) $role->id ) . '"' . checked( $on, true, false ) . '> '
-				. esc_html( $names[ $role->id ] ?? $role->name ) . '</label></li>';
+			$list .= '<li data-job-role="' . esc_attr( (string) $role->id ) . '">' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="job_role_ids" value="' . esc_attr( (string) $role->id ) . '"' . checked( $on, true, false ) . '>', esc_html( $names[ $role->id ] ?? $role->name ), array( 'markup' => 'lms' ) ) . '</li>';
 		}
 		$html .= '<p>' . esc_html__( 'Tick the job roles of your organisation. Members of a job role you remove lose it, and the courses it gave them.', 'rooster-lms' ) . '</p>'
 			. '<form method="post" class="rooster-lms-org-job-roles__form" data-wp-on--submit="actions.saveJobRoles"><ul class="rooster-lms-org__checklist">' . $list . '</ul>'

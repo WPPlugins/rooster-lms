@@ -71,7 +71,7 @@ final class View {
 		$ratings = sprintf( _n( '%s rating', '%s ratings', $count, 'rooster-lms' ), Format::number( $count ) );
 		return '<span class="rooster-lms-rating">' . self::stars( $average, 'sm' )
 			. '<span class="rooster-lms-rating__value" aria-hidden="true">' . esc_html( self::decimal( $average ) ) . '</span>'
-			. ' <span class="rooster-lms-rating__count">(<span class="screen-reader-text">' . esc_html( $ratings ) . '</span><span aria-hidden="true">' . esc_html( Format::number( $count ) ) . '</span>)</span></span>';
+			. ' <span class="rooster-lms-rating__count">(<span class="screen-reader-text">' . esc_html( $ratings ) . '</span><span class="rooster-lms-rating__count-number" aria-hidden="true">' . esc_html( Format::number( $count ) ) . '</span>)</span></span>';
 	}
 
 	public static function badge( array $badge ): string {

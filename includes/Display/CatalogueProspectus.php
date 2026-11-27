@@ -235,7 +235,7 @@ final class CatalogueProspectus {
 				/* translators: 1: seats taken, 2: seats in all. */
 				? '<span class="rooster-lms-card__full">' . esc_html( sprintf( __( 'Full, %1$s of %2$s seats', 'rooster-lms' ), Format::number( $facts['capacity'] ), Format::number( $facts['capacity'] ) ) ) . '</span>'
 				/* translators: %s: seats left. */
-				: '<span class="rooster-lms-card__seats' . ( $left <= self::FEW_SEATS ? ' is-few' : '' ) . '">' . esc_html( sprintf( _n( '%s seat left', '%s seats left', $left, 'rooster-lms' ), Format::number( $left ) ) ) . '</span>';
+				: '<span class="rooster-lms-card__seats' . ( $left <= self::FEW_SEATS ? ' is-few' : '' ) . '"' . ( $left <= self::FEW_SEATS ? ' data-status="few"' : '' ) . '>' . esc_html( sprintf( _n( '%s seat left', '%s seats left', $left, 'rooster-lms' ), Format::number( $left ) ) ) . '</span>';
 		}
 		return array( $date, $seats );
 	}
@@ -300,7 +300,7 @@ final class CatalogueProspectus {
 		$when = implode( '. ', array_filter( $when ) );
 		$by   = ( '' !== $teacher ? '<span class="rooster-lms-card__teacher">' . $teacher . '</span>' : '' ) . $flags . ( '' !== $when ? '<span class="rooster-lms-card__when">' . $when . '</span>' : '' );
 		$cell = static fn( string $kind, string $name, string $html ): string => '' === $html
-			? '<li class="rooster-lms-card__fact rooster-lms-card__fact--' . $kind . ' is-empty"></li>'
+			? '<li class="rooster-lms-card__fact rooster-lms-card__fact--' . $kind . ' is-empty" data-state="empty"></li>'
 			: '<li class="rooster-lms-card__fact rooster-lms-card__fact--' . $kind . '"><span class="screen-reader-text">' . esc_html( $name ) . ' </span>' . $html . '</li>';
 		$list = '';
 		if ( array() !== $facts ) {

@@ -1,0 +1,2 @@
+@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.lms{.rooster-lms-org-job-roles form{background:var(--rl-card,#fff);border:1px solid var(--rl-border,#ececee);border-radius:var(--rl-radius-lg,.5rem);padding:var(--rl-space-4,16px)}}

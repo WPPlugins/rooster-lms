@@ -1,0 +1,260 @@
+@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.lms{/**
+ * Rooster LMS: a Rooster One shop's events (rooster-lms/store-events; the single shop page, 24 Nov 2026), after the
+ * designer's agenda (b-stores.css .agenda): one ruled row an event, the day and time, the title and its line, the room,
+ * the call to action. The theme's tokens only (C2), each with a plain fallback for another theme. Loaded only where the
+ * block renders (Blocks\Render\StoreEvents).
+ */
+
+.rooster-lms-store-events {
+	--rl-store-bleed: clamp(14px, 2vw, 28px);
+	--rl-store-wash: color-mix(in srgb, var(--wp--preset--color--fg, currentColor) 7%, transparent);
+	/* Its own space above (the designer's .blk: a section's padding, so no layout's blockGap or margin reset takes it). */
+	padding-top: clamp(48px, 6vw, 88px);
+	color: var(--wp--preset--color--fg, inherit);
+}
+
+.rooster-lms-store-events__heading {
+	margin: 0 0 var(--wp--preset--spacing--5, 1.5rem);
+}
+
+.rooster-lms-store-events .rooster-lms-store-events__list {
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--wp--preset--color--fg, currentColor);
+	list-style: none;
+}
+
+.rooster-lms-store-events .rooster-lms-store-events__row {
+	display: grid;
+	position: relative;
+	grid-template-columns: 11rem minmax(0, 1fr) 8rem 8.5rem;
+	gap: 4px var(--wp--preset--spacing--5, 1.5rem);
+	align-items: baseline;
+	margin: 0;
+	padding: var(--wp--preset--spacing--4, 1rem) 0;
+	border-bottom: 1px solid var(--wp--preset--color--line, color-mix(in srgb, currentColor 15%, transparent));
+	isolation: isolate;
+}
+
+.rooster-lms-store-events__when {
+	font-variant-numeric: tabular-nums;
+}
+
+.rooster-lms-store-events__title {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--lg, 1.25rem);
+}
+
+.rooster-lms-store-events__title a {
+	display: inline-block;
+	padding-block: 4px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.rooster-lms-store-events__title a:hover {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.18em;
+}
+
+.rooster-lms-store-events__text {
+	margin: 2px 0 0;
+	color: var(--wp--preset--color--muted, inherit);
+}
+
+.rooster-lms-store-events__where {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--wp--preset--color--muted, inherit);
+}
+
+.rooster-lms-store-events__icon {
+	display: inline-flex;
+	flex: none;
+}
+
+.rooster-lms-store-events__cta {
+	justify-self: end;
+	white-space: nowrap;
+}
+
+/* The call to action is a text link under the words (the designer's .ul), at least 24 px to touch (FE-O1). */
+.rooster-lms-store-events__cta a {
+	display: inline-block;
+	min-height: 24px;
+	padding-block: 2px;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+
+/* ---- The designer's «Rows» (b-finish.css, 24 Nov 2026): under the pointer or the focus a wash drawn from the start,
+   running out past the text on both sides and over the row's hairlines, which fade (its own and the one above); on the
+   first row the ink rule over the list grows out with it. The words stay on the grid; the title and its line step in. */
+.rooster-lms-store-events .rooster-lms-store-events__row::before {
+	content: "";
+	display: block;
+	position: absolute;
+	inset: -1px calc(-1 * var(--rl-store-bleed));
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(var(--rl-store-wash), var(--rl-store-wash)) 0 0 / 0 100% no-repeat;
+}
+
+.rooster-lms-store-events .rooster-lms-store-events__row:first-child::before {
+	background-image: linear-gradient(var(--wp--preset--color--fg, currentColor), var(--wp--preset--color--fg, currentColor)), linear-gradient(var(--rl-store-wash), var(--rl-store-wash));
+	background-size: 0 1px, 0 100%;
+}
+
+[dir="rtl"] .rooster-lms-store-events .rooster-lms-store-events__row::before {
+	background-position: 100% 0;
+}
+
+/* The focus everywhere; the pointer only where there is one (a phone's tap leaves no wash behind). */
+.rooster-lms-store-events .rooster-lms-store-events__row:focus-within::before {
+	background-size: 100% 100%;
+}
+
+.rooster-lms-store-events .rooster-lms-store-events__row:first-child:focus-within::before {
+	background-size: 100% 1px, 100% 100%;
+}
+
+.rooster-lms-store-events .rooster-lms-store-events__row:focus-within,
+.rooster-lms-store-events .rooster-lms-store-events__row:has(+ .rooster-lms-store-events__row:focus-within) {
+	border-bottom-color: transparent;
+}
+
+@media (hover: hover) {
+	.rooster-lms-store-events .rooster-lms-store-events__row:hover::before {
+		background-size: 100% 100%;
+	}
+
+	.rooster-lms-store-events .rooster-lms-store-events__row:first-child:hover::before {
+		background-size: 100% 1px, 100% 100%;
+	}
+
+	.rooster-lms-store-events .rooster-lms-store-events__row:hover,
+	.rooster-lms-store-events .rooster-lms-store-events__row:has(+ .rooster-lms-store-events__row:hover) {
+		border-bottom-color: transparent;
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.rooster-lms-store-events .rooster-lms-store-events__row {
+		transition: border-color var(--wp--custom--rooster--motion--base, 280ms) var(--wp--custom--rooster--motion--ease, cubic-bezier(0.16, 1, 0.3, 1));
+	}
+
+	.rooster-lms-store-events .rooster-lms-store-events__row::before {
+		transition: background-size var(--wp--custom--rooster--motion--slow, 420ms) var(--wp--custom--rooster--motion--ease, cubic-bezier(0.16, 1, 0.3, 1));
+	}
+
+	.rooster-lms-store-events__title,
+	.rooster-lms-store-events__text {
+		transition: transform var(--wp--custom--rooster--motion--slow, 420ms) var(--wp--custom--rooster--motion--ease, cubic-bezier(0.16, 1, 0.3, 1));
+	}
+
+	.rooster-lms-store-events__row:is(:hover, :focus-within) :is(.rooster-lms-store-events__title, .rooster-lms-store-events__text) {
+		transform: translateX(8px);
+	}
+
+	[dir="rtl"] .rooster-lms-store-events__row:is(:hover, :focus-within) :is(.rooster-lms-store-events__title, .rooster-lms-store-events__text) {
+		transform: translateX(-8px);
+	}
+}
+
+/* A tablet: the room under the words, the call to action beside them. */
+@media (max-width: 64rem) {
+	.rooster-lms-store-events .rooster-lms-store-events__row {
+		grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+	}
+
+	.rooster-lms-store-events__where {
+		grid-column: 2;
+		grid-row: 2;
+	}
+
+	.rooster-lms-store-events__cta {
+		grid-column: 3;
+		grid-row: 1;
+	}
+}
+
+/* A phone: the day over the words, the room and the call to action under them. */
+@media (max-width: 36rem) {
+	.rooster-lms-store-events .rooster-lms-store-events__row {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.rooster-lms-store-events__when,
+	.rooster-lms-store-events__what {
+		grid-column: 1 / -1;
+	}
+
+	.rooster-lms-store-events__where {
+		grid-column: 1;
+		grid-row: auto;
+	}
+
+	.rooster-lms-store-events__cta {
+		grid-column: 2;
+		grid-row: auto;
+	}
+}
+
+/* «Notify me» and «Waiting list» (Events\Notify's disclosure): its summary reads as the other calls to action, its form
+   opens under the row at the row's full width (FB7: below the control), the honeypot off screen. */
+.rooster-lms-store-events__cta .rooster-lms-events__notify {
+	display: inline;
+}
+
+.rooster-lms-store-events__cta .rooster-lms-events__notify > summary {
+	display: inline-block;
+	min-height: 24px;
+	padding-block: 2px;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+	list-style: none;
+	cursor: pointer;
+}
+
+.rooster-lms-store-events__cta .rooster-lms-events__notify > summary::-webkit-details-marker {
+	display: none;
+}
+
+.rooster-lms-store-events__row:has(.rooster-lms-events__notify[open]) .rooster-lms-store-events__cta {
+	white-space: normal;
+}
+
+.rooster-lms-store-events__cta .rooster-lms-events__notify-form {
+	display: grid;
+	gap: var(--wp--preset--spacing--3, 0.75rem);
+	max-width: 24rem;
+	margin-top: var(--wp--preset--spacing--3, 0.75rem);
+	text-align: start;
+}
+
+.rooster-lms-store-events__cta .rooster-lms-events__notify-form p {
+	margin: 0;
+}
+
+.rooster-lms-store-events__cta .rooster-lms-events__notify-form input[type="email"] {
+	width: 100%;
+	min-height: 44px;
+	font-size: max(16px, 1em);
+}
+
+.rooster-lms-store-events__cta .rooster-lms-events__hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}}

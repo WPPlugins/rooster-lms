@@ -62,11 +62,11 @@ final class MyCertificates {
 			$badge  = ' <span class="rooster-lms-certificates__kind is-' . esc_attr( $c->kind->slug() ) . '">' . esc_html( $c->kind->label() ) . '</span>';
 			$status = $c->status();
 			$print  = 'revoked' === $status ? '' : '<a class="rooster-lms-certificates__print" href="' . esc_url( $renderer->print_url( $c ) ) . '">' . esc_html__( 'View and print', 'rooster-lms' ) . '</a>';
-			$body  .= '<tr data-certificate="' . esc_attr( (string) $c->id ) . '" data-status="' . esc_attr( $status ) . '" data-kind="' . esc_attr( (string) $c->kind->value ) . '">'
+			$body  .= '<tr data-certificate="' . esc_attr( (string) $c->id ) . '" data-status="' . esc_attr( \RoosterLMS\UI\States::word( $status ) ) . '" data-kind="' . esc_attr( (string) $c->kind->value ) . '">'
 				. '<th scope="row">' . $course . $badge . '</th>'
 				. '<td>' . esc_html( Format::date( $c->issued_at ) ) . '</td>'
 				. '<td><code class="rooster-lms-certificates__code">' . esc_html( CertificateCode::display( $c->code ) ) . '</code></td>'
-				. '<td><span class="rooster-lms-certificates__status is-' . esc_attr( $status ) . '">' . esc_html( $c->status_label() ) . '</span>'
+				. '<td><span class="rooster-lms-certificates__status is-' . esc_attr( $status ) . '" data-status="' . esc_attr( \RoosterLMS\UI\States::word( $status ) ) . '">' . esc_html( $c->status_label() ) . '</span>'
 				. ( null !== $c->expires_at && 'revoked' !== $status ? ' <span class="rooster-lms-certificates__expires">' . esc_html(
 					sprintf(
 						/* translators: %s: expiry date. */

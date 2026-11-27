@@ -109,8 +109,8 @@ final class CalendarLinks {
 			array( __( 'Apple Calendar or other', 'rooster-lms' ), self::webcal( $feed ), false ),
 		);
 		$id    = 'rl-cal-' . substr( md5( $feed ), 0, 8 );
-		$copy  = '<li class="rooster-lms-calmenu__copy"><label for="' . esc_attr( $id ) . '">' . esc_html__( 'Calendar address', 'rooster-lms' ) . '</label>'
-			. '<input type="text" readonly id="' . esc_attr( $id ) . '" value="' . esc_attr( $feed ) . '" />'
+		$copy  = '<li class="rooster-lms-calmenu__copy"><label class="rooster-lms-calmenu__copy-label" for="' . esc_attr( $id ) . '">' . esc_html__( 'Calendar address', 'rooster-lms' ) . '</label>'
+			. '<input class="rooster-lms-calmenu__copy-input" type="text" readonly id="' . esc_attr( $id ) . '" value="' . esc_attr( $feed ) . '" />'
 			. '<button type="button" class="rooster-lms-button rooster-lms-button--ghost rooster-lms-button--sm" data-rl-copy="' . esc_attr( $id ) . '" data-rl-copied="' . esc_attr__( 'Copied', 'rooster-lms' ) . '" hidden>' . esc_html__( 'Copy link', 'rooster-lms' ) . '</button></li>';
 		return self::details( __( 'Subscribe to this course\'s calendar', 'rooster-lms' ), $items, $size, 'rooster-lms-calmenu--subscribe', $copy, $variant );
 	}
@@ -149,7 +149,7 @@ final class CalendarLinks {
 	private static function details( string $label, array $items, string $size, string $modifier, string $extra = '', string $variant = 'outline' ): string {
 		$list = '';
 		foreach ( $items as $item ) {
-			$list .= '<li><a href="' . esc_url( $item[1], array( 'http', 'https', 'webcal' ) ) . '" rel="nofollow noopener"' . ( $item[2] ? ' target="_blank"' : '' ) . '>' . esc_html( $item[0] )
+			$list .= '<li class="rooster-lms-calmenu__item"><a class="rooster-lms-calmenu__choice" href="' . esc_url( $item[1], array( 'http', 'https', 'webcal' ) ) . '" rel="nofollow noopener"' . ( $item[2] ? ' target="_blank"' : '' ) . '>' . esc_html( $item[0] )
 				. ( $item[2] ? '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'rooster-lms' ) . '</span>' : '' ) . '</a></li>';
 		}
 		$button = 'link' === $variant ? 'rooster-lms-calmenu__link' : 'rooster-lms-button rooster-lms-button--' . $variant . ( 'sm' === $size ? ' rooster-lms-button--sm' : '' );

@@ -72,7 +72,7 @@ final class ReviewRenderer {
 				if ( $a->withheld() && ! $grader ) {
 					return '<div class="rooster-lms-review" data-attempt="' . esc_attr( (string) $a->id ) . '" data-status="withheld"><p class="rooster-lms-review__withheld">' . esc_html( self::withheld_text( $a ) ) . '</p></div>';
 				}
-				$h  = '<div class="rooster-lms-review" data-attempt="' . esc_attr( (string) $a->id ) . '" data-status="' . esc_attr( $a->status->slug() ) . '">';
+				$h  = '<div class="rooster-lms-review" data-attempt="' . esc_attr( (string) $a->id ) . '" data-status="' . esc_attr( \RoosterLMS\UI\States::word( $a->status->slug() ) ) . '">';
 				$h .= $this->summary( $a );
 				if ( $a->withheld() ) {
 					/* translators: %s: date and time the results are published. */
@@ -608,7 +608,7 @@ final class ReviewRenderer {
 			}
 		}
 		$label = ( AttemptStatus::GRADED === $a->status || AttemptStatus::ABANDONED === $a->status ) && $a->mode->decides_result() ? $a->result->label() : $a->status->label();
-		return $h . '<span class="rooster-lms-review__result" data-result="' . esc_attr( $a->result->slug() ) . '">' . esc_html( $label ) . '</span></p>';
+		return $h . '<span class="rooster-lms-review__result" data-result="' . esc_attr( $a->result->slug() ) . '"' . \RoosterLMS\UI\States::status_beside( $a->result->slug() ) . '>' . esc_html( $label ) . '</span></p>';
 	}
 
 	private static function result_after( Attempt $a ): string {

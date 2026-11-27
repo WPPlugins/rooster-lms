@@ -31,6 +31,17 @@
 	}
 }
 
+// The grid's cards keep no outer margin whichever sheet arrives last. The
+// kit's card rule (`:is(.rooster-lms, .rooster-lms-admin) .rooster-lms-card`,
+// margin 0 0 16px) weighs the same (0,2,0) as the rule above: when the kit's
+// full sheet came in after the used CSS and before this one, each card took
+// 16px and gave it back a moment later (Corridor at 390, 27 Nov 2026: a
+// layout shift of 0.071 during the visit). The element names make this
+// (0,2,2); the grid's heavier card rules (list view, prospectus) still win.
+ul.rooster-lms-course-grid__list > li.rooster-lms-card {
+	margin: 0;
+}
+
 .rooster-lms-course-grid .rooster-lms-card__image {
 	display: block;
 	margin: calc(-1 * var(--rl-space-4, 16px)) calc(-1 * var(--rl-space-4, 16px)) var(--rl-space-1, 4px);

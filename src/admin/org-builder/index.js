@@ -47,6 +47,7 @@ export function mountAll( scope = document ) {
 				  }
 				: boot;
 		element.classList.add( 'is-mounted' );
+		element.setAttribute( 'data-ready', '' );
 		createRoot( element ).render(
 			<App boot={ local } adapter={ adapters[ mode ] || null } />
 		);

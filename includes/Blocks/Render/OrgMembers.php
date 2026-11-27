@@ -160,6 +160,7 @@ final class OrgMembers {
 			$context['branch']  = array(
 				'result' => '',
 				'good'   => false,
+				'state'  => null,
 			);
 			$context['labels'] += array(
 				/* translators: %s: the name of a unit, e.g. "Hotel Blue / Kitchen". */
@@ -437,7 +438,7 @@ final class OrgMembers {
 			. '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-edit-units">' . esc_html__( 'Units', 'rooster-lms' ) . '</label>'
 			. '<select class="rooster-lms-select" multiple name="unit_ids" id="rooster-lms-edit-units" aria-describedby="rooster-lms-edit-units-help" data-wp-bind--required="!context.edit.noneAllowed" data-wp-on--change="actions.pickUnits">' . $options . '</select></p>'
 			. '<fieldset class="rooster-lms-fieldset rooster-lms-org-members__primary" hidden data-wp-bind--hidden="!context.edit.units.length"><legend>' . esc_html__( 'Main unit', 'rooster-lms' ) . '</legend>'
-			. '<template data-wp-each--unit="context.edit.units" data-wp-each-key="context.unit.id"><label class="rooster-lms-check"><input type="radio" name="primary_unit" data-wp-bind--value="context.unit.id" data-wp-bind--checked="context.unit.primary" data-wp-on--change="actions.pickPrimary"> <span data-wp-text="context.unit.name"></span></label></template>'
+			. '<template data-wp-each--unit="context.edit.units" data-wp-each-key="context.unit.id">' . \RoosterLMS\UI\Ui::check( '<input type="radio" name="primary_unit" data-wp-bind--value="context.unit.id" data-wp-bind--checked="context.unit.primary" data-wp-on--change="actions.pickPrimary">', '<span data-wp-text="context.unit.name"></span>', array( 'markup' => 'lms' ) ) . '</template>'
 			. '</fieldset>'
 			. '<p class="rooster-lms-field__help" id="rooster-lms-edit-units-help"><span hidden data-wp-bind--hidden="!context.edit.noneAllowed">' . esc_html__( 'Choose no unit to place the member at the organisation itself.', 'rooster-lms' ) . '</span> ' . esc_html__( 'The main unit comes first in lists and reports.', 'rooster-lms' ) . '</p>'
 			. '</div>';
@@ -463,7 +464,7 @@ final class OrgMembers {
 			. '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-branch-identifier">' . esc_html__( 'E-mail address or username', 'rooster-lms' ) . '</label>'
 			. '<input class="rooster-lms-input" type="text" id="rooster-lms-branch-identifier" name="identifier" maxlength="100" autocomplete="off" required></p>'
 			. self::select( 'unit_id', __( 'Unit', 'rooster-lms' ), $units['tree'], (string) (int) array_key_first( $units['selectable'] ), 'rooster-lms-branch-unit', ' required', $disabled, $units['indent'] )
-			. '<p class="rooster-lms-message" role="status" data-wp-text="context.branch.result" data-wp-class--is-good="context.branch.good"></p>';
+			. '<p class="rooster-lms-message" role="status" data-wp-text="context.branch.result" data-wp-class--is-good="context.branch.good" data-wp-bind--data-state="context.branch.state"></p>';
 		return '<dialog class="rooster-lms rooster-lms-dialog" id="rooster-lms-member-branch" aria-labelledby="rooster-lms-member-branch-title">'
 			. '<form method="post" class="rooster-lms-org-members__branch-form" data-wp-on--submit="actions.addFromBranch">'
 			. '<div class="rooster-lms-dialog__header"><h2 id="rooster-lms-member-branch-title">' . esc_html__( 'Add someone from another branch', 'rooster-lms' ) . '</h2></div>'
@@ -546,7 +547,7 @@ final class OrgMembers {
 		}
 		$html = '';
 		foreach ( $choices as $value => $choice ) {
-			$html .= '<label class="rooster-lms-check"><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"' . checked( Registration::SKIP, $value, false ) . '> <span><strong>' . esc_html( $choice[0] ) . '</strong> — ' . esc_html( $choice[1] ) . '</span></label>';
+			$html .= \RoosterLMS\UI\Ui::check( '<input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"' . checked( Registration::SKIP, $value, false ) . '>', '<span><strong>' . esc_html( $choice[0] ) . '</strong> — ' . esc_html( $choice[1] ) . '</span>', array( 'markup' => 'lms' ) );
 		}
 		return '<fieldset class="rooster-lms-fieldset rooster-lms-org-members__existing"><legend>' . esc_html__( 'If the e-mail address already has an account', 'rooster-lms' ) . '</legend>' . $html . '</fieldset>';
 	}

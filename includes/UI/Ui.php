@@ -69,8 +69,13 @@ final class Ui {
 	public static function check( string $input_html, string $label_html, array $opts = array() ): string {
 		$more  = (string) ( $opts['class'] ?? '' );
 		$attrs = is_array( $opts['attrs'] ?? null ) ? $opts['attrs'] : array();
-		if ( self::kit_markup() ) {
+		if ( self::kit_markup() && 'lms' !== ( $opts['markup'] ?? '' ) ) {
 			return '<label' . self::attrs( array( 'class' => trim( 'rooster-admin-check ' . $more ) ) + $attrs ) . '>' . $input_html . '<span>' . $label_html . '</span></label>';
+		}
+		$tags = new \WP_HTML_Tag_Processor( $input_html );
+		if ( $tags->next_tag( 'input' ) ) {
+			$tags->add_class( 'rooster-lms-check__input' );
+			$input_html = $tags->get_updated_html();
 		}
 		return '<label' . self::attrs( array( 'class' => trim( 'rooster-lms-check ' . $more ) ) + $attrs ) . '>' . $input_html . ' ' . $label_html . '</label>';
 	}

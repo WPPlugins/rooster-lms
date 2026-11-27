@@ -120,7 +120,7 @@ final class PathMarkup {
 		}
 		/* translators: %s: number of steps (courses) of the path that unlocks a course. */
 		$label = sprintf( _n( 'Show the %s step', 'Show all %s steps', $n, 'rooster-lms' ), Format::number( $n ) );
-		return $html . '</p><details class="rooster-lms-why__more"><summary>' . esc_html( $label ) . '</summary>' . self::full( $path, $lang, 0, $copy ? '-outline' : '' ) . '</details>';
+		return $html . '</p><details class="rooster-lms-why__more"><summary class="rooster-lms-why__toggle">' . esc_html( $label ) . '</summary>' . self::full( $path, $lang, 0, $copy ? '-outline' : '' ) . '</details>';
 	}
 
 	public static function item_short( UnlockExplanation $explanation, string $lang, string $course_href = '' ): string {
@@ -313,7 +313,8 @@ final class PathMarkup {
 		if ( '' !== $access ) {
 			$html .= ' <span class="rooster-lms-path__access">' . esc_html( $access ) . '</span>';
 		}
-		return '<li class="' . esc_attr( implode( ' ', $classes ) ) . '" data-course="' . esc_attr( (string) $node->course_id ) . '" data-progress="' . esc_attr( $node->progress->value ) . '"'
+		$status = PathLock::CYCLE === $node->lock ? 'unavailable' : ( PathLock::PREREQUISITES === $node->lock ? 'locked' : \RoosterLMS\UI\States::word( $node->progress->value ) );
+		return '<li class="' . esc_attr( implode( ' ', $classes ) ) . '" data-course="' . esc_attr( (string) $node->course_id ) . '" data-progress="' . esc_attr( $node->progress->value ) . '" data-status="' . esc_attr( $status ) . '"'
 			. ( $node->next ? ' aria-current="step"' : '' ) . '>' . $html . '</li>';
 	}
 

@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.4.0
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -402,6 +402,14 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.5.0 =
+* New: the events block can show its classes as an accordion, one open at a time, each with its date, times, price and its seat button.
+* New: the blocks tell a design's script what happened (an event opened, a registration or an enrolment sent or refused, a quiz question answered, a quiz finished), as browser events.
+* Improved: every part of the blocks carries its own class and no style is written inline, so a design can restyle it; the events block keeps its own layout whatever container a design puts it in.
+* Improved: on Rooster Zero the blocks' styles take their place in the theme's layers, after the theme's and Rooster One's, so a look restyles them without !important; the course grid's cards no longer shift the page as it loads.
+* New for developers: each state a block shows is also said in a data attribute (data-state, data-view, data-status), so a design's script and styles can read it.
+* Changed for developers: the quiz's event `rooster-lms:question-shown` is now `rooster-lms:question:shown`, after the one naming rule.
+
 = 2.4.0 =
 * New: the events block can show its courses as rows, with a switch for each extra (price, places, picture, button text); a course sold only within an admission programme shows the programme's Apply link.
 * New: the booking block can show its days as tiles and its services as tiles, as an option; without it the block looks as before.
@@ -503,6 +511,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+An accordion for the events block, a booking confirmation in a dialog (Pro), and blocks that tell a design's script what happened. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.4.0 =
 New options for the events and booking blocks. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.

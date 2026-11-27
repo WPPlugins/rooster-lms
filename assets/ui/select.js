@@ -323,6 +323,7 @@
 		// In the same step as the combobox: the select leaves the reservation rule (components.css), the combobox takes
 		// the box it held, so nothing around them moves (ADMIN-CARDS-CONTRACT 6.6).
 		select.setAttribute( 'data-rl-ready', '1' );
+		select.setAttribute( 'data-ready', '' );
 
 		const state = {
 			query: '',

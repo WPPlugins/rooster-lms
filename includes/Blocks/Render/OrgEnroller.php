@@ -71,9 +71,9 @@ final class OrgEnroller {
 		}
 		$html .= self::fieldset( __( 'Courses of these categories', 'rooster-lms' ), 'category_ids', $cats, '', $deep );
 		if ( array() !== $cats ) {
-			$html .= '<p><label class="rooster-lms-check"><input type="checkbox" name="subcategories" value="1" checked> ' . esc_html__( 'Include subcategories', 'rooster-lms' ) . '</label></p>';
+			$html .= '<p>' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="subcategories" value="1" checked>', esc_html__( 'Include subcategories', 'rooster-lms' ), array( 'markup' => 'lms' ) ) . '</p>';
 		}
-		$html .= '<p><label class="rooster-lms-check"><input type="checkbox" name="notify" value="1" checked> ' . esc_html__( 'Tell the learners by e-mail (one e-mail each, when e-mails are switched on for the site)', 'rooster-lms' ) . '</label></p>';
+		$html .= '<p>' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="notify" value="1" checked>', esc_html__( 'Tell the learners by e-mail (one e-mail each, when e-mails are switched on for the site)', 'rooster-lms' ), array( 'markup' => 'lms' ) ) . '</p>';
 		$html .= OrgView::button( 'actions.previewBulk', __( 'Preview enrolment', 'rooster-lms' ), ' data-mode="enrol"', false ) . ' '
 			. OrgView::button( 'actions.previewBulk', __( 'Preview unenrolment', 'rooster-lms' ), ' data-mode="unenrol"', false );
 		$html .= '</form>';

@@ -16,10 +16,9 @@
 			return;
 		}
 		// tip.min.js takes kit/tip.min.css; another src (a combined file) none, never the script itself (6 Nov 2026).
-		const href = script.src.replace(
-			/tip(\.min)?\.js(\?.*)?$/,
-			'kit/tip$1.css$2'
-		);
+		const href =
+			root.roosterLmsTipCss ||
+			script.src.replace( /tip(\.min)?\.js(\?.*)?$/, 'kit/tip$1.css$2' );
 		if ( href === script.src ) {
 			return;
 		}

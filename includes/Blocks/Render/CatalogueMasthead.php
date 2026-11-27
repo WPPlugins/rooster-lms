@@ -155,7 +155,7 @@ final class CatalogueMasthead {
 		if ( array() !== $facts ) {
 			$html .= '<dl class="rooster-lms-catalogue-masthead__facts">';
 			foreach ( $facts as $fact ) {
-				$html .= '<div class="rooster-lms-catalogue-masthead__fact"><dt>' . esc_html( $fact['label'] ) . '</dt><dd>' . esc_html( $fact['text'] ) . '</dd></div>';
+				$html .= '<div class="rooster-lms-catalogue-masthead__fact"><dt class="rooster-lms-catalogue-masthead__fact-label">' . esc_html( $fact['label'] ) . '</dt><dd class="rooster-lms-catalogue-masthead__fact-text">' . esc_html( $fact['text'] ) . '</dd></div>';
 			}
 			$html .= '</dl>';
 		}

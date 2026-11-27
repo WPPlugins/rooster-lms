@@ -262,7 +262,7 @@ final class PasswordReset {
 		) . '</p>'
 			. '<input type="hidden" name="' . esc_attr( self::LOGIN_ARG ) . '" value="' . esc_attr( $login ) . '">'
 			. '<input type="hidden" name="' . esc_attr( self::KEY_ARG ) . '" value="' . esc_attr( $key ) . '">'
-			. '<input type="text" name="username" value="' . esc_attr( $user->user_login ) . '" autocomplete="username" hidden>'
+			. '<input class="rooster-lms-account-page__manager" type="text" name="username" value="' . esc_attr( $user->user_login ) . '" autocomplete="username" hidden>'
 			. self::field_html( 'pass1', 'password', __( 'New password', 'rooster-lms' ), 'new-password' )
 			. self::field_html( 'pass2', 'password', __( 'Confirm the new password', 'rooster-lms' ), 'new-password' );
 		return self::form( 'reset', $fields, __( 'Save the new password', 'rooster-lms' ), self::reset_url( $login, $key ) );
@@ -285,8 +285,8 @@ final class PasswordReset {
 		$id      = 'rooster-lms-password-' . $name;
 		$invalid = null !== self::$error && self::$field === $name;
 		$class   = 'password' === $type ? 'login-password' : 'login-username';
-		return '<p class="' . esc_attr( $class ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>'
-			. '<input type="' . esc_attr( $type ) . '" name="' . esc_attr( $name ) . '" id="' . esc_attr( $id ) . '" class="input" autocomplete="' . esc_attr( $autocomplete ) . '" required'
+		return '<p class="' . esc_attr( $class ) . '"><label class="rooster-lms-account-page__label" for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label>'
+			. '<input type="' . esc_attr( $type ) . '" name="' . esc_attr( $name ) . '" id="' . esc_attr( $id ) . '" class="input rooster-lms-account-page__input" autocomplete="' . esc_attr( $autocomplete ) . '" required'
 			. ( 'password' !== $type && '' !== $value ? ' value="' . esc_attr( $value ) . '"' : '' )
 			. ( $invalid ? ' aria-invalid="true" aria-describedby="' . esc_attr( $id ) . '-error" autofocus' : '' ) . '>'
 			. ( $invalid ? '<span class="rooster-lms-field__error" id="' . esc_attr( $id ) . '-error">' . esc_html( (string) self::$error ) . '</span>' : '' )
@@ -294,9 +294,9 @@ final class PasswordReset {
 	}
 
 	private static function links( bool $again ): string {
-		$html = '<p class="rooster-lms-account-page__login-links"><a href="' . esc_url( AccountUrls::page_url() ) . '">' . esc_html__( 'Back to log in', 'rooster-lms' ) . '</a>';
+		$html = '<p class="rooster-lms-account-page__login-links"><a class="rooster-lms-account-page__login-link" href="' . esc_url( AccountUrls::page_url() ) . '">' . esc_html__( 'Back to log in', 'rooster-lms' ) . '</a>';
 		if ( $again ) {
-			$html .= ' <a href="' . esc_url( self::lost_url() ) . '">' . esc_html__( 'Ask again', 'rooster-lms' ) . '</a>';
+			$html .= ' <a class="rooster-lms-account-page__login-link" href="' . esc_url( self::lost_url() ) . '">' . esc_html__( 'Ask again', 'rooster-lms' ) . '</a>';
 		}
 		return $html . '</p>';
 	}

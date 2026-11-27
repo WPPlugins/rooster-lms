@@ -76,7 +76,7 @@ final class ComingSoon {
 			if ( null !== $launch ) {
 				$when = esc_html( Format::date( $launch, (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ) );
 				if ( null !== $ms ) {
-					$when = '<time datetime="' . esc_attr( gmdate( 'c', intdiv( $ms, 1000 ) ) ) . '">' . $when . '</time>';
+					$when = '<time class="rooster-lms-coming-soon__time" datetime="' . esc_attr( gmdate( 'c', intdiv( $ms, 1000 ) ) ) . '">' . $when . '</time>';
 				}
 				/* translators: %s: date and time the course opens. */
 				$intro .= '<p class="rooster-lms-coming-soon__date">' . sprintf( esc_html__( 'Opens on %s', 'rooster-lms' ), $when ) . '</p>';
@@ -127,7 +127,7 @@ final class ComingSoon {
 			$iso = gmdate( 'c', intdiv( $until_ms, 1000 ) );
 			/* translators: %s: date and time. */
 			$until = sprintf( __( 'Until %s', 'rooster-lms' ), Format::date( gmdate( 'Y-m-d H:i:s', intdiv( $until_ms, 1000 ) ), (string) get_option( 'date_format' ) . ' ' . (string) get_option( 'time_format' ) ) );
-			$line  = '<p class="rooster-lms-countdown__until"><time datetime="' . esc_attr( $iso ) . '">' . esc_html( $until ) . '</time></p>';
+			$line  = '<p class="rooster-lms-countdown__until"><time class="rooster-lms-countdown__time" datetime="' . esc_attr( $iso ) . '">' . esc_html( $until ) . '</time></p>';
 		}
 		return '<div class="rooster-lms-countdown" data-rl-countdown="" data-until="' . esc_attr( (string) $until_ms ) . '"' . ( $left['done'] ? ' data-done="true"' : '' ) . '>'
 			. $line
@@ -172,7 +172,7 @@ final class ComingSoon {
 		}
 		$field = wp_unique_id( 'rooster-lms-waitlist-email-' );
 		return '<div class="rooster-lms-waitlist"' . $attrs . '><form class="rooster-lms-waitlist__form" method="post" action="#" novalidate>'
-			. '<label for="' . esc_attr( $field ) . '">' . esc_html__( 'Your e-mail address', 'rooster-lms' ) . '</label>'
+			. '<label class="rooster-lms-waitlist__label" for="' . esc_attr( $field ) . '">' . esc_html__( 'Your e-mail address', 'rooster-lms' ) . '</label>'
 			. '<div class="rooster-lms-input-group"><input class="rooster-lms-input" type="email" id="' . esc_attr( $field ) . '" name="email" required autocomplete="email" maxlength="190">'
 			. '<button type="submit" class="rooster-lms-button rooster-lms-button--primary wp-element-button">' . esc_html__( 'Notify me when it opens', 'rooster-lms' ) . '</button></div>'
 			. '</form><p class="rooster-lms-waitlist__status" role="status"></p></div>';

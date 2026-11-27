@@ -2004,7 +2004,8 @@ return array(
 				'enum' => array(
 					'',
 					'plain',
-					'rows'
+					'rows',
+					'accordion'
 				),
 				'default' => ''
 			),

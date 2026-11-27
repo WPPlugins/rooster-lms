@@ -292,6 +292,7 @@
 		);
 		show( wanted || tabs[ 0 ], false );
 		el.classList.add( 'is-ready' );
+		el.setAttribute( 'data-ready', '' );
 	}
 
 	/**
@@ -470,6 +471,7 @@
 					return;
 				}
 				el.setAttribute( 'data-rl-ready', '' );
+				el.setAttribute( 'data-ready', '' );
 				start( el );
 			} );
 		} );

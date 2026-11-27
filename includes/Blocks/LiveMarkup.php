@@ -64,7 +64,7 @@ final class LiveMarkup {
 			$data['data-tz']         = $s->timezone;
 			$data['data-occurrence'] = (string) ( null !== $o ? $o->id : 0 );
 		}
-		return $data;
+		return \RoosterLMS\UI\States::beside( $data );
 	}
 
 	public static function card( Session $s, ?Occurrence $o, string $title, \DateTimeImmutable $now, array $args = array() ): string {
@@ -101,7 +101,7 @@ final class LiveMarkup {
 			$tile = '<span class="rooster-lms-live__tile" aria-hidden="true"><span class="rooster-lms-live__tile-month">' . esc_html( (string) wp_date( 'M', $when[0]->getTimestamp(), $zone ) ) . '</span>'
 				. '<span class="rooster-lms-live__tile-day">' . esc_html( (string) wp_date( 'j', $when[0]->getTimestamp(), $zone ) ) . '</span></span>';
 		} else {
-			$tile = '<span class="rooster-lms-live__tile is-empty" aria-hidden="true"><span class="rooster-lms-live__tile-day">?</span></span>';
+			$tile = '<span class="rooster-lms-live__tile is-empty" data-state="empty" aria-hidden="true"><span class="rooster-lms-live__tile-day">?</span></span>';
 		}
 		$name = '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title );
 		return '<li class="rooster-lms-live rooster-lms-live__row"' . Ui::attrs( self::data( $s, $o, $state, $now ) ) . '>' . $tile

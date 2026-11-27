@@ -134,7 +134,7 @@
 			],
 			"default": "swipe"
 		},
-		"cardStyle": { "type": "string", "enum": [ "", "plain", "rows" ], "default": "" },
+		"cardStyle": { "type": "string", "enum": [ "", "plain", "rows", "accordion" ], "default": "" },
 		"cardFrame": { "type": "string", "enum": [ "", "paper", "row" ], "default": "" },
 		"joinDays": { "type": "boolean", "default": false },
 		"showPager": {

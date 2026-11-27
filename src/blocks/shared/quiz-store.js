@@ -258,6 +258,12 @@ async function submitAnswers( ctx, form, auto ) {
 			answers: buildAnswers( fieldsOf( form ) ),
 		} );
 		const out = outcomeOf( res );
+		if ( out.kind === 'ok' ) {
+			announce( form, 'rooster-lms:quiz:finished', {
+				attempt: Number( ctx.attemptId ) || 0,
+				auto: !! auto,
+			} );
+		}
 		if ( out.kind === 'ok' || out.kind === 'reload' ) {
 			clearDraft( ctx );
 			// FB6: the reloaded page's result takes the focus (Quiz::RESULT_FOCUS).
@@ -542,13 +548,56 @@ function announceDone( data ) {
 }
 
 /**
- * Acts on a sequential outcome: the next step, a reload, or the error in the block.
+ * The block fixes' second round (27 Nov 2026): what happened, said to a look's own script as a bubbling event on the
+ * quiz block's root ([data-wp-interactive="rooster-lms/quiz"]), nothing personal in it, beside
+ * rooster-lms:question:shown (on the step) and the adaptive engine's rooster-lms:quiz:step, :answer and :done on window:
+ *
+ * - rooster-lms:question:answered {attempt, seq, total, question}: the server saved the served question's answer (one
+ *   question at a time; a whole-form quiz sends its answers at the end);
+ * - rooster-lms:quiz:finished {attempt, auto}: the server took the attempt's answers (auto: the time ran out), before
+ *   the page shows the result.
+ *
+ * @param {Element|null} el     An element in the block.
+ * @param {string}       name   The event's name.
+ * @param {Object}       detail Its detail.
+ */
+function announce( el, name, detail ) {
+	const root =
+		el && el.closest
+			? el.closest( '[data-wp-interactive="rooster-lms/quiz"]' )
+			: null;
+	if ( root ) {
+		root.dispatchEvent(
+			new window.CustomEvent( name, { bubbles: true, detail } )
+		);
+	}
+}
+
+/**
+ * The served question, as rooster-lms:question:shown and rooster-lms:question:answered say it.
  *
  * @param {Object} ctx Block context.
- * @param {Object} out stepOutcome().
+ * @return {{attempt: number, seq: number, total: number, question: string}} Detail.
+ */
+function servedOf( ctx ) {
+	return {
+		attempt: Number( ctx.attemptId ) || 0,
+		seq: Number( ctx.seq ) || 0,
+		total: Number( ctx.total ) || 0,
+		question: String( ctx.question || '' ),
+	};
+}
+
+/**
+ * Acts on a sequential outcome: the next step, a reload, or the error in the block.
+ *
+ * @param {Object}       ctx  Block context.
+ * @param {Object}       out  stepOutcome().
+ * @param {Element|null} el   An element in the block (the finished attempt's event), or null.
+ * @param {boolean}      auto Whether the time ran out.
  * @return {Promise<void>} Done.
  */
-async function follow( ctx, out ) {
+async function follow( ctx, out, el = null, auto = false ) {
 	if ( out.kind === 'next' ) {
 		await showStep( out.step );
 		return;
@@ -556,6 +605,10 @@ async function follow( ctx, out ) {
 	if ( out.kind === 'done' || out.kind === 'refresh' ) {
 		if ( out.kind === 'done' ) {
 			announceDone( out.data );
+			announce( el, 'rooster-lms:quiz:finished', {
+				attempt: Number( ctx.attemptId ) || 0,
+				auto: !! auto,
+			} );
 		}
 		reloadPage();
 		return;
@@ -812,11 +865,15 @@ async function sendAnswer( ctx, form, finish ) {
 	ctx.busy = true;
 	ctx.error = '';
 	ctx.notice = ctx.messages.sending;
+	const served = servedOf( ctx );
 	const out = await sendStep(
 		ctx,
 		`attempts/${ ctx.attemptId }/answers`,
 		answerRequest( ctx, form )
 	);
+	if ( out.kind === 'next' || out.kind === 'done' ) {
+		announce( form, 'rooster-lms:question:answered', served );
+	}
 	if ( finish && out.kind === 'next' ) {
 		let res;
 		try {
@@ -831,6 +888,10 @@ async function sendAnswer( ctx, form, finish ) {
 		if ( done.kind === 'ok' || done.kind === 'reload' ) {
 			if ( done.kind === 'ok' ) {
 				announceDone( res.data );
+				announce( form, 'rooster-lms:quiz:finished', {
+					attempt: Number( ctx.attemptId ) || 0,
+					auto: false,
+				} );
 			}
 			reloadPage();
 			return;
@@ -842,7 +903,7 @@ async function sendAnswer( ctx, form, finish ) {
 		} );
 		return;
 	}
-	await follow( ctx, out );
+	await follow( ctx, out, form );
 }
 
 /**
@@ -867,11 +928,15 @@ async function timeUp( ctx, step ) {
 	ctx.busy = true;
 	let out;
 	if ( plan.kind === 'answer' ) {
+		const served = servedOf( ctx );
 		out = await sendStep(
 			ctx,
 			`attempts/${ ctx.attemptId }/answers`,
 			answerRequest( ctx, form )
 		);
+		if ( out.kind === 'next' || out.kind === 'done' ) {
+			announce( step, 'rooster-lms:question:answered', served );
+		}
 	} else {
 		await new Promise( ( resolve ) => setTimeout( resolve, plan.delay ) );
 		out = await sendStep( ctx, `attempts/${ ctx.attemptId }/position`, {} );
@@ -880,7 +945,7 @@ async function timeUp( ctx, step ) {
 	if ( wait > 0 ) {
 		await new Promise( ( resolve ) => setTimeout( resolve, wait ) );
 	}
-	await follow( ctx, out );
+	await follow( ctx, out, step, true );
 }
 
 /**
@@ -1048,6 +1113,7 @@ store( NAMESPACE, {
 			if ( ctx.busy || ! ctx.canBack || ctx.seq <= 1 ) {
 				return;
 			}
+			const { ref } = getElement();
 			ctx.busy = true;
 			ctx.error = '';
 			const out = yield sendStep(
@@ -1055,13 +1121,14 @@ store( NAMESPACE, {
 				`attempts/${ ctx.attemptId }/position`,
 				{ seq: ctx.seq - 1 }
 			);
-			yield follow( ctx, out );
+			yield follow( ctx, out, ref );
 		},
 		*resume() {
 			const ctx = getContext();
 			if ( ctx.busy ) {
 				return;
 			}
+			const { ref } = getElement();
 			ctx.busy = true;
 			ctx.error = '';
 			const out = yield sendStep(
@@ -1069,7 +1136,7 @@ store( NAMESPACE, {
 				`attempts/${ ctx.attemptId }/position`,
 				{}
 			);
-			yield follow( ctx, out );
+			yield follow( ctx, out, ref );
 		},
 		// A feedback questionnaire (M4C-PLAN 8): R84 with the form's answers; the page then shows the thank-you line.
 		sendFeedback: withSyncEvent( function* ( event ) {
@@ -1182,7 +1249,9 @@ store( NAMESPACE, {
 			const q = entry.q;
 			const uuid = entry.uuid;
 			ref.classList.add( 'is-dragging' );
+			ref.setAttribute( 'data-state', 'dragging' );
 			list.classList.add( 'is-sorting' );
+			list.setAttribute( 'aria-busy', 'true' );
 			const onMove = withScope( ( e ) => {
 				const middles = Array.prototype.filter
 					.call(
@@ -1209,7 +1278,9 @@ store( NAMESPACE, {
 				document.removeEventListener( 'pointerup', onUp );
 				document.removeEventListener( 'pointercancel', onUp );
 				ref.classList.remove( 'is-dragging' );
+				ref.removeAttribute( 'data-state' );
 				list.classList.remove( 'is-sorting' );
+				list.removeAttribute( 'aria-busy' );
 				noteOrder( ctx, q );
 				saveDraftOf( ctx, list.closest( 'form' ) );
 			} );
@@ -1241,6 +1312,7 @@ store( NAMESPACE, {
 				const out = outcomeOf( res );
 				if ( out.kind === 'ok' ) {
 					ctx.done = true;
+					ctx.status = 'graded';
 					ctx.notice = ctx.messages.saved;
 				} else {
 					ctx.error =
@@ -1272,7 +1344,7 @@ store( NAMESPACE, {
 		},
 		// A served question (M4C-PLAN 10): the focus to its heading after a step, the countdown from the server's
 		// milliseconds (monotonic clock, no device date), polite warnings at 60, 20 and 10 seconds, and the event
-		// rooster-lms:question-shown for integrations (Pro's engagement sections, M4C-PLAN 13.3).
+		// rooster-lms:question:shown for integrations (Pro's engagement sections, M4C-PLAN 13.3).
 		step() {
 			const { ref } = getElement();
 			if ( ! ref ) {
@@ -1299,7 +1371,7 @@ store( NAMESPACE, {
 				}
 			}
 			ref.dispatchEvent(
-				new CustomEvent( 'rooster-lms:question-shown', {
+				new CustomEvent( 'rooster-lms:question:shown', {
 					bubbles: true,
 					detail: {
 						attempt: ctx.attemptId,

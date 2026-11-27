@@ -164,14 +164,14 @@ final class AccountLinks {
 		$register = '';
 		foreach ( $links as $link ) {
 			if ( 'register' === $link[2] ) {
-				$register = '<p class="rooster-lms-account__register">' . esc_html__( 'No account yet?', 'rooster-lms' ) . ' <a href="' . esc_url( $link[0] ) . '"' . ( self::register_popup() ? ' data-rl-open="register"' : '' ) . '>' . esc_html( $link[1] ) . '</a></p>';
+				$register = '<p class="rooster-lms-account__register">' . esc_html__( 'No account yet?', 'rooster-lms' ) . ' <a class="rooster-lms-account__register-link" href="' . esc_url( $link[0] ) . '"' . ( self::register_popup() ? ' data-rl-open="register"' : '' ) . '>' . esc_html( $link[1] ) . '</a></p>';
 			}
 		}
 		$title = self::text( $settings, 'loginLabel', __( 'Log in', 'rooster-lms' ) );
 		$title = 1 === substr_count( $title, '/' ) ? trim( explode( '/', $title, 2 )[0] ) : $title;
 		return '<dialog class="rooster-lms-dialog rooster-lms-account__dialog" id="' . esc_attr( $id ) . '-dialog" data-rl-dialog="login" aria-labelledby="' . esc_attr( $id ) . '-title"' . Markup::ui_attr( 'login-dialog' ) . '>'
 			. '<form class="rooster-lms-account__form" method="post" action="' . esc_url( \RoosterLMS\Account\LoginPost::dialog_action() ) . '" data-session="' . esc_url( rest_url( 'rooster-lms/v1/session' ) ) . '" novalidate>'
-			. '<div class="rooster-lms-dialog__header"><h2 id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>'
+			. '<div class="rooster-lms-dialog__header"><h2 class="rooster-lms-dialog__title" id="' . esc_attr( $id ) . '-title">' . esc_html( $title ) . '</h2>'
 			. '<button type="button" class="rooster-lms-account__close" data-rl-close>' . CourseSearch::icon( 'close' ) . '<span class="screen-reader-text">' . esc_html__( 'Close', 'rooster-lms' ) . '</span></button></div>'
 			. '<div class="rooster-lms-dialog__body">'
 			. '<div class="rooster-lms-notice rooster-lms-notice--destructive rooster-lms-account__error" role="alert" hidden></div>'
@@ -179,10 +179,10 @@ final class AccountLinks {
 			. '<input class="rooster-lms-input" type="text" name="log" id="' . esc_attr( $id ) . '-log" autocomplete="username" required></p>'
 			. '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="' . esc_attr( $id ) . '-pwd">' . esc_html__( 'Password', 'rooster-lms' ) . '</label>'
 			. '<input class="rooster-lms-input" type="password" name="pwd" id="' . esc_attr( $id ) . '-pwd" autocomplete="current-password" required></p>'
-			. '<p class="rooster-lms-account__row"><label><input type="checkbox" name="rememberme" value="forever"> ' . esc_html__( 'Remember me', 'rooster-lms' ) . '</label>'
+			. '<p class="rooster-lms-account__row"><label class="rooster-lms-account__remember"><input class="rooster-lms-account__remember-check" type="checkbox" name="rememberme" value="forever"> ' . esc_html__( 'Remember me', 'rooster-lms' ) . '</label>'
 			. '<a class="rooster-lms-account__lost" href="' . esc_url( \RoosterLMS\Account\PasswordReset::lost_url( $here ) ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a></p>'
 			. '<input type="hidden" name="redirect_to" value="' . esc_url( $here ) . '">'
-			. '<p><button type="submit" name="wp-submit" class="rooster-lms-button rooster-lms-button--primary rooster-lms-account__submit">' . esc_html( $title ) . '</button></p>'
+			. '<p class="rooster-lms-account__actions"><button type="submit" name="wp-submit" class="rooster-lms-button rooster-lms-button--primary rooster-lms-account__submit">' . esc_html( $title ) . '</button></p>'
 			. $register
 			. '</div></form></dialog>';
 	}
@@ -204,7 +204,7 @@ final class AccountLinks {
 		$title = self::text( $settings, 'registerLabel', __( 'Register', 'rooster-lms' ) );
 		$url   = add_query_arg( 'lang', Switcher::current(), rest_url( 'rooster-lms/v1/register/form' ) );
 		return '<dialog class="rooster-lms-dialog rooster-lms-account__dialog rooster-lms-account__register-dialog" id="' . esc_attr( $id ) . '-register" data-rl-dialog="register" data-form="' . esc_url( $url ) . '" aria-labelledby="' . esc_attr( $id ) . '-register-title"' . Markup::ui_attr( 'login-dialog/register' ) . '>'
-			. '<div class="rooster-lms-dialog__header"><h2 id="' . esc_attr( $id ) . '-register-title">' . esc_html( $title ) . '</h2>'
+			. '<div class="rooster-lms-dialog__header"><h2 class="rooster-lms-dialog__title" id="' . esc_attr( $id ) . '-register-title">' . esc_html( $title ) . '</h2>'
 			. '<button type="button" class="rooster-lms-account__close" data-rl-close>' . CourseSearch::icon( 'close' ) . '<span class="screen-reader-text">' . esc_html__( 'Close', 'rooster-lms' ) . '</span></button></div>'
 			. '<div class="rooster-lms-dialog__body" data-rl-register-body><p class="rooster-lms-account__loading">' . esc_html__( 'Loading…', 'rooster-lms' ) . '</p></div>'
 			. '</dialog>';

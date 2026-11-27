@@ -63,11 +63,11 @@ final class Breadcrumbs {
 			}
 			$lang_attr = Markup::lang_attr( (string) ( $crumb['lang'] ?? '' ), $page_lang );
 			if ( $is_current ) {
-				$items .= '<li class="rooster-lms-breadcrumbs__item is-current"' . $attrs . ' aria-current="page"><span' . $lang_attr . '>' . esc_html( $crumb['label'] ) . '</span></li>';
+				$items .= '<li class="rooster-lms-breadcrumbs__item is-current"' . $attrs . ' aria-current="page"><span class="rooster-lms-breadcrumbs__text"' . $lang_attr . '>' . esc_html( $crumb['label'] ) . '</span></li>';
 			} elseif ( '' !== $crumb['url'] ) {
-				$items .= '<li class="rooster-lms-breadcrumbs__item"' . $attrs . '><a href="' . esc_url( $crumb['url'] ) . '"' . $lang_attr . '>' . esc_html( $crumb['label'] ) . '</a></li>';
+				$items .= '<li class="rooster-lms-breadcrumbs__item"' . $attrs . '><a class="rooster-lms-breadcrumbs__link" href="' . esc_url( $crumb['url'] ) . '"' . $lang_attr . '>' . esc_html( $crumb['label'] ) . '</a></li>';
 			} else {
-				$items .= '<li class="rooster-lms-breadcrumbs__item"' . $attrs . '><span' . $lang_attr . '>' . esc_html( $crumb['label'] ) . '</span></li>';
+				$items .= '<li class="rooster-lms-breadcrumbs__item"' . $attrs . '><span class="rooster-lms-breadcrumbs__text"' . $lang_attr . '>' . esc_html( $crumb['label'] ) . '</span></li>';
 			}
 		}
 		if ( '' === $items ) {

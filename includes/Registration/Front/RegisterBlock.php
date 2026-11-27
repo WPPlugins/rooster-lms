@@ -69,7 +69,7 @@ final class RegisterBlock {
 			$user = wp_get_current_user();
 			/* translators: %s: the user's display name. */
 			$line = sprintf( __( 'You are logged in as %s.', 'rooster-lms' ), (string) $user->display_name );
-			return $open . '<p class="rooster-lms-register__member">' . esc_html( $line ) . ' <a href="' . esc_url( AccountUrls::url() ) . '">' . esc_html__( 'Go to my account', 'rooster-lms' ) . '</a></p></div>';
+			return $open . '<p class="rooster-lms-register__member">' . esc_html( $line ) . ' <a class="rooster-lms-register__account-link" href="' . esc_url( AccountUrls::url() ) . '">' . esc_html__( 'Go to my account', 'rooster-lms' ) . '</a></p></div>';
 		}
 		if ( ! get_option( 'users_can_register' ) ) {
 			$html = '<p class="rooster-lms-notice rooster-lms-register__closed" role="status">' . esc_html( RegisterError::message_of( RegisterError::CLOSED ) ) . '</p>';
@@ -90,7 +90,7 @@ final class RegisterBlock {
 				return $open . $html . self::resend_form( $form ) . '</div>';
 			}
 			if ( in_array( $status, array( 'exists', 'created_login' ), true ) ) {
-				return $open . $html . '<p><a class="rooster-lms-button wp-element-button" href="' . esc_url( AccountUrls::login_url() ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p></div>';
+				return $open . $html . '<p class="rooster-lms-register__actions"><a class="rooster-lms-button wp-element-button" href="' . esc_url( AccountUrls::login_url() ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p></div>';
 			}
 		}
 		self::enqueue();
@@ -182,7 +182,7 @@ final class RegisterBlock {
 			. ( is_string( $captcha ) && '' !== $captcha ? '<div class="rooster-lms-register__captcha">' . wp_kses( $captcha, self::allowed_html() ) . '</div>' : '' )
 			. '<p class="rooster-lms-register__actions"><button type="submit" class="rooster-lms-button wp-element-button"' . ( $preview ? ' disabled' : '' ) . '>' . esc_html__( 'Create my account', 'rooster-lms' ) . '</button></p>'
 			. '<p class="rooster-lms-register__status" role="status" aria-live="polite" hidden></p>'
-			. '<p class="rooster-lms-register__login">' . esc_html__( 'Already have an account?', 'rooster-lms' ) . ' <a href="' . esc_url( $login ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>'
+			. '<p class="rooster-lms-register__login">' . esc_html__( 'Already have an account?', 'rooster-lms' ) . ' <a class="rooster-lms-register__login-link" href="' . esc_url( $login ) . '">' . esc_html__( 'Log in', 'rooster-lms' ) . '</a></p>'
 			. '</form>';
 	}
 
@@ -191,8 +191,8 @@ final class RegisterBlock {
 		return '<form class="rooster-lms-register__form rooster-lms-register__resend rooster-lms-stack" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-rl-register="resend" data-rest="' . esc_url( rest_url( 'rooster-lms/v1/register' ) ) . '" novalidate data-rl-required="' . esc_attr__( 'Fill in this field.', 'rooster-lms' ) . '">'
 			. self::hidden( $form, '' )
 			. '<input type="hidden" name="resend" value="1">'
-			. '<p class="rooster-lms-field"><label for="' . esc_attr( $id ) . '">' . esc_html__( 'E-mail address', 'rooster-lms' ) . '</label>'
-			. '<input type="email" id="' . esc_attr( $id ) . '" name="email" required maxlength="100" autocomplete="email" aria-describedby="' . esc_attr( $id ) . '-error">'
+			. '<p class="rooster-lms-field"><label class="rooster-lms-register__label" for="' . esc_attr( $id ) . '">' . esc_html__( 'E-mail address', 'rooster-lms' ) . '</label>'
+			. '<input class="rooster-lms-register__input" type="email" id="' . esc_attr( $id ) . '" name="email" required maxlength="100" autocomplete="email" aria-describedby="' . esc_attr( $id ) . '-error">'
 			. '<span class="rooster-lms-field__error" id="' . esc_attr( $id ) . '-error" data-rl-error="email" hidden></span></p>'
 			. '<p class="rooster-lms-register__actions"><button type="submit" class="rooster-lms-button rooster-lms-button--secondary wp-element-button">' . esc_html__( 'Send the link again', 'rooster-lms' ) . '</button></p>'
 			. '<p class="rooster-lms-register__status" role="status" aria-live="polite" hidden></p>'
@@ -252,14 +252,14 @@ final class RegisterBlock {
 			. ( '' !== $variant ? '<input type="hidden" name="variant" value="' . esc_attr( $variant ) . '">' : '' )
 			. '<input type="hidden" name="lang" value="' . esc_attr( Switcher::current() ) . '">'
 			. '<input type="hidden" name="' . esc_attr( Submission::NONCE_FIELD ) . '" value="' . esc_attr( wp_create_nonce( Submission::NONCE ) ) . '">'
-			. '<div class="rooster-lms-register__hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;"><label>' . esc_html__( 'Leave this field empty', 'rooster-lms' ) . ' <input type="text" name="' . esc_attr( Submission::HONEYPOT ) . '" value="" tabindex="-1" autocomplete="off"></label></div>';
+			. '<div class="rooster-lms-register__hp" aria-hidden="true"><label class="rooster-lms-register__hp-label">' . esc_html__( 'Leave this field empty', 'rooster-lms' ) . ' <input class="rooster-lms-register__hp-input" type="text" name="' . esc_attr( Submission::HONEYPOT ) . '" value="" tabindex="-1" autocomplete="off"></label></div>';
 	}
 
 	private static function field( array $field, RegistrationForm $form, string $uid ): string {
 		$key      = $field['key'];
 		$id       = $uid . '-' . $key;
 		$required = $field['required'];
-		$label    = '<label for="' . esc_attr( $id ) . '">' . esc_html( Fields::label( $key ) )
+		$label    = '<label class="rooster-lms-register__label" for="' . esc_attr( $id ) . '">' . esc_html( Fields::label( $key ) )
 			. ( $required ? '' : ' <span class="rooster-lms-field__optional">' . esc_html__( '(optional)', 'rooster-lms' ) . '</span>' ) . '</label>';
 		$error    = '<span class="rooster-lms-field__error" id="' . esc_attr( $id ) . '-error" data-rl-error="' . esc_attr( $key ) . '" hidden></span>';
 		$describe = $id . '-error';
@@ -274,7 +274,7 @@ final class RegisterBlock {
 				$options .= '<option value="' . esc_attr( (string) $type['id'] ) . '"' . selected( $chosen, $type['id'], false ) . '>' . esc_html( $type['label'] ) . '</option>';
 			}
 			return '<p class="rooster-lms-field rooster-lms-field--registration-type">' . $label
-				. '<select id="' . esc_attr( $id ) . '" name="registration_type"' . ( $required ? ' required' : '' ) . ' aria-describedby="' . esc_attr( $describe ) . '">' . $options . '</select>' . $error . '</p>';
+				. '<select class="rooster-lms-register__select" id="' . esc_attr( $id ) . '" name="registration_type"' . ( $required ? ' required' : '' ) . ' aria-describedby="' . esc_attr( $describe ) . '">' . $options . '</select>' . $error . '</p>';
 		}
 		list( $type, $autocomplete ) = Fields::input( $key );
 		$hint                        = '';
@@ -284,7 +284,7 @@ final class RegisterBlock {
 		}
 		$max = 'email' === $key ? 100 : ( 'password' === $key ? 200 : ( 'phone' === $key ? 30 : Fields::MAX_TEXT ) );
 		return '<p class="rooster-lms-field rooster-lms-field--' . esc_attr( str_replace( '_', '-', $key ) ) . '">' . $label
-			. '<input type="' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $key ) . '" maxlength="' . esc_attr( (string) $max ) . '" autocomplete="' . esc_attr( $autocomplete ) . '"' . ( $required ? ' required' : '' ) . ( 'password' === $key && $required ? ' minlength="8"' : '' ) . ' aria-describedby="' . esc_attr( $describe ) . '">'
+			. '<input class="rooster-lms-register__input" type="' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $key ) . '" maxlength="' . esc_attr( (string) $max ) . '" autocomplete="' . esc_attr( $autocomplete ) . '"' . ( $required ? ' required' : '' ) . ( 'password' === $key && $required ? ' minlength="8"' : '' ) . ' aria-describedby="' . esc_attr( $describe ) . '">'
 			. $hint . $error . '</p>';
 	}
 
@@ -304,15 +304,15 @@ final class RegisterBlock {
 			};
 			$checked = 'offers' === $key && ConsentService::soft_optin();
 			$html   .= '<p class="rooster-lms-field rooster-lms-field--consent rooster-lms-field--consent-' . esc_attr( $key ) . '">'
-				. '<input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( 'consent_' . $key ) . '" value="1"' . ( $def['required'] ? ' required' : '' ) . ( $checked ? ' checked' : '' ) . ' aria-describedby="' . esc_attr( $id ) . '-error">'
-				. ' <label for="' . esc_attr( $id ) . '">' . $text . '</label>'
+				. '<input class="rooster-lms-register__check" type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( 'consent_' . $key ) . '" value="1"' . ( $def['required'] ? ' required' : '' ) . ( $checked ? ' checked' : '' ) . ' aria-describedby="' . esc_attr( $id ) . '-error">'
+				. ' <label class="rooster-lms-register__consent-label" for="' . esc_attr( $id ) . '">' . $text . '</label>'
 				. '<span class="rooster-lms-field__error" id="' . esc_attr( $id ) . '-error" data-rl-error="' . esc_attr( 'consent_' . $key ) . '" hidden></span></p>';
 		}
 		return $html;
 	}
 
 	private static function link( string $url, string $text ): string {
-		return '' === $url ? esc_html( $text ) : '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $text ) . '</a>';
+		return '' === $url ? esc_html( $text ) : '<a class="rooster-lms-register__link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $text ) . '</a>';
 	}
 
 	private static function status(): string {

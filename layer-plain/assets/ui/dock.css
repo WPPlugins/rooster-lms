@@ -1,0 +1,12 @@
+/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
+ * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
+ * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
+ * A fixed dock is a grid, against the flex layout's display (body .is-layout-flex, (0,1,1)); a dock's first part against the flow layout's spacing (0,1,0).
+ */
+html body :where(.rooster-lms-dock).rooster-lms-dock--fixed{display:revert-layer}
+body :where(.rooster-lms-dock .rooster-lms-dock__panel)>.rooster-lms-dock__head+*{margin-block-start:revert-layer}
+/* Found on the replica of the looks (the shipping pair's pages, eight looks, 27 Nov 2026; meet.cjs): each selector is
+ * the Rooster LMS rule's own inside :where(), weighed by `body` and `:not(._)` (a class no element carries, so it
+ * excludes nothing): (0,1,1), or (0,1,2) with `html` where WordPress's rule weighs (0,1,1). */
+body :where(.rooster-lms-dock .rooster-lms-dock__head):not(._){margin-block-end:revert-layer;margin-block-start:revert-layer}
+body :where(.rooster-lms-theme-docks .rooster-lms-dock .rooster-lms-dock__head):not(._){margin-block-end:revert-layer;margin-block-start:revert-layer}

@@ -1,0 +1,12 @@
+/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
+ * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
+ * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
+ * The course link above a lesson against WordPress's h2 (0,0,1) and links (0,0,1; :hover 0,1,0), and what follows it against the flow layout's spacing (0,1,0); the outline's links against its links.
+ * The course link's own spacing above against the block supports' layout spacing (.wp-container-… > * + *, (0,1,0)).
+ */
+.rooster-lms-supertitle{font-size:revert-layer;font-weight:revert-layer;letter-spacing:revert-layer;line-height:revert-layer}
+.rooster-lms-supertitle a{color:revert-layer;text-decoration:revert-layer}
+body .rooster-lms-supertitle+*{margin-block-start:revert-layer}
+:where(.rooster-lms-course-outline) .rooster-lms-outline__course>a{color:revert-layer;text-decoration:revert-layer}
+:where(.rooster-lms-course-outline) .rooster-lms-outline__item>a{color:revert-layer;text-decoration:revert-layer}
+body .rooster-lms-supertitle{margin-block-start:revert-layer;margin-block-end:revert-layer}

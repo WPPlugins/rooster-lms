@@ -9,5 +9,5 @@
 		'wp-i18n',
 		'wp-server-side-render'
 	),
-	'version' => 'acd755e254d91c9ec4f5'
+	'version' => 'de501f1a61caab2d1a75'
 );

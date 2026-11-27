@@ -460,6 +460,16 @@
 			);
 		}
 
+		// A cell edited and not saved yet: its class, and the vocabulary's word beside it (rule 2, data-state=changed).
+		function changed( td, on ) {
+			td.classList.toggle( 'is-changed', on );
+			if ( on ) {
+				td.setAttribute( 'data-state', 'changed' );
+			} else {
+				td.removeAttribute( 'data-state' );
+			}
+		}
+
 		// The checkboxes in the table follow the model.
 		function syncBox( input ) {
 			const rule = parseKey( input.getAttribute( 'data-rule' ) );
@@ -475,9 +485,10 @@
 				input.checked = st.state === 'all';
 				input.indeterminate = st.state === 'some';
 				input.setAttribute( 'data-state', st.state );
+				input.setAttribute( 'data-view', st.state );
 				input.title = stateTitle( st );
-				td.classList.toggle(
-					'is-changed',
+				changed(
+					td,
 					changedCourse( rule.job_role_id, rule.course_id )
 				);
 				return;
@@ -488,7 +499,7 @@
 				rule.course_id,
 				rule.item_id
 			);
-			td.classList.toggle( 'is-changed', model.isChanged( key ) );
+			changed( td, model.isChanged( key ) );
 		}
 
 		function syncBoxes( course ) {
@@ -1018,6 +1029,7 @@
 			filter( search.value );
 		}
 		el.classList.add( 'is-ready' );
+		el.setAttribute( 'data-ready', '' );
 
 		return {
 			model,

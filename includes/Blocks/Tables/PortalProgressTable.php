@@ -299,7 +299,7 @@ final class PortalProgressTable extends PortalTable implements TableSource {
 			$cells .= '<td data-column="' . esc_attr( (string) $key ) . '">' . esc_html( is_scalar( $value ) ? (string) $value : '' ) . '</td>';
 		}
 		return '<tr data-user="' . esc_attr( (string) $row->user_id ) . '" data-course="' . esc_attr( (string) $row->course_id ) . '"'
-			. ' data-status="' . esc_attr( $slug ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"'
+			. ' data-status="' . esc_attr( \RoosterLMS\UI\States::word( $slug ) ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"'
 			. ' data-job-role="' . esc_attr( (string) $row->job_role_id ) . '" data-location="' . esc_attr( (string) $location ) . '"' . $units . ' data-staff-status="' . esc_attr( $row->staff_status ) . '">'
 			. '<th scope="row">' . $name . '</th>'
 			. '<td>' . esc_html( $row->email ) . '</td>'

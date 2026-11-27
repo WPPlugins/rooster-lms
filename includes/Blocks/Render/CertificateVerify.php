@@ -37,8 +37,8 @@ final class CertificateVerify {
 		$form    = '<form class="rooster-lms-certificate-verify__form" method="get" action="' . esc_url( Request::base() ) . '" role="search" novalidate'
 			. ' data-rl-empty="' . esc_attr__( 'Enter the code printed on the certificate.', 'rooster-lms' ) . '">'
 			. Markup::hidden_args( array( 'rl_code' ) )
-			. '<label for="' . esc_attr( $id ) . '">' . esc_html__( 'Certificate code', 'rooster-lms' ) . '</label> '
-			. '<input type="text" id="' . esc_attr( $id ) . '" name="rl_code" value="' . esc_attr( $typed ) . '" maxlength="40" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required'
+			. '<label class="rooster-lms-certificate-verify__label" for="' . esc_attr( $id ) . '">' . esc_html__( 'Certificate code', 'rooster-lms' ) . '</label> '
+			. '<input class="rooster-lms-certificate-verify__input" type="text" id="' . esc_attr( $id ) . '" name="rl_code" value="' . esc_attr( $typed ) . '" maxlength="40" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required'
 			. ' aria-describedby="' . esc_attr( $id . '-error' ) . '"' . ( $refused ? ' aria-invalid="true" autofocus' : '' ) . '> '
 			. '<button type="submit" class="rooster-lms-button wp-element-button">' . esc_html__( 'Verify', 'rooster-lms' ) . '</button>'
 			. '<p class="rooster-lms-certificate-verify__error rooster-lms-certificate-verify__none" id="' . esc_attr( $id . '-error' ) . '" role="alert"' . ( $refused ? '' : ' hidden' ) . '>' . esc_html( $message ) . '</p>'
@@ -55,12 +55,12 @@ final class CertificateVerify {
 			'expired' => __( 'This certificate has expired.', 'rooster-lms' ),
 			'revoked' => __( 'This certificate has been revoked.', 'rooster-lms' ),
 		);
-		$rows   = '<dt>' . esc_html__( 'Certificate code', 'rooster-lms' ) . '</dt><dd><code>' . esc_html( (string) ( $v['code'] ?? '' ) ) . '</code></dd>';
+		$rows   = '<dt class="rooster-lms-certificate-card__term">' . esc_html__( 'Certificate code', 'rooster-lms' ) . '</dt><dd class="rooster-lms-certificate-card__value"><code class="rooster-lms-certificate-card__code">' . esc_html( (string) ( $v['code'] ?? '' ) ) . '</code></dd>';
 		foreach ( (array) ( $v['fields'] ?? array() ) as $field => $value ) {
 			if ( '' === (string) $value || ! isset( $labels[ $field ] ) ) {
 				continue;
 			}
-			$rows .= '<dt>' . esc_html( $labels[ $field ] ) . '</dt><dd data-field="' . esc_attr( (string) $field ) . '">' . esc_html( (string) $value ) . '</dd>';
+			$rows .= '<dt class="rooster-lms-certificate-card__term">' . esc_html( $labels[ $field ] ) . '</dt><dd class="rooster-lms-certificate-card__value" data-field="' . esc_attr( (string) $field ) . '">' . esc_html( (string) $value ) . '</dd>';
 		}
 		return '<div class="rooster-lms-certificate-card is-' . esc_attr( $status ) . '" data-status="' . esc_attr( $status ) . '" data-kind="' . esc_attr( $kind->slug() ) . '" role="status">'
 			. '<p class="rooster-lms-certificate-card__status">' . esc_html( $texts[ $status ] ?? $texts['valid'] ) . '</p>'

@@ -256,6 +256,7 @@
 				const dx = event.clientX - box.left;
 				const dy = event.clientY - box.top;
 				panel.classList.add( 'is-dragging' );
+				panel.setAttribute( 'data-state', 'dragging' );
 				if ( head.setPointerCapture ) {
 					head.setPointerCapture( event.pointerId );
 				}
@@ -275,6 +276,7 @@
 				};
 				const up = () => {
 					panel.classList.remove( 'is-dragging' );
+					panel.removeAttribute( 'data-state' );
 					head.removeEventListener( 'pointermove', move );
 					head.removeEventListener( 'pointerup', up );
 					head.removeEventListener( 'pointercancel', up );
@@ -452,6 +454,7 @@
 		save();
 		place();
 		dock.classList.add( 'is-ready' );
+		dock.setAttribute( 'data-ready', '' );
 		// The head now shows: place again with the final height (same frame, before paint).
 		place();
 		root.addEventListener( 'resize', schedule );

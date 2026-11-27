@@ -122,9 +122,11 @@ final class OrgCatalogue {
 		$html = '';
 		foreach ( $ids as $id ) {
 			$on    = isset( $chosen[ $id ] );
-			$html .= '<li class="rooster-lms-org-catalogue__course"><label class="rooster-lms-check">'
-				. '<input type="checkbox" name="course_ids" value="' . (int) $id . '" data-course="' . (int) $id . '" data-initial="' . ( $on ? '1' : '0' ) . '"' . ( $on ? ' checked' : '' ) . ' data-wp-on--change="actions.treeToggle"> '
-				. esc_html( $tree->courses[ $id ]['title'] ) . '</label>'
+			$html .= '<li class="rooster-lms-org-catalogue__course">' . \RoosterLMS\UI\Ui::check(
+				'<input type="checkbox" name="course_ids" value="' . (int) $id . '" data-course="' . (int) $id . '" data-initial="' . ( $on ? '1' : '0' ) . '"' . ( $on ? ' checked' : '' ) . ' data-wp-on--change="actions.treeToggle">',
+				esc_html( $tree->courses[ $id ]['title'] ),
+				array( 'markup' => 'lms' )
+			)
 				. ( $on ? ' ' . Ui::badge( __( '✓ assigned', 'rooster-lms' ), 'success sm' ) : '' ) . '</li>';
 		}
 		return $html;

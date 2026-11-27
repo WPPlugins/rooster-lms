@@ -349,7 +349,14 @@ final class PolicyForm {
 	}
 
 	private static function lock_html( string $name, string $field, bool $on ): string {
-		return ' <label class="rooster-lms-check rooster-lms-policy-lock"><input type="checkbox" name="' . esc_attr( $name . '[lock][]' ) . '" value="' . esc_attr( $field ) . '"' . checked( $on, true, false ) . ' /> ' . esc_html__( 'Lock for organisations', 'rooster-lms' ) . '</label>';
+		return ' ' . \RoosterLMS\UI\Ui::check(
+			'<input type="checkbox" name="' . esc_attr( $name . '[lock][]' ) . '" value="' . esc_attr( $field ) . '"' . checked( $on, true, false ) . ' />',
+			esc_html__( 'Lock for organisations', 'rooster-lms' ),
+			array(
+				'class'  => 'rooster-lms-policy-lock',
+				'markup' => 'lms',
+			)
+		);
 	}
 
 	private static function select_attr(): string {
@@ -426,7 +433,7 @@ final class PolicyForm {
 			$chosen = is_array( $value ) ? $value : array();
 			$html   = '<select id="' . esc_attr( $fid ) . '" name="' . esc_attr( $fname . '[mode]' ) . '"' . self::select_attr() . '><option value=""' . selected( null === $value, true, false ) . '>' . esc_html( $inherited ) . '</option><option value="set"' . selected( null !== $value, true, false ) . '>' . esc_html__( 'Only the ones ticked:', 'rooster-lms' ) . '</option></select>';
 			foreach ( $field['values'] as $option ) {
-				$html .= ' <label class="rooster-lms-check"><input type="checkbox" name="' . esc_attr( $fname . '[values][]' ) . '" value="' . esc_attr( $option ) . '"' . checked( in_array( $option, $chosen, true ), true, false ) . ' /> ' . esc_html( $field['labels'][ $option ] ?? $option ) . '</label>';
+				$html .= ' ' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="' . esc_attr( $fname . '[values][]' ) . '" value="' . esc_attr( $option ) . '"' . checked( in_array( $option, $chosen, true ), true, false ) . ' />', esc_html( $field['labels'][ $option ] ?? $option ), array( 'markup' => 'lms' ) );
 			}
 			return array( $html, $help );
 		}

@@ -115,7 +115,7 @@ final class CategoryList {
 				$attrs .= ' data-count="' . esc_attr( (string) $n ) . '"';
 			}
 			$html .= '<li class="rooster-lms-category-list__item' . ( $is_current ? ' is-current' : '' ) . '"' . $attrs . '>'
-				. '<a href="' . esc_url( $node->url ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . Markup::lang_attr( $node->lang, (string) $state['lang'] ) . '>' . esc_html( $node->name ) . '</a>'
+				. '<a class="rooster-lms-category-list__link" href="' . esc_url( $node->url ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . Markup::lang_attr( $node->lang, (string) $state['lang'] ) . '>' . esc_html( $node->name ) . '</a>'
 				. ( $state['show_count'] ? ' <span class="rooster-lms-category-list__count">' . esc_html( Markup::count_text( $n, $state['taxonomy'] ) ) . '</span>' : '' )
 				. self::items( $own, $level + 1, $state )
 				. '</li>';

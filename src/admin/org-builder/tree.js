@@ -364,6 +364,7 @@ export default function Tree( props ) {
 				( drag ? ' is-dragging' : '' ) +
 				( 'template' === model.mode ? ' is-template' : '' )
 			}
+			data-state={ drag ? 'dragging' : undefined }
 			style={ { '--rl-ob-cols': columnsTemplate( columns ) } }
 		>
 			<div

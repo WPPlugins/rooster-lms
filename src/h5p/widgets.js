@@ -622,7 +622,7 @@ export function writeFields( inputs, native ) {
 		ready();
 	}
 	// One question at a time: the router renders each step without a reload. The widgets of nodes added later are
-	// set up when they appear (the store's rooster-lms:question-shown event is taken too, when it reaches the document).
+	// set up when they appear (the store's rooster-lms:question:shown event is taken too, when it reaches the document).
 	if ( window.MutationObserver && document.body ) {
 		let pending = false;
 		const observer = new window.MutationObserver( ( mutations ) => {
@@ -651,7 +651,7 @@ export function writeFields( inputs, native ) {
 		} );
 		observer.observe( document.body, { childList: true, subtree: true } );
 	}
-	document.addEventListener( 'rooster-lms:question-shown', ( event ) => {
+	document.addEventListener( 'rooster-lms:question:shown', ( event ) => {
 		const target =
 			event.target && event.target.querySelectorAll
 				? event.target

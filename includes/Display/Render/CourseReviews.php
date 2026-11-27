@@ -85,7 +85,7 @@ final class CourseReviews {
 			$label = sprintf( _n( '%1$s star: %2$s review (%3$s)', '%1$s stars: %2$s reviews (%3$s)', $star, 'rooster-lms' ), Format::number( $star ), Format::number( $n ), Format::percent( $percent ) );
 			$bars .= '<li class="rooster-lms-reviews__bar" data-star="' . esc_attr( (string) $star ) . '" data-count="' . esc_attr( (string) $n ) . '">'
 				. '<span class="rooster-lms-reviews__bar-label" aria-hidden="true">' . esc_html( Format::number( $star ) ) . '<span class="rooster-lms-reviews__bar-star">&#9733;</span></span>'
-				. '<span class="rooster-lms-reviews__bar-track" role="img" aria-label="' . esc_attr( $label ) . '"><span class="rooster-lms-reviews__bar-fill" style="width:' . esc_attr( $percent . '%' ) . '"></span></span>'
+				. '<span class="rooster-lms-reviews__bar-track" role="img" aria-label="' . esc_attr( $label ) . '"><span class="rooster-lms-reviews__bar-fill" style="' . esc_attr( '--rl-reviews-share:' . $percent . '%' ) . '"></span></span>'
 				. '<span class="rooster-lms-reviews__bar-count" aria-hidden="true">' . esc_html( Format::number( $n ) ) . '</span></li>';
 		}
 		/* translators: %s: number of reviews. */
@@ -144,10 +144,10 @@ final class CourseReviews {
 				continue;
 			}
 			$items .= (int) $n === $current
-				? '<li><span aria-current="page">' . esc_html( Format::number( (int) $n ) ) . '</span></li>'
-				: '<li><a href="' . esc_url( 1 === (int) $n ? Request::url( array(), array( self::PAGE_ARG ) ) : Request::url( array( self::PAGE_ARG => (int) $n ) ) ) . '">' . esc_html( Format::number( (int) $n ) ) . '</a></li>';
+				? '<li class="rooster-lms-pager__item"><span class="rooster-lms-pager__current" aria-current="page">' . esc_html( Format::number( (int) $n ) ) . '</span></li>'
+				: '<li class="rooster-lms-pager__item"><a class="rooster-lms-pager__link" href="' . esc_url( 1 === (int) $n ? Request::url( array(), array( self::PAGE_ARG ) ) : Request::url( array( self::PAGE_ARG => (int) $n ) ) ) . '">' . esc_html( Format::number( (int) $n ) ) . '</a></li>';
 		}
-		return '<nav class="rooster-lms-pager" aria-label="' . esc_attr__( 'Review pages', 'rooster-lms' ) . '"><ul>' . $items . '</ul></nav>';
+		return '<nav class="rooster-lms-pager" aria-label="' . esc_attr__( 'Review pages', 'rooster-lms' ) . '"><ul class="rooster-lms-pager__list">' . $items . '</ul></nav>';
 	}
 
 	public static function shortcode( $atts = array() ): string {

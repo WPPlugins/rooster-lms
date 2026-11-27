@@ -131,7 +131,7 @@ final class OrgAssessments {
 		$rows = '';
 		foreach ( $cohorts as $c ) {
 			$data  = ' data-id="' . esc_attr( (string) $c->id ) . '"';
-			$rows .= '<tr data-cohort="' . esc_attr( (string) $c->id ) . '" data-state="archived">'
+			$rows .= '<tr data-cohort="' . esc_attr( (string) $c->id ) . '" data-state="archived" data-status="archived">'
 				. '<th scope="row">' . esc_html( $c->name ) . '</th>'
 				. '<td>' . esc_html( $courses[ $c->course_id ] ?? '' ) . '</td>'
 				. '<td>' . esc_html( self::local( $c->starts_at, $zone ) . ' – ' . self::local( $c->ends_at, $zone ) ) . '</td>'
@@ -599,7 +599,7 @@ final class OrgAssessments {
 		if ( 'set' === $f['type'] ) {
 			$boxes = '';
 			foreach ( $f['values'] as $value ) {
-				$boxes .= ' <label class="rooster-lms-check"><input type="checkbox" name="' . esc_attr( $name . '[]' ) . '" value="' . esc_attr( $value ) . '"> ' . esc_html( $f['labels'][ $value ] ?? $value ) . '</label>';
+				$boxes .= ' ' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="' . esc_attr( $name . '[]' ) . '" value="' . esc_attr( $value ) . '">', esc_html( $f['labels'][ $value ] ?? $value ), array( 'markup' => 'lms' ) );
 			}
 			return '<fieldset class="rooster-lms-field"' . $data . '><legend class="rooster-lms-field__label">' . esc_html( $label ) . '</legend>'
 				. '<select class="rooster-lms-select" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" aria-label="' . esc_attr( $label ) . '"' . $aria . '>'
@@ -663,8 +663,7 @@ final class OrgAssessments {
 			. '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-cohort-find">' . esc_html__( 'Find learners', 'rooster-lms' ) . '</label>'
 			. '<input class="rooster-lms-input" type="search" id="rooster-lms-cohort-find" name="search" autocomplete="off" placeholder="' . esc_attr__( 'Name or e-mail', 'rooster-lms' ) . '"> '
 			. '<button type="submit" class="rooster-lms-button rooster-lms-button--outline" data-wp-bind--disabled="context.busy">' . esc_html__( 'Find', 'rooster-lms' ) . '</button></p>'
-			. '<ul class="rooster-lms-org-assessments__picked" role="list"><template data-wp-each--member="context.found" data-wp-each-key="context.member.user_id"><li><label class="rooster-lms-check">'
-			. '<input type="checkbox" name="cohort_user_ids" data-wp-bind--value="context.member.user_id"> <span data-wp-text="context.member.display_name"></span></label></li></template></ul>'
+			. '<ul class="rooster-lms-org-assessments__picked" role="list"><template data-wp-each--member="context.found" data-wp-each-key="context.member.user_id"><li>' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="cohort_user_ids" data-wp-bind--value="context.member.user_id">', '<span data-wp-text="context.member.display_name"></span>', array( 'markup' => 'lms' ) ) . '</li></template></ul>'
 			. '</div><div class="rooster-lms-dialog__footer">'
 			. '<button type="button" class="rooster-lms-button rooster-lms-button--outline" data-wp-on--click="actions.closeMembers">' . esc_html__( 'Close', 'rooster-lms' ) . '</button>'
 			. '<button type="button" class="rooster-lms-button rooster-lms-button--outline" data-wp-on--click="actions.assignCohort" data-assign="out" data-wp-bind--disabled="context.busy">' . esc_html__( 'Take out of the cohort', 'rooster-lms' ) . '</button>'

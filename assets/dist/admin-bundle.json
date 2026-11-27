@@ -1,6 +1,6 @@
 {
 	"file": "admin.bundle.min.css",
-	"hash": "ed9d44d638d23c3b",
+	"hash": "31dab33d996eb08e",
 	"sources": [
 		{
 			"bytes": 7908,
@@ -8,9 +8,9 @@
 			"sha256": "b03491ff307d6210e997dc2dc35eb55f00c247bb916a360ed44d104f65370b45"
 		},
 		{
-			"bytes": 3381,
+			"bytes": 3506,
 			"path": "assets/ui/kit/base.css",
-			"sha256": "8548a8b702a4b8f4fdc9896ec59f4333e5b5e1e16e82cd3e7642e679f3a38f80"
+			"sha256": "85ec147ca16ff1d47ba7c080b2ff71c203fb7c9c03d6596acf783beb5d493533"
 		},
 		{
 			"bytes": 5028,

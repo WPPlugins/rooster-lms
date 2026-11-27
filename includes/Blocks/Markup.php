@@ -12,6 +12,7 @@ final class Markup {
 
 	public static function wrapper( string $name, ?\WP_Block $block, array $extra = array() ): string {
 		$extra = \RoosterLMS\UI\Design::decorate( $name, $extra );
+		$extra = \RoosterLMS\UI\States::beside( $extra );
 		$class = 'rooster-lms rooster-lms-' . $name . ( isset( $extra['class'] ) ? ' ' . $extra['class'] : '' );
 		unset( $extra['class'] );
 		$extra = array_map( 'strval', $extra + array( 'data-rooster-ui' => self::ui( $name ) ) );
@@ -90,13 +91,14 @@ final class Markup {
 		return is_string( $out ) ? $out : '';
 	}
 
-	public static function select( string $name, string $label, array $options, string $selected, string $attrs = '' ): string {
+	public static function select( string $name, string $label, array $options, string $selected, string $attrs = '', string $part = '' ): string {
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::UI_FORM );
 		$html = '';
 		foreach ( $options as $value => $text ) {
 			$html .= '<option value="' . esc_attr( (string) $value ) . '"' . selected( (string) $value, $selected, false ) . '>' . esc_html( $text ) . '</option>';
 		}
-		return '<label><span>' . esc_html( $label ) . '</span> <select name="' . esc_attr( $name ) . '"' . $attrs . '>' . $html . '</select></label> ';
+		$part = sanitize_html_class( $part );
+		return '<label' . ( '' !== $part ? ' class="' . esc_attr( $part ) . '"' : '' ) . '><span' . ( '' !== $part ? ' class="' . esc_attr( $part . '-label' ) . '"' : '' ) . '>' . esc_html( $label ) . '</span> <select name="' . esc_attr( $name ) . '"' . $attrs . '>' . $html . '</select></label> ';
 	}
 
 	public static function hidden_args( array $skip ): string {
@@ -116,16 +118,16 @@ final class Markup {
 		$items = '';
 		foreach ( self::page_numbers( $current, $pages ) as $n ) {
 			if ( 0 === $n ) {
-				$items .= '<li><span class="rooster-lms-pager__gap">&hellip;</span></li>';
+				$items .= '<li class="rooster-lms-pager__item"><span class="rooster-lms-pager__gap">&hellip;</span></li>';
 			} elseif ( $n === $current ) {
-				$items .= '<li><span aria-current="page">' . esc_html( Format::number( $n ) ) . '</span></li>';
+				$items .= '<li class="rooster-lms-pager__item"><span class="rooster-lms-pager__current" aria-current="page">' . esc_html( Format::number( $n ) ) . '</span></li>';
 			} else {
 				$url    = 1 === $n ? Request::url( array(), array( 'rl_page' ) ) : Request::url( array( 'rl_page' => $n ) );
-				$items .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( Format::number( $n ) ) . '</a></li>';
+				$items .= '<li class="rooster-lms-pager__item"><a class="rooster-lms-pager__link" href="' . esc_url( $url ) . '">' . esc_html( Format::number( $n ) ) . '</a></li>';
 			}
 		}
 		\RoosterLMS\UI\Assets::enqueue_part( \RoosterLMS\UI\Assets::PAGER );
-		return '<nav class="rooster-lms-pager" aria-label="' . esc_attr__( 'Pages', 'rooster-lms' ) . '"><ul>' . $items . '</ul></nav>';
+		return '<nav class="rooster-lms-pager" aria-label="' . esc_attr__( 'Pages', 'rooster-lms' ) . '"><ul class="rooster-lms-pager__list">' . $items . '</ul></nav>';
 	}
 
 	public static function page_numbers( int $current, int $pages ): array {

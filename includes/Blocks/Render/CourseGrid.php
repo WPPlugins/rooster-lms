@@ -475,7 +475,7 @@ final class CourseGrid {
 			$enrolled = EnrolmentStatus::ACTIVE === $row->enrolment_status && null !== $row->progress_status;
 			$attrs    = ' data-course="' . esc_attr( (string) $row->course_id ) . '"';
 			if ( $enrolled ) {
-				$attrs .= ' data-status="' . esc_attr( $row->progress_status->slug() ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"';
+				$attrs .= ' data-status="' . esc_attr( \RoosterLMS\UI\States::word( $row->progress_status->slug() ) ) . '" data-percent="' . esc_attr( (string) $row->percent ) . '"';
 			}
 			if ( null !== $row->learners ) {
 				$attrs .= ' data-learners="' . esc_attr( (string) $row->learners ) . '"';
@@ -486,7 +486,7 @@ final class CourseGrid {
 			$picture = $plates && null !== $row->thumbnail_id ? CardImage::html( $row->thumbnail_id, $lead ? 'large' : 'medium_large', $at, $first_row ) : '';
 			++$at;
 			$category = $attributes['showCategory'] && 'feature' !== $attributes['cardStyle'] ? CataloguePanel::category( $row ) : '';
-			$title    = '<h' . (int) $attributes['headingLevel'] . ' class="rooster-lms-card__title"><a href="' . esc_url( $row->url ) . '"' . $desc . '>' . esc_html( $row->title ) . '</a></h' . (int) $attributes['headingLevel'] . '>';
+			$title    = '<h' . (int) $attributes['headingLevel'] . ' class="rooster-lms-card__title"><a class="rooster-lms-card__title-link" href="' . esc_url( $row->url ) . '"' . $desc . '>' . esc_html( $row->title ) . '</a></h' . (int) $attributes['headingLevel'] . '>';
 			$pills  = ( $badges[ $row->course_id ] ?? '' ) . Catalogue::pills( $row, $labels, $attributes['showBadges'] );
 			$rating = $attributes['showRating'] ? Catalogue::rating( $row ) : '';
 			$access = $classic || $listing ? CataloguePanel::access( $row, $prices ) : '';
@@ -569,7 +569,7 @@ final class CourseGrid {
 				. '</div><ul class="rooster-lms-course-grid__list rooster-lms-course-grid__list--carousel" id="' . esc_attr( $list ) . '" tabindex="0" aria-label="' . esc_attr__( 'Courses', 'rooster-lms' ) . '">' . $cards . '</ul>' . $close;
 		}
 		$counted = ! $listing && ! $carousel && ( $plain || ( 'overlay' === $attributes['cardStyle'] && array() !== $attributes['courses'] ) );
-		$list    = '<ul class="rooster-lms-course-grid__list' . ( $counted ? ' is-counted' : '' ) . '"' . ( $counted ? ' style="' . esc_attr( self::card_columns( count( $rows ) ) ) . '"' : '' ) . ( $summary ? ' data-rl-summaries' : '' ) . ( $live ? ' data-wp-class--is-busy="state.busy"' : '' )
+		$list    = '<ul class="rooster-lms-course-grid__list' . ( $counted ? ' is-counted' : '' ) . '"' . ( $counted ? ' style="' . esc_attr( self::card_columns( count( $rows ) ) ) . '"' : '' ) . ( $summary ? ' data-rl-summaries' : '' ) . ( $live ? ' data-wp-class--is-busy="state.busy" data-wp-bind--aria-busy="state.busy"' : '' )
 			. ( $index ? ' id="' . esc_attr( $list_id ) . '" data-density="' . esc_attr( $density ) . '"' : '' ) . '>' . $cards . '</ul>';
 		$pager = $related > 0 || ! $attributes['showPager'] || ( $plates && $attributes['lead'] ) ? '' : ( $index ? CatalogueProspectus::more( count( $rows ), $result->total, $page, $result->pages ) : Markup::pager( $page, $result->pages ) );
 		return $open . ( $index ? '<div class="rooster-lms-index__body">' . CatalogueProspectus::columns() . $list . '</div>' : $list ) . $pager . $close;
@@ -681,7 +681,7 @@ final class CourseGrid {
 			$user = get_userdata( (int) $list[0] );
 			if ( $user instanceof \WP_User ) {
 				$out[ (int) $course_id ] = '<p class="rooster-lms-card__instructor">' . ( $picture ? \RoosterLMS\Persons\Render\StaffLine::picture( $user->ID, 24, 'rooster-lms-card__avatar', $profiles ) : '' )
-					. '<span>' . \RoosterLMS\Persons\Render\StaffLine::name( $user, $profiles ) . '</span></p>';
+					. '<span class="rooster-lms-card__instructor-name">' . \RoosterLMS\Persons\Render\StaffLine::name( $user, $profiles ) . '</span></p>';
 			}
 		}
 		return $out;
@@ -707,13 +707,13 @@ final class CourseGrid {
 		if ( array() === $result->facets && null === $current ) {
 			return '';
 		}
-		$items = '<li class="rooster-lms-facets__all' . ( null === $current ? ' is-current' : '' ) . '"><a href="'
+		$items = '<li class="rooster-lms-facets__all' . ( null === $current ? ' is-current' : '' ) . '"><a class="rooster-lms-facets__link" href="'
 			. esc_url( Request::url( array(), array( 'rl_cat', 'rl_page' ) ) ) . '"' . ( null === $current ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'All courses', 'rooster-lms' ) . '</a></li>';
 		if ( null !== $current ) {
 			$node = Services::category_resolver()->nodes( array( $current->id ), $lang )[ $current->id ] ?? null;
 			if ( null !== $node ) {
 				$items .= '<li class="rooster-lms-facets__current is-current" data-category="' . esc_attr( (string) $current->id ) . '" data-count="' . esc_attr( (string) $result->total ) . '">'
-					. '<span aria-current="page"' . Markup::lang_attr( $node->lang, $lang ) . '>' . esc_html( $node->name ) . '</span> <span class="rooster-lms-facets__count">(' . esc_html( Format::number( $result->total ) ) . ')</span></li>';
+					. '<span class="rooster-lms-facets__name" aria-current="page"' . Markup::lang_attr( $node->lang, $lang ) . '>' . esc_html( $node->name ) . '</span> <span class="rooster-lms-facets__count">(' . esc_html( Format::number( $result->total ) ) . ')</span></li>';
 			}
 		}
 		foreach ( $result->facets as $facet ) {
@@ -721,10 +721,10 @@ final class CourseGrid {
 				continue;
 			}
 			$items .= '<li class="rooster-lms-facets__item" data-category="' . esc_attr( (string) $facet->category_id ) . '" data-count="' . esc_attr( (string) $facet->count ) . '">'
-				. '<a href="' . esc_url( Request::url( array( 'rl_cat' => $facet->category_id ), array( 'rl_page' ) ) ) . '"' . Markup::lang_attr( $facet->lang, $lang ) . '>' . esc_html( $facet->name ) . '</a>'
+				. '<a class="rooster-lms-facets__link" href="' . esc_url( Request::url( array( 'rl_cat' => $facet->category_id ), array( 'rl_page' ) ) ) . '"' . Markup::lang_attr( $facet->lang, $lang ) . '>' . esc_html( $facet->name ) . '</a>'
 				. ' <span class="rooster-lms-facets__count">(' . esc_html( Format::number( $facet->count ) ) . ')</span></li>';
 		}
-		return '<nav class="rooster-lms-facets" aria-label="' . esc_attr__( 'Categories', 'rooster-lms' ) . '"><ul>' . $items . '</ul></nav>';
+		return '<nav class="rooster-lms-facets" aria-label="' . esc_attr__( 'Categories', 'rooster-lms' ) . '"><ul class="rooster-lms-facets__list">' . $items . '</ul></nav>';
 	}
 
 	private static function search_form( string $search, bool $prospectus = false ): string {
@@ -795,7 +795,7 @@ final class CourseGrid {
 			$select .= '<option value="' . esc_attr( $value ) . '"' . selected( $order, $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		return '<form class="rooster-lms-sort" method="get" action="' . esc_url( Request::base() ) . '">' . $hidden
-			. '<label for="' . esc_attr( $id ) . '">' . esc_html__( 'Sort by', 'rooster-lms' ) . '</label> '
+			. '<label class="rooster-lms-sort__label" for="' . esc_attr( $id ) . '">' . esc_html__( 'Sort by', 'rooster-lms' ) . '</label> '
 			. '<select class="rooster-lms-select" id="' . esc_attr( $id ) . '" name="rl_sort" data-rl-autosubmit>' . $select . '</select>'
 			. '<noscript><button type="submit" class="rooster-lms-button wp-element-button">' . esc_html__( 'Sort', 'rooster-lms' ) . '</button></noscript></form>';
 	}

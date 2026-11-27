@@ -158,7 +158,7 @@ final class LiveSession {
 		$attrs = ( '' !== $url ? ' href="' . esc_url( $url ) . '"' : '' )
 			. ' data-rl-live-chip data-start="' . esc_attr( gmdate( 'Y-m-d\TH:i:s\Z', $start ) ) . '" data-end="' . esc_attr( gmdate( 'Y-m-d\TH:i:s\Z', $end ) ) . '"'
 			. ' data-next="' . esc_attr( $next ) . '" data-live="' . esc_attr( $live ) . '" data-format="' . esc_attr( $format ) . '"'
-			. ' data-state="' . ( $t >= $start ? 'running' : 'upcoming' ) . '"';
+			. ' data-state="' . ( $t >= $start ? 'running' : 'upcoming' ) . '"' . ( $t >= $start ? ' data-view="running"' : ' data-status="upcoming"' );
 		$chip  = '<' . $tag . ' class="rooster-lms-live-chip"' . $attrs . '><span class="rooster-lms-live-chip__words" role="timer">' . esc_html( $words ) . '</span></' . $tag . '>';
 		return '<div ' . Markup::wrapper( 'live-session', $block, array( 'class' => 'is-presentation-chip', 'data-show' => 'next' ) ) . '>' . $chip . '</div>';
 	}
@@ -172,7 +172,7 @@ final class LiveSession {
 		$state = LiveMarkup::state( $session, $occurrence, $now );
 		$eroom = $join ? self::eroom( $session, $state, $experience ) : '';
 		if ( '' !== $eroom ) {
-			return '<div class="rooster-lms-live rooster-lms-live--eroom" data-session="' . esc_attr( (string) $session->id ) . '" data-state="' . esc_attr( $state ) . '">' . $eroom . '</div>';
+			return '<div class="rooster-lms-live rooster-lms-live--eroom" data-session="' . esc_attr( (string) $session->id ) . '" data-state="' . esc_attr( $state ) . '"' . \RoosterLMS\UI\States::state_beside( $state ) . '>' . $eroom . '</div>';
 		}
 		return LiveMarkup::card( $session, $occurrence, $title, $now, $args + array( 'join' => $join ) );
 	}

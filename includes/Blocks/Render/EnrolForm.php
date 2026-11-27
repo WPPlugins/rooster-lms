@@ -183,7 +183,7 @@ final class EnrolForm {
 			. '<input type="hidden" name="anchor" value="' . esc_attr( $anchor ) . '">'
 			. '<input type="hidden" name="lang" value="' . esc_attr( Switcher::current() ) . '">';
 		if ( ! $member ) {
-			$html .= '<p class="rooster-lms-enrol-form__hp" aria-hidden="true"><label>' . esc_html__( 'Leave this field empty', 'rooster-lms' ) . ' <input type="text" name="' . esc_attr( Submission::HONEYPOT ) . '" value="" tabindex="-1" autocomplete="off"></label></p>';
+			$html .= '<p class="rooster-lms-enrol-form__hp" aria-hidden="true"><label class="rooster-lms-enrol-form__hp-label">' . esc_html__( 'Leave this field empty', 'rooster-lms' ) . ' <input class="rooster-lms-enrol-form__hp-input" type="text" name="' . esc_attr( Submission::HONEYPOT ) . '" value="" tabindex="-1" autocomplete="off"></label></p>';
 		}
 		$html .= '<p class="rooster-lms-field rooster-lms-enrol-form__course"><label class="rooster-lms-field__label" for="' . esc_attr( $id( 'course' ) ) . '">' . esc_html__( 'Course', 'rooster-lms' ) . '</label>'
 			. '<select class="rooster-lms-select" id="' . esc_attr( $id( 'course' ) ) . '" name="course" required aria-describedby="' . esc_attr( $id( 'course' ) . '-error' ) . '"' . $invalid( 'course' ) . '>' . $options . '</select>'
@@ -196,8 +196,8 @@ final class EnrolForm {
 			. '<input class="rooster-lms-input" type="email" id="' . esc_attr( $id( 'email' ) ) . '" name="email" value="' . esc_attr( $email ) . '" required maxlength="100" autocomplete="email" inputmode="email" aria-describedby="' . esc_attr( $id( 'email' ) . '-error' ) . '"' . ( $member ? ' readonly' : '' ) . $invalid( 'email' ) . '>'
 			. $error( 'email' ) . '</p>';
 		$html .= '<p class="rooster-lms-field rooster-lms-field--consent rooster-lms-enrol-form__terms"><label class="rooster-lms-check" for="' . esc_attr( $id( 'terms' ) ) . '">'
-			. '<input type="checkbox" id="' . esc_attr( $id( 'terms' ) ) . '" name="terms" value="1" required aria-describedby="' . esc_attr( $id( 'terms' ) . '-error' ) . '"' . ( ! empty( $values['terms'] ) ? ' checked' : '' ) . $invalid( 'terms' ) . '>'
-			. '<span>' . sprintf(
+			. '<input class="rooster-lms-check__input" type="checkbox" id="' . esc_attr( $id( 'terms' ) ) . '" name="terms" value="1" required aria-describedby="' . esc_attr( $id( 'terms' ) . '-error' ) . '"' . ( ! empty( $values['terms'] ) ? ' checked' : '' ) . $invalid( 'terms' ) . '>'
+			. '<span class="rooster-lms-check__text">' . sprintf(
 				/* translators: 1: the link "terms", 2: the link "privacy policy". */
 				esc_html__( 'I accept the %1$s and the %2$s.', 'rooster-lms' ),
 				self::link( Fields::terms_url(), __( 'terms', 'rooster-lms' ) ),

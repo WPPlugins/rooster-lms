@@ -278,10 +278,10 @@ final class LearningPath {
 			$state = $step['free'] ? esc_html__( 'Free', 'rooster-lms' ) : '';
 			$kind  = $step['free'] ? 'free' : 'none';
 		}
-		return '<li class="rooster-lms-learning-path__step" data-course="' . esc_attr( (string) $step['course'] ) . '" data-state="' . esc_attr( $kind ) . '">'
+		return '<li class="rooster-lms-learning-path__step" data-course="' . esc_attr( (string) $step['course'] ) . '" data-state="' . esc_attr( $kind ) . '"' . \RoosterLMS\UI\States::state_beside( $kind ) . '>'
 			. '<span class="rooster-lms-learning-path__number" aria-hidden="true">' . esc_html( Format::number( $number ) ) . '</span>'
 			. '<div class="rooster-lms-learning-path__course">'
-			. '<h' . $level . ' class="rooster-lms-learning-path__name"><a href="' . esc_url( (string) $step['url'] ) . '">' . esc_html( (string) $step['title'] ) . '</a></h' . $level . '>'
+			. '<h' . $level . ' class="rooster-lms-learning-path__name"><a class="rooster-lms-learning-path__link" href="' . esc_url( (string) $step['url'] ) . '">' . esc_html( (string) $step['title'] ) . '</a></h' . $level . '>'
 			. ( array() !== $meta ? '<p class="rooster-lms-learning-path__meta">' . esc_html( implode( ' · ', $meta ) ) . '</p>' : '' )
 			. '</div>'
 			. '<p class="rooster-lms-learning-path__state">' . $state . '</p>'

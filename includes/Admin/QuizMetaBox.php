@@ -394,14 +394,11 @@ final class QuizMetaBox {
 			Delivery::SEQUENTIAL->slug() => __( 'The server shows one question at a time; questions not shown yet never reach the learner\'s browser.', 'rooster-lms' ),
 		) as $slug => $help ) {
 			$case    = Delivery::from_slug( $slug ) ?? Delivery::ALL;
-			$radios .= sprintf(
-				'<label class="rooster-lms-check"><input type="radio" name="%1$s[delivery]" value="%2$s"%3$s /> <strong>%4$s</strong> %5$s</label><br />',
-				esc_attr( $field ),
-				esc_attr( $slug ),
-				checked( $delivery->slug(), $slug, false ),
-				esc_html( $case->label() ),
-				esc_html( $help )
-			);
+			$radios .= \RoosterLMS\UI\Ui::check(
+				sprintf( '<input type="radio" name="%1$s[delivery]" value="%2$s"%3$s />', esc_attr( $field ), esc_attr( $slug ), checked( $delivery->slug(), $slug, false ) ),
+				sprintf( '<strong>%1$s</strong> %2$s', esc_html( $case->label() ), esc_html( $help ) ),
+				array( 'markup' => 'lms' )
+			) . '<br />';
 		}
 		if ( Delivery::ALL === $delivery && null !== $p->question_time_sec ) {
 			$radios .= '<p class="description rooster-lms-notice-inline" data-note="limits_ignored">' . esc_html__( 'Time limits per question apply only when one question is shown at a time: with all questions on one page they are ignored.', 'rooster-lms' ) . '</p>';
@@ -410,11 +407,18 @@ final class QuizMetaBox {
 		$rows .= \RoosterLMS\UI\Admin\Field::row(
 			__( 'Going back', 'rooster-lms' ),
 			sprintf(
-				'<input type="hidden" name="%1$s[allow_back_present]" value="1" /><label class="rooster-lms-check" for="rooster-lms-quiz-allow-back"><input type="checkbox" id="rooster-lms-quiz-allow-back" name="%1$s[allow_back]" value="1"%2$s%3$s aria-describedby="rooster-lms-quiz-allow-back-help" /> %4$s</label><p class="description" id="rooster-lms-quiz-allow-back-help">%5$s</p>%6$s',
+				'<input type="hidden" name="%1$s[allow_back_present]" value="1" />%4$s<p class="description" id="rooster-lms-quiz-allow-back-help">%5$s</p>%6$s',
 				esc_attr( $field ),
-				checked( true === $p->allow_back, true, false ),
-				disabled( $forward, true, false ),
-				esc_html__( 'Learners may go back and change answers', 'rooster-lms' ),
+				'',
+				'',
+				\RoosterLMS\UI\Ui::check(
+					sprintf( '<input type="checkbox" id="rooster-lms-quiz-allow-back" name="%1$s[allow_back]" value="1"%2$s%3$s aria-describedby="rooster-lms-quiz-allow-back-help" />', esc_attr( $field ), checked( true === $p->allow_back, true, false ), disabled( $forward, true, false ) ),
+					esc_html__( 'Learners may go back and change answers', 'rooster-lms' ),
+					array(
+						'markup' => 'lms',
+						'attrs'  => array( 'for' => 'rooster-lms-quiz-allow-back' ),
+					)
+				),
 				esc_html(
 					$forward
 						? __( 'Not available: questions with a time limit, or results after each question, are answered forward only. Learners cannot change an answer once it is given.', 'rooster-lms' )
@@ -449,13 +453,11 @@ final class QuizMetaBox {
 			Disclosure::AFTER_ATTEMPT->slug()       => __( 'After the attempt, as set under "After an attempt the learner sees".', 'rooster-lms' ),
 			Disclosure::AFTER_WINDOW->slug()        => __( 'After the exam window closes, for the whole class: answers are marked at once and staff see them; learners see nothing until the release.', 'rooster-lms' ),
 		) as $slug => $help ) {
-			$radios .= sprintf(
-				'<label class="rooster-lms-check"><input type="radio" name="%1$s[disclosure]" value="%2$s"%3$s /> %4$s</label><br />',
-				esc_attr( $field ),
-				esc_attr( $slug ),
-				checked( $disclosure->slug(), $slug, false ),
-				esc_html( $help )
-			);
+			$radios .= \RoosterLMS\UI\Ui::check(
+				sprintf( '<input type="radio" name="%1$s[disclosure]" value="%2$s"%3$s />', esc_attr( $field ), esc_attr( $slug ), checked( $disclosure->slug(), $slug, false ) ),
+				esc_html( $help ),
+				array( 'markup' => 'lms' )
+			) . '<br />';
 		}
 		if ( Disclosure::AFTER_WINDOW === $disclosure ) {
 			$radios .= '<p class="description" data-note="needs_window">' . esc_html__( 'Results after the window need a class end: set an exam window in the course box of each course that places this quiz, or give organisations cohorts. Without one, learners see their results after the attempt.', 'rooster-lms' ) . '</p>';
@@ -463,13 +465,11 @@ final class QuizMetaBox {
 		$rows  .= \RoosterLMS\UI\Admin\Field::row( __( 'When learners see results', 'rooster-lms' ), '<div class="rooster-lms-quiz-disclosure">' . $radios . '</div>', '', array( 'id' => 'rooster-lms-quiz-disclosure-row' ) );
 		$radios = '';
 		foreach ( PolicyForm::sealed_labels() as $slug => $label ) {
-			$radios .= sprintf(
-				'<label class="rooster-lms-check"><input type="radio" name="%1$s[sealed_progress]" value="%2$s"%3$s /> %4$s</label><br />',
-				esc_attr( $field ),
-				esc_attr( $slug ),
-				checked( $sealed->slug(), $slug, false ),
-				esc_html( $label )
-			);
+			$radios .= \RoosterLMS\UI\Ui::check(
+				sprintf( '<input type="radio" name="%1$s[sealed_progress]" value="%2$s"%3$s />', esc_attr( $field ), esc_attr( $slug ), checked( $sealed->slug(), $slug, false ) ),
+				esc_html( $label ),
+				array( 'markup' => 'lms' )
+			) . '<br />';
 		}
 		$radios .= sprintf(
 			'<p class="description rooster-lms-pass-mark-line" data-pass-mark="%1$s">%2$s</p>',

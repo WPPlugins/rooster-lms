@@ -1,0 +1,7 @@
+/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
+ * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
+ * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
+ * The calendar menu's links against WordPress's underline (0,0,1); the schedule's title against its h2 (0,0,1).
+ */
+.rooster-lms-calmenu__list a{text-decoration:revert-layer}
+.rooster-lms-course-schedule__title{font-size:revert-layer}

@@ -24,7 +24,7 @@ final class ZoneMarkup {
 		$picked = array_map( 'strval', (array) ( $value['k'] ?? array() ) );
 		$list   = '';
 		foreach ( array_values( $q->options ) as $n => $o ) {
-			$list .= '<li><label><input type="' . ( $multi ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $name . ( $multi ? '[k][]' : '[k]' ) ) . '" value="' . esc_attr( $o->uuid ) . '"' . checked( in_array( $o->uuid, $picked, true ), true, false ) . disabled( $read_only, true, false ) . '> <span class="rooster-lms-quiz__label">' . self::zone_name( $o->label, $n ) . '</span></label></li>';
+			$list .= '<li class="rooster-lms-quiz__option"><label class="rooster-lms-quiz__choice"><input class="rooster-lms-quiz__check" type="' . ( $multi ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $name . ( $multi ? '[k][]' : '[k]' ) ) . '" value="' . esc_attr( $o->uuid ) . '"' . checked( in_array( $o->uuid, $picked, true ), true, false ) . disabled( $read_only, true, false ) . '> <span class="rooster-lms-quiz__label">' . self::zone_name( $o->label, $n ) . '</span></label></li>';
 		}
 		$id    = 'rooster-lms-hs-' . substr( md5( $prefix . $q->uuid ), 0, 12 );
 		$stage = self::stage(
@@ -38,7 +38,7 @@ final class ZoneMarkup {
 			. $stage
 			. '<input type="hidden" class="rooster-lms-zones__points" name="' . esc_attr( $name . '[p]' ) . '" value="' . esc_attr( $saved ) . '"' . disabled( $read_only, true, false ) . '>'
 			. ( $read_only ? '' : '<p class="rooster-lms-zones__status" aria-live="polite"><button type="button" class="rooster-lms-button is-small" data-wp-on--click="actions.clear">' . esc_html__( 'Remove the marks', 'rooster-lms' ) . '</button></p>' )
-			. '<details class="rooster-lms-zones__list"' . ( array() !== $picked ? ' open' : '' ) . ( $read_only ? '' : ' data-wp-on--change="actions.pick"' ) . '><summary>' . esc_html__( 'Choose the area from a list instead', 'rooster-lms' ) . '</summary><ul class="rooster-lms-quiz__options">' . $list . '</ul></details>'
+			. '<details class="rooster-lms-zones__list"' . ( array() !== $picked ? ' open' : '' ) . ( $read_only ? '' : ' data-wp-on--change="actions.pick"' ) . '><summary class="rooster-lms-zones__toggle">' . esc_html__( 'Choose the area from a list instead', 'rooster-lms' ) . '</summary><ul class="rooster-lms-quiz__options">' . $list . '</ul></details>'
 			. '</div>';
 	}
 
@@ -52,8 +52,8 @@ final class ZoneMarkup {
 			foreach ( $q->targets as $t ) {
 				$choices .= '<option value="' . esc_attr( $t->uuid ) . '"' . selected( $picked, $t->uuid, false ) . '>' . esc_html( trim( wp_strip_all_tags( $t->label ) ) ) . '</option>';
 			}
-			$rows .= '<dt><label for="' . esc_attr( $id ) . '"><span class="rooster-lms-zones__number" aria-hidden="true">' . esc_html( Format::number( $n + 1 ) ) . '</span> ' . self::zone_name( $o->label, $n ) . '</label></dt>'
-				. '<dd><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[z][' . $o->uuid . ']' ) . '"' . disabled( $read_only, true, false ) . '>' . $choices . '</select></dd>';
+			$rows .= '<dt class="rooster-lms-quiz__match-item"><label class="rooster-lms-quiz__match-label" for="' . esc_attr( $id ) . '"><span class="rooster-lms-zones__number" aria-hidden="true">' . esc_html( Format::number( $n + 1 ) ) . '</span> ' . self::zone_name( $o->label, $n ) . '</label></dt>'
+				. '<dd class="rooster-lms-quiz__match-choice"><select class="rooster-lms-zones__select" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[z][' . $o->uuid . ']' ) . '"' . disabled( $read_only, true, false ) . '>' . $choices . '</select></dd>';
 		}
 		return '<div class="rooster-lms-quiz__text">' . $q->text . '</div>'
 			. '<p class="rooster-lms-quiz__hint">' . esc_html__( 'Choose the label of each numbered area of the image.', 'rooster-lms' ) . '</p>'
@@ -70,7 +70,7 @@ final class ZoneMarkup {
 				continue;
 			}
 			$index = intdiv( $i, 2 );
-			$html .= '<label class="rooster-lms-mark__word"><input type="checkbox" class="rooster-lms-mark__box" name="' . esc_attr( $name . '[w][]' ) . '" value="' . esc_attr( (string) $index ) . '"' . checked( in_array( $index, $chosen, true ), true, false ) . disabled( $read_only, true, false ) . '><span>' . esc_html( $part ) . '</span></label>';
+			$html .= '<label class="rooster-lms-mark__word"><input type="checkbox" class="rooster-lms-mark__box" name="' . esc_attr( $name . '[w][]' ) . '" value="' . esc_attr( (string) $index ) . '"' . checked( in_array( $index, $chosen, true ), true, false ) . disabled( $read_only, true, false ) . '><span class="rooster-lms-mark__text">' . esc_html( $part ) . '</span></label>';
 		}
 		return '<div class="rooster-lms-quiz__text">' . $q->text . '</div>'
 			. '<p class="rooster-lms-quiz__hint">' . esc_html__( 'Select the right words in the text.', 'rooster-lms' ) . '</p>'

@@ -307,7 +307,7 @@ final class CategoryGrid {
 		$spotlight = 'spotlight' === $attributes['tileStyle'];
 		$name      = $spotlight ? '<span class="rooster-lms-category-tile__name">' . esc_html( $node->name ) . '</span>' : esc_html( $node->name );
 		$html     .= '<' . $heading . ' class="rooster-lms-category-tile__title">' . Markup::category_icon( $tile->icon )
-			. '<a href="' . esc_url( $href ) . '"' . Markup::lang_attr( $node->lang, $view['lang'] ) . '>' . $name . '</a></' . $heading . '>';
+			. '<a class="rooster-lms-category-tile__link" href="' . esc_url( $href ) . '"' . Markup::lang_attr( $node->lang, $view['lang'] ) . '>' . $name . '</a></' . $heading . '>';
 		$count     = $view['show_count'] ? '<p class="rooster-lms-category-tile__count">' . esc_html( Markup::count_text( $n, $view['taxonomy'] ) ) . '</p>' : '';
 		if ( null !== $lessons ) {
 			$count = '<div class="rooster-lms-category-tile__counts">' . $count
@@ -344,9 +344,9 @@ final class CategoryGrid {
 				continue;
 			}
 			list( $href, $kind ) = self::href( $category, $node, $view['targets'] );
-			$items              .= '<li data-category="' . esc_attr( (string) $category->id ) . '" data-depth="' . esc_attr( (string) $level ) . '"'
+			$items              .= '<li class="rooster-lms-category-tile__child" data-category="' . esc_attr( (string) $category->id ) . '" data-depth="' . esc_attr( (string) $level ) . '"'
 				. ( '' !== $kind ? ' data-link="' . esc_attr( $kind ) . '"' : '' ) . '>'
-				. '<a href="' . esc_url( $href ) . '"' . Markup::lang_attr( $node->lang, $view['lang'] ) . '>' . esc_html( $node->name ) . '</a>'
+				. '<a class="rooster-lms-category-tile__child-link" href="' . esc_url( $href ) . '"' . Markup::lang_attr( $node->lang, $view['lang'] ) . '>' . esc_html( $node->name ) . '</a>'
 				. self::nested( $own, $level + 1, $view ) . '</li>';
 		}
 		return '' === $items ? '' : '<ul class="rooster-lms-category-tile__children">' . $items . '</ul>';

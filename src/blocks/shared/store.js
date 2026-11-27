@@ -125,6 +125,7 @@ const { state } = store( NAMESPACE, {
 					const finished = !! res.data.course_completed_now;
 					ctx.done = true;
 					ctx.state = 'done';
+					ctx.view = null;
 					if ( res.data.progress ) {
 						state.progress[ 'c' + ctx.courseId ] =
 							res.data.progress;

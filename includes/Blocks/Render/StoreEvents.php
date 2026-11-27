@@ -127,7 +127,7 @@ final class StoreEvents {
 				. '<time class="rooster-lms-store-events__when" datetime="' . esc_attr( wp_date( 'Y-m-d\TH:i', $start, $e->zone() ) ) . '">'
 				/* translators: 1: a short day ("Thu 10 Dec"), 2: a time ("17:30"). */
 				. esc_html( sprintf( __( '%1$s, %2$s', 'rooster-lms' ), wp_date( 'D j M', $start, $e->zone() ), wp_date( (string) get_option( 'time_format', 'H:i' ), $start, $e->zone() ) ) ) . '</time>'
-				. '<div class="rooster-lms-store-events__what"><h3 class="rooster-lms-store-events__title">' . ( '' !== $url ? '<a href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) ) . '</h3>'
+				. '<div class="rooster-lms-store-events__what"><h3 class="rooster-lms-store-events__title">' . ( '' !== $url ? '<a class="rooster-lms-store-events__title-link" href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>' : esc_html( $title ) ) . '</h3>'
 				. ( '' !== (string) ( $post['excerpt'] ?? '' ) ? '<p class="rooster-lms-store-events__text">' . esc_html( wp_trim_words( (string) $post['excerpt'], 30 ) ) . '</p>' : '' )
 				. '</div>'
 				. '<span class="rooster-lms-store-events__where">' . self::icon() . esc_html( self::room( $e, $shop, $names ) ) . '</span>'

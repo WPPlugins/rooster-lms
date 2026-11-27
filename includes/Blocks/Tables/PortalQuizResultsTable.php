@@ -269,7 +269,7 @@ final class PortalQuizResultsTable extends PortalTable implements TableSource {
 			);
 			$review = '<a class="rooster-lms-button rooster-lms-button--ghost rooster-lms-button--sm" href="' . esc_url( $url ) . '">' . esc_html__( 'Review', 'rooster-lms' ) . '</a>';
 		}
-		return '<tr data-attempt="' . (int) $a->id . '" data-user="' . (int) $a->user_id . '" data-result="' . esc_attr( $own ? 'withheld' : $a->result->slug() ) . '">'
+		return '<tr data-attempt="' . (int) $a->id . '" data-user="' . (int) $a->user_id . '" data-result="' . esc_attr( $own ? 'withheld' : $a->result->slug() ) . '"' . \RoosterLMS\UI\States::status_beside( $own ? 'withheld' : $a->result->slug() ) . '>'
 			/* translators: %d: user ID. */
 			. '<th scope="row">' . esc_html( $this->data['names'][ $a->user_id ] ?? sprintf( __( 'Deleted user #%d', 'rooster-lms' ), $a->user_id ) ) . '</th>'
 			. '<td>' . esc_html( $this->data['courses'][ $a->course_id ] ?? '' ) . '</td>'

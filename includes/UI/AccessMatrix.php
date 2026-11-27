@@ -320,7 +320,7 @@ final class AccessMatrix {
 			$on    = isset( $rules[ $key ] );
 			$count = $ticked[ $role_id ] ?? 0;
 			$state = $on ? 'all' : ( $count > 0 ? 'some' : 'none' );
-			$html .= '<td class="rooster-lms-matrix__cell"><input type="checkbox" class="rooster-lms-matrix__box" data-rule="' . esc_attr( $key ) . '" data-initial="' . ( $on ? '1' : '0' ) . '" data-state="' . esc_attr( $state ) . '"' . checked( $on, true, false )
+			$html .= '<td class="rooster-lms-matrix__cell"><input type="checkbox" class="rooster-lms-matrix__box" data-rule="' . esc_attr( $key ) . '" data-initial="' . ( $on ? '1' : '0' ) . '" data-state="' . esc_attr( $state ) . '" data-view="' . esc_attr( $state ) . '"' . checked( $on, true, false )
 				. ' title="' . esc_attr( self::state_text( $state, $count, $total ) ) . '"'
 				/* translators: 1: job role, 2: course title. */
 				. ' aria-label="' . esc_attr( sprintf( __( '%1$s: whole course %2$s', 'rooster-lms' ), $role_name, $course['title'] ) ) . '"></td>';

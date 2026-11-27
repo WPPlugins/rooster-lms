@@ -394,11 +394,17 @@ export async function mount( el, config, data ) {
 	// grid stays invisible until then, so nothing is seen to move (the theme's report of 28 Oct 2026: a layout shift
 	// of 0.15 on the account calendar, its rows from 30 to 122 px).
 	el.classList.add( SETTLING_CLASS );
+	el.setAttribute( 'aria-busy', 'true' );
 	calendar.render();
 	const frame =
 		window.requestAnimationFrame ||
 		( ( fn ) => window.setTimeout( fn, 16 ) );
-	frame( () => frame( () => el.classList.remove( SETTLING_CLASS ) ) );
+	frame( () =>
+		frame( () => {
+			el.classList.remove( SETTLING_CLASS );
+			el.removeAttribute( 'aria-busy' );
+		} )
+	);
 	if ( fallback ) {
 		fallback.hidden = true;
 	}

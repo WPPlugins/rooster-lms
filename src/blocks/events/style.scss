@@ -9,9 +9,16 @@
 // one): a size container, never narrower than a phone's column where a
 // container sizes it by its content (a size container has no width of its
 // own). The block named twice: the shared .rooster-lms { min-width: 0 }.
+// The size container the block's queries read (rl-events) is its own inner
+// box (looks round 15, 26 Nov 2026): the root stays free for a container a
+// look names on it through className (Katsushika's «classes»), and neither name
+// replaces the other. The inner box fills the root, so its width is the root's.
 .rooster-lms.rooster-lms-events {
-	container: rl-events / inline-size;
 	min-inline-size: min(100%, 18rem);
+}
+
+.rooster-lms-events__inner {
+	container: rl-events / inline-size;
 }
 
 .rooster-lms-events__heading {
@@ -991,5 +998,140 @@
 		grid-row: 3;
 		justify-content: flex-start;
 		justify-self: start;
+	}
+}
+
+// The accordion (cardStyle `accordion`; Katsushika's masterclasses, looks round
+// 15, 26 Nov 2026): one event a native <details> under a thin rule, one open at
+// a time (the folds share a name). The summary: the date tile, the title over
+// its line of facts, the price and the chevron at the end; the panel under the
+// title's column: the excerpt, then the action and the places on one line. The
+// chevron is two borders turned; a turn's motion and the panel's height
+// animation are a look's (on the details' content part), never the block's.
+.rooster-lms-events.is-card-accordion .rooster-lms-events__list {
+	gap: 0;
+	border-block-end: 1px solid var(--rl-border);
+}
+
+.rooster-lms-events__fold {
+	border-block-start: 1px solid var(--rl-border);
+}
+
+.rooster-lms-events__summary {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	column-gap: var(--rl-space-5, 24px);
+	row-gap: var(--rl-space-1, 4px);
+	align-items: center;
+	padding-block: var(--rl-space-4, 16px);
+	list-style: none;
+	cursor: pointer;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--rl-primary, #1b84ff);
+		outline-offset: 2px;
+	}
+
+	> .rooster-lms-events__date {
+		grid-row: 1 / span 2;
+	}
+
+	> .rooster-lms-events__title,
+	> .rooster-lms-events__meta {
+		grid-column: 2;
+		min-inline-size: 0;
+		margin: 0;
+		overflow-wrap: break-word;
+	}
+
+	> .rooster-lms-events__meta {
+		color: var(--rl-muted-fg);
+		font-size: var(--rl-text-sm, 0.875rem);
+	}
+}
+
+.rooster-lms-events__side {
+	display: flex;
+	grid-column: 3;
+	grid-row: 1 / span 2;
+	gap: var(--rl-space-4, 16px);
+	align-items: center;
+
+	.rooster-lms-events__price {
+		font-weight: 600;
+	}
+}
+
+.rooster-lms-events__chev {
+	inline-size: 0.625rem;
+	block-size: 0.625rem;
+	border-block-end: 1.5px solid currentcolor;
+	border-inline-end: 1.5px solid currentcolor;
+	rotate: 45deg;
+	translate: 0 -25%;
+}
+
+.rooster-lms-events__fold[open] .rooster-lms-events__chev {
+	rotate: 225deg;
+	translate: 0 25%;
+}
+
+// Under the title's column: the date tile's own width (4.75rem) and the gap.
+.rooster-lms-events__panel {
+	display: grid;
+	gap: var(--rl-space-3, 12px);
+	justify-items: start;
+	padding-block-end: var(--rl-space-5, 24px);
+	padding-inline-start: calc(4.75rem + var(--rl-space-5, 24px));
+
+	> * {
+		max-inline-size: 100%;
+		margin: 0;
+	}
+}
+
+.rooster-lms-events__excerpt {
+	max-inline-size: 60ch;
+	color: var(--rl-muted-fg);
+}
+
+// The action and the places on one line; the waiting list's form, open, takes
+// the line's width.
+.rooster-lms-events.is-card-accordion .rooster-lms-events__action {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rl-space-2, 8px) var(--rl-space-4, 16px);
+	align-items: center;
+
+	> .rooster-lms-events__seats {
+		display: block;
+		margin: 0;
+		color: var(--rl-events-seats, var(--rl-muted-fg));
+	}
+
+	> .rooster-lms-events__notify[open] {
+		flex-basis: 100%;
+	}
+}
+
+@container rl-events (max-width: 640px) {
+
+	.rooster-lms-events__summary {
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--rl-space-4, 16px);
+	}
+
+	.rooster-lms-events__side {
+		grid-column: 2;
+		grid-row: auto;
+		justify-content: space-between;
+	}
+
+	.rooster-lms-events__panel {
+		padding-inline-start: 0;
 	}
 }

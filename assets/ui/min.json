@@ -6,9 +6,9 @@
 			"twin_sha256": "cde4fd7404597f6dc72d7c7d735176681c4ba3e97faca282fbb57fcbf8bac286"
 		},
 		"assets/ui/account.js": {
-			"sha256": "e04bc46a0838cfce268f56572073feee6c8dcfb6581f00223c8a677595383bf8",
+			"sha256": "82c0d9c40f9aeaa76b1d0c30d5236d82afa1965b5acaac36da0154341afd4562",
 			"twin": "assets/ui/account.min.js",
-			"twin_sha256": "d41293b4c510a9729442da1e66b5f6eecca7192a12cbbedd9ab08f25eb7efb60"
+			"twin_sha256": "ce9f0f79d0fd97129a84f82bf241c0c33faea250a73d4782e701660691bcef11"
 		},
 		"assets/ui/admin-ui.css": {
 			"sha256": "6ca61939530c5cfc5c14f2483ff80e906f9c6a0b20df7d4a475eeaed6eab228e",
@@ -41,14 +41,14 @@
 			"twin_sha256": "2af61ed3d88f9201a6bb69f635fb97b636e690cb734a51a1b0362fc8250cb296"
 		},
 		"assets/ui/course-page.css": {
-			"sha256": "412766fe7f6cf559cc7f3f61cecf0a5f4c1d4ec9fa83574a809d59850fb56e1a",
+			"sha256": "102452567a11af1d82207f085bd1aeb6db4f2355ecee9c2e1c506d2954762eba",
 			"twin": "assets/ui/course-page.min.css",
-			"twin_sha256": "dc0c73729cded4969d98cf7e0978382bd37b962d5ce696cb5d0641e90ff9b206"
+			"twin_sha256": "51189cfbfd0a58f6c084fb180a66170e45beb37465e5bd748984a85505d1a74f"
 		},
 		"assets/ui/course-page.js": {
-			"sha256": "23b02562949ff2c64d29e2d70a85a1ffea0ae1aa34d6d8d013209c014ba53f58",
+			"sha256": "8c0384e15669011e819d1debf92d3e38b2421855b07af2c65a9006d4206100c5",
 			"twin": "assets/ui/course-page.min.js",
-			"twin_sha256": "65901faf549370fa1133797c585b2f1f13166324c96003eb80f274f7a8976569"
+			"twin_sha256": "e2ea98605ce9f2e1053d79c2cc02c5d71290deeee2cd95f44274b88ee706b77d"
 		},
 		"assets/ui/course-parts.css": {
 			"sha256": "4da3c1ebc3c914dd5a7b8c306a579a2f6521933b88608ab4fce1eb27341c1721",
@@ -61,9 +61,9 @@
 			"twin_sha256": "dba6f8b9d6c69e474a309404caa6c11715a7159d0540247fd38072991ff97553"
 		},
 		"assets/ui/dock.js": {
-			"sha256": "9beef76fc6502294c5f5ce7a4e44942a9e91a200f0686d404f74ec057ff1c438",
+			"sha256": "0b9e9ca1b47769ab03844238f5cc5adda2d7b1d8a36cd430807a72e78cf46a8a",
 			"twin": "assets/ui/dock.min.js",
-			"twin_sha256": "16e0c709e96144f0c081b6c400d4df9e65f471798399a36e1abdb112a4155fb3"
+			"twin_sha256": "2d76191b1d6354d6a06eeb7569b9a2905824d076ff8c056e0ee53294c93fc89a"
 		},
 		"assets/ui/door.js": {
 			"sha256": "3bd72ab4c73181db10031fe031542e51436c6596a114df6ffe26cee6a97801d1",
@@ -106,9 +106,9 @@
 			"twin_sha256": "94aafc6810668854db262cc57cd5fead6bed2a4014dc69365e805aa8c8f3e723"
 		},
 		"assets/ui/front.js": {
-			"sha256": "f8e5195b2085a25dc586dc7e83a3aade15359b8d3368a9e68c15bfc4d5d81998",
+			"sha256": "57ea59a515bcaf74bea3aa9ca28f200822f9443a0d12f42c51412bec2cda5b79",
 			"twin": "assets/ui/front.min.js",
-			"twin_sha256": "3fe1408fb5e91c8fab6c7f9b2c1108ca26fb0097f0d38652a17e629a8c1fe6c5"
+			"twin_sha256": "5d52fe424aee1a6a56708b9bc73177d5a14846e660e128f325d7257db6bb4a19"
 		},
 		"assets/ui/invitations.js": {
 			"sha256": "ed1c9fad3fd4cb6f6e98655b1d106830a1cac9b6b6f279ce2b2b839039b32b21",
@@ -131,9 +131,9 @@
 			"twin_sha256": "a123fecff195068dba364af1fb5bc879f4f3cf2011f91d4d8023b3e4adf35601"
 		},
 		"assets/ui/kit/base.css": {
-			"sha256": "8548a8b702a4b8f4fdc9896ec59f4333e5b5e1e16e82cd3e7642e679f3a38f80",
+			"sha256": "85ec147ca16ff1d47ba7c080b2ff71c203fb7c9c03d6596acf783beb5d493533",
 			"twin": "assets/ui/kit/base.min.css",
-			"twin_sha256": "af11c1cdf10e3ddeb02a3fd87de8621214736a77d78b0e3ee23123acc4297363"
+			"twin_sha256": "d25606f413da9c68cc4f9f3acfbd9b8b8ff8d1c03f35b8d61842e3c7a277e81c"
 		},
 		"assets/ui/kit/button-theme.css": {
 			"sha256": "15525f9c46016528064af93d4284e9678cb0f361d85f4ac92f4e5fc6114352eb",
@@ -201,9 +201,9 @@
 			"twin_sha256": "337939f2d7f66a74e62d4f7fac1bb5e7ca03c23a240f193b249f3a79fa3838d4"
 		},
 		"assets/ui/live-chip.js": {
-			"sha256": "7e56981ae522000e549f9f731b28ac49dabf292290b83311fbca54d3b1532147",
+			"sha256": "3368e95d064760147a4fe37bc5803ca4f7a29dbdd8abcdbe5c6dc6a0aced0fc3",
 			"twin": "assets/ui/live-chip.min.js",
-			"twin_sha256": "e6b70023c3e657d6697a8a6aa9d996ccde61d8a163e5883d213eea6ab51c02a3"
+			"twin_sha256": "0091c9079afe7a85a628852ec7aa576a866d7765eeaf9fb49fb902589c7ef648"
 		},
 		"assets/ui/live-eroom-guard.js": {
 			"sha256": "f93e096f177b6c0186eccf752cfee36d27a1a62c30886b691d6cc6e5ba5462fb",
@@ -216,9 +216,9 @@
 			"twin_sha256": "8c4376c0883544527174c6de28359f0e34c8e24b81fe00dfbbbed96c529a3005"
 		},
 		"assets/ui/live.js": {
-			"sha256": "6d25954577dc9282a2301805a1615da3305799c3d343a5519c82a2fb7b1d5b9d",
+			"sha256": "1731667260083d13287224da97c49b52e2e9cc312cefc985b86ce132df2922fc",
 			"twin": "assets/ui/live.min.js",
-			"twin_sha256": "87067371bcf95152dc7e0f366b032f206971979ef41dd4c4faaa08b91fcc41f9"
+			"twin_sha256": "f06c778b2744e1267419ef4b77b6ee4f0e4c72be95c7ff115c877e27dbdecb0d"
 		},
 		"assets/ui/looks.css": {
 			"sha256": "48f6d0b95e9a5ed73f2aa08cb4837f8a2586ecca8b8997ad84ff45ddf3e72cc3",
@@ -231,9 +231,9 @@
 			"twin_sha256": "3f0ad6e1966e993b1de159bf3100b3443123dd424a0f220ea6a852ee617ad8ad"
 		},
 		"assets/ui/matrix.js": {
-			"sha256": "22504d95906a8744f00acbd03ce8658581a2e5f1abbed92b32f221c39754e5cf",
+			"sha256": "73348917b716cb3c9e450b392658651925855772d4bbc252544594bd660e2e0b",
 			"twin": "assets/ui/matrix.min.js",
-			"twin_sha256": "681f545e26fa23e505d2a66922a41e675d2133f9e66e0570159491dffed6a51f"
+			"twin_sha256": "a0e28f62d71c1c7e78295b28bec30cb8c88827f5ee3eb023b8a842848b3e8c4c"
 		},
 		"assets/ui/pager.css": {
 			"sha256": "792f57dea542558158ffffbb28c540f207a46bc252f3b169efbe56baffb7ad6d",
@@ -396,9 +396,9 @@
 			"twin_sha256": "c3a78330db93feaa17995c094124a07d2182b67e5bce432b905caa202b0f0c90"
 		},
 		"assets/ui/select.js": {
-			"sha256": "4f4541b32e50632d41375031e974d8aa4b87ba74c7ac96b6dbdaaf016d051338",
+			"sha256": "1314c32de7653730bbf3984b476813b955220587e1033b135827716fe1ad7a99",
 			"twin": "assets/ui/select.min.js",
-			"twin_sha256": "12ffa68d7bbd1769acec592f657ab006e3bd6b67e426b5db56bdc70672614988"
+			"twin_sha256": "ea610b853a08e748201bbb5831217c8508111f7698953ca86293e7f2350918ea"
 		},
 		"assets/ui/shell.css": {
 			"sha256": "476d5614690e6eb279ca974e309c230a8c085ce184ef1826bc4e234695656278",
@@ -436,9 +436,9 @@
 			"twin_sha256": "7072831769ca754e0ca18edfebeebac1f8491f2db4ff225faa3d88918464d722"
 		},
 		"assets/ui/table.js": {
-			"sha256": "007927858c02934a29ce3aad0fd0a779d0b23901c3346d74647074cb95557fdd",
+			"sha256": "9379b19e10fbdf8f067a2d850960e168d03e37b5b4d9b7658b12051c24677f5e",
 			"twin": "assets/ui/table.min.js",
-			"twin_sha256": "6a2784cfc0affbc96bb23c25b64404153c86a1f0793d7d3bba82dd7a6adf9369"
+			"twin_sha256": "895c22e269ae797558d41e462eac5d1ce3e090f1f8f70981461f64510e9a35da"
 		},
 		"assets/ui/tell-earlier.js": {
 			"sha256": "616b0cab533f0aeba2656eb9b83fe0af9145777ba945622ceed581fe55fc6394",
@@ -446,9 +446,9 @@
 			"twin_sha256": "0cb8b8ce1299adfb3e4fe614d987cced58b170d2cf92d267e0d274a32e941cc2"
 		},
 		"assets/ui/tip.js": {
-			"sha256": "38bb2c6f900771cf5b257b2141f802332d1ee7917f2eda1febd0f8daece67b38",
+			"sha256": "724a2b3b7633a2a05300eb5f708b04fbc77806a4bf21f03c0a283cf8c85c0222",
 			"twin": "assets/ui/tip.min.js",
-			"twin_sha256": "4efbcc8e7ca54a710966ee49115f51fd633b2ba320ad30f69f3fdd9705c6c58c"
+			"twin_sha256": "607e14faf89b5ccd7b3daf127e5f02cdb4513f228f63cb781cd2ff9cb441ecbb"
 		},
 		"assets/ui/tokens.css": {
 			"sha256": "b03491ff307d6210e997dc2dc35eb55f00c247bb916a360ed44d104f65370b45",

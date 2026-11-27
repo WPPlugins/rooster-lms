@@ -83,12 +83,14 @@ final class MarkComplete {
 			}
 			$wrapper['data-wp-interactive']      = Interactivity::STORE;
 			$wrapper['data-wp-bind--data-state'] = 'context.state';
+			$wrapper['data-wp-bind--data-view']  = 'context.view';
 			$context = ' ' . wp_interactivity_data_wp_context(
 				array(
 					'itemId'         => $item_id,
 					'courseId'       => $course_id,
 					'done'           => $done,
 					'state'          => $state,
+					'view'           => \RoosterLMS\UI\States::view( $state ),
 					'busy'           => false,
 					'error'          => '',
 					'said'           => '',
@@ -128,7 +130,7 @@ final class MarkComplete {
 		$label = '' !== trim( $label ) ? $label : __( 'Mark as complete', 'rooster-lms' );
 		if ( '' !== $why ) {
 			$id = 'rl-media-guard-' . $item_id;
-			return '<div class="rooster-lms-mark-complete__guard" data-rl-media-guard="' . esc_attr( (string) $item_id ) . '" data-state="media">'
+			return '<div class="rooster-lms-mark-complete__guard" data-rl-media-guard="' . esc_attr( (string) $item_id ) . '" data-state="media" data-view="media">'
 				. '<button type="button" class="rooster-lms-button wp-element-button" disabled aria-describedby="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</button>'
 				. '<p class="rooster-lms-message rooster-lms-mark-complete__why" id="' . esc_attr( $id ) . '" aria-live="polite">' . esc_html( $why ) . '</p></div>';
 		}

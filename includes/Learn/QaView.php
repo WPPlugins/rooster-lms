@@ -271,7 +271,7 @@ final class QaView {
 		}
 		$time = Format::date( (string) $p['created_at'] );
 		$body = wp_kses( (string) $p['body'], Discussions::KSES_TAGS );
-		$html = '<article class="rooster-lms-lesson-qa__post' . ( $question ? ' is-question' : ' is-reply' ) . ( $p['is_answer'] ? ' is-answer' : '' ) . ( $p['pinned'] ? ' is-pinned' : '' ) . '" data-rl-qa-post="' . esc_attr( (string) $id ) . '" data-state="' . esc_attr( (string) $p['state'] ) . '">'
+		$html = '<article class="rooster-lms-lesson-qa__post' . ( $question ? ' is-question' : ' is-reply' ) . ( $p['is_answer'] ? ' is-answer' : '' ) . ( $p['pinned'] ? ' is-pinned' : '' ) . '" data-rl-qa-post="' . esc_attr( (string) $id ) . '" data-state="' . esc_attr( (string) $p['state'] ) . '"' . \RoosterLMS\UI\States::state_beside( (string) $p['state'] ) . '>'
 			. '<header class="rooster-lms-lesson-qa__meta"><span class="rooster-lms-lesson-qa__author">' . esc_html( $author ) . '</span> ' . $badges
 			. ' <time datetime="' . esc_attr( gmdate( 'c', (int) strtotime( (string) $p['created_at'] . ' UTC' ) ) ) . '">' . esc_html( $time ) . '</time></header>'
 			. '<div class="rooster-lms-lesson-qa__body" data-rl-qa-body>' . $body . '</div>'

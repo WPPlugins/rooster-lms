@@ -322,7 +322,7 @@ final class LessonView {
 			return '';
 		}
 		if ( Phase::LIVE !== $phase ) {
-			return Phase::SCHEDULED === $phase ? '<section class="rooster-lms-card rooster-lms-live-lesson__stream is-waiting"><div class="rooster-lms-card__body"><p>' . esc_html__( 'The live stream appears here when the lesson starts.', 'rooster-lms' ) . '</p></div></section>' : '';
+			return Phase::SCHEDULED === $phase ? '<section class="rooster-lms-card rooster-lms-live-lesson__stream is-waiting" data-status="upcoming"><div class="rooster-lms-card__body"><p>' . esc_html__( 'The live stream appears here when the lesson starts.', 'rooster-lms' ) . '</p></div></section>' : '';
 		}
 		$frame = Embed::iframe( Crypto::open( $s->stream_url_sealed ), $title );
 		return '' === $frame ? '' : '<section class="rooster-lms-live-lesson__stream">' . $frame . '</section>';

@@ -71,6 +71,9 @@ body :is(.rooster-lms-pager, .rooster-lms-facets, .rooster-lms-account-links, .r
 .rooster-lms-avatar {
 	display: inline-flex;
 	flex: 0 0 auto;
+	width: var(--rooster-lms-avatar-size);
+	height: var(--rooster-lms-avatar-size);
+	font-size: var(--rooster-lms-avatar-font);
 	align-items: center;
 	justify-content: center;
 	border-radius: 50%;

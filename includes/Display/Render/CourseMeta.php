@@ -60,7 +60,7 @@ final class CourseMeta {
 			$count   = null === $page ? 0 : $page->rating_count;
 			$avg     = (float) ( $page->rating_avg ?? 0.0 );
 			$items[] = '<div class="rooster-lms-course-meta__item rooster-lms-course-meta__rating"><span class="rooster-lms-course-meta__text">'
-				. '<span class="rooster-lms-course-meta__value">' . View::stars( $avg, 'sm' ) . ' <span aria-hidden="true">' . esc_html( Format::number( $count ) ) . '</span></span>'
+				. '<span class="rooster-lms-course-meta__value">' . View::stars( $avg, 'sm' ) . ' <span class="rooster-lms-course-meta__count" aria-hidden="true">' . esc_html( Format::number( $count ) ) . '</span></span>'
 				/* translators: %s: number of reviews. */
 				. '<a class="rooster-lms-course-meta__label" href="#reviews">' . esc_html( sprintf( _n( '%s review', '%s reviews', $count, 'rooster-lms' ), Format::number( $count ) ) ) . '</a></span></div>';
 		}

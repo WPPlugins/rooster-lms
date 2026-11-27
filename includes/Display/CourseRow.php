@@ -21,7 +21,7 @@ final class CourseRow {
 
 	public static function picture( CatalogueRow $row, int $index, int $first ): string {
 		$image = null === $row->thumbnail_id ? '' : CardImage::html( $row->thumbnail_id, 'medium', $index, $first );
-		return '<div class="rooster-lms-card__media' . ( '' === $image ? ' is-empty' : '' ) . '" aria-hidden="true">' . $image . '</div>';
+		return '<div class="rooster-lms-card__media' . ( '' === $image ? ' is-empty' : '' ) . '"' . ( '' === $image ? ' data-state="empty"' : '' ) . ' aria-hidden="true">' . $image . '</div>';
 	}
 
 	public static function teachers( array $rows ): array {

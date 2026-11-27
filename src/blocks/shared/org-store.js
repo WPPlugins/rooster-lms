@@ -829,6 +829,7 @@ const { actions } = store( NAMESPACE, {
 			const ctx = getContext();
 			ctx.branch.result = '';
 			ctx.branch.good = false;
+			ctx.branch.state = null;
 			openModal( 'rooster-lms-member-branch' );
 		},
 		closeBranch() {
@@ -851,6 +852,7 @@ const { actions } = store( NAMESPACE, {
 			ctx.busy = true;
 			ctx.branch.result = '';
 			ctx.branch.good = false;
+			ctx.branch.state = null;
 			let res = null;
 			try {
 				res = yield api(
@@ -862,6 +864,12 @@ const { actions } = store( NAMESPACE, {
 				res = null;
 			}
 			ctx.busy = false;
+			// What happened (the vocabulary of states, rule 2): done, refused, or failed when no answer came.
+			if ( ! res ) {
+				ctx.branch.state = 'failed';
+			} else {
+				ctx.branch.state = res.ok ? 'done' : 'refused';
+			}
 			if ( res && res.ok ) {
 				ctx.branch.good = true;
 				ctx.branch.result = fill( ctx.labels.branchAdded, [

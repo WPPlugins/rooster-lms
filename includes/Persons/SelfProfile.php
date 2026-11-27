@@ -68,7 +68,7 @@ final class SelfProfile {
 			. '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-pp-photo">' . esc_html__( 'Photo', 'rooster-lms' ) . '</label>'
 			. '<input type="file" id="rooster-lms-pp-photo" name="rl_photo" accept="image/jpeg,image/png,image/webp,image/gif" aria-describedby="rooster-lms-pp-photo-help" />'
 			. '<span class="rooster-lms-field__help" id="rooster-lms-pp-photo-help">' . esc_html__( 'JPEG, PNG, WebP or GIF, up to 5 MB. A square photo looks best.', 'rooster-lms' ) . '</span></p>'
-			. ( null !== $person && (int) $person->photo_id > 0 ? '<p class="rooster-lms-field"><label class="rooster-lms-check"><input type="checkbox" name="rl_photo_remove" value="1" /> ' . esc_html__( 'Remove the photo', 'rooster-lms' ) . '</label></p>' : '' )
+			. ( null !== $person && (int) $person->photo_id > 0 ? '<p class="rooster-lms-field">' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="rl_photo_remove" value="1" />', esc_html__( 'Remove the photo', 'rooster-lms' ), array( 'markup' => 'lms' ) ) . '</p>' : '' )
 			. '</div>'
 			. '<div class="rooster-lms-account-page__grid">'
 			. $field( 'honorific', __( 'Title (Dr, Prof.)', 'rooster-lms' ), null !== $person ? $person->honorific : '', ' maxlength="60"' )

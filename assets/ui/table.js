@@ -263,6 +263,7 @@
 			relinkLanguages( new URL( root.location.href ) );
 		}
 		frame.setAttribute( 'data-rl-ready', '1' );
+		frame.setAttribute( 'data-ready', '' );
 	}
 
 	function init( doc ) {

@@ -109,7 +109,7 @@ final class Avatar {
 
 	public static function placeholder( string $name, int $size, string $css_class ): string {
 		return '<span class="' . esc_attr( trim( $css_class . ' rooster-lms-avatar' ) ) . '" aria-hidden="true" style="'
-			. esc_attr( 'width:' . $size . 'px;height:' . $size . 'px;font-size:' . max( 10, (int) round( $size * 0.4 ) ) . 'px' ) . '">'
+			. esc_attr( '--rooster-lms-avatar-size:' . $size . 'px;--rooster-lms-avatar-font:' . max( 10, (int) round( $size * 0.4 ) ) . 'px' ) . '">'
 			. esc_html( self::initials( $name ) ) . '</span>';
 	}
 

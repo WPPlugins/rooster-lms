@@ -154,7 +154,7 @@ final class PortalOfferingsTable extends PortalTable implements TableSource {
 			default => 'success',
 		};
 		$state = (string) array_search( $o->state, self::VIEWS, true );
-		return '<tr data-offering="' . esc_attr( (string) $o->id ) . '" data-state="' . esc_attr( $state ) . '">'
+		return '<tr data-offering="' . esc_attr( (string) $o->id ) . '" data-state="' . esc_attr( $state ) . '"' . \RoosterLMS\UI\States::state_beside( $state ) . '>'
 			. '<th scope="row">' . esc_html( $name ) . '</th>'
 			. '<td>' . esc_html( $course ) . '</td>'
 			. '<td>' . esc_html( '' !== $unit ? $unit : '—' ) . '</td>'

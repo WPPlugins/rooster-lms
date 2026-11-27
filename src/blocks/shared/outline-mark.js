@@ -17,6 +17,7 @@ export function markOutline( doc, itemId, flag ) {
 		`.rooster-lms-outline__item[data-item="${ Number( itemId ) }"]`
 	).forEach( ( li ) => {
 		li.classList.add( 'is-done' );
+		li.setAttribute( 'data-status', 'completed' );
 		if ( li.querySelector( '.rooster-lms-outline__flag.is-completed' ) ) {
 			return;
 		}
@@ -25,6 +26,7 @@ export function markOutline( doc, itemId, flag ) {
 		).forEach( ( old ) => old.remove() );
 		const span = doc.createElement( 'span' );
 		span.className = 'rooster-lms-outline__flag is-completed';
+		span.setAttribute( 'data-status', 'completed' );
 		span.textContent = flag;
 		const title = li.querySelector( 'a, .rooster-lms-outline__title' );
 		if ( title ) {

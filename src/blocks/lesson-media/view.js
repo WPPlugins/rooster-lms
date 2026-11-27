@@ -61,6 +61,12 @@ function player( root ) {
 			bar.hidden = state.done;
 		}
 		root.setAttribute( 'data-state', state.done ? 'done' : 'ready' );
+		// The view beside it (the vocabulary's data-view): ready is a view, done what the script did.
+		if ( state.done ) {
+			root.removeAttribute( 'data-view' );
+		} else {
+			root.setAttribute( 'data-view', 'ready' );
+		}
 	}
 
 	function completed() {
@@ -81,6 +87,7 @@ function player( root ) {
 					why.textContent = ( cfg.i18n && cfg.i18n.completed ) || '';
 				}
 				guard.setAttribute( 'data-state', 'done' );
+				guard.removeAttribute( 'data-view' );
 			} );
 		// The lesson bar's Next, held because the next lesson waited for this one: it leads there now.
 		document

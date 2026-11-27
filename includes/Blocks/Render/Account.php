@@ -101,17 +101,40 @@ final class Account {
 			)
 		);
 		$form = str_replace( 'class="button button-primary"', 'class="button button-primary wp-element-button rooster-lms-button rooster-lms-button--primary"', (string) $form );
-		$form = \RoosterLMS\Account\LoginPost::to_this_page( $form );
+		$form = self::login_parts( \RoosterLMS\Account\LoginPost::to_this_page( $form ) );
 		$html = '<div class="rooster-lms-card rooster-lms-account-page__login"><div class="rooster-lms-card__body">'
 			. '<h2 class="rooster-lms-account-page__title">' . esc_html__( 'Log in to your account', 'rooster-lms' ) . '</h2>'
 			. \RoosterLMS\Account\PasswordReset::done_notice()
 			. \RoosterLMS\Account\LoginPost::error_html()
 			. $form
-			. '<p class="rooster-lms-account-page__login-links"><a href="' . esc_url( \RoosterLMS\Account\PasswordReset::lost_url( Request::url() ) ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a>';
+			. '<p class="rooster-lms-account-page__login-links"><a class="rooster-lms-account-page__login-link" href="' . esc_url( \RoosterLMS\Account\PasswordReset::lost_url( Request::url() ) ) . '">' . esc_html__( 'Lost your password?', 'rooster-lms' ) . '</a>';
 		if ( get_option( 'users_can_register' ) ) {
-			$html .= ' <a href="' . esc_url( \RoosterLMS\Registration\Front\Urls::register_url() ) . '">' . esc_html__( 'Register', 'rooster-lms' ) . '</a>';
+			$html .= ' <a class="rooster-lms-account-page__login-link" href="' . esc_url( \RoosterLMS\Registration\Front\Urls::register_url() ) . '">' . esc_html__( 'Register', 'rooster-lms' ) . '</a>';
 		}
 		return $html . '</p></div></div>';
+	}
+
+	private static function login_parts( string $form ): string {
+		$tags = new \WP_HTML_Tag_Processor( $form );
+		$own  = false;
+		while ( $tags->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+			$tag = $tags->get_tag();
+			if ( 'P' === $tag ) {
+				$own = ! $tags->is_tag_closer() && 1 === preg_match( '/(^|\s)login-(username|password|remember)(\s|$)/', (string) $tags->get_attribute( 'class' ) );
+				continue;
+			}
+			if ( $tags->is_tag_closer() ) {
+				continue;
+			}
+			if ( 'FORM' === $tag ) {
+				$tags->add_class( 'rooster-lms-account-page__login-form' );
+			} elseif ( $own && 'LABEL' === $tag ) {
+				$tags->add_class( null === $tags->get_attribute( 'for' ) ? 'rooster-lms-account-page__remember' : 'rooster-lms-account-page__label' );
+			} elseif ( $own && 'INPUT' === $tag ) {
+				$tags->add_class( 'checkbox' === $tags->get_attribute( 'type' ) ? 'rooster-lms-account-page__check' : 'rooster-lms-account-page__input' );
+			}
+		}
+		return $tags->get_updated_html();
 	}
 
 	private static function profile( AccountViewer $viewer ): string {

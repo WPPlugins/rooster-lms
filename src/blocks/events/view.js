@@ -4,7 +4,8 @@
  * - every <time data-rl-ev-time> printed by the server in the SESSION's zone (said explicitly) is rewritten in the
  *   visitor's own zone (the browser's), with "Your time · 18:00 in Athens" beside it when the zones differ;
  * - "Copy link" of a calendar subscription (the read-only field stays as the fallback);
- * - the month calendar's arrow keys, Home and End between days (a roving tabindex; Tab still reaches every link).
+ * - the month calendar's arrow keys, Home and End between days (a roving tabindex; Tab still reaches every link);
+ * - what happened, said to a look's own script (announcements()).
  *
  * Without this script the page stays complete: times in the session's zone, links and forms that work.
  */
@@ -274,12 +275,104 @@ function filterBars() {
 		} );
 }
 
+/**
+ * The block fixes' second round (27 Nov 2026): what happened, said to a look's own script as bubbling events on the
+ * block's root ([data-rl-events]), with the event's occurrence and nothing personal:
+ *
+ * - rooster-lms:event:opened {occurrence}: a fold of the accordion (cardStyle accordion) opened; the fold open at
+ *   render says nothing;
+ * - rooster-lms:event:action-started {occurrence, action}: the visitor followed an event's action (a link or a form in
+ *   its action's place, never the calendar's menu), before the page leaves; action is the item's data-cta (enrol,
+ *   buy, apply, rsvp, join, lesson, notify).
+ */
+const announced = new WeakSet();
+
+function announcements() {
+	document.querySelectorAll( '[data-rl-events]' ).forEach( ( block ) => {
+		if ( announced.has( block ) ) {
+			return;
+		}
+		announced.add( block );
+		const say = ( name, item, more ) =>
+			block.dispatchEvent(
+				new window.CustomEvent( name, {
+					bubbles: true,
+					detail: Object.assign(
+						{
+							occurrence:
+								Number(
+									item.getAttribute( 'data-occurrence' )
+								) || 0,
+						},
+						more
+					),
+				} )
+			);
+		// A fold's toggle does not bubble: heard on its way down. Each fold's last state, so the toggle a browser fires
+		// for a fold printed open says nothing.
+		const open = new WeakMap();
+		block
+			.querySelectorAll( 'details.rooster-lms-events__fold' )
+			.forEach( ( fold ) => open.set( fold, fold.open ) );
+		block.addEventListener(
+			'toggle',
+			( event ) => {
+				const fold = event.target;
+				if (
+					! fold.matches ||
+					! fold.matches( 'details.rooster-lms-events__fold' )
+				) {
+					return;
+				}
+				const was = open.get( fold );
+				open.set( fold, fold.open );
+				const item = fold.closest( '[data-occurrence]' );
+				if ( fold.open && ! was && item ) {
+					say( 'rooster-lms:event:opened', item, {} );
+				}
+			},
+			true
+		);
+		const PLACES =
+			'.rooster-lms-events__actions, .rooster-lms-events__action, .rooster-lms-events__act';
+		const started = ( target ) => {
+			if (
+				! target.closest( PLACES ) ||
+				target.closest( '.rooster-lms-calmenu' )
+			) {
+				return;
+			}
+			const item = target.closest( '[data-occurrence]' );
+			if ( item ) {
+				say( 'rooster-lms:event:action-started', item, {
+					action: item.getAttribute( 'data-cta' ) || '',
+				} );
+			}
+		};
+		block.addEventListener( 'click', ( event ) => {
+			const link =
+				event.target && event.target.closest
+					? event.target.closest( 'a[href]' )
+					: null;
+			if ( link ) {
+				started( link );
+			}
+		} );
+		block.addEventListener( 'submit', ( event ) => {
+			if ( event.target && event.target.closest ) {
+				started( event.target );
+			}
+		} );
+	} );
+}
+
 function boot() {
 	rewriteTimes();
 	filterBars();
 	copyLinks();
 	calendarKeys();
 	liveCalendars();
+	announcements();
 }
 
 if ( document.readyState === 'loading' ) {

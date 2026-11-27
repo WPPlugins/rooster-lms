@@ -116,9 +116,10 @@ final class GradingQueue {
 			'error'     => '',
 			'notice'    => '',
 			'done'      => false,
+			'status'    => null,
 		);
 		return '<li class="rooster-lms-grading-queue__row" data-attempt="' . esc_attr( (string) $row->attempt_id ) . '" data-user="' . esc_attr( (string) $row->user_id ) . '" data-course="' . esc_attr( (string) $row->course_id ) . '" '
-			. wp_interactivity_data_wp_context( $context ) . ' data-wp-class--is-done="context.done">'
+			. wp_interactivity_data_wp_context( $context ) . ' data-wp-class--is-done="context.done" data-wp-bind--data-status="context.status">'
 			. '<h3 class="rooster-lms-grading-queue__title">' . esc_html( $name ) . '</h3>'
 			. '<p class="rooster-lms-grading-queue__meta">' . esc_html(
 				sprintf(

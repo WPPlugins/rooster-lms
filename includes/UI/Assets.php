@@ -165,6 +165,9 @@ final class Assets {
 		add_filter( 'style_loader_src', array( self::class, 'file_version' ) );
 		add_filter( 'script_loader_src', array( self::class, 'file_version' ) );
 		add_filter( 'script_module_loader_src', array( self::class, 'file_version' ) );
+		add_filter( 'style_loader_src', array( self::class, 'layer_src' ), 20 );
+		add_action( 'wp_head', array( self::class, 'layer_paths' ), 0 );
+		add_action( 'wp_footer', array( self::class, 'layer_paths' ), 0 );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'add_inline_tokens' ), 99 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'add_inline_tokens' ), 99 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'use_bundle' ), 0 );
@@ -200,8 +203,89 @@ final class Assets {
 	}
 
 	private static function ui_url( string $file ): string {
-		$rel = self::min( 'assets/ui/' . $file );
+		$rel   = self::min( 'assets/ui/' . $file );
+		$layer = self::layered() ? self::layer_file( ROOSTER_LMS_DIR . $rel ) : '';
+		$rel   = '' !== $layer ? substr( $layer, strlen( ROOSTER_LMS_DIR ) ) : $rel;
 		return add_query_arg( 'ver', self::ver( substr( $rel, strlen( 'assets/ui/' ) ) ), plugins_url( $rel, ROOSTER_LMS_FILE ) );
+	}
+
+	public const LAYER_ORDER = '@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;';
+
+	private static ?bool $layered = null;
+
+	public static function layered(): bool {
+		if ( null === self::$layered ) {
+			$on = ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && Theme::designs();
+			self::$layered = (bool) apply_filters( 'rooster_lms_layered_sheets', $on );
+		}
+		return self::$layered;
+	}
+
+	public static function reset_layered(): void {
+		self::$layered = null;
+	}
+
+	public static function layer_file( string $file ): string {
+		$name = basename( $file );
+		if ( ! str_ends_with( $name, '.css' ) || str_contains( $name, '.layer.' ) ) {
+			return '';
+		}
+		$twin = (string) preg_replace( '/(-rtl)?(\.min)?\.css$/', '.layer$2$1.css', $file );
+		if ( is_file( $twin ) ) {
+			return $twin;
+		}
+		$min = (string) preg_replace( '/(-rtl)?\.css$/', '.layer.min$1.css', $file );
+		return ! str_contains( $name, '.min.' ) && is_file( $min ) ? $min : '';
+	}
+
+	public static function layer_src( $src ) {
+		if ( ! is_string( $src ) || '' === $src || ! self::layered() ) {
+			return $src;
+		}
+		$path = strtok( $src, '?' );
+		$base = trailingslashit( plugins_url() );
+		if ( ! is_string( $path ) || ! str_starts_with( set_url_scheme( $path ), $base ) ) {
+			return $src;
+		}
+		$rel = substr( set_url_scheme( $path ), strlen( $base ) );
+		if ( ! str_starts_with( $rel, 'rooster-lms' ) ) {
+			return $src;
+		}
+		$twin = self::layer_file( trailingslashit( dirname( ROOSTER_LMS_DIR ) ) . $rel );
+		if ( '' === $twin ) {
+			return $src;
+		}
+		return substr( $path, 0, -strlen( basename( $path ) ) ) . basename( $twin ) . substr( $src, strlen( $path ) );
+	}
+
+	private static function layer_url( string $url ): string {
+		if ( ! self::layered() ) {
+			return $url;
+		}
+		$base = plugins_url( '/', ROOSTER_LMS_FILE );
+		$path = (string) strtok( $url, '?' );
+		if ( ! str_starts_with( set_url_scheme( $path ), set_url_scheme( $base ) ) ) {
+			return $url;
+		}
+		$twin = self::layer_file( ROOSTER_LMS_DIR . substr( set_url_scheme( $path ), strlen( set_url_scheme( $base ) ) ) );
+		return '' === $twin ? $url : substr( $path, 0, -strlen( basename( $path ) ) ) . basename( $twin ) . substr( $url, strlen( $path ) );
+	}
+
+	public static function layer_paths(): void {
+		if ( ! self::layered() ) {
+			return;
+		}
+		$styles = wp_styles();
+		foreach ( array_keys( $styles->registered ) as $handle ) {
+			if ( ! str_starts_with( (string) $handle, 'rooster-lms' ) ) {
+				continue;
+			}
+			$path = $styles->get_data( (string) $handle, 'path' );
+			$twin = is_string( $path ) && '' !== $path ? self::layer_file( $path ) : '';
+			if ( '' !== $twin ) {
+				$styles->add_data( (string) $handle, 'path', $twin );
+			}
+		}
 	}
 
 	public static function file_version( $src ) {
@@ -215,6 +299,10 @@ final class Assets {
 		}
 		$rel  = substr( set_url_scheme( $path ), strlen( set_url_scheme( $base ) ) );
 		$twin = self::min( $rel );
+		$layer = self::layered() ? self::layer_file( ROOSTER_LMS_DIR . $twin ) : '';
+		if ( '' !== $layer ) {
+			$twin = substr( $layer, strlen( ROOSTER_LMS_DIR ) );
+		}
 		if ( $twin !== $rel ) {
 			$src = substr( $path, 0, -strlen( $rel ) ) . $twin . substr( $src, strlen( $path ) );
 			$rel = $twin;
@@ -508,6 +596,7 @@ final class Assets {
 		self::$boot       = false;
 		self::$select_now = false;
 		self::$account    = false;
+		self::$layered    = null;
 	}
 
 	public static function boot_data(): array {
@@ -670,7 +759,7 @@ final class Assets {
 	public static function review_href(): string {
 		self::ensure_registered();
 		$style = wp_styles()->registered[ self::REVIEW ] ?? null;
-		return $style ? (string) add_query_arg( 'ver', (string) $style->ver, (string) $style->src ) : '';
+		return $style ? self::layer_url( (string) add_query_arg( 'ver', (string) $style->ver, (string) $style->src ) ) : '';
 	}
 
 	public static function enqueue_quiz_report(): void {
@@ -939,6 +1028,11 @@ final class Assets {
 		wp_enqueue_script( self::TIP );
 		if ( is_admin() ) {
 			wp_enqueue_style( self::UI_TIP );
+		} elseif ( self::layered() && ! wp_scripts()->get_data( self::TIP, 'before' ) ) {
+			$style = wp_styles()->registered[ self::UI_TIP ] ?? null;
+			if ( $style ) {
+				wp_add_inline_script( self::TIP, 'window.roosterLmsTipCss=' . wp_json_encode( self::layer_url( (string) add_query_arg( 'ver', (string) $style->ver, (string) $style->src ) ) ) . ';', 'before' );
+			}
 		}
 	}
 

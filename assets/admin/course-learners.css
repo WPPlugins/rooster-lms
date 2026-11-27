@@ -18,6 +18,8 @@
 	width: 32px;
 	height: 32px;
 	border-radius: 50%;
+	/* The initials' size, where the kit's own avatar rule is not loaded (a chrome screen): UI\Avatar::placeholder(). */
+	font-size: var(--rooster-lms-avatar-font, 13px);
 }
 
 .rooster-lms-course-learners__facts {

@@ -18,6 +18,9 @@ export { InlineEditor };
 /** Every column (the default of a row without `cols`). */
 const ALL_COLUMNS = COLUMNS.map( ( [ key ] ) => key );
 
+// A seat pool's tone as the vocabulary of states says it (rule 3: places); any other tone has seats available.
+const POOL_STATUS = { warn: 'few', full: 'full' };
+
 /**
  * Initials of a display name ("Maria P." → "MP").
  *
@@ -191,8 +194,11 @@ function Row( props ) {
 	if ( selected ) {
 		classes.push( 'is-selected' );
 	}
+	// What the row's script did (the vocabulary of states, rule 2): dragged, or its save failed.
+	let rowState;
 	if ( dragged ) {
 		classes.push( 'is-dragged' );
+		rowState = 'dragging';
 	}
 	if ( cut ) {
 		classes.push( 'is-cut' );
@@ -205,6 +211,7 @@ function Row( props ) {
 	}
 	if ( error ) {
 		classes.push( 'has-error' );
+		rowState = rowState || 'failed';
 	}
 
 	const cellProps = ( index, extra = {} ) => ( {
@@ -237,6 +244,8 @@ function Row( props ) {
 		<div
 			role="row"
 			className={ classes.join( ' ' ) }
+			data-state={ rowState }
+			aria-busy={ pending ? 'true' : undefined }
 			data-node={ String( unit.id ) }
 			aria-level={ row.level }
 			aria-setsize={ row.setSize }
@@ -395,6 +404,9 @@ function Row( props ) {
 								className={
 									'rl-ob-pool is-' + ( tone || 'ok' )
 								}
+								data-status={
+									POOL_STATUS[ tone ] || 'available'
+								}
 							>
 								{ formatCount( used || 0 ) +
 									' / ' +
@@ -489,6 +501,7 @@ function Row( props ) {
 					{ null !== limit && undefined !== limit ? (
 						<span
 							className={ 'rl-ob-pool is-' + ( tone || 'ok' ) }
+							data-status={ POOL_STATUS[ tone ] || 'available' }
 							title={ sprintf(
 								/* translators: 1: seats used, 2: seats in the pool. */
 								__( '%1$s of %2$s seats used', 'rooster-lms' ),

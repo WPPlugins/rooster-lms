@@ -201,6 +201,17 @@
 		if ( state !== item.state ) {
 			item.state = state;
 			el.setAttribute( 'data-state', state );
+			// Beside it, the vocabulary's status word or view where it names one.
+			for ( const [ name, words ] of [
+				[ 'data-status', [ 'upcoming', 'ended', 'cancelled' ] ],
+				[ 'data-view', [ 'open', 'running', 'unscheduled' ] ],
+			] ) {
+				if ( words.includes( state ) ) {
+					el.setAttribute( name, state );
+				} else {
+					el.removeAttribute( name );
+				}
+			}
 			el.querySelectorAll( '[data-rl-live-join]' ).forEach( ( a ) =>
 				toggleJoin( a, state === 'open' || state === 'running' )
 			);

@@ -167,6 +167,12 @@ export function namesOf( root ) {
 function setDirty( root, dirty ) {
 	configOf( root ).dirty = dirty;
 	root.classList.toggle( 'is-dirty', dirty );
+	// The vocabulary's rule 2: edited and not saved yet.
+	if ( dirty ) {
+		root.setAttribute( 'data-state', 'changed' );
+	} else {
+		root.removeAttribute( 'data-state' );
+	}
 }
 
 /**
@@ -754,6 +760,7 @@ export function mount( root ) {
 		}
 		dragged = handle.closest( 'li[data-key]' );
 		dragged.classList.add( 'is-dragging' );
+		dragged.setAttribute( 'data-state', 'dragging' );
 		if ( event.dataTransfer ) {
 			event.dataTransfer.effectAllowed = 'move';
 			event.dataTransfer.setData(
@@ -784,6 +791,7 @@ export function mount( root ) {
 	root.addEventListener( 'dragend', () => {
 		if ( dragged ) {
 			dragged.classList.remove( 'is-dragging' );
+			dragged.removeAttribute( 'data-state' );
 			dragged = null;
 			setDirty( root, true );
 		}

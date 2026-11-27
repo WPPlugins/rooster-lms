@@ -134,7 +134,7 @@ final class OrgDashboard {
 		}
 		$items = '';
 		foreach ( $steps as $key => $step ) {
-			$items .= '<li class="rooster-lms-org-dashboard__setup-step' . ( $step[1] ? ' is-done' : '' ) . '" data-step="' . esc_attr( $key ) . '">'
+			$items .= '<li class="rooster-lms-org-dashboard__setup-step' . ( $step[1] ? ' is-done' : '' ) . '"' . ( $step[1] ? ' data-status="completed"' : '' ) . ' data-step="' . esc_attr( $key ) . '">'
 				. Ui::badge( $step[1] ? __( 'Done', 'rooster-lms' ) : __( 'To do', 'rooster-lms' ), $step[1] ? 'success sm' : 'secondary sm' )
 				. ' <span>' . esc_html( $step[0] ) . '</span></li>';
 		}
@@ -162,8 +162,7 @@ final class OrgDashboard {
 		OrgView::enqueue_store();
 		$archived = OrgStatus::ARCHIVED === $ctx->org->status;
 		$html    .= '<section class="rooster-lms-card rooster-lms-org-dashboard__settings"><div class="rooster-lms-card__body">'
-			. '<label class="rooster-lms-check"><input type="checkbox" name="instructor_reports" value="1"' . checked( $ctx->org->settings->instructor_reports, true, false ) . ' data-wp-on--change="actions.saveInstructorReports"> '
-			. esc_html__( 'Instructors of this organisation also see the dashboard and the progress report', 'rooster-lms' ) . '</label></div></section>';
+			. \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="instructor_reports" value="1"' . checked( $ctx->org->settings->instructor_reports, true, false ) . ' data-wp-on--change="actions.saveInstructorReports">', esc_html__( 'Instructors of this organisation also see the dashboard and the progress report', 'rooster-lms' ), array( 'markup' => 'lms' ) ) . '</div></section>';
 		$html    .= '<section class="rooster-lms-card rooster-lms-org-dashboard__danger" aria-labelledby="rooster-lms-danger-title"><div class="rooster-lms-card__header"><h3 class="rooster-lms-card__title" id="rooster-lms-danger-title">' . esc_html__( 'Danger zone', 'rooster-lms' ) . '</h3></div><div class="rooster-lms-card__body">'
 			. '<p>' . esc_html__( 'Archiving closes the portal to the organisation\'s managers and keeps everything; it can be undone. Dissolving ends every membership, takes back the organisation\'s courses and archives it; it can also delete the learner accounts that belong to no other organisation.', 'rooster-lms' ) . '</p>'
 			. '<p class="rooster-lms-org-dashboard__danger-actions">'
@@ -175,7 +174,7 @@ final class OrgDashboard {
 			'rooster-lms-org-dissolve',
 			__( 'Dissolve the organisation', 'rooster-lms' ),
 			'<ul class="rooster-lms-org-dashboard__summary"><template data-wp-each--line="context.dissolve.lines" data-wp-each-key="context.line.key"><li data-wp-text="context.line.text"></li></template></ul>'
-				. ( \RoosterLMS\Orgs\DeletableAccounts::allowed( \RoosterLMS\Domain\Actor::admin( get_current_user_id() ) ) ? '<p class="rooster-lms-field"><label class="rooster-lms-check"><input type="checkbox" name="delete_accounts" value="1" data-wp-on--change="actions.toggleDeleteAccounts"> ' . esc_html__( 'Also delete the learner accounts that belong to no other organisation', 'rooster-lms' ) . '</label></p>' : '' ),
+				. ( \RoosterLMS\Orgs\DeletableAccounts::allowed( \RoosterLMS\Domain\Actor::admin( get_current_user_id() ) ) ? '<p class="rooster-lms-field">' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="delete_accounts" value="1" data-wp-on--change="actions.toggleDeleteAccounts">', esc_html__( 'Also delete the learner accounts that belong to no other organisation', 'rooster-lms' ), array( 'markup' => 'lms' ) ) . '</p>' : '' ),
 			__( 'Dissolve', 'rooster-lms' ),
 			'destructive',
 			'actions.dissolveOrg',

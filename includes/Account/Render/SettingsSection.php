@@ -86,8 +86,7 @@ final class SettingsSection {
 
 	private static function layout_form( int $user_id ): string {
 		$width  = \RoosterLMS\UI\PortalWidth::of( $user_id );
-		$fields = '<p class="rooster-lms-field"><label class="rooster-lms-check"><input type="checkbox" name="portal_full" value="1"' . checked( $width['full'], true, false ) . '> '
-			. esc_html__( 'Full width: the portal uses the whole width of the window', 'rooster-lms' ) . '</label></p>'
+		$fields = '<p class="rooster-lms-field">' . \RoosterLMS\UI\Ui::check( '<input type="checkbox" name="portal_full" value="1"' . checked( $width['full'], true, false ) . '>', esc_html__( 'Full width: the portal uses the whole width of the window', 'rooster-lms' ), array( 'markup' => 'lms' ) ) . '</p>'
 			. self::field( 'portal_pad', __( 'Space on the left and on the right (pixels)', 'rooster-lms' ), (string) $width['pad'], 'number', ' min="0" max="' . \RoosterLMS\UI\PortalWidth::PAD_MAX . '" step="4" inputmode="numeric"', __( 'Used while the portal is full width.', 'rooster-lms' ) );
 		return self::form( 'me/layout', 'PATCH', $fields, __( 'Save layout', 'rooster-lms' ) );
 	}

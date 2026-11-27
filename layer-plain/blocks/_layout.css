@@ -1,0 +1,8 @@
+/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
+ * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
+ * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
+ * The blocks' shared base (src/blocks/shared/_layout.scss), appended to every block sheet that carries it: the block
+ * library's ol, ul box-sizing (0,0,1). Its max-width: 100% (no overflow on phones) gives way to WordPress's constrained
+ * layout's content size (0,1,0), the width of the page's other content: before the layer, the sheets' print order decided.
+ */
+.rooster-lms :is(ul,ol){box-sizing:revert-layer}

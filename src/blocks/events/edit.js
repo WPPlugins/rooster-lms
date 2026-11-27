@@ -323,10 +323,15 @@ export default function Edit( { attributes, setAttributes } ) {
 									'rooster-lms'
 								),
 							},
+							{
+								// One event a fold, one open at a time (Katsushika's masterclasses).
+								value: 'accordion',
+								label: __( 'Accordion', 'rooster-lms' ),
+							},
 						] }
 						onChange={ set( 'cardStyle' ) }
 					/>
-					{ /* The extras: unset, a card shows them and a row does not (Events::attributes()). */ }
+					{ /* The extras: unset, a card shows them and a row or a fold does not (Events::attributes()). */ }
 					{ [
 						[
 							'showImage',
@@ -371,7 +376,8 @@ export default function Edit( { attributes, setAttributes } ) {
 							checked={
 								typeof value === 'boolean'
 									? value
-									: 'rows' !== cardStyle
+									: 'rows' !== cardStyle &&
+									  'accordion' !== cardStyle
 							}
 							onChange={ set( key ) }
 						/>

@@ -121,7 +121,7 @@ final class QuizTry {
 		/* translators: %s: a score in percent, e.g. 80%. */
 		$h .= '<p class="rooster-lms-review__summary">' . esc_html( sprintf( __( 'Score: %s', 'rooster-lms' ), \RoosterLMS\Grades\GradeScales::with_letter( Format::percent( (int) round( $totals['score_pct'] ) ), Services::grade_scales()->letter_for( $unit, $item->course_id, (float) $totals['score_pct'] ) ) ) );
 		if ( QuizResult::NONE !== $result ) {
-			$h .= ' <span class="rooster-lms-review__result" data-result="' . esc_attr( $result->slug() ) . '">' . esc_html( $result->label() ) . '</span>';
+			$h .= ' <span class="rooster-lms-review__result" data-result="' . esc_attr( $result->slug() ) . '"' . \RoosterLMS\UI\States::status_beside( $result->slug() ) . '>' . esc_html( $result->label() ) . '</span>';
 		}
 		$h .= '</p>';
 		if ( $pending ) {

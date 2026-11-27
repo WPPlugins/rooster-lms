@@ -50,6 +50,8 @@ function tick() {
 		if ( now >= end ) {
 			chip.hidden = true;
 			chip.setAttribute( 'data-state', 'ended' );
+			chip.setAttribute( 'data-status', 'ended' );
+			chip.removeAttribute( 'data-view' );
 			continue;
 		}
 		const running = now >= start;
@@ -63,6 +65,15 @@ function tick() {
 			words.textContent = text;
 		}
 		chip.setAttribute( 'data-state', running ? 'running' : 'upcoming' );
+		// The status word beside it (the vocabulary's rule 3): upcoming; «running» is not one of its words.
+		// «running» is a view (data-view).
+		if ( running ) {
+			chip.removeAttribute( 'data-status' );
+			chip.setAttribute( 'data-view', 'running' );
+		} else {
+			chip.setAttribute( 'data-status', 'upcoming' );
+			chip.removeAttribute( 'data-view' );
+		}
 	}
 }
 

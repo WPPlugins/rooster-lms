@@ -2,8 +2,21 @@
  * Front-end script module of the register form: posts the form to R113 (POST /rooster-lms/v1/register) and shows
  * the answer in place (field errors under their fields, the outcome above the button); a redirect answer opens the
  * next page. Without this script the form posts to admin-post.php and the page shows the outcome.
+ *
+ * What happened is said to a look's own script (the block fixes' second round, 27 Nov 2026), as bubbling events on
+ * the block's root (.rooster-lms-register; the popup's form has the same root), nothing personal in them:
+ * - rooster-lms:register:sent {next}: the server took the registration (next done: the answer shows in place;
+ *   redirect: the next page opens after the event);
+ * - rooster-lms:register:refused {reason, fields, code}: the form (reason fields: a required field left empty) or the
+ *   server (reason server, its error code) refused it; fields the names of the fields refused.
  */
 import { fieldErrors, outcome, requiredErrors } from './helpers';
+
+function announce( form, name, detail ) {
+	( form.closest( '.rooster-lms-register' ) || form ).dispatchEvent(
+		new window.CustomEvent( name, { bubbles: true, detail } )
+	);
+}
 
 function showErrors( form, errors ) {
 	form.querySelectorAll( '[data-rl-error]' ).forEach( ( el ) => {
@@ -68,6 +81,11 @@ async function submit( event ) {
 	);
 	if ( Object.keys( empty ).length > 0 ) {
 		showErrors( form, empty );
+		announce( form, 'rooster-lms:register:refused', {
+			reason: 'fields',
+			fields: Object.keys( empty ),
+			code: '',
+		} );
 		if ( ! form.querySelector( '[aria-invalid="true"]' ) ) {
 			// A required field without a place for its message (an add-on's): the words above the button.
 			showStatus( form, form.getAttribute( 'data-rl-required' ), false );
@@ -97,7 +115,17 @@ async function submit( event ) {
 		body = {};
 	}
 	const result = outcome( ok, body );
-	showErrors( form, ok ? {} : fieldErrors( body ) );
+	const refusedFields = ok ? {} : fieldErrors( body );
+	showErrors( form, refusedFields );
+	if ( result.kind === 'error' ) {
+		announce( form, 'rooster-lms:register:refused', {
+			reason: 'server',
+			fields: Object.keys( refusedFields ),
+			code: body && typeof body.code === 'string' ? body.code : '',
+		} );
+	} else {
+		announce( form, 'rooster-lms:register:sent', { next: result.kind } );
+	}
 	if ( result.kind === 'redirect' ) {
 		window.location.assign( result.url );
 		return;

@@ -71,11 +71,17 @@
 		const extra = form.querySelector(
 			'.rooster-lms-account-page__when-email'
 		);
-		function say( text, ok ) {
+		function say( text, ok, outcome ) {
 			if ( msg ) {
 				msg.textContent = text;
 				msg.classList.toggle( 'is-error', ! ok );
 				msg.classList.toggle( 'is-ok', !! ok );
+				// What happened (the vocabulary of states, rule 2): done, refused or failed; none while it saves.
+				if ( outcome ) {
+					msg.setAttribute( 'data-state', outcome );
+				} else {
+					msg.removeAttribute( 'data-state' );
+				}
 			}
 		}
 		if ( email && extra ) {
@@ -144,10 +150,14 @@
 						submit.disabled = false;
 					}
 					if ( ! response.ok ) {
-						say( ( data && data.message ) || L10N.failed, false );
+						say(
+							( data && data.message ) || L10N.failed,
+							false,
+							'refused'
+						);
 						return data;
 					}
-					say( ( data && data.message ) || L10N.saved, true );
+					say( ( data && data.message ) || L10N.saved, true, 'done' );
 					if ( form.hasAttribute( 'data-rl-clear' ) ) {
 						form.reset();
 					}
@@ -160,7 +170,7 @@
 					if ( submit ) {
 						submit.disabled = false;
 					}
-					say( L10N.failed, false );
+					say( L10N.failed, false, 'failed' );
 					return null;
 				} );
 		}
@@ -176,6 +186,7 @@
 	 */
 	function initPage( el ) {
 		el.classList.add( 'is-js' );
+		el.setAttribute( 'data-ready', '' );
 		const toggle = el.querySelector(
 			'.rooster-lms-account-page__nav-toggle'
 		);
@@ -273,6 +284,7 @@
 				return;
 			}
 			el.setAttribute( 'data-rl-ready', '' );
+			el.setAttribute( 'data-ready', '' );
 			initPage( el );
 		} );
 	}

@@ -38,7 +38,7 @@ final class ReviewExtras {
 		$status = ReportStatus::tryFrom( (int) $report['status'] ) ?? ReportStatus::OPEN;
 		$reason = ReportReason::tryFrom( (int) $report['reason'] ) ?? ReportReason::OTHER;
 		/* translators: 1: the reason picked, 2: the report's status (Open, Answered, Closed). */
-		$h = '<p class="rooster-lms-report__status" role="status" data-status="' . esc_attr( $status->slug() ) . '">' . esc_html( sprintf( __( 'You reported: %1$s · %2$s', 'rooster-lms' ), $reason->label(), $status->label() ) ) . '</p>';
+		$h = '<p class="rooster-lms-report__status" role="status" data-status="' . esc_attr( \RoosterLMS\UI\States::word( $status->slug() ) ) . '">' . esc_html( sprintf( __( 'You reported: %1$s · %2$s', 'rooster-lms' ), $reason->label(), $status->label() ) ) . '</p>';
 		if ( '' !== (string) ( $report['reply'] ?? '' ) ) {
 			$h .= '<div class="rooster-lms-report__reply"><span class="rooster-lms-review__mark">' . esc_html__( 'Reply from staff:', 'rooster-lms' ) . '</span> ' . nl2br( esc_html( (string) $report['reply'] ) ) . '</div>';
 		}

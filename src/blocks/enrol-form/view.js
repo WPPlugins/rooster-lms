@@ -10,6 +10,11 @@
  * - FB12: the button says at once that it is working (aria-busy) and a second press does nothing while the next page
  *   loads; a page restored from the back-forward cache is ready again.
  * - The answer's argument (?rl_enrol=) leaves the address once its words are on the page.
+ * - What happened is said to a look's own script (the block fixes' second round, 27 Nov 2026), as bubbling events on
+ *   the block's root (.rooster-lms-enrol-form), nothing personal in them: rooster-lms:enrol:sent {course, free} as
+ *   the form leaves for the server (its answer is the next page), rooster-lms:enrol:refused {fields} when a field
+ *   stops it here (the names of the fields refused). A refusal the server prints is in the page's markup
+ *   (aria-invalid), not announced: a listener added after this script would miss an event at load.
  */
 const FORMS = 'form[data-rl-enrol]';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -107,6 +112,12 @@ function pick( form, wanted ) {
 	}
 }
 
+function announce( form, name, detail ) {
+	( form.closest( '.rooster-lms-enrol-form' ) || form ).dispatchEvent(
+		new window.CustomEvent( name, { bubbles: true, detail } )
+	);
+}
+
 function bind( form ) {
 	const list = select( form );
 	if ( list ) {
@@ -136,8 +147,21 @@ function bind( form ) {
 		if ( first ) {
 			event.preventDefault();
 			first.focus();
+			announce( form, 'rooster-lms:enrol:refused', {
+				fields: fields( form )
+					.filter(
+						( field ) =>
+							field.getAttribute( 'aria-invalid' ) === 'true'
+					)
+					.map( ( field ) => field.name ),
+			} );
 			return;
 		}
+		const course = form.querySelector( '[name="course"]' );
+		announce( form, 'rooster-lms:enrol:sent', {
+			course: course ? Number( course.value ) || 0 : 0,
+			free: form.getAttribute( 'data-free' ) === '1',
+		} );
 		form.setAttribute( 'aria-busy', 'true' );
 		const button = form.querySelector( 'button[type="submit"]' );
 		if ( button ) {

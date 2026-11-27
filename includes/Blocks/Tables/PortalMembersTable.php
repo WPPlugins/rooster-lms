@@ -604,7 +604,7 @@ final class PortalMembersTable extends PortalTable implements TableSource {
 		$location = $multi ? (int) ( ! empty( $row->units[0]['primary'] ) ? $row->units[0]['id'] : 0 ) : $row->location_id;
 		$data     = ' data-user="' . esc_attr( (string) $m->user_id ) . '" data-name="' . esc_attr( $row->display_name ) . '"'
 			. ' data-job-role="' . esc_attr( (string) $row->job_role_id ) . '" data-location="' . esc_attr( (string) $location ) . '"'
-			. ' data-status="' . esc_attr( $m->status->slug() ) . '" data-active-until="' . esc_attr( (string) $row->active_until ) . '"'
+			. ' data-status="' . esc_attr( \RoosterLMS\UI\States::word( $m->status->slug() ) ) . '" data-active-until="' . esc_attr( (string) $row->active_until ) . '"'
 			. ' data-roles="' . esc_attr( implode( ',', $slugs ) ) . '"'
 			. ( $multi ? self::units_data( $row ) : '' );
 		if ( $editable ) {

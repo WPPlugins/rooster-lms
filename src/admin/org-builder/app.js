@@ -2564,6 +2564,7 @@ export function Builder( { boot, adapter, initial } ) {
 					( archivedView ? ' is-archived' : '' ) +
 					( coarse ? ' is-coarse' : '' )
 				}
+				data-status={ archivedView ? 'archived' : undefined }
 				dir={ rtl ? 'rtl' : undefined }
 			>
 				<SLOTS.Topbar api={ api } />
