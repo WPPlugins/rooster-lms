@@ -196,9 +196,9 @@
 			"twin_sha256": "1c0d2ea2edb9fa332e6c505b14fd772c83cae2195af66a29fa83853c300c0723"
 		},
 		"assets/ui/lesson-layout.css": {
-			"sha256": "c884ba870352576ddd3c1d22b94c710422b132fa6223da835f32a254a37d3a7f",
+			"sha256": "297364e462bd61a9f307beea947e46b87244d86a23713c2a300780e766d0ccc5",
 			"twin": "assets/ui/lesson-layout.min.css",
-			"twin_sha256": "337939f2d7f66a74e62d4f7fac1bb5e7ca03c23a240f193b249f3a79fa3838d4"
+			"twin_sha256": "5542cd23055872464ecb6cfac19ba3c56390ba3baec2d7e27b3f6bef9fd4709d"
 		},
 		"assets/ui/live-chip.js": {
 			"sha256": "3368e95d064760147a4fe37bc5803ca4f7a29dbdd8abcdbe5c6dc6a0aced0fc3",

@@ -1,6 +1,0 @@
-/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
- * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
- * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
- * The theme's primary button against WordPress's button element (0,1,0) and links (0,0,1; :hover 0,1,0).
- */
-body :where(html[data-rooster-design=theme] .rooster-lms .rooster-lms-button:is(.rooster-lms-button--primary,.wp-element-button):not(.rooster-lms-button--ghost,.rooster-lms-button--secondary,.rooster-lms-button--outline)).rooster-lms-button{background-color:revert-layer;border-radius:revert-layer;border-width:revert-layer;color:revert-layer;font-size:revert-layer;font-weight:revert-layer}

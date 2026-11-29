@@ -150,7 +150,7 @@ final class QuestionWidgets {
 			'params'  => $built['params'],
 			'map'     => $built['map'],
 		);
-		$html = '<div class="rooster-lms-quiz__widget" data-rl-widget="' . esc_attr( (string) wp_json_encode( $spec, Text::JSON_FLAGS ) ) . '">'
+		$html = '<div class="rooster-lms-quiz__widget" data-rl-widget="' . esc_attr( (string) wp_json_encode( $spec, Text::JSON_FLAGS ) ) . '"' . Stage::attributes( $spec['id'] ) . '>'
 			. '<div class="h5p-content" data-content-id="' . esc_attr( $spec['id'] ) . '"></div>'
 			. '<div class="' . self::FIELDS . '" hidden>' . self::fields( $field, $value, $built['map'] ) . '</div>'
 			. '</div>';

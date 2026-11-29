@@ -137,7 +137,13 @@
 }
 
 :is(.rooster-lesson__columns, .rooster-course__columns).rooster-lms-dock > .wp-block-column {
-	flex-basis: auto !important;
 	min-width: 0;
 	margin: 0;
+}
+
+/* A guard (Part D, the owner's «Block settings in the editor», 27 Nov 2026): a column's own width, the flex-basis the
+   editor writes in its style attribute, is set aside for the dock, unless the owner chose that their block settings
+   always win (data-rooster-blocks-own on <html>, printed by the theme or by Rooster One). */
+:where(html:not([data-rooster-blocks-own])) :is(.rooster-lesson__columns, .rooster-course__columns).rooster-lms-dock > .wp-block-column {
+	flex-basis: auto !important;
 }

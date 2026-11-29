@@ -209,7 +209,7 @@ final class Assets {
 		return add_query_arg( 'ver', self::ver( substr( $rel, strlen( 'assets/ui/' ) ) ), plugins_url( $rel, ROOSTER_LMS_FILE ) );
 	}
 
-	public const LAYER_ORDER = '@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;';
+	public const LAYER_ORDER = '@layer rooster.reset, rooster.tokens, rooster.wp, rooster.vendor, rooster.theme, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand, rooster.editor, rooster.look;';
 
 	private static ?bool $layered = null;
 

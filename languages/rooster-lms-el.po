@@ -570,7 +570,7 @@ msgstr "Οι εκπαιδευόμενοι διατηρούν την πρόοδό
 msgid "Confirm and save"
 msgstr "Επιβεβαίωση και αποθήκευση"
 
-#: includes/Admin/Confirmation.php:131 includes/Admin/CourseLearners/CourseLearnersPage.php:855 includes/Admin/Courses/CoursesPage.php:496 includes/Admin/Home/TrialCard.php:236 includes/Admin/Home/TrialCard.php:241 includes/Admin/Lessons/LessonsPage.php:470 includes/Admin/Lessons/LessonsPage.php:810 includes/Admin/Lessons/LessonsPage.php:835 includes/Admin/Lessons/LessonsPage.php:945 includes/Admin/LivePage.php:2132 includes/Admin/OrgDeletePage.php:160 includes/Admin/Persons/PersonsPage.php:557 includes/Admin/Plans/OrgPlanTab.php:277 includes/Admin/Plans/PlansPage.php:798 includes/Admin/Plans/PlansPage.php:842 includes/Admin/Plans/PlansPage.php:843 includes/Admin/Questions/ImportScreen.php:255 includes/Admin/Structure/LevelsEditor.php:593 includes/Admin/Tables/LiveSessionsTable.php:489 includes/Blocks/Interactivity.php:229 includes/Blocks/OrgView.php:103 includes/Blocks/OrgView.php:136 includes/Blocks/Render/OrgAssessments.php:754 includes/Blocks/Render/OrgAssessments.php:878 includes/Blocks/Render/OrgMembers.php:606 includes/Blocks/Render/OrgRegistrationFields.php:751 includes/Blocks/Render/OrgRegistrationFields.php:778 includes/Blocks/Tables/AccountEnrolRequestsTable.php:351 includes/Earlier/TellForm.php:92 includes/H5P/Player.php:830 includes/Invitations/Panel.php:318 includes/Learn/QaView.php:506 includes/Live/Lesson/LessonView.php:749 includes/UI/Assets.php:1164 includes/UI/Assets.php:1226 includes/UI/DataTable.php:750 includes/UI/TreeTable.php:538 includes/UI/Ui.php:743 lib/rooster-admin/includes/Board.php:1428 lib/rooster-admin/includes/Chrome.php:1197 lib/rooster-admin/includes/Feedback.php:175 lib/rooster-admin/includes/Ui.php:1874 lib/rooster-admin/includes/Ui.php:2028 build/admin/course-builder-curriculum.js:3 build/admin/course-builder-faq.js:5 build/admin/course-builder-faq.js:11 build/admin/course-builder-kind-h5p.js:2 build/admin/course-builder-materials.js:2 build/admin/course-builder-moderation.js:11 build/admin/course-builder-questions.js:2 build/admin/course-builder-questions.js:5 build/admin/course-builder-sequencing.js:3 build/admin/course-builder-settings-access.js:4 build/admin/curriculum.js:4 build/admin/curriculum.js:11 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-courses.js:1 build/admin/org-builder-invite.js:4 build/admin/org-builder-mapping.js:2 build/admin/org-builder-move-to.js:3 build/admin/org-builder-paste.js:2 build/admin/org-builder-prompt.js:1 build/admin/org-builder-template-gallery.js:1 build/admin/org-builder-ui.js:27 build/admin/persons-builder.js:16 build/admin/persons.js:7 build/admin/questions-metadata.js:4 build/admin/questions.js:21 build/admin/questions.js:27 build/blocks/question/index.js:30 build/blocks/question/index.js:39 build/blocks/question/index.js:44
+#: includes/Admin/Confirmation.php:131 includes/Admin/CourseLearners/CourseLearnersPage.php:855 includes/Admin/Courses/CoursesPage.php:496 includes/Admin/Home/TrialCard.php:236 includes/Admin/Home/TrialCard.php:241 includes/Admin/Lessons/LessonsPage.php:470 includes/Admin/Lessons/LessonsPage.php:810 includes/Admin/Lessons/LessonsPage.php:835 includes/Admin/Lessons/LessonsPage.php:945 includes/Admin/LivePage.php:2132 includes/Admin/OrgDeletePage.php:160 includes/Admin/Persons/PersonsPage.php:557 includes/Admin/Plans/OrgPlanTab.php:277 includes/Admin/Plans/PlansPage.php:798 includes/Admin/Plans/PlansPage.php:842 includes/Admin/Plans/PlansPage.php:843 includes/Admin/Questions/ImportScreen.php:255 includes/Admin/Structure/LevelsEditor.php:593 includes/Admin/Tables/LiveSessionsTable.php:489 includes/Blocks/Interactivity.php:229 includes/Blocks/OrgView.php:103 includes/Blocks/OrgView.php:136 includes/Blocks/Render/OrgAssessments.php:754 includes/Blocks/Render/OrgAssessments.php:878 includes/Blocks/Render/OrgMembers.php:606 includes/Blocks/Render/OrgRegistrationFields.php:751 includes/Blocks/Render/OrgRegistrationFields.php:778 includes/Blocks/Tables/AccountEnrolRequestsTable.php:351 includes/Earlier/TellForm.php:92 includes/H5P/Player.php:916 includes/Invitations/Panel.php:318 includes/Learn/QaView.php:506 includes/Live/Lesson/LessonView.php:749 includes/UI/Assets.php:1166 includes/UI/Assets.php:1228 includes/UI/DataTable.php:750 includes/UI/TreeTable.php:538 includes/UI/Ui.php:743 lib/rooster-admin/includes/Board.php:1428 lib/rooster-admin/includes/Chrome.php:1197 lib/rooster-admin/includes/Feedback.php:175 lib/rooster-admin/includes/Ui.php:1874 lib/rooster-admin/includes/Ui.php:2028 build/admin/course-builder-curriculum.js:3 build/admin/course-builder-faq.js:5 build/admin/course-builder-faq.js:11 build/admin/course-builder-kind-h5p.js:2 build/admin/course-builder-materials.js:2 build/admin/course-builder-moderation.js:11 build/admin/course-builder-questions.js:2 build/admin/course-builder-questions.js:5 build/admin/course-builder-sequencing.js:3 build/admin/course-builder-settings-access.js:4 build/admin/curriculum.js:4 build/admin/curriculum.js:11 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-courses.js:1 build/admin/org-builder-invite.js:4 build/admin/org-builder-mapping.js:2 build/admin/org-builder-move-to.js:3 build/admin/org-builder-paste.js:2 build/admin/org-builder-prompt.js:1 build/admin/org-builder-template-gallery.js:1 build/admin/org-builder-ui.js:27 build/admin/persons-builder.js:16 build/admin/persons.js:7 build/admin/questions-metadata.js:4 build/admin/questions.js:21 build/admin/questions.js:27 build/blocks/question/index.js:30 build/blocks/question/index.js:39 build/blocks/question/index.js:44
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -844,7 +844,7 @@ msgstr "Θέση κεφαλαίου"
 msgid "Remove section (its lessons stay, without a section)"
 msgstr "Αφαίρεση κεφαλαίου (οι ενότητές του παραμένουν, χωρίς κεφάλαιο)"
 
-#: includes/Account/AccountModule.php:149 includes/Account/Render/Announcements.php:182 includes/Admin/Courses/CoursesPage.php:486 includes/Admin/Courses/CoursesTree.php:130 includes/Admin/CurriculumMetaBox.php:1441 includes/Admin/FeedbackFormsPage.php:351 includes/Admin/Lessons/LessonsPage.php:215 includes/Admin/Lessons/LessonsPage.php:842 includes/Admin/Lessons/LessonsPage.php:980 includes/Admin/LivePage.php:1076 includes/Admin/Persons/PersonPage.php:576 includes/Admin/Tables/LiveSessionsTable.php:154 includes/Blocks/Render/CourseGrid.php:1063 includes/Categories/CourseOrder.php:50 includes/Community/Privacy.php:91 includes/Elementor/ControlMap.php:327 includes/Elementor/CourseField.php:34 includes/H5P/Player.php:808 includes/Learn/ReviewForm.php:140 includes/Live/Lesson/LessonView.php:522 includes/Messages/Placeholders.php:67 includes/Messages/Placeholders.php:74 includes/Messages/Placeholders.php:131 build/admin/category-tree.js:1 build/admin/course-builder-lesson.js:14 build/admin/course-builder-lesson.js:17 build/admin/course-builder-settings.js:4 build/blocks/catalogue-masthead/index.js:1 build/blocks/course-grid/index.js:2
+#: includes/Account/AccountModule.php:149 includes/Account/Render/Announcements.php:182 includes/Admin/Courses/CoursesPage.php:486 includes/Admin/Courses/CoursesTree.php:130 includes/Admin/CurriculumMetaBox.php:1441 includes/Admin/FeedbackFormsPage.php:351 includes/Admin/Lessons/LessonsPage.php:215 includes/Admin/Lessons/LessonsPage.php:842 includes/Admin/Lessons/LessonsPage.php:980 includes/Admin/LivePage.php:1076 includes/Admin/Persons/PersonPage.php:576 includes/Admin/Tables/LiveSessionsTable.php:154 includes/Blocks/Render/CourseGrid.php:1063 includes/Categories/CourseOrder.php:50 includes/Community/Privacy.php:91 includes/Elementor/ControlMap.php:327 includes/Elementor/CourseField.php:34 includes/H5P/Player.php:894 includes/Learn/ReviewForm.php:140 includes/Live/Lesson/LessonView.php:522 includes/Messages/Placeholders.php:67 includes/Messages/Placeholders.php:74 includes/Messages/Placeholders.php:131 build/admin/category-tree.js:1 build/admin/course-builder-lesson.js:14 build/admin/course-builder-lesson.js:17 build/admin/course-builder-settings.js:4 build/blocks/catalogue-masthead/index.js:1 build/blocks/course-grid/index.js:2
 msgid "Title"
 msgstr "Τίτλος"
 
@@ -852,7 +852,7 @@ msgstr "Τίτλος"
 msgid "Position"
 msgstr "Θέση"
 
-#: includes/Admin/Courses/CourseDuplicator.php:191 includes/Admin/Courses/CoursesPage.php:482 includes/Admin/CurriculumMetaBox.php:1446 includes/Rest/CurriculumController.php:393 build/admin/course-builder-curriculum.js:22 build/admin/course-builder-curriculum.js:29 build/admin/curriculum.js:11
+#: includes/Admin/Courses/CourseDuplicator.php:218 includes/Admin/Courses/CoursesPage.php:482 includes/Admin/CurriculumMetaBox.php:1446 includes/Rest/CurriculumController.php:393 build/admin/course-builder-curriculum.js:22 build/admin/course-builder-curriculum.js:29 build/admin/curriculum.js:11
 msgid "New section"
 msgstr "Νέο κεφάλαιο"
 
@@ -1128,7 +1128,7 @@ msgstr "Πηγές"
 msgid "No import source is available."
 msgstr "Δεν υπάρχει διαθέσιμη πηγή εισαγωγής."
 
-#: includes/Admin/Connections/CertificateDesignBox.php:356 includes/Admin/Home/data/cards/orgs.php:144 includes/Admin/ImportPage.php:827 includes/Admin/ImportPage.php:1022 includes/Admin/OrgWizardPage.php:248 includes/H5P/Admin/SettingsCards.php:390 includes/H5P/Player.php:811 includes/Import/PreviewLabels.php:638 includes/Privacy/UserDataRegistry.php:406 build/admin/course-builder-kind-media.js:1
+#: includes/Admin/Connections/CertificateDesignBox.php:356 includes/Admin/Home/data/cards/orgs.php:144 includes/Admin/ImportPage.php:827 includes/Admin/ImportPage.php:1022 includes/Admin/OrgWizardPage.php:248 includes/H5P/Admin/SettingsCards.php:390 includes/H5P/Player.php:897 includes/Import/PreviewLabels.php:638 includes/Privacy/UserDataRegistry.php:406 build/admin/course-builder-kind-media.js:1
 msgid "Source"
 msgstr "Πηγή"
 
@@ -1480,7 +1480,7 @@ msgstr "Τα πεδία εγγραφής αποθηκεύτηκαν."
 msgid "Organisation settings saved."
 msgstr "Οι ρυθμίσεις του οργανισμού αποθηκεύτηκαν."
 
-#: includes/Admin/Courses/CoursesPage.php:501 includes/Admin/MA/Screen.php:58 includes/Admin/Notices.php:526 includes/Admin/Notices.php:544 includes/Admin/Persons/PersonsNotice.php:118 includes/Blocks/OrgView.php:179 includes/Blocks/Render/GradingQueue.php:211 includes/Blocks/Render/OrgAssessments.php:911 includes/Invitations/Panel.php:265 includes/Messages/CentreView.php:257 includes/Rest/AccountController.php:237 includes/UI/Assets.php:1161 build/admin/skills.js:2
+#: includes/Admin/Courses/CoursesPage.php:501 includes/Admin/MA/Screen.php:58 includes/Admin/Notices.php:526 includes/Admin/Notices.php:544 includes/Admin/Persons/PersonsNotice.php:118 includes/Blocks/OrgView.php:179 includes/Blocks/Render/GradingQueue.php:211 includes/Blocks/Render/OrgAssessments.php:911 includes/Invitations/Panel.php:265 includes/Messages/CentreView.php:257 includes/Rest/AccountController.php:237 includes/UI/Assets.php:1163 build/admin/skills.js:2
 msgid "Saved."
 msgstr "Αποθηκεύτηκε."
 
@@ -3834,7 +3834,7 @@ msgstr "Δεν υπάρχουν δημοσιευμένα μαθήματα."
 msgid "The organisation's catalogue is empty."
 msgstr "Ο κατάλογος του οργανισμού είναι κενός."
 
-#: includes/Blocks/Render/CourseGrid.php:760 includes/UI/Assets.php:1106
+#: includes/Blocks/Render/CourseGrid.php:760 includes/UI/Assets.php:1108
 msgid "Next courses"
 msgstr "Επόμενα μαθήματα"
 
@@ -4454,7 +4454,7 @@ msgstr "Επιλέξτε οργανισμό."
 msgid "You have no organisation to manage."
 msgstr "Δεν έχετε οργανισμό για διαχείριση."
 
-#: includes/Blocks/OrgView.php:102 includes/Community/Waitlist.php:284 includes/Events/Notify.php:417 includes/H5P/Player.php:831 includes/UI/DataTable.php:749 lib/rooster-admin/includes/Chrome.php:1198 lib/rooster-admin/includes/Ui.php:1851
+#: includes/Blocks/OrgView.php:102 includes/Community/Waitlist.php:284 includes/Events/Notify.php:417 includes/H5P/Player.php:917 includes/UI/DataTable.php:749 lib/rooster-admin/includes/Chrome.php:1198 lib/rooster-admin/includes/Ui.php:1851
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
 
@@ -4798,7 +4798,7 @@ msgstr "Ερώτηση %1$s από %2$s"
 msgid "Put the items in the right order."
 msgstr "Βάλτε τα στοιχεία στη σωστή σειρά."
 
-#: includes/Admin/Persons/GroupPage.php:442 includes/Admin/Persons/PersonPage.php:723 includes/Admin/Persons/PersonPage.php:726 includes/Admin/Persons/PersonsPage.php:522 includes/Admin/Persons/PersonsPage.php:538 includes/Admin/Persons/TargetPersons.php:261 includes/Blocks/QuizMarkup.php:339 includes/Blocks/Render/OrgPortal.php:592 includes/Blocks/ZoneMarkup.php:84 includes/Registration/Front/RegisterBlock.php:398 includes/UI/Assets.php:1764 lib/rooster-admin/includes/Chrome.php:1225 lib/rooster-admin/table-engine.php:210 build/admin/course-builder-lesson.js:29 build/admin/course-builder-questions.js:5 build/admin/course-builder-settings.js:9 build/admin/questions.js:25 build/admin/questions.js:27 build/blocks/person-groups/index.js:6 build/blocks/persons/index.js:6 build/blocks/question/index.js:44
+#: includes/Admin/Persons/GroupPage.php:442 includes/Admin/Persons/PersonPage.php:723 includes/Admin/Persons/PersonPage.php:726 includes/Admin/Persons/PersonsPage.php:522 includes/Admin/Persons/PersonsPage.php:538 includes/Admin/Persons/TargetPersons.php:261 includes/Blocks/QuizMarkup.php:339 includes/Blocks/Render/OrgPortal.php:592 includes/Blocks/ZoneMarkup.php:84 includes/Registration/Front/RegisterBlock.php:398 includes/UI/Assets.php:1766 lib/rooster-admin/includes/Chrome.php:1225 lib/rooster-admin/table-engine.php:210 build/admin/course-builder-lesson.js:29 build/admin/course-builder-questions.js:5 build/admin/course-builder-settings.js:9 build/admin/questions.js:25 build/admin/questions.js:27 build/blocks/person-groups/index.js:6 build/blocks/persons/index.js:6 build/blocks/question/index.js:44
 msgid "Choose…"
 msgstr "Επιλέξτε…"
 
@@ -4893,11 +4893,11 @@ msgstr "Δεν υπάρχουν σχετικά μαθήματα."
 msgid "No courses match \"%s\"."
 msgstr "Κανένα μάθημα δεν ταιριάζει με «%s»."
 
-#: includes/Blocks/Render/CourseGrid.php:566 includes/Content/PostTypes.php:56 includes/UI/Assets.php:1098
+#: includes/Blocks/Render/CourseGrid.php:566 includes/Content/PostTypes.php:56 includes/UI/Assets.php:1100
 msgid "No courses found."
 msgstr "Δεν βρέθηκαν μαθήματα."
 
-#: includes/Blocks/Render/CourseGrid.php:759 includes/UI/Assets.php:1105
+#: includes/Blocks/Render/CourseGrid.php:759 includes/UI/Assets.php:1107
 msgid "Previous courses"
 msgstr "Προηγούμενα μαθήματα"
 
@@ -5431,7 +5431,7 @@ msgstr "Προαιρετικό: αναζητήστε εκπαιδευόμενο�
 msgid "Search learners…"
 msgstr "Αναζήτηση εκπαιδευομένων…"
 
-#: includes/Blocks/Render/OrgEnroller.php:219 includes/UI/Assets.php:1763 includes/UI/TreeTable.php:503 lib/rooster-admin/includes/Chrome.php:1224 lib/rooster-admin/includes/Ui.php:2013 lib/rooster-admin/table-engine.php:209
+#: includes/Blocks/Render/OrgEnroller.php:219 includes/UI/Assets.php:1765 includes/UI/TreeTable.php:503 lib/rooster-admin/includes/Chrome.php:1224 lib/rooster-admin/includes/Ui.php:2013 lib/rooster-admin/table-engine.php:209
 msgid "Search…"
 msgstr "Αναζήτηση…"
 
@@ -6301,7 +6301,7 @@ msgstr "Γεια σου, %s"
 msgid "No account yet?"
 msgstr "Δεν έχετε λογαριασμό;"
 
-#: includes/Admin/Courses/CoursesPage.php:523 includes/Admin/Lessons/LessonsPage.php:469 includes/Admin/Lessons/LessonsPage.php:882 includes/Admin/OrgOfferings.php:702 includes/Admin/OrgOfferings.php:739 includes/Admin/OrgTabs.php:1008 includes/Admin/Tables/QuizReportsTable.php:384 includes/Blocks/Render/OrgAssessments.php:898 includes/Blocks/Render/OrgBranding.php:239 includes/Blocks/Render/OrgMembers.php:690 includes/Blocks/Render/OrgRegistrationFields.php:736 includes/Blocks/Tables/PortalOfferingsTable.php:289 includes/Elementor/AccountLinks.php:268 includes/Elementor/AccountLinks.php:318 includes/H5P/Player.php:807 includes/Invitations/Panel.php:284 includes/Learn/QaView.php:180 includes/Live/Calendar/CalendarAssets.php:258 includes/Live/Calendar/CalendarAssets.php:305 includes/UI/TreeTable.php:550 lib/rooster-admin/includes/Chrome.php:1196 lib/rooster-admin/includes/Feedback.php:145 lib/rooster-admin/includes/Ui.php:1858 lib/rooster-admin/includes/Ui.php:2012 lib/rooster-admin/includes/Ui.php:3254 lib/rooster-admin/includes/Welcome.php:119 lib/rooster-calendar/includes/Assets.php:254 lib/rooster-calendar/includes/Assets.php:297 build/admin/category-tree.js:16 build/admin/course-builder-content-editor.js:3 build/admin/course-builder-curriculum.js:10 build/admin/course-builder-faq.js:3 build/admin/course-builder-lesson.js:8 build/admin/course-builder-questions.js:4 build/admin/course-builder.js:3 build/admin/curriculum.js:2 build/admin/lesson-picker.js:1 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-invite.js:4 build/admin/org-builder.js:1 build/admin/persons.js:7 build/admin/question-preview.js:1 build/admin/question-preview.js:3 build/admin/questions.js:4 build/admin/questions.js:23 build/admin/questions.js:45
+#: includes/Admin/Courses/CoursesPage.php:523 includes/Admin/Lessons/LessonsPage.php:469 includes/Admin/Lessons/LessonsPage.php:882 includes/Admin/OrgOfferings.php:702 includes/Admin/OrgOfferings.php:739 includes/Admin/OrgTabs.php:1008 includes/Admin/Tables/QuizReportsTable.php:384 includes/Blocks/Render/OrgAssessments.php:898 includes/Blocks/Render/OrgBranding.php:239 includes/Blocks/Render/OrgMembers.php:690 includes/Blocks/Render/OrgRegistrationFields.php:736 includes/Blocks/Tables/PortalOfferingsTable.php:289 includes/Elementor/AccountLinks.php:268 includes/Elementor/AccountLinks.php:318 includes/H5P/Player.php:893 includes/Invitations/Panel.php:284 includes/Learn/QaView.php:180 includes/Live/Calendar/CalendarAssets.php:258 includes/Live/Calendar/CalendarAssets.php:305 includes/UI/TreeTable.php:550 lib/rooster-admin/includes/Chrome.php:1196 lib/rooster-admin/includes/Feedback.php:145 lib/rooster-admin/includes/Ui.php:1858 lib/rooster-admin/includes/Ui.php:2012 lib/rooster-admin/includes/Ui.php:3254 lib/rooster-admin/includes/Welcome.php:119 lib/rooster-calendar/includes/Assets.php:254 lib/rooster-calendar/includes/Assets.php:297 build/admin/category-tree.js:16 build/admin/course-builder-content-editor.js:3 build/admin/course-builder-curriculum.js:10 build/admin/course-builder-faq.js:3 build/admin/course-builder-lesson.js:8 build/admin/course-builder-questions.js:4 build/admin/course-builder.js:3 build/admin/curriculum.js:2 build/admin/lesson-picker.js:1 build/admin/org-builder-confirm-impact.js:13 build/admin/org-builder-invite.js:4 build/admin/org-builder.js:1 build/admin/persons.js:7 build/admin/question-preview.js:1 build/admin/question-preview.js:3 build/admin/questions.js:4 build/admin/questions.js:23 build/admin/questions.js:45
 msgid "Close"
 msgstr "Κλείσιμο"
 
@@ -6764,7 +6764,7 @@ msgstr "Σύνδεσμοι λογαριασμού"
 msgid "Style"
 msgstr "Στυλ"
 
-#: includes/Admin/Tables/UnitRolesTable.php:437 includes/Blocks/LiveMarkup.php:372 includes/Live/Lesson/LessonView.php:690 includes/Privacy/UserDataRegistry.php:262 includes/UI/Assets.php:1137 lib/rooster-admin/includes/Ui.php:4169
+#: includes/Admin/Tables/UnitRolesTable.php:437 includes/Blocks/LiveMarkup.php:372 includes/Live/Lesson/LessonView.php:690 includes/Privacy/UserDataRegistry.php:262 includes/UI/Assets.php:1139 lib/rooster-admin/includes/Ui.php:4169
 msgid "Ended"
 msgstr "Έληξε"
 
@@ -8200,42 +8200,42 @@ msgstr "Κατηγορία ενοτήτων"
 msgid "Displays the lessons and subcategories of a lesson category."
 msgstr "Εμφανίζει τις ενότητες και τις υποκατηγορίες μιας κατηγορίας ενοτήτων."
 
-#: includes/Admin/Courses/CoursesPage.php:498 includes/UI/Assets.php:1099 includes/UI/Assets.php:1766 lib/rooster-admin/includes/Chrome.php:1227 lib/rooster-admin/includes/Ui.php:1961 lib/rooster-admin/table-engine.php:212 build/admin/org-builder-panels.js:11
+#: includes/Admin/Courses/CoursesPage.php:498 includes/UI/Assets.php:1101 includes/UI/Assets.php:1768 lib/rooster-admin/includes/Chrome.php:1227 lib/rooster-admin/includes/Ui.php:1961 lib/rooster-admin/table-engine.php:212 build/admin/org-builder-panels.js:11
 msgid "Searching…"
 msgstr "Αναζήτηση…"
 
 #. translators: %d: number of suggested courses.
-#: includes/UI/Assets.php:1101
+#: includes/UI/Assets.php:1103
 #, php-format
 msgid "%d courses suggested. Use the arrow keys to choose one."
 msgstr "Προτείνονται %d μαθήματα. Επιλέξτε ένα με τα βέλη του πληκτρολογίου."
 
-#: includes/UI/Assets.php:1102 includes/UI/Assets.php:1779 lib/rooster-admin/includes/Chrome.php:1240 lib/rooster-admin/includes/Ui.php:1962 lib/rooster-admin/table-engine.php:225
+#: includes/UI/Assets.php:1104 includes/UI/Assets.php:1781 lib/rooster-admin/includes/Chrome.php:1240 lib/rooster-admin/includes/Ui.php:1962 lib/rooster-admin/table-engine.php:225
 msgid "The search failed. Try again."
 msgstr "Η αναζήτηση απέτυχε. Δοκιμάστε ξανά."
 
-#: includes/UI/Assets.php:1103
+#: includes/UI/Assets.php:1105
 msgid "Logging in…"
 msgstr "Σύνδεση…"
 
-#: includes/UI/Assets.php:1104
+#: includes/UI/Assets.php:1106
 msgid "The login failed. Try again."
 msgstr "Η σύνδεση απέτυχε. Δοκιμάστε ξανά."
 
-#: includes/UI/Assets.php:1765 includes/UI/DataTable.php:755 includes/UI/DataTable.php:1311 lib/rooster-admin/includes/Chrome.php:1226 lib/rooster-admin/table-engine.php:211
+#: includes/UI/Assets.php:1767 includes/UI/DataTable.php:755 includes/UI/DataTable.php:1311 lib/rooster-admin/includes/Chrome.php:1226 lib/rooster-admin/table-engine.php:211
 msgid "No results"
 msgstr "Κανένα αποτέλεσμα"
 
 #. translators: %d: minimum number of characters.
 #. translators: %d: a number of characters.
-#: includes/UI/Assets.php:1768 lib/rooster-admin/includes/Chrome.php:1229 lib/rooster-admin/table-engine.php:214
+#: includes/UI/Assets.php:1770 lib/rooster-admin/includes/Chrome.php:1229 lib/rooster-admin/table-engine.php:214
 #, php-format
 msgid "Type at least %d characters to search"
 msgstr "Πληκτρολογήστε τουλάχιστον %d χαρακτήρες για αναζήτηση"
 
 #. translators: %d: number of options not shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1770 lib/rooster-admin/includes/Chrome.php:1231 lib/rooster-admin/table-engine.php:216
+#: includes/UI/Assets.php:1772 lib/rooster-admin/includes/Chrome.php:1231 lib/rooster-admin/table-engine.php:216
 #, php-format
 msgid "%d more: type to narrow the list"
 msgstr "%d ακόμη: πληκτρολογήστε για να περιορίσετε τη λίστα"
@@ -8253,25 +8253,25 @@ msgstr "%d ακόμη: πληκτρολογήστε για να περιορίσ
 #. translators: %s: lesson title.
 #. translators: %s: the answer's text or "Option 2".
 #. translators: %s: an item's name.
-#: includes/Admin/Persons/Fields.php:141 includes/Admin/Persons/TargetPersons.php:226 includes/Learn/AssignmentView.php:334 includes/UI/Assets.php:1772 lib/rooster-admin/includes/Chrome.php:1233 lib/rooster-admin/includes/Fields.php:618 lib/rooster-admin/includes/Fields.php:691 lib/rooster-admin/includes/Fields.php:877 lib/rooster-admin/includes/Fields.php:1072 lib/rooster-admin/includes/Fields.php:1333 lib/rooster-admin/includes/Filters.php:944 lib/rooster-admin/includes/Library.php:833 lib/rooster-admin/includes/Ui.php:2022 lib/rooster-admin/includes/Ui.php:3188 lib/rooster-admin/table-engine.php:218 build/admin/course-builder-curriculum.js:21 build/admin/course-builder-questions.js:16 build/admin/questions.js:39 build/blocks/person-groups/index.js:5 build/blocks/persons/index.js:5
+#: includes/Admin/Persons/Fields.php:141 includes/Admin/Persons/TargetPersons.php:226 includes/Learn/AssignmentView.php:334 includes/UI/Assets.php:1774 lib/rooster-admin/includes/Chrome.php:1233 lib/rooster-admin/includes/Fields.php:618 lib/rooster-admin/includes/Fields.php:691 lib/rooster-admin/includes/Fields.php:877 lib/rooster-admin/includes/Fields.php:1072 lib/rooster-admin/includes/Fields.php:1333 lib/rooster-admin/includes/Filters.php:944 lib/rooster-admin/includes/Library.php:833 lib/rooster-admin/includes/Ui.php:2022 lib/rooster-admin/includes/Ui.php:3188 lib/rooster-admin/table-engine.php:218 build/admin/course-builder-curriculum.js:21 build/admin/course-builder-questions.js:16 build/admin/questions.js:39 build/blocks/person-groups/index.js:5 build/blocks/persons/index.js:5
 #, php-format, js-format
 msgid "Remove %s"
 msgstr "Αφαίρεση: %s"
 
-#: includes/Admin/Lessons/LessonsPage.php:588 includes/Admin/Lessons/LessonsPage.php:646 includes/Blocks/Render/CourseGrid.php:1026 includes/UI/Assets.php:1773 lib/rooster-admin/includes/Chrome.php:1234 lib/rooster-admin/includes/Fields.php:507 lib/rooster-admin/includes/Filters.php:506 lib/rooster-admin/includes/Ui.php:2096 lib/rooster-admin/table-engine.php:219 lib/rooster-admin/table-engine.php:315 build/admin/org-builder.js:96
+#: includes/Admin/Lessons/LessonsPage.php:588 includes/Admin/Lessons/LessonsPage.php:646 includes/Blocks/Render/CourseGrid.php:1026 includes/UI/Assets.php:1775 lib/rooster-admin/includes/Chrome.php:1234 lib/rooster-admin/includes/Fields.php:507 lib/rooster-admin/includes/Filters.php:506 lib/rooster-admin/includes/Ui.php:2096 lib/rooster-admin/table-engine.php:219 lib/rooster-admin/table-engine.php:315 build/admin/org-builder.js:96
 msgid "Clear"
 msgstr "Καθαρισμός"
 
 #. translators: %d: number of options shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1775 lib/rooster-admin/includes/Chrome.php:1236 lib/rooster-admin/table-engine.php:221
+#: includes/UI/Assets.php:1777 lib/rooster-admin/includes/Chrome.php:1236 lib/rooster-admin/table-engine.php:221
 #, php-format
 msgid "Select all shown (%d)"
 msgstr "Επιλογή όλων όσων εμφανίζονται (%d)"
 
 #. translators: %d: number of selected options.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1777 lib/rooster-admin/includes/Chrome.php:1238 lib/rooster-admin/table-engine.php:223
+#: includes/UI/Assets.php:1779 lib/rooster-admin/includes/Chrome.php:1238 lib/rooster-admin/table-engine.php:223
 #, php-format
 msgid "%d selected"
 msgstr "Επιλέχθηκαν %d"
@@ -9312,11 +9312,11 @@ msgstr "Επιλογή %d"
 msgid "Optional in a survey"
 msgstr "Προαιρετικό σε έρευνα"
 
-#: includes/H5P/QuestionWidgets.php:490 build/blocks/question/index.js:51
+#: includes/H5P/QuestionWidgets.php:491 build/blocks/question/index.js:51
 msgid "Up"
 msgstr "Πάνω"
 
-#: includes/H5P/QuestionWidgets.php:491 build/blocks/question/index.js:51
+#: includes/H5P/QuestionWidgets.php:492 build/blocks/question/index.js:51
 msgid "Down"
 msgstr "Κάτω"
 
@@ -10571,15 +10571,15 @@ msgstr "Δημοσιεύτηκε."
 msgid "Withdrawn."
 msgstr "Αποσύρθηκε."
 
-#: includes/Admin/Courses/CoursesPage.php:500 includes/Admin/MA/Screen.php:63 includes/Blocks/Render/OrgRegistrationFields.php:973 includes/UI/Assets.php:1160 includes/UI/TreeTable.php:551 build/admin/course-builder-content-editor.js:1 build/admin/course-builder-kind-h5p.js:2 build/admin/course-builder-questions.js:5 build/admin/course-builder.js:1 build/admin/org-builder.js:56 build/admin/org-builder.js:61 build/admin/questions.js:18 build/admin/questions.js:27
+#: includes/Admin/Courses/CoursesPage.php:500 includes/Admin/MA/Screen.php:63 includes/Blocks/Render/OrgRegistrationFields.php:973 includes/UI/Assets.php:1162 includes/UI/TreeTable.php:551 build/admin/course-builder-content-editor.js:1 build/admin/course-builder-kind-h5p.js:2 build/admin/course-builder-questions.js:5 build/admin/course-builder.js:1 build/admin/org-builder.js:56 build/admin/org-builder.js:61 build/admin/questions.js:18 build/admin/questions.js:27
 msgid "Saving…"
 msgstr "Αποθήκευση…"
 
-#: includes/Attendance/DoorPage.php:157 includes/Display/DisplayModule.php:119 includes/Invitations/Panel.php:264 includes/Live/Lesson/LessonView.php:742 includes/UI/Assets.php:1162
+#: includes/Attendance/DoorPage.php:157 includes/Display/DisplayModule.php:119 includes/Invitations/Panel.php:264 includes/Live/Lesson/LessonView.php:742 includes/UI/Assets.php:1164
 msgid "That did not work. Try again."
 msgstr "Δεν ήταν δυνατό. Δοκιμάστε ξανά."
 
-#: includes/UI/Assets.php:1163 build/admin/org-builder-confirm-impact.js:13
+#: includes/UI/Assets.php:1165 build/admin/org-builder-confirm-impact.js:13
 msgid "Are you sure?"
 msgstr "Είστε σίγουροι;"
 
@@ -14156,7 +14156,7 @@ msgstr "Αποθήκευση χώρου"
 msgid "Back to the venues"
 msgstr "Επιστροφή στους χώρους"
 
-#: includes/Blocks/LiveMarkup.php:127 includes/Blocks/LiveMarkup.php:128 includes/Blocks/LiveMarkup.php:370 includes/Live/Lesson/LessonView.php:689 includes/UI/Assets.php:1136
+#: includes/Blocks/LiveMarkup.php:127 includes/Blocks/LiveMarkup.php:128 includes/Blocks/LiveMarkup.php:370 includes/Live/Lesson/LessonView.php:689 includes/UI/Assets.php:1138
 msgid "Live now"
 msgstr "Ζωντανά τώρα"
 
@@ -14287,12 +14287,12 @@ msgid "%1$s h %2$s min"
 msgstr "%1$s ώρ. %2$s λεπ."
 
 #. translators: %s: time left, e.g. "2 days", "3 hours" or "12:05".
-#: includes/Blocks/LiveMarkup.php:366 includes/UI/Assets.php:1134
+#: includes/Blocks/LiveMarkup.php:366 includes/UI/Assets.php:1136
 #, php-format
 msgid "Starts in %s"
 msgstr "Ξεκινά σε %s"
 
-#: includes/Blocks/LiveMarkup.php:368 includes/UI/Assets.php:1135
+#: includes/Blocks/LiveMarkup.php:368 includes/UI/Assets.php:1137
 msgid "Open: join now"
 msgstr "Ανοιχτή: συμμετάσχετε τώρα"
 
@@ -18160,7 +18160,7 @@ msgstr "Διαχειριστές ιστότοπου"
 #. translators: %s: title of the lesson that was copied.
 #. translators: %s: the title of the quiz copied.
 #. translators: %s: a notification's name.
-#: includes/Admin/Courses/CourseDuplicator.php:142 includes/Admin/Lessons/LessonDuplicator.php:56 includes/Admin/Quizzes/QuizActions.php:244 includes/Messages/TemplateService.php:318
+#: includes/Admin/Courses/CourseDuplicator.php:169 includes/Admin/Lessons/LessonDuplicator.php:56 includes/Admin/Quizzes/QuizActions.php:244 includes/Messages/TemplateService.php:318
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (αντίγραφο)"
@@ -19693,12 +19693,12 @@ msgid "Take every course of this page away from %s"
 msgstr "Αφαίρεση όλων των μαθημάτων αυτής της σελίδας από την ειδικότητα %s"
 
 #. translators: %s: the meeting's time in the viewer's time zone, e.g. "17:00" or "Mon 17:00".
-#: includes/UI/Assets.php:1139
+#: includes/UI/Assets.php:1141
 #, php-format
 msgid "%s your time"
 msgstr "%s (ώρα σας)"
 
-#: includes/UI/Assets.php:1778
+#: includes/UI/Assets.php:1780
 msgctxt "between the chosen options of a filter"
 msgid ", "
 msgstr ", "
@@ -27678,7 +27678,7 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση: %s"
 msgid "Couldn’t save"
 msgstr "Δεν ήταν δυνατή η αποθήκευση"
 
-#: includes/H5P/Player.php:862 build/admin/org-builder.js:63
+#: includes/H5P/Player.php:948 build/admin/org-builder.js:63
 msgid "Retry now"
 msgstr "Νέα προσπάθεια τώρα"
 
@@ -37226,7 +37226,7 @@ msgstr "%1$s (λογαριασμός #%2$d)"
 msgid "Question or reply"
 msgstr "Ερώτηση ή απάντηση"
 
-#: includes/Admin/Courses/CoursesPage.php:771 includes/Admin/MA/Tables/QaTable.php:121 includes/Admin/MA/Tables/QaTable.php:150 includes/Admin/MA/Tables/ReviewsTable.php:85 includes/H5P/Admin/ContentsTable.php:85 includes/H5P/Player.php:809
+#: includes/Admin/Courses/CoursesPage.php:771 includes/Admin/MA/Tables/QaTable.php:121 includes/Admin/MA/Tables/QaTable.php:150 includes/Admin/MA/Tables/ReviewsTable.php:85 includes/H5P/Admin/ContentsTable.php:85 includes/H5P/Player.php:895
 msgid "Author"
 msgstr "Συντάκτης"
 
@@ -38450,7 +38450,7 @@ msgstr "Το πρόγραμμα περιήγησής σας δεν μπορεί 
 msgid "Download it"
 msgstr "Κατεβάστε το"
 
-#: includes/H5P/Player.php:799 includes/Learn/MediaPlayer.php:380 includes/Learn/MediaPlayer.php:449 includes/Rest/DownloadRoute.php:209 build/admin/course-builder-kind-h5p.js:2
+#: includes/H5P/Player.php:885 includes/Learn/MediaPlayer.php:380 includes/Learn/MediaPlayer.php:449 includes/Rest/DownloadRoute.php:209 build/admin/course-builder-kind-h5p.js:2
 msgid "Download"
 msgstr "Λήψη"
 
@@ -39022,7 +39022,7 @@ msgstr[1] "%d ημέρες μετά την εγγραφή"
 msgid "Items open by their own rules below."
 msgstr "Τα στοιχεία ανοίγουν σύμφωνα με τους δικούς τους κανόνες παρακάτω."
 
-#: includes/H5P/QuestionWidgets.php:496 includes/Import/PreviewLabels.php:599 build/admin/course-builder-sequencing.js:5
+#: includes/H5P/QuestionWidgets.php:497 includes/Import/PreviewLabels.php:599 build/admin/course-builder-sequencing.js:5
 msgid "Item"
 msgstr "Στοιχείο"
 
@@ -48273,7 +48273,7 @@ msgstr "Κλειστή"
 msgid "Report a problem with this attempt"
 msgstr "Αναφορά προβλήματος σε αυτή την προσπάθεια"
 
-#: includes/Assessment/Reports/ReviewExtras.php:61 includes/UI/Assets.php:1220
+#: includes/Assessment/Reports/ReviewExtras.php:61 includes/UI/Assets.php:1222
 msgid "Report a problem"
 msgstr "Αναφορά προβλήματος"
 
@@ -48556,33 +48556,33 @@ msgstr "Το έχετε ήδη αναφέρει και η αναφορά είν�
 msgid "You have sent the most reports allowed in one day. Try again tomorrow."
 msgstr "Στείλατε τις περισσότερες αναφορές που επιτρέπονται σε μία ημέρα. Δοκιμάστε ξανά αύριο."
 
-#: includes/Rest/QuizReportsController.php:220 includes/UI/Assets.php:1228
+#: includes/Rest/QuizReportsController.php:220 includes/UI/Assets.php:1230
 msgid "The message is too long."
 msgstr "Το μήνυμα είναι πολύ μεγάλο."
 
-#: includes/UI/Assets.php:1221
+#: includes/UI/Assets.php:1223
 msgid "What is wrong?"
 msgstr "Τι δεν πάει καλά;"
 
-#: includes/UI/Assets.php:1222
+#: includes/UI/Assets.php:1224
 msgid "Message (optional)"
 msgstr "Μήνυμα (προαιρετικό)"
 
 #. translators: %d: characters left (of 1,000).
-#: includes/UI/Assets.php:1224
+#: includes/UI/Assets.php:1226
 #, php-format
 msgid "%d characters left"
 msgstr "Απομένουν %d χαρακτήρες"
 
-#: includes/UI/Assets.php:1225
+#: includes/UI/Assets.php:1227
 msgid "Send"
 msgstr "Αποστολή"
 
-#: includes/UI/Assets.php:1227
+#: includes/UI/Assets.php:1229
 msgid "Choose what is wrong."
 msgstr "Επιλέξτε τι δεν πάει καλά."
 
-#: includes/UI/Assets.php:1229
+#: includes/UI/Assets.php:1231
 msgid "The report was not sent. Try again."
 msgstr "Η αναφορά δεν στάλθηκε. Δοκιμάστε ξανά."
 
@@ -49274,243 +49274,243 @@ msgid_plural "required by %d other content types"
 msgstr[0] "απαιτείται από %d άλλο τύπο περιεχομένου"
 msgstr[1] "απαιτείται από %d άλλους τύπους περιεχομένου"
 
-#: includes/H5P/Player.php:797
+#: includes/H5P/Player.php:883
 msgid "Fullscreen"
 msgstr "Πλήρης οθόνη"
 
-#: includes/H5P/Player.php:798
+#: includes/H5P/Player.php:884
 msgid "Disable fullscreen"
 msgstr "Έξοδος από πλήρη οθόνη"
 
-#: includes/H5P/Player.php:800 includes/H5P/Player.php:806 build/admin/course-builder-kind-h5p.js:2
+#: includes/H5P/Player.php:886 includes/H5P/Player.php:892 build/admin/course-builder-kind-h5p.js:2
 msgid "Rights of use"
 msgstr "Δικαιώματα χρήσης"
 
-#: includes/H5P/Player.php:801 build/admin/course-builder-kind-h5p.js:2
+#: includes/H5P/Player.php:887 build/admin/course-builder-kind-h5p.js:2
 msgid "Embed"
 msgstr "Ενσωμάτωση"
 
-#: includes/Admin/Connections/CertificateDesignBox.php:165 includes/H5P/Player.php:802
+#: includes/Admin/Connections/CertificateDesignBox.php:165 includes/H5P/Player.php:888
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: includes/H5P/Player.php:803
+#: includes/H5P/Player.php:889
 msgid "Show advanced"
 msgstr "Εμφάνιση προχωρημένων"
 
-#: includes/H5P/Player.php:804
+#: includes/H5P/Player.php:890
 msgid "Hide advanced"
 msgstr "Απόκρυψη προχωρημένων"
 
-#: includes/H5P/Player.php:805
+#: includes/H5P/Player.php:891
 msgid "Include this script on your website if you want dynamic sizing of the embedded content:"
 msgstr "Συμπεριλάβετε αυτό το script στον ιστότοπό σας αν θέλετε δυναμικό μέγεθος του ενσωματωμένου περιεχομένου:"
 
-#: includes/H5P/Player.php:810
+#: includes/H5P/Player.php:896
 msgid "Year"
 msgstr "Έτος"
 
-#: includes/H5P/Player.php:812
+#: includes/H5P/Player.php:898
 msgid "License"
 msgstr "Άδεια"
 
-#: includes/H5P/Player.php:813
+#: includes/H5P/Player.php:899
 msgid "Thumbnail"
 msgstr "Μικρογραφία"
 
-#: includes/H5P/Player.php:814
+#: includes/H5P/Player.php:900
 msgid "No copyright information available for this content."
 msgstr "Δεν υπάρχουν πληροφορίες πνευματικών δικαιωμάτων για αυτό το περιεχόμενο."
 
-#: includes/H5P/Player.php:815
+#: includes/H5P/Player.php:901
 msgid "Reuse"
 msgstr "Επαναχρησιμοποίηση"
 
-#: includes/H5P/Player.php:816
+#: includes/H5P/Player.php:902
 msgid "Reuse Content"
 msgstr "Επαναχρησιμοποίηση περιεχομένου"
 
-#: includes/H5P/Player.php:817
+#: includes/H5P/Player.php:903
 msgid "Reuse this content."
 msgstr "Επαναχρησιμοποιήστε αυτό το περιεχόμενο."
 
-#: includes/H5P/Player.php:818
+#: includes/H5P/Player.php:904
 msgid "Download this content as a H5P file."
 msgstr "Λήψη αυτού του περιεχομένου ως αρχείο H5P."
 
-#: includes/H5P/Player.php:819
+#: includes/H5P/Player.php:905
 msgid "View copyright information for this content."
 msgstr "Δείτε τις πληροφορίες πνευματικών δικαιωμάτων για αυτό το περιεχόμενο."
 
-#: includes/H5P/Player.php:820
+#: includes/H5P/Player.php:906
 msgid "View the embed code for this content."
 msgstr "Δείτε τον κώδικα ενσωμάτωσης για αυτό το περιεχόμενο."
 
-#: includes/H5P/Player.php:821
+#: includes/H5P/Player.php:907
 msgid "Visit H5P.org to check out more cool content."
 msgstr "Επισκεφθείτε το H5P.org για περισσότερο περιεχόμενο."
 
-#: includes/H5P/Player.php:822
+#: includes/H5P/Player.php:908
 msgid "This content has changed since you last used it."
 msgstr "Αυτό το περιεχόμενο άλλαξε από την τελευταία φορά που το χρησιμοποιήσατε."
 
-#: includes/H5P/Player.php:823
+#: includes/H5P/Player.php:909
 msgid "You'll be starting over."
 msgstr "Θα ξεκινήσετε από την αρχή."
 
-#: includes/H5P/Player.php:824
+#: includes/H5P/Player.php:910
 msgid "by"
 msgstr "από"
 
-#: includes/H5P/Player.php:825 lib/rooster-admin/includes/Ui.php:2001
+#: includes/H5P/Player.php:911 lib/rooster-admin/includes/Ui.php:2001
 msgid "Show more"
 msgstr "Εμφάνιση περισσότερων"
 
-#: includes/H5P/Player.php:826
+#: includes/H5P/Player.php:912
 msgid "Show less"
 msgstr "Εμφάνιση λιγότερων"
 
-#: includes/H5P/Player.php:827
+#: includes/H5P/Player.php:913
 msgid "Sublevel"
 msgstr "Υποεπίπεδο"
 
-#: includes/H5P/Player.php:828
+#: includes/H5P/Player.php:914
 msgid "Confirm action"
 msgstr "Επιβεβαίωση ενέργειας"
 
-#: includes/H5P/Player.php:829
+#: includes/H5P/Player.php:915
 msgid "Please confirm that you wish to proceed. This action is not reversible."
 msgstr "Επιβεβαιώστε ότι θέλετε να συνεχίσετε. Η ενέργεια δεν αναιρείται."
 
-#: includes/H5P/Player.php:832
+#: includes/H5P/Player.php:918
 msgid "Undisclosed"
 msgstr "Δεν δηλώνεται"
 
-#: includes/H5P/Player.php:833
+#: includes/H5P/Player.php:919
 msgid "Attribution"
 msgstr "Αναφορά Δημιουργού"
 
-#: includes/H5P/Player.php:834
+#: includes/H5P/Player.php:920
 msgid "Attribution-ShareAlike"
 msgstr "Αναφορά Δημιουργού – Παρόμοια Διανομή"
 
-#: includes/H5P/Player.php:835
+#: includes/H5P/Player.php:921
 msgid "Attribution-NoDerivs"
 msgstr "Αναφορά Δημιουργού – Όχι Παράγωγα Έργα"
 
-#: includes/H5P/Player.php:836
+#: includes/H5P/Player.php:922
 msgid "Attribution-NonCommercial"
 msgstr "Αναφορά Δημιουργού – Μη Εμπορική Χρήση"
 
-#: includes/H5P/Player.php:837
+#: includes/H5P/Player.php:923
 msgid "Attribution-NonCommercial-ShareAlike"
 msgstr "Αναφορά Δημιουργού – Μη Εμπορική Χρήση – Παρόμοια Διανομή"
 
-#: includes/H5P/Player.php:838
+#: includes/H5P/Player.php:924
 msgid "Attribution-NonCommercial-NoDerivs"
 msgstr "Αναφορά Δημιουργού – Μη Εμπορική Χρήση – Όχι Παράγωγα Έργα"
 
-#: includes/H5P/Player.php:839
+#: includes/H5P/Player.php:925
 msgid "4.0 International"
 msgstr "4.0 Διεθνής"
 
-#: includes/H5P/Player.php:840
+#: includes/H5P/Player.php:926
 msgid "3.0 Unported"
 msgstr "3.0 Unported"
 
-#: includes/H5P/Player.php:841
+#: includes/H5P/Player.php:927
 msgid "2.5 Generic"
 msgstr "2.5 Γενική"
 
-#: includes/H5P/Player.php:842
+#: includes/H5P/Player.php:928
 msgid "2.0 Generic"
 msgstr "2.0 Γενική"
 
-#: includes/H5P/Player.php:843
+#: includes/H5P/Player.php:929
 msgid "1.0 Generic"
 msgstr "1.0 Γενική"
 
-#: includes/H5P/Player.php:844
+#: includes/H5P/Player.php:930
 msgid "General Public License"
 msgstr "Γενική Δημόσια Άδεια (GPL)"
 
-#: includes/H5P/Player.php:845
+#: includes/H5P/Player.php:931
 msgid "Version 3"
 msgstr "Έκδοση 3"
 
-#: includes/H5P/Player.php:846
+#: includes/H5P/Player.php:932
 msgid "Version 2"
 msgstr "Έκδοση 2"
 
-#: includes/H5P/Player.php:847
+#: includes/H5P/Player.php:933
 msgid "Version 1"
 msgstr "Έκδοση 1"
 
-#: includes/H5P/Player.php:848
+#: includes/H5P/Player.php:934
 msgid "Public Domain"
 msgstr "Κοινό Κτήμα"
 
-#: includes/H5P/Player.php:849
+#: includes/H5P/Player.php:935
 msgid "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication"
 msgstr "CC0 1.0 Παγκόσμια (CC0 1.0) Απόδοση σε Κοινό Κτήμα"
 
-#: includes/H5P/Player.php:850
+#: includes/H5P/Player.php:936
 msgid "Public Domain Mark"
 msgstr "Σήμανση Κοινού Κτήματος"
 
-#: includes/H5P/Player.php:851
+#: includes/H5P/Player.php:937
 msgid "Copyright"
 msgstr "Πνευματικά δικαιώματα"
 
-#: includes/H5P/Player.php:852
+#: includes/H5P/Player.php:938
 msgid "Content Type"
 msgstr "Τύπος περιεχομένου"
 
-#: includes/H5P/Player.php:853
+#: includes/H5P/Player.php:939
 msgid "License Extras"
 msgstr "Πρόσθετα άδειας"
 
-#: includes/H5P/Player.php:854
+#: includes/H5P/Player.php:940
 msgid "Changelog"
 msgstr "Ιστορικό αλλαγών"
 
-#: includes/H5P/Player.php:855
+#: includes/H5P/Player.php:941
 msgid "Content is copied to the clipboard"
 msgstr "Το περιεχόμενο αντιγράφηκε στο πρόχειρο"
 
-#: includes/H5P/Player.php:856
+#: includes/H5P/Player.php:942
 msgid "Connection lost. Results will be stored and sent when you regain connection."
 msgstr "Η σύνδεση χάθηκε. Τα αποτελέσματα θα αποθηκευτούν και θα σταλούν όταν επανέλθει η σύνδεση."
 
-#: includes/H5P/Player.php:857
+#: includes/H5P/Player.php:943
 msgid "Connection reestablished."
 msgstr "Η σύνδεση αποκαταστάθηκε."
 
-#: includes/H5P/Player.php:858
+#: includes/H5P/Player.php:944
 msgid "Attempting to submit stored results."
 msgstr "Προσπάθεια αποστολής των αποθηκευμένων αποτελεσμάτων."
 
-#: includes/H5P/Player.php:859
+#: includes/H5P/Player.php:945
 msgid "Your connection to the server was lost"
 msgstr "Η σύνδεσή σας με τον διακομιστή χάθηκε"
 
-#: includes/H5P/Player.php:860
+#: includes/H5P/Player.php:946
 msgid "We were unable to send information about your completion of this task. Please check your internet connection."
 msgstr "Δεν ήταν δυνατή η αποστολή των πληροφοριών ολοκλήρωσης αυτής της δραστηριότητας. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο."
 
-#: includes/H5P/Player.php:861
+#: includes/H5P/Player.php:947
 msgid "Retrying in :num...."
 msgstr "Νέα προσπάθεια σε :num…"
 
-#: includes/H5P/Player.php:863
+#: includes/H5P/Player.php:949
 msgid "Successfully submitted results."
 msgstr "Τα αποτελέσματα στάλθηκαν."
 
-#: includes/H5P/Player.php:864
+#: includes/H5P/Player.php:950
 msgid "Sharing <strong>:title</strong>"
 msgstr "Κοινοποίηση του <strong>:title</strong>"
 
-#: includes/H5P/Player.php:865
+#: includes/H5P/Player.php:951
 msgid "Edit info for <strong>:title</strong>"
 msgstr "Επεξεργασία στοιχείων για <strong>:title</strong>"
 
@@ -49923,43 +49923,43 @@ msgid "Learners may copy an embed code (not available yet: the engine has no emb
 msgstr "Οι εκπαιδευόμενοι μπορούν να αντιγράψουν κώδικα ενσωμάτωσης (δεν είναι διαθέσιμο ακόμη: η μηχανή δεν έχει σελίδα ενσωμάτωσης)"
 
 #. translators: @num and @total are replaced by the library: the number of the blank and the number of blanks.
-#: includes/H5P/QuestionWidgets.php:387
+#: includes/H5P/QuestionWidgets.php:388
 msgid "Blank input @num of @total"
 msgstr "Κενό @num από @total"
 
 #. translators: @index is replaced by the library: the number of the drop zone.
-#: includes/H5P/QuestionWidgets.php:440
+#: includes/H5P/QuestionWidgets.php:441
 msgid "Drop Zone @index."
 msgstr "Ζώνη απόθεσης @index."
 
 #. translators: @index is replaced by the library: the number of the drop zone.
-#: includes/H5P/QuestionWidgets.php:442
+#: includes/H5P/QuestionWidgets.php:443
 msgid "Drop Zone @index is empty."
 msgstr "Η ζώνη απόθεσης @index είναι κενή."
 
 #. translators: @index and @draggable are replaced by the library: the number of the drop zone and the word in it.
-#: includes/H5P/QuestionWidgets.php:444
+#: includes/H5P/QuestionWidgets.php:445
 msgid "Drop Zone @index contains draggable @draggable."
 msgstr "Η ζώνη απόθεσης @index περιέχει τη λέξη @draggable."
 
 #. translators: @index and @count are replaced by the library: the number of the word and the number of words.
-#: includes/H5P/QuestionWidgets.php:446
+#: includes/H5P/QuestionWidgets.php:447
 msgid "@index of @count draggables."
 msgstr "@index από @count λέξεις."
 
-#: includes/H5P/QuestionWidgets.php:447
+#: includes/H5P/QuestionWidgets.php:448
 msgid "Draggable is grabbed."
 msgstr "Η λέξη πιάστηκε."
 
-#: includes/H5P/QuestionWidgets.php:448
+#: includes/H5P/QuestionWidgets.php:449
 msgid "Cancelled dragging."
 msgstr "Το σύρσιμο ακυρώθηκε."
 
-#: includes/H5P/QuestionWidgets.php:449
+#: includes/H5P/QuestionWidgets.php:450
 msgid "Reset drop"
 msgstr "Επαναφορά απόθεσης"
 
-#: includes/H5P/QuestionWidgets.php:450
+#: includes/H5P/QuestionWidgets.php:451
 msgid "Are you sure you want to reset this drop zone?"
 msgstr "Σίγουρα θέλετε να αδειάσετε αυτή τη ζώνη απόθεσης;"
 
@@ -49967,71 +49967,71 @@ msgstr "Σίγουρα θέλετε να αδειάσετε αυτή τη ζών
 msgid "Choose a value"
 msgstr "Επιλέξτε μια τιμή"
 
-#: includes/H5P/QuestionWidgets.php:492
+#: includes/H5P/QuestionWidgets.php:493
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
-#: includes/H5P/QuestionWidgets.php:495
+#: includes/H5P/QuestionWidgets.php:496
 msgid "Sortable list of items."
 msgstr "Λίστα στοιχείων με δυνατότητα ταξινόμησης."
 
 #. translators: @current and @total are replaced by the library: the item's position and the number of items.
-#: includes/H5P/QuestionWidgets.php:498
+#: includes/H5P/QuestionWidgets.php:499
 msgid "@current of @total"
 msgstr "@current από @total"
 
-#: includes/H5P/QuestionWidgets.php:499
+#: includes/H5P/QuestionWidgets.php:500
 msgid "Current position in the list"
 msgstr "Τρέχουσα θέση στη λίστα"
 
-#: includes/H5P/QuestionWidgets.php:500
+#: includes/H5P/QuestionWidgets.php:501
 msgid "Press the space bar to reorder"
 msgstr "Πατήστε το πλήκτρο διαστήματος για αναδιάταξη"
 
-#: includes/H5P/QuestionWidgets.php:501
+#: includes/H5P/QuestionWidgets.php:502
 msgid "Press the up and down arrow keys to change the position, the space bar to drop, Escape to cancel"
 msgstr "Πατήστε τα βέλη πάνω και κάτω για να αλλάξετε θέση, το πλήκτρο διαστήματος για απόθεση, Escape για ακύρωση"
 
-#: includes/H5P/QuestionWidgets.php:502
+#: includes/H5P/QuestionWidgets.php:503
 msgid "Grabbed"
 msgstr "Πιάστηκε"
 
-#: includes/H5P/QuestionWidgets.php:503
+#: includes/H5P/QuestionWidgets.php:504
 msgid "Moved"
 msgstr "Μετακινήθηκε"
 
-#: includes/H5P/QuestionWidgets.php:504
+#: includes/H5P/QuestionWidgets.php:505
 msgid "Dropped"
 msgstr "Αποτέθηκε"
 
-#: includes/H5P/QuestionWidgets.php:505
+#: includes/H5P/QuestionWidgets.php:506
 msgid "Reorder cancelled"
 msgstr "Η αναδιάταξη ακυρώθηκε"
 
-#: includes/H5P/QuestionWidgets.php:506
+#: includes/H5P/QuestionWidgets.php:507
 msgid "Final position"
 msgstr "Τελική θέση"
 
-#: includes/H5P/QuestionWidgets.php:507
+#: includes/H5P/QuestionWidgets.php:508
 msgid "Next item"
 msgstr "Επόμενο στοιχείο"
 
 #. translators: {num} and {total} are replaced by the library: the item's number and the number of items.
-#: includes/H5P/QuestionWidgets.php:616
+#: includes/H5P/QuestionWidgets.php:617
 msgid "Item {num} of {total}."
 msgstr "Στοιχείο {num} από {total}."
 
 #. translators: {num} is replaced by the library: the number of the drop zone.
-#: includes/H5P/QuestionWidgets.php:618
+#: includes/H5P/QuestionWidgets.php:619
 msgid "Placed in drop zone {num}."
 msgstr "Τοποθετήθηκε στη ζώνη απόθεσης {num}."
 
 #. translators: {num} and {total} are replaced by the library: the drop zone's number and the number of drop zones.
-#: includes/H5P/QuestionWidgets.php:620
+#: includes/H5P/QuestionWidgets.php:621
 msgid "Drop zone {num} of {total}."
 msgstr "Ζώνη απόθεσης {num} από {total}."
 
-#: includes/H5P/QuestionWidgets.php:621
+#: includes/H5P/QuestionWidgets.php:622
 msgid "No drop zone."
 msgstr "Καμία ζώνη απόθεσης."
 
@@ -60946,3 +60946,35 @@ msgstr "Εμφάνιση του ονόματος του μαθήματος"
 #: build/blocks/events/index.js:1
 msgid "Empty: the block’s own («Book a place», «Enrol free»)."
 msgstr "Κενό: το κείμενο του ίδιου του μπλοκ («Κράτηση θέσης», «Δωρεάν εγγραφή»)."
+
+#: includes/H5P/Stage.php:120
+msgid "The page's stage nonce."
+msgstr "Το nonce της σκηνής της σελίδας."
+
+#: includes/H5P/Stage.php:126
+msgid "The device class the page was served for."
+msgstr "Η κατηγορία συσκευής για την οποία στάλθηκε η σελίδα."
+
+#: includes/H5P/Stage.php:132
+msgid "The page's path and query."
+msgstr "Η διαδρομή και το query της σελίδας."
+
+#: includes/H5P/Stage.php:139
+msgid "The settled heights: a JSON object, part (a content's id or a question widget's) => px."
+msgstr "Τα ύψη που σταθεροποιήθηκαν: ένα αντικείμενο JSON, τμήμα (το αναγνωριστικό ενός περιεχομένου ή ενός widget ερώτησης) => px."
+
+#: includes/H5P/Stage.php:269
+msgid "The page has expired."
+msgstr "Η σελίδα έχει λήξει."
+
+#: includes/H5P/Stage.php:272
+msgid "Staff do not report."
+msgstr "Το προσωπικό δεν στέλνει αναφορές."
+
+#: includes/H5P/Stage.php:277
+msgid "Too many reports."
+msgstr "Πάρα πολλές αναφορές."
+
+#: includes/H5P/Stage.php:292
+msgid "The heights are not a short list."
+msgstr "Τα ύψη δεν είναι σύντομη λίστα."

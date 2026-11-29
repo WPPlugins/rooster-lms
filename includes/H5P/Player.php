@@ -25,6 +25,10 @@ final class Player {
 
 	public const IFRAME_ONLY = array();
 
+	public const RUNTIME_SHEETS = array(
+		'TimelineJS' => array( 'css/timeline.css' ),
+	);
+
 	private static bool $look_printed = false;
 
 	private static array $contents = array();
@@ -48,6 +52,25 @@ final class Player {
 		add_action( 'wp_print_footer_scripts', array( self::class, 'print_integration' ), 1 );
 		add_action( 'admin_print_footer_scripts', array( self::class, 'print_integration' ), 1 );
 		add_filter( 'rooster/performance/delay_keep', array( self::class, 'keep_undelayed' ) );
+		add_filter( 'rooster/used_css/whole_links', array( self::class, 'whole_links' ) );
+		add_filter( 'rooster/used_css/mount_attributes', array( self::class, 'widget_not_a_mount' ) );
+		add_filter( 'rooster/used_css/safelist', array( self::class, 'h5p_classes' ) );
+	}
+
+	public static function widget_not_a_mount( $attributes ): array {
+		return array_values( array_diff( array_map( 'strval', (array) $attributes ), array( 'data-rl-widget' ) ) );
+	}
+
+	public static function h5p_classes( $patterns ): array {
+		$patterns   = array_values( (array) $patterns );
+		$patterns[] = '/^h5p-/';
+		return array_values( array_unique( $patterns ) );
+	}
+
+	public static function whole_links( $ids ): array {
+		$ids   = array_values( array_map( 'strval', (array) $ids ) );
+		$ids[] = 'rooster-lms-h5p';
+		return array_values( array_unique( $ids ) );
 	}
 
 	public static function keep_undelayed( $roots ): array {
@@ -228,7 +251,7 @@ final class Player {
 				)
 			)
 			: '';
-		return '<div class="rooster-lms rooster-lms-h5p" data-rooster-h5p="' . (int) $content_id . '" data-mode="' . esc_attr( $mode ) . '"' . \RoosterLMS\Blocks\Markup::ui_attr( 'h5p' ) . '>' . $inner . $entry . '</div>';
+		return '<div class="rooster-lms rooster-lms-h5p" data-rooster-h5p="' . (int) $content_id . '" data-mode="' . esc_attr( $mode ) . '"' . Stage::attributes( $content_id ) . \RoosterLMS\Blocks\Markup::ui_attr( 'h5p' ) . '>' . $inner . $entry . '</div>';
 	}
 
 	public static function render( int $content_id, int $user_id, string $lang, array $display = array() ): string {
@@ -437,6 +460,11 @@ final class Player {
 				'contents' => array(),
 			),
 		);
+		$layered = self::runtime_copies();
+		if ( array() !== $layered ) {
+			$out['rooster']['layered'] = $layered;
+		}
+		$out['rooster']['stage'] = Stage::config();
 		if ( $user_id > 0 ) {
 			$out['user'] = array(
 				'name' => 'learner-' . $user_id,
@@ -454,6 +482,23 @@ final class Player {
 		}
 		if ( $save ) {
 			$out['saveFreq'] = 30;
+		}
+		return $out;
+	}
+
+	public static function runtime_copies(): array {
+		if ( ! \RoosterLMS\UI\Assets::layered() ) {
+			return array();
+		}
+		$out = array();
+		foreach ( array_intersect_key( self::RUNTIME_SHEETS, self::$directories ) as $name => $files ) {
+			foreach ( $files as $file ) {
+				$path = self::$directories[ $name ] . '/' . $file;
+				$key  = Bundle::build( array( $path ), 'css', true );
+				if ( '' !== $key ) {
+					$out[ Paths::url( 'libraries' ) . '/' . $path ] = Paths::url( Bundle::DIR ) . '/' . $key . '.css';
+				}
+			}
 		}
 		return $out;
 	}

@@ -349,6 +349,7 @@ final class Migrator {
 			},
 			50 => static function (): void {},
 			51 => static function (): void {},
+			52 => static function (): void {},
 			14 => static function (): void {
 			},
 		);

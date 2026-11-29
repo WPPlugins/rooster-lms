@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -402,6 +402,12 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.5.1 =
+* Fixed: under WPML, a course's or a lesson's «+ EL» copy, a person's text in another language and the language copies a course or lesson duplication makes are marked as edited in the native editor, so a save of the original no longer rewrites their hand-written body.
+* Fixed: H5P's library sheets load once, not twice (the late copy no longer beats a design's question frame), and a crossword or any H5P content that sizes itself keeps its width when the page is cut to the styles it uses.
+* Improved: an H5P content keeps the height it will take until it has drawn, so the page no longer moves as it loads (learned from visitors per page and device; staff never report); H5P's sheets load whole while the rest of the page is still cut, so a quiz or an H5P page paints in about half the time on a phone.
+* Improved: on Rooster Zero, H5P's styles take their place in the theme's vendor layer, no !important stays inside Rooster LMS's layer, so the site's own CSS has the last word, the hand-back rules are gone, and the dock follows the theme's «Block settings in the editor».
+
 = 2.5.0 =
 * New: the events block can show its classes as an accordion, one open at a time, each with its date, times, price and its seat button.
 * New: the blocks tell a design's script what happened (an event opened, a registration or an enrolment sent or refused, a quiz question answered, a quiz finished), as browser events.
@@ -511,6 +517,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+Hand-written WPML translations are no longer overwritten by a save of the original, and H5P content holds still and paints sooner. On Rooster Zero, update the theme to 2.8.0 first. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.5.0 =
 An accordion for the events block, a booking confirmation in a dialog (Pro), and blocks that tell a design's script what happened. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.

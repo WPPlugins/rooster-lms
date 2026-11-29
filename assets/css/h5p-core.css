@@ -596,3 +596,12 @@ button.h5p-confirmation-dialog-exit:focus-visible {
 		transition: none;
 	}
 }
+
+/* Part D: a content (or a question widget) draws out of sight in its stage (H5P\Stage, src/h5p/stage.js). While its box says data-rl-drawing, the content's own box fills the reserved height, its ground showing, and what it holds is shown once it stands. */
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget)[data-rl-drawing] > :is(.h5p-content, .h5p-iframe-wrapper) {
+	min-height: inherit;
+}
+
+:is(.rooster-lms-h5p, .rooster-lms-quiz__widget)[data-rl-drawing] > :is(.h5p-content, .h5p-iframe-wrapper) > * {
+	visibility: hidden;
+}

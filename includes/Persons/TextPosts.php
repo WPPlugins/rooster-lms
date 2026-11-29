@@ -390,6 +390,9 @@ class TextPosts {
 			}
 		);
 		Services::person_repo()->forget();
+		if ( self::native_editor( $id ) ) {
+			$this->update_post( $id, array() );
+		}
 		return $id;
 	}
 
@@ -428,12 +431,31 @@ class TextPosts {
 	}
 
 	private function update_post( int $post_id, array $change ): void {
+		$native = static function ( $is_native, $id = 0 ) use ( $post_id ) {
+			return (int) $id === $post_id ? true : $is_native;
+		};
+		$mark   = self::native_editor( $post_id );
+		if ( $mark ) {
+			add_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10, 2 );
+		}
 		self::$writing = true;
 		try {
 			wp_update_post( wp_slash( array( 'ID' => $post_id ) + $change ) );
 		} finally {
 			self::$writing = false;
+			if ( $mark ) {
+				remove_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10 );
+			}
 		}
+	}
+
+	private static function native_editor( int $post_id ): bool {
+		$provider = Providers::current();
+		if ( 'wpml' !== $provider->id() ) {
+			return false;
+		}
+		$lang = Language::normalize( $provider->post_language( $post_id ) );
+		return '' !== $lang && Names::default_language() !== $lang;
 	}
 
 	private static function import_title( int $person_id, int $post_id ): void {

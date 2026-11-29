@@ -1,4 +1,4 @@
-@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.reset, rooster.tokens, rooster.wp, rooster.vendor, rooster.theme, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand, rooster.editor, rooster.look;
 @layer rooster.lms{/**
  * Rooster LMS: the demo page's navigator (Demo\DemoDock), after the shared dock's stylesheet.
  */
@@ -14,4 +14,3 @@
 .rooster-lms-demo-dock__course{margin:0 0 var(--rl-space-2,8px);font-weight:600}
 .rooster-lms-demo-dock__panel .rooster-lms-course-outline{margin:0}
 @media (max-width:781px){.rooster-lms-demo-dock.rooster-lms-dock>.rooster-lms-dock__panel{margin:0 0 var(--rl-space-4,16px)}}}
-.rooster-lms-demo-dock__panel h3{font-size:revert-layer;font-weight:revert-layer;letter-spacing:revert-layer}

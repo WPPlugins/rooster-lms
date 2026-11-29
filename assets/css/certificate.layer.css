@@ -1,4 +1,4 @@
-@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.reset, rooster.tokens, rooster.wp, rooster.vendor, rooster.theme, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand, rooster.editor, rooster.look;
 @layer rooster.lms{/*
  * The certificate's print stylesheet (the certificate designer, C4; docs/CERTIFICATE-DESIGNER-PLAN.md §2.7, §5.5):
  * the starter designs' classes (templates/certificate/starters/), the sheet's type scale for paper, and the signature

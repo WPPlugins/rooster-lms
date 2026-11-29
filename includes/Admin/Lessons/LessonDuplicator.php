@@ -83,12 +83,23 @@ final class LessonDuplicator {
 			DomainError::raise( ErrorCode::NOT_FOUND );
 		}
 		$provider = Providers::current();
-		$setter   = static function ( $post_id ) use ( $provider, $lang, $translation_of ): void {
+		$linked   = 0;
+		$setter   = static function ( $post_id ) use ( $provider, $lang, $translation_of, &$linked ): void {
 			if ( '' !== $lang ) {
 				$provider->set_post_language( (int) $post_id, $lang, $translation_of );
 			}
+			if ( 0 === $linked ) {
+				$linked = (int) $post_id;
+			}
 		};
 		add_action( 'save_post_' . PostTypes::LESSON, $setter, 1 );
+		$native = static function ( $is_native, $post_id = 0 ) use ( &$linked ) {
+			return $linked > 0 && (int) $post_id === $linked ? true : $is_native;
+		};
+		$mark   = $translation_of > 0 && 'wpml' === $provider->id();
+		if ( $mark ) {
+			add_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10, 2 );
+		}
 		try {
 			$id = wp_insert_post(
 				wp_slash(
@@ -107,6 +118,9 @@ final class LessonDuplicator {
 			);
 		} finally {
 			remove_action( 'save_post_' . PostTypes::LESSON, $setter, 1 );
+			if ( $mark ) {
+				remove_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10 );
+			}
 		}
 		if ( is_wp_error( $id ) || (int) $id <= 0 ) {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'post' ) );

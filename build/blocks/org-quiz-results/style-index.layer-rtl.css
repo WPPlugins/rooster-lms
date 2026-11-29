@@ -1,2 +1,2 @@
-@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.reset, rooster.tokens, rooster.wp, rooster.vendor, rooster.theme, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand, rooster.editor, rooster.look;
 @layer rooster.lms{.rooster-lms-org-quiz-results{margin:var(--rl-space-6,32px) 0 0}}

@@ -1,2 +1,2 @@
-@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.reset, rooster.tokens, rooster.wp, rooster.vendor, rooster.theme, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand, rooster.editor, rooster.look;
 @layer rooster.lms{.rooster-lms-online-test .rooster-lms-online-test__title{font-size:1.25em;margin:0 0 var(--rl-space-3,12px)}}

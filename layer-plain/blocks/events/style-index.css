@@ -1,8 +1,0 @@
-/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
- * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
- * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
- * An event's title against WordPress's h3 (0,0,1) and its link against its links (0,0,1; :hover 0,1,0); its picture against the block library's figure margin (0,0,0).
- */
-.rooster-lms-events__title{font-size:revert-layer;line-height:revert-layer}
-.rooster-lms-events__title a{color:revert-layer;text-decoration:revert-layer}
-.rooster-lms-events__media{margin:revert-layer}

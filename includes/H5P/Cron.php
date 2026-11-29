@@ -57,7 +57,7 @@ final class Cron {
 			'errors'     => array(),
 		);
 		try {
-			$out['temp_files'] = self::sweep_temp_files() + Bundle::prune();
+			$out['temp_files'] = self::sweep_temp_files() + Bundle::prune() + Stage::prune();
 		} catch ( \Throwable $e ) {
 			$out['errors'][] = 'temp_files: ' . $e->getMessage();
 		}

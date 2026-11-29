@@ -32,6 +32,8 @@ final class Bundle {
 	}
 
 	public static function swap( \WP_Dependencies $deps, string $type ): string {
+		$layer   = 'css' === $type && \RoosterLMS\UI\Assets::layered();
+		$least   = $layer ? 1 : 2;
 		$handles = array();
 		foreach ( (array) $deps->queue as $handle ) {
 			$handle = (string) $handle;
@@ -39,7 +41,7 @@ final class Bundle {
 				$handles[] = $handle;
 			}
 		}
-		if ( count( $handles ) < 2 ) {
+		if ( count( $handles ) < $least ) {
 			return '';
 		}
 		$base  = Paths::url( 'libraries' ) . '/';
@@ -62,11 +64,11 @@ final class Bundle {
 				}
 			}
 		}
-		if ( count( $kept ) < 2 ) {
+		if ( count( $kept ) < $least ) {
 			return '';
 		}
 		$handles = $kept;
-		$key     = self::build( $files, $type );
+		$key     = self::build( $files, $type, $layer );
 		if ( '' === $key ) {
 			return '';
 		}
@@ -88,12 +90,13 @@ final class Bundle {
 		}
 		foreach ( $handles as $handle ) {
 			$deps->dequeue( $handle );
+			$deps->done[] = $handle;
 		}
 		$deps->enqueue( $bundle );
 		return $bundle;
 	}
 
-	public static function build( array $files, string $type ): string {
+	public static function build( array $files, string $type, bool $layer = false ): string {
 		$root  = Paths::dir( 'libraries' ) . '/';
 		$parts = array();
 		foreach ( $files as $file ) {
@@ -103,7 +106,7 @@ final class Bundle {
 			}
 			$parts[] = $file . ':' . (int) filesize( $path ) . ':' . (int) filemtime( $path );
 		}
-		$key    = substr( md5( $type . '|' . implode( '|', $parts ) ), 0, 16 );
+		$key    = substr( md5( $type . ( $layer ? '|' . \RoosterLMS\UI\VendorLayer::NAME . '|' . \RoosterLMS\UI\VendorLayer::VERSION : '' ) . '|' . implode( '|', $parts ) ), 0, 16 );
 		$dir    = Paths::dir( self::DIR );
 		$target = $dir . '/' . $key . '.' . $type;
 		if ( is_file( $target ) ) {
@@ -131,6 +134,9 @@ final class Bundle {
 				},
 				$text
 			) . "\n";
+		}
+		if ( $layer ) {
+			$content = \RoosterLMS\UI\VendorLayer::wrap( $content );
 		}
 		$tmp = $target . '.' . wp_generate_password( 8, false ) . '.tmp';
 		if ( false === file_put_contents( $tmp, $content ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- our uploads folder, as H5P core's aggregated assets.

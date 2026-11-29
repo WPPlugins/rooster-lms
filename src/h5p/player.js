@@ -15,6 +15,8 @@ import { verifyResponse } from './verify-response';
 import { watch as watchAria } from './aria';
 import { guardFocus } from './focus-guard';
 import { lazyStart } from './lazy-start';
+import { layerSheets } from './layered-sheets';
+import { watchStages } from './stage';
 
 const KEPT = [ 'attempted', 'answered', 'completed', 'passed', 'failed' ];
 const BATCH = 50;
@@ -190,6 +192,12 @@ export function answersField( fact, entry ) {
 	lazyStart( window ); // Each content starts as it nears the view (lazy-start.js).
 	const integration = window.H5PIntegration;
 	const config = integration && integration.rooster;
+	if ( config ) {
+		watchStages( window, config.stage || {} ); // Part D: the box's learned height goes once the content has drawn (stage.js).
+	}
+	if ( config && config.layered ) {
+		layerSheets( window, config.layered ); // Part D: a library's run-time sheet in rooster.vendor (layered-sheets.js).
+	}
 	if ( config && config.rest && window.H5P && window.H5P.jQuery ) {
 		// The core's saved-state requests (H5P.jQuery.ajax) authenticate with the REST nonce header, never with a
 		// nonce in the address. H5P.jQuery is WordPress's jQuery (assets/h5p/h5p-wp-bridge.js), shared with the whole

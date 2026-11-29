@@ -1,2 +1,2 @@
-@layer rooster.reset, rooster.tokens, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand;
+@layer rooster.reset, rooster.tokens, rooster.wp, rooster.vendor, rooster.theme, rooster.blocks, rooster.utilities, rooster.one, rooster.lms, rooster.plugins, rooster.variations, rooster.brand, rooster.editor, rooster.look;
 @layer rooster.lms{.rooster-lms-org-offerings__actions{white-space:normal}.rooster-lms-org-offerings__actions .rooster-lms-button{margin:0 0 var(--rl-space-1,4px)}.rooster-lms-portal-views .count{color:var(--rl-muted-foreground,#71717a);font-weight:400}}

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rooster LMS 2.4.0\n"
+"Project-Id-Version: Rooster LMS 2.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rooster-lms\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T09:55:11+00:00\n"
+"POT-Creation-Date: 2026-11-29T06:12:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: rooster-lms\n"
@@ -537,7 +537,7 @@ msgstr ""
 #: includes/Community/Privacy.php:91
 #: includes/Elementor/ControlMap.php:327
 #: includes/Elementor/CourseField.php:34
-#: includes/H5P/Player.php:808
+#: includes/H5P/Player.php:894
 #: includes/Learn/ReviewForm.php:140
 #: includes/Live/Lesson/LessonView.php:522
 #: includes/Messages/Placeholders.php:67
@@ -4631,12 +4631,12 @@ msgstr ""
 #: includes/Blocks/Render/OrgRegistrationFields.php:778
 #: includes/Blocks/Tables/AccountEnrolRequestsTable.php:351
 #: includes/Earlier/TellForm.php:92
-#: includes/H5P/Player.php:830
+#: includes/H5P/Player.php:916
 #: includes/Invitations/Panel.php:318
 #: includes/Learn/QaView.php:506
 #: includes/Live/Lesson/LessonView.php:749
-#: includes/UI/Assets.php:1164
-#: includes/UI/Assets.php:1226
+#: includes/UI/Assets.php:1166
+#: includes/UI/Assets.php:1228
 #: includes/UI/DataTable.php:750
 #: includes/UI/TreeTable.php:538
 #: includes/UI/Ui.php:743
@@ -4690,7 +4690,7 @@ msgid "Paper"
 msgstr ""
 
 #: includes/Admin/Connections/CertificateDesignBox.php:165
-#: includes/H5P/Player.php:802
+#: includes/H5P/Player.php:888
 msgid "Size"
 msgstr ""
 
@@ -4877,7 +4877,7 @@ msgstr ""
 #: includes/Admin/ImportPage.php:1022
 #: includes/Admin/OrgWizardPage.php:248
 #: includes/H5P/Admin/SettingsCards.php:390
-#: includes/H5P/Player.php:811
+#: includes/H5P/Player.php:897
 #: includes/Import/PreviewLabels.php:638
 #: includes/Privacy/UserDataRegistry.php:406
 #: build/admin/course-builder-kind-media.js:1
@@ -6563,7 +6563,7 @@ msgstr ""
 #. translators: %s: title of the lesson that was copied.
 #. translators: %s: the title of the quiz copied.
 #. translators: %s: a notification's name.
-#: includes/Admin/Courses/CourseDuplicator.php:142
+#: includes/Admin/Courses/CourseDuplicator.php:169
 #: includes/Admin/Lessons/LessonDuplicator.php:56
 #: includes/Admin/Quizzes/QuizActions.php:244
 #: includes/Messages/TemplateService.php:318
@@ -6571,7 +6571,7 @@ msgstr ""
 msgid "%s (copy)"
 msgstr ""
 
-#: includes/Admin/Courses/CourseDuplicator.php:191
+#: includes/Admin/Courses/CourseDuplicator.php:218
 #: includes/Admin/Courses/CoursesPage.php:482
 #: includes/Admin/CurriculumMetaBox.php:1446
 #: includes/Rest/CurriculumController.php:393
@@ -6638,8 +6638,8 @@ msgid "Search lessons and quizzes"
 msgstr ""
 
 #: includes/Admin/Courses/CoursesPage.php:498
-#: includes/UI/Assets.php:1099
-#: includes/UI/Assets.php:1766
+#: includes/UI/Assets.php:1101
+#: includes/UI/Assets.php:1768
 #: lib/rooster-admin/includes/Chrome.php:1227
 #: lib/rooster-admin/includes/Ui.php:1961
 #: lib/rooster-admin/table-engine.php:212
@@ -6654,7 +6654,7 @@ msgstr ""
 #: includes/Admin/Courses/CoursesPage.php:500
 #: includes/Admin/MA/Screen.php:63
 #: includes/Blocks/Render/OrgRegistrationFields.php:973
-#: includes/UI/Assets.php:1160
+#: includes/UI/Assets.php:1162
 #: includes/UI/TreeTable.php:551
 #: build/admin/course-builder-content-editor.js:1
 #: build/admin/course-builder-kind-h5p.js:2
@@ -6678,7 +6678,7 @@ msgstr ""
 #: includes/Invitations/Panel.php:265
 #: includes/Messages/CentreView.php:257
 #: includes/Rest/AccountController.php:237
-#: includes/UI/Assets.php:1161
+#: includes/UI/Assets.php:1163
 #: build/admin/skills.js:2
 msgid "Saved."
 msgstr ""
@@ -6803,7 +6803,7 @@ msgstr ""
 #: includes/Blocks/Tables/PortalOfferingsTable.php:289
 #: includes/Elementor/AccountLinks.php:268
 #: includes/Elementor/AccountLinks.php:318
-#: includes/H5P/Player.php:807
+#: includes/H5P/Player.php:893
 #: includes/Invitations/Panel.php:284
 #: includes/Learn/QaView.php:180
 #: includes/Live/Calendar/CalendarAssets.php:258
@@ -6995,7 +6995,7 @@ msgstr ""
 #: includes/Admin/MA/Tables/QaTable.php:150
 #: includes/Admin/MA/Tables/ReviewsTable.php:85
 #: includes/H5P/Admin/ContentsTable.php:85
-#: includes/H5P/Player.php:809
+#: includes/H5P/Player.php:895
 msgid "Author"
 msgstr ""
 
@@ -15705,7 +15705,7 @@ msgstr ""
 #: includes/Admin/Lessons/LessonsPage.php:588
 #: includes/Admin/Lessons/LessonsPage.php:646
 #: includes/Blocks/Render/CourseGrid.php:1026
-#: includes/UI/Assets.php:1773
+#: includes/UI/Assets.php:1775
 #: lib/rooster-admin/includes/Chrome.php:1234
 #: lib/rooster-admin/includes/Fields.php:507
 #: lib/rooster-admin/includes/Filters.php:506
@@ -21828,7 +21828,7 @@ msgstr ""
 #: includes/Admin/Persons/Fields.php:141
 #: includes/Admin/Persons/TargetPersons.php:226
 #: includes/Learn/AssignmentView.php:334
-#: includes/UI/Assets.php:1772
+#: includes/UI/Assets.php:1774
 #: lib/rooster-admin/includes/Chrome.php:1233
 #: lib/rooster-admin/includes/Fields.php:618
 #: lib/rooster-admin/includes/Fields.php:691
@@ -21990,7 +21990,7 @@ msgstr ""
 #: includes/Blocks/Render/OrgPortal.php:592
 #: includes/Blocks/ZoneMarkup.php:84
 #: includes/Registration/Front/RegisterBlock.php:398
-#: includes/UI/Assets.php:1764
+#: includes/UI/Assets.php:1766
 #: lib/rooster-admin/includes/Chrome.php:1225
 #: lib/rooster-admin/table-engine.php:210
 #: build/admin/course-builder-lesson.js:29
@@ -29488,7 +29488,7 @@ msgstr ""
 #: includes/Blocks/LiveMarkup.php:372
 #: includes/Live/Lesson/LessonView.php:690
 #: includes/Privacy/UserDataRegistry.php:262
-#: includes/UI/Assets.php:1137
+#: includes/UI/Assets.php:1139
 #: lib/rooster-admin/includes/Ui.php:4169
 msgid "Ended"
 msgstr ""
@@ -30609,7 +30609,7 @@ msgid "Report a problem with this attempt"
 msgstr ""
 
 #: includes/Assessment/Reports/ReviewExtras.php:61
-#: includes/UI/Assets.php:1220
+#: includes/UI/Assets.php:1222
 msgid "Report a problem"
 msgstr ""
 
@@ -31117,7 +31117,7 @@ msgstr ""
 #: includes/Display/DisplayModule.php:119
 #: includes/Invitations/Panel.php:264
 #: includes/Live/Lesson/LessonView.php:742
-#: includes/UI/Assets.php:1162
+#: includes/UI/Assets.php:1164
 msgid "That did not work. Try again."
 msgstr ""
 
@@ -31208,7 +31208,7 @@ msgstr ""
 #: includes/Blocks/LiveMarkup.php:128
 #: includes/Blocks/LiveMarkup.php:370
 #: includes/Live/Lesson/LessonView.php:689
-#: includes/UI/Assets.php:1136
+#: includes/UI/Assets.php:1138
 msgid "Live now"
 msgstr ""
 
@@ -31332,13 +31332,13 @@ msgstr ""
 
 #. translators: %s: time left, e.g. "2 days", "3 hours" or "12:05".
 #: includes/Blocks/LiveMarkup.php:366
-#: includes/UI/Assets.php:1134
+#: includes/UI/Assets.php:1136
 #, php-format
 msgid "Starts in %s"
 msgstr ""
 
 #: includes/Blocks/LiveMarkup.php:368
-#: includes/UI/Assets.php:1135
+#: includes/UI/Assets.php:1137
 msgid "Open: join now"
 msgstr ""
 
@@ -31542,7 +31542,7 @@ msgstr ""
 #: includes/Blocks/OrgView.php:102
 #: includes/Community/Waitlist.php:284
 #: includes/Events/Notify.php:417
-#: includes/H5P/Player.php:831
+#: includes/H5P/Player.php:917
 #: includes/UI/DataTable.php:749
 #: lib/rooster-admin/includes/Chrome.php:1198
 #: lib/rooster-admin/includes/Ui.php:1851
@@ -32567,7 +32567,7 @@ msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:566
 #: includes/Content/PostTypes.php:56
-#: includes/UI/Assets.php:1098
+#: includes/UI/Assets.php:1100
 msgid "No courses found."
 msgstr ""
 
@@ -32596,12 +32596,12 @@ msgid "View course"
 msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:759
-#: includes/UI/Assets.php:1105
+#: includes/UI/Assets.php:1107
 msgid "Previous courses"
 msgstr ""
 
 #: includes/Blocks/Render/CourseGrid.php:760
-#: includes/UI/Assets.php:1106
+#: includes/UI/Assets.php:1108
 msgid "Next courses"
 msgstr ""
 
@@ -34197,7 +34197,7 @@ msgid "Optional: find learners by name or e-mail. When any is chosen, only they 
 msgstr ""
 
 #: includes/Blocks/Render/OrgEnroller.php:219
-#: includes/UI/Assets.php:1763
+#: includes/UI/Assets.php:1765
 #: includes/UI/TreeTable.php:503
 #: lib/rooster-admin/includes/Chrome.php:1224
 #: lib/rooster-admin/includes/Ui.php:2013
@@ -44497,15 +44497,15 @@ msgid_plural "required by %d other content types"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/H5P/Player.php:797
+#: includes/H5P/Player.php:883
 msgid "Fullscreen"
 msgstr ""
 
-#: includes/H5P/Player.php:798
+#: includes/H5P/Player.php:884
 msgid "Disable fullscreen"
 msgstr ""
 
-#: includes/H5P/Player.php:799
+#: includes/H5P/Player.php:885
 #: includes/Learn/MediaPlayer.php:380
 #: includes/Learn/MediaPlayer.php:449
 #: includes/Rest/DownloadRoute.php:209
@@ -44513,240 +44513,240 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: includes/H5P/Player.php:800
-#: includes/H5P/Player.php:806
+#: includes/H5P/Player.php:886
+#: includes/H5P/Player.php:892
 #: build/admin/course-builder-kind-h5p.js:2
 msgid "Rights of use"
 msgstr ""
 
-#: includes/H5P/Player.php:801
+#: includes/H5P/Player.php:887
 #: build/admin/course-builder-kind-h5p.js:2
 msgid "Embed"
 msgstr ""
 
-#: includes/H5P/Player.php:803
+#: includes/H5P/Player.php:889
 msgid "Show advanced"
 msgstr ""
 
-#: includes/H5P/Player.php:804
+#: includes/H5P/Player.php:890
 msgid "Hide advanced"
 msgstr ""
 
-#: includes/H5P/Player.php:805
+#: includes/H5P/Player.php:891
 msgid "Include this script on your website if you want dynamic sizing of the embedded content:"
 msgstr ""
 
-#: includes/H5P/Player.php:810
+#: includes/H5P/Player.php:896
 msgid "Year"
 msgstr ""
 
-#: includes/H5P/Player.php:812
+#: includes/H5P/Player.php:898
 msgid "License"
 msgstr ""
 
-#: includes/H5P/Player.php:813
+#: includes/H5P/Player.php:899
 msgid "Thumbnail"
 msgstr ""
 
-#: includes/H5P/Player.php:814
+#: includes/H5P/Player.php:900
 msgid "No copyright information available for this content."
 msgstr ""
 
-#: includes/H5P/Player.php:815
+#: includes/H5P/Player.php:901
 msgid "Reuse"
 msgstr ""
 
-#: includes/H5P/Player.php:816
+#: includes/H5P/Player.php:902
 msgid "Reuse Content"
 msgstr ""
 
-#: includes/H5P/Player.php:817
+#: includes/H5P/Player.php:903
 msgid "Reuse this content."
 msgstr ""
 
-#: includes/H5P/Player.php:818
+#: includes/H5P/Player.php:904
 msgid "Download this content as a H5P file."
 msgstr ""
 
-#: includes/H5P/Player.php:819
+#: includes/H5P/Player.php:905
 msgid "View copyright information for this content."
 msgstr ""
 
-#: includes/H5P/Player.php:820
+#: includes/H5P/Player.php:906
 msgid "View the embed code for this content."
 msgstr ""
 
-#: includes/H5P/Player.php:821
+#: includes/H5P/Player.php:907
 msgid "Visit H5P.org to check out more cool content."
 msgstr ""
 
-#: includes/H5P/Player.php:822
+#: includes/H5P/Player.php:908
 msgid "This content has changed since you last used it."
 msgstr ""
 
-#: includes/H5P/Player.php:823
+#: includes/H5P/Player.php:909
 msgid "You'll be starting over."
 msgstr ""
 
-#: includes/H5P/Player.php:824
+#: includes/H5P/Player.php:910
 msgid "by"
 msgstr ""
 
-#: includes/H5P/Player.php:825
+#: includes/H5P/Player.php:911
 #: lib/rooster-admin/includes/Ui.php:2001
 msgid "Show more"
 msgstr ""
 
-#: includes/H5P/Player.php:826
+#: includes/H5P/Player.php:912
 msgid "Show less"
 msgstr ""
 
-#: includes/H5P/Player.php:827
+#: includes/H5P/Player.php:913
 msgid "Sublevel"
 msgstr ""
 
-#: includes/H5P/Player.php:828
+#: includes/H5P/Player.php:914
 msgid "Confirm action"
 msgstr ""
 
-#: includes/H5P/Player.php:829
+#: includes/H5P/Player.php:915
 msgid "Please confirm that you wish to proceed. This action is not reversible."
 msgstr ""
 
-#: includes/H5P/Player.php:832
+#: includes/H5P/Player.php:918
 msgid "Undisclosed"
 msgstr ""
 
-#: includes/H5P/Player.php:833
+#: includes/H5P/Player.php:919
 msgid "Attribution"
 msgstr ""
 
-#: includes/H5P/Player.php:834
+#: includes/H5P/Player.php:920
 msgid "Attribution-ShareAlike"
 msgstr ""
 
-#: includes/H5P/Player.php:835
+#: includes/H5P/Player.php:921
 msgid "Attribution-NoDerivs"
 msgstr ""
 
-#: includes/H5P/Player.php:836
+#: includes/H5P/Player.php:922
 msgid "Attribution-NonCommercial"
 msgstr ""
 
-#: includes/H5P/Player.php:837
+#: includes/H5P/Player.php:923
 msgid "Attribution-NonCommercial-ShareAlike"
 msgstr ""
 
-#: includes/H5P/Player.php:838
+#: includes/H5P/Player.php:924
 msgid "Attribution-NonCommercial-NoDerivs"
 msgstr ""
 
-#: includes/H5P/Player.php:839
+#: includes/H5P/Player.php:925
 msgid "4.0 International"
 msgstr ""
 
-#: includes/H5P/Player.php:840
+#: includes/H5P/Player.php:926
 msgid "3.0 Unported"
 msgstr ""
 
-#: includes/H5P/Player.php:841
+#: includes/H5P/Player.php:927
 msgid "2.5 Generic"
 msgstr ""
 
-#: includes/H5P/Player.php:842
+#: includes/H5P/Player.php:928
 msgid "2.0 Generic"
 msgstr ""
 
-#: includes/H5P/Player.php:843
+#: includes/H5P/Player.php:929
 msgid "1.0 Generic"
 msgstr ""
 
-#: includes/H5P/Player.php:844
+#: includes/H5P/Player.php:930
 msgid "General Public License"
 msgstr ""
 
-#: includes/H5P/Player.php:845
+#: includes/H5P/Player.php:931
 msgid "Version 3"
 msgstr ""
 
-#: includes/H5P/Player.php:846
+#: includes/H5P/Player.php:932
 msgid "Version 2"
 msgstr ""
 
-#: includes/H5P/Player.php:847
+#: includes/H5P/Player.php:933
 msgid "Version 1"
 msgstr ""
 
-#: includes/H5P/Player.php:848
+#: includes/H5P/Player.php:934
 msgid "Public Domain"
 msgstr ""
 
-#: includes/H5P/Player.php:849
+#: includes/H5P/Player.php:935
 msgid "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication"
 msgstr ""
 
-#: includes/H5P/Player.php:850
+#: includes/H5P/Player.php:936
 msgid "Public Domain Mark"
 msgstr ""
 
-#: includes/H5P/Player.php:851
+#: includes/H5P/Player.php:937
 msgid "Copyright"
 msgstr ""
 
-#: includes/H5P/Player.php:852
+#: includes/H5P/Player.php:938
 msgid "Content Type"
 msgstr ""
 
-#: includes/H5P/Player.php:853
+#: includes/H5P/Player.php:939
 msgid "License Extras"
 msgstr ""
 
-#: includes/H5P/Player.php:854
+#: includes/H5P/Player.php:940
 msgid "Changelog"
 msgstr ""
 
-#: includes/H5P/Player.php:855
+#: includes/H5P/Player.php:941
 msgid "Content is copied to the clipboard"
 msgstr ""
 
-#: includes/H5P/Player.php:856
+#: includes/H5P/Player.php:942
 msgid "Connection lost. Results will be stored and sent when you regain connection."
 msgstr ""
 
-#: includes/H5P/Player.php:857
+#: includes/H5P/Player.php:943
 msgid "Connection reestablished."
 msgstr ""
 
-#: includes/H5P/Player.php:858
+#: includes/H5P/Player.php:944
 msgid "Attempting to submit stored results."
 msgstr ""
 
-#: includes/H5P/Player.php:859
+#: includes/H5P/Player.php:945
 msgid "Your connection to the server was lost"
 msgstr ""
 
-#: includes/H5P/Player.php:860
+#: includes/H5P/Player.php:946
 msgid "We were unable to send information about your completion of this task. Please check your internet connection."
 msgstr ""
 
-#: includes/H5P/Player.php:861
+#: includes/H5P/Player.php:947
 msgid "Retrying in :num...."
 msgstr ""
 
-#: includes/H5P/Player.php:862
+#: includes/H5P/Player.php:948
 #: build/admin/org-builder.js:63
 msgid "Retry now"
 msgstr ""
 
-#: includes/H5P/Player.php:863
+#: includes/H5P/Player.php:949
 msgid "Successfully submitted results."
 msgstr ""
 
-#: includes/H5P/Player.php:864
+#: includes/H5P/Player.php:950
 msgid "Sharing <strong>:title</strong>"
 msgstr ""
 
-#: includes/H5P/Player.php:865
+#: includes/H5P/Player.php:951
 msgid "Edit info for <strong>:title</strong>"
 msgstr ""
 
@@ -44802,128 +44802,160 @@ msgid "A written answer"
 msgstr ""
 
 #. translators: @num and @total are replaced by the library: the number of the blank and the number of blanks.
-#: includes/H5P/QuestionWidgets.php:387
+#: includes/H5P/QuestionWidgets.php:388
 msgid "Blank input @num of @total"
 msgstr ""
 
 #. translators: @index is replaced by the library: the number of the drop zone.
-#: includes/H5P/QuestionWidgets.php:440
+#: includes/H5P/QuestionWidgets.php:441
 msgid "Drop Zone @index."
 msgstr ""
 
 #. translators: @index is replaced by the library: the number of the drop zone.
-#: includes/H5P/QuestionWidgets.php:442
+#: includes/H5P/QuestionWidgets.php:443
 msgid "Drop Zone @index is empty."
 msgstr ""
 
 #. translators: @index and @draggable are replaced by the library: the number of the drop zone and the word in it.
-#: includes/H5P/QuestionWidgets.php:444
+#: includes/H5P/QuestionWidgets.php:445
 msgid "Drop Zone @index contains draggable @draggable."
 msgstr ""
 
 #. translators: @index and @count are replaced by the library: the number of the word and the number of words.
-#: includes/H5P/QuestionWidgets.php:446
+#: includes/H5P/QuestionWidgets.php:447
 msgid "@index of @count draggables."
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:447
+#: includes/H5P/QuestionWidgets.php:448
 msgid "Draggable is grabbed."
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:448
+#: includes/H5P/QuestionWidgets.php:449
 msgid "Cancelled dragging."
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:449
+#: includes/H5P/QuestionWidgets.php:450
 msgid "Reset drop"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:450
+#: includes/H5P/QuestionWidgets.php:451
 msgid "Are you sure you want to reset this drop zone?"
-msgstr ""
-
-#: includes/H5P/QuestionWidgets.php:490
-#: build/blocks/question/index.js:51
-msgid "Up"
 msgstr ""
 
 #: includes/H5P/QuestionWidgets.php:491
 #: build/blocks/question/index.js:51
-msgid "Down"
+msgid "Up"
 msgstr ""
 
 #: includes/H5P/QuestionWidgets.php:492
+#: build/blocks/question/index.js:51
+msgid "Down"
+msgstr ""
+
+#: includes/H5P/QuestionWidgets.php:493
 msgid "Disabled"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:495
+#: includes/H5P/QuestionWidgets.php:496
 msgid "Sortable list of items."
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:496
+#: includes/H5P/QuestionWidgets.php:497
 #: includes/Import/PreviewLabels.php:599
 #: build/admin/course-builder-sequencing.js:5
 msgid "Item"
 msgstr ""
 
 #. translators: @current and @total are replaced by the library: the item's position and the number of items.
-#: includes/H5P/QuestionWidgets.php:498
+#: includes/H5P/QuestionWidgets.php:499
 msgid "@current of @total"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:499
+#: includes/H5P/QuestionWidgets.php:500
 msgid "Current position in the list"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:500
+#: includes/H5P/QuestionWidgets.php:501
 msgid "Press the space bar to reorder"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:501
+#: includes/H5P/QuestionWidgets.php:502
 msgid "Press the up and down arrow keys to change the position, the space bar to drop, Escape to cancel"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:502
+#: includes/H5P/QuestionWidgets.php:503
 msgid "Grabbed"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:503
+#: includes/H5P/QuestionWidgets.php:504
 msgid "Moved"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:504
+#: includes/H5P/QuestionWidgets.php:505
 msgid "Dropped"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:505
+#: includes/H5P/QuestionWidgets.php:506
 msgid "Reorder cancelled"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:506
+#: includes/H5P/QuestionWidgets.php:507
 msgid "Final position"
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:507
+#: includes/H5P/QuestionWidgets.php:508
 msgid "Next item"
 msgstr ""
 
 #. translators: {num} and {total} are replaced by the library: the item's number and the number of items.
-#: includes/H5P/QuestionWidgets.php:616
+#: includes/H5P/QuestionWidgets.php:617
 msgid "Item {num} of {total}."
 msgstr ""
 
 #. translators: {num} is replaced by the library: the number of the drop zone.
-#: includes/H5P/QuestionWidgets.php:618
+#: includes/H5P/QuestionWidgets.php:619
 msgid "Placed in drop zone {num}."
 msgstr ""
 
 #. translators: {num} and {total} are replaced by the library: the drop zone's number and the number of drop zones.
-#: includes/H5P/QuestionWidgets.php:620
+#: includes/H5P/QuestionWidgets.php:621
 msgid "Drop zone {num} of {total}."
 msgstr ""
 
-#: includes/H5P/QuestionWidgets.php:621
+#: includes/H5P/QuestionWidgets.php:622
 msgid "No drop zone."
+msgstr ""
+
+#: includes/H5P/Stage.php:120
+msgid "The page's stage nonce."
+msgstr ""
+
+#: includes/H5P/Stage.php:126
+msgid "The device class the page was served for."
+msgstr ""
+
+#: includes/H5P/Stage.php:132
+msgid "The page's path and query."
+msgstr ""
+
+#: includes/H5P/Stage.php:139
+msgid "The settled heights: a JSON object, part (a content's id or a question widget's) => px."
+msgstr ""
+
+#: includes/H5P/Stage.php:269
+msgid "The page has expired."
+msgstr ""
+
+#: includes/H5P/Stage.php:272
+msgid "Staff do not report."
+msgstr ""
+
+#: includes/H5P/Stage.php:277
+msgid "Too many reports."
+msgstr ""
+
+#: includes/H5P/Stage.php:292
+msgid "The heights are not a short list."
 msgstr ""
 
 #: includes/H5P/Wcag.php:103
@@ -55581,7 +55613,7 @@ msgid "You have sent the most reports allowed in one day. Try again tomorrow."
 msgstr ""
 
 #: includes/Rest/QuizReportsController.php:220
-#: includes/UI/Assets.php:1228
+#: includes/UI/Assets.php:1230
 msgid "The message is too long."
 msgstr ""
 
@@ -57073,65 +57105,65 @@ msgid "This file is larger than %s."
 msgstr ""
 
 #. translators: %d: number of suggested courses.
-#: includes/UI/Assets.php:1101
+#: includes/UI/Assets.php:1103
 #, php-format
 msgid "%d courses suggested. Use the arrow keys to choose one."
 msgstr ""
 
-#: includes/UI/Assets.php:1102
-#: includes/UI/Assets.php:1779
+#: includes/UI/Assets.php:1104
+#: includes/UI/Assets.php:1781
 #: lib/rooster-admin/includes/Chrome.php:1240
 #: lib/rooster-admin/includes/Ui.php:1962
 #: lib/rooster-admin/table-engine.php:225
 msgid "The search failed. Try again."
 msgstr ""
 
-#: includes/UI/Assets.php:1103
+#: includes/UI/Assets.php:1105
 msgid "Logging in…"
 msgstr ""
 
-#: includes/UI/Assets.php:1104
+#: includes/UI/Assets.php:1106
 msgid "The login failed. Try again."
 msgstr ""
 
 #. translators: %s: the meeting's time in the viewer's time zone, e.g. "17:00" or "Mon 17:00".
-#: includes/UI/Assets.php:1139
+#: includes/UI/Assets.php:1141
 #, php-format
 msgid "%s your time"
 msgstr ""
 
-#: includes/UI/Assets.php:1163
+#: includes/UI/Assets.php:1165
 #: build/admin/org-builder-confirm-impact.js:13
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/UI/Assets.php:1221
+#: includes/UI/Assets.php:1223
 msgid "What is wrong?"
 msgstr ""
 
-#: includes/UI/Assets.php:1222
+#: includes/UI/Assets.php:1224
 msgid "Message (optional)"
 msgstr ""
 
 #. translators: %d: characters left (of 1,000).
-#: includes/UI/Assets.php:1224
+#: includes/UI/Assets.php:1226
 #, php-format
 msgid "%d characters left"
 msgstr ""
 
-#: includes/UI/Assets.php:1225
+#: includes/UI/Assets.php:1227
 msgid "Send"
 msgstr ""
 
-#: includes/UI/Assets.php:1227
+#: includes/UI/Assets.php:1229
 msgid "Choose what is wrong."
 msgstr ""
 
-#: includes/UI/Assets.php:1229
+#: includes/UI/Assets.php:1231
 msgid "The report was not sent. Try again."
 msgstr ""
 
-#: includes/UI/Assets.php:1765
+#: includes/UI/Assets.php:1767
 #: includes/UI/DataTable.php:755
 #: includes/UI/DataTable.php:1311
 #: lib/rooster-admin/includes/Chrome.php:1226
@@ -57141,7 +57173,7 @@ msgstr ""
 
 #. translators: %d: minimum number of characters.
 #. translators: %d: a number of characters.
-#: includes/UI/Assets.php:1768
+#: includes/UI/Assets.php:1770
 #: lib/rooster-admin/includes/Chrome.php:1229
 #: lib/rooster-admin/table-engine.php:214
 #, php-format
@@ -57150,7 +57182,7 @@ msgstr ""
 
 #. translators: %d: number of options not shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1770
+#: includes/UI/Assets.php:1772
 #: lib/rooster-admin/includes/Chrome.php:1231
 #: lib/rooster-admin/table-engine.php:216
 #, php-format
@@ -57159,7 +57191,7 @@ msgstr ""
 
 #. translators: %d: number of options shown.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1775
+#: includes/UI/Assets.php:1777
 #: lib/rooster-admin/includes/Chrome.php:1236
 #: lib/rooster-admin/table-engine.php:221
 #, php-format
@@ -57168,14 +57200,14 @@ msgstr ""
 
 #. translators: %d: number of selected options.
 #. translators: %d: a number of options.
-#: includes/UI/Assets.php:1777
+#: includes/UI/Assets.php:1779
 #: lib/rooster-admin/includes/Chrome.php:1238
 #: lib/rooster-admin/table-engine.php:223
 #, php-format
 msgid "%d selected"
 msgstr ""
 
-#: includes/UI/Assets.php:1778
+#: includes/UI/Assets.php:1780
 msgctxt "between the chosen options of a filter"
 msgid ", "
 msgstr ""

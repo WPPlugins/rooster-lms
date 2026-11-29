@@ -13,6 +13,7 @@ final class H5PModule {
 		( new H5PProvider() )->register();
 		Player::hooks();
 		Bundle::hooks();
+		Stage::hooks();
 		( new Cron() )->register();
 		Editor::hooks();
 	}

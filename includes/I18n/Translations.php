@@ -17,6 +17,8 @@ final class Translations {
 
 	public const POST_TYPES = array( PostTypes::COURSE, PostTypes::LESSON, PostTypes::QUIZ );
 
+	private const NATIVE_EDITOR_TYPES = array( PostTypes::COURSE, PostTypes::LESSON );
+
 	private const LOCK_WAIT = 10;
 
 	public static function version( int $post_id, string $lang ): int {
@@ -108,6 +110,13 @@ final class Translations {
 			$provider->set_post_language( $linked, $lang, $source );
 		};
 		add_action( 'save_post_' . $type, $setter, 1, 2 );
+		$native = static function ( $is_native, $post_id = 0 ) use ( &$linked ) {
+			return $linked > 0 && (int) $post_id === $linked ? true : $is_native;
+		};
+		$mark   = 'wpml' === $provider->id() && in_array( $type, self::NATIVE_EDITOR_TYPES, true );
+		if ( $mark ) {
+			add_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10, 2 );
+		}
 		try {
 			$id = Switcher::with(
 				$lang,
@@ -130,6 +139,9 @@ final class Translations {
 			);
 		} finally {
 			remove_action( 'save_post_' . $type, $setter, 1 );
+			if ( $mark ) {
+				remove_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10 );
+			}
 		}
 		if ( is_wp_error( $id ) || (int) $id <= 0 ) {
 			DomainError::raise( ErrorCode::INVALID, array( 'reason' => 'post' ) );

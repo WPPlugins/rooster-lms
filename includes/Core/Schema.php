@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Schema {
 
-	public const VERSION = 51;
+	public const VERSION = 52;
 
 	public static function table( string $name ): string {
 		global $wpdb;
@@ -2044,6 +2044,21 @@ path varchar(255) NOT NULL,
 created_at datetime NOT NULL,
 PRIMARY KEY  (id),
 KEY by_created (created_at)',
+
+			'h5p_stages'                 => 'page_key char(32) NOT NULL,
+part varchar(40) NOT NULL,
+height smallint(5) unsigned NOT NULL,
+updated_at datetime NOT NULL,
+PRIMARY KEY  (page_key,part),
+KEY by_updated (updated_at)',
+
+			'h5p_stage_reports'          => 'page_key char(32) NOT NULL,
+part varchar(40) NOT NULL,
+addr char(20) NOT NULL,
+height smallint(5) unsigned NOT NULL,
+reported_at datetime NOT NULL,
+PRIMARY KEY  (page_key,part,addr),
+KEY by_reported (reported_at)',
 
 		);
 	}

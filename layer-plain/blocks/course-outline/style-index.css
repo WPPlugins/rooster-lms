@@ -1,12 +1,8 @@
-/* Outside the layer (bin/build-layers.js appends these, unlayered, after @layer rooster.lms): where WordPress's
- * own unlayered styles would win over a layered Rooster LMS rule, each rule hands the property back to the layers
- * (revert-layer) on the elements that rule styles, weighing more than WordPress's rule and less than (0,2,0).
- * The course link above a lesson against WordPress's h2 (0,0,1) and links (0,0,1; :hover 0,1,0), and what follows it against the flow layout's spacing (0,1,0); the outline's links against its links.
- * The course link's own spacing above against the block supports' layout spacing (.wp-container-… > * + *, (0,1,0)).
+/* Outside rooster.lms (bin/build-layers.js appends these after it, in @layer rooster.editor). A guard states the
+ * Rooster LMS rule's own value where the rule meets the block supports, which D2 puts in rooster.editor, above
+ * rooster.lms (Part D, 28 Nov 2026, rooster-admin-d2's ruling on rooster-theme-8e's D2 scan); in that layer it outweighs
+ * their one-class rules, and a look's rule beats it by layer (rooster-admin-d2's ruling, 29 Nov 2026). It stands down
+ * under the owner's «Block settings in the editor» (data-rooster-blocks-own on <html>).
+ * What follows the course link above a lesson against the block supports' `> * + *` spacing (.wp-container-…, (0,1,0)).
  */
-.rooster-lms-supertitle{font-size:revert-layer;font-weight:revert-layer;letter-spacing:revert-layer;line-height:revert-layer}
-.rooster-lms-supertitle a{color:revert-layer;text-decoration:revert-layer}
-body .rooster-lms-supertitle+*{margin-block-start:revert-layer}
-:where(.rooster-lms-course-outline) .rooster-lms-outline__course>a{color:revert-layer;text-decoration:revert-layer}
-:where(.rooster-lms-course-outline) .rooster-lms-outline__item>a{color:revert-layer;text-decoration:revert-layer}
-body .rooster-lms-supertitle{margin-block-start:revert-layer;margin-block-end:revert-layer}
+:where(html:not([data-rooster-blocks-own])) body .rooster-lms-supertitle+*{margin-block-start:var(--rl-space-1,4px)}

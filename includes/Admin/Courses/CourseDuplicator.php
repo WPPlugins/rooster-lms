@@ -68,6 +68,7 @@ final class CourseDuplicator {
 				$provider->set_post_language( $copy, (string) $lang, $home );
 				Services::courses()->ensure_course_for_post( $copy );
 				Services::courses()->reconcile_translation( $copy );
+				self::mark_native( $copy );
 			}
 		} catch ( \Throwable $e ) {
 			foreach ( $created as $post_id ) {
@@ -91,6 +92,21 @@ final class CourseDuplicator {
 			'course' => $new_id,
 			'post'   => $home,
 		);
+	}
+
+	private static function mark_native( int $post_id ): void {
+		if ( 'wpml' !== Providers::current()->id() ) {
+			return;
+		}
+		$native = static function ( $is_native, $id = 0 ) use ( $post_id ) {
+			return (int) $id === $post_id ? true : $is_native;
+		};
+		add_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10, 2 );
+		try {
+			wp_update_post( array( 'ID' => $post_id ) );
+		} finally {
+			remove_filter( 'wpml_pb_is_editing_translation_with_native_editor', $native, 10 );
+		}
 	}
 
 	private static function copy_post( int $post_id, Actor $actor ): int {
