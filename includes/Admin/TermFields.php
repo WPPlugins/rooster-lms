@@ -88,7 +88,7 @@ final class TermFields {
 		$category = null !== $category && $category->is_active() ? $category : null;
 		if ( null === $category ) {
 			echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Category', 'rooster-lms' ) . '</th><td>';
-			echo wp_kses( Notices::message_html( 'warning', __( 'This term is not linked to a category yet (for example, it has no language yet). Save it again, or rebuild the categories on the Category tree screen.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', __( 'This term is not linked to a category yet (for example, it has no language yet). Save it again, or rebuild the categories on the Category tree screen.', 'rooster-lms' ) ), Kses::admin() );
 			echo '</td></tr>';
 			return;
 		}

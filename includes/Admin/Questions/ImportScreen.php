@@ -39,9 +39,9 @@ final class ImportScreen {
 	public static function card( ?array $plan ): void {
 		Card::open( BanksPage::PAGE, 'all_import' );
 		list( $body, $actions ) = null !== $plan ? self::preview_html( $plan ) : self::form_html();
-		echo wp_kses( $body, Kses::admin() );
+		Kses::out( $body, Kses::admin() );
 		Card::footer();
-		echo wp_kses( $actions, Kses::admin() );
+		Kses::out( $actions, Kses::admin() );
 		Card::note( __( 'Export with "Excel: a sheet per quiz", change the file, then import it here. Nothing changes before you confirm the preview. A spelling or wording change is made in place; a change of the right answers, the points or the number of answers makes a new version of the question (still one question: past attempts keep the version they answered). A row without a Question ID becomes a new question. Nothing is deleted. Single and multiple choice, true/false and short answer questions change here; the other types in the question editor.', 'rooster-lms' ) );
 		Card::close();
 	}

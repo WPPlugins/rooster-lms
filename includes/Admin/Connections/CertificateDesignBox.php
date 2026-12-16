@@ -99,7 +99,7 @@ final class CertificateDesignBox {
 			. self::elements_part( $d, $checks['elements'] )
 			. self::starters_part()
 			. '</div></div></div>';
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 	}
 
 	private static function paper_part( CertificateDesign $d ): string {
@@ -384,7 +384,7 @@ final class CertificateDesignBox {
 			return;
 		}
 		$printed = true;
-		echo wp_kses(
+		Kses::out(
 			Ui::dialog(
 				self::DIALOG,
 				__( 'Replace the text too?', 'rooster-lms' ),

@@ -103,7 +103,7 @@ final class LevelsEditor {
 		}
 		echo '<div id="' . esc_attr( $id ) . '" class="' . esc_attr( $css ) . '">';
 		echo '<h2>' . esc_html( $heading ) . '</h2>';
-		echo wp_kses( $this->screen_link( $org ), Kses::admin() );
+		Kses::out( $this->screen_link( $org ), Kses::admin() );
 		if ( '' !== $sentence ) {
 			echo '<p class="description">' . esc_html( $sentence ) . '</p>';
 		}
@@ -114,7 +114,7 @@ final class LevelsEditor {
 		if ( '' !== $this->page ) {
 			if ( array() !== $this->submits ) {
 				Card::footer();
-				echo wp_kses( implode( ' ', $this->submits ), Kses::admin() );
+				Kses::out( implode( ' ', $this->submits ), Kses::admin() );
 				$this->submits = array();
 			}
 			Card::close();
@@ -125,20 +125,20 @@ final class LevelsEditor {
 		$settings = $org->settings;
 		$may      = Services::orgs()->may_switch_multi_org( $org->id, \RoosterLMS\Domain\Actor::admin( get_current_user_id() ), ! $settings->multi_org );
 		$this->panel_open( $org, 'structure_settings', 'rooster-lms-structure-settings', 'rooster-lms-structure-settings', __( 'Structure settings', 'rooster-lms' ) );
-		echo wp_kses( $this->open( 'rooster_lms_structure_settings', $org, 'rooster-lms-structure-settings-form' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_structure_settings', $org, 'rooster-lms-structure-settings-form' ), Kses::admin() );
 		echo '<input type="hidden" name="multi_unit_shown" value="1" />';
-		echo wp_kses( '<p>' . Ui::check( '<input type="checkbox" name="multi_unit" value="1"' . checked( $settings->multi_unit, true, false ) . ' />', esc_html__( 'Members can be placed at several units (for example two hotels)', 'rooster-lms' ) ) . '</p>', Kses::admin() );
+		Kses::out( '<p>' . Ui::check( '<input type="checkbox" name="multi_unit" value="1"' . checked( $settings->multi_unit, true, false ) . ' />', esc_html__( 'Members can be placed at several units (for example two hotels)', 'rooster-lms' ) ) . '</p>', Kses::admin() );
 		if ( $may ) {
 			echo '<input type="hidden" name="multi_org_shown" value="1" />';
-			echo wp_kses( '<p>' . Ui::check( '<input type="checkbox" name="multi_org" value="1"' . checked( $settings->multi_org, true, false ) . ' />', esc_html__( 'Members can also belong to other organisations', 'rooster-lms' ) ) . '</p>', Kses::admin() );
+			Kses::out( '<p>' . Ui::check( '<input type="checkbox" name="multi_org" value="1"' . checked( $settings->multi_org, true, false ) . ' />', esc_html__( 'Members can also belong to other organisations', 'rooster-lms' ) ) . '</p>', Kses::admin() );
 		} else {
-			echo wp_kses( '<p>' . Ui::check( '<input type="checkbox" disabled="disabled" aria-describedby="rooster-lms-multi-org-help"' . checked( $settings->multi_org, true, false ) . ' />', esc_html__( 'Members can also belong to other organisations', 'rooster-lms' ) ) . '</p>', Kses::admin() );
+			Kses::out( '<p>' . Ui::check( '<input type="checkbox" disabled="disabled" aria-describedby="rooster-lms-multi-org-help"' . checked( $settings->multi_org, true, false ) . ' />', esc_html__( 'Members can also belong to other organisations', 'rooster-lms' ) ) . '</p>', Kses::admin() );
 			echo '<p class="description" id="rooster-lms-multi-org-help">' . esc_html__( 'Switched on and off by site administrators', 'rooster-lms' ) . '</p>';
 		}
 		if ( $settings->multi_unit ) {
 			echo '<p class="description">' . esc_html__( 'A member placed at several units is counted at each of them; the organisation counts them once.', 'rooster-lms' ) . '</p>';
 		}
-		echo wp_kses( $this->submit( __( 'Save settings', 'rooster-lms' ), 'rooster-lms-structure-settings-save', 'rooster-lms-structure-settings-form' ), Kses::admin() );
+		Kses::out( $this->submit( __( 'Save settings', 'rooster-lms' ), 'rooster-lms-structure-settings-save', 'rooster-lms-structure-settings-form' ), Kses::admin() );
 		echo '</form>';
 		$this->panel_close();
 	}
@@ -151,9 +151,9 @@ final class LevelsEditor {
 		$types = 'types' === $mode;
 		echo '<h3 class="rooster-admin-card__subtitle">' . esc_html( $types ? __( 'Unit types', 'rooster-lms' ) : __( 'Levels', 'rooster-lms' ) ) . '</h3>';
 		echo '<p class="description">' . esc_html( $types ? __( 'Unit types let a unit contain several kinds of unit (a Valley holding a Lodge of Perfection and a Chapter of Rose Croix) and each top unit its own chain. Each level becomes a type with the same words and flags.', 'rooster-lms' ) : __( 'Back to levels: possible only while the types form one chain (each type contains at most the next one).', 'rooster-lms' ) ) . '</p>';
-		echo wp_kses( $this->open( 'rooster_lms_types_save', $org, 'rooster-lms-structure-convert' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_types_save', $org, 'rooster-lms-structure-convert' ), Kses::admin() );
 		echo '<input type="hidden" name="mode" value="' . esc_attr( $mode ) . '" />';
-		echo wp_kses(
+		Kses::out(
 			$this->submit(
 				$types ? __( 'Use unit types', 'rooster-lms' ) : __( 'Use levels again', 'rooster-lms' ),
 				'rooster-lms-structure-convert-' . $mode,
@@ -196,7 +196,7 @@ final class LevelsEditor {
 			new Column( 'remove', __( 'Remove', 'rooster-lms' ), false, 'start', false, width: 'sm' ),
 		);
 		$this->panel_open( $org, 'types', 'rooster-lms-types', 'rooster-lms-levels-panel rooster-lms-types-panel', __( 'Types', 'rooster-lms' ), __( 'Types name the kinds of unit of this organisation and what each may contain: e.g. a Valley may contain a Lodge of Perfection and a Chapter of Rose Croix. Each type says what its units may have: members, a catalogue of their own, managers of their own, a seat pool.', 'rooster-lms' ) );
-		echo wp_kses( $this->open( 'rooster_lms_types_save', $org, 'rooster-lms-types-form' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_types_save', $org, 'rooster-lms-types-form' ), Kses::admin() );
 		DataTable::display(
 			new StaticTable(
 				'admin.org-types',
@@ -244,18 +244,18 @@ final class LevelsEditor {
 			}
 			echo '<p class="description" id="' . esc_attr( 'rooster-lms-types-' . $name . '-help' ) . '">' . esc_html( $help ) . '</p></fieldset>';
 		}
-		echo wp_kses( $this->submit( __( 'Save types', 'rooster-lms' ), 'rooster-lms-types-save', 'rooster-lms-types-form' ), Kses::admin() );
+		Kses::out( $this->submit( __( 'Save types', 'rooster-lms' ), 'rooster-lms-types-save', 'rooster-lms-types-form' ), Kses::admin() );
 		echo '</form>';
 
 		$payload = LevelsController::payload( $org->id, Names::display_language() );
 		echo '<h3 class="rooster-admin-card__subtitle">' . esc_html__( 'Apply a template', 'rooster-lms' ) . '</h3>';
-		echo wp_kses( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-levels-template' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-levels-template' ), Kses::admin() );
 		echo '<p><label for="rooster-lms-levels-template">' . esc_html__( 'Structure template', 'rooster-lms' ) . '</label><br /><select id="rooster-lms-levels-template" name="template" required aria-describedby="rooster-lms-types-template-help"><option value="">' . esc_html__( 'Choose a template', 'rooster-lms' ) . '</option>';
 		foreach ( (array) $payload['templates'] as $template ) {
 			printf( '<option value="%1$s">%2$s</option>', esc_attr( (string) $template['key'] ), esc_html( self::template_label( $template, $lang ) ) );
 		}
 		echo '</select></p><p class="description" id="rooster-lms-types-template-help">' . esc_html__( 'The template\'s types replace these. With units, you choose first which of its types each of your types becomes.', 'rooster-lms' ) . '</p>';
-		echo wp_kses( $this->submit( __( 'Apply template', 'rooster-lms' ), 'rooster-lms-levels-apply', 'rooster-lms-levels-template-form' ), Kses::admin() );
+		Kses::out( $this->submit( __( 'Apply template', 'rooster-lms' ), 'rooster-lms-levels-apply', 'rooster-lms-levels-template-form' ), Kses::admin() );
 		echo '</form>';
 		$this->convert_form( $org, 'levels' );
 		$this->panel_close();
@@ -391,7 +391,7 @@ final class LevelsEditor {
 				'pin'   => false,
 			)
 		);
-		echo wp_kses( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-template-map-form' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-template-map-form' ), Kses::admin() );
 		echo '<input type="hidden" name="template" value="' . esc_attr( $key ) . '" /><input type="hidden" name="map_step" value="1" />';
 		if ( array() !== $step['rows'] ) {
 			$rows = '';
@@ -431,7 +431,7 @@ final class LevelsEditor {
 			$this->submits[] = $back;
 			echo '</form>';
 		} else {
-			echo wp_kses( $apply, Kses::admin() );
+			Kses::out( $apply, Kses::admin() );
 			echo ' ' . wp_kses( $back, Kses::admin() ) . '</form>';
 		}
 		$this->panel_close();
@@ -465,7 +465,7 @@ final class LevelsEditor {
 		);
 
 		$this->panel_open( $org, 'levels', 'rooster-lms-levels', 'rooster-lms-levels-panel', __( 'Levels', 'rooster-lms' ), __( 'The levels of this organisation\'s structure, from the organisation itself (depth 0) down. Each level names its units and says what they may have: members, a catalogue of their own, managers of their own, a seat pool.', 'rooster-lms' ) );
-		echo wp_kses( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-levels-form' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-levels-form' ), Kses::admin() );
 		DataTable::display(
 			new StaticTable(
 				'admin.org-levels',
@@ -481,17 +481,17 @@ final class LevelsEditor {
 			)
 		);
 		echo '<p class="description" id="rooster-lms-levels-icon-help">' . esc_html__( 'A Dashicons name without the "dashicons-" prefix, such as welcome-learn-more. Leave empty for none.', 'rooster-lms' ) . ' ' . esc_html__( 'Depth 0 is the organisation itself: it always has everything.', 'rooster-lms' ) . '</p>';
-		echo wp_kses( $this->submit( __( 'Save levels', 'rooster-lms' ), 'rooster-lms-levels-save', 'rooster-lms-levels-form' ), Kses::admin() );
+		Kses::out( $this->submit( __( 'Save levels', 'rooster-lms' ), 'rooster-lms-levels-save', 'rooster-lms-levels-form' ), Kses::admin() );
 		echo '</form>';
 
 		echo '<h3 class="rooster-admin-card__subtitle">' . esc_html__( 'Apply a template', 'rooster-lms' ) . '</h3>';
-		echo wp_kses( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-levels-template' ), Kses::admin() );
+		Kses::out( $this->open( 'rooster_lms_levels_save', $org, 'rooster-lms-levels-template' ), Kses::admin() );
 		echo '<p><label for="rooster-lms-levels-template">' . esc_html__( 'Structure template', 'rooster-lms' ) . '</label><br /><select id="rooster-lms-levels-template" name="template" required aria-describedby="rooster-lms-levels-template-help"><option value="">' . esc_html__( 'Choose a template', 'rooster-lms' ) . '</option>';
 		foreach ( (array) $payload['templates'] as $template ) {
 			printf( '<option value="%1$s">%2$s</option>', esc_attr( (string) $template['key'] ), esc_html( self::template_label( $template, $lang ) ) );
 		}
 		echo '</select></p><p class="description" id="rooster-lms-levels-template-help">' . esc_html__( 'The template\'s levels replace these, with their labels, icons and flags. Units deeper than its levels must be archived or moved first.', 'rooster-lms' ) . '</p>';
-		echo wp_kses( $this->submit( __( 'Apply template', 'rooster-lms' ), 'rooster-lms-levels-apply', 'rooster-lms-levels-template-form', 'secondary', array( 'data-rooster-lms-confirm' => __( 'Apply this template? The labels, icons and flags of the levels are replaced by the template\'s.', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out( $this->submit( __( 'Apply template', 'rooster-lms' ), 'rooster-lms-levels-apply', 'rooster-lms-levels-template-form', 'secondary', array( 'data-rooster-lms-confirm' => __( 'Apply this template? The labels, icons and flags of the levels are replaced by the template\'s.', 'rooster-lms' ) ) ), Kses::admin() );
 		echo '</form>';
 
 		$words  = Levels::default_labels_in( Names::default_language() );

@@ -122,7 +122,7 @@ final class RsvpPage {
 			. '<title>' . esc_html( $site ) . '</title>';
 		Output::style( 'rooster-lms-rsvp', self::CSS );
 		echo '</head><body><main class="rl-rsvp"><p class="rl-rsvp__site">' . esc_html( $site ) . '</p>';
-		echo wp_kses( $body, Kses::front() );
+		Kses::out( $body, Kses::front() );
 		echo '</main>';
 		wp_print_inline_script_tag( self::JS );
 		echo '</body></html>';

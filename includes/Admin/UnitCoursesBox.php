@@ -128,7 +128,7 @@ final class UnitCoursesBox {
 		}
 		$mode = null !== $unit && UnitType::QUIZ === $unit->type ? ( QuizMode::tryFrom( $unit->quiz_mode ) ?? QuizMode::GRADED ) : QuizMode::GRADED;
 		if ( $preset > 0 ) {
-			echo wp_kses( Notices::message_html( 'info', self::preset_message( $is_quiz, $titles[ $preset ]['title'] ?? '' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'info', self::preset_message( $is_quiz, $titles[ $preset ]['title'] ?? '' ) ), Kses::admin() );
 		}
 		if ( array() !== $rows || 0 === $preset ) {
 			self::render_list( $rows, $courses, $titles, $editable, $is_quiz, $mode );
@@ -179,7 +179,7 @@ final class UnitCoursesBox {
 			$empty = $is_quiz
 				? __( 'This quiz is not in any course yet. Learners can only take it once it is added to a course.', 'rooster-lms' )
 				: __( 'This lesson is not in any course yet. Learners can only open it once it is added to a course.', 'rooster-lms' );
-			echo wp_kses( Notices::message_html( 'warning', $empty ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', $empty ), Kses::admin() );
 			return;
 		}
 		$count = count( $rows );

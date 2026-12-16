@@ -137,7 +137,7 @@ final class InvitationsTab {
 			$view = 'live';
 		}
 		Card::open( self::PAGE, 'invitations', array( 'flush' => true ) );
-		echo wp_kses( self::views_html( $view, $user ), Kses::admin() );
+		Kses::out( self::views_html( $view, $user ), Kses::admin() );
 		try {
 			DataTable::display(
 				( new InvitationsTable() )->with_context(
@@ -149,7 +149,7 @@ final class InvitationsTab {
 			);
 		} catch ( DbError $e ) {
 			unset( $e );
-			echo wp_kses( Notices::html( ErrorCode::DB->value ), Kses::admin() );
+			Kses::out( Notices::html( ErrorCode::DB->value ), Kses::admin() );
 		}
 		Card::footer();
 		Card::note( __( 'Lesson dates are shown in each meeting\'s own time zone. The standing lists of people who asked to be notified are not invitations and are not listed.', 'rooster-lms' ) );
@@ -222,7 +222,7 @@ final class InvitationsTab {
 			$opts['edit'] = InvitationKind::RSVP === $inv->kind && InvitationState::DRAFT === $inv->state ? $inv->id : 0;
 		}
 		Card::open( self::PAGE, 'invitation', array( 'pin' => false ) );
-		echo wp_kses( $inv->is_cohort_only() ? Panel::cohort_html( $inv->target_cohort_id, false, $opts ) : Panel::html( $inv->course_id, $inv->unit_id, true, $opts ), Kses::admin() );
+		Kses::out( $inv->is_cohort_only() ? Panel::cohort_html( $inv->target_cohort_id, false, $opts ) : Panel::html( $inv->course_id, $inv->unit_id, true, $opts ), Kses::admin() );
 		Card::close();
 		do_action( 'rooster_lms_invitation_admin_view', $inv );
 	}
@@ -277,7 +277,7 @@ final class InvitationsTab {
 			)
 		);
 		if ( $course > 0 || $occurrence > 0 ) {
-			echo wp_kses( Notices::message_html( 'warning', __( 'That lesson date or course is not available for an invitation: choose another one below.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', __( 'That lesson date or course is not available for an invitation: choose another one below.', 'rooster-lms' ) ), Kses::admin() );
 		}
 		Card::open( self::PAGE, 'invitation_new', array( 'pin' => false ) );
 		Card::rows( self::picker_rows( $user ) );
@@ -474,7 +474,7 @@ final class InvitationsTab {
 			)
 		);
 		Card::open( self::PAGE, 'invitation', array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			Panel::html(
 				$target['course'],
 				$target['unit'],

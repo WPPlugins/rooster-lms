@@ -54,7 +54,7 @@ final class OrgPersonsTab {
 
 	public static function render( $org ): void {
 		if ( $org instanceof Org ) {
-			echo wp_kses( self::html( $org ), Kses::admin() );
+			Kses::out( self::html( $org ), Kses::admin() );
 		}
 	}
 

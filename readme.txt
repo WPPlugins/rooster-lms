@@ -2,9 +2,9 @@
 Contributors: oxfordmetadata
 Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -402,6 +402,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.5.2 =
+* Fixed: under WordPress 7.2 the admin screens show their tables again. WordPress 7.2's new HTML sanitiser drops everything after a noscript tag, which took the Courses tree, the reports' and the lists' rows after their filter bar; Rooster LMS now escapes the markup around each noscript tag on its own, so nothing is lost, whichever sanitiser runs.
+
 = 2.5.1 =
 * Fixed: under WPML, a course's or a lesson's «+ EL» copy, a person's text in another language and the language copies a course or lesson duplication makes are marked as edited in the native editor, so a save of the original no longer rewrites their hand-written body.
 * Fixed: H5P's library sheets load once, not twice (the late copy no longer beats a design's question frame), and a crossword or any H5P content that sizes itself keeps its width when the page is cut to the styles it uses.
@@ -517,6 +520,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.5.2 =
+Required for WordPress 7.2: the Courses tree and the admin tables after a filter bar show again. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.5.1 =
 Hand-written WPML translations are no longer overwritten by a save of the original, and H5P content holds still and paints sooner. On Rooster Zero, update the theme to 2.8.0 first. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.

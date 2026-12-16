@@ -256,7 +256,7 @@ final class SettingsCards {
 	private static function toggle( string $option, string $key, string $id, bool $on, string $label ): void {
 		$kit = \RoosterLMS\UI\Ui::kit_toggle( $option . '[' . $key . ']', $on, array( 'id' => $id, 'label' => $label ) );
 		if ( null !== $kit ) {
-			echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
+			\RoosterLMS\UI\Kses::out( $kit, \RoosterLMS\UI\Kses::admin() );
 		} else {
 			printf(
 				'<input type="hidden" name="%1$s" value="0" /><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" id="%2$s" name="%1$s" value="1"%3$s /> <span class="rooster-lms-toggle__label">%4$s</span></label>',

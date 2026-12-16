@@ -39,7 +39,7 @@ final class ReevaluatePage {
 		if ( null === $unit ) {
 			Page::open( self::PAGE, array( 'class' => 'rooster-lms-reevaluate' ) );
 			Card::open( self::PAGE, 'quizzes', array( 'flush' => true ) );
-			echo wp_kses( QuizScreens::chooser( AdminModule::REEVALUATE_SLUG ), Kses::admin() );
+			Kses::out( QuizScreens::chooser( AdminModule::REEVALUATE_SLUG ), Kses::admin() );
 			Card::close();
 			Page::close();
 			return;
@@ -52,7 +52,7 @@ final class ReevaluatePage {
 				'class'   => 'rooster-lms-reevaluate',
 			)
 		);
-		echo wp_kses( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
+		Kses::out( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
 		$run = $this->requested_run( $unit );
 		if ( null !== $run ) {
 			$this->render_run( $unit, $run );
@@ -118,15 +118,15 @@ final class ReevaluatePage {
 		$pending = Services::reevaluations()->pending( $unit->id );
 		if ( ! self::has_pending( $pending ) ) {
 			Card::open( self::PAGE, 'pending' );
-			echo wp_kses( self::pending_html( $pending ), Kses::admin() );
+			Kses::out( self::pending_html( $pending ), Kses::admin() );
 			Card::close();
 			return;
 		}
-		echo wp_kses( AdminPost::form( 'rooster_lms_reeval_preview', $unit->id ), Kses::admin() );
+		Kses::out( AdminPost::form( 'rooster_lms_reeval_preview', $unit->id ), Kses::admin() );
 		Card::open( self::PAGE, 'pending' );
-		echo wp_kses( self::pending_html( $pending ), Kses::admin() );
+		Kses::out( self::pending_html( $pending ), Kses::admin() );
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Preview the re-evaluation', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Preview the re-evaluation', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::note( __( 'Preview lists the attempts whose result changes and the lessons that would complete; nothing changes until you apply it. A pass is never taken back; completion dates and certificates of completed courses are never rewritten.', 'rooster-lms' ) );
 		Card::close();
 		echo '</form>';
@@ -209,7 +209,7 @@ final class ReevaluatePage {
 				)
 			);
 		}
-		echo wp_kses( RunView::html( $run, AdminModule::REEVALUATE_SLUG, array( 'quiz' => $unit->id ) ), Kses::admin() );
+		Kses::out( RunView::html( $run, AdminModule::REEVALUATE_SLUG, array( 'quiz' => $unit->id ) ), Kses::admin() );
 		if ( ! $done ) {
 			Card::close();
 			return;
@@ -238,11 +238,11 @@ final class ReevaluatePage {
 		$rows = $this->render_rows( $unit, $run, $preview );
 		Card::close();
 		if ( ! $apply && $rows > 0 ) {
-			echo wp_kses( AdminPost::form( 'rooster_lms_reeval_apply', $preview->id ), Kses::admin() );
+			Kses::out( AdminPost::form( 'rooster_lms_reeval_apply', $preview->id ), Kses::admin() );
 			Card::open( self::PAGE, 'apply' );
 			Card::rows( array( RegradePage::notify_row( 'rooster-lms-reeval-notify' ) ) );
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Apply the re-evaluation', 'rooster-lms' ),
 					'primary',
@@ -276,7 +276,7 @@ final class ReevaluatePage {
 			return;
 		}
 		Card::open( self::PAGE, 'history', array( 'flush' => true ) );
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		Card::close();
 	}
 

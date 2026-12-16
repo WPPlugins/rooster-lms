@@ -30,7 +30,7 @@ final class PrivacyPage {
 		Page::open( self::PAGE, array( 'class' => 'rooster-lms-privacy' ) );
 
 		Card::open( self::PAGE, 'requests' );
-		echo wp_kses( Ui::guidance( __( 'WordPress\'s export and erasure tools include the Rooster LMS data of a person: organisation memberships, course assignments, enrolments, progress, quiz attempts with answers and feedback, certificates, notifications, learning events and course staff roles.', 'rooster-lms' ), array( 'question' => __( 'What do they include?', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out( Ui::guidance( __( 'WordPress\'s export and erasure tools include the Rooster LMS data of a person: organisation memberships, course assignments, enrolments, progress, quiz attempts with answers and feedback, certificates, notifications, learning events and course staff roles.', 'rooster-lms' ), array( 'question' => __( 'What do they include?', 'rooster-lms' ) ) ), Kses::admin() );
 		$tools = '';
 		if ( current_user_can( 'export_others_personal_data' ) ) {
 			$tools .= Ui::button( __( 'Export Personal Data', 'rooster-lms' ), 'secondary', array( 'href' => admin_url( 'export-personal-data.php' ) ) ) . ' ';
@@ -44,7 +44,7 @@ final class PrivacyPage {
 		Card::close();
 
 		Card::open( self::PAGE, 'deleted' );
-		echo wp_kses( Ui::guidance( __( 'When an account is deleted, its learning records are removed at once or by a background clean-up. Records of accounts deleted while Rooster LMS was inactive, or by other tools, are listed here. Who did something to whom (for example who graded an essay) keeps the ID of an account that no longer exists.', 'rooster-lms' ), array( 'question' => __( 'What happens to a deleted account\'s records?', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out( Ui::guidance( __( 'When an account is deleted, its learning records are removed at once or by a background clean-up. Records of accounts deleted while Rooster LMS was inactive, or by other tools, are listed here. Who did something to whom (for example who graded an essay) keeps the ID of an account that no longer exists.', 'rooster-lms' ), array( 'question' => __( 'What happens to a deleted account\'s records?', 'rooster-lms' ) ) ), Kses::admin() );
 		$total = $status->total();
 		printf(
 			'<p class="rooster-lms-privacy-total" data-rows="%1$d" data-users="%2$d"><strong>%3$s</strong></p>',
@@ -81,8 +81,8 @@ final class PrivacyPage {
 		$last      = $status->last_run;
 		$last_rows = (int) ( $last['rows'] ?? 0 );
 		Card::footer();
-		echo wp_kses( AdminPost::form( 'rooster_lms_privacy_clean' ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( AdminPost::form( 'rooster_lms_privacy_clean' ), Kses::admin() );
+		Kses::out(
 			Ui::button(
 				__( 'Clean up now', 'rooster-lms' ),
 				0 === $total ? 'secondary' : 'primary',

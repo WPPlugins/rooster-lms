@@ -123,7 +123,7 @@ final class BanksPage {
 			DataTable::display( ( new QuestionCategoriesTable() )->with_context( $archived ? array( 'archived' => 1 ) : array() )->with_views( $views ) );
 			Card::close();
 			$body = Ui::field( __( 'Name', 'rooster-lms' ), '<input class="' . esc_attr( Ui::input_class() ) . '" type="text" id="rooster-lms-qcat-name" name="name" maxlength="190" required dir="auto" />', array( 'for' => 'rooster-lms-qcat-name' ) );
-			echo wp_kses( Ui::dialog( self::DIALOG, __( 'Add category', 'rooster-lms' ), Ui::kit_fields( $body ), __( 'Add', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Ui::dialog( self::DIALOG, __( 'Add category', 'rooster-lms' ), Ui::kit_fields( $body ), __( 'Add', 'rooster-lms' ) ), Kses::admin() );
 		} else {
 			Card::open(
 				self::PAGE,

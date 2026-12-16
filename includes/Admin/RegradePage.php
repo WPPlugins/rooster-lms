@@ -39,7 +39,7 @@ final class RegradePage {
 		if ( null === $unit ) {
 			Page::open( self::PAGE, array( 'class' => 'rooster-lms-regrade' ) );
 			Card::open( self::PAGE, 'quizzes', array( 'flush' => true ) );
-			echo wp_kses( QuizScreens::chooser( AdminModule::REGRADE_SLUG ), Kses::admin() );
+			Kses::out( QuizScreens::chooser( AdminModule::REGRADE_SLUG ), Kses::admin() );
 			Card::close();
 			Page::close();
 			return;
@@ -52,7 +52,7 @@ final class RegradePage {
 				'class'   => 'rooster-lms-regrade',
 			)
 		);
-		echo wp_kses( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
+		Kses::out( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
 		$run = $this->requested_run( $unit );
 		if ( null !== $run ) {
 			$this->render_run( $unit, $run );
@@ -97,10 +97,10 @@ final class RegradePage {
 			return;
 		}
 		$chosen = Request::int( 'question' );
-		echo wp_kses( AdminPost::form( 'rooster_lms_regrade_preview', $unit->id ), Kses::admin() );
+		Kses::out( AdminPost::form( 'rooster_lms_regrade_preview', $unit->id ), Kses::admin() );
 		Card::open( self::PAGE, 'questions' );
 		if ( array() === $stale ) {
-			echo wp_kses( Ui::notice( $nothing, 'info' ), Kses::admin() );
+			Kses::out( Ui::notice( $nothing, 'info' ), Kses::admin() );
 		}
 		$kit = Ui::kit_markup();
 		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Questions to regrade', 'rooster-lms' ) . '</legend><ul class="' . ( $kit ? 'rooster-admin-checks' : 'rooster-lms-checklist' ) . ' rooster-lms-regrade-questions">';
@@ -128,9 +128,9 @@ final class RegradePage {
 			);
 		}
 		echo '</ul></fieldset>';
-		echo wp_kses( self::grading_fields( RegradeService::KEEP, false ), Kses::admin() );
+		Kses::out( self::grading_fields( RegradeService::KEEP, false ), Kses::admin() );
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Preview the regrade', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Preview the regrade', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::note( __( 'These questions have a newer version than some of the answers given. Preview shows which attempts would change; nothing changes until you apply it. Essays, imported answers and answers whose question changed in a way that cannot be mapped keep their grades: the preview lists them and lets you award them full points instead.', 'rooster-lms' ) );
 		Card::close();
 		echo '</form>';
@@ -225,7 +225,7 @@ final class RegradePage {
 		$apply   = 'regrade_apply' === $run->handler_kind();
 		$preview = $apply ? Services::runs()->get( $run->parent_id ) : $run;
 		Card::open( self::PAGE, $apply ? 'applying' : 'preview' );
-		echo wp_kses( RunView::html( $run, AdminModule::REGRADE_SLUG, array( 'quiz' => $unit->id ) ), Kses::admin() );
+		Kses::out( RunView::html( $run, AdminModule::REGRADE_SLUG, array( 'quiz' => $unit->id ) ), Kses::admin() );
 		if ( null === $preview || RunStatus::DONE !== $preview->status ) {
 			Card::close();
 			return;
@@ -257,11 +257,11 @@ final class RegradePage {
 		Card::close();
 		$this->render_kept( $unit, $run, $preview, $apply );
 		if ( ! $apply && (int) ( $totals['changed'] ?? 0 ) + (int) ( $totals['carried'] ?? 0 ) > 0 ) {
-			echo wp_kses( AdminPost::form( 'rooster_lms_regrade_apply', $preview->id ), Kses::admin() );
+			Kses::out( AdminPost::form( 'rooster_lms_regrade_apply', $preview->id ), Kses::admin() );
 			Card::open( self::PAGE, 'apply' );
 			Card::rows( array( self::notify_row( 'rooster-lms-regrade-notify' ) ) );
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Apply the regrade', 'rooster-lms' ),
 					'primary',
@@ -316,7 +316,7 @@ final class RegradePage {
 			$grading  = RegradeService::grading_of( $preview );
 			$hidden[] = '<input type="hidden" name="grading" value="' . esc_attr( $grading['mode'] ) . '" />';
 			$hidden[] = $grading['keep_right'] ? '<input type="hidden" name="keep_right" value="1" />' : '';
-			echo wp_kses( AdminPost::form( 'rooster_lms_regrade_preview', $unit->id, array(), 'rooster-lms-regrade-again' ) . implode( '', $hidden ), Kses::admin() );
+			Kses::out( AdminPost::form( 'rooster_lms_regrade_preview', $unit->id, array(), 'rooster-lms-regrade-again' ) . implode( '', $hidden ), Kses::admin() );
 		}
 		Card::open( self::PAGE, 'kept' );
 		$body = '';
@@ -370,7 +370,7 @@ final class RegradePage {
 		);
 		Card::footer();
 		if ( ! $apply ) {
-			echo wp_kses( Ui::button( __( 'Preview again', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ), Kses::admin() );
+			Kses::out( Ui::button( __( 'Preview again', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ), Kses::admin() );
 		}
 		Card::note( __( 'These answers cannot be regraded on the current version of their question, so they keep the grade they were given. Nothing changes for them unless you award full points for their question and preview again.', 'rooster-lms' ) );
 		Card::close();
@@ -381,7 +381,7 @@ final class RegradePage {
 		$html  = DataTable::render( $table );
 		if ( $table->total() > 0 ) {
 			Card::open( self::PAGE, 'kept_attempts', array( 'flush' => true ) );
-			echo wp_kses( $html, Kses::admin() );
+			Kses::out( $html, Kses::admin() );
 			Card::close();
 		}
 	}
@@ -396,7 +396,7 @@ final class RegradePage {
 			return;
 		}
 		Card::open( self::PAGE, 'history', array( 'flush' => true ) );
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		Card::close();
 	}
 

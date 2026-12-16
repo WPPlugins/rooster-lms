@@ -33,7 +33,7 @@ final class AttemptsPage {
 		if ( null === $unit ) {
 			Page::open( self::PAGE, array( 'class' => 'rooster-lms-attempts' ) );
 			Card::open( self::PAGE, 'quizzes', array( 'flush' => true ) );
-			echo wp_kses( QuizScreens::chooser( AdminModule::ATTEMPTS_SLUG ), Kses::admin() );
+			Kses::out( QuizScreens::chooser( AdminModule::ATTEMPTS_SLUG ), Kses::admin() );
 			Card::close();
 			Page::close();
 			return;
@@ -46,7 +46,7 @@ final class AttemptsPage {
 				'class'   => 'rooster-lms-attempts',
 			)
 		);
-		echo wp_kses( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
+		Kses::out( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
 		$attempt_id = Request::int( 'attempt' );
 		if ( $attempt_id > 0 ) {
 			$this->render_attempt( $unit, $attempt_id );
@@ -74,7 +74,7 @@ final class AttemptsPage {
 		$attempt = Services::attempt_repo()->get( $attempt_id );
 		if ( null === $attempt || $attempt->unit_id !== $unit->id ) {
 			Card::open( self::PAGE, 'attempt', array( 'actions' => $all ) );
-			echo wp_kses( Ui::notice( __( 'That attempt does not belong to this quiz.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'That attempt does not belong to this quiz.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -139,10 +139,10 @@ final class AttemptsPage {
 		);
 		$review = Services::review();
 		if ( $edit ) {
-			echo wp_kses( \RoosterLMS\Assessment\Reports\ReviewExtras::edit_form( $attempt, $review->staff_rows( $attempt, Names::display_language() ), $report ), Kses::admin() );
+			Kses::out( \RoosterLMS\Assessment\Reports\ReviewExtras::edit_form( $attempt, $review->staff_rows( $attempt, Names::display_language() ), $report ), Kses::admin() );
 			if ( Ui::kit_markup() ) {
 				Card::footer();
-				echo wp_kses( \RoosterLMS\Assessment\Reports\ReviewExtras::edit_save_button(), Kses::admin() );
+				Kses::out( \RoosterLMS\Assessment\Reports\ReviewExtras::edit_save_button(), Kses::admin() );
 			}
 			Card::close();
 			return;
@@ -151,7 +151,7 @@ final class AttemptsPage {
 			'tools'  => Reports\ReportsPage::may_correct( $attempt ),
 			'report' => $report,
 		);
-		echo wp_kses( $review->attempt( $attempt, Names::display_language(), ReviewMode::FULL, $review->is_grader( $attempt, $viewer ), $staff ), Kses::admin() );
+		Kses::out( $review->attempt( $attempt, Names::display_language(), ReviewMode::FULL, $review->is_grader( $attempt, $viewer ), $staff ), Kses::admin() );
 		Card::close();
 	}
 

@@ -1102,7 +1102,7 @@ final class Notices {
 		if ( '' === $key || ! self::is_our_screen() ) {
 			return;
 		}
-		echo wp_kses( self::html( $key, Request::notice_counts() ), \RoosterLMS\UI\Kses::admin() );
+		\RoosterLMS\UI\Kses::out( self::html( $key, Request::notice_counts() ), \RoosterLMS\UI\Kses::admin() );
 	}
 
 	public static function is_our_screen(): bool {

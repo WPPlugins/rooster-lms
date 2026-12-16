@@ -42,7 +42,7 @@ final class DataTable {
 		if ( '' === $html ) {
 			return;
 		}
-		echo wp_kses( $html, Kses::current() );
+		Kses::out( $html, Kses::current() );
 		if ( '' !== $uid ) {
 			wp_print_inline_script_tag( sprintf( self::PREFS_JS, wp_json_encode( $uid ) ) );
 		}
@@ -329,7 +329,7 @@ final class DataTable {
 	}
 
 	public static function display_bare( array $head, string $tbody_html, string $table_class = '', string $caption = '', array $opts = array() ): void {
-		echo wp_kses( self::bare( $head, $tbody_html, $table_class, $caption, $opts ), Kses::current() );
+		Kses::out( self::bare( $head, $tbody_html, $table_class, $caption, $opts ), Kses::current() );
 	}
 
 	public static function check_cell( int $id, string $label ): string {

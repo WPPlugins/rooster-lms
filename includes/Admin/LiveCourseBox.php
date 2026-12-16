@@ -47,16 +47,16 @@ final class LiveCourseBox {
 		);
 		try {
 			$sessions = Services::live_session_repo()->for_course( $course_id );
-			echo wp_kses( self::sessions_html( $sessions, $post ), Kses::admin() );
+			Kses::out( self::sessions_html( $sessions, $post ), Kses::admin() );
 		} catch ( DbError $e ) {
 			unset( $e );
-			echo wp_kses( Notices::html( ErrorCode::DB->value ), Kses::admin() );
+			Kses::out( Notices::html( ErrorCode::DB->value ), Kses::admin() );
 		}
 		$presets = array(
 			'course'      => $course_id,
 			'return_post' => $post,
 		);
-		echo wp_kses(
+		Kses::out(
 			'<p class="rooster-lms-live-course__add">' . \RoosterLMS\UI\Ui::button( __( 'Add live session', 'rooster-lms' ), 'secondary', array( 'href' => LivePage::new_url( array( 'placement' => 'lesson' ) + $presets ) ) )
 				. ' ' . \RoosterLMS\UI\Ui::button( __( 'Add live activity', 'rooster-lms' ), 'secondary', array( 'href' => LivePage::new_url( array( 'placement' => 'activity' ) + $presets ) ) ) . '</p>',
 			Kses::admin()

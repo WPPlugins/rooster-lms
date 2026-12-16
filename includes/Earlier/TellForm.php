@@ -27,7 +27,7 @@ final class TellForm {
 
 	public function render_box( $post ): void {
 		$course_id = $post instanceof \WP_Post ? Services::course_repo()->id_for_post( (int) $post->ID ) : 0;
-		echo wp_kses( self::html( $course_id, 0, true ), Kses::admin() );
+		Kses::out( self::html( $course_id, 0, true ), Kses::admin() );
 	}
 
 	public static function enqueue(): void {

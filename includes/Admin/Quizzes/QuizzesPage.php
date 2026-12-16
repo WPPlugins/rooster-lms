@@ -262,12 +262,12 @@ final class QuizzesPage {
 		$bar = Ui::kit_markup()
 			? '<div class="rooster-admin-table__toolbar">' . $bar . '<div class="rooster-admin-table__aside">' . self::filters_html( $state, $courses, $list->local() ) . '</div></div>'
 			: '<div class="rooster-lms-quizzes__bar">' . $bar . self::filters_html( $state, $courses ) . '</div>';
-		echo wp_kses( $split ? \Rooster\Admin\Ui::panel_open( self::PANEL, array( 'width' => 'medium' ) ) : '<div class="rooster-lms-quizzes__grid">', Kses::admin() );
+		Kses::out( $split ? \Rooster\Admin\Ui::panel_open( self::PANEL, array( 'width' => 'medium' ) ) : '<div class="rooster-lms-quizzes__grid">', Kses::admin() );
 		Card::open( self::PAGE, 'list', array( 'flush' => true ) + ( $split ? array( 'actions' => \Rooster\Admin\Ui::panel_open_button( self::PANEL, __( 'Show the courses', 'rooster-lms' ) ) ) : array() ) );
-		echo wp_kses( $bar, Kses::admin() );
-		echo wp_kses( self::tree_html( $list, $trash ), Kses::admin() );
+		Kses::out( $bar, Kses::admin() );
+		Kses::out( self::tree_html( $list, $trash ), Kses::admin() );
 		TreeTable::print_scripts();
-		echo wp_kses(
+		Kses::out(
 			$list->local() ? '' : Pager::with_summary(
 				$state['paged'],
 				QuizList::PER_PAGE,
@@ -279,17 +279,17 @@ final class QuizzesPage {
 		);
 		Card::close();
 		if ( $split ) {
-			echo wp_kses( \Rooster\Admin\Ui::panel_side( self::PANEL, __( 'Courses', 'rooster-lms' ), array( 'bar' => false ) ), Kses::admin() );
+			Kses::out( \Rooster\Admin\Ui::panel_side( self::PANEL, __( 'Courses', 'rooster-lms' ), array( 'bar' => false ) ), Kses::admin() );
 		}
 		if ( ! $trash ) {
 			Card::open( self::PAGE, 'courses', array( 'class' => 'rooster-lms-quizzes__panel' ) + ( $split ? array( 'actions' => \Rooster\Admin\Ui::panel_tools( self::PANEL ) ) : array() ) );
-			echo wp_kses( self::panel_html( $courses ), Kses::admin() );
+			Kses::out( self::panel_html( $courses ), Kses::admin() );
 			Card::close();
 		}
-		echo wp_kses( $split ? \Rooster\Admin\Ui::panel_close() : '</div>', Kses::admin() );
-		echo wp_kses( self::dialogs_html( $courses ), Kses::admin() );
+		Kses::out( $split ? \Rooster\Admin\Ui::panel_close() : '</div>', Kses::admin() );
+		Kses::out( self::dialogs_html( $courses ), Kses::admin() );
 		if ( ! $trash ) {
-			echo wp_kses( \RoosterLMS\Admin\Questions\QuestionsPage::type_menu_html( true ), Kses::admin() );
+			Kses::out( \RoosterLMS\Admin\Questions\QuestionsPage::type_menu_html( true ), Kses::admin() );
 		}
 		echo '</div>';
 		Page::close();

@@ -141,7 +141,7 @@ final class LookupsPage {
 		Card::footer();
 		Card::note( $badges ? __( 'A course shows its badge on its card and page between the dates set in the course; Hot, New and Special come with the plugin and are translated with it until you give them your own label.', 'rooster-lms' ) : __( 'Beginner, Intermediate and Advanced come with the plugin and are translated with it until you give them your own label. Archived levels stay on the courses that use them but are no longer offered.', 'rooster-lms' ) );
 		Card::close();
-		echo wp_kses( self::dialog( $badges ), Kses::admin() );
+		Kses::out( self::dialog( $badges ), Kses::admin() );
 		Page::close();
 	}
 

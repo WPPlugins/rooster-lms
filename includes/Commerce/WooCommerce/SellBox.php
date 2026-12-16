@@ -68,7 +68,7 @@ final class SellBox {
 			echo '<p>' . esc_html__( 'Save the course first; then you can sell it.', 'rooster-lms' ) . '</p>';
 			return;
 		}
-		echo wp_kses( self::html( $course_id, $post_id ), Kses::admin() );
+		Kses::out( self::html( $course_id, $post_id ), Kses::admin() );
 	}
 
 	public static function html( int $course_id, int $post_id ): string {

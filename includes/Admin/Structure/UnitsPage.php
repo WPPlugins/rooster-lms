@@ -96,7 +96,7 @@ final class UnitsPage {
 		$orgs = Pickers::org_options( true );
 		Card::open( self::PAGE, 'builder', array( 'pin' => false ) );
 		if ( Request::int( 'org' ) > 0 ) {
-			echo wp_kses( Ui::notice( __( 'The structure builder cannot open this organisation for you. Choose another one, or use the lists.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'The structure builder cannot open this organisation for you. Choose another one, or use the lists.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
 		}
 		if ( array() === $orgs ) {
 			Card::empty_state( __( 'There is no active organisation to build.', 'rooster-lms' ) );
@@ -109,9 +109,9 @@ final class UnitsPage {
 				. AdminPost::hidden_get( AdminModule::UNITS_SLUG, array( 'builder' => 1 ) )
 				. Card::rows_html( array( Field::row( __( 'Organisation', 'rooster-lms' ), '<select id="rooster-lms-builder-org" name="org" required>' . $options . '</select>', '', array( 'for' => 'rooster-lms-builder-org' ) ) ) )
 				. '</form>';
-			echo wp_kses( $html, Kses::admin() );
+			Kses::out( $html, Kses::admin() );
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Open in the builder', 'rooster-lms' ),
 					'primary',
@@ -165,9 +165,9 @@ final class UnitsPage {
 		);
 		if ( count( $options ) > 1 && ! isset( $options[ $parent ] ) ) {
 			Card::open( self::PAGE, 'parent', array( 'pin' => false ) );
-			echo wp_kses( self::parent_step( $org->id, $options ), Kses::admin() );
+			Kses::out( self::parent_step( $org->id, $options ), Kses::admin() );
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Continue', 'rooster-lms' ),
 					'primary',
@@ -200,7 +200,7 @@ final class UnitsPage {
 			);
 			if ( '' !== $submit ) {
 				Card::footer();
-				echo wp_kses( $submit, Kses::admin() );
+				Kses::out( $submit, Kses::admin() );
 			}
 			Card::close();
 		}
@@ -312,7 +312,7 @@ final class UnitsPage {
 			);
 			$buttons = ScreenCards::buttons_html( array_values( $items ) );
 			Card::open( self::PAGE, 'archived', array( 'pin' => false ) );
-			echo wp_kses( $notice . $buttons, Kses::admin() );
+			Kses::out( $notice . $buttons, Kses::admin() );
 			Card::close();
 			Page::close();
 			return;
@@ -321,7 +321,7 @@ final class UnitsPage {
 		Card::open( self::PAGE, 'details', array( 'pin' => false ) );
 		$save = UnitForms::names( $org, $unit, $here, true );
 		Card::footer();
-		echo wp_kses( $save, Kses::admin() );
+		Kses::out( $save, Kses::admin() );
 		Card::close();
 		Card::open( self::PAGE, 'move', array( 'pin' => false ) );
 		$submits = UnitForms::move( $org, $unit, $lang, $here, true );
@@ -330,7 +330,7 @@ final class UnitsPage {
 			$submits .= '' !== $type ? ' ' . $type : '';
 		}
 		Card::footer();
-		echo wp_kses( $submits, Kses::admin() );
+		Kses::out( $submits, Kses::admin() );
 		Card::close();
 		$children = array() !== Services::org_unit_repo()->children( $unit->id );
 		$items    = array_filter(
@@ -340,7 +340,7 @@ final class UnitsPage {
 		$buttons  = ScreenCards::buttons_html( array_values( $items ) );
 		if ( '' !== $buttons ) {
 			Card::open( self::PAGE, 'archive', array( 'pin' => false ) );
-			echo wp_kses( $buttons, Kses::admin() );
+			Kses::out( $buttons, Kses::admin() );
 			Card::close();
 		}
 		Page::close();

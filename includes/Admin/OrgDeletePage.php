@@ -27,13 +27,13 @@ final class OrgDeletePage {
 	private function body( array $org_ids, string $back ): void {
 		$ids = CourseRepository::ids( $org_ids );
 		if ( array() === $ids ) {
-			echo wp_kses( Notices::message_html( 'error', __( 'Organisation not found.', 'rooster-lms' ) ), Kses::admin() );
-			echo wp_kses( self::back_link( $back ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', __( 'Organisation not found.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( self::back_link( $back ), Kses::admin() );
 			return;
 		}
 		if ( count( $ids ) > OrgDeletion::MAX ) {
-			echo wp_kses( Notices::html( 'org_delete_too_many' ), Kses::admin() );
-			echo wp_kses( self::back_link( $back ), Kses::admin() );
+			Kses::out( Notices::html( 'org_delete_too_many' ), Kses::admin() );
+			Kses::out( self::back_link( $back ), Kses::admin() );
 			return;
 		}
 		$actor    = AdminPost::actor();
@@ -49,7 +49,7 @@ final class OrgDeletePage {
 		foreach ( $ids as $id ) {
 			if ( ! isset( $orgs[ $id ] ) ) {
 				/* translators: %d: organisation ID. */
-				echo wp_kses( Notices::message_html( 'error', sprintf( __( 'Organisation #%d was not found (it may have been deleted already).', 'rooster-lms' ), $id ) ), Kses::admin() );
+				Kses::out( Notices::message_html( 'error', sprintf( __( 'Organisation #%d was not found (it may have been deleted already).', 'rooster-lms' ), $id ) ), Kses::admin() );
 				$blocked[] = $id;
 				continue;
 			}
@@ -104,11 +104,11 @@ final class OrgDeletePage {
 			if ( array() !== $ready ) {
 				echo '<p>' . wp_kses( \RoosterLMS\UI\Ui::button( __( 'Continue without the organisations that cannot be deleted', 'rooster-lms' ), 'secondary', array( 'href' => OrgsPage::delete_url( $ready ) ) ), Kses::admin() ) . '</p>';
 			}
-			echo wp_kses( self::back_link( $back ), Kses::admin() );
+			Kses::out( self::back_link( $back ), Kses::admin() );
 			return;
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-org-delete__form">';
-		echo wp_kses( AdminPost::fields( OrgLifecycle::DELETE ), Kses::admin() );
+		Kses::out( AdminPost::fields( OrgLifecycle::DELETE ), Kses::admin() );
 		foreach ( $ids as $id ) {
 			echo '<input type="hidden" name="orgs[]" value="' . esc_attr( (string) $id ) . '" />';
 		}

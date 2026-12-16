@@ -112,10 +112,10 @@ final class QuizMetaBox {
 		$editable = $home > 0 && current_user_can( 'edit_post', $home );
 		echo '<div class="rooster-lms-admin rooster-lms-quiz-box">';
 		if ( (int) $post->ID !== $home ) {
-			echo wp_kses( Notices::message_html( 'info', __( 'Every language of this quiz shares these settings and its answer keys: change the answers in the main language\'s post. Here you translate the texts only.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'info', __( 'Every language of this quiz shares these settings and its answer keys: change the answers in the main language\'s post. Here you translate the texts only.', 'rooster-lms' ) ), Kses::admin() );
 		}
 		if ( ! $editable ) {
-			echo wp_kses( Notices::message_html( 'warning', __( 'You can view but not change the quiz settings: they belong to every language of the quiz, and you cannot edit the quiz\'s main post.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', __( 'You can view but not change the quiz settings: they belong to every language of the quiz, and you cannot edit the quiz\'s main post.', 'rooster-lms' ) ), Kses::admin() );
 		} else {
 			wp_nonce_field( self::nonce_action( (int) $post->ID ), self::NONCE_FIELD, false );
 		}
@@ -353,7 +353,7 @@ final class QuizMetaBox {
 			$select .= sprintf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $value ), selected( $s->review->value, $value, false ), esc_html( $label ) );
 		}
 		$rows .= \RoosterLMS\UI\Admin\Field::row( __( 'After an attempt the learner sees', 'rooster-lms' ), $select . '</select>', '', array( 'for' => 'rooster-lms-quiz-review' ) );
-		echo wp_kses( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
+		Kses::out( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
 	}
 
 	private function render_delivery( QuizSettings $s, Unit $unit, bool $editable ): void {
@@ -382,7 +382,7 @@ final class QuizMetaBox {
 				}
 			}
 			echo '</dl>';
-			echo wp_kses( self::overrides_html( $overrides ), Kses::admin() );
+			Kses::out( self::overrides_html( $overrides ), Kses::admin() );
 			echo '</div>';
 			return;
 		}
@@ -487,12 +487,12 @@ final class QuizMetaBox {
 			$radios .= PolicyForm::warnings_html( null === $s->pass_percent && $s->mode->decides_result() ? array( 'if_passed_reveals', 'set_pass_mark' ) : array( 'if_passed_reveals' ) );
 		}
 		$rows .= \RoosterLMS\UI\Admin\Field::row( __( 'While results are not published', 'rooster-lms' ), '<div class="rooster-lms-quiz-sealed-progress">' . $radios . '</div>', '', array( 'id' => 'rooster-lms-quiz-sealed-progress-row' ) );
-		echo wp_kses( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
-		echo wp_kses( PolicyForm::extras_html( $field . '[policy]', 'rooster-lms-quiz-policy', \RoosterLMS\Assessment\PolicyLevel::QUIZ, $p, PolicyForm::base( null, 0, 0, \RoosterLMS\Assessment\PolicyLevel::QUIZ ), false ), Kses::admin() );
+		Kses::out( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
+		Kses::out( PolicyForm::extras_html( $field . '[policy]', 'rooster-lms-quiz-policy', \RoosterLMS\Assessment\PolicyLevel::QUIZ, $p, PolicyForm::base( null, 0, 0, \RoosterLMS\Assessment\PolicyLevel::QUIZ ), false ), Kses::admin() );
 		if ( ! $s->mode->scores() ) {
 			echo '<p class="description">' . esc_html__( 'Survey quizzes are never timed and their answers are never withheld: there is nothing to disclose.', 'rooster-lms' ) . '</p>';
 		}
-		echo wp_kses( self::overrides_html( $overrides ), Kses::admin() );
+		Kses::out( self::overrides_html( $overrides ), Kses::admin() );
 		echo '</div>';
 	}
 
@@ -703,7 +703,7 @@ final class QuizMetaBox {
 		}
 		$pending = Services::reevaluations()->pending( $unit->id );
 		echo '<p class="rooster-lms-muted">' . esc_html__( 'Earlier attempts keep their results when you change the rules.', 'rooster-lms' ) . '</p>';
-		echo wp_kses( ReevaluatePage::pending_html( $pending ), Kses::admin() );
+		Kses::out( ReevaluatePage::pending_html( $pending ), Kses::admin() );
 		if ( $editable && ReevaluatePage::has_pending( $pending ) ) {
 			echo '<p>' . wp_kses( \RoosterLMS\UI\Ui::button( __( 'Re-evaluate…', 'rooster-lms' ), 'secondary', array( 'href' => QuizVersions::reevaluate_url( $unit->id ) ) ), Kses::admin() ) . '</p>';
 		}

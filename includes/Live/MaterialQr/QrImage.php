@@ -80,7 +80,7 @@ final class QrImage {
 			. '<title>' . esc_html( $title ) . '</title>';
 		Output::style( 'rooster-lms-qr-show', self::CSS );
 		echo '</head><body>';
-		echo wp_kses( self::show_html( $text, $title, $note ), Kses::front() );
+		Kses::out( self::show_html( $text, $title, $note ), Kses::front() );
 		wp_print_inline_script_tag( 'document.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("[data-rl-qr-full]")&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}});' );
 		echo '</body></html>';
 		exit;

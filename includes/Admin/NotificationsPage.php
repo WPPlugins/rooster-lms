@@ -48,7 +48,7 @@ final class NotificationsPage {
 		);
 		if ( '' !== $centre ) {
 			Card::open( self::PAGE, 'centre', array( 'title' => __( 'Notifications', 'rooster-lms' ) ) );
-			echo wp_kses( $centre, Kses::admin() );
+			Kses::out( $centre, Kses::admin() );
 			Card::close();
 		}
 		$this->render_counts();
@@ -84,10 +84,10 @@ final class NotificationsPage {
 		/* translators: %s: number of e-mails. */
 		$due_text = sprintf( _n( '%s e-mail is due now.', '%s e-mails are due now.', $due, 'rooster-lms' ), number_format_i18n( $due ) );
 		$confirm = Ui::confirm( __( 'Send every due e-mail now?', 'rooster-lms' ) . ' ' . $due_text, __( 'Send due now', 'rooster-lms' ), false );
-		echo wp_kses( $confirm['dialog'], Kses::admin() );
+		Kses::out( $confirm['dialog'], Kses::admin() );
 		Card::footer();
-		echo wp_kses( AdminPost::form( 'rooster_lms_notifications_send' ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( AdminPost::form( 'rooster_lms_notifications_send' ), Kses::admin() );
+		Kses::out(
 			Ui::button(
 				__( 'Send due now', 'rooster-lms' ),
 				'secondary',
@@ -105,7 +105,7 @@ final class NotificationsPage {
 
 	private function render_queue(): void {
 		Card::open( self::PAGE, 'queue', array( 'flush' => true ) );
-		echo wp_kses( DataTable::render( new NotificationsTable() ), Kses::admin() );
+		Kses::out( DataTable::render( new NotificationsTable() ), Kses::admin() );
 		Card::close();
 	}
 
@@ -150,13 +150,13 @@ final class NotificationsPage {
 			return;
 		}
 		if ( ! get_userdata( $recipient ) instanceof \WP_User ) {
-			echo wp_kses( Notices::message_html( 'error', __( 'No user has that ID.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', __( 'No user has that ID.', 'rooster-lms' ) ), Kses::admin() );
 			Card::close();
 			return;
 		}
 		$preview = Services::notifier()->preview( $key, $recipient, $org, $lang );
 		if ( '' === $preview['html'] ) {
-			echo wp_kses( Notices::message_html( 'info', __( 'This e-mail has nothing to say for this member (for example: no courses).', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'info', __( 'This e-mail has nothing to say for this member (for example: no courses).', 'rooster-lms' ) ), Kses::admin() );
 			Card::close();
 			return;
 		}

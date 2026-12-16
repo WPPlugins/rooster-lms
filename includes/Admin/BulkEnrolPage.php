@@ -61,7 +61,7 @@ final class BulkEnrolPage {
 			);
 			Card::open( self::PAGE, 'run', array( 'pin' => false ) );
 			foreach ( $runs as $run ) {
-				echo wp_kses( RunView::html( $run, AdminModule::BULK_SLUG ), Kses::admin() );
+				Kses::out( RunView::html( $run, AdminModule::BULK_SLUG ), Kses::admin() );
 			}
 			Card::close();
 			Page::close();
@@ -144,7 +144,7 @@ final class BulkEnrolPage {
 		$one = 1 === count( $orgs );
 		Card::open( self::PAGE, 'select' );
 		echo '<form method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '" class="rooster-lms-bulk-form" id="rooster-lms-bulk-form">';
-		echo wp_kses( AdminPost::hidden_get( AdminModule::BULK_SLUG, array( 'sel' => 1 ) ), Kses::admin() );
+		Kses::out( AdminPost::hidden_get( AdminModule::BULK_SLUG, array( 'sel' => 1 ) ), Kses::admin() );
 		$modes = Ui::checks(
 			Ui::check( '<input type="radio" name="mode" value="enrol"' . checked( $enrol, true, false ) . ' />', esc_html__( 'Enrol in courses', 'rooster-lms' ) )
 			. Ui::check( '<input type="radio" name="mode" value="unenrol"' . checked( $enrol, false, false ) . ' />', esc_html__( 'Remove from courses', 'rooster-lms' ) )
@@ -247,10 +247,10 @@ final class BulkEnrolPage {
 				array( 'for' => 'rooster-lms-bulk-categories' )
 			);
 		}
-		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
+		Kses::out( Card::rows_html( $rows ), Kses::admin() );
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Preview', 'rooster-lms' ),
 				'primary',
@@ -327,11 +327,11 @@ final class BulkEnrolPage {
 		try {
 			$p = $enrol ? Services::bulk_enroller()->preview_enrol( $s, AdminPost::actor() ) : Services::bulk_enroller()->preview_unenrol( $s, AdminPost::actor() );
 		} catch ( DomainError $e ) {
-			echo wp_kses( Notices::html( $e->error->value ), Kses::admin() );
+			Kses::out( Notices::html( $e->error->value ), Kses::admin() );
 			return;
 		}
 		Card::open( self::PAGE, 'preview', array( 'pin' => false ) );
-		echo wp_kses( self::preview_table( $p, $enrol ), Kses::admin() );
+		Kses::out( self::preview_table( $p, $enrol ), Kses::admin() );
 		if ( 0 === $p->changes ) {
 			Card::empty_state( __( 'Nothing to change.', 'rooster-lms' ), __( 'Change the selection above and preview again.', 'rooster-lms' ) );
 			Card::close();
@@ -348,7 +348,7 @@ final class BulkEnrolPage {
 			),
 			'rooster-lms-bulk-apply'
 		);
-		echo wp_kses( str_replace( '<form ', '<form id="rooster-lms-bulk-apply" ', $form ), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="rooster-lms-bulk-apply" ', $form ), Kses::admin() );
 		foreach ( array(
 			'roles'      => $sel['wp_roles'],
 			'job_roles'  => $sel['job_role_ids'],
@@ -363,13 +363,13 @@ final class BulkEnrolPage {
 		}
 		$key = $enrol ? NotificationKey::ENROLLED_BULK : NotificationKey::UNENROLLED_BULK;
 		if ( Notifier::enabled( $key ) ) {
-			echo wp_kses( '<p>' . Ui::check( '<input type="checkbox" name="notify" value="1" checked />', esc_html__( 'E-mail each learner once with the list of their changed courses', 'rooster-lms' ) ) . '</p>', Kses::admin() );
+			Kses::out( '<p>' . Ui::check( '<input type="checkbox" name="notify" value="1" checked />', esc_html__( 'E-mail each learner once with the list of their changed courses', 'rooster-lms' ) ) . '</p>', Kses::admin() );
 		} else {
 			echo '<p class="description">' . esc_html__( 'No e-mail is sent: the bulk enrolment e-mails are switched off in the settings.', 'rooster-lms' ) . '</p>';
 		}
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::apply_button( $enrol ), Kses::admin() );
+		Kses::out( self::apply_button( $enrol ), Kses::admin() );
 		Card::close();
 	}
 
@@ -396,7 +396,7 @@ final class BulkEnrolPage {
 			try {
 				$previews[ $s->org_id ] = $enrol ? Services::bulk_enroller()->preview_enrol( $s, AdminPost::actor() ) : Services::bulk_enroller()->preview_unenrol( $s, AdminPost::actor() );
 			} catch ( DomainError $e ) {
-				echo wp_kses( Notices::html( $e->error->value ), Kses::admin() );
+				Kses::out( Notices::html( $e->error->value ), Kses::admin() );
 				return;
 			}
 		}
@@ -429,7 +429,7 @@ final class BulkEnrolPage {
 			return;
 		}
 		$first = $selections[0]->to_array();
-		echo wp_kses(
+		Kses::out(
 			str_replace( '<form ', '<form id="rooster-lms-bulk-apply" ', AdminPost::form(
 				'rooster_lms_bulk_apply',
 				0,
@@ -458,13 +458,13 @@ final class BulkEnrolPage {
 		}
 		$key = $enrol ? NotificationKey::ENROLLED_BULK : NotificationKey::UNENROLLED_BULK;
 		if ( Notifier::enabled( $key ) ) {
-			echo wp_kses( '<p>' . Ui::check( '<input type="checkbox" name="notify" value="1" checked />', esc_html__( 'E-mail each learner once with the list of their changed courses, in their organisation\'s branding', 'rooster-lms' ) ) . '</p>', Kses::admin() );
+			Kses::out( '<p>' . Ui::check( '<input type="checkbox" name="notify" value="1" checked />', esc_html__( 'E-mail each learner once with the list of their changed courses, in their organisation\'s branding', 'rooster-lms' ) ) . '</p>', Kses::admin() );
 		} else {
 			echo '<p class="description">' . esc_html__( 'No e-mail is sent: the bulk enrolment e-mails are switched off in the settings.', 'rooster-lms' ) . '</p>';
 		}
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::apply_button( $enrol ), Kses::admin() );
+		Kses::out( self::apply_button( $enrol ), Kses::admin() );
 		Card::close();
 	}
 

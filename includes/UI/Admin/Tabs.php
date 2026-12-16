@@ -14,7 +14,7 @@ final class Tabs {
 	public const ARG = 'tab';
 
 	public static function strip( string $page, array $tabs, string $active, array $opts = array() ): void {
-		echo wp_kses( self::strip_html( $page, $tabs, $active, $opts ), Kses::admin() );
+		Kses::out( self::strip_html( $page, $tabs, $active, $opts ), Kses::admin() );
 	}
 
 	public static function strip_html( string $page, array $tabs, string $active, array $opts = array() ): string {

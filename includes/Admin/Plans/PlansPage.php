@@ -103,7 +103,7 @@ final class PlansPage {
 				'class'   => 'rooster-lms-plans-admin',
 			)
 		);
-		echo wp_kses( PlanNotice::current( true ), Kses::admin() );
+		Kses::out( PlanNotice::current( true ), Kses::admin() );
 		Tabs::strip(
 			self::PAGE,
 			array(
@@ -240,7 +240,7 @@ final class PlansPage {
 		echo '</div>';
 		if ( count( $plans ) > 1 ) {
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Save order', 'rooster-lms' ),
 					'secondary',
@@ -308,14 +308,14 @@ final class PlansPage {
 			)
 		);
 		Card::open( self::PAGE, 'new', array( 'pin' => false ) );
-		echo wp_kses( PlanNotice::current( true ), Kses::admin() );
-		echo wp_kses( str_replace( '<form ', '<form id="rooster-lms-plan-new-form" ', AdminPost::form( PlanHandlers::CREATE ) ), Kses::admin() );
+		Kses::out( PlanNotice::current( true ), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="rooster-lms-plan-new-form" ', AdminPost::form( PlanHandlers::CREATE ) ), Kses::admin() );
 		$kinds = '';
 		foreach ( PlanKind::cases() as $i => $kind ) {
 			$kinds .= Ui::check( '<input type="radio" name="kind" value="' . esc_attr( $kind->slug() ) . '"' . checked( 0, $i, false ) . ' />', esc_html( self::kind_help( $kind ) ) );
 		}
 		$kinds = Ui::checks( $kinds );
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row( __( 'Name', 'rooster-lms' ), '<input type="text" class="regular-text" id="rooster-lms-plan-title" name="title" maxlength="190" required aria-describedby="rooster-lms-plan-title-help" />', __( 'The title of the plan\'s text post. The post\'s translations give the name in the other languages.', 'rooster-lms' ), array( 'for' => 'rooster-lms-plan-title' ) ),
@@ -326,7 +326,7 @@ final class PlansPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Create plan', 'rooster-lms' ),
 				'primary',
@@ -380,8 +380,8 @@ final class PlansPage {
 		$this->texts_box( $plan, $lang, PlanNotice::current( true ) );
 
 		Card::open( self::PAGE, 'status_term', array( 'pin' => false ) );
-		echo wp_kses( str_replace( '<form ', '<form id="' . self::PLAN_FORM . '" ', AdminPost::form( PlanHandlers::SAVE, $plan->id ) ) . NameFields::hidden() . '</form>', Kses::admin() );
-		echo wp_kses(
+		Kses::out( str_replace( '<form ', '<form id="' . self::PLAN_FORM . '" ', AdminPost::form( PlanHandlers::SAVE, $plan->id ) ) . NameFields::hidden() . '</form>', Kses::admin() );
+		Kses::out(
 			self::in_form(
 				Card::rows_html(
 				array(
@@ -414,7 +414,7 @@ final class PlansPage {
 				$templates[ (string) $template->id ] = $template->is_active() ? $template->name : sprintf( __( '%s (archived)', 'rooster-lms' ), $template->name );
 			}
 		}
-		echo wp_kses(
+		Kses::out(
 			self::in_form(
 				Card::rows_html(
 					array(
@@ -428,7 +428,7 @@ final class PlansPage {
 		Card::close();
 
 		Card::open( self::PAGE, 'individual', array( 'pin' => false ) );
-		echo wp_kses( self::in_form( Card::rows_html( array( $this->courses_row( $plan, $lang ) ) ) ), Kses::admin() );
+		Kses::out( self::in_form( Card::rows_html( array( $this->courses_row( $plan, $lang ) ) ) ), Kses::admin() );
 		Card::close();
 
 		Card::open( self::PAGE, 'price', array( 'pin' => false ) );
@@ -455,11 +455,11 @@ final class PlansPage {
 		if ( array() !== $flows ) {
 			$rows[] = $this->row_select( 'flow_id', __( 'Application flow', 'rooster-lms' ), array( '0' => __( 'None', 'rooster-lms' ) ) + array_combine( array_map( 'strval', array_keys( $flows ) ), array_values( $flows ) ), (string) $plan->flow_id, __( 'The admission flow an "Apply" button opens.', 'rooster-lms' ) );
 		}
-		echo wp_kses( self::in_form( Card::rows_html( $rows ) ), Kses::admin() );
+		Kses::out( self::in_form( Card::rows_html( $rows ) ), Kses::admin() );
 		Card::close();
 
 		Card::open( self::PAGE, 'badge', array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			self::in_form(
 				Card::rows_html(
 					array_merge(
@@ -471,7 +471,7 @@ final class PlansPage {
 			Kses::admin()
 		);
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Save plan', 'rooster-lms' ),
 				'primary',
@@ -568,7 +568,7 @@ final class PlansPage {
 				'actions' => $action,
 			)
 		);
-		echo wp_kses( $notice, Kses::admin() );
+		Kses::out( $notice, Kses::admin() );
 		if ( $post instanceof \WP_Post ) {
 			echo '<p><strong>' . esc_html( Services::posts()->title( $post->ID ) ) . '</strong></p>';
 			if ( '' !== trim( (string) $post->post_excerpt ) ) {
@@ -720,13 +720,13 @@ final class PlansPage {
 			),
 			rest_url( 'wp/v2/users' )
 		);
-		echo wp_kses( str_replace( '<form ', '<form id="rooster-lms-plan-assign-form" ', AdminPost::form( PlanHandlers::ASSIGN_USER ) ), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="rooster-lms-plan-assign-form" ', AdminPost::form( PlanHandlers::ASSIGN_USER ) ), Kses::admin() );
 		$placeholder = __( 'Search users…', 'rooster-lms' );
 		$options     = '';
 		foreach ( $plans as $id => $title ) {
 			$options .= '<option value="' . (int) $id . '">' . esc_html( $title ) . '</option>';
 		}
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row(
@@ -743,7 +743,7 @@ final class PlansPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Assign plan', 'rooster-lms' ),
 				'primary',

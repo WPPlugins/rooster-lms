@@ -118,11 +118,11 @@ final class VocabularyTab {
 		}
 		PersonsPage::open_page( $tab, array( 'aside' => NameFields::language_bar( $list, 'list' ) ) );
 		Card::open( PersonsPage::PAGE, $tab . '_add' );
-		echo wp_kses( PersonsNotice::current(), Kses::admin() );
-		echo wp_kses( AdminPost::form( self::SAVE, 0, array( 'vocab' => $vocabulary->route() ), 'rooster-lms-vocab-add' ), Kses::admin() );
-		echo wp_kses( NameFields::hidden(), Kses::admin() );
+		Kses::out( PersonsNotice::current(), Kses::admin() );
+		Kses::out( AdminPost::form( self::SAVE, 0, array( 'vocab' => $vocabulary->route() ), 'rooster-lms-vocab-add' ), Kses::admin() );
+		Kses::out( NameFields::hidden(), Kses::admin() );
 		if ( Ui::kit_markup() ) {
-			echo wp_kses(
+			Kses::out(
 				'<div class="rooster-admin-filters rooster-lms-vocab-add__field">'
 				. \Rooster\Admin\Ui::filter( __( 'Add new', 'rooster-lms' ), '<input type="text" class="rooster-admin-input" id="rl-vocab-name" name="name" maxlength="190" dir="auto" required />', 'rl-vocab-name' )
 				. '<div class="rooster-admin-filters__actions">' . Ui::button( __( 'Add', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) . '</div></div>',
@@ -163,10 +163,10 @@ final class VocabularyTab {
 	private static function render_edit( Vocabulary $vocabulary, VocabItem $item, string $tab ): void {
 		$name = NameFields::value( $vocabulary->text_object(), $item->id, $item->name );
 		Card::open( PersonsPage::PAGE, $tab . '_edit', array( 'pin' => false ) );
-		echo wp_kses( PersonsNotice::current(), Kses::admin() );
-		echo wp_kses( str_replace( '<form ', '<form id="rl-vocab-form" ', AdminPost::form( self::SAVE, $item->id, array( 'vocab' => $vocabulary->route() ) ) ), Kses::admin() );
-		echo wp_kses( NameFields::hidden(), Kses::admin() );
-		echo wp_kses(
+		Kses::out( PersonsNotice::current(), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="rl-vocab-form" ', AdminPost::form( self::SAVE, $item->id, array( 'vocab' => $vocabulary->route() ) ) ), Kses::admin() );
+		Kses::out( NameFields::hidden(), Kses::admin() );
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row( __( 'Name', 'rooster-lms' ), '<input type="text" id="rl-vocab-name" name="name" value="' . esc_attr( $name ) . '" maxlength="190" class="regular-text" dir="auto" required />', '', array( 'for' => 'rl-vocab-name' ) ),
@@ -177,7 +177,7 @@ final class VocabularyTab {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Save', 'rooster-lms' ),
 				'primary',

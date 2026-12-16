@@ -30,7 +30,7 @@ final class LessonLiveBox {
 
 	public function render( $post ): void {
 		if ( $post instanceof \WP_Post ) {
-			echo wp_kses( self::html( $post ), Kses::admin() );
+			Kses::out( self::html( $post ), Kses::admin() );
 		}
 	}
 

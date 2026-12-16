@@ -6,6 +6,10 @@ defined( 'ABSPATH' ) || exit;
 
 final class Kses {
 
+	private const NOSCRIPT_OPEN = '<noscript>';
+
+	private const NOSCRIPT_CLOSE = '</noscript>';
+
 	private const GLOBAL_ATTRIBUTES = array( 'class', 'id', 'style', 'title', 'role', 'hidden', 'tabindex', 'lang', 'dir', 'inert', 'draggable', 'data-*' );
 
 	private const ARIA = array(
@@ -124,6 +128,34 @@ final class Kses {
 
 	public static function current(): array {
 		return is_admin() ? self::admin() : self::front();
+	}
+
+	public static function out( string $html, array $allowed ): void {
+		foreach ( self::parts( $html ) as $part ) {
+			if ( self::NOSCRIPT_OPEN === $part ) {
+				echo '<noscript>';
+			} elseif ( self::NOSCRIPT_CLOSE === $part ) {
+				echo '</noscript>';
+			} else {
+				echo wp_kses( $part, $allowed );
+			}
+		}
+	}
+
+	public static function clean( string $html, array $allowed ): string {
+		$out = '';
+		foreach ( self::parts( $html ) as $part ) {
+			$out .= self::NOSCRIPT_OPEN === $part || self::NOSCRIPT_CLOSE === $part ? $part : wp_kses( $part, $allowed );
+		}
+		return $out;
+	}
+
+	private static function parts( string $html ): array {
+		if ( false === strpos( $html, self::NOSCRIPT_OPEN ) ) {
+			return array( $html );
+		}
+		$parts = preg_split( '#(<noscript>|</noscript>)#', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		return is_array( $parts ) ? $parts : array( $html );
 	}
 
 	public static function reset(): void {

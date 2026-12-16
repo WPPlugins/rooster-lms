@@ -30,7 +30,7 @@ final class RemindersView {
 		if ( ! current_user_can( 'edit_post', $row->home_post_id ) ) {
 			return;
 		}
-		echo wp_kses( self::html( ScopeType::COURSE, $course ), Kses::admin() );
+		Kses::out( self::html( ScopeType::COURSE, $course ), Kses::admin() );
 	}
 
 	public static function trainer_panel( $html, $ctx ): string {

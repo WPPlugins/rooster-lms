@@ -103,7 +103,7 @@ final class GroupPage {
 				) : '',
 			)
 		);
-		echo wp_kses( PersonsNotice::current(), Kses::admin() );
+		Kses::out( PersonsNotice::current(), Kses::admin() );
 		$counts = self::view_counts();
 		$views  = array();
 		foreach ( GroupState::cases() as $state ) {
@@ -219,8 +219,8 @@ final class GroupPage {
 		}
 		PersonsPage::open_page( 'committees', $header, false );
 		self::$detached = Page::on_board() && method_exists( '\Rooster\Admin\Board', 'band_open' );
-		echo wp_kses( FormTie::with_id( AdminPost::form( self::SAVE, $id, array( 'members_expect' => LinkService::hash( $links ) ), self::FORM ), self::FORM, self::$detached ), Kses::admin() );
-		echo wp_kses( NameFields::hidden(), Kses::admin() );
+		Kses::out( FormTie::with_id( AdminPost::form( self::SAVE, $id, array( 'members_expect' => LinkService::hash( $links ) ), self::FORM ), self::FORM, self::$detached ), Kses::admin() );
+		Kses::out( NameFields::hidden(), Kses::admin() );
 		if ( self::$detached ) {
 			echo '</form>';
 			\Rooster\Admin\Board::band_open(
@@ -235,17 +235,17 @@ final class GroupPage {
 
 		$slug    = null === $group ? '' : $group->slug;
 		$follows = NameFields::edits_stored() && ( null === $group || Slug::follows( $slug, $group->name, self::SLUG_MAX, '-' ) );
-		echo wp_kses( self::open( 'committee_name' ) . PersonsNotice::current() . PersonsPage::apparent_root_notice(), Kses::admin() );
-		echo wp_kses( self::in_form( Fields::field( __( 'Name', 'rooster-lms' ), 'rl-group-name', '<input type="text" id="rl-group-name" name="name" value="' . esc_attr( $name ) . '" maxlength="190" class="regular-text" dir="auto" required data-rl-name="name" />' ) ), Kses::admin() );
+		Kses::out( self::open( 'committee_name' ) . PersonsNotice::current() . PersonsPage::apparent_root_notice(), Kses::admin() );
+		Kses::out( self::in_form( Fields::field( __( 'Name', 'rooster-lms' ), 'rl-group-name', '<input type="text" id="rl-group-name" name="name" value="' . esc_attr( $name ) . '" maxlength="190" class="regular-text" dir="auto" required data-rl-name="name" />' ) ), Kses::admin() );
 		echo '<div class="rooster-lms-person-editor__slug" data-rl-slug-box data-rl-slug-max="' . esc_attr( (string) self::SLUG_MAX ) . '" data-rl-slug-follows="' . ( $follows ? '1' : '0' ) . '">';
 		echo '<p class="rooster-lms-person-editor__address"><span>' . esc_html_x( 'Anchor on its page:', 'persons', 'rooster-lms' ) . '</span> <code dir="ltr">#<span data-rl-slug-preview>' . esc_html( $slug ) . '</span></code> <button type="button" class="button-link" data-rl-slug-edit aria-controls="rl-group-slug" aria-expanded="false">' . esc_html__( 'Edit', 'rooster-lms' ) . '</button></p>';
 		echo wp_kses( self::in_form( Fields::field( __( 'Slug', 'rooster-lms' ), 'rl-group-slug', '<input type="text" id="rl-group-slug" name="slug" value="' . esc_attr( $slug ) . '" maxlength="' . esc_attr( (string) self::SLUG_MAX ) . '" class="regular-text code" dir="ltr" data-rl-slug />', '', array( 'data-rl-slug-field' => '' ) ) ), Kses::admin() ) . '</div>';
 		$types = array( 0 => _x( 'No type', 'committee type', 'rooster-lms' ) ) + Lookup::vocab_options( Vocabulary::GROUP_TYPE, $lang, null !== $group && $group->type_id > 0 );
-		echo wp_kses( self::in_form( Fields::field( _x( 'Committee type', 'persons', 'rooster-lms' ), 'rl-group-type', Fields::select( 'type_id', 'rl-group-type', $types, null === $group ? 0 : $group->type_id, array( 'aria-describedby' => 'rl-group-type-help' ) ), _x( 'Blocks can show every committee of a type, or the committee of a type an organisation owns (e.g. "the Scientific Committee of an academy").', 'persons', 'rooster-lms' ) ) ), Kses::admin() );
-		echo wp_kses( Card::close_html(), Kses::admin() );
+		Kses::out( self::in_form( Fields::field( _x( 'Committee type', 'persons', 'rooster-lms' ), 'rl-group-type', Fields::select( 'type_id', 'rl-group-type', $types, null === $group ? 0 : $group->type_id, array( 'aria-describedby' => 'rl-group-type-help' ) ), _x( 'Blocks can show every committee of a type, or the committee of a type an organisation owns (e.g. "the Scientific Committee of an academy").', 'persons', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out( Card::close_html(), Kses::admin() );
 
-		echo wp_kses( self::open( 'committee_html' ), Kses::admin() );
-		echo wp_kses( self::in_form( '<input type="hidden" name="html_present" value="1" />' ), Kses::admin() );
+		Kses::out( self::open( 'committee_html' ), Kses::admin() );
+		Kses::out( self::in_form( '<input type="hidden" name="html_present" value="1" />' ), Kses::admin() );
 		$settings = array(
 			'textarea_name' => 'html',
 			'textarea_rows' => 6,
@@ -262,14 +262,14 @@ final class GroupPage {
 		} else {
 			wp_editor( $html, 'rooster_lms_group_html', $settings );
 		}
-		echo wp_kses( Ui::guidance( _x( 'Optional, shown above the members when the block asks for it.', 'persons', 'rooster-lms' ), array( 'question' => __( 'Where is it shown?', 'rooster-lms' ) ) ), Kses::admin() );
-		echo wp_kses( Card::close_html(), Kses::admin() );
+		Kses::out( Ui::guidance( _x( 'Optional, shown above the members when the block asks for it.', 'persons', 'rooster-lms' ), array( 'question' => __( 'Where is it shown?', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out( Card::close_html(), Kses::admin() );
 
-		echo wp_kses( self::in_form( self::members_section( $group, $links, $lang ) ), Kses::admin() );
+		Kses::out( self::in_form( self::members_section( $group, $links, $lang ) ), Kses::admin() );
 		if ( ! self::$detached ) {
 			echo '</div><div class="rooster-lms-person-editor__side">';
 		}
-		echo wp_kses( self::in_form( self::side( $group, $lang ) ), Kses::admin() );
+		Kses::out( self::in_form( self::side( $group, $lang ) ), Kses::admin() );
 		if ( self::$detached ) {
 			\Rooster\Admin\Board::band_close();
 			self::$detached = false;

@@ -160,7 +160,7 @@ final class OrgsPage {
 		$counts = StateViews::counts( Db::table( 'orgs' ), 'status', 'status <> %d', array( OrgStatus::DELETED->value ) );
 		$count  = static fn( OrgStatus $s ): int => (int) ( $counts[ $s->value ] ?? 0 );
 		if ( 0 === array_sum( array_map( 'intval', $counts ) ) ) {
-			echo wp_kses( OrgWizardLinks::no_orgs_html(), Kses::admin() );
+			Kses::out( OrgWizardLinks::no_orgs_html(), Kses::admin() );
 		}
 		$views  = array(
 			'all' => array(
@@ -258,14 +258,14 @@ final class OrgsPage {
 				( new OrgTabs() )->render( $org, $tab );
 			}
 		} catch ( DomainError $e ) {
-			echo wp_kses( Notices::html( $e->error->value ), Kses::admin() );
+			Kses::out( Notices::html( $e->error->value ), Kses::admin() );
 		}
 		Page::close();
 	}
 
 	public static function footer_submit( string $label, string $form_id, string $variant = 'primary', array $attrs = array() ): void {
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				$label,
 				$variant,
@@ -280,13 +280,13 @@ final class OrgsPage {
 
 	public static function footer_form( string $html, string $form_id ): bool {
 		if ( 1 !== preg_match( '#^(.*)(<button\b[^>]*\btype="submit"[^>]*>(?:(?!<button\b).)*?</button>)\s*(?:</p>\s*)?</form>\s*$#s', $html, $m ) ) {
-			echo wp_kses( $html, Kses::admin() );
+			Kses::out( $html, Kses::admin() );
 			return false;
 		}
 		$body = (string) preg_replace( '#<p class="submit">\s*$#', '', $m[1] );
 		$at   = strrpos( $body, '<form ' );
 		if ( false === $at ) {
-			echo wp_kses( $html, Kses::admin() );
+			Kses::out( $html, Kses::admin() );
 			return false;
 		}
 		$tag = substr( $body, $at, (int) strpos( $body, '>', $at ) - $at + 1 );
@@ -295,9 +295,9 @@ final class OrgsPage {
 		} else {
 			$body = substr_replace( $body, '<form id="' . esc_attr( $form_id ) . '" ', $at, strlen( '<form ' ) );
 		}
-		echo wp_kses( $body . '</form>', Kses::admin() );
+		Kses::out( $body . '</form>', Kses::admin() );
 		Card::footer();
-		echo wp_kses( (string) preg_replace( '#^<button\b#', '<button form="' . esc_attr( $form_id ) . '"', $m[2] ), Kses::admin() );
+		Kses::out( (string) preg_replace( '#^<button\b#', '<button form="' . esc_attr( $form_id ) . '"', $m[2] ), Kses::admin() );
 		return true;
 	}
 
@@ -347,7 +347,7 @@ final class OrgsPage {
 		$org_id = null === $org ? 0 : $org->id;
 		$status = null === $org ? OrgStatus::ACTIVE : $org->status;
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-org-details" id="rooster-lms-org-details-form">';
-		echo wp_kses( OrgHandlers::hidden_fields( 'rooster_lms_org_save', $org_id, 'details' ), Kses::admin() );
+		Kses::out( OrgHandlers::hidden_fields( 'rooster_lms_org_save', $org_id, 'details' ), Kses::admin() );
 		$shared = false;
 		$note   = $shared ? ' ' . NameFields::shared_note() : '';
 		$rows = array(
@@ -442,7 +442,7 @@ final class OrgsPage {
 	private function members_tab( Org $org ): void {
 		Card::open( self::PAGE, 'add_member' );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-add-member" id="rooster-lms-add-member-form">';
-		echo wp_kses( OrgHandlers::hidden_fields( 'rooster_lms_member_add', $org->id, 'members' ), Kses::admin() );
+		Kses::out( OrgHandlers::hidden_fields( 'rooster_lms_member_add', $org->id, 'members' ), Kses::admin() );
 		$roles = '';
 		foreach ( MemberRole::cases() as $role ) {
 			$roles .= Ui::check(
@@ -481,13 +481,13 @@ final class OrgsPage {
 		$assign = $table->assign_form();
 		if ( '' !== $assign ) {
 			Card::open( self::PAGE, 'assign' );
-			echo wp_kses( $assign, Kses::admin() );
+			Kses::out( $assign, Kses::admin() );
 			Card::close();
 		}
 		$units = $table->placement_form();
 		if ( '' !== $units ) {
 			Card::open( self::PAGE, 'member_units' );
-			echo wp_kses( $units, Kses::admin() );
+			Kses::out( $units, Kses::admin() );
 			Card::close();
 		}
 	}
@@ -514,7 +514,7 @@ final class OrgsPage {
 			$rows     = array();
 			$archived = Services::course_repo()->archived_ids( $catalogue );
 			if ( array() !== $archived ) {
-				echo wp_kses( Ui::guidance( __( 'Archived courses stay in the catalogue but are not offered: nobody new is enrolled, and the members already enrolled keep them, read only. They are offered again when unarchived.', 'rooster-lms' ) ), Kses::admin() );
+				Kses::out( Ui::guidance( __( 'Archived courses stay in the catalogue but are not offered: nobody new is enrolled, and the members already enrolled keep them, read only. They are offered again when unarchived.', 'rooster-lms' ) ), Kses::admin() );
 			}
 			foreach ( $catalogue as $course_id ) {
 				$entry = $titles[ $course_id ] ?? array(
@@ -587,7 +587,7 @@ final class OrgsPage {
 			$options .= '<option value="' . esc_attr( (string) $course_id ) . '">' . esc_html( $title ) . '</option>';
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-catalogue-add" id="rooster-lms-catalogue-add-form">';
-		echo wp_kses( OrgHandlers::hidden_fields( 'rooster_lms_catalogue_add', $org->id, 'catalogue' ), Kses::admin() );
+		Kses::out( OrgHandlers::hidden_fields( 'rooster_lms_catalogue_add', $org->id, 'catalogue' ), Kses::admin() );
 		Card::rows(
 			array(
 				Field::row(
@@ -627,7 +627,7 @@ final class OrgsPage {
 		}
 		Card::open( self::PAGE, 'add_category' );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-catalogue-category" id="rooster-lms-catalogue-category-form">';
-		echo wp_kses( OrgHandlers::hidden_fields( 'rooster_lms_catalogue_category', $org->id, 'catalogue' ), Kses::admin() );
+		Kses::out( OrgHandlers::hidden_fields( 'rooster_lms_catalogue_category', $org->id, 'catalogue' ), Kses::admin() );
 		Card::rows(
 			array(
 				Field::row(

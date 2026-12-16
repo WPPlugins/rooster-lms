@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 final class Upload {
 
 	public static function field( string $name, array $opts = array() ): void {
-		echo wp_kses( self::field_html( $name, $opts ), Kses::admin() );
+		Kses::out( self::field_html( $name, $opts ), Kses::admin() );
 	}
 
 	public static function field_html( string $name, array $opts = array() ): string {

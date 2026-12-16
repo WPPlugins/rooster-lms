@@ -98,7 +98,7 @@ final class CourseConnectionsBox {
 		}
 		$result = BoxResult::take( (int) $post->ID, self::ID );
 		if ( is_string( $result ) && '' !== $result ) {
-			echo wp_kses( Notices::html( $result ), Kses::admin() );
+			Kses::out( Notices::html( $result ), Kses::admin() );
 		}
 		$course_id = Services::course_repo()->id_for_post( (int) $post->ID );
 		$course    = $course_id > 0 ? Services::course_repo()->get( $course_id ) : null;
@@ -112,7 +112,7 @@ final class CourseConnectionsBox {
 			unset( $e );
 			$html = Notices::html( ErrorCode::DB->value );
 		}
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 	}
 
 	private function html( Course $course, \WP_Post $post ): string {

@@ -67,7 +67,7 @@ final class FeedbackReportPage {
 			$this->calibration( $report->calibration( $q, $scope ) );
 			$this->comments( $report->comments( $q, $scope, Request::int( 'after_comment' ), self::COMMENTS ), $q );
 		} catch ( DomainError $e ) {
-			echo wp_kses( Notices::message_html( 'error', $e->error->message() ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', $e->error->message() ), Kses::admin() );
 		}
 		Page::close();
 	}
@@ -94,7 +94,7 @@ final class FeedbackReportPage {
 	private function filters_form( FeedbackQuery $q ): void {
 		$lang = Switcher::current();
 		echo '<form method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '" class="' . esc_attr( Ui::filters_class( 'rooster-lms-report-scope' ) ) . '">';
-		echo wp_kses( AdminPost::hidden_get( AdminModule::FEEDBACK_REPORT_SLUG ), Kses::admin() );
+		Kses::out( AdminPost::hidden_get( AdminModule::FEEDBACK_REPORT_SLUG ), Kses::admin() );
 		echo wp_kses( Ui::filter_start( __( 'Organisation', 'rooster-lms' ), 'rooster-lms-feedback-org' ), Kses::admin() ) . '<select id="rooster-lms-feedback-org" name="org"><option value="0">' . esc_html__( 'Every organisation', 'rooster-lms' ) . '</option>';
 		foreach ( Services::org_repo()->names_page( 0, 500, \RoosterLMS\I18n\Names::display_language() ) as $id => $name ) {
 			echo '<option value="' . esc_attr( (string) $id ) . '"' . selected( $q->org_id, $id, false ) . '>' . esc_html( $name ) . '</option>';

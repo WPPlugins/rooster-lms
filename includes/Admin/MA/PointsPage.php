@@ -67,7 +67,7 @@ final class PointsPage {
 		);
 		Tabs::strip( self::PAGE, $tabs, $tab );
 		if ( true !== Settings::get( 'points_enabled' ) ) {
-			echo wp_kses(
+			Kses::out(
 				Ui::notice( __( 'Points are off: learners earn none until you switch them on in the Settings tab.', 'rooster-lms' ), 'warning' ),
 				Kses::admin()
 			);
@@ -91,7 +91,7 @@ final class PointsPage {
 	private function render_rules(): void {
 		$rules = Services::points_repo()->rules();
 		Card::open( self::PAGE, 'rules', array( 'flush' => true ) );
-		echo wp_kses( self::form_open( self::RULES ), Kses::admin() );
+		Kses::out( self::form_open( self::RULES ), Kses::admin() );
 		$body = '';
 		foreach ( PointsEvent::live() as $event ) {
 			$rule  = $rules[ $event->value ];
@@ -114,7 +114,7 @@ final class PointsPage {
 		echo '</form>';
 		Card::footer();
 		Card::note( __( 'Each event earns its points once per learner and object (a lesson, a quiz, a course). A change applies to new events; points already earned stay.', 'rooster-lms' ) );
-		echo wp_kses( self::save_button( __( 'Save the distribution', 'rooster-lms' ), self::RULES ), Kses::admin() );
+		Kses::out( self::save_button( __( 'Save the distribution', 'rooster-lms' ), self::RULES ), Kses::admin() );
 		Card::close();
 	}
 
@@ -148,7 +148,7 @@ final class PointsPage {
 		Card::close();
 
 		Card::open( self::PAGE, 'adjust' );
-		echo wp_kses( self::form_open( self::ADJUST ), Kses::admin() );
+		Kses::out( self::form_open( self::ADJUST ), Kses::admin() );
 		$users = '<select id="rooster-lms-points-user" name="user_id" class="rooster-lms-multiselect" required'
 			. ' data-placeholder="' . esc_attr__( 'Search learners…', 'rooster-lms' ) . '"'
 			. \RoosterLMS\UI\Ui::search_attr( add_query_arg( array( 'search' => '{q}', 'per_page' => 20, 'context' => 'edit', '_fields' => 'id,name' ), rest_url( 'wp/v2/users' ) ) )
@@ -166,7 +166,7 @@ final class PointsPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::save_button( __( 'Adjust the points', 'rooster-lms' ), self::ADJUST ), Kses::admin() );
+		Kses::out( self::save_button( __( 'Adjust the points', 'rooster-lms' ), self::ADJUST ), Kses::admin() );
 		Card::close();
 
 		$top = Services::points_repo()->top( self::TOP );
@@ -208,7 +208,7 @@ final class PointsPage {
 
 	private function render_settings(): void {
 		Card::open( self::PAGE, 'settings' );
-		echo wp_kses( self::form_open( self::SETTINGS ), Kses::admin() );
+		Kses::out( self::form_open( self::SETTINGS ), Kses::admin() );
 		$toggle = static function ( string $key, string $label ): string {
 			$kit = \RoosterLMS\UI\Ui::kit_toggle( $key, true === Settings::get( $key ), array( 'id' => 'rooster-lms-' . $key, 'label' => $label ) );
 			if ( null !== $kit ) {
@@ -230,7 +230,7 @@ final class PointsPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::save_button( __( 'Save changes', 'rooster-lms' ), self::SETTINGS ), Kses::admin() );
+		Kses::out( self::save_button( __( 'Save changes', 'rooster-lms' ), self::SETTINGS ), Kses::admin() );
 		Card::close();
 	}
 

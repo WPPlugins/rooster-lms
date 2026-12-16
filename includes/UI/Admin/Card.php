@@ -14,7 +14,7 @@ final class Card {
 	private static array $stack = array();
 
 	public static function open( string $page, string $card, array $opts = array() ): void {
-		echo wp_kses( self::open_html( $page, $card, $opts ), Kses::admin() );
+		Kses::out( self::open_html( $page, $card, $opts ), Kses::admin() );
 	}
 
 	public static function open_html( string $page, string $card, array $opts = array() ): string {
@@ -70,7 +70,7 @@ final class Card {
 	}
 
 	public static function desc( string $text ): void {
-		echo wp_kses( self::desc_html( $text ), Kses::admin() );
+		Kses::out( self::desc_html( $text ), Kses::admin() );
 	}
 
 	public static function desc_html( string $text ): string {
@@ -78,7 +78,7 @@ final class Card {
 	}
 
 	public static function empty_state( string $title, string $text = '', string $action_html = '' ): void {
-		echo wp_kses( self::empty_state_html( $title, $text, $action_html ), Kses::admin() );
+		Kses::out( self::empty_state_html( $title, $text, $action_html ), Kses::admin() );
 	}
 
 	public static function empty_state_html( string $title, string $text = '', string $action_html = '' ): string {
@@ -86,7 +86,7 @@ final class Card {
 	}
 
 	public static function rows( array $rows ): void {
-		echo wp_kses( self::rows_html( $rows ), Kses::admin() );
+		Kses::out( self::rows_html( $rows ), Kses::admin() );
 	}
 
 	public static function rows_html( array $rows ): string {
@@ -103,7 +103,7 @@ final class Card {
 	}
 
 	public static function footer( array $opts = array() ): void {
-		echo wp_kses( self::footer_html( $opts ), Kses::admin() );
+		Kses::out( self::footer_html( $opts ), Kses::admin() );
 	}
 
 	public static function footer_html( array $opts = array() ): string {
@@ -117,11 +117,11 @@ final class Card {
 	}
 
 	public static function note( string $text ): void {
-		echo wp_kses( self::note_html( $text ), Kses::admin() );
+		Kses::out( self::note_html( $text ), Kses::admin() );
 	}
 
 	public static function note_rich( string $html ): void {
-		echo wp_kses( str_replace( '%%NOTE%%', $html, self::note_html( '%%NOTE%%' ) ), Kses::admin() );
+		Kses::out( str_replace( '%%NOTE%%', $html, self::note_html( '%%NOTE%%' ) ), Kses::admin() );
 	}
 
 	public static function note_html( string $text ): string {
@@ -132,7 +132,7 @@ final class Card {
 	}
 
 	public static function close(): void {
-		echo wp_kses( self::close_html(), Kses::admin() );
+		Kses::out( self::close_html(), Kses::admin() );
 	}
 
 	public static function close_html(): string {

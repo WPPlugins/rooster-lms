@@ -117,7 +117,7 @@ final class LessonPage {
 					'board' => false,
 				)
 			);
-			echo wp_kses(
+			Kses::out(
 				Ui::notice( __( 'This lesson does not exist, or you may not edit it.', 'rooster-lms' ), 'warning' ) . '<p>' . Ui::button(
 					__( 'All lessons', 'rooster-lms' ),
 					'outline',
@@ -146,7 +146,7 @@ final class LessonPage {
 		$html .= '<div class="rl-cb-skeleton" aria-hidden="true"><span class="rl-cb-skeleton__bar"></span><span class="rl-cb-skeleton__body"></span></div>';
 		$html .= '<noscript><p>' . esc_html__( 'The Designer needs JavaScript.', 'rooster-lms' ) . ' <a href="' . esc_url( (string) get_edit_post_link( (int) $unit->home_post_id, 'raw' ) ) . '">' . esc_html__( 'Edit the lesson in the block editor', 'rooster-lms' ) . '</a></p></noscript>';
 		$html .= '</div>';
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		Page::close();
 	}
 }

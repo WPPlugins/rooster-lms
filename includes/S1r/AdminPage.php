@@ -117,10 +117,10 @@ final class AdminPage {
 			);
 		}
 		Page::open( self::PAGE, array( 'board' => false ) + $opts );
-		echo wp_kses( $this->notice(), Kses::admin() );
+		Kses::out( $this->notice(), Kses::admin() );
 		if ( ! get_option( 'users_can_register' ) ) {
 			$closed = esc_html__( 'WordPress\'s "Anyone can register" setting is off, so the register form shows "Registration is closed". Turn it on in Settings → General to open registration.', 'rooster-lms' ) . ' <a href="' . esc_url( admin_url( 'options-general.php' ) ) . '">' . esc_html__( 'Open Settings → General', 'rooster-lms' ) . '</a>';
-			echo wp_kses( Ui::kit_markup() ? \Rooster\Admin\Ui::notice( $closed, 'warning' ) : '<div class="notice notice-warning inline"><p>' . $closed . '</p></div>', Kses::admin() );
+			Kses::out( Ui::kit_markup() ? \Rooster\Admin\Ui::notice( $closed, 'warning' ) : '<div class="notice notice-warning inline"><p>' . $closed . '</p></div>', Kses::admin() );
 		}
 		Page::board_at_first_card( self::PAGE, $opts );
 		if ( $missing ) {
@@ -322,7 +322,7 @@ final class AdminPage {
 			}
 		}
 		$opens = (string) Settings::get( 'register_opens' );
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row(
@@ -355,7 +355,7 @@ final class AdminPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Save', 'rooster-lms' ),
 				'primary',
@@ -368,7 +368,7 @@ final class AdminPage {
 			Kses::admin()
 		);
 		if ( $current <= 0 ) {
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Create registration page', 'rooster-lms' ),
 					'secondary',
@@ -508,7 +508,7 @@ final class AdminPage {
 			$code   = $form->is_default ? '[' . RegisterBlock::SHORTCODE . ']' : '[' . RegisterBlock::SHORTCODE . ' form="' . $form->id . '"]';
 			$rows[] = Field::row( __( 'Shortcode', 'rooster-lms' ), '<code>' . esc_html( $code ) . '</code>', '', array( 'id' => 'rl-reg-shortcode-row' ) );
 		}
-		echo wp_kses( self::in_form( Card::rows_html( $rows ) ), Kses::admin() );
+		Kses::out( self::in_form( Card::rows_html( $rows ) ), Kses::admin() );
 		Card::close();
 
 		Card::open(
@@ -541,7 +541,7 @@ final class AdminPage {
 			$body    .= '<tr data-field="' . esc_attr( $key ) . '"><td>' . $label . '</td><td>' . $shown . '</td><td>' . $required . '</td>'
 				. '<td><input type="number" class="small-text" min="1" max="20" name="' . esc_attr( $name . '[order]' ) . '" value="' . esc_attr( (string) $field['order'] ) . '" aria-label="' . esc_attr( Fields::label( $key ) . ': ' . _x( 'Order', 'sort position', 'rooster-lms' ) ) . '"></td></tr>';
 		}
-		echo wp_kses(
+		Kses::out(
 			self::in_form(
 				DataTable::bare(
 					array(
@@ -578,7 +578,7 @@ final class AdminPage {
 				. '<td><input type="checkbox" name="' . esc_attr( $name . '[shown]' ) . '" value="1" aria-label="' . esc_attr( Fields::consent_label( $key ) . ': ' . __( 'Shown', 'rooster-lms' ) ) . '"' . checked( $consent['shown'], true, false ) . '></td>'
 				. '<td>' . ( 'offers' === $key ? '&mdash;' : '<input type="checkbox" name="' . esc_attr( $name . '[required]' ) . '" value="1" aria-label="' . esc_attr( Fields::consent_label( $key ) . ': ' . __( 'Required', 'rooster-lms' ) ) . '"' . checked( $consent['required'], true, false ) . '>' ) . '</td></tr>';
 		}
-		echo wp_kses(
+		Kses::out(
 			self::in_form(
 				DataTable::bare(
 					array(
@@ -593,7 +593,7 @@ final class AdminPage {
 			Kses::admin()
 		);
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Save form', 'rooster-lms' ),
 				'primary',

@@ -200,7 +200,7 @@ final class PersonsPage {
 				) : '',
 			)
 		);
-		echo wp_kses( PersonsNotice::current(), Kses::admin() );
+		Kses::out( PersonsNotice::current(), Kses::admin() );
 		$counts = PersonsTable::view_counts();
 		$views  = StateViews::table(
 			EditLanguage::keep( self::url() ),
@@ -369,9 +369,9 @@ final class PersonsPage {
 		}
 		$names  = Lookup::person_names( $persons, $lang );
 		$action = self::BULK_COMMITTEE === $op ? self::ADD_TO_COMMITTEE : self::ADD_TAG;
-		echo wp_kses( AdminPost::form( $action, 0, array( 'ids' => implode( ',', array_keys( $persons ) ) ) ), Kses::admin() );
+		Kses::out( AdminPost::form( $action, 0, array( 'ids' => implode( ',', array_keys( $persons ) ) ) ), Kses::admin() );
 		Card::open( self::PAGE, $card, array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			class_exists( '\Rooster\Admin\Ui' ) ? \Rooster\Admin\Ui::facts(
 				array(
 					array(
@@ -411,7 +411,7 @@ final class PersonsPage {
 		}
 		Card::rows( $rows );
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				$title,
 				'primary',

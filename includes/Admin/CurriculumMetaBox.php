@@ -801,7 +801,7 @@ final class CurriculumMetaBox {
 			)
 		);
 		$rows .= self::points_rows( $course->id );
-		echo wp_kses( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
+		Kses::out( '<div class="rooster-lms-fields">' . $rows . '</div>', Kses::admin() );
 	}
 
 	private static function points_rows( int $course_id ): string {
@@ -910,7 +910,7 @@ final class CurriculumMetaBox {
 			echo '<option value="' . esc_attr( (string) $id ) . '">' . esc_html( $title ) . '</option>';
 		}
 		echo '</select> ';
-		echo wp_kses( self::prereq_rule_select( self::FIELD . '[prereq_add_rule]', PrereqRule::COMPLETED ), Kses::admin() );
+		Kses::out( self::prereq_rule_select( self::FIELD . '[prereq_add_rule]', PrereqRule::COMPLETED ), Kses::admin() );
 		printf(
 			' <input type="number" name="%1$s[prereq_add_min]" value="100" min="1" max="100" step="1" class="small-text" aria-label="%2$s" /> %%</p>',
 			esc_attr( self::FIELD ),
@@ -986,7 +986,7 @@ final class CurriculumMetaBox {
 			esc_attr( self::FIELD ),
 			esc_attr__( 'Exact username or e-mail address', 'rooster-lms' )
 		);
-		echo wp_kses( self::staff_role_select( self::FIELD . '[staff_add_role]', StaffRole::GRADER ), Kses::admin() );
+		Kses::out( self::staff_role_select( self::FIELD . '[staff_add_role]', StaffRole::GRADER ), Kses::admin() );
 		echo '</p>';
 	}
 
@@ -1041,7 +1041,7 @@ final class CurriculumMetaBox {
 			echo '</ol>';
 		} else {
 			$shown = NameFields::edits_stored() ? array() : self::section_titles( $sections, NameFields::language() );
-			echo wp_kses( NameFields::hidden(), Kses::admin() );
+			Kses::out( NameFields::hidden(), Kses::admin() );
 			$rows = '';
 			foreach ( $sections as $i => $section ) {
 				$base  = self::FIELD . '[sections][' . $section->id . ']';
@@ -1245,7 +1245,7 @@ final class CurriculumMetaBox {
 					(string) ( $titles[ $unit_id ]['title'] ?? '' )
 				)
 			) . '</p>';
-			echo wp_kses( ReevaluatePage::pending_html( $pending ), Kses::admin() );
+			Kses::out( ReevaluatePage::pending_html( $pending ), Kses::admin() );
 			if ( $home > 0 && current_user_can( 'edit_post', $home ) ) {
 				echo '<p><a href="' . esc_url( QuizVersions::reevaluate_url( (int) $unit_id ) ) . '">' . esc_html__( 'Re-evaluate…', 'rooster-lms' ) . '</a></p>';
 			}

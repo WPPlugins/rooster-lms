@@ -99,7 +99,7 @@ final class ProviderAdmin {
 				) + $ask['attrs']
 			);
 		}
-		echo wp_kses(
+		Kses::out(
 			'<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" id="rooster-lms-zoom-settings-form">'
 			. '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '" />'
 			. wp_nonce_field( self::ACTION, '_wpnonce', true, false )
@@ -138,7 +138,7 @@ final class ProviderAdmin {
 					'value' => 'eroom_copy',
 				)
 			) . '</p></form>';
-		echo wp_kses(
+		Kses::out(
 			Ui::kit_markup()
 				? Ui::notice(
 					'',
@@ -235,7 +235,7 @@ final class ProviderAdmin {
 			return;
 		}
 		$text = wp_kses( $text, Kses::admin() );
-		echo wp_kses(
+		Kses::out(
 			Ui::kit_markup() && class_exists( '\Rooster\Admin\Ui' )
 				? \Rooster\Admin\Ui::notice(
 					$text,
@@ -318,7 +318,7 @@ final class ProviderAdmin {
 			$boxes .= '<label><input type="checkbox" name="' . esc_attr( $name . '[' . $key . ']' ) . '" value="1"' . checked( $on, true, false ) . ' /> ' . esc_html( $labels[ $key ] ) . '</label><br />';
 		}
 		$rows[] = Field::row( __( 'Meeting settings', 'rooster-lms' ), $boxes, '', array( 'id' => 'rooster-lms-eroom-settings-row' ) );
-		echo wp_kses( '<input type="hidden" name="' . esc_attr( $name ) . '[form]" value="1" /><div class="rooster-lms-live-provider-fields">' . Card::rows_html( $rows ) . '</div>', Kses::admin() );
+		Kses::out( '<input type="hidden" name="' . esc_attr( $name ) . '[form]" value="1" /><div class="rooster-lms-live-provider-fields">' . Card::rows_html( $rows ) . '</div>', Kses::admin() );
 		if ( 1 >= count( $allowed ) ) {
 			echo '<input type="hidden" name="' . esc_attr( $name ) . '[service]" value="zoom" />';
 		}

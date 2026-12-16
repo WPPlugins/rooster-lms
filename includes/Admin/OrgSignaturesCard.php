@@ -37,7 +37,7 @@ final class OrgSignaturesCard {
 		foreach ( OrgSignatures::SLOTS as $slot ) {
 			$html .= self::slot( $slot, $rows[ $slot ], $texts, $stored );
 		}
-		echo wp_kses( $html . '</form>', Kses::admin() );
+		Kses::out( $html . '</form>', Kses::admin() );
 		OrgsPage::footer_submit( __( 'Save signatures', 'rooster-lms' ), self::FORM_ID );
 		Card::close();
 	}

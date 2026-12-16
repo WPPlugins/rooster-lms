@@ -33,7 +33,7 @@ final class EarlyScripts {
 		} finally {
 			$scripts = self::release();
 		}
-		echo wp_kses( $html, Kses::front() );
+		Kses::out( $html, Kses::front() );
 		foreach ( $scripts as $js ) {
 			wp_print_inline_script_tag( $js );
 		}

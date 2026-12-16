@@ -251,7 +251,7 @@ final class CommunityPage {
 			: '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-ma-reply">' . esc_html__( 'Reply', 'rooster-lms' ) . '</label>'
 			. '<textarea class="rooster-lms-input" id="rooster-lms-ma-reply" name="reply" rows="6" maxlength="5000" dir="auto"></textarea></p>'
 			. '<p class="rooster-lms-field__help">' . esc_html( $help ) . '</p>';
-		echo wp_kses( Ui::dialog( self::REPLY_DIALOG, __( 'Reply to the review', 'rooster-lms' ), $body, __( 'Save the reply', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( Ui::dialog( self::REPLY_DIALOG, __( 'Reply to the review', 'rooster-lms' ), $body, __( 'Save the reply', 'rooster-lms' ) ), Kses::admin() );
 	}
 
 	private function render_summary(): void {

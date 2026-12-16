@@ -219,7 +219,7 @@ final class Checkout {
 		if ( ! self::cart_has_rooster_lines() ) {
 			return;
 		}
-		echo wp_kses( self::consent_html( self::consent_default( get_current_user_id() ) ), Kses::front() );
+		Kses::out( self::consent_html( self::consent_default( get_current_user_id() ) ), Kses::front() );
 	}
 
 	public static function consent_html( bool $checked ): string {

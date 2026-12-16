@@ -115,7 +115,7 @@ final class SettingsCards {
 	private static function toggle( string $key, string $label ): void {
 		$kit = \RoosterLMS\UI\Ui::kit_toggle( Settings::OPTION . '[' . $key . ']', true === Settings::get( $key ), array( 'id' => self::field_id( $key ), 'label' => $label ) );
 		if ( null !== $kit ) {
-			echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
+			\RoosterLMS\UI\Kses::out( $kit, \RoosterLMS\UI\Kses::admin() );
 		} else {
 			printf(
 				'<input type="hidden" name="%1$s[%2$s]" value="0" /><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" id="%3$s" name="%1$s[%2$s]" value="1"%4$s /> <span class="rooster-lms-toggle__label">%5$s</span></label>',
@@ -134,12 +134,12 @@ final class SettingsCards {
 			$text = LoaderStatus::FOREIGN_CORE === $status
 				? __( 'The H5P plugin is active, so the Rooster H5P engine is off: deactivate the plugin to use the engine (its contents can be imported below).', 'rooster-lms' )
 				: __( 'The plugin folder lacks vendor/h5p/core or vendor/h5p/editor: reinstall Rooster LMS.', 'rooster-lms' );
-			echo wp_kses( Ui::notice( $text, 'warning' ), Kses::admin() );
+			Kses::out( Ui::notice( $text, 'warning' ), Kses::admin() );
 			return;
 		}
 		$types    = count( Engine::libraries( array( 'runnable' => true ) ) );
 		$contents = (int) Engine::contents( array(), 1, 1 )['total'];
-		echo wp_kses(
+		Kses::out(
 			Ui::notice(
 				sprintf(
 					/* translators: 1: H5P core API version, 2: H5P plugin version the libraries come from, 3: number of content types, 4: number of contents. */
@@ -167,11 +167,11 @@ final class SettingsCards {
 		}
 		if ( $status['complete'] ) {
 			/* translators: %s: the quiz set's number. */
-			echo wp_kses( Ui::notice( sprintf( __( 'Installed: quiz set %s.', 'rooster-lms' ), Format::number( (int) $status['version'] ) ), 'success' ), Kses::admin() );
+			Kses::out( Ui::notice( sprintf( __( 'Installed: quiz set %s.', 'rooster-lms' ), Format::number( (int) $status['version'] ) ), 'success' ), Kses::admin() );
 			return;
 		}
 		$missing = count( $status['missing'] );
-		echo wp_kses(
+		Kses::out(
 			Ui::notice(
 				sprintf(
 					/* translators: 1: number of question types missing, 2: number of question types in the quiz set. */
@@ -211,8 +211,8 @@ final class SettingsCards {
 		}
 		$status = Engine::hub_status();
 		if ( ! $status['registered'] ) {
-			echo wp_kses( Ui::notice( __( 'Not registered yet: register to fetch the list of content types.', 'rooster-lms' ), 'info' ), Kses::admin() );
-			echo wp_kses(
+			Kses::out( Ui::notice( __( 'Not registered yet: register to fetch the list of content types.', 'rooster-lms' ), 'info' ), Kses::admin() );
+			Kses::out(
 				Ui::button(
 					__( 'Register with the Hub', 'rooster-lms' ),
 					'secondary',
@@ -226,7 +226,7 @@ final class SettingsCards {
 			return;
 		}
 		$refreshed = null !== $status['refreshed_at'] && '' !== $status['refreshed_at'] ? Format::datetime( (string) $status['refreshed_at'] ) : __( 'never', 'rooster-lms' );
-		echo wp_kses(
+		Kses::out(
 			Ui::notice(
 				sprintf(
 					/* translators: 1: number of content types the Hub lists, 2: when the list was last refreshed. */
@@ -238,7 +238,7 @@ final class SettingsCards {
 			),
 			Kses::admin()
 		);
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Refresh the list', 'rooster-lms' ),
 				'secondary',
@@ -259,9 +259,9 @@ final class SettingsCards {
 			$name = (string) ( $type['name'] ?? '' );
 			echo '<li>' . esc_html( (string) ( $type['title'] ?? $name ) ) . ' <span class="rooster-lms-muted">' . esc_html( (string) ( $type['version'] ?? '' ) ) . '</span> ';
 			if ( ! empty( $type['needs_engine'] ) ) {
-				echo wp_kses( Ui::badge( __( 'Needs a newer Rooster LMS', 'rooster-lms' ), 'warning sm' ), Kses::admin() );
+				Kses::out( Ui::badge( __( 'Needs a newer Rooster LMS', 'rooster-lms' ), 'warning sm' ), Kses::admin() );
 			} else {
-				echo wp_kses(
+				Kses::out(
 					Ui::button(
 						__( 'Install', 'rooster-lms' ),
 						'outline',
@@ -285,12 +285,12 @@ final class SettingsCards {
 	public static function libraries_table(): void {
 		echo '<span class="rooster-lms-anchor" id="' . esc_attr( self::ANCHORS['bundled'] ) . '"></span>';
 		if ( ! Engine::available() ) {
-			echo wp_kses( Ui::notice( __( 'Available once the engine is on.', 'rooster-lms' ), 'info' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'Available once the engine is on.', 'rooster-lms' ), 'info' ), Kses::admin() );
 			return;
 		}
 		$rows = Engine::libraries( array( 'runnable' => true ) );
 		if ( array() === $rows ) {
-			echo wp_kses( Ui::empty_state( __( 'No content types installed', 'rooster-lms' ), __( 'The bundled set installs on activation and daily; install more from the Hub or from .h5p packages.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Ui::empty_state( __( 'No content types installed', 'rooster-lms' ), __( 'The bundled set installs on activation and daily; install more from the Hub or from .h5p packages.', 'rooster-lms' ) ), Kses::admin() );
 			return;
 		}
 		$newest = array();
@@ -318,7 +318,7 @@ final class SettingsCards {
 			'rooster-lms-h5p-libraries-table',
 			__( 'Installed content types', 'rooster-lms' )
 		);
-		echo wp_kses( Ui::guidance( __( 'The supporting libraries the content types depend on are installed with them and are not listed. A restricted type stays usable by administrators and keeps its contents.', 'rooster-lms' ), array( 'question' => __( 'What is listed, and what does restricting do?', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out( Ui::guidance( __( 'The supporting libraries the content types depend on are installed with them and are not listed. A restricted type stays usable by administrators and keeps its contents.', 'rooster-lms' ), array( 'question' => __( 'What is listed, and what does restricting do?', 'rooster-lms' ) ) ), Kses::admin() );
 	}
 
 	private static function library_row( array $row, bool $has_newer ): string {
@@ -374,7 +374,7 @@ final class SettingsCards {
 	public static function import_intro(): void {
 		$status = Loader::status();
 		if ( LoaderStatus::FOREIGN_CORE === $status ) {
-			echo wp_kses(
+			Kses::out(
 				Ui::notice(
 					'',
 					'warning',
@@ -390,10 +390,10 @@ final class SettingsCards {
 		$packages = '<a href="' . esc_url( ContentsPage::url() ) . '">' . esc_html__( 'Interactive content', 'rooster-lms' ) . '</a>';
 		$counts   = Engine::import_counts();
 		if ( ! $counts['present'] ) {
-			echo wp_kses( Ui::notice( '', 'info', array( 'html' => esc_html__( 'The official H5P plugin\'s tables are not on this site: nothing to bring over. A .h5p package is uploaded as a new content on the Interactive content page.', 'rooster-lms' ) . ' ' . $packages ) ), Kses::admin() );
+			Kses::out( Ui::notice( '', 'info', array( 'html' => esc_html__( 'The official H5P plugin\'s tables are not on this site: nothing to bring over. A .h5p package is uploaded as a new content on the Interactive content page.', 'rooster-lms' ) . ' ' . $packages ) ), Kses::admin() );
 			return;
 		}
-		echo wp_kses(
+		Kses::out(
 			Ui::notice(
 				sprintf(
 					/* translators: 1: content types, 2: contents, 3: contents imported already, 4: resume records, 5: results, 6: lesson shortcodes. */
@@ -409,7 +409,7 @@ final class SettingsCards {
 			),
 			Kses::admin()
 		);
-		echo wp_kses(
+		Kses::out(
 			'<p>' . Ui::button(
 				__( 'Import from the H5P plugin', 'rooster-lms' ),
 				'primary',
@@ -428,7 +428,7 @@ final class SettingsCards {
 			) . '</p>',
 			Kses::admin()
 		);
-		echo wp_kses(
+		Kses::out(
 			Ui::guidance(
 				'',
 				array(

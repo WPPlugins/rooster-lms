@@ -244,7 +244,7 @@ final class AudiencesPage {
 		$this->render_courses( $audience );
 
 		Card::open( self::PAGE, 'archive', array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			RowActions::buttons(
 				array(
 					$audience->is_active() ? RowActions::archive( 'rooster_lms_audience_archive', $audience->id ) : RowActions::restore( 'rooster_lms_audience_restore', $audience->id ),
@@ -270,7 +270,7 @@ final class AudiencesPage {
 		}
 
 		Card::open( self::PAGE, 'courses', array( 'pin' => false ) );
-		echo wp_kses( str_replace( '<form ', '<form id="rooster-lms-audience-courses-form" ', AdminPost::form( self::COURSES, $audience->id ) ), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="rooster-lms-audience-courses-form" ', AdminPost::form( self::COURSES, $audience->id ) ), Kses::admin() );
 		$editable = false;
 		if ( array() === $listed ) {
 			Card::empty_state( __( 'No course is addressed to this audience yet.', 'rooster-lms' ) );
@@ -316,7 +316,7 @@ final class AudiencesPage {
 			}
 			$select  .= '</select>';
 			$editable = true;
-			echo wp_kses( Card::rows_html( array( Field::row( __( 'Address another course…', 'rooster-lms' ), $select, '', array( 'for' => 'rooster-lms-audience-add-course' ) ) ) ), Kses::admin() );
+			Kses::out( Card::rows_html( array( Field::row( __( 'Address another course…', 'rooster-lms' ), $select, '', array( 'for' => 'rooster-lms-audience-add-course' ) ) ) ), Kses::admin() );
 		}
 		echo '</form>';
 		$notes = array();
@@ -336,7 +336,7 @@ final class AudiencesPage {
 		if ( $editable || array() !== $notes ) {
 			Card::footer();
 			if ( $editable ) {
-				echo wp_kses(
+				Kses::out(
 					Ui::button(
 						__( 'Save courses', 'rooster-lms' ),
 						'secondary',

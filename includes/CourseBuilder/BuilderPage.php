@@ -106,7 +106,7 @@ final class BuilderPage {
 		$new = NewItem::kind( Request::key( NewItem::ARG ) );
 		if ( '' !== $new ) {
 			Page::open( self::PAGE, array( 'pin' => false ) );
-			echo wp_kses( NewItem::html( $new, get_current_user_id() ), Kses::admin() );
+			Kses::out( NewItem::html( $new, get_current_user_id() ), Kses::admin() );
 			Page::close();
 			return;
 		}
@@ -117,7 +117,7 @@ final class BuilderPage {
 		$user = get_current_user_id();
 		if ( $req['course'] <= 0 ) {
 			Page::open( self::PAGE, array( 'pin' => false ) );
-			echo wp_kses( CoursePicker::html( $user ), Kses::admin() );
+			Kses::out( CoursePicker::html( $user ), Kses::admin() );
 			Page::close();
 			return;
 		}
@@ -131,7 +131,7 @@ final class BuilderPage {
 					'board' => false,
 				)
 			);
-			echo wp_kses(
+			Kses::out(
 				Ui::notice(
 					__( 'This course does not exist, or you may not edit it.', 'rooster-lms' ),
 					'warning'
@@ -164,7 +164,7 @@ final class BuilderPage {
 				'board'  => false,
 			)
 		);
-		echo wp_kses( Script::mount_html( $course->id, $req['tab'], self::fallback( (int) $course->home_post_id ) ), Kses::admin() );
+		Kses::out( Script::mount_html( $course->id, $req['tab'], self::fallback( (int) $course->home_post_id ) ), Kses::admin() );
 		Page::close();
 	}
 

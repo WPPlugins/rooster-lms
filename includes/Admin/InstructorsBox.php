@@ -45,7 +45,7 @@ final class InstructorsBox {
 			}
 			$is_principal    = ! $principal_shown && $role->is_instructor();
 			$principal_shown = $principal_shown || $is_principal;
-			echo wp_kses( self::row( $i++, (int) $user_id, (string) $user->display_name, \RoosterLMS\UI\Avatar::url( (int) (int) $user_id, 48 ), StaffRole::PRINCIPAL === $role ? StaffRole::INSTRUCTOR : $role, $is_principal, $editable ), Kses::admin() );
+			Kses::out( self::row( $i++, (int) $user_id, (string) $user->display_name, \RoosterLMS\UI\Avatar::url( (int) (int) $user_id, 48 ), StaffRole::PRINCIPAL === $role ? StaffRole::INSTRUCTOR : $role, $is_principal, $editable ), Kses::admin() );
 		}
 		echo '</ol>';
 		if ( array() === $staff ) {
@@ -60,7 +60,7 @@ final class InstructorsBox {
 				esc_attr( wp_create_nonce( 'wp_rest' ) ),
 				esc_attr__( 'Add a person: type a name or e-mail…', 'rooster-lms' )
 			);
-			echo wp_kses( '<template data-rl-instructors-template>' . self::row( -1, 0, '', '', StaffRole::INSTRUCTOR, false, true ) . '</template>', Kses::admin() );
+			Kses::out( '<template data-rl-instructors-template>' . self::row( -1, 0, '', '', StaffRole::INSTRUCTOR, false, true ) . '</template>', Kses::admin() );
 			echo '<p class="description">' . esc_html__( 'The first instructor is the principal: shown first on the course and allowed to manage this list. Instructors may edit the course and its lessons; assistants and graders grade.', 'rooster-lms' ) . '</p>';
 		}
 		echo '</div>';

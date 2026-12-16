@@ -72,14 +72,14 @@ final class EditorSettings {
 		}
 		echo '</select>';
 		if ( ! EditorSwitch::available() ) {
-			echo wp_kses( \RoosterLMS\Admin\Notices::message_html( 'warning', __( 'The Designer is not built on this site, so everything opens in the block editor for now.', 'rooster-lms' ) ), \RoosterLMS\UI\Kses::admin() );
+			\RoosterLMS\UI\Kses::out( \RoosterLMS\Admin\Notices::message_html( 'warning', __( 'The Designer is not built on this site, so everything opens in the block editor for now.', 'rooster-lms' ) ), \RoosterLMS\UI\Kses::admin() );
 		}
 	}
 
 	public static function fold_field(): void {
 		$kit = \RoosterLMS\UI\Ui::kit_toggle( Settings::OPTION . '[' . self::FOLD . ']', true === Settings::get( self::FOLD ), array( 'id' => self::FOLD_ID, 'help' => true, 'label' => __( 'Fold the admin menu to its icons while the Designer is open', 'rooster-lms' ) ) );
 		if ( null !== $kit ) {
-			echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
+			\RoosterLMS\UI\Kses::out( $kit, \RoosterLMS\UI\Kses::admin() );
 		} else {
 			printf(
 				'<input type="hidden" name="%1$s[%2$s]" value="0" /><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" id="%3$s" name="%1$s[%2$s]" value="1" aria-describedby="%3$s-help"%4$s /> <span class="rooster-lms-toggle__label">%5$s</span></label>',

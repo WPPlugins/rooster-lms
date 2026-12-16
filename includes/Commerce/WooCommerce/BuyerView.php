@@ -138,7 +138,7 @@ final class BuyerView {
 		if ( $user <= 0 || (int) $order->get_customer_id() !== $user ) {
 			return;
 		}
-		echo wp_kses( self::html( self::courses( $order, 'page' ), Granting::is_paid( $order ) ), Kses::front() );
+		Kses::out( self::html( self::courses( $order, 'page' ), Granting::is_paid( $order ) ), Kses::front() );
 	}
 
 	public static function on_email( $order, $sent_to_admin = false, $plain_text = false, $email = null ): void {
@@ -150,7 +150,7 @@ final class BuyerView {
 			echo esc_html( self::text( $courses, Granting::is_paid( $order ) ) );
 			return;
 		}
-		echo wp_kses( self::html( $courses, Granting::is_paid( $order ), true ), Kses::front() );
+		Kses::out( self::html( $courses, Granting::is_paid( $order ), true ), Kses::front() );
 	}
 
 	private static function is_customer_email( $email ): bool {

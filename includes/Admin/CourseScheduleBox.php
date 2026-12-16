@@ -87,7 +87,7 @@ final class CourseScheduleBox {
 		$pro = \RoosterLMS\Live\Providers\ProviderAdmin::pro_html();
 		if ( '' !== $pro ) {
 			echo '<br />';
-			echo wp_kses( $pro, Kses::admin() );
+			Kses::out( $pro, Kses::admin() );
 		}
 		echo '</p>';
 		$late = $editable ? \RoosterLMS\Live\SyncStatus::out_of_sync( Services::live_session_repo()->for_course( $course->id ) ) : array();

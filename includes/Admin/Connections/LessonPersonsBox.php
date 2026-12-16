@@ -32,14 +32,14 @@ final class LessonPersonsBox {
 		}
 		$result = BoxResult::take( (int) $post->ID, self::ID );
 		if ( is_string( $result ) && '' !== $result ) {
-			echo wp_kses( null !== \RoosterLMS\Domain\ErrorCode::tryFrom( $result ) ? Notices::html( $result ) : PersonsNotice::html( $result ), Kses::admin() );
+			Kses::out( null !== \RoosterLMS\Domain\ErrorCode::tryFrom( $result ) ? Notices::html( $result ) : PersonsNotice::html( $result ), Kses::admin() );
 		}
 		$unit = Services::unit_repo()->id_for_post( (int) $post->ID );
 		if ( $unit <= 0 ) {
 			echo '<p class="description">' . esc_html__( 'Save the lesson to choose the persons shown with it.', 'rooster-lms' ) . '</p>';
 			return;
 		}
-		echo wp_kses( '<div class="rooster-lms rooster-lms-lesson-persons">' . TargetPersons::part( PersonTarget::LESSON, $unit, __( 'Lecturers, guests and advisors shown with this lesson (the lesson\'s Persons block), in this order. Showing a person gives them no rights.', 'rooster-lms' ) ) . '</div>', Kses::admin() );
+		Kses::out( '<div class="rooster-lms rooster-lms-lesson-persons">' . TargetPersons::part( PersonTarget::LESSON, $unit, __( 'Lecturers, guests and advisors shown with this lesson (the lesson\'s Persons block), in this order. Showing a person gives them no rights.', 'rooster-lms' ) ) . '</div>', Kses::admin() );
 	}
 
 	public static function save( $post_id ): void {

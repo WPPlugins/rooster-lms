@@ -575,7 +575,7 @@ final class SettingsPage {
 				'echo'              => 0,
 			)
 		);
-		echo wp_kses( '' !== $html ? $html : self::no_pages_html( 'portal_page_id', __( '— None —', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( '' !== $html ? $html : self::no_pages_html( 'portal_page_id', __( '— None —', 'rooster-lms' ) ), Kses::admin() );
 	}
 
 	private static function no_pages_html( string $key, string $none ): string {
@@ -599,7 +599,7 @@ final class SettingsPage {
 				'echo'              => 0,
 			)
 		);
-		echo wp_kses( '' !== $html ? $html : self::no_pages_html( 'account_page_id', __( '— None —', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( '' !== $html ? $html : self::no_pages_html( 'account_page_id', __( '— None —', 'rooster-lms' ) ), Kses::admin() );
 		if ( $current <= 0 ) {
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=' . self::CREATE_ACCOUNT_PAGE ), self::CREATE_ACCOUNT_PAGE );
 			echo ' ' . wp_kses(
@@ -670,7 +670,7 @@ final class SettingsPage {
 			$items .= Ui::check( '<input type="checkbox" name="' . esc_attr( Settings::OPTION ) . '[manageable_roles_extra][]" value="' . esc_attr( $role ) . '"' . checked( in_array( $role, $chosen, true ), true, false ) . ' />', esc_html( translate_user_role( (string) $label ) ), array( 'class' => 'rooster-lms-role' ) ) . ' ';
 		}
 		if ( '' !== $items ) {
-			echo wp_kses( Ui::checks( $items, array( 'inline' => true ) ), Kses::admin() );
+			Kses::out( Ui::checks( $items, array( 'inline' => true ) ), Kses::admin() );
 		}
 		if ( 0 === $offered ) {
 			echo '<p>' . esc_html__( 'No other role qualifies.', 'rooster-lms' ) . '</p>';
@@ -693,7 +693,7 @@ final class SettingsPage {
 			$sw  = \RoosterLMS\UI\Ui::kit_toggle( Settings::OPTION . '[portal_tabs_shown][]', $locked || ! in_array( $slug, $hidden, true ), array( 'id' => self::field_id( 'portal_tab_' . $slug ), 'value' => $slug, 'hidden' => false, 'disabled' => $locked, 'label' => $label ) + ( $locked ? array( 'attrs' => array( 'aria-describedby' => $why ) ) : array() ) );
 			$kit = null !== $sw ? '<div class="rooster-admin-checks__item rooster-lms-portal-tabs__tab" data-tab="' . esc_attr( $slug ) . '">' . $sw . ( $locked ? ' <span class="description rooster-admin-reason" id="' . esc_attr( $why ) . '">' . esc_html__( 'Always shown', 'rooster-lms' ) . '</span>' : '' ) . '</div>' : null;
 			if ( null !== $kit ) {
-				echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
+				\RoosterLMS\UI\Kses::out( $kit, \RoosterLMS\UI\Kses::admin() );
 			} else {
 				printf(
 					'<div class="rooster-lms-portal-tabs__tab" data-tab="%2$s"><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" id="%3$s" name="%1$s[portal_tabs_shown][]" value="%2$s"%4$s%5$s /> <span class="rooster-lms-toggle__label">%6$s</span></label>%7$s</div>',
@@ -726,7 +726,7 @@ final class SettingsPage {
 			$sw  = \RoosterLMS\UI\Ui::kit_toggle( Settings::OPTION . '[learner_menu_shown][]', ! in_array( $slug, $hidden, true ), array( 'id' => self::field_id( 'learner_menu_' . $slug ), 'value' => $slug, 'hidden' => false, 'label' => $label ) );
 			$kit = null !== $sw ? '<div class="rooster-admin-checks__item rooster-lms-learner-menu__entry" data-entry="' . esc_attr( $slug ) . '">' . $sw . '</div>' : null;
 			if ( null !== $kit ) {
-				echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
+				\RoosterLMS\UI\Kses::out( $kit, \RoosterLMS\UI\Kses::admin() );
 			} else {
 				printf(
 					'<div class="rooster-lms-learner-menu__entry" data-entry="%2$s"><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" id="%3$s" name="%1$s[learner_menu_shown][]" value="%2$s"%4$s /> <span class="rooster-lms-toggle__label">%5$s</span></label></div>',
@@ -757,7 +757,7 @@ final class SettingsPage {
 			);
 		}
 		if ( Ui::kit_markup() && function_exists( 'rooster_admin_ordered_list' ) ) {
-			echo wp_kses(
+			Kses::out(
 				rooster_admin_ordered_list(
 					$rows,
 					array(
@@ -796,7 +796,7 @@ final class SettingsPage {
 		foreach ( Settings::VERIFY_FIELDS as $field ) {
 			$items .= Ui::check( '<input type="checkbox" name="' . esc_attr( Settings::OPTION ) . '[certificate_verify_fields][]" value="' . esc_attr( $field ) . '"' . checked( in_array( $field, $chosen, true ), true, false ) . ' />', esc_html( $labels[ $field ] ?? $field ), array( 'class' => 'rooster-lms-role' ) ) . ' ';
 		}
-		echo wp_kses( Ui::checks( $items, array( 'inline' => true ) ), Kses::admin() );
+		Kses::out( Ui::checks( $items, array( 'inline' => true ) ), Kses::admin() );
 		echo '</fieldset>';
 	}
 
@@ -819,7 +819,7 @@ final class SettingsPage {
 		foreach ( \RoosterLMS\Domain\Services::cert_templates()->choices( $kind ) as $post_id => $title ) {
 			$html .= '<option value="' . (int) $post_id . '"' . selected( $current, (int) $post_id, false ) . '>' . esc_html( '' !== $title ? $title : '#' . $post_id ) . '</option>';
 		}
-		echo wp_kses( $html . '</select>', Kses::admin() );
+		Kses::out( $html . '</select>', Kses::admin() );
 	}
 
 	public function verify_page_field( $args ): void {
@@ -836,7 +836,7 @@ final class SettingsPage {
 				'echo'              => 0,
 			)
 		);
-		echo wp_kses( '' !== $html ? $html : self::no_pages_html( 'certificate_verify_page_id', __( '— The certificate address —', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( '' !== $html ? $html : self::no_pages_html( 'certificate_verify_page_id', __( '— The certificate address —', 'rooster-lms' ) ), Kses::admin() );
 	}
 
 	public function capability( $capability ): string {
@@ -957,12 +957,12 @@ final class SettingsPage {
 					)
 				);
 			} elseif ( $kit ) {
-				echo wp_kses( rooster_admin_card_open_html( '', '' !== (string) ( $section['title'] ?? '' ) ? (string) $section['title'] : __( 'Other settings', 'rooster-lms' ), array( 'dom_id' => $id ) ), Kses::admin() );
+				Kses::out( rooster_admin_card_open_html( '', '' !== (string) ( $section['title'] ?? '' ) ? (string) $section['title'] : __( 'Other settings', 'rooster-lms' ), array( 'dom_id' => $id ) ), Kses::admin() );
 			} elseif ( '' !== (string) ( $section['title'] ?? '' ) ) {
 				echo '<h2>' . esc_html( (string) $section['title'] ) . '</h2>';
 			}
 			if ( array() !== $fields ) {
-				echo wp_kses( '<form method="post" action="' . esc_url( admin_url( 'options.php' ) ) . '" id="' . esc_attr( $form ) . '">' . self::form_fields(), Kses::admin() );
+				Kses::out( '<form method="post" action="' . esc_url( admin_url( 'options.php' ) ) . '" id="' . esc_attr( $form ) . '">' . self::form_fields(), Kses::admin() );
 			}
 			if ( is_callable( $section['callback'] ?? null ) ) {
 				call_user_func( $section['callback'], $section );
@@ -988,19 +988,19 @@ final class SettingsPage {
 					Card::note( $note );
 				}
 				if ( '' !== $save ) {
-					echo wp_kses( $save, Kses::admin() );
+					Kses::out( $save, Kses::admin() );
 				}
 				Card::close();
 			} elseif ( $kit ) {
-				echo wp_kses( ( '' !== $save ? rooster_admin_card_footer_html() . $save : '' ) . rooster_admin_card_close_html(), Kses::admin() );
+				Kses::out( ( '' !== $save ? rooster_admin_card_footer_html() . $save : '' ) . rooster_admin_card_close_html(), Kses::admin() );
 			} elseif ( '' !== $save ) {
-				echo wp_kses( '<p class="submit">' . $save . '</p>', Kses::admin() );
+				Kses::out( '<p class="submit">' . $save . '</p>', Kses::admin() );
 			}
 		}
 	}
 
 	public function section_intro(): void {
-		echo wp_kses( Notices::message_html( 'warning', __( 'Changing a base changes every existing link to your courses, lessons and categories; old links are not redirected.', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( Notices::message_html( 'warning', __( 'Changing a base changes every existing link to your courses, lessons and categories; old links are not redirected.', 'rooster-lms' ) ), Kses::admin() );
 	}
 
 	public function base_field( $args ): void {
@@ -1055,7 +1055,7 @@ final class SettingsPage {
 		);
 		$kit = \RoosterLMS\UI\Ui::kit_toggle( Settings::OPTION . '[' . $key . ']', true === Settings::get( $key ), array( 'id' => self::field_id( $key ), 'label' => $labels[ $key ] ) );
 		if ( null !== $kit ) {
-			echo wp_kses( $kit, \RoosterLMS\UI\Kses::admin() );
+			\RoosterLMS\UI\Kses::out( $kit, \RoosterLMS\UI\Kses::admin() );
 		} else {
 			printf(
 				'<input type="hidden" name="%1$s[%2$s]" value="0" /><label class="rooster-lms-toggle"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" id="%3$s" name="%1$s[%2$s]" value="1"%4$s /> <span class="rooster-lms-toggle__label">%5$s</span></label>',

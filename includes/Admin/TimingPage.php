@@ -42,7 +42,7 @@ final class TimingPage {
 		} else {
 			Page::open( self::PAGE, array( 'class' => 'rooster-lms-timing' ) );
 			Card::open( self::PAGE, 'quizzes', array( 'flush' => true ) );
-			echo wp_kses( QuizScreens::chooser( AdminModule::TIMING_SLUG ), Kses::admin() );
+			Kses::out( QuizScreens::chooser( AdminModule::TIMING_SLUG ), Kses::admin() );
 			Card::footer();
 			Card::note( __( 'How long learners take per question, split by correct, wrong and timed-out answers. Only quizzes shown one question at a time record the time of every answer. Choose a quiz.', 'rooster-lms' ) );
 			Card::close();
@@ -107,7 +107,7 @@ final class TimingPage {
 				'class'   => 'rooster-lms-timing',
 			)
 		);
-		echo wp_kses(
+		Kses::out(
 			QuizScreens::strip_html(
 				$unit,
 				self::PAGE,
@@ -138,7 +138,7 @@ final class TimingPage {
 					$this->question_table( $item_id, $org, $cohort, $scope );
 			}
 		} catch ( DomainError $e ) {
-			echo wp_kses( Notices::message_html( 'error', $e->error->message() ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', $e->error->message() ), Kses::admin() );
 		}
 		Page::close();
 	}
@@ -147,7 +147,7 @@ final class TimingPage {
 		$ids  = array_map( 'intval', Db::col( 'SELECT DISTINCT org_id FROM %i WHERE unit_id = %d AND status IN (%d, %d) AND item_id = %d AND org_id > 0 LIMIT %d', Db::table( 'attempts' ), $item->unit_id, AttemptStatus::GRADED->value, AttemptStatus::NEEDS_REVIEW->value, $item->id, self::ORG_LIMIT ) );
 		$orgs = Services::org_repo()->get_many( $ids );
 		echo '<form method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '" class="' . esc_attr( Ui::filters_class( 'rooster-lms-report-scope' ) ) . '">';
-		echo wp_kses( AdminPost::hidden_get( AdminModule::TIMING_SLUG, array( 'item' => $item->id ) ), Kses::admin() );
+		Kses::out( AdminPost::hidden_get( AdminModule::TIMING_SLUG, array( 'item' => $item->id ) ), Kses::admin() );
 		echo wp_kses( Ui::filter_start( __( 'Organisation', 'rooster-lms' ), 'rooster-lms-timing-org' ), Kses::admin() ) . '<select id="rooster-lms-timing-org" name="org"><option value="0">' . esc_html__( 'Every organisation', 'rooster-lms' ) . '</option>';
 		foreach ( $orgs as $o ) {
 			echo '<option value="' . esc_attr( (string) $o->id ) . '"' . selected( $org, $o->id, false ) . '>' . esc_html( $o->name ) . '</option>';
@@ -170,7 +170,7 @@ final class TimingPage {
 		}
 		echo '</select>' . wp_kses( Ui::filter_end(), Kses::admin() );
 		$every = Ui::check( '<input type="checkbox" name="every" value="1"' . checked( $all, true, false ) . ' />', esc_html__( 'Every attempt (per learner; otherwise each learner\'s best)', 'rooster-lms' ) );
-		echo wp_kses( Ui::kit_markup() ? Ui::checks( $every, array( 'inline' => true ) ) : '<p class="rooster-lms-form-row__check">' . $every . '</p>', Kses::admin() );
+		Kses::out( Ui::kit_markup() ? Ui::checks( $every, array( 'inline' => true ) ) : '<p class="rooster-lms-form-row__check">' . $every . '</p>', Kses::admin() );
 		echo wp_kses( Ui::filter_actions( Ui::button( __( 'Show', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ) ), Kses::admin() ) . '</form>';
 	}
 

@@ -56,7 +56,7 @@ final class AnswersPage {
 		} else {
 			Page::open( self::PAGE, array( 'class' => 'rooster-lms-answers' ) );
 			Card::open( self::PAGE, 'quizzes', array( 'flush' => true ) );
-			echo wp_kses( QuizScreens::chooser( AdminModule::ANSWERS_SLUG ), Kses::admin() );
+			Kses::out( QuizScreens::chooser( AdminModule::ANSWERS_SLUG ), Kses::admin() );
 			Card::footer();
 			Card::note( __( 'What every learner answered to every question of a quiz: each answer with the learners who gave it, or each learner with their answers. Choose a quiz.', 'rooster-lms' ) );
 			Card::close();
@@ -119,7 +119,7 @@ final class AnswersPage {
 				'class'   => 'rooster-lms-answers',
 			)
 		);
-		echo wp_kses( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
+		Kses::out( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
 		try {
 			$report = Services::answers_report()->read( $item_id, $f['org'], $f['cohort'], $scope, $f['learner'], $f['every'] );
 		} catch ( DomainError $e ) {
@@ -228,7 +228,7 @@ final class AnswersPage {
 
 	private static function filter_form( $item, array $f, array $orgs, array $report, array $names ): void {
 		echo '<form method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '" class="' . esc_attr( Ui::filters_class( 'rooster-lms-report-scope' ) ) . '">';
-		echo wp_kses( AdminPost::hidden_get( AdminModule::ANSWERS_SLUG, array( 'item' => $item->id ) ), Kses::admin() );
+		Kses::out( AdminPost::hidden_get( AdminModule::ANSWERS_SLUG, array( 'item' => $item->id ) ), Kses::admin() );
 		echo wp_kses( Ui::filter_start( __( 'Organisation', 'rooster-lms' ), 'rooster-lms-answers-org' ), Kses::admin() ) . '<select id="rooster-lms-answers-org" name="org">';
 		if ( $f['all_orgs'] ) {
 			echo '<option value="0">' . esc_html__( 'Every organisation', 'rooster-lms' ) . '</option>';
@@ -270,7 +270,7 @@ final class AnswersPage {
 				'hidden' => false,
 			)
 		) ?? '<p class="rooster-lms-form-row__check"><label class="rooster-lms-toggle" title="' . esc_attr( $tip ) . '"><input class="rooster-lms-toggle__input" type="checkbox" role="switch" name="every" value="1"' . checked( $f['every'], true, false ) . '><span class="rooster-lms-toggle__label">' . esc_html__( 'Every attempt', 'rooster-lms' ) . '</span></label></p>';
-		echo wp_kses( $every, Kses::admin() );
+		Kses::out( $every, Kses::admin() );
 		echo wp_kses( Ui::filter_actions( Ui::button( __( 'Show', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ) ), Kses::admin() ) . '</form>';
 		unset( $report );
 	}

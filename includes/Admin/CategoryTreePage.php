@@ -162,11 +162,11 @@ final class CategoryTreePage {
 				absint( max( 0, Request::int( 'category' ) ) )
 			);
 			echo '<noscript>';
-			echo wp_kses( Notices::message_html( 'warning', __( 'The category tree needs JavaScript. The categories are listed below without editing.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', __( 'The category tree needs JavaScript. The categories are listed below without editing.', 'rooster-lms' ) ), Kses::admin() );
 			$this->render_list( $taxonomy );
 			echo '</noscript>';
 		} else {
-			echo wp_kses( Notices::message_html( 'warning', __( 'The category tree script is missing from this installation, so the categories are listed below without editing. Reinstall the plugin to restore it.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', __( 'The category tree script is missing from this installation, so the categories are listed below without editing. Reinstall the plugin to restore it.', 'rooster-lms' ) ), Kses::admin() );
 			$this->render_list( $taxonomy );
 		}
 		Card::close();
@@ -236,9 +236,9 @@ final class CategoryTreePage {
 		$depth = -1;
 		foreach ( $tree as $category ) {
 			if ( $category->depth > $depth ) {
-				echo wp_kses( str_repeat( '<ul>', $category->depth - $depth ), Kses::admin() );
+				Kses::out( str_repeat( '<ul>', $category->depth - $depth ), Kses::admin() );
 			} elseif ( $category->depth < $depth ) {
-				echo wp_kses( str_repeat( '</li></ul>', $depth - $category->depth ) . '</li>', Kses::admin() );
+				Kses::out( str_repeat( '</li></ul>', $depth - $category->depth ) . '</li>', Kses::admin() );
 			} else {
 				echo '</li>';
 			}
@@ -259,7 +259,7 @@ final class CategoryTreePage {
 				)
 			);
 		}
-		echo wp_kses( str_repeat( '</li></ul>', $depth + 1 ), Kses::admin() );
+		Kses::out( str_repeat( '</li></ul>', $depth + 1 ), Kses::admin() );
 		echo '</div>';
 	}
 
@@ -335,7 +335,7 @@ final class CategoryTreePage {
 		$this->render_form( self::COUNTS_ACTION, $current, __( 'Recounts the courses and lessons of every course and lesson category from their filings and compares them with the stored counts. It changes nothing.', 'rooster-lms' ) );
 		foreach ( CategoryTaxonomy::cases() as $taxonomy ) {
 			$stored = $audit->stored_counts_check( $taxonomy );
-			echo wp_kses( self::section_html( $titles[ $taxonomy->value ], 'rl-category-counts-' . $taxonomy->slug() . '-section' ), Kses::admin() );
+			Kses::out( self::section_html( $titles[ $taxonomy->value ], 'rl-category-counts-' . $taxonomy->slug() . '-section' ), Kses::admin() );
 			echo '<div class="rooster-lms-counts-result" data-rooster-lms-counts="' . esc_attr( $taxonomy->slug() ) . '">';
 			if ( null === $stored ) {
 				echo '<p class="rooster-lms-muted">' . esc_html__( 'Not checked yet.', 'rooster-lms' ) . '</p></div>';
@@ -415,13 +415,13 @@ final class CategoryTreePage {
 		echo '<input type="hidden" name="taxonomy" value="' . esc_attr( $taxonomy->slug() ) . '" />';
 		wp_nonce_field( self::nonce_action( $action ) );
 		if ( '' !== $help ) {
-			echo wp_kses( Ui::guidance( $help, array( 'question' => __( 'What does it do?', 'rooster-lms' ) ) ), Kses::admin() );
+			Kses::out( Ui::guidance( $help, array( 'question' => __( 'What does it do?', 'rooster-lms' ) ) ), Kses::admin() );
 		}
 		echo '</form>';
 	}
 
 	private function render_submit( string $action, CategoryTaxonomy $taxonomy, string $label ): void {
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				$label,
 				'secondary',

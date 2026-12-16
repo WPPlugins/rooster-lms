@@ -112,7 +112,7 @@ final class SeatPoolsPage {
 				)
 			);
 			if ( Request::int( 'org' ) > 0 ) {
-				echo wp_kses( Ui::notice( __( 'That organisation is not active, or you may not manage it.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
+				Kses::out( Ui::notice( __( 'That organisation is not active, or you may not manage it.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
 			}
 			ScreenCards::org_step( self::PAGE, 'choose_org', AdminModule::SEAT_POOLS_SLUG );
 			Page::close();
@@ -131,10 +131,10 @@ final class SeatPoolsPage {
 		Card::open( self::PAGE, 'add_pool', array( 'pin' => false ) );
 		if ( ! self::empty_choice( $org ) ) {
 			$form = OrgTabs::pool_form( $org, null, self::url( array( 'org' => $org->id ) ), 'rooster-lms-unit-pool-form' );
-			echo wp_kses( $form, Kses::admin() );
+			Kses::out( $form, Kses::admin() );
 			if ( str_contains( $form, 'id="rooster-lms-unit-pool-form"' ) ) {
 				Card::footer();
-				echo wp_kses( OrgTabs::pool_submit( 'rooster-lms-unit-pool-form' ), Kses::admin() );
+				Kses::out( OrgTabs::pool_submit( 'rooster-lms-unit-pool-form' ), Kses::admin() );
 			}
 		}
 		Card::close();
@@ -249,12 +249,12 @@ final class SeatPoolsPage {
 			'label' => __( 'Nested in', 'rooster-lms' ),
 			'value' => self::nested_in( $unit, $org->seat_limit ),
 		);
-		echo wp_kses( self::facts_html( $facts ), Kses::admin() );
+		Kses::out( self::facts_html( $facts ), Kses::admin() );
 		Card::close();
 		Card::open( self::PAGE, 'pool', array( 'pin' => false ) );
 		$footer = '';
 		if ( null !== $unit->seat_limit || UnitLabels::allows_unit( $org, $unit, Level::ALLOWS_WALLET ) ) {
-			echo wp_kses(
+			Kses::out(
 				OrgTabs::pool_form(
 					$org,
 					$unit,
@@ -280,7 +280,7 @@ final class SeatPoolsPage {
 		}
 		if ( '' !== trim( $footer ) ) {
 			Card::footer();
-			echo wp_kses( $footer, Kses::admin() );
+			Kses::out( $footer, Kses::admin() );
 		}
 		Card::close();
 		Page::close();

@@ -102,7 +102,7 @@ final class ImportPage {
 				continue;
 			}
 			++$found;
-			echo wp_kses( null !== $active ? self::progress_card( $source, $active ) : ( null !== $done ? self::done_card( $source, $done ) : self::migrate_card( $id, $source, $states[ $id ]['undoable'] ) ), Kses::admin() );
+			Kses::out( null !== $active ? self::progress_card( $source, $active ) : ( null !== $done ? self::done_card( $source, $done ) : self::migrate_card( $id, $source, $states[ $id ]['undoable'] ) ), Kses::admin() );
 		}
 		if ( 0 === $found ) {
 			Card::empty_state( __( 'No data of another LMS was found on this site, so there is nothing to migrate. Under "Advanced" you can still look at each source in detail.', 'rooster-lms' ) );
@@ -557,14 +557,14 @@ final class ImportPage {
 		if ( '' !== $report ) {
 			$html .= '<h3>' . esc_html__( 'Elementor pages', 'rooster-lms' ) . '</h3>' . $report;
 		}
-		echo wp_kses( self::fold( __( 'Show the advanced tools', 'rooster-lms' ), $html, 'rooster-lms-import__section' ), Kses::admin() );
+		Kses::out( self::fold( __( 'Show the advanced tools', 'rooster-lms' ), $html, 'rooster-lms-import__section' ), Kses::admin() );
 		Card::close();
 	}
 
 	private function render_history( array $sources, array $states ): void {
 		Card::open( self::PAGE, 'history' );
 		list( $open, $close ) = explode( "\x00", self::fold( __( 'Show the runs and the undo', 'rooster-lms' ), "\x00", 'rooster-lms-import__section' ), 2 );
-		echo wp_kses( $open, Kses::admin() );
+		Kses::out( $open, Kses::admin() );
 		$this->render_runs();
 		foreach ( array_keys( $sources ) as $id ) {
 			$run = $states[ (string) $id ]['undoable'] ?? null;
@@ -572,7 +572,7 @@ final class ImportPage {
 				$this->render_undo( $run, true );
 			}
 		}
-		echo wp_kses( $close, Kses::admin() );
+		Kses::out( $close, Kses::admin() );
 		Card::close();
 	}
 
@@ -628,7 +628,7 @@ final class ImportPage {
 			Card::close();
 			return;
 		}
-		echo wp_kses( self::sources_html( $sources ), Kses::admin() );
+		Kses::out( self::sources_html( $sources ), Kses::admin() );
 		Card::footer();
 		Card::note( self::sources_text() );
 		Card::close();
@@ -638,7 +638,7 @@ final class ImportPage {
 			$report = ElementorReport::html();
 			if ( '' !== $report ) {
 				Card::open( self::PAGE, 'elementor' );
-				echo wp_kses( $report, Kses::admin() );
+				Kses::out( $report, Kses::admin() );
 				Card::close();
 			}
 			return;
@@ -648,16 +648,16 @@ final class ImportPage {
 		try {
 			$preview = $imports->preview( $chosen, $options, AdminPost::actor() );
 		} catch ( DomainError $e ) {
-			echo wp_kses( Notices::html( $e->error->value ), Kses::admin() );
+			Kses::out( Notices::html( $e->error->value ), Kses::admin() );
 			return;
 		}
 		/* translators: %s: source name. */
 		Card::open( self::PAGE, 'preview', array( 'title' => sprintf( __( 'Preview: %s', 'rooster-lms' ), $sources[ $chosen ]->label() ) ) );
-		echo wp_kses( self::preview_html( $preview ), Kses::admin() );
+		Kses::out( self::preview_html( $preview ), Kses::admin() );
 		Card::close();
 
 		Card::open( self::PAGE, 'start' );
-		echo wp_kses( '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-import-start" id="rooster-lms-import-start">' . AdminPost::fields( 'rooster_lms_import_start', 0, array( 'source' => $chosen ) ), Kses::admin() );
+		Kses::out( '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-import-start" id="rooster-lms-import-start">' . AdminPost::fields( 'rooster_lms_import_start', 0, array( 'source' => $chosen ) ), Kses::admin() );
 		Card::rows(
 			array_merge(
 				array(
@@ -719,9 +719,9 @@ final class ImportPage {
 			__( 'Start the import', 'rooster-lms' ),
 			false
 		);
-		echo wp_kses( '</form>' . $confirm['dialog'], Kses::admin() );
+		Kses::out( '</form>' . $confirm['dialog'], Kses::admin() );
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Start the import', 'rooster-lms' ),
 				'primary',
@@ -817,14 +817,14 @@ final class ImportPage {
 		Card::open( self::PAGE, 'run' );
 		if ( 'import' === $run->handler_kind() ) {
 			echo '<div class="rooster-lms-import__summary">';
-			echo wp_kses( self::bar( self::percent( $run ), __( 'Migration progress', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( self::bar( self::percent( $run ), __( 'Migration progress', 'rooster-lms' ) ), Kses::admin() );
 			if ( RunStatus::DONE === $run->status || $run->ended_with_errors() ) {
 				echo '<p class="rooster-lms-import__done"><strong>' . esc_html( self::done_sentence( $run ) ) . '</strong></p>';
-				echo wp_kses( OrgWizardLinks::after_import_html( $run->totals ), Kses::admin() );
+				Kses::out( OrgWizardLinks::after_import_html( $run->totals ), Kses::admin() );
 			}
 			echo '</div>';
 		}
-		echo wp_kses( RunView::html( $run, AdminModule::IMPORT_SLUG ), Kses::admin() );
+		Kses::out( RunView::html( $run, AdminModule::IMPORT_SLUG ), Kses::admin() );
 		Card::close();
 		$report_run = 'import_undo' === $run->handler_kind() ? $run->parent_id : $run->id;
 		$this->render_report( $report_run, $run->id );
@@ -908,7 +908,7 @@ final class ImportPage {
 			) + $confirm['attrs']
 		) . $confirm['dialog'];
 		if ( $newest ) {
-			echo wp_kses(
+			Kses::out(
 				self::sub_card(
 					/* translators: %d: run number. */
 					sprintf( __( 'Undo the newest migration (run #%d)', 'rooster-lms' ), $run->id ),
@@ -924,9 +924,9 @@ final class ImportPage {
 			return;
 		}
 		Card::open( self::PAGE, 'undo' );
-		echo wp_kses( $open . $rows . '</form>', Kses::admin() );
+		Kses::out( $open . $rows . '</form>', Kses::admin() );
 		Card::footer();
-		echo wp_kses( $button, Kses::admin() );
+		Kses::out( $button, Kses::admin() );
 		Card::note( $text );
 		Card::close();
 	}

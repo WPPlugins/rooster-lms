@@ -29,7 +29,7 @@ final class VersionsPage {
 		if ( null === $unit ) {
 			Page::open( self::PAGE, array( 'class' => 'rooster-lms-versions' ) );
 			Card::open( self::PAGE, 'quizzes', array( 'flush' => true ) );
-			echo wp_kses( QuizScreens::chooser( AdminModule::VERSIONS_SLUG ), Kses::admin() );
+			Kses::out( QuizScreens::chooser( AdminModule::VERSIONS_SLUG ), Kses::admin() );
 			Card::close();
 			Page::close();
 			return;
@@ -42,7 +42,7 @@ final class VersionsPage {
 				'class'   => 'rooster-lms-versions',
 			)
 		);
-		echo wp_kses( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
+		Kses::out( QuizScreens::strip_html( $unit, self::PAGE ), Kses::admin() );
 		$question_id = Request::int( 'question' );
 		if ( $question_id > 0 ) {
 			$this->render_question( $unit, $question_id );
@@ -153,7 +153,7 @@ final class VersionsPage {
 		);
 		if ( null === $data || (int) $data['unit_id'] !== $unit->id ) {
 			Card::open( self::PAGE, 'question', array( 'actions' => $actions ) );
-			echo wp_kses( Ui::notice( __( 'That question does not belong to this quiz.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'That question does not belong to this quiz.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
 			Card::close();
 			return;
 		}

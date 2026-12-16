@@ -144,7 +144,7 @@ final class ReleasePage {
 		$run = $this->requested_run( $item_id );
 		if ( null !== $run ) {
 			Card::open( self::PAGE, 'run' );
-			echo wp_kses( RunView::html( $run, self::slug(), array( 'item' => $item_id ) ), Kses::admin() );
+			Kses::out( RunView::html( $run, self::slug(), array( 'item' => $item_id ) ), Kses::admin() );
 			Card::close();
 		}
 		$this->render_scopes( $item->unit_id, $item_id, $org_id, $cohort_id );
@@ -296,7 +296,7 @@ final class ReleasePage {
 			'org'    => $org_id,
 			'cohort' => $cohort_id,
 		);
-		echo wp_kses( AdminPost::form( 'rooster_lms_release_now', $item_id, $fields, 'rooster-lms-release-form' ), Kses::admin() );
+		Kses::out( AdminPost::form( 'rooster_lms_release_now', $item_id, $fields, 'rooster-lms-release-form' ), Kses::admin() );
 		Card::open( self::PAGE, 'release_now' );
 		Card::desc(
 			sprintf(
@@ -307,7 +307,7 @@ final class ReleasePage {
 			)
 		);
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Release now', 'rooster-lms' ),
 				'primary',

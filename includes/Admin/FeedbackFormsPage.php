@@ -219,8 +219,8 @@ final class FeedbackFormsPage {
 			$extra[ self::RETURN_ARG ] = $return;
 		}
 		Card::open( self::PAGE, 'new_survey', array( 'pin' => false ) );
-		echo wp_kses( \RoosterLMS\UI\Admin\FormTie::with_id( AdminPost::form( 'rooster_lms_feedback_new_survey', 0, $extra, 'rooster-lms-feedback-new-survey' ), 'rooster-lms-feedback-new-survey' ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( \RoosterLMS\UI\Admin\FormTie::with_id( AdminPost::form( 'rooster_lms_feedback_new_survey', 0, $extra, 'rooster-lms-feedback-new-survey' ), 'rooster-lms-feedback-new-survey' ), Kses::admin() );
+		Kses::out(
 			Card::rows_html(
 				array(
 					\RoosterLMS\UI\Admin\Field::row(
@@ -235,7 +235,7 @@ final class FeedbackFormsPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Create questionnaire', 'rooster-lms' ),
 				'primary',
@@ -510,7 +510,7 @@ final class FeedbackFormsPage {
 			$extra[ self::RETURN_CATEGORY_ARG ] = $back_to;
 		}
 		Card::open( $page, $card, $opts );
-		echo wp_kses( '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-feedback-form" id="' . esc_attr( self::FORM_ID ) . '">' . AdminPost::fields( 'rooster_lms_feedback_form_save', null === $f ? 0 : $f->id, $extra ), Kses::admin() );
+		Kses::out( '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="rooster-lms-feedback-form" id="' . esc_attr( self::FORM_ID ) . '">' . AdminPost::fields( 'rooster_lms_feedback_form_save', null === $f ? 0 : $f->id, $extra ), Kses::admin() );
 		if ( '' !== $return ) {
 			$back = (int) $extra[ self::RETURN_ARG ];
 			echo '<div class="notice notice-info inline rooster-lms-feedback-return" data-return-post="' . esc_attr( (string) $back ) . '"><p>' . esc_html(
@@ -624,10 +624,10 @@ final class FeedbackFormsPage {
 				array( 'for' => 'rooster-lms-feedback-state' )
 			);
 		}
-		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
+		Kses::out( Card::rows_html( $rows ), Kses::admin() );
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				null === $f ? __( 'Attach form', 'rooster-lms' ) : __( 'Save form', 'rooster-lms' ),
 				'primary',

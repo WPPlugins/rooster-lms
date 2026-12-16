@@ -27,7 +27,7 @@ final class Page {
 	}
 
 	public static function open( string $page, array $opts = array() ): void {
-		echo wp_kses( self::open_html( $page, $opts ), Kses::admin() );
+		Kses::out( self::open_html( $page, $opts ), Kses::admin() );
 		$key = false !== ( $opts['board'] ?? true ) ? self::board_key( $page, $opts ) : '';
 		if ( '' !== $key && \Rooster\Admin\Board::start( $key ) ) {
 			self::$board = $key;
@@ -184,7 +184,7 @@ final class Page {
 	}
 
 	public static function close(): void {
-		echo wp_kses( self::close_html(), Kses::admin() );
+		Kses::out( self::close_html(), Kses::admin() );
 	}
 
 	public static function close_html(): string {

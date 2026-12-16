@@ -76,8 +76,8 @@ final class OrgAssessments {
 		}
 
 		Card::open( OrgsPage::PAGE, 'all_quizzes' );
-		echo wp_kses( self::form_with_id( AdminPost::form( 'rooster_lms_org_policy_save', $org->id, array(), 'rooster-lms-org-policy rooster-lms-org-all' ), 'rooster-lms-org-all-form' ), Kses::admin() );
-		echo wp_kses( PolicyForm::fields_html( 'policy', 'rooster-lms-org-all', self::FIELDS, $own, PolicyForm::base( null, $org->id, 0, PolicyLevel::ORG_ALL ), $tz, null, false, PolicyLevel::ORG_ALL ), Kses::admin() );
+		Kses::out( self::form_with_id( AdminPost::form( 'rooster_lms_org_policy_save', $org->id, array(), 'rooster-lms-org-policy rooster-lms-org-all' ), 'rooster-lms-org-all-form' ), Kses::admin() );
+		Kses::out( PolicyForm::fields_html( 'policy', 'rooster-lms-org-all', self::FIELDS, $own, PolicyForm::base( null, $org->id, 0, PolicyLevel::ORG_ALL ), $tz, null, false, PolicyLevel::ORG_ALL ), Kses::admin() );
 		echo '</form>';
 		OrgsPage::footer_submit( __( 'Save for all our quizzes', 'rooster-lms' ), 'rooster-lms-org-all-form' );
 		Card::note( __( 'The quizzes of this organisation\'s catalogue inherit the site\'s exam rules. Change a rule for all the organisation\'s quizzes, for one quiz, or for one cohort; the pass mark, the questions and the delivery stay the site\'s.', 'rooster-lms' ) );
@@ -186,7 +186,7 @@ final class OrgAssessments {
 					'pin'     => false,
 				)
 			);
-			echo wp_kses( Notices::message_html( 'error', __( 'That quiz is not in this organisation\'s catalogue.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', __( 'That quiz is not in this organisation\'s catalogue.', 'rooster-lms' ) ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -224,7 +224,7 @@ final class OrgAssessments {
 					)
 				) . '">' . esc_html( $c->name ) . '</a>';
 			}
-			echo wp_kses( '<p class="rooster-lms-cohort-switch">' . esc_html__( 'Change the rules for:', 'rooster-lms' ) . ' ' . implode( ' | ', $links ) . '</p>', Kses::admin() );
+			Kses::out( '<p class="rooster-lms-cohort-switch">' . esc_html__( 'Change the rules for:', 'rooster-lms' ) . ' ' . implode( ' | ', $links ) . '</p>', Kses::admin() );
 		}
 		$level = 0 === $cohort_id ? PolicyLevel::ORG : PolicyLevel::COHORT;
 		$own   = PolicyForm::own( $item_id, $org->id, $cohort_id );
@@ -255,19 +255,19 @@ final class OrgAssessments {
 				esc_html__( 'Preview and release…', 'rooster-lms' )
 			);
 		}
-		echo wp_kses( PolicyForm::warnings_html( Services::policies()->warnings( $item_id, $org->id, $cohort_id ) ), Kses::admin() );
+		Kses::out( PolicyForm::warnings_html( Services::policies()->warnings( $item_id, $org->id, $cohort_id ) ), Kses::admin() );
 		$extra = array(
 			'item'   => $item_id,
 			'cohort' => $cohort_id,
 		);
-		echo wp_kses( self::form_with_id( AdminPost::form( 'rooster_lms_org_policy_save', $org->id, $extra, 'rooster-lms-org-policy' ), 'rooster-lms-org-policy-form' ), Kses::admin() );
-		echo wp_kses( PolicyForm::fields_html( 'policy', 'rooster-lms-org-policy', self::FIELDS, $own['values'], $base, $tz, null, true, $level ), Kses::admin() );
+		Kses::out( self::form_with_id( AdminPost::form( 'rooster_lms_org_policy_save', $org->id, $extra, 'rooster-lms-org-policy' ), 'rooster-lms-org-policy-form' ), Kses::admin() );
+		Kses::out( PolicyForm::fields_html( 'policy', 'rooster-lms-org-policy', self::FIELDS, $own['values'], $base, $tz, null, true, $level ), Kses::admin() );
 		echo '<p class="description">' . esc_html__( 'Saving moves the release of results that are not published yet to the new end of the class period.', 'rooster-lms' ) . '</p>';
 		echo '</form>';
 		OrgsPage::footer_submit( 0 === $cohort_id ? __( 'Save for our organisation', 'rooster-lms' ) : __( 'Save for this cohort', 'rooster-lms' ), 'rooster-lms-org-policy-form' );
 		if ( ! $own['values']->is_empty() ) {
 			$asks = \RoosterLMS\UI\Ui::confirm( __( 'Remove every change of this level and inherit again?', 'rooster-lms' ), __( 'Back to inherit', 'rooster-lms' ), true );
-			echo wp_kses(
+			Kses::out(
 				\RoosterLMS\UI\Ui::button(
 					__( 'Back to inherit', 'rooster-lms' ),
 					'destructive',
@@ -532,7 +532,7 @@ final class OrgAssessments {
 					'pin'     => false,
 				)
 			);
-			echo wp_kses( Notices::message_html( 'error', __( 'That cohort does not belong to this organisation.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', __( 'That cohort does not belong to this organisation.', 'rooster-lms' ) ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -549,18 +549,18 @@ final class OrgAssessments {
 			)
 		);
 		if ( ! $c->is_active() ) {
-			echo wp_kses( Notices::message_html( 'info', __( 'This cohort is archived: new attempts ignore it; its results not published yet are still released at its end.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'info', __( 'This cohort is archived: new attempts ignore it; its results not published yet are still released at its end.', 'rooster-lms' ) ), Kses::admin() );
 		}
 		self::cohort_card_form( $org, $c );
 		if ( $c->is_active() ) {
-			echo wp_kses( ' ' . \RoosterLMS\UI\Ui::button( __( 'Archive cohort', 'rooster-lms' ), 'secondary', array( 'href' => RowActions::url( 'rooster_lms_cohort_archive', $c->id ) ) ), Kses::admin() );
+			Kses::out( ' ' . \RoosterLMS\UI\Ui::button( __( 'Archive cohort', 'rooster-lms' ), 'secondary', array( 'href' => RowActions::url( 'rooster_lms_cohort_archive', $c->id ) ) ), Kses::admin() );
 		}
 		Card::close();
 
 		Card::open( OrgsPage::PAGE, 'cohort_quizzes', array( 'pin' => false ) );
 		$own = PolicyForm::own( 0, $org->id, $c->id );
-		echo wp_kses( self::form_with_id( AdminPost::form( 'rooster_lms_org_policy_save', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-org-policy rooster-lms-cohort-all' ), 'rooster-lms-cohort-all-form' ), Kses::admin() );
-		echo wp_kses( PolicyForm::fields_html( 'policy', 'rooster-lms-cohort-all', self::FIELDS, $own['values'], PolicyForm::base( null, $org->id, $c->id, PolicyLevel::COHORT_ALL ), $tz, null, false, PolicyLevel::COHORT_ALL ), Kses::admin() );
+		Kses::out( self::form_with_id( AdminPost::form( 'rooster_lms_org_policy_save', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-org-policy rooster-lms-cohort-all' ), 'rooster-lms-cohort-all-form' ), Kses::admin() );
+		Kses::out( PolicyForm::fields_html( 'policy', 'rooster-lms-cohort-all', self::FIELDS, $own['values'], PolicyForm::base( null, $org->id, $c->id, PolicyLevel::COHORT_ALL ), $tz, null, false, PolicyLevel::COHORT_ALL ), Kses::admin() );
 		echo '</form>';
 		OrgsPage::footer_submit( __( 'Save for this cohort', 'rooster-lms' ), 'rooster-lms-cohort-all-form' );
 		Card::close();
@@ -569,7 +569,7 @@ final class OrgAssessments {
 			$this->render_programme_members( $org, $c );
 			$compose = Request::int( 'invite' ) > 0;
 			Card::open( OrgsPage::PAGE, 'cohort_invitations', array( 'pin' => false ) );
-			echo wp_kses( \RoosterLMS\Invitations\Panel::cohort_html( $c->id, $compose ), Kses::admin() );
+			Kses::out( \RoosterLMS\Invitations\Panel::cohort_html( $c->id, $compose ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -588,7 +588,7 @@ final class OrgAssessments {
 			return;
 		}
 		DataTable::display( $table );
-		echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $table->form_id() ) . '" ', AdminPost::form( 'rooster_lms_cohort_programme_members', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-cohort-members-form' ) ), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="' . esc_attr( $table->form_id() ) . '" ', AdminPost::form( 'rooster_lms_cohort_programme_members', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-cohort-members-form' ) ), Kses::admin() );
 		echo wp_kses( '<p>' . self::cohort_buttons( $c, 'join', 'leave' ) . '</p>', Kses::admin() ) . '</form>';
 		Card::footer();
 		Card::note( $note );
@@ -607,7 +607,7 @@ final class OrgAssessments {
 			return;
 		}
 		DataTable::display( $table );
-		echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $table->form_id() ) . '" ', AdminPost::form( 'rooster_lms_cohort_members', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-cohort-members-form' ) ), Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="' . esc_attr( $table->form_id() ) . '" ', AdminPost::form( 'rooster_lms_cohort_members', $org->id, array( 'cohort' => $c->id ), 'rooster-lms-cohort-members-form' ) ), Kses::admin() );
 		echo wp_kses( '<p>' . self::cohort_buttons( $c, 'add', 'remove' ) . '</p>', Kses::admin() ) . '</form>';
 		Card::footer();
 		Card::note( $note );
@@ -641,8 +641,8 @@ final class OrgAssessments {
 		$table = new Tables\OrgAccommodationsTable( $org->id );
 		$html  = DataTable::render( $table );
 		if ( $table->total() > 0 ) {
-			echo wp_kses( $html, Kses::admin() );
-			echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $table->form_id() ) . '" ', AdminPost::form( 'rooster_lms_accommodation_save', $org->id, array(), 'rooster-lms-accommodations-form' ) ), Kses::admin() );
+			Kses::out( $html, Kses::admin() );
+			Kses::out( str_replace( '<form ', '<form id="' . esc_attr( $table->form_id() ) . '" ', AdminPost::form( 'rooster_lms_accommodation_save', $org->id, array(), 'rooster-lms-accommodations-form' ) ), Kses::admin() );
 			echo '</form>';
 			OrgsPage::footer_submit( __( 'Save accommodations', 'rooster-lms' ), $table->form_id() );
 		} else {
@@ -653,13 +653,13 @@ final class OrgAssessments {
 		Card::close();
 
 		Card::open( OrgsPage::PAGE, 'add_accommodation' );
-		echo wp_kses( self::form_with_id( AdminPost::form( 'rooster_lms_accommodation_save', $org->id, array(), 'rooster-lms-accommodation-add' ), 'rooster-lms-accommodation-add-form' ), Kses::admin() );
+		Kses::out( self::form_with_id( AdminPost::form( 'rooster_lms_accommodation_save', $org->id, array(), 'rooster-lms-accommodation-add' ), 'rooster-lms-accommodation-add-form' ), Kses::admin() );
 		$options = '';
 		foreach ( $factors as $factor => $label ) {
 			$options .= '<option value="' . esc_attr( (string) $factor ) . '"' . selected( 150, $factor, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		if ( \RoosterLMS\UI\Ui::kit_markup() ) {
-			echo wp_kses(
+			Kses::out(
 				'<div class="rooster-admin-filters">'
 				. \Rooster\Admin\Ui::filter( __( 'Member (user ID or e-mail address)', 'rooster-lms' ), '<input type="text" id="rooster-lms-accommodation-user" name="identifier" class="rooster-admin-input rooster-admin-input--medium" maxlength="100" required />', 'rooster-lms-accommodation-user' )
 				. \Rooster\Admin\Ui::filter( __( 'Time', 'rooster-lms' ), '<select id="rooster-lms-accommodation-factor" name="new_factor" class="rooster-admin-select">' . $options . '</select>', 'rooster-lms-accommodation-factor' )
@@ -669,7 +669,7 @@ final class OrgAssessments {
 		} else {
 			echo '<div class="rooster-lms-form-row"><p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-accommodation-user">' . esc_html__( 'Member (user ID or e-mail address)', 'rooster-lms' ) . '</label><input type="text" id="rooster-lms-accommodation-user" name="identifier" class="regular-text" maxlength="100" required /></p>';
 			echo '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-accommodation-factor">' . esc_html__( 'Time', 'rooster-lms' ) . '</label><select id="rooster-lms-accommodation-factor" name="new_factor">';
-			echo wp_kses( $options, Kses::admin() );
+			Kses::out( $options, Kses::admin() );
 			echo '</select></p></div>';
 		}
 		echo '</form>';
@@ -684,7 +684,7 @@ final class OrgAssessments {
 	public static function cohort_card_form( Org $org, ?Cohort $c, string $back = '', ?array $courses = null, array $titles = array(), bool $unit = true ): void {
 		$id   = null === $c ? 'rooster-lms-cohort-add-form' : 'rooster-lms-cohort-edit-form';
 		$html = self::cohort_form( $org, $c, $back, $courses, $titles, $unit, $id );
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		if ( ! str_contains( $html, 'id="' . $id . '"' ) ) {
 			return;
 		}

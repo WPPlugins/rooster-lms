@@ -109,8 +109,8 @@ final class PersonPage {
 
 		$extra = array( 'expect_updated' => null === $person ? '' : $person->updated_at );
 		self::$detached = Page::on_board() && method_exists( '\Rooster\Admin\Board', 'band_open' );
-		echo wp_kses( FormTie::with_id( AdminPost::form( self::SAVE, $id, $extra, self::FORM ), self::FORM, self::$detached ), Kses::admin() );
-		echo wp_kses( NameFields::hidden(), Kses::admin() );
+		Kses::out( FormTie::with_id( AdminPost::form( self::SAVE, $id, $extra, self::FORM ), self::FORM, self::$detached ), Kses::admin() );
+		Kses::out( NameFields::hidden(), Kses::admin() );
 		if ( self::$detached ) {
 			echo '</form>';
 			\Rooster\Admin\Board::band_open(
@@ -123,21 +123,21 @@ final class PersonPage {
 			echo '<div class="rooster-lms-person-editor" data-rl-person-editor="' . esc_attr( (string) $id ) . '">';
 			echo '<div class="rooster-lms-person-editor__main">';
 		}
-		echo wp_kses( self::in_form( self::name_section( $person, $parts, $notices ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::photo_section( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::name_section( $person, $parts, $notices ) ), Kses::admin() );
+		Kses::out( self::in_form( self::photo_section( $person ) ), Kses::admin() );
 		$this->texts_section( $person, $lang );
-		echo wp_kses( self::in_form( self::links_section( $person ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::specialities_section( $person, $lang, $site ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::files_section( $person ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::memberships_section( $person, $lang ) ), Kses::admin() );
+		Kses::out( self::in_form( self::links_section( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::specialities_section( $person, $lang, $site ) ), Kses::admin() );
+		Kses::out( self::in_form( self::files_section( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::memberships_section( $person, $lang ) ), Kses::admin() );
 		if ( ! self::$detached ) {
 			echo '</div><div class="rooster-lms-person-editor__side">';
 		}
-		echo wp_kses( self::in_form( self::publish_box( $person ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::account_box( $person ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::org_box( $person, $lang, $site ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::privacy_box( $person ) ), Kses::admin() );
-		echo wp_kses( self::in_form( self::page_box( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::publish_box( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::account_box( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::org_box( $person, $lang, $site ) ), Kses::admin() );
+		Kses::out( self::in_form( self::privacy_box( $person ) ), Kses::admin() );
+		Kses::out( self::in_form( self::page_box( $person ) ), Kses::admin() );
 		if ( self::$detached ) {
 			\Rooster\Admin\Board::band_close();
 			self::$detached = false;
@@ -262,8 +262,8 @@ final class PersonPage {
 		$falls   = static fn( string $field ): bool => '' !== trim( (string) $texts[ $field ] ) && '' !== $from( $field ) && $from( $field ) !== $lang;
 		$s_falls = $falls( 'summary' );
 		$c_falls = $falls( 'cv' );
-		echo wp_kses( self::open( 'person_texts' ), Kses::admin() );
-		echo wp_kses( self::in_form( '<input type="hidden" name="texts_present" value="1" />' ), Kses::admin() );
+		Kses::out( self::open( 'person_texts' ), Kses::admin() );
+		Kses::out( self::in_form( '<input type="hidden" name="texts_present" value="1" />' ), Kses::admin() );
 		$s_note = '';
 		$c_note = '';
 		if ( $s_falls && $c_falls ) {
@@ -302,10 +302,10 @@ final class PersonPage {
 					)
 				)
 			);
-			echo wp_kses( self::in_form( $cv_row[0] ), Kses::admin() );
+			Kses::out( self::in_form( $cv_row[0] ), Kses::admin() );
 			self::cv_editor( $cv );
-			echo wp_kses( self::in_form( $cv_row[1] ?? '' ), Kses::admin() );
-			echo wp_kses( Card::close_html(), Kses::admin() );
+			Kses::out( self::in_form( $cv_row[1] ?? '' ), Kses::admin() );
+			Kses::out( Card::close_html(), Kses::admin() );
 			return;
 		}
 		printf(
@@ -322,7 +322,7 @@ final class PersonPage {
 		if ( '' !== $c_note ) {
 			echo '<p class="description rooster-lms-fallback-note">' . esc_html( $c_note ) . '</p>';
 		}
-		echo wp_kses( Card::close_html(), Kses::admin() );
+		Kses::out( Card::close_html(), Kses::admin() );
 	}
 
 	private static function cv_editor( string $cv ): void {

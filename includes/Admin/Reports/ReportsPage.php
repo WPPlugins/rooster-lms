@@ -106,7 +106,7 @@ final class ReportsPage {
 			: '<p class="rooster-lms-field"><label class="rooster-lms-field__label" for="rooster-lms-quiz-report-reply-text">' . esc_html__( 'Reply', 'rooster-lms' ) . '</label>'
 			. '<textarea class="rooster-lms-input" id="rooster-lms-quiz-report-reply-text" name="reply" rows="6" maxlength="2000" dir="auto" required></textarea></p>'
 			. '<p class="rooster-lms-field__help">' . esc_html( $help ) . '</p>';
-		echo wp_kses( Ui::dialog( self::REPLY_DIALOG, __( 'Reply to the learner', 'rooster-lms' ), $body, __( 'Send the reply', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( Ui::dialog( self::REPLY_DIALOG, __( 'Reply to the learner', 'rooster-lms' ), $body, __( 'Send the reply', 'rooster-lms' ) ), Kses::admin() );
 		Page::close();
 	}
 

@@ -128,7 +128,7 @@ final class DoorPage {
 			. '<title>' . esc_html( $site ) . '</title>';
 		Output::style( 'rooster-lms-door', self::CSS );
 		echo '</head><body><main class="rl-door"><p class="rl-door__site">' . esc_html( $site ) . '</p>';
-		echo wp_kses( $body, Kses::front() );
+		Kses::out( $body, Kses::front() );
 		echo '</main>';
 		if ( self::$scripts ) {
 			wp_print_scripts( array( self::SCRIPT ) );

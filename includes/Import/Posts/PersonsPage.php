@@ -134,7 +134,7 @@ final class PersonsPage {
 		$stats = Options::stats( (string) $choices['headline_key'] );
 		if ( array() === $stats ) {
 			Card::open( self::PAGE, 'categories' );
-			echo wp_kses( $notices, Kses::admin() );
+			Kses::out( $notices, Kses::admin() );
 			Card::empty_state( __( 'This site has no post categories.', 'rooster-lms' ) );
 			Card::footer();
 			self::intro_note();
@@ -144,7 +144,7 @@ final class PersonsPage {
 		$owners = self::owner_options();
 		$types  = Services::person_vocabularies()->all( Vocabulary::GROUP_TYPE );
 		Card::open( self::PAGE, 'categories' );
-		echo wp_kses( $notices . str_replace( '<form ', '<form id="' . self::CHOICES_FORM . '" ', AdminPost::form( 'rooster_lms_persons_import_save' ) ) . '</form>', Kses::admin() );
+		Kses::out( $notices . str_replace( '<form ', '<form id="' . self::CHOICES_FORM . '" ', AdminPost::form( 'rooster_lms_persons_import_save' ) ) . '</form>', Kses::admin() );
 		$body = '';
 		foreach ( self::tree( $stats ) as $row ) {
 			$term   = (int) $row['term_id'];
@@ -182,7 +182,7 @@ final class PersonsPage {
 			}
 			$body .= '</select></td></tr>';
 		}
-		echo wp_kses(
+		Kses::out(
 			self::in_form(
 				DataTable::bare(
 					array(
@@ -210,7 +210,7 @@ final class PersonsPage {
 			$list .= '<option value="' . esc_attr( $key ) . '"></option>';
 		}
 		$list .= '</datalist>';
-		echo wp_kses(
+		Kses::out(
 			self::in_form(
 				Card::rows_html(
 					array(
@@ -259,7 +259,7 @@ final class PersonsPage {
 			Kses::admin()
 		);
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Save the choices', 'rooster-lms' ),
 				'primary',
@@ -319,7 +319,7 @@ final class PersonsPage {
 		$start = null !== $preview && array() === $preview->blocking;
 		Card::open( self::PAGE, 'preview' );
 		if ( $start ) {
-			echo wp_kses( str_replace( '<form ', '<form id="rooster-lms-persons-import-start" ', AdminPost::form( 'rooster_lms_persons_import_start' ) ) . '</form>', Kses::admin() );
+			Kses::out( str_replace( '<form ', '<form id="rooster-lms-persons-import-start" ', AdminPost::form( 'rooster_lms_persons_import_start' ) ) . '</form>', Kses::admin() );
 		}
 		if ( null === $preview ) {
 			Card::empty_state( __( 'The preview could not be made: see the message above.', 'rooster-lms' ) );
@@ -334,12 +334,12 @@ final class PersonsPage {
 		echo '</ul>';
 		if ( ! $start ) {
 			$checks = array_column( $preview->blocking, 'check' );
-			echo wp_kses( Ui::notice( in_array( 'persons_no_category', $checks, true ) ? __( 'Choose at least one category that becomes a committee or an owner, and save the choices.', 'rooster-lms' ) : __( 'The import cannot start yet:', 'rooster-lms' ) . ' ' . implode( ', ', $checks ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( in_array( 'persons_no_category', $checks, true ) ? __( 'Choose at least one category that becomes a committee or an owner, and save the choices.', 'rooster-lms' ) : __( 'The import cannot start yet:', 'rooster-lms' ) . ' ' . implode( ', ', $checks ), 'destructive' ), Kses::admin() );
 			Card::close();
 			return;
 		}
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Start the import', 'rooster-lms' ),
 				'primary',
@@ -409,11 +409,11 @@ final class PersonsPage {
 				. '</td></tr>';
 		}
 		Card::open( self::PAGE, 'listings' );
-		echo wp_kses( DataTable::bare( array( __( 'Page', 'rooster-lms' ), __( 'Shortcode', 'rooster-lms' ), __( 'Replace with', 'rooster-lms' ) ), $body, 'rooster-lms-persons-import__listings' ), Kses::admin() );
+		Kses::out( DataTable::bare( array( __( 'Page', 'rooster-lms' ), __( 'Shortcode', 'rooster-lms' ), __( 'Replace with', 'rooster-lms' ) ), $body, 'rooster-lms-persons-import__listings' ), Kses::admin() );
 		Card::footer();
 		$ready = array() !== array_filter( $rows, static fn( array $r ): bool => (int) $r['committee'] > 0 ) && null !== Services::imports()->completed( PersonsSource::ID );
 		if ( $ready ) {
-			echo wp_kses( AdminPost::form( 'rooster_lms_persons_import_replace' ) . Ui::button( __( 'Replace the old listings', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) . '</form>', Kses::admin() );
+			Kses::out( AdminPost::form( 'rooster_lms_persons_import_replace' ) . Ui::button( __( 'Replace the old listings', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) . '</form>', Kses::admin() );
 		}
 		Card::note(
 			$ready
@@ -454,7 +454,7 @@ final class PersonsPage {
 				. '</td></tr>';
 		}
 		Card::open( self::PAGE, 'suggestions' );
-		echo wp_kses(
+		Kses::out(
 			DataTable::bare(
 				array(
 					_x( 'Person', 'persons', 'rooster-lms' ),
@@ -467,7 +467,7 @@ final class PersonsPage {
 			Kses::admin()
 		);
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			AdminPost::form( 'rooster_lms_persons_import_link', 0, array( 'pairs' => implode( ',', $all_pairs ) ) )
 			. Ui::button( __( 'Link all the suggested accounts', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ) . '</form>',
 			Kses::admin()

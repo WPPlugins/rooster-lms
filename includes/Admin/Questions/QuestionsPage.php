@@ -145,7 +145,7 @@ final class QuestionsPage {
 			foreach ( $boot['quiz']['translations'] as $t ) {
 				$links[] = '' !== $t['edit'] ? '<a href="' . esc_url( $t['edit'] ) . '">' . esc_html( $t['name'] ) . '</a>' : esc_html( $t['name'] );
 			}
-			echo wp_kses( '<p class="rooster-lms-qd__note description">' . esc_html__( 'This designer edits the questions in the default language. Translations are edited in the block editor of each language:', 'rooster-lms' ) . ' ' . implode( ', ', $links ) . '</p>', Kses::admin() );
+			Kses::out( '<p class="rooster-lms-qd__note description">' . esc_html__( 'This designer edits the questions in the default language. Translations are edited in the block editor of each language:', 'rooster-lms' ) . ' ' . implode( ', ', $links ) . '</p>', Kses::admin() );
 		}
 		echo '<div class="rooster-lms-qd__list" data-rl-qd-list="1" data-rl-qd-part="list"' . ( 'list' === $view ? '' : ' hidden' ) . '></div>';
 		echo '<div class="rooster-lms-qd__table" data-rl-qd-part="table"' . ( 'table' === $view ? '' : ' hidden' ) . '>';
@@ -165,22 +165,22 @@ final class QuestionsPage {
 				)
 			);
 		}
-		echo wp_kses( self::type_filter_html( $boot['questions'] ), Kses::admin() );
-		echo wp_kses( self::tree_html( $store, $data['rows'] ), Kses::admin() );
+		Kses::out( self::type_filter_html( $boot['questions'] ), Kses::admin() );
+		Kses::out( self::tree_html( $store, $data['rows'] ), Kses::admin() );
 		TreeTable::print_scripts();
 		echo '</div>';
 		Card::close();
 		echo '</div><aside class="rooster-lms-qd__side" data-rl-qd-part="table"' . ( 'table' === $view ? '' : ' hidden' ) . '>';
 		Card::open( BanksPage::PAGE, 'editor', array( 'class' => 'rooster-lms-qd__editor-card' ) );
 		echo '<div class="rl-qd-editor" data-rl-qd-editor>';
-		echo wp_kses( Card::empty_state_html( __( 'Nothing open', 'rooster-lms' ), __( 'Choose a question in the table (Enter opens it), or add one.', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( Card::empty_state_html( __( 'Nothing open', 'rooster-lms' ), __( 'Choose a question in the table (Enter opens it), or add one.', 'rooster-lms' ) ), Kses::admin() );
 		echo '</div>';
 		Card::close();
 		Card::open( BanksPage::PAGE, 'quizzes' );
-		echo wp_kses( self::targets_html( $targets ), Kses::admin() );
+		Kses::out( self::targets_html( $targets ), Kses::admin() );
 		Card::close();
 		echo '</aside>';
-		echo wp_kses( self::dialogs_html( $targets, $categories, $store->is_survey() ? null : $data['parts']['skills'] ) . self::type_menu_html( $store->is_survey() ), Kses::admin() );
+		Kses::out( self::dialogs_html( $targets, $categories, $store->is_survey() ? null : $data['parts']['skills'] ) . self::type_menu_html( $store->is_survey() ), Kses::admin() );
 		echo '</div>';
 	}
 
@@ -452,7 +452,7 @@ final class QuestionsPage {
 		$counts  = QuestionRows::counts( array_map( static fn( array $t ): int => $t['unit'], $targets ) );
 		Card::open( BanksPage::PAGE, 'questions', array( 'title' => __( 'All quizzes', 'rooster-lms' ) ) );
 		if ( self::unit() > 0 ) {
-			echo wp_kses( Ui::notice( __( 'That quiz was not found, or you may not edit it.', 'rooster-lms' ), 'warning' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'That quiz was not found, or you may not edit it.', 'rooster-lms' ), 'warning' ), Kses::admin() );
 		}
 		if ( array() === $targets ) {
 			Card::empty_state(
@@ -472,7 +472,7 @@ final class QuestionsPage {
 				/* translators: %s: number of questions. */
 				. ' <span class="rooster-lms-muted">' . esc_html( sprintf( _n( '%s question', '%s questions', $n, 'rooster-lms' ), Format::number( $n ) ) ) . '</span></li>';
 		}
-		echo wp_kses( $html . '</ul>', Kses::admin() );
+		Kses::out( $html . '</ul>', Kses::admin() );
 		Card::close();
 	}
 

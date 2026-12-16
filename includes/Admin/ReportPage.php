@@ -86,12 +86,12 @@ final class ReportPage {
 		}
 		Card::open( self::PAGE, 'progress', array( 'flush' => '' === $error && ! $large ) );
 		if ( '' !== $error ) {
-			echo wp_kses( $error, Kses::admin() );
+			Kses::out( $error, Kses::admin() );
 		} else {
 			if ( $large ) {
-				echo wp_kses( Ui::notice( __( 'This organisation is large: choose a course to sort by status, progress or date. The list is sorted by name.', 'rooster-lms' ), 'info' ), Kses::admin() );
+				Kses::out( Ui::notice( __( 'This organisation is large: choose a course to sort by status, progress or date. The list is sorted by name.', 'rooster-lms' ), 'info' ), Kses::admin() );
 			}
-			echo wp_kses( $html, Kses::admin() );
+			Kses::out( $html, Kses::admin() );
 		}
 		Card::close();
 		Page::close();
@@ -155,7 +155,7 @@ final class ReportPage {
 			printf( '<option value="%1$d" selected="selected">%2$s</option>', (int) $org->id, esc_html( $names[ $org->id ] ?? $org->name ) );
 		}
 		echo '</select> ';
-		echo wp_kses( Ui::button( _x( 'Open', 'action', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( _x( 'Open', 'action', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ), Kses::admin() );
 		echo '</form>';
 	}
 
@@ -172,7 +172,7 @@ final class ReportPage {
 			. '<input type="hidden" name="post_type" value="' . esc_attr( PostTypes::COURSE ) . '" /><input type="hidden" name="page" value="' . esc_attr( AdminModule::REPORT_SLUG ) . '" />'
 			. \Rooster\Admin\Ui::filter( __( 'Organisation', 'rooster-lms' ), \Rooster\Admin\Ui::select( 'org', $options, (string) $org->id, array( 'id' => 'rooster-lms-report-org' ) ), 'rooster-lms-report-org' )
 			. '<div class="rooster-admin-filters__actions">' . \Rooster\Admin\Ui::button( _x( 'Open', 'action', 'rooster-lms' ), array( 'variant' => 'secondary', 'type' => 'submit' ) ) . '</div></form>';
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 	}
 
 	private function counts( ReportResult $result ): void {
@@ -187,7 +187,7 @@ final class ReportPage {
 			foreach ( $counts as $key => $count ) {
 				$html .= \Rooster\Admin\Ui::stat( (string) $count[0], number_format_i18n( $count[1] ), array( 'attrs' => array( 'data-count' => (string) $key ) ) );
 			}
-			echo wp_kses( '<div class="rooster-admin-stats">' . $html . '</div>', Kses::admin() );
+			Kses::out( '<div class="rooster-admin-stats">' . $html . '</div>', Kses::admin() );
 			return;
 		}
 		echo '<ul class="rooster-lms-counts rooster-lms-stats">';

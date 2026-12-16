@@ -124,7 +124,7 @@ final class OrgTabs {
 		$lang   = NameFields::language();
 		$texts  = $stored ? OrgBranding::default_texts( $org ) : Services::strings()->translate_fields( TextObject::ORG, $org->id, OrgBranding::default_texts( $org ), $lang );
 		Card::open( OrgsPage::PAGE, 'branding' );
-		echo wp_kses( self::open( 'rooster_lms_org_branding', $org, 'branding', '', 'rooster-lms-org-branding-form' ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_org_branding', $org, 'branding', '', 'rooster-lms-org-branding-form' ), Kses::admin() );
 		$own  = $stored ? $org->logo_id : (int) ( OrgBranding::texts( $org, $lang )['logo_id'] ?? 0 );
 		$own  = null !== $own && $own > 0 ? $own : null;
 		$show = $own ?? ( $stored ? null : $org->logo_id );
@@ -137,7 +137,7 @@ final class OrgTabs {
 			$picker .= '<p class="description rooster-lms-logo-fallback">' . esc_html( sprintf( __( 'Uses the logo of %s.', 'rooster-lms' ), Names::native_name( Names::default_language() ) ) ) . '</p>';
 		}
 		$picker .= '<input type="hidden" id="rooster-lms-logo-id" name="logo_id" value="' . esc_attr( $logo ) . '" /><p class="rooster-lms-logo-actions">' . Ui::media_buttons( 'rooster-lms-logo-id', '' !== $logo ) . '</p>';
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					self::text_row( 'display_name', __( 'Display name', 'rooster-lms' ), $texts['display_name'], 190, __( 'The name shown in e-mails. Leave empty to use the organisation\'s name.', 'rooster-lms' ) ),
@@ -281,7 +281,7 @@ final class OrgTabs {
 			)
 		);
 		echo '<div class="rooster-lms-structure-tab rooster-lms-structure-tab--builder">';
-		echo wp_kses(
+		Kses::out(
 			Builder::mount_html(
 				'org',
 				array(
@@ -565,7 +565,7 @@ final class OrgTabs {
 		if ( array() === $plain && ( self::at_depth( $per, 0 )['deeper'] ?? false ) ) {
 			Card::empty_state( UnitLabels::units_phrase( $org, 'none_yet', $lang ) );
 		}
-		echo wp_kses( self::open( 'rooster_lms_unit_save', $org, 'structure', 'rooster-lms-units-form' ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_unit_save', $org, 'structure', 'rooster-lms-units-form' ), Kses::admin() );
 		DataTable::display(
 			new StaticTable(
 				'admin.org-units',
@@ -582,7 +582,7 @@ final class OrgTabs {
 			)
 		);
 		if ( array() !== $plain ) {
-			echo wp_kses(
+			Kses::out(
 				'<p class="submit">' . Ui::button(
 					__( 'Save structure', 'rooster-lms' ),
 					'secondary',
@@ -698,8 +698,8 @@ final class OrgTabs {
 
 		if ( $words['wallet'] ) {
 			echo '<h3>' . esc_html__( 'Seat pool', 'rooster-lms' ) . '</h3>';
-			echo wp_kses( self::screen_link( AdminModule::SEAT_POOLS_SLUG, $org, __( 'Open in the Seat pools list', 'rooster-lms' ) ), Kses::admin() );
-			echo wp_kses( self::pool_form( $org, $unit ), Kses::admin() );
+			Kses::out( self::screen_link( AdminModule::SEAT_POOLS_SLUG, $org, __( 'Open in the Seat pools list', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( self::pool_form( $org, $unit ), Kses::admin() );
 		}
 
 		if ( $words['managers'] ) {
@@ -756,7 +756,7 @@ final class OrgTabs {
 			$out[]  = StaticTable::row_of( $html );
 		}
 		echo '<h3>' . esc_html( $title['plural'] ) . '</h3>';
-		echo wp_kses( self::screen_link( AdminModule::UNIT_ROLES_SLUG, $org, __( 'Open in the Unit roles list', 'rooster-lms' ) ), Kses::admin() );
+		Kses::out( self::screen_link( AdminModule::UNIT_ROLES_SLUG, $org, __( 'Open in the Unit roles list', 'rooster-lms' ) ), Kses::admin() );
 		echo '<p class="description">' . esc_html__( 'The people with roles over this unit and every unit below it: managers, instructors and reporters.', 'rooster-lms' ) . '</p>';
 		DataTable::display(
 			new StaticTable(
@@ -779,7 +779,7 @@ final class OrgTabs {
 				)
 			)
 		);
-		echo wp_kses( self::role_assign_form( $org, $unit->id ), Kses::admin() );
+		Kses::out( self::role_assign_form( $org, $unit->id ), Kses::admin() );
 	}
 
 	public static function role_assign_form( Org $org, int $unit_id, string $back = '' ): string {
@@ -953,7 +953,7 @@ final class OrgTabs {
 			Card::close();
 			return;
 		}
-		echo wp_kses( self::open( 'rooster_lms_org_job_roles', $org, 'job_roles', '', 'rooster-lms-org-job-roles-form' ) . self::shared_open( $org, 'job_roles' ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_org_job_roles', $org, 'job_roles', '', 'rooster-lms-org-job-roles-form' ) . self::shared_open( $org, 'job_roles' ), Kses::admin() );
 		$kit = Ui::kit_markup();
 		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Job roles', 'rooster-lms' ) . '</legend>' . ( $kit ? '<div class="rooster-admin-checks">' : '<ul class="rooster-lms-checklist">' );
 		foreach ( $roles as $role ) {
@@ -963,7 +963,7 @@ final class OrgTabs {
 			}
 			$archived = $role->is_active() ? '' : ' <span class="rooster-lms-muted">' . esc_html__( '(archived)', 'rooster-lms' ) . '</span>';
 			if ( $kit ) {
-				echo wp_kses( Ui::check( '<input type="checkbox" name="job_roles[]" value="' . (int) $role->id . '"' . checked( $in, true, false ) . ' />', esc_html( $names[ $role->id ] ?? $role->name ) . $archived ), Kses::admin() );
+				Kses::out( Ui::check( '<input type="checkbox" name="job_roles[]" value="' . (int) $role->id . '"' . checked( $in, true, false ) . ' />', esc_html( $names[ $role->id ] ?? $role->name ) . $archived ), Kses::admin() );
 				continue;
 			}
 			printf(
@@ -975,14 +975,14 @@ final class OrgTabs {
 			);
 		}
 		echo ( $kit ? '</div>' : '</ul>' ) . '</fieldset>';
-		echo wp_kses( self::shared_close() . '</form>', Kses::admin() );
+		Kses::out( self::shared_close() . '</form>', Kses::admin() );
 		OrgsPage::footer_submit( __( 'Save job roles', 'rooster-lms' ), 'rooster-lms-org-job-roles-form' );
 		Card::close();
 	}
 
 	private function registration( Org $org ): void {
 		Card::open( OrgsPage::PAGE, 'registration' );
-		echo wp_kses( \RoosterLMS\Blocks\Render\OrgRegistrationFields::editor( $org, NameFields::language(), \RoosterLMS\Blocks\Render\OrgRegistrationFields::ADMIN, OrgHandlers::hidden_fields( 'rooster_lms_org_registration', $org->id, 'registration' ), 'rooster-lms-org-registration-form' ), Kses::admin() );
+		Kses::out( \RoosterLMS\Blocks\Render\OrgRegistrationFields::editor( $org, NameFields::language(), \RoosterLMS\Blocks\Render\OrgRegistrationFields::ADMIN, OrgHandlers::hidden_fields( 'rooster_lms_org_registration', $org->id, 'registration' ), 'rooster-lms-org-registration-form' ), Kses::admin() );
 		OrgsPage::footer_submit( __( 'Save registration fields', 'rooster-lms' ), 'rooster-lms-org-registration-form' );
 		Card::close();
 		\RoosterLMS\Blocks\BlockRegistry::enqueue_view_module( 'org-registration-fields' );
@@ -999,7 +999,7 @@ final class OrgTabs {
 		$labels    = TemplatesPage::names( $instances );
 
 		Card::open( OrgsPage::PAGE, 'programme' );
-		echo wp_kses( self::open( 'rooster_lms_programme_activate', $org, 'programme', '', 'rooster-lms-org-programme-form' ) . self::shared_open( $org, 'programme' ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_programme_activate', $org, 'programme', '', 'rooster-lms-org-programme-form' ) . self::shared_open( $org, 'programme' ), Kses::admin() );
 		$options = '<option value="0">' . esc_html__( 'None (no programme)', 'rooster-lms' ) . '</option>';
 		foreach ( $instances as $template ) {
 			if ( ! $template->is_active() && $org->access_tpl_id !== $template->id ) {
@@ -1017,7 +1017,7 @@ final class OrgTabs {
 				),
 			)
 		);
-		echo wp_kses( self::shared_close() . '</form>', Kses::admin() );
+		Kses::out( self::shared_close() . '</form>', Kses::admin() );
 		OrgsPage::footer_submit( __( 'Save programme', 'rooster-lms' ), 'rooster-lms-org-programme-form' );
 		Card::close();
 
@@ -1072,7 +1072,7 @@ final class OrgTabs {
 		Card::close();
 
 		Card::open( OrgsPage::PAGE, 'add_template' );
-		echo wp_kses( self::open( 'rooster_lms_template_instance_add', $org, 'programme', '', 'rooster-lms-org-add-template-form' ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_template_instance_add', $org, 'programme', '', 'rooster-lms-org-add-template-form' ), Kses::admin() );
 		$copy = '<option value="0">' . esc_html__( 'Nothing (start empty)', 'rooster-lms' ) . '</option>';
 		foreach ( $masters as $master ) {
 			if ( $master->is_active() ) {
@@ -1102,7 +1102,7 @@ final class OrgTabs {
 
 	private function settings( Org $org ): void {
 		Card::open( OrgsPage::PAGE, 'settings' );
-		echo wp_kses( self::open( 'rooster_lms_org_settings', $org, 'settings', '', 'rooster-lms-org-settings-form' ) . self::shared_open( $org, 'settings' ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_org_settings', $org, 'settings', '', 'rooster-lms-org-settings-form' ) . self::shared_open( $org, 'settings' ), Kses::admin() );
 		/* translators: %s: the site's time zone. */
 		$zones = '<option value="">' . esc_html( sprintf( __( 'The site\'s (%s)', 'rooster-lms' ), wp_timezone_string() ) ) . '</option>';
 		foreach ( timezone_identifiers_list() as $zone ) {
@@ -1121,7 +1121,7 @@ final class OrgTabs {
 		$listed  = '<option value=""' . selected( null === $listing, true, false ) . '>' . esc_html( $site ? __( 'The site setting (members see the whole catalogue)', 'rooster-lms' ) : __( 'The site setting (members see their assigned courses)', 'rooster-lms' ) ) . '</option>'
 			. '<option value="1"' . selected( true === $listing, true, false ) . '>' . esc_html__( 'Members see the whole catalogue', 'rooster-lms' ) . '</option>'
 			. '<option value="0"' . selected( false === $listing, true, false ) . '>' . esc_html__( 'Members see only the courses assigned to them', 'rooster-lms' ) . '</option>';
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					\RoosterLMS\UI\Admin\Field::row(
@@ -1159,7 +1159,7 @@ final class OrgTabs {
 			),
 			Kses::admin()
 		);
-		echo wp_kses( self::shared_close() . '</form>', Kses::admin() );
+		Kses::out( self::shared_close() . '</form>', Kses::admin() );
 		OrgsPage::footer_submit( __( 'Save settings', 'rooster-lms' ), 'rooster-lms-org-settings-form' );
 		Card::close();
 	}
@@ -1171,7 +1171,7 @@ final class OrgTabs {
 		$own = self::renders_own_form( $org, $tab );
 		$card = ! $own && null !== \RoosterLMS\Admin\Home\Registry::get( \RoosterLMS\Admin\Home\Registry::card_id( OrgsPage::PAGE, $tab ) );
 		if ( ! $own ) {
-			echo wp_kses( self::open( 'rooster_lms_org_tab_save', $org, $tab, 'rooster-lms-extension-tab' ), Kses::admin() );
+			Kses::out( self::open( 'rooster_lms_org_tab_save', $org, $tab, 'rooster-lms-extension-tab' ), Kses::admin() );
 		}
 		if ( $card ) {
 			Card::open( OrgsPage::PAGE, $tab, array( 'host' => true ) );
@@ -1179,7 +1179,7 @@ final class OrgTabs {
 		do_action( 'rooster_lms_org_admin_tab_' . $tab, $org );
 		if ( $card ) {
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				'<p class="submit">' . Ui::button(
 					__( 'Save changes', 'rooster-lms' ),
 					'primary',
@@ -1193,7 +1193,7 @@ final class OrgTabs {
 			);
 			Card::close();
 		} elseif ( ! $own ) {
-			echo wp_kses(
+			Kses::out(
 				'<p class="submit">' . Ui::button(
 					__( 'Save changes', 'rooster-lms' ),
 					'primary',

@@ -59,7 +59,7 @@ final class GradebookPage {
 				. '<select id="rooster-lms-gradebook-course" name="course" class="rooster-lms-select" required>' . $options . '</select></p>'
 				. Ui::button( __( 'Show the gradebook', 'rooster-lms' ), 'secondary', array( 'type' => 'submit' ) ) . '</form>';
 		Card::open( self::PAGE, 'course' );
-		echo wp_kses( $picker, Kses::admin() );
+		Kses::out( $picker, Kses::admin() );
 		Card::close();
 		if ( $course <= 0 ) {
 			Card::open( self::PAGE, 'grid' );
@@ -68,7 +68,7 @@ final class GradebookPage {
 			Page::close();
 			return;
 		}
-		echo wp_kses( self::grid_html( ( new GradebookTable() )->with_context( array( 'course' => $course ) ), self::PAGE, 'grid', $courses[ $course ] ), Kses::admin() );
+		Kses::out( self::grid_html( ( new GradebookTable() )->with_context( array( 'course' => $course ) ), self::PAGE, 'grid', $courses[ $course ] ), Kses::admin() );
 		Page::close();
 	}
 

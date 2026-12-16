@@ -125,7 +125,7 @@ final class OrgOfferings {
 
 	public static function create_card_form( Org $org, OrgOfferingsTable $table, string $back = '' ): void {
 		$html = self::create_form( $org, $table, $back, 'rooster-lms-offering-add-form' );
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		if ( str_contains( $html, 'id="rooster-lms-offering-add-form"' ) ) {
 			OrgsPage::footer_submit( __( 'Open offering', 'rooster-lms' ), 'rooster-lms-offering-add-form', 'secondary' );
 		}
@@ -225,7 +225,7 @@ final class OrgOfferings {
 					'pin'     => false,
 				)
 			);
-			echo wp_kses( Notices::message_html( 'error', __( 'That offering does not belong to this organisation.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', __( 'That offering does not belong to this organisation.', 'rooster-lms' ) ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -270,7 +270,7 @@ final class OrgOfferings {
 		if ( $roster->found_nothing() ) {
 			Card::empty_state( __( 'Nobody is in this offering yet.', 'rooster-lms' ) );
 		} else {
-			echo wp_kses( $html, Kses::admin() );
+			Kses::out( $html, Kses::admin() );
 			echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $roster->form_id() ) . '" ', AdminPost::form( 'rooster_lms_offering_roster', $org->id, array( 'offering' => $o->id ), 'rooster-lms-offering-roster-form' ) ), Kses::admin() ) . '</form>';
 			$asks = \RoosterLMS\UI\Ui::confirm( __( 'Withdraw the selected learners from this offering? Their progress stays.', 'rooster-lms' ), __( 'Withdraw the selected learners', 'rooster-lms' ), false );
 			OrgsPage::footer_submit(
@@ -282,7 +282,7 @@ final class OrgOfferings {
 					'value' => 'withdraw',
 				) + $asks['attrs']
 			);
-			echo wp_kses( $asks['dialog'] . ' ' . Ui::button( __( 'Export CSV', 'rooster-lms' ), 'secondary', array( 'href' => $csv ) ), Kses::admin() );
+			Kses::out( $asks['dialog'] . ' ' . Ui::button( __( 'Export CSV', 'rooster-lms' ), 'secondary', array( 'href' => $csv ) ), Kses::admin() );
 		}
 		Card::close();
 
@@ -298,8 +298,8 @@ final class OrgOfferings {
 			Card::empty_state( __( 'Nobody else can join: enrol members in the course first.', 'rooster-lms' ) );
 			Card::footer();
 		} else {
-			echo wp_kses( $html, Kses::admin() );
-			echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $candidates->form_id() ) . '" ', AdminPost::form( 'rooster_lms_offering_roster', $org->id, array( 'offering' => $o->id ), 'rooster-lms-offering-add-form' ) ), Kses::admin() );
+			Kses::out( $html, Kses::admin() );
+			Kses::out( str_replace( '<form ', '<form id="' . esc_attr( $candidates->form_id() ) . '" ', AdminPost::form( 'rooster_lms_offering_roster', $org->id, array( 'offering' => $o->id ), 'rooster-lms-offering-add-form' ) ), Kses::admin() );
 			echo wp_kses( '<p>' . Ui::check( '<input type="checkbox" name="move" value="1" />', esc_html__( 'Move learners who are in another open offering of this course here, keeping their progress', 'rooster-lms' ) ) . '</p>', Kses::admin() ) . '</form>';
 			OrgsPage::footer_submit(
 				__( 'Add the selected learners to this offering', 'rooster-lms' ),

@@ -140,10 +140,10 @@ final class AttendancePage {
 					'title' => '' !== $html ? $title : '',
 				)
 			);
-			echo wp_kses( self::notice() . ( '' === $html ? Ui::notice( __( 'This roster is not available to you.', 'rooster-lms' ), 'warning' ) : $html ), Kses::admin() );
+			Kses::out( self::notice() . ( '' === $html ? Ui::notice( __( 'This roster is not available to you.', 'rooster-lms' ), 'warning' ) : $html ), Kses::admin() );
 			if ( '' !== $html ) {
 				Card::footer();
-				echo wp_kses(
+				Kses::out(
 					Ui::button(
 						__( 'Save attendance', 'rooster-lms' ),
 						'primary',
@@ -160,14 +160,14 @@ final class AttendancePage {
 			$s = null === $o ? null : Services::live_session_repo()->get( $o->session_id );
 			if ( '' !== $html && null !== $o && null !== $s && ! $o->is_cancelled() && \RoosterLMS\Attendance\DoorAccess::may_scan( $s, get_current_user_id() ) ) {
 				Card::open( self::PAGE, 'door' );
-				echo wp_kses( \RoosterLMS\Attendance\DoorPage::instructions( $o->id ), Kses::admin() );
+				Kses::out( \RoosterLMS\Attendance\DoorPage::instructions( $o->id ), Kses::admin() );
 				Card::close();
 			}
 			if ( '' !== $html && null !== $s && $s->course_id > 0 && Services::live_visibility()->can_edit_course( $s->course_id, get_current_user_id() ) ) {
-				echo wp_kses( self::rule_card_html( $s->course_id, self::PAGE ), Kses::admin() );
+				Kses::out( self::rule_card_html( $s->course_id, self::PAGE ), Kses::admin() );
 			}
 		} else {
-			echo wp_kses( self::list_html( $course, self::PAGE ), Kses::admin() );
+			Kses::out( self::list_html( $course, self::PAGE ), Kses::admin() );
 		}
 		Page::close();
 	}

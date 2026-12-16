@@ -107,7 +107,7 @@ final class VenuesPage {
 				),
 			)
 		);
-		echo wp_kses( PlanNotice::current( true ), Kses::admin() );
+		Kses::out( PlanNotice::current( true ), Kses::admin() );
 		$counts = StateViews::counts( Db::table( 'venues' ) );
 		$views  = StateViews::table(
 			EditLanguage::keep( self::url() ),
@@ -188,9 +188,9 @@ final class VenuesPage {
 			$open['meta']   = Ui::badge( $venue->is_active() ? __( 'Active', 'rooster-lms' ) : __( 'Archived', 'rooster-lms' ), $venue->is_active() ? 'success' : 'secondary' );
 		}
 		Page::open( self::PAGE, $open );
-		echo wp_kses( PlanNotice::current( true ), Kses::admin() );
+		Kses::out( PlanNotice::current( true ), Kses::admin() );
 		Card::open( self::PAGE, 'details', array( 'pin' => false ) );
-		echo wp_kses( (string) preg_replace( '/^<form\b/', '<form id="rooster-lms-venue-form"', AdminPost::form( self::SAVE, $id ), 1 ) . NameFields::hidden(), Kses::admin() );
+		Kses::out( (string) preg_replace( '/^<form\b/', '<form id="rooster-lms-venue-form"', AdminPost::form( self::SAVE, $id ), 1 ) . NameFields::hidden(), Kses::admin() );
 		$labels = array(
 			'name'     => __( 'Name', 'rooster-lms' ),
 			'address'  => __( 'Address', 'rooster-lms' ),
@@ -234,10 +234,10 @@ final class VenuesPage {
 			}
 			$rows[] = \RoosterLMS\UI\Admin\Field::row( __( 'Shop', 'rooster-lms' ), '<select id="rooster-lms-venue-store" name="store_id">' . $shops . '</select>', __( 'The Rooster One shop this venue is. The shop\'s page lists the events here and the appointments of the people who work here.', 'rooster-lms' ), array( 'for' => 'rooster-lms-venue-store' ) );
 		}
-		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
+		Kses::out( Card::rows_html( $rows ), Kses::admin() );
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				null === $venue ? __( 'Add venue', 'rooster-lms' ) : __( 'Save venue', 'rooster-lms' ),
 				'primary',
@@ -290,7 +290,7 @@ final class VenuesPage {
 		if ( array() !== $posts ) {
 			update_post_cache( $posts );
 		}
-		echo wp_kses( self::section_html( __( 'Courses', 'rooster-lms' ), 'rooster-lms-venue-uses-courses' ), Kses::admin() );
+		Kses::out( self::section_html( __( 'Courses', 'rooster-lms' ), 'rooster-lms-venue-uses-courses' ), Kses::admin() );
 		if ( array() === $courses ) {
 			Card::empty_state( __( 'No course is held at this venue.', 'rooster-lms' ), __( 'Choose the venue in a course\'s Schedule box.', 'rooster-lms' ) );
 		} else {
@@ -326,7 +326,7 @@ final class VenuesPage {
 		);
 		$more     = count( $sessions ) > self::USES_LIMIT;
 		$sessions = array_slice( $sessions, 0, self::USES_LIMIT );
-		echo wp_kses( self::section_html( __( 'Live sessions', 'rooster-lms' ), 'rooster-lms-venue-uses-sessions' ), Kses::admin() );
+		Kses::out( self::section_html( __( 'Live sessions', 'rooster-lms' ), 'rooster-lms-venue-uses-sessions' ), Kses::admin() );
 		if ( array() === $sessions ) {
 			Card::empty_state( __( 'No active live session takes place at this venue.', 'rooster-lms' ), __( 'Choose the venue in a live session\'s form.', 'rooster-lms' ) );
 			Card::close();

@@ -107,10 +107,10 @@ final class ERoomPage {
 			)
 		);
 		if ( Request::flag( 'saved' ) ) {
-			echo wp_kses( Ui::notice( __( 'The choices were saved. The preview below follows them.', 'rooster-lms' ), 'success' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'The choices were saved. The preview below follows them.', 'rooster-lms' ), 'success' ), Kses::admin() );
 		}
 		if ( null !== Services::imports()->completed( ERoomSource::ID ) ) {
-			echo wp_kses( Ui::notice( self::deactivate_sentence( ERoomSource::remaining() ), 'info' ), Kses::admin() );
+			Kses::out( Ui::notice( self::deactivate_sentence( ERoomSource::remaining() ), 'info' ), Kses::admin() );
 		}
 		if ( $board ) {
 			\Rooster\Admin\Board::start( 'rooster-lms/eroom-import' );
@@ -135,7 +135,7 @@ final class ERoomPage {
 		} elseif ( $copy ) {
 			ProviderAdmin::eroom_copy_form();
 		} else {
-			echo wp_kses( Ui::notice( __( 'eRoom\'s Zoom credentials can be copied to Rooster by a user who manages Rooster\'s settings (Live sessions → Settings).', 'rooster-lms' ), 'info' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'eRoom\'s Zoom credentials can be copied to Rooster by a user who manages Rooster\'s settings (Live sessions → Settings).', 'rooster-lms' ), 'info' ), Kses::admin() );
 		}
 		Card::footer();
 		Card::note( __( 'eRoom\'s meetings and webinars become Rooster live sessions that keep their existing Zoom, Google Meet or Microsoft Teams meetings: nothing is created, changed or deleted at Zoom, Google or Microsoft, and eRoom\'s own data stays as it is. Sessions eRoom already shows in Rooster are converted in place. Back up the database, check the preview, then start; both steps can be undone on the Import screen.', 'rooster-lms' ) );
@@ -163,8 +163,8 @@ final class ERoomPage {
 			);
 		}
 		Card::open( self::PAGE, 'choices' );
-		echo wp_kses( self::form_open( 'rooster_lms_eroom_save' ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( self::form_open( 'rooster_lms_eroom_save' ), Kses::admin() );
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row(
@@ -206,7 +206,7 @@ final class ERoomPage {
 					. ( 'placed' === $row['place'] ? esc_html__( 'Keeps its lesson', 'rooster-lms' ) : $this->choice( $post, (string) ( $config['places'][ $post ] ?? 'auto' ), $targets ) )
 					. '</td></tr>';
 			}
-			echo wp_kses(
+			Kses::out(
 				DataTable::bare(
 					array(
 						__( 'Meeting', 'rooster-lms' ),
@@ -224,7 +224,7 @@ final class ERoomPage {
 		}
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::submit( __( 'Save the choices', 'rooster-lms' ), 'rooster_lms_eroom_save' ), Kses::admin() );
+		Kses::out( self::submit( __( 'Save the choices', 'rooster-lms' ), 'rooster_lms_eroom_save' ), Kses::admin() );
 		Card::close();
 	}
 
@@ -325,21 +325,21 @@ final class ERoomPage {
 		$start = null !== $preview && array() === $preview->blocking;
 		Card::open( self::PAGE, 'preview' );
 		if ( $start ) {
-			echo wp_kses( self::form_open( 'rooster_lms_eroom_start' ) . '</form>', Kses::admin() );
+			Kses::out( self::form_open( 'rooster_lms_eroom_start' ) . '</form>', Kses::admin() );
 		}
 		if ( null === $preview ) {
 			Card::empty_state( __( 'The preview could not be made: see the message above.', 'rooster-lms' ) );
 			Card::close();
 			return;
 		}
-		echo wp_kses( \RoosterLMS\Admin\ImportPage::preview_html( $preview ), Kses::admin() );
+		Kses::out( \RoosterLMS\Admin\ImportPage::preview_html( $preview ), Kses::admin() );
 		if ( ! $start ) {
-			echo wp_kses( Ui::notice( __( 'The import cannot start yet:', 'rooster-lms' ) . ' ' . implode( ', ', array_column( $preview->blocking, 'check' ) ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'The import cannot start yet:', 'rooster-lms' ) . ' ' . implode( ', ', array_column( $preview->blocking, 'check' ) ), 'destructive' ), Kses::admin() );
 			Card::close();
 			return;
 		}
 		Card::footer();
-		echo wp_kses( self::submit( __( 'Start the import', 'rooster-lms' ), 'rooster_lms_eroom_start' ), Kses::admin() );
+		Kses::out( self::submit( __( 'Start the import', 'rooster-lms' ), 'rooster_lms_eroom_start' ), Kses::admin() );
 		Card::close();
 	}
 
@@ -349,7 +349,7 @@ final class ERoomPage {
 		$start   = null !== $preview && array() === $preview->blocking && array() !== $rows;
 		Card::open( self::PAGE, 'pages' );
 		if ( $start ) {
-			echo wp_kses( self::form_open( 'rooster_lms_eroom_pages' ) . '</form>', Kses::admin() );
+			Kses::out( self::form_open( 'rooster_lms_eroom_pages' ) . '</form>', Kses::admin() );
 		}
 		if ( null !== $preview ) {
 			if ( array() === $rows ) {
@@ -360,7 +360,7 @@ final class ERoomPage {
 					$post  = (int) $row['post'];
 					$body .= '<tr><td>#' . esc_html( (string) $post ) . ' ' . esc_html( get_the_title( $post ) ) . ' <span class="description">(' . esc_html( (string) $row['type'] . ', ' . (string) $row['status'] ) . ')</span></td><td>' . esc_html( (string) $row['replaced'] ) . '</td><td>' . esc_html( (string) $row['widgets'] ) . '</td><td>' . esc_html( (string) $row['kept'] ) . '</td><td>' . esc_html( (string) $row['wpbakery'] ) . '</td></tr>';
 				}
-				echo wp_kses(
+				Kses::out(
 					DataTable::bare(
 						array(
 							__( 'Page', 'rooster-lms' ),
@@ -378,7 +378,7 @@ final class ERoomPage {
 		}
 		Card::footer();
 		if ( $start ) {
-			echo wp_kses( self::submit( __( 'Replace them in the pages', 'rooster-lms' ), 'rooster_lms_eroom_pages' ), Kses::admin() );
+			Kses::out( self::submit( __( 'Replace them in the pages', 'rooster-lms' ), 'rooster_lms_eroom_pages' ), Kses::admin() );
 		} elseif ( null !== $preview && array() !== $preview->blocking ) {
 			Card::note( __( 'Import the meetings first.', 'rooster-lms' ) );
 		}

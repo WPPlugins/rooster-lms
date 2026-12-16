@@ -60,7 +60,7 @@ final class SurveyWizard {
 		$state = self::state();
 		$asked = Request::key( 'step' );
 		$step  = 0 === $state['category'] || 'programme' === $asked ? 1 : ( 'review' === $asked ? 3 : 2 );
-		echo wp_kses( self::steps( $step ), Kses::admin() );
+		Kses::out( self::steps( $step ), Kses::admin() );
 		if ( 1 === $step ) {
 			self::render_programme( $state );
 		} elseif ( 2 === $step ) {
@@ -205,7 +205,7 @@ final class SurveyWizard {
 		}
 		echo '<form method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '">' . wp_kses( AdminPost::hidden_get( AdminModule::FEEDBACK_FORMS_SLUG, array( 'action' => self::ACTION ) ), Kses::admin() );
 		Card::open( FeedbackFormsPage::PAGE, 'wizard', array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row(
@@ -219,7 +219,7 @@ final class SurveyWizard {
 			Kses::admin()
 		);
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Next', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Next', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 	}
@@ -315,9 +315,9 @@ final class SurveyWizard {
 			Kses::admin()
 		);
 		Card::open( FeedbackFormsPage::PAGE, 'wizard', array( 'pin' => false ) );
-		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
+		Kses::out( Card::rows_html( $rows ), Kses::admin() );
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Review', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Review', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 	}
@@ -359,7 +359,7 @@ final class SurveyWizard {
 			'org'      => $state['org'],
 			'privacy'  => $state['privacy']->slug(),
 		) + array_filter( $state['choices'] );
-		echo wp_kses( AdminPost::form( self::POST_ACTION, 0, $extra, 'rooster-lms-survey-wizard' ), Kses::admin() );
+		Kses::out( AdminPost::form( self::POST_ACTION, 0, $extra, 'rooster-lms-survey-wizard' ), Kses::admin() );
 		Card::open( FeedbackFormsPage::PAGE, 'wizard', array( 'pin' => false ) );
 		$who  = 0 === $state['org'] ? __( 'Every organisation', 'rooster-lms' ) : (string) ( Services::org_repo()->names( array( $state['org'] ), \RoosterLMS\I18n\Names::display_language() )[ $state['org'] ] ?? '#' . $state['org'] );
 		$body = '' === $items
@@ -375,9 +375,9 @@ final class SurveyWizard {
 		if ( $new ) {
 			$body .= '<p>' . Ui::check( '<input type="checkbox" name="publish" value="1" checked="checked" />', esc_html__( 'Publish the new questionnaires now (otherwise they stay drafts, not asked until you publish them)', 'rooster-lms' ) ) . '</p>';
 		}
-		echo wp_kses( '<div class="rooster-lms-wizard-review">' . $body . '</div>', Kses::admin() );
+		Kses::out( '<div class="rooster-lms-wizard-review">' . $body . '</div>', Kses::admin() );
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button( __( 'Back', 'rooster-lms' ), 'outline', array( 'href' => $back ) )
 				. ( $any ? ' ' . Ui::button( __( 'Create the surveys', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ) : '' ),
 			Kses::admin()

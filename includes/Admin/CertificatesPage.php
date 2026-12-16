@@ -65,7 +65,7 @@ final class CertificatesPage {
 			DataTable::display( ( new CertificatesTable() )->with_context( array( 'kind' => CertificatesTable::KIND_EVENTS ) ) );
 			Card::close();
 			Card::open( self::PAGE, 'events_verify' );
-			echo wp_kses( self::verify_html(), Kses::admin() );
+			Kses::out( self::verify_html(), Kses::admin() );
 			Card::close();
 			Page::close();
 			return;
@@ -74,13 +74,13 @@ final class CertificatesPage {
 		$run    = $run_id > 0 ? Services::runs()->get( $run_id ) : null;
 		if ( $run instanceof Run && str_starts_with( $run->kind, 'certificates:' ) ) {
 			Card::open( self::PAGE, 'run', array( 'pin' => false ) );
-			echo wp_kses( RunView::html( $run, AdminModule::CERTIFICATES_SLUG, array( 'course' => $course ) ), Kses::admin() );
+			Kses::out( RunView::html( $run, AdminModule::CERTIFICATES_SLUG, array( 'course' => $course ) ), Kses::admin() );
 			Card::close();
 		}
 		if ( $course > 0 && null !== Services::course_repo()->get( $course ) ) {
 			Card::open( self::PAGE, 'backfill', array( 'pin' => false ) );
-			echo wp_kses( AdminPost::form( 'rooster_lms_certificates_backfill', $course, array(), 'rooster-lms-inline-form' ), Kses::admin() );
-			echo wp_kses(
+			Kses::out( AdminPost::form( 'rooster_lms_certificates_backfill', $course, array(), 'rooster-lms-inline-form' ), Kses::admin() );
+			Kses::out(
 				Ui::button(
 					__( 'Issue missing certificates', 'rooster-lms' ),
 					'secondary',
@@ -99,7 +99,7 @@ final class CertificatesPage {
 		DataTable::display( ( new CertificatesTable() )->with_context( array( 'kind' => CertificatesTable::KIND_COURSES ) ) );
 		Card::close();
 		Card::open( self::PAGE, 'verify' );
-		echo wp_kses( self::verify_html(), Kses::admin() );
+		Kses::out( self::verify_html(), Kses::admin() );
 		Card::close();
 		Page::close();
 	}

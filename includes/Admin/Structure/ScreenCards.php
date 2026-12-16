@@ -84,7 +84,7 @@ final class ScreenCards {
 		$orgs = Pickers::org_options( true );
 		Card::open( $page, $card, array( 'pin' => false ) );
 		if ( '' !== $notice ) {
-			echo wp_kses( $notice, Kses::admin() );
+			Kses::out( $notice, Kses::admin() );
 		}
 		if ( array() === $orgs ) {
 			// phpcs:ignore WordPress.WP.Capabilities.Unknown -- Rooster site capability (Core\Capabilities::SITE).
@@ -118,9 +118,9 @@ final class ScreenCards {
 				)
 			)
 			. '</form>';
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Continue', 'rooster-lms' ),
 				'primary',

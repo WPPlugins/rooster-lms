@@ -57,7 +57,7 @@ final class OrgPlanTab {
 		if ( ! $org instanceof Org ) {
 			return;
 		}
-		echo wp_kses( self::html( $org ), Kses::admin() );
+		Kses::out( self::html( $org ), Kses::admin() );
 	}
 
 	public static function html( Org $org ): string {

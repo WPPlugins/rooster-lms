@@ -218,7 +218,7 @@ final class CohortsPage {
 			)
 		);
 		if ( ! $c->is_active() ) {
-			echo wp_kses( Ui::notice( __( 'This cohort is archived: new attempts ignore it; its results not published yet are still released at its end.', 'rooster-lms' ), 'info' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'This cohort is archived: new attempts ignore it; its results not published yet are still released at its end.', 'rooster-lms' ), 'info' ), Kses::admin() );
 		}
 
 		Card::open( self::PAGE, 'details', array( 'pin' => false ) );
@@ -232,7 +232,7 @@ final class CohortsPage {
 				'rooster-lms-cohort-archive-form'
 			);
 		} else {
-			echo wp_kses( '<p>' . Ui::button( __( 'Restore', 'rooster-lms' ), 'secondary', array( 'href' => RowActions::url( 'rooster_lms_cohort_restore', $c->id ) ) ) . '</p>', Kses::admin() );
+			Kses::out( '<p>' . Ui::button( __( 'Restore', 'rooster-lms' ), 'secondary', array( 'href' => RowActions::url( 'rooster_lms_cohort_restore', $c->id ) ) ) . '</p>', Kses::admin() );
 		}
 		Card::close();
 		Page::close();

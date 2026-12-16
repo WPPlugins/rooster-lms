@@ -31,7 +31,7 @@ final class Panel {
 		if ( '' !== $html ) {
 			$html .= '<p class="rooster-lms-invitations__all"><a href="' . esc_url( \RoosterLMS\Admin\Invitations\InvitationsTab::course_url( $course_id, 'all' ) ) . '">' . esc_html__( 'All invitations', 'rooster-lms' ) . '</a></p>';
 		}
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 	}
 
 	public static function enqueue(): void {

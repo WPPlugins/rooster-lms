@@ -63,6 +63,6 @@ final class ProviderFields {
 				array( 'for' => $id . '-studio' )
 			);
 		}
-		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
+		Kses::out( Card::rows_html( $rows ), Kses::admin() );
 	}
 }

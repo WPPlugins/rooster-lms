@@ -233,7 +233,7 @@ final class CertificateTemplateCoursesBox {
 		$titles  = Services::posts()->titles( ObjectType::COURSE, array_map( static fn( Course $c ): int => $c->id, array_merge( $using, $choices ) ), Switcher::current() );
 
 		echo '<div class="rooster-lms rooster-lms-tpl-courses" data-courses="' . esc_attr( (string) count( $using ) ) . '">';
-		echo wp_kses( self::result_html( (int) $post->ID ), Kses::admin() );
+		Kses::out( self::result_html( (int) $post->ID ), Kses::admin() );
 		wp_nonce_field( self::nonce_action( (int) $post->ID ), self::NONCE_FIELD, false );
 		$this->render_list( $using, $titles );
 		echo '<h4 class="rooster-lms-tpl-courses__add-title">' . esc_html__( 'Use for a course…', 'rooster-lms' ) . '</h4>';

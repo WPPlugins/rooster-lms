@@ -228,7 +228,7 @@ final class ContentsPage {
 	private function import_card(): void {
 		Card::open( self::PAGE, 'import' );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" enctype="multipart/form-data" class="rooster-lms-h5p-package" id="rooster-lms-h5p-package-form">';
-		echo wp_kses( AdminPost::fields( self::PACKAGE, 0 ), Kses::admin() );
+		Kses::out( AdminPost::fields( self::PACKAGE, 0 ), Kses::admin() );
 		Upload::field(
 			'package',
 			array(
@@ -239,7 +239,7 @@ final class ContentsPage {
 				'required' => true,
 			)
 		);
-		echo wp_kses(
+		Kses::out(
 			Ui::guidance(
 				sprintf(
 					/* translators: %s: language code. */
@@ -252,7 +252,7 @@ final class ContentsPage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Upload the package', 'rooster-lms' ),
 				'primary',
@@ -264,7 +264,7 @@ final class ContentsPage {
 			Kses::admin()
 		);
 		if ( current_user_can( SettingsCards::CAP ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Rooster site capability (Core\Capabilities::SITE).
-			echo wp_kses( '<p class="' . ( Ui::kit_markup() ? 'rooster-admin-card__note' : 'rooster-lms-card__note' ) . '">' . esc_html__( 'The contents of the official H5P plugin are brought over from Settings → Integrations.', 'rooster-lms' ) . ' <a href="' . esc_url( SettingsCards::url() ) . '">' . esc_html__( 'Open Integrations', 'rooster-lms' ) . '</a></p>', Kses::admin() );
+			Kses::out( '<p class="' . ( Ui::kit_markup() ? 'rooster-admin-card__note' : 'rooster-lms-card__note' ) . '">' . esc_html__( 'The contents of the official H5P plugin are brought over from Settings → Integrations.', 'rooster-lms' ) . ' <a href="' . esc_url( SettingsCards::url() ) . '">' . esc_html__( 'Open Integrations', 'rooster-lms' ) . '</a></p>', Kses::admin() );
 		}
 		Card::close();
 	}

@@ -97,14 +97,14 @@ final class GradingPage {
 			)
 		);
 		Card::open( self::PAGE, 'review', array( 'host' => true ) );
-		echo wp_kses( Services::review()->attempt( $attempt, Names::display_language(), ReviewMode::FULL, true ), Kses::admin() );
+		Kses::out( Services::review()->attempt( $attempt, Names::display_language(), ReviewMode::FULL, true ), Kses::admin() );
 		Card::close();
 		$essays = self::essays( $attempt, Names::display_language() );
 		if ( array() === $essays || ! in_array( $attempt->status, array( AttemptStatus::NEEDS_REVIEW, AttemptStatus::GRADED ), true ) ) {
 			Page::close();
 			return;
 		}
-		echo wp_kses( AdminPost::form( 'rooster_lms_grade_attempt', $attempt->id, array(), 'rooster-lms-grading-form' ), Kses::admin() );
+		Kses::out( AdminPost::form( 'rooster_lms_grade_attempt', $attempt->id, array(), 'rooster-lms-grading-form' ), Kses::admin() );
 		Card::open( self::PAGE, 'essays' );
 		foreach ( $essays as $n => $essay ) {
 			$qid = $essay['question_id'];
@@ -156,7 +156,7 @@ final class GradingPage {
 			echo '</fieldset>';
 		}
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Save the grades', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Save the grades', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 		Page::close();

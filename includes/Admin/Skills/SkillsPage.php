@@ -149,11 +149,11 @@ final class SkillsPage {
 				)
 			);
 		} else {
-			echo wp_kses( self::tree_html( $items ), Kses::admin() );
+			Kses::out( self::tree_html( $items ), Kses::admin() );
 			TreeTable::print_scripts();
 		}
 		Card::close();
-		echo wp_kses( self::dialogs( $items ), Kses::admin() );
+		Kses::out( self::dialogs( $items ), Kses::admin() );
 	}
 
 	public static function tree_html( array $items ): string {
@@ -359,12 +359,12 @@ final class SkillsPage {
 				$select .= '</select>';
 				$body   .= '<tr><th scope="row">' . esc_html( (string) $row['name'] ) . '</th><td>' . esc_html( Format::number( (int) $row['questions'] ) ) . '</td><td>' . $select . '</td></tr>';
 			}
-			echo wp_kses( DataTable::bare( array( __( 'Question category', 'rooster-lms' ), __( 'Questions', 'rooster-lms' ), __( 'Default skill', 'rooster-lms' ) ), $body, 'rooster-lms-skills__categories', __( 'The default skill of each question category', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( DataTable::bare( array( __( 'Question category', 'rooster-lms' ), __( 'Questions', 'rooster-lms' ), __( 'Default skill', 'rooster-lms' ) ), $body, 'rooster-lms-skills__categories', __( 'The default skill of each question category', 'rooster-lms' ) ), Kses::admin() );
 		}
 		Card::close();
 		Card::open( self::PAGE, 'from_categories' );
-		echo wp_kses( Ui::guidance( __( 'Makes one top-level skill for each active question category that has no default skill yet, named after it, and makes it the category\'s default skill. Undo takes back what nothing else uses since.', 'rooster-lms' ), array( 'question' => __( 'What does it create?', 'rooster-lms' ) ) ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( Ui::guidance( __( 'Makes one top-level skill for each active question category that has no default skill yet, named after it, and makes it the category\'s default skill. Undo takes back what nothing else uses since.', 'rooster-lms' ), array( 'question' => __( 'What does it create?', 'rooster-lms' ) ) ), Kses::admin() );
+		Kses::out(
 			Ui::button(
 				__( 'Create skills from my question categories', 'rooster-lms' ),
 				'primary',
@@ -383,7 +383,7 @@ final class SkillsPage {
 
 	private function render_import(): void {
 		Card::open( self::PAGE, 'export' );
-		echo wp_kses(
+		Kses::out(
 			Ui::guidance(
 				sprintf(
 					/* translators: %s: the CSV file's columns. */
@@ -394,7 +394,7 @@ final class SkillsPage {
 			),
 			Kses::admin()
 		);
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Download the skills (CSV)', 'rooster-lms' ),
 				'secondary',
@@ -408,7 +408,7 @@ final class SkillsPage {
 		Card::close();
 		Card::open( self::PAGE, 'import' );
 		echo '<form class="rooster-lms-skills__import" id="rooster-lms-skills-import-form" data-rl-skills-import enctype="multipart/form-data">';
-		echo wp_kses(
+		Kses::out(
 			Ui::field(
 				__( 'CSV file', 'rooster-lms' ),
 				'<input type="file" id="rooster-lms-skills-file" name="file" accept=".csv,text/csv" required />',
@@ -421,7 +421,7 @@ final class SkillsPage {
 		);
 		echo '</form><div class="rooster-lms-skills__result" role="status" aria-live="polite" data-rl-skills-import-result></div>';
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button(
 				__( 'Import', 'rooster-lms' ),
 				'primary',

@@ -84,15 +84,15 @@ if ( $rooster_lms_sheet ) {
 	<?php if ( $rooster_lms_design->veil_strength > 0 ) : ?>
 	<div class="rooster-lms-certificate-page__veil" aria-hidden="true"></div>
 	<?php endif; ?>
-	<?php echo wp_kses( (string) ( $rooster_lms_page['elements'] ?? '' ), \RoosterLMS\UI\Kses::front() ); ?>
-	<div class="rooster-lms-certificate-page__body"><?php echo wp_kses( (string) ( $rooster_lms_page['body'] ?? '' ), \RoosterLMS\UI\Kses::front() ); ?></div>
+	<?php \RoosterLMS\UI\Kses::out( (string) ( $rooster_lms_page['elements'] ?? '' ), \RoosterLMS\UI\Kses::front() ); ?>
+	<div class="rooster-lms-certificate-page__body"><?php \RoosterLMS\UI\Kses::out( (string) ( $rooster_lms_page['body'] ?? '' ), \RoosterLMS\UI\Kses::front() ); ?></div>
 </main>
 	<?php if ( 'print' === $rooster_lms_mode ) : ?>
 		<?php wp_print_inline_script_tag( 'document.querySelector("[data-rl-print]").addEventListener("click",function(){window.print();});' ); ?>
 	<?php endif; ?>
 <?php else : ?>
 <main class="rooster-lms-certificate-page__card">
-	<?php echo wp_kses( (string) ( $rooster_lms_page['body'] ?? '' ), \RoosterLMS\UI\Kses::front() ); ?>
+	<?php \RoosterLMS\UI\Kses::out( (string) ( $rooster_lms_page['body'] ?? '' ), \RoosterLMS\UI\Kses::front() ); ?>
 </main>
 <?php endif; ?>
 </body>

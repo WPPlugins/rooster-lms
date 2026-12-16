@@ -71,7 +71,7 @@ final class OrgWizardLinks {
 		if ( HomePage::SLUG !== Request::page() || ! current_user_can( AdminModule::ORGS_CAP ) || self::site_has_orgs() ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Rooster site capability (Core\Capabilities::SITE).
 			return;
 		}
-		echo wp_kses( str_replace( ' inline', '', self::no_orgs_html() ), Kses::admin() );
+		Kses::out( str_replace( ' inline', '', self::no_orgs_html() ), Kses::admin() );
 	}
 
 	public static function after_import_html( array $totals ): string {

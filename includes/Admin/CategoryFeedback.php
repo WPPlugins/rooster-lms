@@ -30,7 +30,7 @@ final class CategoryFeedback {
 		if ( null === $category || ! $category->is_active() || CategoryTaxonomy::COURSE !== $category->taxonomy ) {
 			return;
 		}
-		echo wp_kses( self::html( $category->id ), Kses::admin() );
+		Kses::out( self::html( $category->id ), Kses::admin() );
 	}
 
 	public static function html( int $category_id ): string {

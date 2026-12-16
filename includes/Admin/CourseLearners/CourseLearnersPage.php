@@ -168,7 +168,7 @@ final class CourseLearnersPage {
 		$course_id = Request::int( 'course' );
 		if ( $course_id <= 0 ) {
 			self::enqueue();
-			echo wp_kses( self::choose_html(), Kses::admin() );
+			Kses::out( self::choose_html(), Kses::admin() );
 			return;
 		}
 		$course = Services::course_repo()->get( $course_id );
@@ -225,7 +225,7 @@ final class CourseLearnersPage {
 	private static function page( int $course_id ): void {
 		list( $opts, $body ) = self::parts( $course_id );
 		Page::open( self::PAGE, $opts );
-		echo wp_kses( $body, Kses::admin() );
+		Kses::out( $body, Kses::admin() );
 		Page::close();
 	}
 

@@ -177,7 +177,7 @@ final class TemplatesPage {
 				);
 			}
 			Card::open( self::PAGE, 'masters', array( 'flush' => true ) );
-			echo wp_kses( $forms, Kses::admin() );
+			Kses::out( $forms, Kses::admin() );
 			DataTable::display(
 				( new StaticTable(
 					'admin.masters',
@@ -461,8 +461,8 @@ final class TemplatesPage {
 		$sticky = Ui::kit_markup();
 		$form   = 'rooster-lms-grid-form-' . $template->id;
 		$save   = Ui::button( __( 'Save changes', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) + ( $sticky ? array( 'form' => $form ) : array() ) );
-		echo wp_kses( str_replace( '<form ', '<form id="' . esc_attr( $form ) . '" ', AdminPost::form( 'rooster_lms_template_rules', $template->id, $fields, 'rooster-lms-grid-form' ) ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( str_replace( '<form ', '<form id="' . esc_attr( $form ) . '" ', AdminPost::form( 'rooster_lms_template_rules', $template->id, $fields, 'rooster-lms-grid-form' ) ), Kses::admin() );
+		Kses::out(
 			AccessMatrix::render(
 				$data,
 				array(
@@ -476,7 +476,7 @@ final class TemplatesPage {
 		echo '</form>';
 		if ( $sticky ) {
 			Card::footer( array( 'sticky' => true ) );
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Discard', 'rooster-lms' ),
 					'outline',

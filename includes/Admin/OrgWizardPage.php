@@ -194,7 +194,7 @@ final class OrgWizardPage {
 	private string $lead = '';
 
 	private function lead(): void {
-		echo wp_kses( $this->lead, Kses::admin() );
+		Kses::out( $this->lead, Kses::admin() );
 		$this->lead = '';
 	}
 
@@ -302,7 +302,7 @@ final class OrgWizardPage {
 				. '<span class="rooster-lms-ow-choice__text">' . esc_html( $choice[1] ) . '</span></span></a></li>';
 		}
 		$html .= '</ul>';
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		Card::close();
 		if ( WizardRequest::PATH_INHERIT === $state['path'] ) {
 			$this->panel_existing( $state );
@@ -359,7 +359,7 @@ final class OrgWizardPage {
 				)
 			);
 		}
-		echo wp_kses( self::pick_form( $state, 'orgs' ), Kses::admin() );
+		Kses::out( self::pick_form( $state, 'orgs' ), Kses::admin() );
 		DataTable::display(
 			new StaticTable(
 				'admin.org-wizard-existing',
@@ -380,7 +380,7 @@ final class OrgWizardPage {
 			)
 		);
 		Card::footer();
-		echo wp_kses( self::buttons( $state, 1, self::PICK_FORM ), Kses::admin() );
+		Kses::out( self::buttons( $state, 1, self::PICK_FORM ), Kses::admin() );
 		Card::close();
 	}
 
@@ -425,7 +425,7 @@ final class OrgWizardPage {
 				)
 			);
 		}
-		echo wp_kses( self::pick_form( $state, 'cats' ), Kses::admin() );
+		Kses::out( self::pick_form( $state, 'cats' ), Kses::admin() );
 		DataTable::display(
 			new StaticTable(
 				'admin.org-wizard-categories',
@@ -446,7 +446,7 @@ final class OrgWizardPage {
 			)
 		);
 		Card::footer();
-		echo wp_kses( self::buttons( $state, 1, self::PICK_FORM ), Kses::admin() );
+		Kses::out( self::buttons( $state, 1, self::PICK_FORM ), Kses::admin() );
 		Card::close();
 	}
 
@@ -475,9 +475,9 @@ final class OrgWizardPage {
 				),
 			)
 		);
-		echo wp_kses( str_replace( '<form ', '<form id="rooster-lms-ow-names-form" ', $html ) . '</form>', Kses::admin() );
+		Kses::out( str_replace( '<form ', '<form id="rooster-lms-ow-names-form" ', $html ) . '</form>', Kses::admin() );
 		Card::footer();
-		echo wp_kses( self::buttons( $state, 1, 'rooster-lms-ow-names-form' ), Kses::admin() );
+		Kses::out( self::buttons( $state, 1, 'rooster-lms-ow-names-form' ), Kses::admin() );
 		Card::close();
 	}
 
@@ -579,14 +579,14 @@ final class OrgWizardPage {
 		try {
 			$preview = $this->source->preview( $req, AdminPost::actor() );
 		} catch ( DomainError $e ) {
-			echo wp_kses( Ui::notice( OrgWizardTexts::error( OrgWizardTexts::error_key( $e ) ), 'destructive' ), Kses::admin() );
-			echo wp_kses( '<p class="submit">' . Ui::button( __( 'Back', 'rooster-lms' ), 'outline', array( 'href' => OrgWizardLinks::url( self::args( $state, array( 'step' => 2 ) ) ) ) ) . '</p>', Kses::admin() );
+			Kses::out( Ui::notice( OrgWizardTexts::error( OrgWizardTexts::error_key( $e ) ), 'destructive' ), Kses::admin() );
+			Kses::out( '<p class="submit">' . Ui::button( __( 'Back', 'rooster-lms' ), 'outline', array( 'href' => OrgWizardLinks::url( self::args( $state, array( 'step' => 2 ) ) ) ) ) . '</p>', Kses::admin() );
 			Card::close();
 			return;
 		}
 		$totals = (array) ( $preview['totals'] ?? array() );
 		$orgs   = array_values( array_filter( (array) ( $preview['orgs'] ?? array() ), 'is_array' ) );
-		echo wp_kses( self::stats_html( $totals ), Kses::admin() );
+		Kses::out( self::stats_html( $totals ), Kses::admin() );
 		if ( '' !== $req->kind ) {
 			/* translators: %s: the type the organisations get, e.g. "Patient association". */
 			echo '<p class="rooster-lms-ow-kind">' . esc_html( sprintf( __( 'Type of these organisations: %s', 'rooster-lms' ), $req->kind ) ) . '</p>';
@@ -601,7 +601,7 @@ final class OrgWizardPage {
 				}
 			}
 			$this->orgs_table( 'admin.org-wizard-preview', $orgs, __( 'What the run will do', 'rooster-lms' ), false, OrgWizardLinks::url( self::args( $state, array( 'step' => 3 ) ) ) );
-			echo wp_kses( self::findings_html( (array) ( $preview['findings'] ?? array() ), $names ), Kses::admin() );
+			Kses::out( self::findings_html( (array) ( $preview['findings'] ?? array() ), $names ), Kses::admin() );
 		}
 		Card::footer();
 		$html = '';
@@ -627,7 +627,7 @@ final class OrgWizardPage {
 		}
 		$html .= Ui::button( __( 'Back', 'rooster-lms' ), 'outline', array( 'href' => OrgWizardLinks::url( self::args( $state, array( 'step' => 2 ) ) ) ) );
 		$html .= array() !== $orgs ? '</form>' : '';
-		echo wp_kses( '<div class="rooster-lms-ow-buttons">' . $html . '</div>', Kses::admin() );
+		Kses::out( '<div class="rooster-lms-ow-buttons">' . $html . '</div>', Kses::admin() );
 		Card::note( __( 'The run works in the background and sends no e-mails. Organisations nobody changed afterwards can be undone.', 'rooster-lms' ) );
 		Card::close();
 	}
@@ -742,7 +742,7 @@ final class OrgWizardPage {
 				)
 			);
 			$this->lead();
-			echo wp_kses( RunView::html( $run, AdminModule::ORGS_SLUG ), Kses::admin() );
+			Kses::out( RunView::html( $run, AdminModule::ORGS_SLUG ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -755,7 +755,7 @@ final class OrgWizardPage {
 		} catch ( DomainError $e ) {
 			Card::open( self::PAGE, 'wizard_result', array( 'pin' => false ) );
 			$this->lead();
-			echo wp_kses( Ui::notice( OrgWizardTexts::error( OrgWizardTexts::error_key( $e ) ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( OrgWizardTexts::error( OrgWizardTexts::error_key( $e ) ), 'destructive' ), Kses::admin() );
 			Card::close();
 			return;
 		}
@@ -776,7 +776,7 @@ final class OrgWizardPage {
 		$wizard = $shown->id === $result_id ? $shown : Services::runs()->get( $result_id );
 		$errors = null !== $wizard && $wizard->ended_with_errors() ? $wizard->errors() : 0;
 		if ( ! empty( $result['undone'] ) ) {
-			echo wp_kses( Ui::notice( __( 'This run was undone.', 'rooster-lms' ), 'info' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'This run was undone.', 'rooster-lms' ), 'info' ), Kses::admin() );
 		} elseif ( RunStatus::DONE === $status || $errors > 0 ) {
 			$new      = (int) ( $totals['orgs_new'] ?? 0 );
 			$existing = (int) ( $totals['orgs_existing'] ?? 0 );
@@ -795,18 +795,18 @@ final class OrgWizardPage {
 					Format::number( $errors )
 				);
 			}
-			echo wp_kses( Ui::notice( $text, $errors > 0 ? 'warning' : 'success' ), Kses::admin() );
+			Kses::out( Ui::notice( $text, $errors > 0 ? 'warning' : 'success' ), Kses::admin() );
 		} else {
 			/* translators: %s: the run's status, e.g. "Cancelled". */
-			echo wp_kses( Ui::notice( sprintf( __( 'The run ended: %s. What it did so far stays done.', 'rooster-lms' ), RunView::status_label( $status ) ), 'warning' ), Kses::admin() );
+			Kses::out( Ui::notice( sprintf( __( 'The run ended: %s. What it did so far stays done.', 'rooster-lms' ), RunView::status_label( $status ) ), 'warning' ), Kses::admin() );
 		}
-		echo wp_kses( self::stats_html( $totals ), Kses::admin() );
+		Kses::out( self::stats_html( $totals ), Kses::admin() );
 		if ( array() === $orgs ) {
 			Card::empty_state( __( 'The run created or changed nothing.', 'rooster-lms' ) );
 		} else {
 			$this->orgs_table( 'admin.org-wizard-result', $orgs, __( 'Organisations of the run', 'rooster-lms' ), true, OrgWizardLinks::url( array( 'run' => $shown->id ) ) );
 		}
-		echo wp_kses( self::findings_html( (array) ( $result['findings'] ?? array() ), $names ), Kses::admin() );
+		Kses::out( self::findings_html( (array) ( $result['findings'] ?? array() ), $names ), Kses::admin() );
 		Card::close();
 		$this->undo_card( $result_id, $result, $orgs, $names );
 	}
@@ -853,7 +853,7 @@ final class OrgWizardPage {
 						'data-rooster-lms-confirm' => __( 'Undo this run?', 'rooster-lms' ) . ' ' . $sentence,
 					)
 				) . '</form>';
-			echo wp_kses( '<p>' . $html . '</p>', Kses::admin() );
+			Kses::out( '<p>' . $html . '</p>', Kses::admin() );
 		} elseif ( array() === $refusals ) {
 			Card::empty_state( __( 'This run cannot be undone.', 'rooster-lms' ) );
 		}

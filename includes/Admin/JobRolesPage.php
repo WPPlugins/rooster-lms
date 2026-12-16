@@ -184,7 +184,7 @@ final class JobRolesPage {
 		);
 		if ( ! $archived && array() !== $shown ) {
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Save order', 'rooster-lms' ),
 					'secondary',
@@ -266,7 +266,7 @@ final class JobRolesPage {
 		$this->render_audiences( $role );
 
 		Card::open( self::PAGE, 'archive', array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			RowActions::buttons(
 				array(
 					$role->is_active() ? RowActions::archive( 'rooster_lms_job_role_archive', $role->id ) : RowActions::restore( 'rooster_lms_job_role_restore', $role->id ),

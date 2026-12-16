@@ -126,9 +126,9 @@ final class FaqPage {
 		$this->render_groups( $group, $ungrouped, $all, $extra );
 		$this->render_faqs( $group, $ungrouped, null === $chosen ? '' : ( Services::faqs()->group_names( array( $chosen ), $lang )[ $chosen->id ] ?? $chosen->name ) );
 		echo '</div>';
-		echo wp_kses( self::faq_dialog( $lang ) . ( $all ? self::group_dialog() : '' ), Kses::admin() );
+		Kses::out( self::faq_dialog( $lang ) . ( $all ? self::group_dialog() : '' ), Kses::admin() );
 		if ( $open > 0 ) {
-			echo wp_kses(
+			Kses::out(
 				'<button type="button" hidden data-rl-ma-autoopen="1" data-rl-ma-open="' . esc_attr( self::FAQ_DIALOG ) . '" data-rl-ma-load="' . esc_attr( 'faqs/' . $open . ( '' !== $lang ? '?lang=' . rawurlencode( $lang ) : '' ) ) . '" data-rl-ma-save="' . esc_attr( 'faqs/' . $open ) . '" data-rl-ma-method="PATCH" data-rl-ma-extra="' . esc_attr( (string) wp_json_encode( (object) $extra ) ) . '" data-rl-ma-title="' . esc_attr__( 'Edit FAQ', 'rooster-lms' ) . '"></button>',
 				Kses::admin()
 			);
@@ -164,7 +164,7 @@ final class FaqPage {
 			$html .= self::tree_html( $tree, $names, $counts, $uses, $group, $all, $extra );
 		}
 		$html .= '<p class="rooster-lms-ma-tree__foot"><a href="' . esc_url( $archived ? self::url() : self::url( array( 'archived_groups' => 1 ) ) ) . '">' . esc_html( $archived ? __( 'Hide archived groups', 'rooster-lms' ) : __( 'Show archived groups', 'rooster-lms' ) ) . '</a></p>';
-		echo wp_kses( $html, Kses::admin() );
+		Kses::out( $html, Kses::admin() );
 		Card::close();
 	}
 

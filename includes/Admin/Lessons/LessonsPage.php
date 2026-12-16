@@ -251,7 +251,7 @@ final class LessonsPage {
 		);
 		echo '<div class="rooster-lms rooster-lms-lessons' . ( Ui::kit_markup() ? ' is-split' : '' ) . '" data-rl-lessons="' . esc_attr( (string) wp_json_encode( self::config( $trash ) ) ) . '">';
 		if ( $split ) {
-			echo wp_kses( \Rooster\Admin\Ui::panel_open( self::PANEL, array( 'width' => 'medium' ) ), Kses::admin() );
+			Kses::out( \Rooster\Admin\Ui::panel_open( self::PANEL, array( 'width' => 'medium' ) ), Kses::admin() );
 		}
 		echo '<div class="rooster-lms-lessons__main">';
 		Card::open(
@@ -263,10 +263,10 @@ final class LessonsPage {
 			) + ( $split ? array( 'actions' => \Rooster\Admin\Ui::panel_open_button( self::PANEL, __( 'Show the courses', 'rooster-lms' ) ) ) : array() )
 		);
 		if ( Ui::kit_markup() ) {
-			echo wp_kses( '<div class="rooster-admin-table__toolbar">' . $views . '<div class="rooster-admin-table__aside">' . self::filters_html( $filter, $categories, $courses, $local ) . '</div></div>', Kses::admin() );
+			Kses::out( '<div class="rooster-admin-table__toolbar">' . $views . '<div class="rooster-admin-table__aside">' . self::filters_html( $filter, $categories, $courses, $local ) . '</div></div>', Kses::admin() );
 		} else {
-			echo wp_kses( '<div class="rooster-lms-lessons__bar">' . $views . '</div>', Kses::admin() );
-			echo wp_kses( self::filters_html( $filter, $categories, $courses, $local ), Kses::admin() );
+			Kses::out( '<div class="rooster-lms-lessons__bar">' . $views . '</div>', Kses::admin() );
+			Kses::out( self::filters_html( $filter, $categories, $courses, $local ), Kses::admin() );
 		}
 		if ( 0 === $page['total'] ) {
 			Card::empty_state(
@@ -275,9 +275,9 @@ final class LessonsPage {
 				$filter->narrowed() ? Ui::button( __( 'Clear the filters', 'rooster-lms' ), 'outline', array( 'href' => self::url( 'all' === $filter->view ? array() : array( LessonsFilter::VIEW => $filter->view ) ) ) ) : $add
 			);
 		} else {
-			echo wp_kses( self::tree_html( $page, $categories, $trash, $filter, $by_course, $local ), Kses::admin() );
+			Kses::out( self::tree_html( $page, $categories, $trash, $filter, $by_course, $local ), Kses::admin() );
 			TreeTable::print_scripts();
-			echo wp_kses(
+			Kses::out(
 				$local ? '' : Pager::with_summary(
 					Pager::clamp( $filter->page, LessonsQuery::PER_PAGE, $page['total'] ),
 					LessonsQuery::PER_PAGE,
@@ -291,19 +291,19 @@ final class LessonsPage {
 		Card::close();
 		echo '</div>';
 		if ( $split ) {
-			echo wp_kses( \Rooster\Admin\Ui::panel_side( self::PANEL, __( 'Courses', 'rooster-lms' ), array( 'bar' => false ) ), Kses::admin() );
+			Kses::out( \Rooster\Admin\Ui::panel_side( self::PANEL, __( 'Courses', 'rooster-lms' ), array( 'bar' => false ) ), Kses::admin() );
 			Card::open( self::PAGE, 'courses', array( 'actions' => \Rooster\Admin\Ui::panel_tools( self::PANEL ) ) );
-			echo wp_kses( self::panel_html( $courses ), Kses::admin() );
+			Kses::out( self::panel_html( $courses ), Kses::admin() );
 			Card::close();
-			echo wp_kses( \Rooster\Admin\Ui::panel_close(), Kses::admin() );
+			Kses::out( \Rooster\Admin\Ui::panel_close(), Kses::admin() );
 		} elseif ( ! $trash ) {
 			echo '<aside class="rooster-lms-lessons__side">';
 			Card::open( self::PAGE, 'courses' );
-			echo wp_kses( self::panel_html( $courses ), Kses::admin() );
+			Kses::out( self::panel_html( $courses ), Kses::admin() );
 			Card::close();
 			echo '</aside>';
 		}
-		echo wp_kses( self::dialogs_html( $courses ) . self::descriptions_html(), Kses::admin() );
+		Kses::out( self::dialogs_html( $courses ) . self::descriptions_html(), Kses::admin() );
 		echo '</div>';
 		Page::close();
 	}

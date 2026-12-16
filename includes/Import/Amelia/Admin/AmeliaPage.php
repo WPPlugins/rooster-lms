@@ -70,7 +70,7 @@ final class AmeliaPage {
 		}
 		if ( ! Tables::ready() ) {
 			Card::open( self::PAGE, 'choices' );
-			echo wp_kses( Ui::notice( __( 'Amelia\'s tables were not found on this site.', 'rooster-lms' ), 'warning' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'Amelia\'s tables were not found on this site.', 'rooster-lms' ), 'warning' ), Kses::admin() );
 			Card::footer();
 			self::intro_note();
 			Card::close();
@@ -105,7 +105,7 @@ final class AmeliaPage {
 		$check   = static fn( string $name, bool $on, string $label ): string => Ui::check( '<input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( $on, true, false ) . ' />', esc_html( $label ) );
 		$text    = static fn( string $name, string $value, string $type = 'text' ): string => '<input type="' . esc_attr( $type ) . '" class="regular-text" id="rooster-lms-amelia-' . esc_attr( sanitize_html_class( $name ) ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" aria-describedby="rooster-lms-amelia-' . esc_attr( sanitize_html_class( $name ) ) . '-help" />';
 		$id      = static fn( string $name ): string => 'rooster-lms-amelia-' . sanitize_html_class( $name );
-		echo wp_kses( AdminPost::form( 'rooster_lms_amelia_save' ), Kses::admin() );
+		Kses::out( AdminPost::form( 'rooster_lms_amelia_save' ), Kses::admin() );
 		Card::open( self::PAGE, 'choices' );
 		$rows = array(
 			Field::row( __( 'Monthly events', 'rooster-lms' ), $check( 'group_months', (bool) $config['group_months'], __( 'Monthly events with the same title (apart from the month) become one course with a live lesson per month', 'rooster-lms' ) ), '', array( 'id' => $id( 'group_months' ) . '-row', 'layout' => 'check' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- a compact row.
@@ -144,12 +144,12 @@ final class AmeliaPage {
 			),
 			Field::row( __( 'Repeated blocks', 'rooster-lms' ), $check( 'dedupe_blocks', (bool) $config['dedupe_blocks'], __( 'A page that shows the same course several times keeps one block', 'rooster-lms' ) ), '', array( 'id' => $id( 'dedupe_blocks' ) . '-row', 'layout' => 'check' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound -- a compact row.
 		);
-		echo wp_kses( Card::rows_html( $rows ), Kses::admin() );
+		Kses::out( Card::rows_html( $rows ), Kses::admin() );
 		foreach ( (array) $config['overrides'] as $event => $choice ) {
 			echo '<input type="hidden" name="overrides[' . esc_attr( (string) $event ) . ']" value="' . esc_attr( (string) $choice ) . '" />';
 		}
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Save the choices', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Save the choices', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		self::intro_note();
 		Card::close();
 		echo '</form>';
@@ -189,9 +189,9 @@ final class AmeliaPage {
 			)[ $reason ] ?? $reason;
 			$body .= '<tr><td><span class="description">' . esc_html( $label ) . '</span></td><td>#' . esc_html( (string) $id ) . '</td><td></td><td></td><td>' . ( 'override' === $reason ? $this->choice( $id, 'skip', $targets ) : '' ) . '</td></tr>';
 		}
-		echo wp_kses( AdminPost::form( 'rooster_lms_amelia_save', 0, array( 'grouping' => 1 ) ), Kses::admin() );
+		Kses::out( AdminPost::form( 'rooster_lms_amelia_save', 0, array( 'grouping' => 1 ) ), Kses::admin() );
 		Card::open( self::PAGE, 'courses' );
-		echo wp_kses(
+		Kses::out(
 			DataTable::bare(
 				array(
 					__( 'Course', 'rooster-lms' ),
@@ -206,7 +206,7 @@ final class AmeliaPage {
 			Kses::admin()
 		);
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Save the grouping', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Save the grouping', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 	}
@@ -226,7 +226,7 @@ final class AmeliaPage {
 	private function render_preview( ?ImportPreview $preview, Plan $plan ): void {
 		$start = null !== $preview && array() === $preview->blocking;
 		if ( $start ) {
-			echo wp_kses( AdminPost::form( 'rooster_lms_amelia_start' ), Kses::admin() );
+			Kses::out( AdminPost::form( 'rooster_lms_amelia_start' ), Kses::admin() );
 		}
 		Card::open( self::PAGE, 'preview' );
 		if ( null === $preview ) {
@@ -234,7 +234,7 @@ final class AmeliaPage {
 			Card::close();
 			return;
 		}
-		echo wp_kses( \RoosterLMS\Admin\ImportPage::preview_html( $preview ), Kses::admin() );
+		Kses::out( \RoosterLMS\Admin\ImportPage::preview_html( $preview ), Kses::admin() );
 		$warnings = array(
 			/* translators: %d: Amelia event ID. */
 			'no_meeting_no_location' => __( 'Event #%d has neither a Zoom meeting nor a place: its days become in person without a venue (or the meeting link of your choices).', 'rooster-lms' ),
@@ -264,12 +264,12 @@ final class AmeliaPage {
 			}
 		}
 		if ( ! $start ) {
-			echo wp_kses( Ui::notice( __( 'The import cannot start yet:', 'rooster-lms' ) . ' ' . implode( ', ', array_column( $preview->blocking, 'check' ) ), 'destructive' ), Kses::admin() );
+			Kses::out( Ui::notice( __( 'The import cannot start yet:', 'rooster-lms' ) . ' ' . implode( ', ', array_column( $preview->blocking, 'check' ) ), 'destructive' ), Kses::admin() );
 			Card::close();
 			return;
 		}
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Start the import', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Start the import', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 	}
@@ -278,7 +278,7 @@ final class AmeliaPage {
 		$preview = $this->preview( PagesSource::ID, $config );
 		$start   = null !== $preview && array() === $preview->blocking;
 		if ( $start ) {
-			echo wp_kses( AdminPost::form( 'rooster_lms_amelia_pages' ), Kses::admin() );
+			Kses::out( AdminPost::form( 'rooster_lms_amelia_pages' ), Kses::admin() );
 		}
 		Card::open( self::PAGE, 'pages' );
 		if ( null !== $preview ) {
@@ -291,7 +291,7 @@ final class AmeliaPage {
 					$post  = (int) $row['post'];
 					$body .= '<tr><td>#' . esc_html( (string) $post ) . ' ' . esc_html( get_the_title( $post ) ) . ' <span class="description">(' . esc_html( (string) $row['type'] ) . ')</span></td><td>' . esc_html( (string) $row['blocks'] ) . '</td><td>' . esc_html( (string) $row['replaced'] ) . '</td><td>' . esc_html( (string) $row['removed'] ) . '</td><td>' . esc_html( (string) $row['kept'] ) . '</td></tr>';
 				}
-				echo wp_kses(
+				Kses::out(
 					DataTable::bare(
 						array(
 							__( 'Page or template', 'rooster-lms' ),
@@ -309,7 +309,7 @@ final class AmeliaPage {
 		}
 		Card::footer();
 		if ( $start ) {
-			echo wp_kses( Ui::button( __( 'Replace the shortcodes', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+			Kses::out( Ui::button( __( 'Replace the shortcodes', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		} elseif ( null !== $preview ) {
 			Card::note( __( 'Import the events first.', 'rooster-lms' ) );
 		}

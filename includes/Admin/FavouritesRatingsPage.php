@@ -80,7 +80,7 @@ final class FavouritesRatingsPage {
 		self::filters( $scope, $orgs, $view, $tab );
 		Card::close();
 		if ( ! $view->allowed() ) {
-			echo wp_kses( Notices::message_html( 'error', __( 'You cannot see these figures: choose an organisation whose reports you may view.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', __( 'You cannot see these figures: choose an organisation whose reports you may view.', 'rooster-lms' ) ), Kses::admin() );
 			Page::close();
 			return;
 		}
@@ -121,7 +121,7 @@ final class FavouritesRatingsPage {
 	private static function favourites( FavouritesRatings $view, array $orgs ): void {
 		$fav = $view->favourites();
 		Card::open( self::PAGE, 'fav_summary' );
-		echo wp_kses(
+		Kses::out(
 			'<div class="rooster-lms-stats">'
 			. Ui::stat( number_format_i18n( $fav['saves'] ), __( 'Saves', 'rooster-lms' ), 'saves' )
 			. Ui::stat( number_format_i18n( $fav['courses'] ), __( 'Courses saved', 'rooster-lms' ), 'courses' )
@@ -208,7 +208,7 @@ final class FavouritesRatingsPage {
 	private static function ratings( FavouritesRatings $view, array $orgs ): void {
 		$r = $view->ratings();
 		Card::open( self::PAGE, 'rate_summary' );
-		echo wp_kses(
+		Kses::out(
 			'<div class="rooster-lms-stats">'
 			. Ui::stat( number_format_i18n( $r['reviews'] ), __( 'Approved reviews', 'rooster-lms' ), 'reviews' )
 			. Ui::stat( number_format_i18n( $r['courses'] ), __( 'Rated courses', 'rooster-lms' ), 'courses' )

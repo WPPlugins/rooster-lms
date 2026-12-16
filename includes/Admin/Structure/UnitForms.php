@@ -60,7 +60,7 @@ final class UnitForms {
 		if ( null !== $open ) {
 			$open( $heading );
 		}
-		echo wp_kses( self::open( 'rooster_lms_unit_add', $org, 'rooster-lms-unit-add-form', 'rooster-lms-unit-add', $back ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_unit_add', $org, 'rooster-lms-unit-add-form', 'rooster-lms-unit-add', $back ), Kses::admin() );
 		if ( null === $open ) {
 			echo '<h3>' . esc_html( $heading ) . '</h3>';
 		}
@@ -79,7 +79,7 @@ final class UnitForms {
 			echo '</select></p>';
 		}
 		if ( count( $types ) > 1 ) {
-			echo wp_kses( self::type_choice( $org, $types, $picked, $lang ), Kses::admin() );
+			Kses::out( self::type_choice( $org, $types, $picked, $lang ), Kses::admin() );
 		}
 		echo '<p><label for="rooster-lms-unit-name">' . esc_html__( 'Name', 'rooster-lms' ) . '</label><br />';
 		echo '<input type="text" id="rooster-lms-unit-name" name="name" class="regular-text" maxlength="190" required /></p>';
@@ -110,7 +110,7 @@ final class UnitForms {
 				)
 			);
 		}
-		echo wp_kses(
+		Kses::out(
 			'<p class="submit">' . Ui::button(
 				$label,
 				$variant,
@@ -127,8 +127,8 @@ final class UnitForms {
 
 	public static function names( Org $org, OrgUnit $unit, string $back, bool $footer = false ): string {
 		$id = $unit->id;
-		echo wp_kses( self::open( 'rooster_lms_unit_save', $org, 'rooster-lms-unit-names', 'rooster-lms-unit-names-form', $back ), Kses::admin() );
-		echo wp_kses(
+		Kses::out( self::open( 'rooster_lms_unit_save', $org, 'rooster-lms-unit-names', 'rooster-lms-unit-names-form', $back ), Kses::admin() );
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row(
@@ -151,7 +151,7 @@ final class UnitForms {
 	}
 
 	public static function move( Org $org, OrgUnit $unit, string $lang, string $back, bool $footer = false ): string {
-		echo wp_kses( self::open( 'rooster_lms_unit_move', $org, 'rooster-lms-unit-move', 'rooster-lms-unit-move-form', $back ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_unit_move', $org, 'rooster-lms-unit-move', 'rooster-lms-unit-move-form', $back ), Kses::admin() );
 		echo '<input type="hidden" name="unit" value="' . esc_attr( (string) $unit->id ) . '" />';
 		echo '<p><label for="rooster-lms-unit-move-parent">' . esc_html__( 'Move under', 'rooster-lms' ) . '</label><br /><select id="rooster-lms-unit-move-parent" name="parent">';
 		$root    = Services::org_unit_repo()->root( $org->id );
@@ -175,7 +175,7 @@ final class UnitForms {
 			return '';
 		}
 		echo '<h4>' . esc_html__( 'Type', 'rooster-lms' ) . '</h4>';
-		echo wp_kses( self::open( 'rooster_lms_unit_type_save', $org, 'rooster-lms-unit-type', 'rooster-lms-unit-type-form', $back ), Kses::admin() );
+		Kses::out( self::open( 'rooster_lms_unit_type_save', $org, 'rooster-lms-unit-type', 'rooster-lms-unit-type-form', $back ), Kses::admin() );
 		echo '<input type="hidden" name="unit" value="' . esc_attr( (string) $unit->id ) . '" />';
 		echo '<p><label for="rooster-lms-unit-type-id">' . esc_html__( 'Type', 'rooster-lms' ) . '</label><br /><select id="rooster-lms-unit-type-id" name="type_id" aria-describedby="rooster-lms-unit-type-help">';
 		foreach ( $choices as $type ) {

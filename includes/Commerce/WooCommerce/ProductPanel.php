@@ -84,7 +84,7 @@ final class ProductPanel {
 	public static function panel(): void {
 		$post_id = (int) get_the_ID();
 		echo '<div id="rooster_lms_access_data" class="panel woocommerce_options_panel hidden">';
-		echo wp_kses( self::html( $post_id ), Kses::admin() );
+		Kses::out( self::html( $post_id ), Kses::admin() );
 		echo '</div>';
 	}
 

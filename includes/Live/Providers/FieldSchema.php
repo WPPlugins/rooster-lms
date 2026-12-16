@@ -73,7 +73,7 @@ final class FieldSchema {
 			return;
 		}
 		$session = $session instanceof Session ? $session : null;
-		echo wp_kses( self::html( $provider->key(), self::for_provider( $provider, $session ), $session ), Kses::current() );
+		Kses::out( self::html( $provider->key(), self::for_provider( $provider, $session ), $session ), Kses::current() );
 	}
 
 	public static function html( string $slug, array $fields, ?Session $s ): string {

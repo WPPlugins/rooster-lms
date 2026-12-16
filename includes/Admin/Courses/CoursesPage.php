@@ -369,7 +369,7 @@ final class CoursesPage {
 		if ( ! current_user_can( self::CAP ) ) { // phpcs:ignore WordPress.WP.Capabilities.Unknown -- the course post type's primitive.
 			wp_die( esc_html__( 'Sorry, you are not allowed to access this page.', 'rooster-lms' ), '', array( 'response' => 403 ) );
 		}
-		echo wp_kses( self::html(), Kses::admin() );
+		Kses::out( self::html(), Kses::admin() );
 		TreeTable::print_scripts();
 	}
 

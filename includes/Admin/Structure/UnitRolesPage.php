@@ -163,7 +163,7 @@ final class UnitRolesPage {
 				)
 			);
 			if ( Request::int( 'org' ) > 0 ) {
-				echo wp_kses( Ui::notice( __( 'That organisation is not active, or you may not manage it.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
+				Kses::out( Ui::notice( __( 'That organisation is not active, or you may not manage it.', 'rooster-lms' ), 'destructive' ), Kses::admin() );
 			}
 			ScreenCards::org_step( self::PAGE, 'choose_org', AdminModule::UNIT_ROLES_SLUG );
 			Page::close();
@@ -290,7 +290,7 @@ final class UnitRolesPage {
 			)
 		);
 		Card::open( self::PAGE, 'assignment', array( 'pin' => false ) );
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row( __( 'Person', 'rooster-lms' ), esc_html( (string) $person['display_name'] ) . ( '' !== (string) $person['user_email'] ? '<br /><span class="description">' . esc_html( (string) $person['user_email'] ) . '</span>' : '' ), '', array( 'id' => 'rooster-lms-role-person-row' ) ),
@@ -314,7 +314,7 @@ final class UnitRolesPage {
 		\RoosterLMS\Admin\OrgsPage::footer_form( self::edit_form( $org, $ra ), 'rooster-lms-role-edit-form' );
 		Card::close();
 		Card::open( self::PAGE, 'revoke', array( 'pin' => false ) );
-		echo wp_kses( ScreenCards::buttons_html( array_slice( $actions, 1, 1 ) ), Kses::admin() );
+		Kses::out( ScreenCards::buttons_html( array_slice( $actions, 1, 1 ) ), Kses::admin() );
 		Card::close();
 		Page::close();
 	}

@@ -71,9 +71,9 @@ final class PlacementPolicyBox {
 			if ( ! $mode->scores() ) {
 				echo '<p class="description">' . esc_html__( 'A survey quiz is never timed and its answers are never withheld.', 'rooster-lms' ) . '</p>';
 			}
-			echo wp_kses( PolicyForm::warnings_html( Services::policies()->warnings( $item->id, 0, 0 ) ), Kses::admin() );
+			Kses::out( PolicyForm::warnings_html( Services::policies()->warnings( $item->id, 0, 0 ) ), Kses::admin() );
 			if ( $editable ) {
-				echo wp_kses( PolicyForm::fields_html( self::FIELD . '[' . $item->id . ']', 'rooster-lms-policy-' . $item->id, PolicyForm::PLACEMENT_FIELDS, $own['values'], $base, $tz, $own['locks'], true, PolicyLevel::PLACEMENT ), Kses::admin() );
+				Kses::out( PolicyForm::fields_html( self::FIELD . '[' . $item->id . ']', 'rooster-lms-policy-' . $item->id, PolicyForm::PLACEMENT_FIELDS, $own['values'], $base, $tz, $own['locks'], true, PolicyLevel::PLACEMENT ), Kses::admin() );
 			} else {
 				self::readonly( $eff, $tz );
 			}
@@ -84,7 +84,7 @@ final class PlacementPolicyBox {
 				$links[] = '<a href="' . esc_url( AdminModule::page_url( AdminModule::RELEASE_SLUG, array( 'item' => $item->id ) ) . '#rooster-lms-release-now' ) . '">' . esc_html__( 'Release now…', 'rooster-lms' ) . '</a>';
 			}
 			$links[] = '<a href="' . esc_url( AdminModule::page_url( AdminModule::TIMING_SLUG, array( 'item' => $item->id ) ) ) . '">' . esc_html__( 'Timing report', 'rooster-lms' ) . '</a>';
-			echo wp_kses( '<p class="rooster-lms-placement-links">' . implode( ' | ', $links ) . '</p>', Kses::admin() );
+			Kses::out( '<p class="rooster-lms-placement-links">' . implode( ' | ', $links ) . '</p>', Kses::admin() );
 			echo '</details>';
 		}
 		echo '</div>';
@@ -103,7 +103,7 @@ final class PlacementPolicyBox {
 				wp_kses( PolicyForm::source_badge( $level instanceof PolicyLevel ? $level : PolicyLevel::BUILT_IN, in_array( $field, $eff->locks, true ) ), Kses::admin() )
 			);
 			if ( 'allow_back' === $field && $eff->back_locked ) {
-				echo wp_kses( '<dd>' . PolicyForm::adaptive_note() . '</dd>', Kses::admin() );
+				Kses::out( '<dd>' . PolicyForm::adaptive_note() . '</dd>', Kses::admin() );
 			}
 		}
 		$fields = PolicyValues::extra_fields();

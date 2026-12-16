@@ -158,7 +158,7 @@ final class AssignmentsTab {
 		Card::desc( sprintf( __( 'Course: %1$s. Handed in: %2$s.', 'rooster-lms' ), $course, Screen::when( null === $try['submitted_at'] ? null : (string) $try['submitted_at'] ) ) );
 		$body = (string) $try['body'];
 		if ( '' === trim( $body ) ) {
-			echo wp_kses( Ui::empty_state( __( 'No written answer', 'rooster-lms' ), __( 'The learner handed in files only.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Ui::empty_state( __( 'No written answer', 'rooster-lms' ), __( 'The learner handed in files only.', 'rooster-lms' ) ), Kses::admin() );
 		} elseif ( Ui::kit_markup() && method_exists( '\Rooster\Admin\Ui', 'quote' ) ) {
 			$quote = \Rooster\Admin\Ui::quote(
 				'',
@@ -168,7 +168,7 @@ final class AssignmentsTab {
 					'attrs' => array( 'class' => 'rooster-lms-ma-answer' ),
 				)
 			);
-			echo wp_kses( $quote, Kses::admin() );
+			Kses::out( $quote, Kses::admin() );
 		} else {
 			echo '<div class="rooster-lms-ma-answer">' . wp_kses_post( $body ) . '</div>';
 		}
@@ -181,7 +181,7 @@ final class AssignmentsTab {
 			Page::close();
 			return;
 		}
-		echo wp_kses( AdminPost::form( self::GRADE, $id ), Kses::admin() );
+		Kses::out( AdminPost::form( self::GRADE, $id ), Kses::admin() );
 		Card::open( GradingPage::PAGE, 'assignment_grade', array( 'pin' => false ) );
 		$pass   = Services::assignments()->settings( $unit )['pass_percent'] ?? null;
 		$result = SubmissionStatus::PASSED === $status ? 'passed' : ( SubmissionStatus::FAILED === $status ? 'failed' : ( null === $pass ? 'passed' : 'score' ) );
@@ -214,7 +214,7 @@ final class AssignmentsTab {
 			)
 		);
 		Card::footer();
-		echo wp_kses( Ui::button( __( 'Save the grade', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( __( 'Save the grade', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 		Page::close();

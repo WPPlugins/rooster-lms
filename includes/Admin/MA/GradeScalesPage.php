@@ -135,7 +135,7 @@ final class GradeScalesPage {
 			$open['meta']   = $scale->is_default ? Ui::badge( __( 'Default', 'rooster-lms' ), 'primary' ) : '';
 		}
 		Page::open( self::PAGE, $open );
-		echo wp_kses( AdminPost::form( self::SAVE, null === $scale ? 0 : $scale->id ), Kses::admin() );
+		Kses::out( AdminPost::form( self::SAVE, null === $scale ? 0 : $scale->id ), Kses::admin() );
 		Card::open( self::PAGE, 'editor', array( 'pin' => false ) );
 		Card::rows(
 			array(
@@ -170,7 +170,7 @@ final class GradeScalesPage {
 			$rows .= self::band_row( (string) $i, (string) ( $band['min_percent'] + 0 ), (string) $band['label'], null === $band['points'] ? '' : (string) ( $band['points'] + 0 ) );
 		}
 		echo '<h3>' . esc_html__( 'Bands', 'rooster-lms' ) . '</h3>';
-		echo wp_kses(
+		Kses::out(
 			'<div id="rooster-lms-ma-bands">' . LibraryTable::editable(
 				array(
 					new Column( 'min_percent', __( 'From (percent)', 'rooster-lms' ) ),
@@ -197,7 +197,7 @@ final class GradeScalesPage {
 		);
 		Card::footer();
 		Card::note( __( 'A band applies from its percent up to the next band. Give the lowest band 0 so every score gets a label.', 'rooster-lms' ) );
-		echo wp_kses( Ui::button( null === $scale ? __( 'Add grade scale', 'rooster-lms' ) : __( 'Save grade scale', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( null === $scale ? __( 'Add grade scale', 'rooster-lms' ) : __( 'Save grade scale', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 		echo '</form>';
 		Page::close();

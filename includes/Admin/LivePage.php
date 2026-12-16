@@ -270,20 +270,20 @@ final class LivePage {
 			return;
 		}
 		if ( 'attendance' === $tab ) {
-			echo wp_kses( \RoosterLMS\Live\Lesson\AttendancePage::list_html( Request::int( 'course' ) ), Kses::admin() );
+			Kses::out( \RoosterLMS\Live\Lesson\AttendancePage::list_html( Request::int( 'course' ) ), Kses::admin() );
 			return;
 		}
 		if ( 'calendar' === $tab ) {
-			echo wp_kses( LiveCalendarTab::html(), Kses::admin() );
+			Kses::out( LiveCalendarTab::html(), Kses::admin() );
 			return;
 		}
 		Card::open( self::PAGE, 'sessions', array( 'flush' => true ) );
-		echo wp_kses( self::views_html( $view ), Kses::admin() );
+		Kses::out( self::views_html( $view ), Kses::admin() );
 		try {
 			DataTable::display( ( new LiveSessionsTable() )->with_context( array( 'view' => LiveSessionsTable::VIEW_IDS[ $view ] ) ) );
 		} catch ( DbError $e ) {
 			unset( $e );
-			echo wp_kses( Notices::html( ErrorCode::DB->value ), Kses::admin() );
+			Kses::out( Notices::html( ErrorCode::DB->value ), Kses::admin() );
 		}
 		Card::footer();
 		Card::note( __( 'Times are shown in each meeting\'s own time zone, with UTC below. Participants also see their own local time.', 'rooster-lms' ) );
@@ -309,7 +309,7 @@ final class LivePage {
 
 	private function render_settings(): void {
 		Card::open( self::PAGE, 'defaults' );
-		echo wp_kses( self::form_with_id( AdminPost::form( self::SETTINGS, 0, array(), 'rooster-lms-live-settings' ), 'rooster-lms-live-settings-form' ), Kses::admin() );
+		Kses::out( self::form_with_id( AdminPost::form( self::SETTINGS, 0, array(), 'rooster-lms-live-settings' ), 'rooster-lms-live-settings-form' ), Kses::admin() );
 		$zone = self::zone_select_html(
 			'rooster-lms-live-default-zone',
 			'timezone',
@@ -339,10 +339,10 @@ final class LivePage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::save_button( 'rooster-lms-live-settings-form' ), Kses::admin() );
+		Kses::out( self::save_button( 'rooster-lms-live-settings-form' ), Kses::admin() );
 		Card::close();
 		Card::open( self::PAGE, 'meeting_links' );
-		echo wp_kses( self::form_with_id( AdminPost::form( self::LINK_SETTINGS, 0, array(), 'rooster-lms-live-link-settings' ), 'rooster-lms-live-link-settings-form' ), Kses::admin() );
+		Kses::out( self::form_with_id( AdminPost::form( self::LINK_SETTINGS, 0, array(), 'rooster-lms-live-link-settings' ), 'rooster-lms-live-link-settings-form' ), Kses::admin() );
 		Card::rows(
 			array(
 				Field::row(
@@ -359,9 +359,9 @@ final class LivePage {
 		);
 		echo '</form>';
 		Card::footer();
-		echo wp_kses( self::save_button( 'rooster-lms-live-link-settings-form' ), Kses::admin() );
+		Kses::out( self::save_button( 'rooster-lms-live-link-settings-form' ), Kses::admin() );
 		Card::close();
-		echo wp_kses( Invitations\InvitationsTab::defaults_card_html(), Kses::admin() );
+		Kses::out( Invitations\InvitationsTab::defaults_card_html(), Kses::admin() );
 		do_action( 'rooster_lms_live_settings_panel', AdminModule::page_url( AdminModule::LIVE_SLUG, array( 'tab' => 'settings' ) ) );
 	}
 
@@ -385,7 +385,7 @@ final class LivePage {
 		Card::rows( array( $this->provider_row( $session, $values ) ) );
 		$this->render_provider_panels( $session, $values );
 		Card::footer();
-		echo wp_kses( Ui::button( null === $session ? __( 'Create session', 'rooster-lms' ) : __( 'Save session', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
+		Kses::out( Ui::button( null === $session ? __( 'Create session', 'rooster-lms' ) : __( 'Save session', 'rooster-lms' ), 'primary', array( 'type' => 'submit' ) ), Kses::admin() );
 		Card::close();
 	}
 
@@ -417,7 +417,7 @@ final class LivePage {
 	}
 
 	public static function zone_select( string $id, string $name, string $current, string $empty_label = '', string $describedby = '' ): void {
-		echo wp_kses( self::zone_select_html( $id, $name, $current, $empty_label, $describedby ), Kses::admin() );
+		Kses::out( self::zone_select_html( $id, $name, $current, $empty_label, $describedby ), Kses::admin() );
 	}
 
 	public static function zone_select_html( string $id, string $name, string $current, string $empty_label = '', string $describedby = '' ): string {
@@ -436,7 +436,7 @@ final class LivePage {
 	}
 
 	public static function offset_warning(): void {
-		echo wp_kses( self::offset_warning_html(), Kses::admin() );
+		Kses::out( self::offset_warning_html(), Kses::admin() );
 	}
 
 	public static function offset_warning_html(): string {
@@ -505,10 +505,10 @@ final class LivePage {
 					'aside'  => $own ? NameFields::language_bar( self::edit_url( $session->id ) ) : '',
 				)
 			);
-			echo wp_kses( self::warnings_html( $session ), Kses::admin() );
-			echo wp_kses( self::sync_error_html( $session ), Kses::admin() );
+			Kses::out( self::warnings_html( $session ), Kses::admin() );
+			Kses::out( self::sync_error_html( $session ), Kses::admin() );
 			if ( \RoosterLMS\Live\SessionService::eroom_owned( $session ) ) {
-				echo wp_kses( Notices::message_html( 'info', __( 'This meeting belongs to eRoom: change its date, time, repeats and passcode in eRoom; Rooster follows. Here you can change its title, placement and who may join.', 'rooster-lms' ) ), Kses::admin() );
+				Kses::out( Notices::message_html( 'info', __( 'This meeting belongs to eRoom: change its date, time, repeats and passcode in eRoom; Rooster follows. Here you can change its title, placement and who may join.', 'rooster-lms' ) ), Kses::admin() );
 			}
 			self::band_open();
 			$this->render_session_tools( $session );
@@ -516,9 +516,9 @@ final class LivePage {
 		if ( $cancelled ) {
 			$ask = Ui::confirm( __( 'Reactivate this live session? Participants see it again and its provider creates a new meeting.', 'rooster-lms' ), __( 'Reactivate session', 'rooster-lms' ), false );
 			Card::open( self::PAGE, 'reactivate', array( 'pin' => false ) );
-			echo wp_kses( self::form_with_id( AdminPost::form( self::REACTIVATE, $session->id, array(), 'rooster-lms-inline-form' ), 'rooster-lms-live-reactivate-form' ) . '</form>' . $ask['dialog'], Kses::admin() );
+			Kses::out( self::form_with_id( AdminPost::form( self::REACTIVATE, $session->id, array(), 'rooster-lms-inline-form' ), 'rooster-lms-live-reactivate-form' ) . '</form>' . $ask['dialog'], Kses::admin() );
 			Card::footer();
-			echo wp_kses(
+			Kses::out(
 				Ui::button(
 					__( 'Reactivate session', 'rooster-lms' ),
 					'primary',
@@ -536,7 +536,7 @@ final class LivePage {
 		self::band_close();
 		$form     = 'rooster-lms-live-form';
 		$detached = Page::on_board() && function_exists( 'rooster_admin_band_open' );
-		echo wp_kses( FormTie::with_id( AdminPost::form( self::SAVE, $session_id, $return > 0 ? array( 'return_post' => $return ) : array(), $form ) . NameFields::hidden(), $form, $detached ), Kses::admin() );
+		Kses::out( FormTie::with_id( AdminPost::form( self::SAVE, $session_id, $return > 0 ? array( 'return_post' => $return ) : array(), $form ) . NameFields::hidden(), $form, $detached ), Kses::admin() );
 		unset( $own );
 		$cards = function () use ( $session, $values ): void {
 			$this->render_session_cards( $session, $values );
@@ -544,7 +544,7 @@ final class LivePage {
 		if ( $detached ) {
 			echo '</form>';
 			self::band_open();
-			echo wp_kses( FormTie::tie( Output::capture( $cards ), $form ), Kses::admin() );
+			Kses::out( FormTie::tie( Output::capture( $cards ), $form ), Kses::admin() );
 			self::band_close();
 		} else {
 			$cards();
@@ -553,7 +553,7 @@ final class LivePage {
 		if ( null !== $session ) {
 			self::band_open();
 			$this->render_material_qr( $session );
-			echo wp_kses( Invitations\InvitationsTab::session_card_html( $session ), Kses::admin() );
+			Kses::out( Invitations\InvitationsTab::session_card_html( $session ), Kses::admin() );
 			$this->render_delete( $session );
 		}
 	}
@@ -565,9 +565,9 @@ final class LivePage {
 			return;
 		}
 		Card::open( self::PAGE, 'material_qr', array( 'pin' => false ) );
-		echo wp_kses( $parts['body'], Kses::admin() );
+		Kses::out( $parts['body'], Kses::admin() );
 		Card::footer();
-		echo wp_kses( $parts['footer'], Kses::admin() );
+		Kses::out( $parts['footer'], Kses::admin() );
 		Card::close();
 	}
 
@@ -625,7 +625,7 @@ final class LivePage {
 		}
 		Card::open( self::PAGE, 'tools', array( 'pin' => false ) );
 		if ( is_array( $failed ) && array() !== $failed ) {
-			echo wp_kses( Notices::message_html( 'warning', __( 'The meeting provider did not take every change of single dates (a cancelled or moved date). Check the meeting on the provider\'s side.', 'rooster-lms' ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'warning', __( 'The meeting provider did not take every change of single dates (a cancelled or moved date). Check the meeting on the provider\'s side.', 'rooster-lms' ) ), Kses::admin() );
 		}
 		Card::rows( $rows );
 		Card::close();
@@ -723,9 +723,9 @@ final class LivePage {
 			) + ( null !== $ask ? $ask['attrs'] : array() )
 		);
 		Card::open( self::PAGE, 'delete', array( 'pin' => false ) );
-		echo wp_kses( $forms, Kses::admin() );
+		Kses::out( $forms, Kses::admin() );
 		Card::footer();
-		echo wp_kses( '<div class="rooster-lms-live-actions">' . $buttons . '</div>', Kses::admin() );
+		Kses::out( '<div class="rooster-lms-live-actions">' . $buttons . '</div>', Kses::admin() );
 		Card::close();
 	}
 
@@ -1112,7 +1112,7 @@ final class LivePage {
 			$attrs += Ui::kit_markup() && class_exists( '\Rooster\Admin\States' )
 				? \Rooster\Admin\States::depends_attrs( 'rooster-lms-live-provider', $on, array( 'value' => $slug ) )
 				: array( 'hidden' => ! $on );
-			echo wp_kses( '<div' . Ui::attrs( $attrs ) . '>', Kses::admin() );
+			Kses::out( '<div' . Ui::attrs( $attrs ) . '>', Kses::admin() );
 			do_action( 'rooster_lms_live_provider_fields', $session, $slug );
 			echo '</div>';
 		}
@@ -1133,7 +1133,7 @@ final class LivePage {
 		if ( isset( self::$kept_input['join_url'] ) ) {
 			$join = self::$kept_input['join_url'];
 		}
-		echo wp_kses(
+		Kses::out(
 			Card::rows_html(
 				array(
 					Field::row(
@@ -1442,7 +1442,7 @@ final class LivePage {
 		$run_id = Request::int( 'run' );
 		$run    = null !== $session && $run_id > 0 ? Services::runs()->get( $run_id ) : null;
 		if ( $run instanceof Run && AttendanceCertificateHandler::KIND . ':' . $session->id === $run->kind ) {
-			echo wp_kses( \RoosterLMS\Admin\RunView::html( $run, AdminModule::CERTIFICATES_SLUG ), Kses::admin() );
+			Kses::out( \RoosterLMS\Admin\RunView::html( $run, AdminModule::CERTIFICATES_SLUG ), Kses::admin() );
 		}
 		$current = (string) $values['certificate_tpl'];
 		$choices = array(
@@ -1600,15 +1600,15 @@ final class LivePage {
 					'pin'   => false,
 				)
 			);
-			echo wp_kses( Notices::message_html( 'error', \RoosterLMS\Domain\Uses::message( $title, $uses ) ), Kses::admin() );
+			Kses::out( Notices::message_html( 'error', \RoosterLMS\Domain\Uses::message( $title, $uses ) ), Kses::admin() );
 			Card::footer();
 			Card::note( __( 'A session that was held stays in the trash; restore it to use it again.', 'rooster-lms' ) );
-			echo wp_kses( $back, Kses::admin() );
+			Kses::out( $back, Kses::admin() );
 			Card::close();
 			return;
 		}
 		$ask = Ui::confirm( $question, __( 'Delete permanently', 'rooster-lms' ), true );
-		echo wp_kses( AdminPost::form( self::DELETE, $id ), Kses::admin() );
+		Kses::out( AdminPost::form( self::DELETE, $id ), Kses::admin() );
 		Card::open(
 			self::PAGE,
 			'delete_permanently',
@@ -1617,16 +1617,16 @@ final class LivePage {
 				'pin'   => false,
 			)
 		);
-		echo wp_kses( Ui::notice( $question, 'warning' ), Kses::admin() );
+		Kses::out( Ui::notice( $question, 'warning' ), Kses::admin() );
 		Card::footer();
-		echo wp_kses(
+		Kses::out(
 			Ui::button( __( 'Delete permanently', 'rooster-lms' ), 'destructive', array( 'type' => 'submit' ) + $ask['attrs'] ) . ' '
 			. Ui::button( __( 'Cancel', 'rooster-lms' ), 'outline', array( 'href' => $trash ) ),
 			Kses::admin()
 		);
 		Card::close();
 		echo '</form>';
-		echo wp_kses( $ask['dialog'], Kses::admin() );
+		Kses::out( $ask['dialog'], Kses::admin() );
 	}
 
 	private function occurrence_count( int $id ): int {

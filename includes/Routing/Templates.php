@@ -467,13 +467,13 @@ final class Templates {
 			$scripts = EarlyScripts::release();
 		}
 		$parts = explode( self::CONTENT_MARKER, $html, 2 );
-		echo wp_kses( $parts[0], Kses::front() );
+		Kses::out( $parts[0], Kses::front() );
 		if ( isset( $parts[1] ) ) {
 			the_content();
 			if ( has_block( 'core/nextpage' ) ) {
 				wp_link_pages();
 			}
-			echo wp_kses( $parts[1], Kses::front() );
+			Kses::out( $parts[1], Kses::front() );
 		}
 		foreach ( $scripts as $js ) {
 			wp_print_inline_script_tag( $js );
