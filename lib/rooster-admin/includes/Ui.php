@@ -2163,6 +2163,7 @@ final class Ui {
 				'context' => 'storefront' === ( $local['context'] ?? '' ) ? 'storefront' : 'admin',
 				'options' => esc_url_raw( (string) ( $local['options'] ?? '' ) ),
 				'current' => ! empty( $local['options_current'] ),
+				'lazy'    => ! empty( $local['options_lazy'] ),
 			) : null,
 			'prefix'  => preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $local['prefix'] ?? '' ) ),
 			'total'   => max( 0, (int) ( $local['total'] ?? 0 ) ),

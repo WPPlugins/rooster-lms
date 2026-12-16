@@ -6,6 +6,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class Markup {
 
+	private const NOSCRIPT_OPEN  = '<noscript>';
+	private const NOSCRIPT_CLOSE = '</noscript>';
+
 	private const GLOBAL_ATTRS = array( 'class', 'id', 'hidden', 'role', 'tabindex', 'title', 'lang', 'dir', 'data-*', 'draggable', 'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-description', 'aria-hidden', 'aria-expanded', 'aria-controls', 'aria-current', 'aria-haspopup', 'aria-live', 'aria-atomic', 'aria-pressed', 'aria-selected', 'aria-checked', 'aria-disabled', 'aria-modal', 'aria-autocomplete', 'aria-activedescendant', 'aria-keyshortcuts', 'aria-busy', 'aria-orientation', 'aria-roledescription', 'aria-sort', 'aria-invalid', 'aria-required', 'aria-errormessage', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax', 'aria-valuetext', 'aria-multiselectable', 'aria-readonly', 'inert', 'popover', 'popovertarget', 'popovertargetaction' );
 
 	private const EXTRA = array(
@@ -67,6 +70,30 @@ final class Markup {
 	}
 
 	public static function out( string $html ): void {
-		echo wp_kses( $html, self::allowed() );
+		foreach ( self::parts( $html ) as $part ) {
+			if ( self::NOSCRIPT_OPEN === $part ) {
+				echo '<noscript>';
+			} elseif ( self::NOSCRIPT_CLOSE === $part ) {
+				echo '</noscript>';
+			} else {
+				echo wp_kses( $part, self::allowed() );
+			}
+		}
+	}
+
+	public static function clean( string $html ): string {
+		$clean = '';
+		foreach ( self::parts( $html ) as $part ) {
+			$clean .= self::NOSCRIPT_OPEN === $part || self::NOSCRIPT_CLOSE === $part ? $part : wp_kses( $part, self::allowed() );
+		}
+		return $clean;
+	}
+
+	private static function parts( string $html ): array {
+		if ( false === strpos( $html, self::NOSCRIPT_OPEN ) ) {
+			return array( $html );
+		}
+		$parts = preg_split( '#(<noscript>|</noscript>)#', $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+		return is_array( $parts ) ? $parts : array( $html );
 	}
 }

@@ -392,7 +392,7 @@ final class Templates {
 		if ( '' !== $own && is_file( $own ) ) {
 			$markup = include $own;
 			if ( is_string( $markup ) && '' !== $markup ) {
-				return $markup;
+				return self::crumbs_in_place( $markup );
 			}
 		}
 		$file = ROOSTER_LMS_DIR . 'templates/block/' . $name . '.html';
@@ -400,7 +400,21 @@ final class Templates {
 			return '';
 		}
 		$markup = file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
-		return is_string( $markup ) ? $markup : '';
+		return is_string( $markup ) ? self::crumbs_in_place( $markup ) : '';
+	}
+
+	public static function crumbs_in_place( string $markup ): string {
+		if ( ! \WP_Block_Patterns_Registry::get_instance()->is_registered( 'rooster/hidden-crumbs' ) ) {
+			return $markup;
+		}
+		return (string) preg_replace_callback(
+			'#<!-- wp:rooster-lms/breadcrumbs(?: \{.*?\})? /-->#s',
+			static fn( array $found ): string => '<!-- wp:group {"metadata":{"name":"Breadcrumbs"},"align":"wide","className":"rooster-crumbs","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->' . "\n"
+				. '<div class="wp-block-group alignwide rooster-crumbs">' . $found[0] . '</div>' . "\n"
+				. '<!-- /wp:group -->',
+			$markup,
+			1
+		);
 	}
 
 	public static function classic_markup( string $name ): string {

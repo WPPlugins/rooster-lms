@@ -4,7 +4,7 @@ Tags: lms, elearning, courses, quiz, training
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -402,6 +402,10 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 
 == Changelog ==
 
+= 2.5.3 =
+* Improved: under Rooster Zero, the breadcrumb of the course, lesson, quiz and category pages sits where the theme puts its own, at the same height under the menu. The pages that the theme's own templates serve need Rooster Zero 2.9.3 or later for it.
+* Improved: the admin library that Rooster LMS shares with the other Rooster plugins is 0.104.1. Under WordPress 7.2 it keeps what follows a noscript tag, whichever plugin's copy of the library a site runs.
+
 = 2.5.2 =
 * Fixed: under WordPress 7.2 the admin screens show their tables again. WordPress 7.2's new HTML sanitiser drops everything after a noscript tag, which took the Courses tree, the reports' and the lists' rows after their filter bar; Rooster LMS now escapes the markup around each noscript tag on its own, so nothing is lost, whichever sanitiser runs.
 
@@ -520,6 +524,9 @@ A block theme that publishes the Rooster contracts in its style.css header (our 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.5.3 =
+Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.
 
 = 2.5.2 =
 Required for WordPress 7.2: the Courses tree and the admin tables after a filter bar show again. Update Rooster LMS, Rooster LMS Pro and Rooster LTI together.

@@ -12,6 +12,12 @@
 	font-size: var(--wp--preset--font-size--sm);
 }
 
+/* In the theme's breadcrumb group (Rooster Zero's .rooster-crumbs, Routing\Templates::crumbs_in_place()) the theme gives
+   the trail its place under the header, the same on every page kind: no top padding of its own on top of it. */
+.rooster-crumbs > .rooster-lms-breadcrumbs.is-design-prospectus {
+	padding-top: 0;
+}
+
 .rooster-lms-breadcrumbs.is-design-prospectus .rooster-lms-breadcrumbs__list {
 	gap: 0;
 }

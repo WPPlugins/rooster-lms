@@ -9,8 +9,8 @@ final class DesignTemplates {
 	public static function archive( bool $category ): string {
 		$template = $category ? 'taxonomy-rooster_course_category' : 'archive-rooster_course';
 		$parts    = array(
-			'continue'    => array( 'rooster-lms/continue-learning', array( 'align' => 'full' ) ),
 			'breadcrumbs' => array( 'rooster-lms/breadcrumbs', array() ),
+			'continue'    => array( 'rooster-lms/continue-learning', array( 'align' => 'full' ) ),
 			'masthead'    => array( 'rooster-lms/catalogue-masthead', array() ),
 		);
 		if ( $category ) {
@@ -147,11 +147,25 @@ final class DesignTemplates {
 				'contentSize' => 'var(--wp--style--global--wide-size)',
 			),
 		);
-		return self::block( 'template-part', array( 'slug' => 'header' ) ) . "\n\n"
+		return self::block(
+			'template-part',
+			array(
+				'slug'    => 'header',
+				'area'    => 'header',
+				'tagName' => 'header',
+			)
+		) . "\n\n"
 			. '<!-- wp:group ' . serialize_block_attributes( $group ) . ' -->' . "\n"
 			. '<main class="wp-block-group alignfull ' . esc_attr( $classes ) . '">' . "\n"
 			. $blocks . "\n"
 			. '</main>' . "\n" . '<!-- /wp:group -->' . "\n\n"
-			. self::block( 'template-part', array( 'slug' => 'footer' ) ) . "\n";
+			. self::block(
+				'template-part',
+				array(
+					'slug'    => 'footer',
+					'area'    => 'footer',
+					'tagName' => 'footer',
+				)
+			) . "\n";
 	}
 }

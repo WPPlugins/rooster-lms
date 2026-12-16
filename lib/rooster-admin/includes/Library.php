@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '0.103.1';
+	public const VERSION = '0.104.1';
 
 	public const HANDLE = 'rooster-admin-chrome';
 

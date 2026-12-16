@@ -1,6 +1,6 @@
 {
-  "version": "0.103.1",
-  "deployed": "2026-11-24T13:00:40+02:00",
+  "version": "0.104.1",
+  "deployed": "2026-12-16T15:42:29+02:00",
   "files": {
     "assets/adopt-rooster-demo.css": "c2f169c805d33b54580c5d9125175854d2b5b379ac5a97d155d13375fae32cab",
     "assets/adopt-rooster-demo.min.css": "4dde56a0a6e404aef5df2d1b3864edc80c2e516a773f9063bb6adb5d0dc89e61",
@@ -11,7 +11,7 @@
     "assets/board.js": "4064129c07e46175690d8e9dd84fe6361d67a9027610486a9ac11a0d7b4494a6",
     "assets/board.min.js": "5a638aec2d4298b6e072073f3fff1ecfd420030c077297c91195c63736b7d0bf",
     "assets/board.min.js.map": "f5a73254e269d482e9b8b719b86e631ce33d12cf1ed56600561de843e9cca207",
-    "assets/build.json": "a19c12ef6753e93b5069fdcb77d33acf34d0c045fe4cd1a994a745e57d6d568b",
+    "assets/build.json": "64d6323b868825bfdbb2fe6190f493fcf16f6843b463b185ba7aeb23c3ce6f3d",
     "assets/chips.css": "ac5fcf2145045beb5d7498a218c7c6fa011db3fb3965dcdd2cf63d9b2cf8329f",
     "assets/chips.js": "389e6d97d7255cda2fe14de5c5cc5d53b88c5a55f6c8063b44fa8c2378ef4455",
     "assets/chips.min.css": "6db4ba8d8c325658fd00a3ffb442769d9b6a319404d2ddef0a90529402ce9a9a",
@@ -174,9 +174,9 @@
     "assets/table-edit.js": "6afe8f009e36cef7102683b312f8418f0963750e22d6031850c8fb099d9f7d43",
     "assets/table-edit.min.js": "78d72bbaad47d7ed7175df8f0911aad3d0f4a35ca395aeabd2ca5c582aefc23c",
     "assets/table-edit.min.js.map": "987fb3b6d7d8a221d39fb1c27e8b8de5dd2e379f96f428da415698f8745feada",
-    "assets/table-local.js": "f10693a364a14adbad05afa6706d5176c1e740d2bdfe05472ae6c5aaaf866897",
-    "assets/table-local.min.js": "e55be8467a51f0a48c322c4c20b16b2810298785f0291b2b19d58b655bc1f197",
-    "assets/table-local.min.js.map": "658028c03c9873a9ef6fe34953afad29aea6cf408722acbccc230e69dee4ec39",
+    "assets/table-local.js": "5956d7496e38ea1af84c680dba936930f6c718cbfd24e1ce3eb96164ed11c92c",
+    "assets/table-local.min.js": "434e49a737624f03c0f2127047c653bf57e1863225a37ec751050ed5b79c01df",
+    "assets/table-local.min.js.map": "5a3c8be14ba3b204e005419c060bd8e53b3069f5ded6575348a439541f3206f4",
     "assets/table-size.js": "6ee13dedcd9ce06fc76267130810693ebf25f662cccfd249eec7499bcbd7027c",
     "assets/table-size.min.js": "99371a3462e0ba5074dec6ef0dc6f26c85ddc18ac8e2e486bd31687969a14482",
     "assets/table-size.min.js.map": "af0c5da63be5a563e820d4c5a7ffcc3078002d072493a3ca1a8e3e713ccfe29a",
@@ -213,8 +213,8 @@
     "includes/helpers.php": "998bae0dba3acb464d65a3909cbdf4b2af5521cd852eefebeefe96273dfe5768",
     "includes/HomePage.php": "680bd9e0b74390e9904c9d04bcff1cbd27a28e7ad5fc82cc4872a85578c3d3d1",
     "includes/Icons.php": "50ebb900e4a4ea55f614b8d314932cfd4667d0ba18bc19b6468aca70fe227dce",
-    "includes/Library.php": "17e30e2eb9a2ab7180b33afc274040897f9ca9d103b40ff0cea9288d834327ea",
-    "includes/Markup.php": "9e63d0a61d22383671ba6b7b769656445ace594189e129ae28e2e3ecf7c8b632",
+    "includes/Library.php": "9d46f40d5da64cafc9ddb334150184b9d4e3df81275eaea625d591195101246c",
+    "includes/Markup.php": "3b14e420c069d1cb085c2d37fcfdafa4ea582f35fa8a3b0f846960655175d874",
     "includes/Notices.php": "b6e217c5ca76a2c2c0928f1bd720b3e0804281b7375815f23e9e88976a09886a",
     "includes/Personas.php": "8c24e88734c93453727924340a447a56f7b406bd3cc5e725d1926b97fba2beef",
     "includes/Prefs.php": "4c5ca2b4e76e16feab17ac4967e3cda78ecb3cb86d12db29a4c2cf0ef634776b",
@@ -224,11 +224,11 @@
     "includes/SettingsScreen.php": "2f21644468a99115257090af36ba5a34f512fe30f24784431fbda3039ce1d9c4",
     "includes/States.php": "ec4acd0062842752e378fd191fc4b3f86f7d8f405a21d250a114df0ca8d7a117",
     "includes/Toolbar.php": "cdd9445542393e266c6c761919c86105f3e00e088101c3225832c66de97ba786",
-    "includes/Ui.php": "d6d75fa6873a9410318d6a862f06614d707e04055344a45fca138914583d0b30",
+    "includes/Ui.php": "df092315b42041291ca6692eb4ca7f84f90b9017551279a05ab0d276da9c16cf",
     "includes/Welcome.php": "28153543d9874dcd140b5a8c26ca7cb4859400358162cf747db0094785a5a87b",
     "LICENSE.txt": "cce389b9eb507d4d937881911f91dde53b1da3dd4a935b0bf590ea9852cf1fdc",
     "rooster-admin.php": "68509f95990c822226a55dd1a3affa385c2a39e53d21f077a1be304147da0076",
     "table-engine.php": "1a32c5fac0ed00140526bcd653993b2ea9cd6a955d74d10afe4313af66ca225b",
-    "version.php": "923d3ecfb599401519e1f041b02853c78392413a0f87c8919f1c2b0d8493cf64"
+    "version.php": "daeda814d60d0bbdfe6a9a9e9a986d2e71c28b33f414b7c93c3081aada0e4c61"
   }
 }

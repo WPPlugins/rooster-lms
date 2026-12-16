@@ -271,9 +271,9 @@
 			"twin_sha256": "aaf32e8f56866f924d44bf915de73328207104924cfaa8736d9a66fd16fe0e96"
 		},
 		"assets/ui/prospectus/breadcrumbs.css": {
-			"sha256": "9b66f9c8b7e23da1c18522f23a9431b52459f3b6adc1d57fb8f39da0f5678efa",
+			"sha256": "b3e068c39924f3d34e6ef34b53eff9fd095f89e4190528ba1acaf3c685f46c5b",
 			"twin": "assets/ui/prospectus/breadcrumbs.min.css",
-			"twin_sha256": "b7bc13fa9d30731e8cd52de61f8902449cddbc5c02f30dba84e11290105ad758"
+			"twin_sha256": "3484e9227d8bf2f1270debd584f79e0e170edd27c5f5dcbf9b6f47a642443ac2"
 		},
 		"assets/ui/prospectus/catalogue-masthead.css": {
 			"sha256": "a9e76f175ee7df298a11b9b1518a14fd6374d9123166b777e4cb3d6725627df0",

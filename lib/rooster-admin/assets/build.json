@@ -1,6 +1,6 @@
 {
-	"version": "0.103.1",
-	"built": "2026-11-24T10:57:33.552Z",
+	"version": "0.104.1",
+	"built": "2026-12-16T12:10:18.262Z",
 	"tailwind": "4.3.3",
 	"esbuild": "0.28.2",
 	"sources": {
@@ -93,7 +93,7 @@
 		"assets/tab-panels.js": "3342f755355ee765633fcfa9108015f889ab7015ab893bc75e8fa3d4a31d004d",
 		"assets/table-counts.js": "f0d6a9a0b283ad34fb89f824bb437d0714f6edc38043e0f79b67edd08c814365",
 		"assets/table-edit.js": "6afe8f009e36cef7102683b312f8418f0963750e22d6031850c8fb099d9f7d43",
-		"assets/table-local.js": "f10693a364a14adbad05afa6706d5176c1e740d2bdfe05472ae6c5aaaf866897",
+		"assets/table-local.js": "5956d7496e38ea1af84c680dba936930f6c718cbfd24e1ce3eb96164ed11c92c",
 		"assets/table-size.js": "6ee13dedcd9ce06fc76267130810693ebf25f662cccfd249eec7499bcbd7027c",
 		"assets/table-totals.js": "6761be075f8ffae695e306f1cb0658b8083b9c27c123d8cbccb2c04d8cf9ed56",
 		"assets/table-twin.js": "d177318565ddf3e21dc0cfb38c57bdaa475ef15375eac9ab42d4f2569b93de71",
@@ -323,14 +323,14 @@
 			"sha256": "78d72bbaad47d7ed7175df8f0911aad3d0f4a35ca395aeabd2ca5c582aefc23c"
 		},
 		"assets/table-local.js": {
-			"bytes": 48197,
-			"gzip": 14209,
-			"sha256": "f10693a364a14adbad05afa6706d5176c1e740d2bdfe05472ae6c5aaaf866897"
+			"bytes": 50523,
+			"gzip": 14781,
+			"sha256": "5956d7496e38ea1af84c680dba936930f6c718cbfd24e1ce3eb96164ed11c92c"
 		},
 		"assets/table-local.min.js": {
-			"bytes": 22241,
-			"gzip": 7894,
-			"sha256": "e55be8467a51f0a48c322c4c20b16b2810298785f0291b2b19d58b655bc1f197"
+			"bytes": 22991,
+			"gzip": 8102,
+			"sha256": "434e49a737624f03c0f2127047c653bf57e1863225a37ec751050ed5b79c01df"
 		},
 		"assets/table-counts.js": {
 			"bytes": 6962,
