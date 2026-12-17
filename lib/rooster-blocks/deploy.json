@@ -1,18 +1,18 @@
 {
-  "version": "1.0.2",
-  "deployed": "2026-11-02T01:01:28+02:00",
+  "version": "1.0.3",
+  "deployed": "2026-12-17T04:49:10+02:00",
   "files": {
     "assets/tokens.css": "4af5d6954ad267b271778424539d72b55016d7a8aa920210524da451c7ba1b7d",
     "includes/Elementor/ControlMap.php": "8dc9f2dfc0e28480144d7d2262be7624063fda0e00dfec5a1cf7babbd7742454",
     "includes/Elementor/Controls.php": "840020ba791e81aa1515fdb87a576c244df53084cfe56d67adcf2f6401c8ab6c",
     "includes/Elementor/Factory.php": "a7078f7c625435743ba5259e41bb39b1bcc31fe6b3d7d9f015151da7ec2da65a",
     "includes/Elementor/Options.php": "c13352ce64107dea8bb92bf6b267bfd6ad29fdc5098b1db338e348eb4672d0d7",
-    "includes/Elementor/Widget.php": "ba604b3f0e32996560053df4fb783d89ce8507d826dfb078f239f8d3875affd1",
+    "includes/Elementor/Widget.php": "5937c32beab235220a7eeb364a125728cb9a391db0092a3555039c623b9873b0",
     "includes/Kses.php": "2c67093995eb8d0c27a464cb0d9d75c64077219349f50da226c83a4eb416bedc",
-    "includes/Library.php": "793cdb3a3304d067d272dd8e10a5ac0750e1f524461b5d5c23a3af72ac7546cd",
+    "includes/Library.php": "6bd43bf161b2575cd83552e7ab2ee1dd34491eb173b23088f245de716258384a",
     "includes/Tokens.php": "78022e0e198f02384bf9a3e6d8e607fa3be8832ec71125bb9b2ca3b86ee3adc2",
     "LICENSE.txt": "a049345123fdf8da09700c374916f84e044ac7eb7b2d610ad5b04a055aca7a9a",
     "rooster-blocks.php": "6c78131bf52dcc68c10b901687008adbaa4147d0fdb1a237345ecf16ad682749",
-    "version.php": "20ce8cbf4d9d2138c0784414787da1d206a5a3d1036aa815387b0e4bbfce908f"
+    "version.php": "c4117c323f59c214c515578e1f28a4dc8bea16256c579c98085715f58ec4e4a3"
   }
 }

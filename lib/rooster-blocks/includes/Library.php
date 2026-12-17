@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class Library {
 
-	public const VERSION = '1.0.2';
+	public const VERSION = '1.0.3';
 
 	private static string $dir = '';
 

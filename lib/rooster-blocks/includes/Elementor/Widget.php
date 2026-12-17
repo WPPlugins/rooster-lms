@@ -4,9 +4,7 @@ namespace Rooster\Blocks\Elementor;
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists( '\Elementor\Widget_Base' ) ) {
-	return;
-}
+if ( class_exists( '\Elementor\Widget_Base' ) && ! class_exists( Widget::class, false ) ) {
 
 class Widget extends \Elementor\Widget_Base {
 
@@ -95,4 +93,5 @@ class Widget extends \Elementor\Widget_Base {
 		}
 		\Rooster\Blocks\Kses::print( $markup() );
 	}
+}
 }
